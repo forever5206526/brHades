@@ -218916,6 +218916,7 @@ Body:
     Name: Dim Glacier Basic Knife
     Type: Weapon
     SubType: Dagger
+    Buy: 50000
     Weight: 1200
     Attack: 210
     MagicAttack: 210
