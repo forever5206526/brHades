@@ -128,7 +128,7 @@ void char_set_char_online(int32 map_id, uint32 char_id, uint32 account_id) {
 
 	if( character != nullptr ){
 		if( character->char_id != -1 && character->server > -1 && character->server != map_id ){
-			ShowNotice("set_char_online: Character %d:%d marked in map server %d, but map server %d claims to have (%d:%d) online!\n",
+			ShowNotice("set_char_online：角色（%d:%d）已標記在線於地圖伺服器 %d，但地圖伺服器 %d 回報在線角色為（%d:%d）！\n",
 				character->account_id, character->char_id, character->server, map_id, account_id, char_id);
 			mapif_disconnectplayer(map_server[character->server].fd, character->account_id, character->char_id, 2);
 		}
@@ -232,9 +232,9 @@ void char_db_kickoffline( std::shared_ptr<struct online_char_data> character, in
 
 void char_set_all_offline(int32 id){
 	if (id < 0)
-		ShowNotice("Sending all users offline.\n");
+		ShowNotice("正在將所有玩家標記為離線。\n");
 	else
-		ShowNotice("Sending users of map-server %d offline.\n",id);
+		ShowNotice("正在將地圖伺服器 %d 的玩家標記為離線。\n",id);
 
 	for( const auto& pair : char_get_onlinedb() ){
 		char_db_kickoffline( pair.second, id );
@@ -519,7 +519,7 @@ int32 char_mmo_char_tosql(uint32 char_id, struct mmo_charstatus* p){
 #endif
 	StringBuf_Destroy(&buf);
 	if (save_status[0]!='\0' && charserv_config.save_log)
-		ShowInfo("Personagem Salvo %d - %s:%s.\n", char_id, p->name, save_status);
+		ShowInfo("角色已儲存：%d - %s：%s。\n", char_id, p->name, save_status);
 
 	if( !errors ){
 		memcpy( cp.get(), p, sizeof( struct mmo_charstatus ) );
@@ -560,7 +560,7 @@ int32 char_memitemdata_to_sql(const struct item items[], int32 max, int32 id, en
 			selectoption = "guild_id";
 			break;
 		default:
-			ShowError("Invalid table name!\n");
+			ShowError("資料表名稱無效！\n");
 			return 1;
 	}
 
@@ -735,7 +735,7 @@ int32 char_memitemdata_to_sql(const struct item items[], int32 max, int32 id, en
 		errors++;
 	}
 
-	ShowInfo("%s (%d) dados salvos na tabela %s para %s: %d\n",printname, stor_id, tablename, selectoption, id);
+	ShowInfo("已將 %s（%d）資料儲存至資料表 %s，對象：%s，ID：%d。\n",printname, stor_id, tablename, selectoption, id);
 	StringBuf_Destroy(&buf);
 	aFree(flag);
 
@@ -779,7 +779,7 @@ bool char_memitemdata_from_sql(struct s_storage* p, int32 max, int32 id, enum st
 			max2 = inter_guild_storagemax(id);
 			break;
 		default:
-			ShowError("Invalid table name!\n");
+			ShowError("資料表名稱無效！\n");
 			return false;
 	}
 
@@ -841,7 +841,7 @@ bool char_memitemdata_from_sql(struct s_storage* p, int32 max, int32 id, enum st
 		memcpy(&storage[i], &item, sizeof(item));
 
 	p->amount = i;
-	ShowInfo("Carregados %s dados da tabela %s para %s: %d (total: %d)\n", printname, tablename, selectoption, id, p->amount);
+	ShowInfo("已從資料表 %s 載入 %s 資料，對象：%s，ID：%d（總數：%d）。\n", printname, tablename, selectoption, id, p->amount);
 
 	StringBuf_Destroy(&buf);
 
@@ -880,13 +880,13 @@ int32 char_mmo_gender( const struct char_session_data *sd, const struct mmo_char
 				ARR_FIND( 0, fd_max, i, session[i] && ( sd = (struct char_session_data*)session[i]->session_data ) && sd->account_id == p->account_id );
 
 				if( i >= fd_max ){
-					ShowWarning( "Session was not found for character '%s' (CID: %d, AID: %d), defaulting gender to male...\n", p->name, p->char_id, p->account_id );
+					ShowWarning( "找不到角色 '%s'（角色 ID：%d，帳號 ID：%d）的連線工作階段，性別將預設為男性……\n", p->name, p->char_id, p->account_id );
 					return SEX_MALE;
 				}
 			}
 
 #if PACKETVER >= 20141016
-			ShowWarning( "Found unknown gender '%c' for character '%s' (CID: %d, AID: %d), returning account gender...\n", sex, p->name, p->char_id, p->account_id );
+			ShowWarning( "角色 '%s'（角色 ID：%d，帳號 ID：%d）的性別代碼 '%c' 無效，改用帳號性別……\n", sex, p->name, p->char_id, p->account_id );
 #endif
 
 			return sd->sex;
@@ -1033,7 +1033,7 @@ int32 char_mmo_char_fromsql(uint32 char_id, struct mmo_charstatus* p, bool load_
 
 	memset(p, 0, sizeof(struct mmo_charstatus));
 
-	if (charserv_config.save_log) ShowInfo("Solicitacao de carregamento de char (%d)\n", char_id);
+	if (charserv_config.save_log) ShowInfo("收到角色載入要求（角色 ID：%d）。\n", char_id);
 
 	// read char data
 	if( SQL_ERROR == stmt.Prepare( "SELECT "
@@ -1138,7 +1138,7 @@ int32 char_mmo_char_fromsql(uint32 char_id, struct mmo_charstatus* p, bool load_
 	}
 	if( SQL_ERROR == stmt.NextRow() )
 	{
-		ShowError("Requested non-existant character id: %d!\n", char_id);
+		ShowError("要求載入不存在的角色 ID：%d！\n", char_id);
 		return 0;
 	}
 	p->sex = char_mmo_gender(nullptr, p, sex[0]);
@@ -1187,7 +1187,7 @@ int32 char_mmo_char_fromsql(uint32 char_id, struct mmo_charstatus* p, bool load_
 			skill_count++;
 		}
 		else
-			ShowWarning("mmo_char_fromsql: ignoring invalid skill (id=%u,lv=%u) of character %s (AID=%d,CID=%d)\n", tmp_skill.id, tmp_skill.lv, p->name, p->account_id, p->char_id);
+			ShowWarning("mmo_char_fromsql：忽略角色 %s 的無效技能（技能 ID=%u，等級=%u；帳號 ID=%d，角色 ID=%d）。\n", tmp_skill.id, tmp_skill.lv, p->name, p->account_id, p->char_id);
 	}
 	StringBuf_Printf(&msg_buf, " %d skills", skill_count);
 
@@ -1222,7 +1222,7 @@ int32 char_mmo_char_fromsql(uint32 char_id, struct mmo_charstatus* p, bool load_
 		if( hotkey_num >= 0 && hotkey_num < MAX_HOTKEYS_DB )
 			memcpy(&p->hotkeys[hotkey_num], &tmp_hotkey, sizeof(tmp_hotkey));
 		else
-			ShowWarning("mmo_char_fromsql: ignoring invalid hotkey (hotkey=%d,type=%u,id=%u,lv=%u) of character %s (AID=%d,CID=%d)\n", hotkey_num, tmp_hotkey.type, tmp_hotkey.id, tmp_hotkey.lv, p->name, p->account_id, p->char_id);
+			ShowWarning("mmo_char_fromsql：忽略角色 %s 的無效快捷鍵（快捷鍵=%d，類型=%u，ID=%u，等級=%u；帳號 ID=%d，角色 ID=%d）。\n", hotkey_num, tmp_hotkey.type, tmp_hotkey.id, tmp_hotkey.lv, p->name, p->account_id, p->char_id);
 	}
 	StringBuf_AppendStr(&msg_buf, " hotkeys");
 #endif
@@ -1233,7 +1233,7 @@ int32 char_mmo_char_fromsql(uint32 char_id, struct mmo_charstatus* p, bool load_
 
 
 	if (charserv_config.save_log)
-		ShowInfo("Personagem carregado (%d - %s): %s\n", char_id, p->name, StringBuf_Value(&msg_buf)); //ok. all data load successfully!
+		ShowInfo("角色已載入（%d - %s）：%s\n", char_id, p->name, StringBuf_Value(&msg_buf)); //ok. all data load successfully!
 
 	std::shared_ptr<struct mmo_charstatus> cp = util::umap_find( char_get_chardb(), char_id );
 
@@ -1433,7 +1433,7 @@ int32 char_make_new_char( struct char_session_data* sd, char* name_, int32 str, 
 			sex = 'M';
 			break;
 		default:
-			ShowWarning( "Received unsupported gender '%d'...\n", sex );
+			ShowWarning( "收到不支援的性別代碼 '%d'……\n", sex );
 			return -2; // invalid input
 	}
 
@@ -1530,7 +1530,7 @@ int32 char_make_new_char( struct char_session_data* sd, char* name_, int32 str, 
 			Sql_ShowDebug(sql_handle);
 	}
 
-	ShowInfo("Char criado: conta: %d, char: %d, slot: %d, nome: %s\n", sd->account_id, char_id, slot, name);
+	ShowInfo("已建立角色：帳號 ID：%d，角色 ID：%d，欄位：%d，名稱：%s。\n", sd->account_id, char_id, slot, name);
 	return char_id;
 }
 
@@ -1566,7 +1566,7 @@ enum e_char_del_response char_delete(struct char_session_data* sd, uint32 char_i
 
 	// Such a character does not exist in the account
 	if (i == MAX_CHARS) {
-		ShowInfo("Exclusao de personagem abortada: %s, ID da conta: %u, ID do personagem: %u\n", name, sd->account_id, char_id);
+		ShowInfo("已取消刪除角色：%s，帳號 ID：%u，角色 ID：%u。\n", name, sd->account_id, char_id);
 		return CHAR_DELETE_NOTFOUND;
 	}
 
@@ -1577,7 +1577,7 @@ enum e_char_del_response char_delete(struct char_session_data* sd, uint32 char_i
 
 	if( SQL_SUCCESS != Sql_NextRow(sql_handle) )
 	{
-		ShowInfo("Exclusao de personagem abortada: %s, ID da conta: %u, ID do personagem: %u\n", name, sd->account_id, char_id);
+		ShowInfo("已取消刪除角色：%s，帳號 ID：%u，角色 ID：%u。\n", name, sd->account_id, char_id);
 		Sql_FreeResult(sql_handle);
 		return CHAR_DELETE_NOTFOUND;
 	}
@@ -1601,24 +1601,24 @@ enum e_char_del_response char_delete(struct char_session_data* sd, uint32 char_i
 	if( ( charserv_config.char_config.char_del_level > 0 && base_level >= charserv_config.char_config.char_del_level )
 	 || ( charserv_config.char_config.char_del_level < 0 && base_level <= -charserv_config.char_config.char_del_level )
 	) {
-			ShowInfo("Exclusao de char abortada: %s, BaseLevel: %i\n", name, base_level);
+			ShowInfo("已取消刪除角色 %s：基礎等級為 %i。\n", name, base_level);
 			return CHAR_DELETE_BASELEVEL;
 	}
 
 	if (charserv_config.char_config.char_del_restriction&CHAR_DEL_RESTRICT_GUILD && guild_id) // character is in guild
 	{
-		ShowInfo("Exclusao de char abortada: %s, Guild ID: %i\n", name, guild_id);
+		ShowInfo("已取消刪除角色 %s：仍屬於公會（公會 ID：%i）。\n", name, guild_id);
 		return CHAR_DELETE_GUILD;
 	}
 
 	if (charserv_config.char_config.char_del_restriction&CHAR_DEL_RESTRICT_PARTY && party_id) // character is in party
 	{
-		ShowInfo("Exclusao de char abortada: %s, Party ID: %i\n", name, party_id);
+		ShowInfo("已取消刪除角色 %s：仍在隊伍中（隊伍 ID：%i）。\n", name, party_id);
 		return CHAR_DELETE_PARTY;
 	}
 
 	if( charserv_config.char_config.char_del_delay > 0 && ( !delete_date || delete_date > time(nullptr) ) ){ // not queued or delay not yet passed
-		ShowInfo("Exclusao de caractere abortada: %s, o tempo nao foi definido ou nao foi atingido ainda. \n", name );
+		ShowInfo("已取消刪除角色 %s：尚未設定刪除等待時間，或等待時間尚未結束。\n", name );
 		return CHAR_DELETE_TIME;
 	}
 
@@ -2126,10 +2126,10 @@ int32 char_lan_subnetcheck(uint32 ip){
 	int32 i;
 	ARR_FIND( 0, subnet_count, i, (subnet[i].char_ip & subnet[i].mask) == (ip & subnet[i].mask) );
 	if( i < subnet_count ) {
-		ShowInfo("Verificacao de sub-rede [%u.%u.%u.%u]: Correspondencias " CL_CYAN "%u.%u.%u.%u/%u.%u.%u.%u" CL_RESET"\n", CONVIP(ip), CONVIP(subnet[i].char_ip & subnet[i].mask), CONVIP(subnet[i].mask));
+		ShowInfo("子網路檢查 [%u.%u.%u.%u]：符合的網段 " CL_CYAN "%u.%u.%u.%u/%u.%u.%u.%u" CL_RESET"\n", CONVIP(ip), CONVIP(subnet[i].char_ip & subnet[i].mask), CONVIP(subnet[i].mask));
 		return subnet[i].map_ip;
 	} else {
-		ShowInfo("Verificacao de sub-rede [%u.%u.%u.%u]: " CL_CYAN "WAN" CL_RESET "\n", CONVIP(ip));
+		ShowInfo("子網路檢查 [%u.%u.%u.%u]：" CL_CYAN "WAN" CL_RESET "\n", CONVIP(ip));
 		return 0;
 	}
 }
@@ -2260,7 +2260,7 @@ int32 char_lan_config_read(const char *lancfgName) {
 	char line[1024], w1[64], w2[64], w3[64], w4[64];
 
 	if((fp = fopen(lancfgName, "r")) == nullptr) {
-		ShowWarning("LAN Support configuration file is not found: %s\n", lancfgName);
+		ShowWarning("找不到 LAN 支援設定檔：%s。\n", lancfgName);
 		return 1;
 	}
 
@@ -2271,7 +2271,7 @@ int32 char_lan_config_read(const char *lancfgName) {
 
 		if(sscanf(line,"%63[^:]: %63[^:]:%63[^:]:%63[^\r\n]", w1, w2, w3, w4) != 4) {
 
-			ShowWarning("Error syntax of configuration file %s in line %d.\n", lancfgName, line_num);
+			ShowWarning("設定檔 %s 第 %d 行的語法錯誤。\n", lancfgName, line_num);
 			continue;
 		}
 
@@ -2282,7 +2282,7 @@ int32 char_lan_config_read(const char *lancfgName) {
 
 		if( strcmpi(w1, "subnet") == 0 ){
 			if(subnet_count>=s_subnet) { //We skip instead of break in case we want to add other conf in that file.
-				ShowError("%s: Too many subnets defined, skipping line %d...\n", lancfgName, line_num);
+				ShowError("%s：子網路定義數量過多，略過第 %d 行……\n", lancfgName, line_num);
 				continue;
 			}
 			subnet[subnet_count].mask = str2ip(w2);
@@ -2290,7 +2290,7 @@ int32 char_lan_config_read(const char *lancfgName) {
 			subnet[subnet_count].map_ip = str2ip(w4);
 			if( (subnet[subnet_count].char_ip & subnet[subnet_count].mask) != (subnet[subnet_count].map_ip & subnet[subnet_count].mask) )
 			{
-				ShowError("%s: Configuration Error: The char server (%s) and map server (%s) belong to different subnetworks!\n", lancfgName, w3, w4);
+				ShowError("%s：設定錯誤：角色伺服器（%s）與地圖伺服器（%s）不屬於相同子網路！\n", lancfgName, w3, w4);
 				continue;
 			}
 			subnet_count++;
@@ -2326,7 +2326,7 @@ bool char_checkdb(void){
 		schema_config.elemental_db, schema_config.skillcooldown_db, schema_config.bonus_script_db,
 		schema_config.clan_table, schema_config.clan_alliance_table, schema_config.mail_attachment_db, schema_config.achievement_table
 	};
-	ShowInfo("Iniciar verificacao da integridade do BD\n");
+	ShowInfo("開始檢查資料庫完整性。\n");
 	for (i=0; i<ARRAYLENGTH(sqltable); i++){ //check if they all exist and we can acces them in sql-server
 		if( SQL_ERROR == Sql_Query(sql_handle, "SELECT 1 FROM `%s` LIMIT 1;", sqltable[i]) ){
 			Sql_ShowDebug(sql_handle);
@@ -2580,7 +2580,7 @@ bool char_checkdb(void){
 		return false;
 	}
 	Sql_FreeResult(sql_handle);
-	ShowInfo("A verificacao de integridade do banco de dados foi concluida com sucesso\n");
+	ShowInfo("資料庫完整性檢查已成功完成。\n");
 	return true;
 }
 
@@ -2589,7 +2589,7 @@ void char_sql_config_read(const char* cfgName) {
 	FILE* fp;
 
 	if ((fp = fopen(cfgName, "r")) == nullptr) {
-		ShowError("File not found: %s\n", cfgName);
+		ShowError("找不到檔案：%s。\n", cfgName);
 		return;
 	}
 
@@ -2687,7 +2687,7 @@ void char_sql_config_read(const char* cfgName) {
 			char_sql_config_read(w2);
 	}
 	fclose(fp);
-	ShowInfo("Leitura concluida de %s.\n", cfgName);
+	ShowInfo("已完成讀取：%s。\n", cfgName);
 }
 
 
@@ -2926,7 +2926,7 @@ bool char_config_read(const char* cfgName, bool normal){
 	FILE* fp = fopen(cfgName, "r");
 
 	if (fp == nullptr) {
-		ShowError("Configuration file not found: %s.\n", cfgName);
+		ShowError("找不到設定檔：%s。\n", cfgName);
 		return false;
 	}
 
@@ -2987,7 +2987,7 @@ bool char_config_read(const char* cfgName, bool normal){
 		} else if(strcmpi(w1,"console_silent")==0){
 			msg_silent = atoi(w2);
 			if( msg_silent ) /* only bother if its actually enabled */
-				ShowInfo("Configuracao de Console Silencioso: %d\n", atoi(w2));
+				ShowInfo("主控台靜音設定：%d。\n", atoi(w2));
 		} else if (strcmpi(w1, "console_msg_log") == 0) {
 			console_msg_log = atoi(w2);
 		} else if  (strcmpi(w1, "console_log_filepath") == 0) {
@@ -3066,19 +3066,19 @@ bool char_config_read(const char* cfgName, bool normal){
 		} else if (strcmpi(w1, "fame_list_alchemist") == 0) {
 			fame_list_size_chemist = atoi(w2);
 			if (fame_list_size_chemist > MAX_FAME_LIST) {
-				ShowWarning("Max fame list size is %d (fame_list_alchemist)\n", MAX_FAME_LIST);
+				ShowWarning("名望排行榜上限為 %d（煉金術士排行榜）。\n", MAX_FAME_LIST);
 				fame_list_size_chemist = MAX_FAME_LIST;
 			}
 		} else if (strcmpi(w1, "fame_list_blacksmith") == 0) {
 			fame_list_size_smith = atoi(w2);
 			if (fame_list_size_smith > MAX_FAME_LIST) {
-				ShowWarning("Max fame list size is %d (fame_list_blacksmith)\n", MAX_FAME_LIST);
+				ShowWarning("名望排行榜上限為 %d（鐵匠排行榜）。\n", MAX_FAME_LIST);
 				fame_list_size_smith = MAX_FAME_LIST;
 			}
 		} else if (strcmpi(w1, "fame_list_taekwon") == 0) {
 			fame_list_size_taekwon = atoi(w2);
 			if (fame_list_size_taekwon > MAX_FAME_LIST) {
-				ShowWarning("Max fame list size is %d (fame_list_taekwon)\n", MAX_FAME_LIST);
+				ShowWarning("名望排行榜上限為 %d（跆拳道排行榜）。\n", MAX_FAME_LIST);
 				fame_list_size_taekwon = MAX_FAME_LIST;
 			}
 		} else if (strcmpi(w1, "guild_exp_rate") == 0) {
@@ -3098,7 +3098,7 @@ bool char_config_read(const char* cfgName, bool normal){
 			charserv_config.pincode_config.pincode_allow_sequential = config_switch(w2);
 #else
 			if( config_switch(w2) ) {
-				ShowWarning("pincode_enabled requires PACKETVER 20110309 or higher.\n");
+				ShowWarning("啟用 pincode_enabled 需要 PACKETVER 20110309 或更新版本。\n");
 			}
 #endif
 		} else if (strcmpi(w1, "char_move_enabled") == 0) {
@@ -3127,7 +3127,7 @@ bool char_config_read(const char* cfgName, bool normal){
 	}
 	fclose(fp);
 
-	ShowInfo("Leitura concluida de %s.\n", cfgName);
+	ShowInfo("已完成讀取：%s。\n", cfgName);
 	return true;
 }
 
@@ -3137,7 +3137,7 @@ bool char_config_read(const char* cfgName, bool normal){
 void char_config_adjust() {
 #if PACKETVER < 20100803
 	if (charserv_config.char_config.char_del_option&CHAR_DEL_BIRTHDATE) {
-		ShowWarning("conf/char_athena.conf:char_del_option birthdate is enabled but it requires PACKETVER 2010-08-03 or newer, defaulting to email...\n");
+		ShowWarning("conf/char_athena.conf：char_del_option 設定為 birthdate，但此功能需要 PACKETVER 2010-08-03 或更新版本，刪除驗證方式改用電子郵件……\n");
 		charserv_config.char_config.char_del_option &= ~CHAR_DEL_BIRTHDATE;
 	}
 #endif
@@ -3210,9 +3210,9 @@ bool CharacterServer::initialize( int32 argc, char *argv[] ){
 
 #if !defined(BUILDBOT)
 	if (strcmp(charserv_config.userid, "s1")==0 && strcmp(charserv_config.passwd, "p1")==0) {
-		ShowWarning("Using the default user/password s1/p1 is NOT RECOMMENDED.\n");
-		ShowNotice("Please edit your 'login' table to create a proper inter-server user/password (gender 'S')\n");
-		ShowNotice("And then change the user/password to use in conf/char_athena.conf (or conf/import/char_conf.txt)\n");
+		ShowWarning("不建議使用預設的使用者名稱／密碼 s1/p1。\n");
+		ShowNotice("請編輯 'login' 資料表，建立專用的跨伺服器帳號／密碼（性別欄位設為 'S'）。\n");
+		ShowNotice("接著修改 conf/char_athena.conf（或 conf/import/char_conf.txt）中的跨伺服器帳號／密碼設定。\n");
 	}
 #endif
 
