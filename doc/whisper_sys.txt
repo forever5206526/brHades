@@ -1,52 +1,49 @@
-//===== rAthena Documentation ================================
-//= NPC Whisper System
-//===== By: ==================================================
+//===== HadePanda 文件 =======================================
+//= NPC 密語系統
+//===== 作者： ===============================================
 //= lordalfa
-//===== Last Updated: ========================================
+//===== 最後更新： ===========================================
 //= 20120904
-//===== Description: =========================================
-//= A description of rAthena's NPC whispering system.
+//===== 說明： ===============================================
+//= 說明 NPC 密語系統的運作方式。
 //============================================================
 
-This piece of code to allows characters to execute events in NPCs by whispering 
-them up to ten parameters. The NPC must have an "OnWhisperGlobal" label, or an 
-"event not found" error will result.
+此功能允許玩家透過密語向 NPC 傳送最多十個參數，以觸發 NPC 事件。NPC 必須具有「OnWhisperGlobal」標籤，否則會出現「找不到事件」錯誤。
 
-	NPC:<NPC Name>		<String>{#String 2{#...{#String 10}}}
-	
-The whispered strings are separated by the "#" character, and are each stored
-into separate temporary character string variables:
+	NPC:<NPC 名稱>		<字串>{#字串 2{#...{#字串 10}}}
+
+密語中的字串以「#」字元分隔，並分別儲存至角色暫存字串變數：
 
 	@whispervar0$, @whispervar1$, ... @whispervar9$
 
 ---------------------------------------------------------------------------------
 
-Below is an example of how this feature might be used.
-You whisper an NPC "NPCCommander" in-game with the following instructions:
+以下範例說明此功能的使用方式。
+
+在遊戲中向名為「NPCCommander」的 NPC 傳送以下密語：
 
 	NPC:NPCCommander	Report#Killstealing#Lordalfa
 
-The parameters are passed on to the "OnWhisperGlobal" label of the NPC, and can
-be processed accordingly:
+參數會傳遞至該 NPC 的「OnWhisperGlobal」標籤，再由腳本進行處理：
 
 -	script	NPCCommander	-1,{
 OnWhisperGlobal:
-	// Inform player "Lordalfa" that he has been reported for killstealing.
+	// 通知玩家「Lordalfa」因搶怪行為遭到檢舉。
 	if (@whispervar0$ == "Report")
-		message @whispervar2$,"You have been reported for "+@whispervar1$+".";
+		message @whispervar2$,"您因"+@whispervar1$+"行為遭到檢舉。";
 	end;
 }
 
-This could also be used for hidden event triggers:
+此功能也可用於隱藏事件觸發：
 
 -	script	EventManager	-1,{
 OnWhisperGlobal:
 	if (getgmlevel() < 80) end;
 	if (@whispervar0$ == "pvp") {
-		// Script for a PVP event.
+		// PVP 活動腳本。
 	}
 	else if (@whispervar0$ == "mvp") {
-		// Script for an MVP summoning event.
+		// MVP 召喚活動腳本。
 	}
 	end;
 }
