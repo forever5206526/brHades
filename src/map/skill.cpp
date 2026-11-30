@@ -1161,7 +1161,7 @@ struct s_skill_unit_layout *skill_get_unit_layout(uint16 skill_id, uint16 skill_
 	uint8 dir;
 
 	if (pos < -1 || pos >= MAX_SKILL_UNIT_LAYOUT) {
-		ShowError("skill_get_unit_layout: unsupported layout type %d for skill %d (level %d)\n", pos, skill_id, skill_lv);
+		ShowError("skill_get_unit_layout：技能 %d（等級 %d）使用不支援的單位配置類型 %d。\n", pos, skill_id, skill_lv);
 		pos = cap_value(pos, 0, MAX_SQUARE_LAYOUT); // cap to nearest square layout
 	}
 
@@ -1189,7 +1189,7 @@ struct s_skill_unit_layout *skill_get_unit_layout(uint16 skill_id, uint16 skill_
 	else if( skill_id == GN_WALLOFTHORN )
 		return &skill_unit_layout[wallofthorn_unit_pos + dir];
 
-	ShowError("skill_get_unit_layout: unknown unit layout for skill %d (level %d)\n", skill_id, skill_lv);
+	ShowError("skill_get_unit_layout：找不到技能 %d（等級 %d）的單位配置。\n", skill_id, skill_lv);
 	return &skill_unit_layout[0]; // default 1x1 layout
 }
 
@@ -4323,7 +4323,7 @@ static int32 skill_check_unit_range (struct block_list *bl, int32 x, int32 y, ui
 	int32 range = bl->type==BL_PC?skill_get_unit_range(skill_id, skill_lv):0;
 	int32 layout_type = skill_get_unit_layout_type(skill_id,skill_lv);
 	if (layout_type==-1 || layout_type>MAX_SQUARE_LAYOUT) {
-		ShowError("skill_check_unit_range: unsupported layout type %d for skill %d\n",layout_type,skill_id);
+		ShowError("skill_check_unit_range：技能 %d 使用不支援的配置類型 %d。\n",layout_type,skill_id);
 		return 0;
 	}
 
@@ -4402,7 +4402,7 @@ static int32 skill_check_unit_range2 (struct block_list *bl, int32 x, int32 y, u
 					int32 layout_type = skill_get_unit_layout_type(skill_id,skill_lv);
 
 					if (layout_type == -1 || layout_type > MAX_SQUARE_LAYOUT) {
-						ShowError("skill_check_unit_range2: unsupported layout type %d for skill %d\n",layout_type,skill_id);
+						ShowError("skill_check_unit_range2：技能 %d 使用不支援的配置類型 %d。\n",layout_type,skill_id);
 						return 0;
 					}
 					range = skill_get_unit_range(skill_id,skill_lv) + layout_type;
@@ -7432,7 +7432,7 @@ int32 skill_castend_damage_id (struct block_list* src, struct block_list *bl, ui
 		}
 		break;
 	default:
-		ShowWarning("skill_castend_damage_id: Unknown skill used:%d\n",skill_id);
+		ShowWarning("skill_castend_damage_id：使用了未知技能 ID：%d。\n",skill_id);
 		clif_skill_damage(src, bl, tick, status_get_amotion(src), tstatus->dmotion,
 			0, abs(skill_get_num(skill_id, skill_lv)),
 			skill_id, skill_lv, skill_get_hit(skill_id));
@@ -7511,12 +7511,12 @@ static int32 skill_castend_song(struct block_list* src, uint16 skill_id, uint16 
 	nullpo_ret(src);
 
 	if (src->type != BL_PC) {
-		ShowWarning("skill_castend_song: Expected player type for src!\n");
+		ShowWarning("skill_castend_song：來源單位必須是玩家！\n");
 		return 0;
 	}
 
 	if (!(skill_get_inf2_(skill_id, { INF2_ISSONG, INF2_ISENSEMBLE }))) {
-		ShowWarning("skill_castend_song: Unknown song skill ID: %u\n", skill_id);
+		ShowWarning("skill_castend_song：未知的歌曲技能 ID：%u。\n", skill_id);
 		return 0;
 	}
 
@@ -13510,7 +13510,7 @@ int32 skill_castend_nodamage_id (struct block_list *src, struct block_list *bl, 
 
 	default: {
 		std::shared_ptr<s_skill_db> skill = skill_db.find(skill_id);
-		ShowWarning("skill_castend_nodamage_id: missing code case for skill %s(%d)\n", skill ? skill->name : "UNKNOWN", skill_id);
+		ShowWarning("skill_castend_nodamage_id：技能 %s（%d）缺少對應的程式處理分支。\n", skill ? skill->name : "UNKNOWN", skill_id);
 		clif_skill_nodamage(src,*bl,skill_id,skill_lv);
 		map_freeblock_unlock();
 		return 1;
@@ -13773,14 +13773,14 @@ TIMER_FUNC(skill_castend_id){
 	src = map_id2bl(id);
 	if( src == nullptr )
 	{
-		ShowDebug("skill_castend_id: src == nullptr (tid=%d, id=%d)\n", tid, id);
+		ShowDebug("skill_castend_id：來源單位為 nullptr（計時器 ID=%d，單位 ID=%d）。\n", tid, id);
 		return 0;// not found
 	}
 
 	ud = unit_bl2ud(src);
 	if( ud == nullptr )
 	{
-		ShowDebug("skill_castend_id: ud == nullptr (tid=%d, id=%d)\n", tid, id);
+		ShowDebug("skill_castend_id：單位資料為 nullptr（計時器 ID=%d，單位 ID=%d）。\n", tid, id);
 		return 0;// ???
 	}
 
@@ -13795,7 +13795,7 @@ TIMER_FUNC(skill_castend_id){
 
 	if(ud->skill_id != SA_CASTCANCEL && ud->skill_id != SO_SPELLFIST) {// otherwise handled in unit_skillcastcancel()
 		if( ud->skilltimer != tid ) {
-			ShowError("skill_castend_id: Timer mismatch %d!=%d!\n", ud->skilltimer, tid);
+			ShowError("skill_castend_id：計時器不相符，%d != %d！\n", ud->skilltimer, tid);
 			ud->skilltimer = INVALID_TIMER;
 			return 0;
 		}
@@ -14059,7 +14059,7 @@ TIMER_FUNC(skill_castend_id){
 		}
 
 		if(battle_config.skill_log && battle_config.skill_log&src->type)
-			ShowInfo("Type %d, ID %d skill castend id [id =%d, lv=%d, target ID %d]\n",
+			ShowInfo("類型 %d，單位 ID %d，技能施放結束（技能 ID=%d，等級=%d，目標 ID=%d）。\n",
 				src->type, src->id, ud->skill_id, ud->skill_lv, target->id);
 
 		map_freeblock_lock();
@@ -14175,7 +14175,7 @@ TIMER_FUNC(skill_castend_pos){
 
 	if( ud->skilltimer != tid )
 	{
-		ShowError("skill_castend_pos: Timer mismatch %d!=%d\n", ud->skilltimer, tid);
+		ShowError("skill_castend_pos：計時器不相符，%d != %d。\n", ud->skilltimer, tid);
 		ud->skilltimer = INVALID_TIMER;
 		return 0;
 	}
@@ -14241,7 +14241,7 @@ TIMER_FUNC(skill_castend_pos){
 		}
 
 		if(battle_config.skill_log && battle_config.skill_log&src->type)
-			ShowInfo("Type %d, ID %d skill castend pos [id =%d, lv=%d, (%d,%d)]\n",
+			ShowInfo("類型 %d，單位 ID %d，地面技能施放結束（技能 ID=%d，等級=%d，座標：%d，%d）。\n",
 				src->type, src->id, ud->skill_id, ud->skill_lv, ud->skillx, ud->skilly);
 
 		if (ud->walktimer != INVALID_TIMER)
@@ -15487,7 +15487,7 @@ int32 skill_castend_pos2(struct block_list* src, int32 x, int32 y, uint16 skill_
 			src, skill_id, skill_lv, tick, flag | BCT_ENEMY | 1, skill_castend_damage_id);
 		break;
 	default:
-		ShowWarning("skill_castend_pos2: Unknown skill used:%d\n",skill_id);
+		ShowWarning("skill_castend_pos2：使用了未知技能 ID：%d。\n",skill_id);
 		return 1;
 	}
 
@@ -15536,7 +15536,7 @@ int32 skill_castend_map (map_session_data *sd, uint16 skill_id, const char *mapn
 	pc_stop_attack(sd);
 
 	if(battle_config.skill_log && battle_config.skill_log&BL_PC)
-		ShowInfo("PC %d skill castend skill =%d map=%s\n",sd->bl.id,skill_id,mapname);
+		ShowInfo("玩家單位 %d 的技能施放結束：技能 ID=%d，地圖=%s。\n",sd->bl.id,skill_id,mapname);
 
 	if(strcmp(mapname,"cancel")==0) {
 		skill_failed(sd);
@@ -15718,7 +15718,7 @@ static bool skill_dance_switch(struct skill_unit* unit, int32 flag)
 		return false;
 
 	if( flag == prevflag ) { //Protection against attempts to read an empty backup/write to a full backup
-		ShowError("skill_dance_switch: Attempted to %s (skill_id=%d, skill_lv=%d, src_id=%d).\n",
+		ShowError("skill_dance_switch：嘗試執行 %s（技能 ID=%d，技能等級=%d，來源單位 ID=%d）。\n",
 			flag ? "read an empty backup" : "write to a full backup",
 			group->skill_id, group->skill_lv, group->src_id);
 		return false;
@@ -16755,7 +16755,7 @@ int32 skill_unit_onplace_timer(struct skill_unit *unit, struct block_list *bl, t
 			case UNT_MANHOLE:
 				return 0;
 			default:
-				ShowError("skill_unit_onplace_timer: interval error (unit id %x)\n", sg->unit_id);
+				ShowError("skill_unit_onplace_timer：間隔時間錯誤（單位 ID：%x）。\n", sg->unit_id);
 				return 0;
 		}
 	}
@@ -20142,7 +20142,7 @@ int32 skill_castfix(struct block_list *bl, uint16 skill_id, uint16 skill_lv) {
 		time = time * battle_config.cast_rate / 100;
 	// return final cast time
 	time = max((int32)time, 0);
-	//ShowInfo("Castime castfix = %f\n",time);
+	//ShowInfo("施法時間 castfix = %f\n",time);
 
 	return (int32)time;
 }
@@ -20182,7 +20182,7 @@ int32 skill_castfix_sc(struct block_list *bl, double time, uint8 flag)
 	}
 
 	time = std::max(time, 0.0);
-	//ShowInfo("Castime castfix_sc = %f\n",time);
+	//ShowInfo("施法時間 castfix_sc = %f\n",time);
 
 	return (int32)time;
 }
@@ -20442,7 +20442,7 @@ int32 skill_delayfix(struct block_list *bl, uint16 skill_id, uint16 skill_lv)
 	if (battle_config.delay_rate != 100)
 		time = time * battle_config.delay_rate / 100;
 
-	//ShowInfo("Delay delayfix = %f\n",time);
+	//ShowInfo("延遲時間 delayfix = %f\n",time);
 
 	return max((int32)time,0);
 }
@@ -20587,7 +20587,7 @@ void skill_weaponrefine( map_session_data& sd, int32 idx ){
 			}
 
 			if( cost->nameid != material[ditem->weapon_level - 1] ){
-				ShowDebug( "skill_weaponrefine: The hardcoded refine requirement %d for weapon level %d does not match %d from the refine database.\n", material[ditem->weapon_level - 1], ditem->weapon_level, cost->nameid );
+				ShowDebug( "skill_weaponrefine：武器等級 %d 的程式內精煉需求 %d 與精煉資料庫中的 %d 不一致。\n", material[ditem->weapon_level - 1], ditem->weapon_level, cost->nameid );
 				clif_skill_fail( sd, sd.menuskill_id );
 				return;
 			}
@@ -21834,7 +21834,7 @@ static int32 skill_get_new_group_id(void)
 				return skill_unit_group_newid++;// available
 		}
 		// full loop, nothing available
-		ShowFatalError("skill_get_new_group_id: All ids are taken. Exiting...");
+		ShowFatalError("skill_get_new_group_id：所有 ID 均已使用，程式即將結束……");
 		exit(1);
 	}
 }
@@ -21907,14 +21907,14 @@ int32 skill_delunitgroup_(std::shared_ptr<s_skill_unit_group> group, const char*
 	int32 link_group_id;
 
 	if( group == nullptr ) {
-		ShowDebug("skill_delunitgroup: group is nullptr (source=%s:%d, %s)! Please report this! (#3504)\n", file, line, func);
+		ShowDebug("skill_delunitgroup：群組為 nullptr（來源：%s：%d，函式：%s）！請回報此問題！（#3504）\n", file, line, func);
 		return 0;
 	}
 
 	src = map_id2bl(group->src_id);
 	ud = unit_bl2ud(src);
 	if (!src || !ud) {
-		ShowError("skill_delunitgroup: Group's source not found! (src_id: %d skill_id: %d)\n", group->src_id, group->skill_id);
+		ShowError("skill_delunitgroup：找不到群組來源（來源單位 ID：%d，技能 ID：%d）。\n", group->src_id, group->skill_id);
 		return 0;
 	}
 
@@ -22047,7 +22047,7 @@ int32 skill_delunitgroup_(std::shared_ptr<s_skill_unit_group> group, const char*
 	link_group_id = group->link_group_id;
 
 	if (skillunit_group_db.erase(group->group_id) != 1)
-		ShowError("skill_delunitgroup: Group not found! (src_id: %d skill_id: %d)\n", group->src_id, group->skill_id);
+		ShowError("skill_delunitgroup：找不到群組（來源單位 ID：%d，技能 ID：%d）。\n", group->src_id, group->skill_id);
 
 	util::vector_erase_if_exists(ud->skillunits, group);
 
@@ -22116,7 +22116,7 @@ struct skill_unit_group_tickset *skill_unitgrouptickset_search(struct block_list
 	}
 
 	if (j == -1) {
-		ShowWarning ("skill_unitgrouptickset_search: tickset is full\n");
+		ShowWarning ("skill_unitgrouptickset_search：tickset 已滿。\n");
 		j = id % MAX_SKILLUNITGROUPTICKSET;
 	}
 
@@ -22870,7 +22870,7 @@ bool skill_produce_mix(map_session_data *sd, uint16 skill_id, t_itemid nameid, i
 					y = x;
 				pc_delitem(sd,j,y,0,0,LOG_TYPE_PRODUCE);
 			} else {
-				ShowError("skill_produce_mix: material item error\n");
+				ShowError("skill_produce_mix：合成材料物品發生錯誤。\n");
 				return false;
 			}
 			x -= y;
@@ -23901,7 +23901,7 @@ bool skill_blockpc_start(map_session_data &sd, uint16 skill_id, t_tick tick) {
 		return false;
 
 	if (sd.scd.size() == MAX_SKILLCOOLDOWN) {
-		ShowWarning("skill_blockpc_start: Too many skillcooldowns, increase MAX_SKILLCOOLDOWN.\n");
+		ShowWarning("skill_blockpc_start：技能冷卻數量過多，請提高 MAX_SKILLCOOLDOWN。\n");
 		return false;
 	}
 
@@ -23955,7 +23955,7 @@ bool skill_blockhomun_start(homun_data &hd, uint16 skill_id, t_tick tick)	//[orn
 		return false;
 
 	if (hd.scd.size() == MAX_SKILLCOOLDOWN) {
-		ShowWarning("skill_blockhomun_start: Too many skillcooldowns, increase MAX_SKILLCOOLDOWN.\n");
+		ShowWarning("skill_blockhomun_start：生命體技能冷卻數量過多，請提高 MAX_SKILLCOOLDOWN。\n");
 		return false;
 	}
 
@@ -24009,7 +24009,7 @@ bool skill_blockmerc_start(s_mercenary_data &mc, uint16 skill_id, t_tick tick)
 		return false;
 
 	if (mc.scd.size() == MAX_SKILLCOOLDOWN) {
-		ShowWarning("skill_blockpc_start: Too many skillcooldowns, increase MAX_SKILLCOOLDOWN.\n");
+		ShowWarning("skill_blockpc_start：技能冷卻數量過多，請提高 MAX_SKILLCOOLDOWN。\n");
 		return false;
 	}
 
@@ -24273,7 +24273,7 @@ void skill_init_unit_layout (void) {
 					}
 					break;
 				default:
-					ShowError("unknown unit layout at skill %d\n",i);
+					ShowError("技能 %d 使用未知的單位配置。\n",i);
 					break;
 			}
 		}
@@ -24400,7 +24400,7 @@ void skill_init_unit_layout (void) {
 	}
 
 	if( pos >= MAX_SKILL_UNIT_LAYOUT )
-		ShowError("skill_init_unit_layout: The skill_unit_layout has met the limit or overflowed (pos=%d)\n", pos);
+		ShowError("skill_init_unit_layout：skill_unit_layout 已達上限或發生溢位（位置=%d）。\n", pos);
 }
 
 void skill_init_nounit_layout (void) {
@@ -24567,7 +24567,7 @@ void skill_init_nounit_layout (void) {
 	}
 
 	if( pos >= MAX_SKILL_UNIT_LAYOUT2 )
-		ShowError("skill_init_nounit_layout: The skill_nounit_layout has met the limit or overflowed (pos=%d)\n", pos);
+		ShowError("skill_init_nounit_layout：skill_nounit_layout 已達上限或發生溢位（位置=%d）。\n", pos);
 }
 
 int32 skill_block_check(struct block_list *bl, sc_type type , uint16 skill_id) {
@@ -25727,7 +25727,7 @@ void SkillDatabase::clear() {
 
 void SkillDatabase::loadingFinished(){
 	if( this->skill_num > MAX_SKILL ){
-		ShowError( "There are more skills defined in the skill database (%d) than the MAX_SKILL (%d) define. Please increase it and recompile.\n", this->skill_num, MAX_SKILL );
+		ShowError( "技能資料庫定義的技能數量（%d）超過 MAX_SKILL 上限（%d），請提高上限並重新編譯。\n", this->skill_num, MAX_SKILL );
 	}
 
 	TypesafeCachedYamlDatabase::loadingFinished();
@@ -25743,7 +25743,7 @@ uint16 SkillDatabase::get_index( uint16 skill_id, bool silent, const char *func,
 	uint16 idx = this->skilldb_id2idx[skill_id];
 
 	if( idx == 0 && skill_id != 0 && !silent ){
-		ShowError( "Skill '%d' is undefined! %s:%d::%s\n", skill_id, file, line, func );
+		ShowError( "技能 '%d' 尚未定義！來源：%s：%d（函式：%s）。\n", skill_id, file, line, func );
 	}
 
 	return idx;
@@ -25900,7 +25900,7 @@ static bool skill_parse_row_producedb( char* split[], size_t columns, size_t cur
 	bool found = false;
 
 	if (id >= ARRAYLENGTH(skill_produce_db)) {
-		ShowError("skill_parse_row_producedb: Maximum db entries reached.\n");
+		ShowError("skill_parse_row_producedb：資料庫項目數量已達上限。\n");
 		return false;
 	}
 
@@ -25913,7 +25913,7 @@ static bool skill_parse_row_producedb( char* split[], size_t columns, size_t cur
 	}
 
 	if (!item_db.exists(nameid)) {
-		ShowError("skill_parse_row_producedb: Invalid item %u.\n", nameid);
+		ShowError("skill_parse_row_producedb：物品 ID %u 無效。\n", nameid);
 		return false;
 	}
 
@@ -26090,7 +26090,7 @@ static bool skill_parse_row_changematerialdb( char* split[], size_t columns, siz
 	int32 x, y;
 
 	if (id >= MAX_SKILL_CHANGEMATERIAL_DB) {
-		ShowError("skill_parse_row_changematerialdb: Maximum amount of entries reached (%d), increase MAX_SKILL_CHANGEMATERIAL_DB\n",MAX_SKILL_CHANGEMATERIAL_DB);
+		ShowError("skill_parse_row_changematerialdb：資料庫項目數量已達上限（%d），請提高 MAX_SKILL_CHANGEMATERIAL_DB。\n",MAX_SKILL_CHANGEMATERIAL_DB);
 		return false;
 	}
 
@@ -26116,7 +26116,7 @@ static bool skill_parse_row_changematerialdb( char* split[], size_t columns, siz
 	}
 
 	if (x >= MAX_SKILL_PRODUCE_DB) {
-		ShowError("skill_parse_row_changematerialdb: Not supported item ID (%u) for Change Material. \n", nameid);
+		ShowError("skill_parse_row_changematerialdb：Change Material 不支援物品 ID（%u）。\n", nameid);
 		return false;
 	}
 
@@ -26149,7 +26149,7 @@ static bool skill_parse_row_skilldamage( char* split[], size_t columns, size_t c
 		value = strtol(split[0], &result, 10);
 
 		if (*result) {
-			ShowError("skill_parse_row_skilldamage: Invalid skill %s given, skipping.\n", result);
+			ShowError("skill_parse_row_skilldamage：指定的技能 %s 無效，已略過。\n", result);
 			return false;
 		}
 
@@ -26168,14 +26168,14 @@ static bool skill_parse_row_skilldamage( char* split[], size_t columns, size_t c
 		value = strtol(split[1], &result, 10);
 
 		if (*result) {
-			ShowError("skill_parse_row_skilldamage: Invalid caster %s given for skill %d, skipping.\n", result, id);
+			ShowError("skill_parse_row_skilldamage：技能 %d 指定的施法者類型 %s 無效，已略過。\n", result, id);
 			return false;
 		}
 
 		caster = value;
 	} else { // Try to parse caster as constant
 		if (!script_get_constant(split[1], &caster_tmp)) {
-			ShowError("skill_parse_row_skilldamage: Invalid caster constant given for skill %d, skipping.\n", id);
+			ShowError("skill_parse_row_skilldamage：技能 %d 指定的施法者常數無效，已略過。\n", id);
 			return false;
 		}
 		caster = static_cast<uint16>(caster_tmp);
@@ -26185,7 +26185,7 @@ static bool skill_parse_row_skilldamage( char* split[], size_t columns, size_t c
 	value = strtol(split[2], &result, 10);
 
 	if (*result) {
-		ShowError("skill_parse_row_skilldamage: Invalid map %s given for skill %d, skipping.\n", result, id);
+		ShowError("skill_parse_row_skilldamage：技能 %d 指定的地圖 %s 無效，已略過。\n", result, id);
 		return false;
 	}
 
@@ -26195,7 +26195,7 @@ static bool skill_parse_row_skilldamage( char* split[], size_t columns, size_t c
 		value = strtol(split[offset], &result, 10);
 
 		if (*result && *result != ' ') {
-			ShowError("skill_parse_row_skilldamage: Invalid damage %s given for skill %d, defaulting to 0.\n", result, id);
+			ShowError("skill_parse_row_skilldamage：技能 %d 指定的傷害值 %s 無效，已改用 0。\n", result, id);
 			value = 0;
 		}
 		skill->damage.rate[i] = cap_value(value, -100, 100000);
