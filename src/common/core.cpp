@@ -332,7 +332,7 @@ void usercheck(void)
 
 int32 Core::start( int32 argc, char **argv ){
 	if( this->get_status() != e_core_status::NOT_STARTED) {
-		ShowFatalError( "Core was already started and cannot be started again!\n" );
+		ShowFatalError( "核心已經啟動，無法再次啟動！\n" );
 		return EXIT_FAILURE;
 	}
 
