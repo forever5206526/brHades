@@ -2416,112 +2416,109 @@ BaseJob、Karma、Manner、bVit、bDex、bAgi、bStr、bInt、bLuk、Ap、MaxAp
 
 ---------------------------------------
 
-*getcharid(<tipo>{,"<nome do personagem>"})
+*getcharid(<類型>{,"<角色名稱>"})
 
-Esta função retornará um número de identificação exclusivo do caractere de chamada ou, se for um
-o nome do personagem é especificado, daquele jogador.
+此函式會回傳觸發腳本角色的唯一 ID。
+若有指定角色名稱，則會回傳該玩家的 ID。
 
-Tipo é o tipo de número de ID associado necessário:
+<類型> 用來指定所需的 ID 類型：
 
-0 - ID do personagem
-1 - Identificação da parte
-2 - ID da guilda
-3 - ID da conta
-4 - ID do campo de batalha
-5 - ID do clã
+0：角色 ID。
+1：隊伍 ID。
+2：公會 ID。
+3：帳號 ID。
+4：戰場 ID。
+5：氏族 ID。
 
-Para a maioria dos propósitos que não sejam impressão, é melhor ter um número do que um nome
-(as pessoas fazem coisas horríveis com os nomes dos seus personagens).
+除非只是要顯示名稱，否則大多數情況下使用數字 ID 會比使用名稱更好
+（玩家可能會在角色名稱中使用各種特殊字元）。
 
-Se o personagem não estiver em um grupo ou em uma guilda, a função retornará 0
-se o número da guilda ou do grupo for solicitado. Se um nome for especificado e o personagem
-não for encontrado, 0 será retornado.
+若角色未加入隊伍或公會，查詢隊伍或公會 ID 時會回傳 0。
+若有指定角色名稱，但找不到該角色，也會回傳 0。
 
-Se getcharid(0) retornar zero, o script não foi chamado por um caractere e
-não tem um RID anexado. Observe que isso fará com que o servidor de mapas
-imprima mensagens de erro "player not attached!", por isso é preferível usar
-"playerattached" para verificar o personagem anexado ao script.
+若 getcharid(0) 回傳 0，代表腳本不是由角色觸發，且沒有附加 RID。
+這種情況會讓地圖伺服器輸出 "player not attached!" 錯誤訊息，
+因此建議使用 "playerattached" 檢查目前附加至腳本的角色。
 
-if (getcharid(2) == 0)
-	mes "Somente membros de uma guilda são permitidos aqui!";
+	if (getcharid(2) == 0)
+		mes "只有公會成員才能進入這裡！";
 
 ---------------------------------------
 
-*getnpcid(<tipo>{,"<nome do npc>"});
+*getnpcid(<類型>{,"<NPC 名稱>"});
 
-Recupera IDs do NPC atualmente invocado. Se um nome de npc exclusivo for
-dado, os IDs desse NPC são recuperados em vez disso. O tipo especifica qual ID
-para recuperar e pode ser um dos seguintes:
+取得目前觸發腳本的 NPC ID。
+若有指定 NPC 唯一名稱，則會改為取得該 NPC 的 ID。
+<類型> 用來指定要取得的 ID，目前可使用：
 
-    0 - ID do jogo NPC
+	0：NPC Game ID。
 
-Se um tipo inválido for fornecido ou o NPC não existir, 0 será retornado.
-
----------------------------------------
-
-*obteridcriança({<id_char>})
-*obteridmãe({<id_char>})
-*obteridpai({<id_char>})
-
-Essas funções retornam o ID do personagem do filho do jogador anexado,
-mãe, mãe ou pai, respectivamente. Retorna 0 se nenhum ID for encontrado.
-
-    if (getmotherid()) mes "O ID da sua mãe é: " + getmotherid();
+若提供無效的類型，或指定的 NPC 不存在，則回傳 0。
 
 ---------------------------------------
 
-*éparceiro({<id_char>})
+*getchildid({<char_id>})
+*getmotherid({<char_id>})
+*getfatherid({<char_id>})
 
-Esta função retorna 1 se o parceiro de casamento do personagem que faz a invocação for
-atualmente online e 0 se não estiverem ou se o personagem não tiver parceiro.
+這些函式分別回傳附加玩家的子女、母親及父親的角色 ID。
+若找不到對應 ID，則回傳 0。
 
----------------------------------------
-
-*obteridparceiro({<id_char>})
-
-Esta função retorna o ID do personagem do casamento do personagem que faz a chamada
-parceiro, se houver. Se o personagem invocador não for casado, ele retornará 0,
-que é uma maneira rápida de ver se eles são casados:
-
-    if (getpartnerid()) mes "Eu não vou ser sua namorada!";
-    if (getpartnerid()) mes "Você já é casado!";
+	if (getmotherid()) mes "你母親的 ID 是：" + getmotherid();
 
 ---------------------------------------
 
-*getlook(<tipo>{,<id_char>})
+*ispartneron({<char_id>})
 
-Esta função retornará o número para o valor de aparência do caractere atual
-especificado por tipo. Veja 'setlook' para tipos de aparência válidos.
-
-Isso pode ser usado para fazer com que um determinado script se comporte de forma diferente para os personagens
-vestida de preto.
+若觸發腳本角色的結婚伴侶目前在線，則回傳 1；
+若伴侶不在線，或角色沒有結婚伴侶，則回傳 0。
 
 ---------------------------------------
 
-*getsavepoint(<tipo de informação>{,<char_id>})
+*getpartnerid({<char_id>})
 
-Esta função retornará informações sobre o ponto de salvamento do personagem que o invoca.
-Você pode usá-lo para permitir que um personagem troque entre vários pontos de salvamento gravados.
-Os tipos de informações disponíveis são:
+回傳觸發腳本角色的結婚伴侶角色 ID。
+若角色未婚，則回傳 0，因此也可以用來快速檢查角色是否已婚：
 
-0 - Nome do mapa (uma string)
-1 - Coordenada X
-2 - Coordenada Y
+	if (getpartnerid()) mes "我不會當你的女朋友！";
+	if (getpartnerid()) mes "你已經結婚了！";
 
 ---------------------------------------
 
-*getcharip({"<nome do personagem>"|<id da conta>|<id do personagem>})
+*getlook(<類型>{,<char_id>})
 
-Esta função retornará o endereço IP do personagem que invoca ou, se for um jogador
-é especificado, daquele personagem. Uma string em branco é retornada se nenhum jogador estiver anexado.
+依照指定類型，回傳目前角色外觀設定的數值。
+有效的外觀類型請參閱 'setlook'。
 
-Exemplos:
+例如，可以用來讓腳本對穿著黑色服裝的角色執行不同處理。
 
-// Exibe o endereço IP do player conectado.
-	mes "Seu IP: " + getcharip();
+---------------------------------------
 
-// Exibe o endereço IP do personagem "Silver".
-	mes "IP de Silver: " + getcharip("Silver");
+*getsavepoint(<資訊類型>{,<char_id>})
+
+回傳觸發腳本角色的儲存點資訊。
+可用來讓角色在多個已記錄的儲存點之間切換。
+
+可用資訊類型：
+0：地圖名稱（字串）。
+1：X 座標。
+2：Y 座標。
+
+---------------------------------------
+
+*getcharip({"<角色名稱>"|<帳號 ID>|<角色 ID>})
+
+回傳觸發腳本角色的 IP 位址。
+若有指定玩家，則回傳該玩家角色的 IP 位址。
+若目前沒有附加玩家，則回傳空字串。
+
+範例：
+
+// 顯示目前附加玩家的 IP 位址。
+	mes "你的 IP：" + getcharip();
+
+// 顯示角色 "Silver" 的 IP 位址。
+	mes "Silver 的 IP：" + getcharip("Silver");
 
 ---------------------------------------
 
