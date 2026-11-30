@@ -3803,102 +3803,104 @@ Option 用來儲存狀態條件，以及其他非永久性的角色是／否類�
 
 ---------------------------------------
 
-*setcart {<tipo>{,<id_char>}};
-*checkcart({<id_char>});
+*setcart {<類型>{,<char_id>}};
+*checkcart({<char_id>});
 
-Se <tipo> for 0, este comando removerá o carrinho do personagem.
-Caso contrário, ele dá ao personagem que invoca um carrinho. O carrinho dado será
-número do carrinho <tipo> e funcionará independentemente de o personagem ser um
-classe mercante ou não.
-Nota: o personagem precisa ter a habilidade MC_PUSHCART para ganhar um carrinho
+若 <類型> 為 0，此指令會移除角色的手推車。
+若 <類型> 不為 0，則會給予觸發腳本角色指定編號的手推車。
+無論角色是否為商人職業，都可以使用此手推車。
 
-A função que acompanha retornará 1 se o caractere que invoca tiver um carrinho
-(qualquer tipo de carrinho) e 0 se não o fizerem.
+注意：角色必須學會 MC_PUSHCART 技能才能取得手推車。
 
-    if (checkcart()) mes "Mas você já tem um carrinho!";
+搭配的函式會檢查觸發腳本角色是否擁有手推車；
+若有任何類型的手推車，回傳 1；否則回傳 0。
 
----------------------------------------
-
-*setfalcon {<bandeira>{,<id_do_caractere>}};
-*checkfalcon({<id_char>});
-
-Se <flag> for 0, este comando removerá o falcão do personagem.
-Caso contrário, ele dá ao personagem invocador um falcão. O falcão estará lá
-independentemente de o personagem ser um caçador ou não. (Provavelmente) não
-não tem efeitos úteis para quem não é caçador.
-Nota: o personagem precisa ter a habilidade HT_FALCON para ganhar um falcão
-
-A função que acompanha retornará 1 se o caractere que invoca tiver um falcão
-e 0 se não o fizerem.
-
-    if (checkfalcon()) mes "Mas você já tem um falcão!";
+	if (checkcart()) mes "但你已經有手推車了！";
 
 ---------------------------------------
 
-*configurando {<flag>{,<char_id>}};
-*checkriding({<id_char>});
+*setfalcon {<旗標>{,<char_id>}};
+*checkfalcon({<char_id>});
 
-Se <flag> for 0, este comando removerá a montaria do personagem.
-Caso contrário, ele dá ao personagem que invoca um PecoPeco (se ele for um Cavaleiro
-classe da série), um GrandPeco (se forem uma classe da série Crusader) ou
-um Gryphon (se eles forem um Royal Guard). Ao contrário de 'setfalcon' e 'setcart'
-isso não vai funcionar se eles não forem de uma classe que saiba andar.
-Nota: o personagem precisa ter a habilidade KN_RIDING para ganhar uma montaria
+若 <旗標> 為 0，此指令會移除角色的獵鷹。
+否則會給予觸發腳本角色一隻獵鷹，不論角色是否為獵人職業都會顯示；
+但非獵人職業可能無法使用獵鷹的功能。
 
-A função que acompanha retornará 1 se o personagem que invoca estiver pilotando um
-pássaro e 0 se não forem.
+注意：角色必須學會 HT_FALCON 技能才能取得獵鷹。
 
-    if (checkriding()) mes "POR FAVOR, deixe seu pássaro lá fora! Não monte pássaros no chão aqui!";
+搭配的函式會檢查觸發腳本角色是否擁有獵鷹；
+若有則回傳 1，否則回傳 0。
 
----------------------------------------
-
-*setdragon {<cor>{,<id_caractere>}};
-*checkdragon({<id_char>});
-
-A função 'setdragon' alterna a montagem de um dragão para o personagem que o invoca.
-Retornará 1 se for bem-sucedido, 0 caso contrário.
-
-As cores disponíveis são:
-1 - Dragão Verde (padrão)
-2 - Dragão Marrom
-3 - Dragão Cinzento
-4 - Dragão Azul
-5 - Dragão Vermelho
-
-Nota: o personagem deve ser um Cavaleiro Rúnico e ter a habilidade RK_DRAGONTRAINING para ganhar uma montaria
-
-A função que acompanha retornará 1 se o personagem que invoca estiver pilotando um
-dragão e 0 se não forem.
+	if (checkfalcon()) mes "但你已經有獵鷹了！";
 
 ---------------------------------------
 
-*setmadogear {<bandeira>{,<tipo>{,<id_char>}}};
-*checkmadogear({<id_char>});
+*setriding {<旗標>{,<char_id>}};
+*checkriding({<char_id>});
 
-Se <flag> for falso, este comando removerá a montagem do personagem.
-Caso contrário, ele dá ao personagem que invoca um Mado (se ele for um Mecânico e tiver a habilidade NC_MADOLICENCE).
+若 <旗標> 為 0，此指令會移除角色的坐騎。
+否則會依照角色職業給予 PecoPeco（騎士系列職業）、
+GrandPeco（十字軍系列職業）或 Gryphon（皇家禁衛隊）。
+與 'setfalcon' 及 'setcart' 不同，若角色不屬於可騎乘坐騎的職業，便無法使用此功能。
 
-Ao usar a versão do cliente PACKETVER_MAIN_NUM >= 20191120 ou PACKETVER_RE_NUM >= 20191106
-o sinalizador <type> pode ser usado para especificar um madogear específico.
-Tipos:
-	MADO_ROBOT (padrão)
-	TERNO MADO
+注意：角色必須學會 KN_RIDING 技能才能取得坐騎。
 
-A função que acompanha retornará 1 se o caractere de chamada tiver um
-Mado e 0 se não o fizerem.
+搭配的函式會檢查觸發腳本角色是否正在騎乘坐騎；
+若有則回傳 1，否則回傳 0。
+
+	if (checkriding()) mes "請把坐騎留在外面！這裡禁止騎乘坐騎！";
 
 ---------------------------------------
 
-*setmounting {<id_char>};
-*está montando({<char_id>});
+*setdragon {<顏色>{,<char_id>}};
+*checkdragon({<char_id>});
 
-A função 'setmounting' alterna a quantia de dinheiro para o personagem que o invoca.
-Retornará 1 se for bem-sucedido, 0 caso contrário.
+'setdragon' 會切換觸發腳本角色的龍坐騎狀態。
+成功時回傳 1，否則回傳 0。
 
-Observação: o personagem não pode estar montando uma montaria que não seja dinheiro (por exemplo, dragão, peco, wug, etc.)
+可用顏色：
+1：綠龍（預設）。
+2：棕龍。
+3：灰龍。
+4：藍龍。
+5：紅龍。
 
-A função que acompanha retornará 1 se o caractere de chamada tiver um
-dinheiro e 0 se não o fizerem.
+注意：角色必須是符文騎士，並學會 RK_DRAGONTRAINING 技能才能取得龍坐騎。
+
+搭配的函式會檢查觸發腳本角色是否正在騎乘龍；
+若有則回傳 1，否則回傳 0。
+
+---------------------------------------
+
+*setmadogear {<旗標>{,<類型>{,<char_id>}}};
+*checkmadogear({<char_id>});
+
+若 <旗標> 為 false，此指令會移除角色的機甲。
+否則會在角色為機械工匠，且學會 NC_MADOLICENCE 技能時給予 Mado 機甲。
+
+若客戶端版本符合 PACKETVER_MAIN_NUM >= 20191120
+或 PACKETVER_RE_NUM >= 20191106，
+便可以使用 <類型> 旗標指定特定機甲。
+
+可用類型：
+	MADO_ROBOT（預設）。
+	MADO_SUIT。
+
+搭配的函式會檢查觸發腳本角色是否擁有 Mado 機甲；
+若有則回傳 1，否則回傳 0。
+
+---------------------------------------
+
+*setmounting {<char_id>};
+*ismounting({<char_id>});
+
+'setmounting' 會切換觸發腳本角色的商城坐騎狀態。
+成功時回傳 1，否則回傳 0。
+
+注意：角色目前不能騎乘非商城坐騎，例如龍、PecoPeco、Warg 等。
+
+搭配的函式會檢查觸發腳本角色是否擁有商城坐騎；
+若有則回傳 1，否則回傳 0。
 
 ---------------------------------------
 
