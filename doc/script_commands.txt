@@ -3738,68 +3738,68 @@ $@MobDrop_count：找到的掉落物品數量。
 
 ---------------------------------------
 
-*checkoption(<número da opção>{,<char_id>})
-*checkoption1(<número da opção>{,<char_id>})
-*checkoption2(<número da opção>{,<char_id>})
-*setoption <número da opção>{,<flag>{,<char_id>}};
+*checkoption(<選項編號>{,<char_id>})
+*checkoption1(<選項編號>{,<char_id>})
+*checkoption2(<選項編號>{,<char_id>})
+*setoption <選項編號>{,<旗標>{,<char_id>}};
 
-A série de funções 'setoption' verifica se há uma opção definida em
-o caractere de invocação. 'Opções' são usadas para armazenar condições de status e muito
-de outros dados de caráter não permanentes do tipo sim-não. Para os casos mais comuns,
-é melhor usar 'checkcart', 'checkfalcon', 'checkriding' e outros semelhantes
-funções, mas há algumas opções que você não pode obter dessa forma. Elas
-retorna 1 se a opção estiver definida e 0 se a opção não estiver definida.
+這組函式可檢查觸發腳本角色是否設定了指定的 option。
+Option 用來儲存狀態條件，以及其他非永久性的角色是／否類型資料。
+一般常見情況建議使用 'checkcart'、'checkfalcon'、'checkriding' 等專用函式；
+但部分 option 無法透過這些專用函式查詢。
+若指定 option 已啟用，回傳 1；若未啟用，則回傳 0。
 
-Os números de opção válidos para a primeira versão (opcional) deste comando são:
+第一種版本（option）可使用的選項編號：
 
-0x1 - Visão em vigor.
-0x2 - Ocultar em vigor.
-0x4 - Camuflagem em vigor.
-0x8 - Carrinho número 1 presente.
-0x10 - Falcão presente.
-0x20 - Peco Peco presente.
-0x40 - GM Perfect Hide em vigor.
-0x80 - Carrinho número 2 presente.
-0x100 - Carrinho número 3 presente.
-0x200 - Carrinho número 4 presente.
-0x400 - Carrinho número 5 presente.
-0x800 - Cabeça de orc presente.
-0x1000 - O personagem está usando um sprite de casamento.
-0x2000 - Ruwach está em vigor.
-0x4000 - Chasewalk em vigor.
-0x8000 - Traje de voo ou de Natal.
-0x10000 - Destruidor de visão.
-0x100000 - Warg presente.
-0x200000 - O personagem está pilotando um warg.
+0x1：Sight 生效。
+0x2：Hide 生效。
+0x4：Cloaking 生效。
+0x8：擁有第 1 號手推車。
+0x10：擁有獵鷹。
+0x20：擁有 Peco Peco 坐騎。
+0x40：GM Perfect Hide 生效。
+0x80：擁有第 2 號手推車。
+0x100：擁有第 3 號手推車。
+0x200：擁有第 4 號手推車。
+0x400：擁有第 5 號手推車。
+0x800：擁有獸人頭外觀。
+0x1000：角色使用結婚造型。
+0x2000：Ruwach 生效。
+0x4000：Chasewalk 生效。
+0x8000：飛行或聖誕節服裝造型。
+0x10000：Sighttrasher。
+0x100000：擁有 Warg。
+0x200000：角色正在騎乘 Warg。
 
-Os números de opção válidos para a segunda versão (opt1) deste comando são:
+第二種版本（opt1）可使用的選項編號：
 
-1 - Petrificado.
-2 - Congelado.
-3 - Atordoado.
-4 - Dormir.
-6 - Petrificante (o estado em que você ainda consegue andar)
+1：石化。
+2：冰凍。
+3：暈眩。
+4：睡眠。
+6：石化中（仍可行走的狀態）。
 
-Os números de opção válidos para a terceira versão (opt2) deste comando são:
+第三種版本（opt2）可使用的選項編號：
 
-0x1 - Envenenado.
-0x2 - Amaldiçoado.
-0x4 - Silenciado.
-0x8 - Signum Crucis (reproduz um efeito sonoro semelhante a um uivo, mas, de outra forma, nenhum efeito visível é exibido)
-0x10 - Cego.
-0x80 - Envenenado mortalmente.
+0x1：中毒。
+0x2：詛咒。
+0x4：沉默。
+0x8：Signum Crucis（會播放類似嚎叫的音效，但不會顯示其他可見效果）。
+0x10：黑暗。
+0x80：致命毒藥。
 
-Os números de opção (exceto opt1) são máscaras de bits - você pode adicioná-los para verificar
-para vários estados, mas as funções retornarão verdadeiro se pelo menos um deles
-está em vigor.
+除了 opt1 之外，選項編號都是位元遮罩。
+可以將多個數值相加，以同時檢查多種狀態；
+只要其中至少一種狀態生效，函式便會回傳 true。
 
-'setoption' setá opções no caractere invocador. Não há segundos e
-terceira versão deste comando, então você só pode alterar os valores na primeira
-lista (manto, carrinho, ruwach, etc). se o sinalizador for 1 (padrão quando omitido),
-a opção será adicionada ao que o personagem tem atualmente; se 0, a opção será removida.
+'setoption' 會設定觸發腳本角色的 option。
+此指令沒有第二及第三種版本，因此只能修改第一份清單中的狀態
+（例如 Cloaking、手推車、Ruwach 等）。
+若 <旗標> 為 1（未指定時的預設值），便會將該 option 加入角色目前的設定；
+若為 0，則會移除該 option。
 
-Esta definitivamente não é uma lista completa de números de sinalizadores de opções disponíveis. Pergunte a um
-desenvolvedor principal (ou leia a fonte: src/map/status.hpp) para a lista completa.
+以上並非所有可用 option 旗標的完整清單。
+若需要完整清單，請詢問核心開發者，或查閱 'src/map/status.hpp'。
 
 ---------------------------------------
 
