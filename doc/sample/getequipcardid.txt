@@ -1,11 +1,11 @@
-//===== rAthena Script =======================================
-//= Sample: Getequipcardid
+//===== rAthena 腳本範例 =======================================
+//= 範例：getequipcardid
 //===== By: ==================================================
 //= Lupus
-//===== Last Updated: ========================================
+//===== 最後更新： ========================================
 //= 20170702
-//===== Description: ========================================= 
-//= Demonstrates the 'getequipcardid' command.
+//===== 說明： ========================================= 
+//= 示範 'getequipcardid' 指令的使用方式。
 //============================================================
 
 prontera,155,177,4	script	Check My Hat	810,{
@@ -14,7 +14,7 @@ prontera,155,177,4	script	Check My Hat	810,{
 	if (getequipisequiped(.@slot)) {
 		.@id = getequipid(.@slot);
 		.@ref = getequiprefinerycnt(.@slot);
-		mes "Your hat is... " + getitemname(.@id) + "...";
+		mes "您的頭飾是…… " + getitemname(.@id) + "...";
 		if (.@ref)
 			mes "It has been refined " + .@ref + " times.";
 		mes "Card Slot 0:" + getequipcardid(.@slot,0) + " 1:" + getequipcardid(.@slot,1);
