@@ -2925,7 +2925,7 @@ void map_spawnmobs(int16 m)
 
 	if (battle_config.etc_log && k > 0)
 	{
-		ShowStatus("Mapa %s: Gerados '" CL_WHITE "%d" CL_RESET "' mobs.\n",mapdata->name, k);
+		ShowStatus("地圖 %s：已產生 '" CL_WHITE "%d" CL_RESET "' 隻怪物。\n",mapdata->name, k);
 	}
 }
 
@@ -3818,7 +3818,7 @@ int32 map_readallmaps (void)
 	std::vector<char *> map_cache_buffer = {};
 
 	if( enable_grf )
-		ShowStatus("Carregando mapas (usando arquivos GRF)...\n");
+		ShowStatus("正在載入地圖（使用 GRF 檔案）……\n");
 	else {
 		// Load the map cache files in reverse order to account for import
 		const std::vector<std::string> mapcachefilepath = {
@@ -3828,10 +3828,10 @@ int32 map_readallmaps (void)
 		};
 
 		for(const auto &mapdat : mapcachefilepath) {
-			ShowStatus( "Carregando mapas (usando %s como cache de mapas)...\n", mapdat.c_str() );
+			ShowStatus( "正在載入地圖（使用 %s 作為地圖快取）……\n", mapdat.c_str() );
 
 			if( ( fp = fopen(mapdat.c_str(), "rb")) == nullptr) {
-				ShowFatalError( "Nao foi possivel abrir o arquivo de cache do mapa " CL_WHITE "%s" CL_RESET "\n", mapdat.c_str());
+				ShowFatalError( "無法開啟地圖快取檔案 " CL_WHITE "%s" CL_RESET "\n", mapdat.c_str());
 				continue;
 			}
 
@@ -3849,7 +3849,7 @@ int32 map_readallmaps (void)
 
 	int32 maps_removed = 0;
 
-	ShowStatus("Carregando %d mapas.\n", map_num);
+	ShowStatus("正在載入 %d 張地圖。\n", map_num);
 
 	for (int32 i = 0; i < map_num; i++) {
 		size_t size;
@@ -3860,7 +3860,7 @@ int32 map_readallmaps (void)
 
 #ifdef DETAILED_LOADING_OUTPUT
 		// show progress
-		ShowStatus("Carregando mapas [%i/%i]: %s" CL_CLL "\r",i, map_num, mapdata->name);
+		ShowStatus("正在載入地圖 [%i/%i]：%s" CL_CLL "\r",i, map_num, mapdata->name);
 #endif
 
 		if( enable_grf ){
@@ -4977,11 +4977,11 @@ void map_load_translation_db() {
                 std::getline(arquivo, traducao);
 				map_dialogue_translations[std::make_tuple(frase_original, lang_type)] = traducao;
             }
-            ShowStatus("Concluida a leitura de %" PRIu64 " entradas para o idioma %s \n", (uint64)map_dialogue_translations.size(), lang_code.c_str());
+            ShowStatus("已完成載入 %" PRIu64 " 筆資料至語系 %s。\n", (uint64)map_dialogue_translations.size(), lang_code.c_str());
         } else {
 			std::ofstream novoArquivo(filename, std::ios::binary);
 			if (!novoArquivo) {
-				ShowDebug("Falha ao criar o arquivo: %s \n", filename.c_str());
+				ShowDebug("建立檔案失敗：%s。\n", filename.c_str());
 				return;
 			}
         }
