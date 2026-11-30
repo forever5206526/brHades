@@ -3904,160 +3904,159 @@ GrandPeco（十字軍系列職業）或 Gryphon（皇家禁衛隊）。
 
 ---------------------------------------
 
-*checkwug({<id_char>});
+*checkwug({<char_id>});
 
-Esta função retornará 1 se o caractere de chamada tiver um
-warg e 0 se não o fizerem.
+若觸發腳本角色擁有 Warg，則回傳 1；否則回傳 0。
 
 ---------------------------------------
 
-*checkvending({"<Nome do jogador>"})
+*checkvending({"<玩家名稱>"})
 
-Verifica se o jogador está vendendo ou tem uma loja de compras. Adicionalmente
-Ele fornece informações sobre se o jogador usa autotrade ou não.
-O nome é opcional e, se omitido, o padrão é o do player anexado.
+檢查玩家是否正在擺攤，或是否開設收購商店。
+此外，也會提供玩家是否使用 @autotrade 的資訊。
+玩家名稱為選用參數；若未指定，則預設檢查目前附加的玩家。
 
-O valor retornado é a máscara de bits de.
-  0 = não tem uma loja de venda ou compra (o que também significa que ele não pode usar o autotrade)
-  1 = venda normal
-  2 = usando @autotrade
-  4 = tem uma loja de compras
+回傳值為位元遮罩：
+0：沒有販售商店或收購商店（也代表無法使用 autotrade）。
+1：一般販售商店。
+2：正在使用 @autotrade。
+4：有收購商店。
 
-Exemplos:
-	//Isso verificará o estado de Aaron
+範例：
+	// 檢查 Aaron 的狀態。
 	.@state = checkvending("Aaron");
-	if (.@estado&1)
-		mes "Aaron está vendendo no momento!";
-	if (.@estado&4)
-		mes "Aaron tem uma loja de compras!";
-	if (.@estado&2)
-		mes "Aaron está fazendo autotrading!";
+	if (.@state&1)
+		mes "Aaron 目前正在擺攤！";
+	if (.@state&4)
+		mes "Aaron 開設了收購商店！";
+	if (.@state&2)
+		mes "Aaron 正在使用 autotrade！";
 
 ---------------------------------------
 
-*checkchatting({"<Nome do jogador>"})
+*checkchatting({"<玩家名稱>"})
 
-Verifica se o jogador está em uma sala de bate-papo.
-O nome é opcional e, se omitido, o padrão é o do player anexado.
-Retorna 1 se estiverem em uma sala de bate-papo, 0 se não estiverem.
+檢查玩家是否位於聊天室。
+玩家名稱為選用參數；若未指定，則預設檢查目前附加的玩家。
+若玩家位於聊天室，回傳 1；否則回傳 0。
 
-Exemplos:
-	//Isso verificará se o jogador anexado está em uma sala de bate-papo ou não.
-	if (verificarconversando())
-		mes "Você está atualmente em uma sala de bate-papo!";
-
----------------------------------------
-
-*checkidle({"<Nome do Jogador>"})
-
-Retorna o tempo, em segundos, que o jogador especificado ficou ocioso.
-O nome é opcional e, se omitido, o padrão é o do player anexado.
+範例：
+	// 檢查目前附加的玩家是否位於聊天室。
+	if (checkchatting())
+		mes "你目前正在聊天室中！";
 
 ---------------------------------------
 
-*checkidlehom({"<Nome do Jogador>"})
+*checkidle({"<玩家名稱>"})
 
-Retorna o tempo, em segundos, que o jogador especificado ficou ocioso para compartilhamento de item/exp do homúnculo.
-O nome é opcional e, se omitido, o padrão é o do player anexado.
-Isso só funcionará se 'hom_idle_no_share' e 'idletime_hom_option' estiverem habilitados (veja '/conf/battle/homunc.conf').
-
----------------------------------------
-
-*checkidlemer({"<Nome do jogador>"})
-
-Retorna o tempo, em segundos, que o jogador especificado ficou ocioso para compartilhamento de itens de mercenário.
-O nome é opcional e, se omitido, o padrão é o do player anexado.
-Isso só funcionará se 'mer_idle_no_share' e 'idletime_mer_option' estiverem habilitados (veja '/conf/battle/drops.conf').
+回傳指定玩家已閒置的時間，單位為秒。
+玩家名稱為選用參數；若未指定，則預設檢查目前附加的玩家。
 
 ---------------------------------------
 
-*verificação de agitação()
+*checkidlehom({"<玩家名稱>"})
+
+回傳指定玩家因生命體物品／經驗值共享而累計的閒置時間，單位為秒。
+玩家名稱為選用參數；若未指定，則預設檢查目前附加的玩家。
+只有在 'hom_idle_no_share' 與 'idletime_hom_option' 都啟用時才能使用
+（請參閱 '/conf/battle/homunc.conf'）。
+
+---------------------------------------
+
+*checkidlemer({"<玩家名稱>"})
+
+回傳指定玩家因傭兵物品共享而累計的閒置時間，單位為秒。
+玩家名稱為選用參數；若未指定，則預設檢查目前附加的玩家。
+只有在 'mer_idle_no_share' 與 'idletime_mer_option' 都啟用時才能使用
+（請參閱 '/conf/battle/drops.conf'）。
+
+---------------------------------------
+
+*agitcheck()
 *agitcheck2()
 *agitcheck3()
 
-Essas funções permitirão que você verifique se o servidor está atualmente no modo WoE:FE
-(agitcheck()), modo WoE:if (agitcheck2()) ​​ou modo WoE:TE (agitcheck3()) e irá
-retorna verdadeiro se a Guerra do Emperium estiver ativada e falso se não estiver.
+這些函式可檢查伺服器目前是否處於 WoE:FE、WoE:SE 或 WoE:TE 模式：
+'agitcheck()' 檢查 WoE:FE，
+'agitcheck2()' 檢查 WoE:SE，
+'agitcheck3()' 檢查 WoE:TE。
+若攻城戰正在進行，便回傳 true；否則回傳 false。
 
 ---------------------------------------
 
-*énoite()
-*é dia()
+*isnight()
+*isday()
 
-Essas funções retornarão 1 ou 0 dependendo se o servidor está no modo noturno
-modo ou modo diurno. 'isnight' retorna 1 se for noite e 0 se não for, 'isday'
-o contrário. Eles podem ser usados ​​de forma intercambiável, escolha o que você gosta
-mais:
+依照伺服器目前是否處於夜晚或白天模式，回傳 1 或 0。
+'isnight' 在夜晚時回傳 1，否則回傳 0；
+'isday' 則相反。
+兩者可以互換使用，請選擇較方便的寫法：
 
-    // Esses dois são equivalentes:
-    if (isday()) mes "Eu só ando à noite.";
-    if (isnight() != 1) mes "Eu só ando à noite.";
+	// 以下兩種寫法效果相同：
+	if (isday()) mes "我只在夜晚出沒。";
+	if (isnight() != 1) mes "我只在夜晚出沒。";
 
 ---------------------------------------
 
-*checkre(<tipo>)
+*checkre(<類型>)
 
-Verifica se um recurso de renovação está habilitado ou não em renewal.hpp e retorna 1 se
-habilitado e 0 para desabilitado.
+檢查 renewal.hpp 中指定的 Renewal 功能是否啟用。
+若功能啟用，回傳 1；若未啟用，則回傳 0。
 
-O recurso de renovação a ser verificado é determinado pelo número <tipo>.
-0 - RENOVAÇÃO habilitada (modo de servidor de renovação do jogo)
-1 - RENEWAL_CAST (tempo de renovação do cast)
-2 - RENEWAL_DROP (algoritmos de taxa de queda de renovação)
-3 - RENEWAL_EXP (algoritmos de taxa de renovação de exp)
-4 - RENEWAL_LVDMG (modificador de nível de renovação em dano)
-5 - RENEWAL_ASPD (ASPD de renovação)
+要檢查的 Renewal 功能由 <類型> 數值決定：
+
+0：RENEWAL（遊戲 Renewal 伺服器模式）。
+1：RENEWAL_CAST（Renewal 詠唱時間）。
+2：RENEWAL_DROP（Renewal 掉落率演算法）。
+3：RENEWAL_EXP（Renewal 經驗值倍率演算法）。
+4：RENEWAL_LVDMG（Renewal 傷害等級修正）。
+5：RENEWAL_ASPD（Renewal ASPD）。
 
 ---------------------------------------
 \\
-3,1.- Comandos relacionados a itens
+3.1 物品相關指令
 \\
 ---------------------------------------
 
-*estáequipado(<id>{,<id>{,..}})
+*isequipped(<物品 ID>{,<物品 ID>{,..}})
 
-Esta função retornará 1 se o caractere que invoca tiver todos os itens
-IDs fornecidos equipados (se os IDs dos itens/cartas forem passados, ele verifica se os itens/cartas estão
-inseridos em slots no equipamento que estão usando no momento). Teoricamente
-não há limite para o número de itens que podem ser testados ao mesmo tempo.
-Se pelo menos um dos itens fornecidos não estiver equipado, 0 será retornado.
+若觸發腳本角色已裝備所有指定物品 ID，則回傳 1。
+若傳入物品或卡片 ID，則會檢查目前裝備的物品是否已插入這些卡片。
+理論上，同時檢查的物品數量沒有上限。
+只要其中一個指定物品未裝備，就會回傳 0。
 
-    // (Poring, Santa Poring, Poporing, Marin)
-    if (isavailable(4001,4005,4033,4196)) mes "Uau! Você está usando um conjunto completo de possíveis cartas de poring!";
-    // (Examinando)
-    if (isavailable(4001)) mes "Um cartão de poring é útil, você não acha?";
+	// Poring、Santa Poring、Poporing、Marin。
+	if (isequipped(4001,4005,4033,4196))
+		mes "哇！你已經集齊所有 Poring 系列卡片了！";
+	// Poring。
+	if (isequipped(4001))
+		mes "Poring 卡片很有用，你不覺得嗎？";
 
-A função foi criada para scripts de itens para dar suporte aos cartões lançados pela Gravity
-em fevereiro de 2005, mas funcionará perfeitamente em scripts normais de NPCs.
-
----------------------------------------
-
-*isequipadocnt(<id>{,<id>{,..}})
-
-Esta função é semelhante a 'isequipado', mas em vez de 1 ou 0, ela retornará
-a quantidade de itens/cartas equipados que foram encontrados no personagem invocador da lista fornecida.
-
-Exemplo:
-    if (isequipadocnt(4001,4005,4033,4196) == 5)
-		mes "Finalmente conseguiu 5 cartas do tipo monstros poring?";
+此函式最初是為了支援 Gravity 於 2005 年 2 月推出的卡片而設計，
+原本預計用於物品腳本，但一般 NPC 腳本也能正常使用。
 
 ---------------------------------------
 
-*checkequipedcard(<id do item>)
+*isequippedcnt(<物品 ID>{,<物品 ID>{,..}})
 
-Esta função retornará 1 se o item/cartão especificado pelo seu número de ID do item for
-inserido em qualquer equipamento que eles tenham em seu inventário, atualmente equipado ou
-não.
+此函式與 'isequipped' 類似，
+但不會只回傳 1 或 0，而是回傳觸發腳本角色在指定清單中實際裝備的物品／卡片數量。
+
+範例：
+	if (isequippedcnt(4001,4005,4033,4196) == 5)
+		mes "你終於集齊 5 張 Poring 系列怪物卡片了嗎？";
+
+---------------------------------------
+
+*checkequipedcard(<物品 ID>)
+
+若指定物品 ID 的物品／卡片已插入角色物品欄中任何裝備的插槽，
+無論該裝備目前是否穿戴，都回傳 1；否則回傳 0。
 
 ---------------------------------------
 //
-3,1.- Fim dos comandos relacionados a itens
+3.1 物品相關指令結束。
 //
----------------------------------------
-
-==============================
-|4.- Comandos relacionados ao jogador.|
-==============================
 ---------------------------------------
 
 *attachrid(<ID da conta>{,force})
