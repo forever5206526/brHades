@@ -1,14 +1,14 @@
 ###########################################################################
-# Script Constant Database
+# 腳本常數資料庫
 ###########################################################################
 #
-# Script Constant Settings
+# 腳本常數設定
 #
 ###########################################################################
-# - Name             Unique name for the constant. Must not have same name as script commands, functions, or variables.
-#   Value            Value assigned to the constant. This value cannot be changed during the runtime of the server.
-#   Parameter        Specifies whether the identifier is a parameter. (Default: false)
-#                    Note: Parameters are special in that they retrieve certain runtime values depending on the specified ID
-#                    in field Value. Depending on the implementation values assigned by scripts the parameters will affect
-#                    runtime values, such as Zeny, as well (see pc_readparam/pc_setparam).
+# - Name             常數的唯一名稱，不可與腳本指令、函式或變數同名。
+#   Value            指派給常數的數值。伺服器執行期間不可變更此數值。
+#   Parameter        指定此識別項是否為參數。（預設值：false）
+#                    注意：參數具有特殊用途，會依照指定的 ID 取得特定執行時數值，
+#                    該 ID 定義於 Value 欄位。依照實作方式，腳本指派的數值也可能影響
+#                    Zeny 等執行時數值（參閱 pc_readparam／pc_setparam）。
 ###########################################################################
