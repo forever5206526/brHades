@@ -1,368 +1,125 @@
-//===== rAthena Documentation ================================
-//===== Documentação do rAthena ================================
-//= Estrutura do Banco de Dados de Monstros
-//===== Por: ==================================================
-//= Equipe de Desenvolvimento do rAthena
-//===== Última Atualização: ===================================
+//= 怪物資料庫結構
+//===== 作者： ==================================================
+//= rAthena 開發團隊
+//===== 最後更新： ========================================
 //= 20201006
-//===== Descrição: =============================================
-//= Explicação do arquivo mob_db.yml e sua estrutura.
-//==============================================================
-
----------------------------------------
-
-ID: O ID do monstro.
-
----------------------------------------
-
-SpriteName: O nome do sprite do monstro (.act & .spr)
-
----------------------------------------
-
-Name: O nome do monstro, será usado quando você usar "--en--".
-
----------------------------------------
-
-JapaneseName: O nome do monstro, será usado quando você usar "--ja--". Padrão é o nome se não for definido.
-
----------------------------------------
-
-Level: O nível do monstro.
-
----------------------------------------
-
-Hp: O HP do monstro.
-
----------------------------------------
-
-Sp: O SP do monstro.
-
----------------------------------------
-
-BaseExp: Pontos de experiência base do monstro.
-
----------------------------------------
-
-JobExp: Pontos de experiência de classe do monstro.
-
----------------------------------------
-
-MvpExp: Pontos de experiência do MVP que o monstro dá ao jogador que recebe a recompensa de MVP quando ele é derrotado. Essa experiência é uma porcentagem da experiência que o monstro dá.
-
----------------------------------------
-
-Attack: O ataque mínimo do monstro (Pré-Renewal)
-         O ataque base do monstro. (Renewal)
-
----------------------------------------
-
-Attack2: O ataque máximo do monstro. Se não for definido, o valor de Attack será usado como ataque absoluto. (Pré-Renewal)
-         O ataque mágico base do monstro. (Renewal)
-
----------------------------------------
-
-Defense: Defesa física do monstro, reduz ataque/ferramenta física corpo a corpo e à distância.
-
----------------------------------------
-
-MagicDefense: Defesa mágica do monstro, reduz habilidades mágicas.
-
----------------------------------------
-
-Resistance: Resistência física do monstro, reduz ataque/ferramenta física corpo a corpo e à distância.
-
----------------------------------------
-
-MagicResistance: Resistência mágica do monstro, reduz habilidades mágicas.
-
----------------------------------------
-
-Str: Força do monstro. Afeta o ATK.
-
----------------------------------------
-
-Agi: Agilidade do monstro. Afeta a FLEE.
-
----------------------------------------
-
-Vit: Vitalidade do monstro. Adiciona DEF adicional.
-
----------------------------------------
-
-Int: Inteligência do monstro. Adiciona MATK adicional.
-
----------------------------------------
-
-Dex: Destreza do monstro. Afeta a taxa de HIT.
-
----------------------------------------
-
-Luk: Sorte do monstro. Afeta a taxa de Esquiva Perfeita/Esquiva Sortuda/Fuga Perfeita/Esquiva Sortuda.
-
----------------------------------------
-
-AttackRange: Alcance do ataque do monstro. Se definido como 1 ou 2, será definido como ataque corpo a corpo. Se definido como 3 ou mais, será definido como ataque à distância.
-
----------------------------------------
-
-SkillRange: Alcance máximo da habilidade.
-
----------------------------------------
-
-ChaseRange: Limite de visão do monstro. Se definido como 1000 ou mais, o monstro irá segui-lo por todo o mapa.
-
----------------------------------------
-
-Size: Tamanho do monstro.
-
-Pequeno (Padrão)
-Médio
-Grande
-
----------------------------------------
-
-Race: Raça do monstro.
-
-Sem forma (Padrão)
-Morto-vivo
-Bruto
-Planta
-Inseto
-Peixe
-Demônio
-Demihumano
-Anjo
-Dragão
-
-Demihumano não é o mesmo nem inclui Jogador.
-
----------------------------------------
-
-RaceGroups: Grupos de raças secundárias para bônus especiais.
-
-Goblin
-Kobold
-Orc
-Golem
-Guardião
-Ninja
-Gvg
-Campo de Batalha
-Tesouro
-Biolab
-Manuk
-Splendide
-Scaraba
-Ogh_Atk_Def
-Ogh_Hidden
-Bio5_Cavaleiro_Ladrão
-Bio5_Acolito_Mercador
-Bio5_Mago_Arqueiro
-Bio5_Mvp
-Torre do Relógio
-Thanatos
-Faceworm
-Hearthunter
-Rockridge
-Laboratório de Werner
-Templo_Demônio
-Ilusão_Vampiro
-
----------------------------------------
-
-Element: Elemento do monstro.
-
-Neutro (Padrão)
-Água
-Terra
-Fogo
-Vento
-Venenoso
-Sagrado
-Escuro
-Fantasma
-Morto-vivo
-
----------------------------------------
-
-ElementLevel: Nível do elemento do monstro.
-
----------------------------------------
-
-WalkSpeed: Velocidade de caminhada do monstro.
-
-20		- Mais rápido (MIN_WALK_SPEED)
-150		- Normal (DEFAULT_WALK_SPEED)
-1000	- Mais lento (MAX_WALK_SPEED)
-
----------------------------------------
-
-AttackDelay: Atraso de ataque do monstro, também conhecido como ASPD. Baixo valor significa maior velocidade de ataque, mas não coloque um valor muito baixo ou haverá lag quando um jogador for atacado por vários desses monstros.
-
----------------------------------------
-
-AttackMotion: Animação de ataque. Baixo valor significa que o ataque do monstro será exibido em FPS mais altos (tornando-o mais curto também). (Agradecimentos a Wallex por isso)
-
----------------------------------------
-
-DamageMotion: Animação de dano, igual a aMotion, mas usada para exibir a animação de "Fui atingido". Coincidentemente, esse mesmo valor é usado para determinar quanto tempo leva até que o monstro/jogador possa se mover novamente. Endure é dMotion = 0, obviamente.
-
----------------------------------------
-
-DamageTaken: Taxa em que o monstro receberá dano dos jogadores.
-
----------------------------------------
-
-Ai: Comportamento do Tipo de Monstro Aegis. Explicação completa pode ser encontrada em 'doc/mob_db_mode_list.txt'.
-
----------------------------------------
-
-Class: Comportamento do Tipo de Classe de Monstro Aegis. Explicação completa pode ser encontrada em 'doc/mob_db_mode_list.txt'.
-
----------------------------------------
-
-Modes: Comportamento que não é definido pelo AI ou Classe do monstro. Explicação completa pode ser encontrada em 'doc/mob_db_mode_list.txt'.
-
----------------------------------------
-
-MvpDrops: Lista de itens do drop do MVP. Máximo de 3 itens (MAX_MVP_DROP). Nenhum desses itens pode ser roubado por TF_STEAL.
-	- Item				- Nome do item.
-      Taxa				- Taxa de drop do item, n/10000.
-      GrupoOpçãoAleatória	- Grupo de Opção Aleatória aplicado ao item no drop. (Opcional)
-      Índice                Índice usado para sobrescrever o item. (Opcional)
-
----------------------------------------
-
-Drops: Lista de itens do drop do monstro. Máximo de 10 itens (MAX_MOB_DROP).
-	- Item                Nome do item.
-      Taxa                Taxa de drop do item, n/10000.
-      ProtegidoContraRoubo Se o item está protegido de TF_STEAL. (Padrão: false)
-      GrupoOpçãoAleatória Grupo de Opção Aleatória aplicado ao item no drop. (Opcional)
-      Índice               Índice usado para sobrescrever o item. (Opcional)
-
-
-//= Monster Database Structure
-//===== By: ==================================================
-//= rAthena Dev Team
-//===== Last Updated: ========================================
-//= 20201006
-//===== Description: =========================================
-//= Explanation of the mob_db.yml file and structure.
+//===== 說明： =========================================
+//= 說明 mob_db.yml 檔案及其結構。
 //============================================================
 
 ---------------------------------------
 
-ID: The ID of the monster.
+ID：怪物 ID。
 
 ---------------------------------------
 
-SpriteName: The sprite name of the monster (.act & .spr)
+SpriteName：怪物的圖像資源名稱（.act 與 .spr）。
 
 ---------------------------------------
 
-Name: The name of the monster, this will be used when you use "--en--".
+Name：怪物名稱；使用「--en--」時會顯示此名稱。
 
 ---------------------------------------
 
-JapaneseName: The name of the monster, this will be used when you use "--ja--". Defaults to Name if not defined.
+JapaneseName：怪物日文名稱；使用「--ja--」時會顯示此名稱。若未設定，則使用 Name。
 
 ---------------------------------------
 
-Level: The level of the monster.
+Level：怪物等級。
 
 ---------------------------------------
 
-Hp: The HP of the monster.
+Hp：怪物 HP。
 
 ---------------------------------------
 
-Sp: The SP of the monster.
+Sp：怪物 SP。
 
 ---------------------------------------
 
-BaseExp: Base experience point of the monster.
+BaseExp：怪物提供的 Base 經驗值。
 
 ---------------------------------------
 
-JobExp: Job experience point of the monster.
+JobExp：怪物提供的 Job 經驗值。
 
 ---------------------------------------
 
-MvpExp: The MVP Experience point the monster gives to the player who got the MVP reward when it is defeated. This exp is a percentage of the exp the monster gives.
+MvpExp：怪物被擊敗時，提供給取得 MVP 獎勵玩家的 MVP 經驗值；此數值為怪物一般經驗值的百分比。
 
 ---------------------------------------
 
-Attack: The minimum attack of the monster (Pre-Renewal)
-		The base attack of the monster. (Renewal)
+Attack：怪物的最低攻擊力（Pre-Renewal）
+		怪物的基本攻擊力（Renewal）。
 
 ---------------------------------------
 
-Attack2: The maximum attack of the monster. If undefined, the value of Attack will be used as the absolute attack. (Pre-Renewal)
-		 The base magic attack of the monster. (Renewal)
+Attack2：怪物的最高攻擊力；若未設定，則使用 Attack 作為固定攻擊力（Pre-Renewal）。
+		 怪物的基本魔法攻擊力（Renewal）。
 
 ---------------------------------------
 
-Defense: Physical defense of the monster, reduce melee and ranged physical attack/skill.
+Defense：怪物的物理防禦力，可降低近距離與遠距離物理攻擊／技能的傷害。
 
 ---------------------------------------
 
-MagicDefense: Magic defense of the monster, reduce magical skill.
+MagicDefense：怪物的魔法防禦力，可降低魔法技能的傷害。
 
 ---------------------------------------
 
-Resistance: Physical resistance of the monster, reduce melee and ranged physical attack/skill.
+Resistance：怪物的物理抗性，可降低近距離與遠距離物理攻擊／技能的傷害。
 
 ---------------------------------------
 
-MagicResistance: Magic resistance of the monster, reduce magical skill.
+MagicResistance：怪物的魔法抗性，可降低魔法技能的傷害。
 
 ---------------------------------------
 
-Str: Strength of the monster. Affects ATK.
+Str：怪物的力量，會影響 ATK。
 
 ---------------------------------------
 
-Agi: Agility of the monster. Affects FLEE.
+Agi：怪物的敏捷，會影響 FLEE。
 
 ---------------------------------------
 
-Vit: Vitality of the monster. Adds additional DEF.
+Vit：怪物的體質，會額外增加 DEF。
 
 ---------------------------------------
 
-Int: Intelligence of the monster. Adds additional MATK.
+Int：怪物的智力，會額外增加 MATK。
 
 ---------------------------------------
 
-Dex: Dexterity of the monster. Affects HIT rate.
+Dex：怪物的靈巧，會影響 HIT。
 
 ---------------------------------------
 
-Luk: Luck of the monster. Affects Perfect dodge/Lucky flee/Perfect flee/Lucky dodge rate.
+Luk：怪物的幸運，會影響完全迴避／幸運迴避等機率。
 
 ---------------------------------------
 
-AttackRange: Range of the monster attack. If set to 1 or 2, it will be set to melee attack. If set to 3 or more, it will be set to ranged attack.
+AttackRange：怪物的攻擊距離。設定為 1 或 2 時視為近距離攻擊；設定為 3 以上時視為遠距離攻擊。
 
 ---------------------------------------
 
-SkillRange: Maximum Skill Range.
+SkillRange：技能的最大射程。
 
 ---------------------------------------
 
-ChaseRange: Sight limit of the monster. If set to 1000 or beyond, the monster will follow you all over the map.
+ChaseRange：怪物的視野及追擊範圍。設定為 1000 以上時，怪物會在整張地圖追擊玩家。
 
 ---------------------------------------
 
-Size: Size of the monster.
+Size：怪物體型。
 
-Small (Default)
-Medium
-Large
+Small（預設）
+Medium（中型）
+Large（大型）
 
 ---------------------------------------
 
-Race: Race of the monster.
+Race：怪物種族。
 
 Formless (Default)
 Undead
@@ -375,11 +132,11 @@ Demihuman
 Angel
 Dragon
 
-Demihuman is not same nor includes Player.
+Demihuman 不等同於 Player，也不包含 Player。
 
 ---------------------------------------
 
-RaceGroups: Secondary race groups for special bonuses.
+RaceGroups：用於特殊加成的次要種族群組。
 
 Goblin
 Kobold
@@ -411,7 +168,7 @@ Illusion_Vampire
 
 ---------------------------------------
 
-Element: Element of the monster.
+Element：怪物屬性。
 
 Neutral (Default)
 Water
@@ -426,57 +183,57 @@ Undead
 
 ---------------------------------------
 
-ElementLevel: Element level of the monster.
+ElementLevel：怪物屬性等級。
 
 ---------------------------------------
 
-WalkSpeed: Walk speed of the monster.
+WalkSpeed：怪物的移動速度。
 
-20		- Fastest (MIN_WALK_SPEED
-150		- Normal (DEFAULT_WALK_SPEED)
-1000	- Slowest (MAX_WALK_SPEED)
-
----------------------------------------
-
-AttackDelay: Attack Delay of the monster, also known as ASPD. Low value means faster attack speed, but don't make it too low or it will lag when a player got mobbed by several of these mobs.
+20		- 最快（MIN_WALK_SPEED）
+150		- 一般（DEFAULT_WALK_SPEED）
+1000	- 最慢（MAX_WALK_SPEED）
 
 ---------------------------------------
 
-AttackMotion: Attack animation motion. Low value means monster's attack will be displayed in higher FPS (making it shorter, too). (Thanks to Wallex for this)
+AttackDelay：怪物的攻擊延遲，也稱為 ASPD。數值越低，攻擊速度越快；但不要設定得過低，否則玩家同時遭到多隻怪物圍攻時可能造成延遲。
 
 ---------------------------------------
 
-DamageMotion: Damage animation motion, same as aMotion but used to display the "I am hit" animation. Coincidentally, this same value is used to determine how long it is before the monster/player can move again. Endure is dMotion = 0, obviously.
+AttackMotion：攻擊動畫的播放時間。數值越低，怪物攻擊動畫的播放影格率越高，動畫時間也越短。（感謝 Wallex 提供此資訊）
 
 ---------------------------------------
 
-DamageTaken: Rate at which the monster will recieve damage from players.
+DamageMotion：受傷動畫的播放時間，與 aMotion 相同，但用於顯示「受到攻擊」動畫。此數值也用來決定怪物／玩家多久後可以再次移動；霸體狀態的 dMotion 顯然為 0。
 
 ---------------------------------------
 
-Ai: Aegis Monster Type behavior. Full explanation can be found in 'doc/mob_db_mode_list.txt'.
+DamageTaken：怪物承受玩家傷害的倍率。
 
 ---------------------------------------
 
-Class: Aegis Monster Class Type behavior. Full explanation can be found in 'doc/mob_db_mode_list.txt'.
+Ai：Aegis 怪物類型行為。完整說明請參閱 'doc/mob_db_mode_list.txt'。
 
 ---------------------------------------
 
-Modes: Behaviour that isn't defined by AI or Class of the monster. Full explanation can be found in 'doc/mob_db_mode_list.txt'.
+Class：Aegis 怪物職業類型行為。完整說明請參閱 'doc/mob_db_mode_list.txt'。
 
 ---------------------------------------
 
-MvpDrops: List of items of the MVP drop. Maximum of 3 items (MAX_MVP_DROP). None of these items can be stolen by TF_STEAL.
-	- Item				- Item name.
-      Rate				- Drop rate of item, n/10000.
-      RandomOptionGroup	- Random Option Group applied to item on drop. (Optional)
-      Index               Index used for overwriting item. (Optional)
+Modes：未由怪物 AI 或 Class 定義的行為模式。完整說明請參閱 'doc/mob_db_mode_list.txt'。
 
 ---------------------------------------
 
-Drops: List of items of the monster drop. Maximum of 10 items (MAX_MOB_DROP).
-	- Item                Item name.
-      Rate                Drop rate of item, n/10000.
-      StealProtected      If the item is shielded from TF_STEAL. (Default: false)
+MvpDrops：MVP 掉落道具清單，最多 3 件（MAX_MVP_DROP）。這些道具均不可使用 TF_STEAL 偷取。
+	- Item				- 道具名稱。
+      Rate				- 道具掉落率，格式為 n/10000。
+      RandomOptionGroup	- 道具掉落時套用的隨機選項群組。（選填）
+      Index               用於覆寫道具的索引。（選填）
+
+---------------------------------------
+
+Drops：怪物掉落道具清單，最多 10 件（MAX_MOB_DROP）。
+	- Item                道具名稱。
+      Rate                道具掉落率，格式為 n/10000。
+      StealProtected      設定道具是否受到 TF_STEAL 保護（預設：false）。
       RandomOptionGroup   Random Option Group applied to item on drop. (Optional)
-      Index               Index used for overwriting item. (Optional)
+      Index               用於覆寫道具的索引。（選填）
