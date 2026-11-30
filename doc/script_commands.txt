@@ -7447,7 +7447,7 @@ Battle flag 定義於 battle/*.conf 檔案中，也用於 Lupus 的動態倍率�
 
 ---------------------------------------
 \\
-5,2.- Comandos relacionados à guilda
+5.2－公會相關指令
 \\
 ---------------------------------------
 
@@ -7517,48 +7517,45 @@ Battle flag 定義於 battle/*.conf 檔案中，也用於 Lupus 的動態倍率�
 
 *guardian "<nome do mapa>",<x>,<y>,"<nome a ser exibido>",<id do mob>{,"<rótulo do evento>"{,<índice do guardião>}};
 
-Este comando é aproximadamente equivalente a 'monstro', mas deve ser usado com
-monstros guardiões do castelo e só funcionará com eles. Isso setá o guardião
-características de acordo com os valores de investimento do castelo e de outra forma
-configure as coisas que somente os guardiões do castelo precisam.
+此指令大致等同於 'monster'，但必須用於城堡守護者怪物，且只對這類怪物有效。
+它會依照城堡投資值設定守護者的能力，並處理城堡守護者專用的其他設定。
 
-Desde o tronco r12524:
-Retorna o id do mob ou 0 se ocorreu um erro.
-Quando o 'índice de guardião' não é fornecido, ele produz um guardião temporário.
-Guardiões temporários não são salvos com o castelo e não podem ser acessados ​​pelo guardianinfo.
+自 r12524 起：
+回傳怪物 ID；若發生錯誤則回傳 0。
+若未提供 '守護者索引'，則會產生臨時守護者。
+臨時守護者不會隨城堡資料儲存，也無法透過 guardianinfo 存取。
 
 ---------------------------------------
 
 *guardianinfo("<nome do mapa>", <número do guardião>, <tipo>);
 
-Esta função retornará várias informações sobre o guardião especificado, ou -1
-se falhar por algum motivo. É usado principalmente no NPC gerente do castelo.
+此函式會回傳指定守護者的各項資訊；若因任何原因失敗，則回傳 -1。
+主要由城堡管理 NPC 使用。
 
-O nome do mapa e o número do guardião (valor entre 0 e 7) definem o alvo.
-O tipo indica quais informações retornar:
-0 - visibilidade (se o guardião está instalado ou não)
-1 - máx. hp
-2 - hp atual
+地圖名稱及守護者編號（0 至 7）用來指定目標。
+<類型> 用來指定回傳的資訊：
+0 - 可見性（守護者是否已設置）
+1 - 最大 HP
+2 - 目前 HP
 
 ---------------------------------------
 
 *getguildalliance(<id1 da guilda>, <id2 da guilda>);
 
-Este comando retornará a relação entre duas guildas.
+此函式會回傳兩個公會之間的關係。
 
-NOTA: Isso deve ser usado em colaboração com 'requestguildinfo' como o
-map-server precisa solicitar informações do char-server.
+注意：必須搭配 'requestguildinfo' 使用，因為 map-server 需要向 char-server 要求公會資訊。
 
-Valores de retorno:
-	-2 - ID da guilda1 não existe
-	-1 - ID da guilda2 não existe
-	 0 - Ambas as guildas não têm relação OU o ID da guilda não foi fornecido
-	 1 - Ambas as guildas são aliadas
-	 2 - Ambas as guildas são antagonistas
+回傳值：
+	-2 - 公會 ID 1 不存在。
+	-1 - 公會 ID 2 不存在。
+	 0 - 兩個公會沒有關係，或未提供公會 ID。
+	 1 - 兩個公會為同盟。
+	 2 - 兩個公會為敵對關係。
 
 ---------------------------------------
 //
-5,2.- Fim dos comandos relacionados à guilda
+5.2－公會相關指令結束
 //
 ---------------------------------------
 
@@ -7566,9 +7563,9 @@ Valores de retorno:
 *npcwalkto( <x>,<y> {,"<nome do npc>"} } );
 *npcstop( {"<nome do npc>", {"<sinalizador>"}});
 
-Esses comandos farão com que o objeto NPC em questão se mova pelo mapa.
+這些指令會讓指定的 NPC 物件在地圖上移動。
 
-'npcsspeed' setá permanentemente a velocidade de caminhada dos NPCs para um valor especificado. Como no
+'npcspeed' 會將 NPC 的行走速度永久設定為指定數值。 Como no
 @speed comando GM, MAX_WALK_SPEED (1000) é a velocidade mais lenta possível enquanto MIN_WALK_SPEED (20) é a mais rápida
 possível (movimento instantâneo). DEFAULT_NPC_WALK_SPEED (200) é a velocidade de caminhada padrão do NPC.
 
