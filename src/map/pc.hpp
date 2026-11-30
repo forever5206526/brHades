@@ -22,6 +22,7 @@
 #include "mob.hpp" //e_size
 #include "pc_groups.hpp" // s_player_group
 #include "script.hpp" // struct script_reg, struct script_regstr
+#include "npc_event.hpp" // enum npce_event
 #include "searchstore.hpp"  // struct s_search_store_info
 #include "status.hpp" // unit_data
 #include "unit.hpp" // unit_data
@@ -511,6 +512,7 @@ public:
 	unsigned char head_dir; //0: Look forward. 1: Look right, 2: Look left.
 	t_tick client_tick;
 	int32 npc_id,npc_shopid; //for script follow scriptoid;   ,npcid
+	enum npce_event workinevent = NPCE_MAX; // 目前正在執行的即時事件
 	std::vector<int> npc_id_dynamic;
 	std::vector<int> areanpc, npc_ontouch_;	///< Array of OnTouch and OnTouch_ NPC ID
 	int32 npc_item_flag; //Marks the npc_id with which you can use items during interactions with said npc (see script command enable_itemuse)
