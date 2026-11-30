@@ -6993,7 +6993,7 @@ Exemplo 1:
 
 ---------------------------------------
 
-*progressbar "<cor>",<segundos>;
+*progressbar "<顏色>",<秒數>;
 
 此指令的運作方式幾乎與 sleep2 相同，但會在目前附加角色的頭上顯示進度條（類似技能詠唱條）。
 指定秒數經過後，腳本就會繼續執行。若角色在進度條顯示期間移動，進度條會中止，
@@ -7005,19 +7005,15 @@ Exemplo 1:
 
 ---------------------------------------
 
-*progressbar_npc "<cor>",<segundos>{,<"Nome do NPC">};
+*progressbar_npc "<顏色>",<秒數>{,"<NPC 名稱>"};
 
 此指令與 progressbar 類似，但會在目前附加的 NPC（或指定 NPC）頭上顯示進度條。
 指定秒數經過後，腳本就會繼續執行。顏色格式為 RGB（RRGGBB）；
 目前客戶端會忽略指定顏色，進度條一律顯示為綠色。
 
 ---------------------------------------
-//
-5.1－時間相關指令
-//
----------------------------------------
 
-*announce "<texto>",<bandeira>{,<cordafonte>{,<tipodafonte>{,<tamanhodafonte>{,<alinhamentodafonte>{,<fonteY>{,<id_do_caractere>}}}}}};
+*announce "<訊息>",<旗標>{,<字體顏色>{,<字體樣式>{,<字體大小>{,<文字對齊>{,<字體 Y 座標>{,<角色 ID>}}}}}};
 
 此指令會向所有或大部分玩家廣播訊息，效果類似 GM 指令 @kami／@kamib。
 
@@ -7074,14 +7070,14 @@ Exemplo 1:
 
 ---------------------------------------
 
-*mapannounce "<nome do mapa>","<texto>",<bandeira>{,<cor da fonte>{,<tipo da fonte>{,<tamanho da fonte>{,<alinhamento da fonte>{,<fonteY>}}}}}};
+*mapannounce "<地圖名稱>","<訊息>",<旗標>{,<字體顏色>{,<字體樣式>{,<字體大小>{,<文字對齊>{,<字體 Y 座標>}}}}};
 
 此指令的功能與 'announce' 相同，但只會向目前位於指定地圖的角色廣播。
 旗標及選用參數與 'announce' 相同，但目標旗標及來源旗標會被忽略。
 
 ---------------------------------------
 
-*areaannounce "<nome do mapa>",<x1>,<y1>,<x2>,<y2>,"<texto>",<bandeira>{,<cordafonte>{,<tipodefonte>{,<tamanhodafonte>{,<alinhamentodafonte>{,<fonteY>}}}}}};
+*areaannounce "<地圖名稱>",<x1>,<y1>,<x2>,<y2>,"<訊息>",<旗標>{,<字體顏色>{,<字體樣式>{,<字體大小>{,<文字對齊>{,<字體 Y 座標>}}}}};
 
 此指令的功能與 'announce' 相同，但只會向指定地圖中位於 x1/y1 至 x2/y2 矩形範圍內的角色廣播。
 旗標及選用參數與 'announce' 相同，但目標旗標及來源旗標會被忽略。
@@ -7090,7 +7086,7 @@ Exemplo 1:
 
 ---------------------------------------
 
-*callshop "<nome>"{,<opção>};
+*callshop "<商店名稱>"{,<選項>};
 
 這組指令用來建立動態商店。
 'callshop' 函式會呼叫一間隱形商店（view -1），效果如同玩家點擊該商店。
@@ -7100,7 +7096,7 @@ Exemplo 1:
 	1 = 購買視窗
 	2 = 販售視窗
 
-注意：<option> 參數只適用於 'shop' 類型的 NPC。
+注意：<選項> 參數只適用於 'shop' 類型的 NPC。
 
 透過此指令呼叫的商店會觸發 "OnBuyItem" 與 "OnSellItem" 標籤
 （前提是該 NPC 曾執行 npcshop* 指令，詳見下方注意事項）。
@@ -7145,8 +7141,8 @@ Exemplo 1:
 
 ---------------------------------------
 
-*npcshopitem "<nome>",<id do item>,<preço>{,<id do item>,<preço>{,<id do item>,<preço>{,...}}};
-*npcshopitem "<nome>",<id do item>,<preço>,<estoque>{,<id do item>,<preço>,<estoque>{,<id do item>,<preço>,<estoque>{,...}}};
+*npcshopitem "<商店名稱>",<物品 ID>,<價格>{,<物品 ID>,<價格>{,<物品 ID>,<價格>{,...}}};
+*npcshopitem "<商店名稱>",<物品 ID>,<價格>,<庫存>{,<物品 ID>,<價格>,<庫存>{,<物品 ID>,<價格>,<庫存>{,...}}};
 
 此指令可取代現有 NPC 商店或現金商店的商品內容。
 目前的販售清單會被清空，之後只會販售此指令指定且設定價格的物品。
@@ -7155,7 +7151,7 @@ Exemplo 1:
 
 注意：
 - cashshop、pointshop 或 itemshop 不可使用 -1 來指定預設販售價格。
-- 若附加的商店類型為 marketshop，請注意價格後方還有一個額外參數 <stock>。請勿重複新增物品！若要設定無限庫存，請使用 -1。
+- 若附加的商店類型為 marketshop，請注意價格後方還有一個額外參數 <庫存>。請勿重複新增物品！若要設定無限庫存，請使用 -1。
 
 ---------------------------------------
 
