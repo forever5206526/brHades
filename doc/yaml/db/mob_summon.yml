@@ -1,13 +1,13 @@
 ###########################################################################
-# Summonable Monsters Database
+# 可召喚怪物資料庫
 ###########################################################################
 #
-# Summonable Monsters Settings
+# 可召喚怪物設定
 #
 ###########################################################################
-# - Group                   Monster random group name. "MOBG_" is appended to the name during the parsing.
-#   Default                 Monster AegisName summoned by default when the summon fails.
-#   Summon:                 List of Summonable Monsters.
-#     - Mob                 Monster AegisName.
-#       Rate                Summon rate of Mob (from [0-1000000]).
+# - Group                   怪物隨機群組名稱。解析時會在名稱前方加上 "MOBG_"。
+#   Default                 召喚失敗時預設召喚的怪物 AegisName。
+#   Summon:                 可召喚怪物清單。
+#     - Mob                 怪物 AegisName。
+#       Rate                召喚該怪物的機率（範圍為 [0-1000000]）。
 ###########################################################################
