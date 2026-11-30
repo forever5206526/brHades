@@ -3082,89 +3082,88 @@ Esta função deve ser usada em scripts de itens.
 //
 ---------------------------------------
 
-*getmapxy("<variável para nome do mapa>",<variável para x>,<variável para y>{,<tipo>,"<valor de pesquisa>"})
+*getmapxy("<地圖名稱變數>",<X 座標變數>,<Y 座標變數>{,<類型>,"<搜尋值>"})
 
-Esta função localizará as coordenadas de um objeto de personagem, objeto NPC ou animal de estimação
-e colocar suas coordenadas nas variáveis ​​especificadas ao chamá-lo.
-retornará 0 se a pesquisa foi bem-sucedida e -1 se os parâmetros fornecidos foram
-não variáveis ​​ou a busca não foi bem sucedida.
+此函式會尋找角色、NPC 或寵物物件的位置，
+並將座標寫入呼叫時指定的變數。
+若搜尋成功，回傳 0；若參數不是變數，或搜尋失敗，則回傳 -1。
 
-Tipo é o tipo de objeto a ser pesquisado:
+<類型> 用來指定要搜尋的物件：
 
-	BL_PC - Objeto de personagem (padrão)
-	BL_NPC - Objeto NPC
-	BL_PET - Objeto de estimação
-	BL_HOM - Objeto homúnculo
-	BL_MER - Objeto mercenário
-	BL_ELEM - Objeto elementar
+BL_PC：角色物件（預設）。
+BL_NPC：NPC 物件。
+BL_PET：寵物物件。
+BL_HOM：生命體物件。
+BL_MER：傭兵物件。
+BL_ELEM：元素精靈物件。
 
-O valor da pesquisa é opcional. Se não for especificado, a localização do
-o caractere de invocação sempre será retornado para os tipos BL_PC e BL_PET,
-a localização do NPC executando esta função para o tipo BL_NPC.
+<搜尋值> 為選用參數。
+若未指定，BL_PC 與 BL_PET 會回傳觸發腳本角色的位置；
+BL_NPC 則會回傳執行此函式之 NPC 的位置。
 
-Se um valor de pesquisa for especificado, para os tipos BL_PC e BL_NPC, o
-personagem ou NPC com o nome ou GID especificado será localizado.
+若有指定搜尋值，BL_PC 與 BL_NPC 會依照指定名稱或 GID 尋找角色或 NPC。
 
-Se o tipo for BL_PET/BL_HOM/BL_MER/BL_ELEM, a pesquisa
-localizará o objeto atual do personagem cujo nome/GID é fornecido no
-valor de pesquisa, ele NÃO localizará o objeto pelo nome.
+若類型為 BL_PET／BL_HOM／BL_MER／BL_ELEM，
+則會尋找搜尋值所指定角色目前擁有的對應物件；
+此時不會直接以寵物、生命體、傭兵或元素精靈的名稱搜尋物件。
 
-Exemplo:
+範例：
 
-    prontera,164.301,3%TAB%script%TAB%Meh%TAB%730,{
-        mes "Meu nome é Meh. Estou aqui para que Nyah possa me encontrar.";
-        close;
-    }
+	prontera,164,301,3%TAB%script%TAB%Meh%TAB%730,{
+		mes "我的名字是 Meh，我在這裡等 Nyah 找到我。";
+		close;
+	}
 
-    prontera,164.299,3%TAB%script%TAB%Nyah%TAB%730,{
-        mes "Meu nome é Nyah.";
-        mes "Agora vou procurar Meh por todo o mundo!";
-        if (getmapxy(.@mapname$, .@mapx, .@mapy, BL_NPC, "Meh") != 0) {
-                mes "Não consigo encontrar Meh em lugar nenhum!";
-                close;
-        }
-        mes "E eu o encontrei no mapa " + .@mapname$ + " em X:" + .@mapx + " Y:" + .@mapy + " !";
-        close;
-   }
+	prontera,164,299,3%TAB%script%TAB%Nyah%TAB%730,{
+		mes "我的名字是 Nyah。";
+		mes "現在我要到世界各地尋找 Meh！";
+		if (getmapxy(.@mapname$, .@mapx, .@mapy, BL_NPC, "Meh") != 0) {
+			mes "我在任何地方都找不到 Meh！";
+			close;
+		}
+		mes "我找到他了！他位於地圖 " + .@mapname$ + "，座標 X:" + .@mapx + " Y:" + .@mapy + "！";
+		close;
+	}
 
-Observe que objetos NPC desabilitados com 'disablenpc' ainda serão localizados.
+請注意，透過 'disablenpc' 停用的 NPC 仍然可以被此函式找到。
 
 ---------------------------------------
 
-*mapid2name(<ID do mapa>)
+*mapid2name(<地圖 ID>)
 
-Retorna o nome do mapa do ID do mapa fornecido. Retorna uma string vazia se fornecido
-ID do mapa não existe.
-
----------------------------------------
-
-*getgmlevel({<id_char>})
-
-Esta função retornará o nível (GM) associado ao grupo de jogadores ao qual
-o caractere invocador pertence. Se isso for executado de alguma forma a partir de um comando de console,
-99 será retornado, e 0 será retornado se a conta não tiver nível de GM.
-
-Isso permite que você torne os NPCs acessíveis apenas para certos níveis de GM ou se comportem
-especialmente quando conversado por Mestres.
-
-   if (getgmlevel()) mes "Qual é o seu comando, sua divindade?";
+依照指定地圖 ID 回傳地圖名稱。
+若地圖 ID 不存在，則回傳空字串。
 
 ---------------------------------------
 
-*obteridgrupo({<id_caractere>})
+*getgmlevel({<char_id>})
 
-Esta função retornará o ID do grupo ao qual o jogador que faz a chamada pertence.
+回傳觸發腳本角色所屬玩家群組的 GM 等級。
+若從主控台指令執行，則回傳 99；
+若帳號沒有 GM 等級，則回傳 0。
+
+可用來限制只有特定 GM 等級才能使用某些 NPC，
+或讓 NPC 對 GM 顯示不同內容。
+
+	if (getgmlevel()) mes "請問有何吩咐，大人？";
 
 ---------------------------------------
 
-*gettimetick(<tipo de tique>)
+*getgroupid({<char_id>})
 
-Esta função retornará um tique dependendo do <tipo de tique>:
-0: O tique do servidor, uma medida em milissegundos usada pelo cronômetro do servidor
-    sistema. Este tick é um unsigned int que faz um loop a cada ~50 dias.
-1: O tempo, em segundos, desde o início do dia atual.
-2: O tempo do sistema em UNIX epoch time, ou o número de segundos decorridos desde
-    1º de janeiro de 1970. Útil para medir intervalos de tempo de forma confiável.
+回傳觸發腳本玩家所屬群組的 ID。
+
+---------------------------------------
+
+*gettimetick(<計時類型>)
+
+依照指定的 <計時類型> 回傳計時數值：
+
+0：伺服器 tick，以毫秒為單位，是伺服器計時器系統使用的時間計數。
+   此 tick 為 unsigned int，約每 50 天循環一次。
+1：自當天開始至今經過的秒數。
+2：UNIX epoch 系統時間，也就是自 1970 年 1 月 1 日起經過的秒數。
+   適合用來可靠地測量時間間隔。
 
 ---------------------------------------
 
