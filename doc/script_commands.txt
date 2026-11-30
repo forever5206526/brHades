@@ -7046,118 +7046,113 @@ Exemplo 1:
 - bc_woe：表示此廣播屬於「城戰資訊」，可由客戶端停用。
 由於客戶端處理廣播的方式，bc_blue 與 bc_woe 無法同時使用。
 
-Os parâmetros opcionais permitem o uso de transmissões em cores, espessuras de fonte, tamanhos personalizados, etc.
-Se qualquer um dos parâmetros opcionais for usado, o sinalizador especial será ignorado.
-Parâmetros opcionais podem não funcionar bem (ou não funcionar) dependendo do cliente de jogo usado.
+選用參數可用來設定彩色廣播、字型粗細、自訂字體大小等。
+只要使用任何選用參數，特殊旗標就會被忽略。
+選用參數是否正常運作，可能會依所使用的遊戲客戶端而有所不同。
 
-O parâmetro de cor é um único número que pode estar em notação hexadecimal.
-Por exemplo:
-    announce "Isso será mostrado a todos em verde.",bc_all,0x00FF00;
-Exibirá um anúncio global em verde. O formato de cor é RGB (0xRRGGBB).
+顏色參數是一個數值，也可以使用十六進位表示。
+例如：
+    announce "這則訊息會以綠色顯示給所有玩家。",bc_all,0x00FF00;
+這會發送綠色的全域廣播。顏色格式為 RGB（0xRRGGBB）。
 
-Em scripts oficiais, apenas dois tipos de fontes são usados:
-- normal (FW_NORMAL = 400, padrão),
-- negrito (FW_BOLD = 700).
+官方腳本只使用兩種字型樣式：
+- 一般（FW_NORMAL = 400，預設值）
+- 粗體（FW_BOLD = 700）
 
-O tamanho padrão da fonte é 12.
+預設字體大小為 12。
 
-Usar isso para mensagens privadas para jogadores provavelmente não é uma boa ideia,
-mas pode ser usado em NPCs para "visualizar" um anúncio.
+這個功能不太適合用來傳送玩家私人訊息，
+但可用於 NPC，讓玩家預覽廣播訊息。
 
-	// Esta será uma mensagem privada para o jogador que usa o NPC que fez o
-	// anúncio
-	announce "Esta é minha mensagem só para você",bc_blue|bc_self;
+	// 這會成為傳送給使用該 NPC 之玩家的私人訊息。
+	announce "這是只傳送給你的訊息。",bc_blue|bc_self;
 
-	// Isso será mostrado na tela de todos que estiverem na visão do NPC.
-	announce "Esta é minha mensagem apenas para vocês aqui",bc_npc|bc_area;
+	// 這會顯示給所有位於 NPC 視野範圍內的玩家。
+	announce "這是只傳送給你們這個區域的訊息。",bc_npc|bc_area;
 
-	// Esta será uma mensagem privada para o jogador com id de personagem 150000
-	announce "Esta é minha mensagem apenas para o char id 150000",bc_self,0xFFF618,FW_NORMAL,12,0,0,150000;
+	// 這會成為傳送給角色 ID 150000 玩家的私人訊息。
+	announce "這是只傳送給角色 ID 150000 的訊息。",bc_self,0xFFF618,FW_NORMAL,12,0,0,150000;
 
 ---------------------------------------
 
 *mapannounce "<nome do mapa>","<texto>",<bandeira>{,<cor da fonte>{,<tipo da fonte>{,<tamanho da fonte>{,<alinhamento da fonte>{,<fonteY>}}}}}};
 
-Este comando funcionará como 'anunciar', mas só será transmitido para personagens
-atualmente residindo no mapa especificado. O sinalizador e os parâmetros opcionais
-os parâmetros são os mesmos de 'announce', mas os sinalizadores de destino e origem são ignorados.
+此指令的功能與 'announce' 相同，但只會向目前位於指定地圖的角色廣播。
+旗標及選用參數與 'announce' 相同，但目標旗標及來源旗標會被忽略。
 
 ---------------------------------------
 
 *areaannounce "<nome do mapa>",<x1>,<y1>,<x2>,<y2>,"<texto>",<bandeira>{,<cordafonte>{,<tipodefonte>{,<tamanhodafonte>{,<alinhamentodafonte>{,<fonteY>}}}}}};
 
-Este comando funciona como 'announce', mas só será transmitido para personagens
-residindo no retângulo x1/y1-x2/y2 especificado no mapa fornecido. As bandeiras e
-Os parâmetros opcionais são os mesmos de 'announce', mas os sinalizadores de destino e origem são ignorados.
+此指令的功能與 'announce' 相同，但只會向指定地圖中位於 x1/y1 至 x2/y2 矩形範圍內的角色廣播。
+旗標及選用參數與 'announce' 相同，但目標旗標及來源旗標會被忽略。
 
-	areaannounce "prt_church",0,0,350,350,"Deus está no céu, tudo bem com o mundo",0;
+	areaannounce "prt_church",0,0,350,350,"上天保佑，一切安好。",0;
 
 ---------------------------------------
 
 *callshop "<nome>"{,<opção>};
 
-Esta é uma série de comandos usados ​​para criar lojas dinâmicas.
-A função 'callshop' chama uma loja invisível (view -1) como se o jogador tivesse clicado nela.
+這組指令用來建立動態商店。
+'callshop' 函式會呼叫一間隱形商店（view -1），效果如同玩家點擊該商店。
 
-As opções são:
-	0 = A janela normal (comprar, vender e cancelar) (padrão)
-	1 = A janela de compra
-	2 = A janela de venda
+可用選項：
+	0 = 一般視窗（購買、販售及取消，預設值）
+	1 = 購買視窗
+	2 = 販售視窗
 
-Nota: O parâmetro <option> só funciona no NPC do tipo 'loja'.
+注意：<option> 參數只適用於 'shop' 類型的 NPC。
 
-Uma loja chamada com este comando irá acionar os rótulos "OnBuyItem" e "OnSellItem"
-(desde que um comando npcshop* seja executado a partir desse NPC, veja a nota abaixo). Estes
-os rótulos, se usados, substituirão a forma como a loja lida com a compra e venda de itens,
-permitindo a criação de lojas dinâmicas.
+透過此指令呼叫的商店會觸發 "OnBuyItem" 與 "OnSellItem" 標籤
+（前提是該 NPC 曾執行 npcshop* 指令，詳見下方注意事項）。
+若使用這些標籤，就會取代商店原本處理物品買賣的方式，藉此建立動態商店。
 
-O rótulo "OnBuyItem" define as seguintes matrizes:
-	@bought_nameid - ID do item comprado
-	@bought_quantity - quantidade comprada
+"OnBuyItem" 標籤會設定以下陣列：
+	@bought_nameid - 購買物品的 ID
+	@bought_quantity - 購買數量
 
-O rótulo "OnSellItem" define as seguintes matrizes:
-	@sold_nameid - ID do item vendido
-	@sold_quantity - quantidade vendida
-	@sold_refine - refinar contagem
-	@sold_attribute - se o item está quebrado (1) ou não (0)
-	@sold_identify - se o item é identificado (1) ou não (0)
-	@sold_enchantgrade - enchantgrade
-	@sold_card1 - slot para cartão 1
-	@sold_card2 - slot para cartão 2
-	@sold_card3 - slot para cartão 3
-	@sold_card4 - slot para cartão 4
-	@sold_option_id1 - ID de opção aleatória 1
-	@sold_option_val1 - valor de opção aleatório 1
-	@sold_option_param1 - parâmetro de opção aleatória 1
-	@sold_option_id2 - ID de opção aleatória 2
-	@sold_option_val2 - valor de opção aleatório 2
-	@sold_option_param2 - parâmetro de opção aleatória 2
-	@sold_option_id3 - ID de opção aleatória 3
-	@sold_option_val3 - valor de opção aleatório 3
-	@sold_option_param3 - parâmetro de opção aleatória 3
-	@sold_option_id4 - ID de opção aleatória 4
-	@sold_option_val4 - valor de opção aleatório 4
-	@sold_option_param4 - parâmetro de opção aleatória 4
-	@sold_option_id5 - ID de opção aleatória 5
-	@sold_option_val5 - valor de opção aleatório 5
-	@sold_option_param5 - parâmetro de opção aleatória 5
+"OnSellItem" 標籤會設定以下陣列：
+	@sold_nameid - 販售物品的 ID
+	@sold_quantity - 販售數量
+	@sold_refine - 精煉等級
+	@sold_attribute - 物品是否損壞（1 = 是，0 = 否）
+	@sold_identify - 物品是否已鑑定（1 = 是，0 = 否）
+	@sold_enchantgrade - 附魔階級
+	@sold_card1 - 卡片欄位 1
+	@sold_card2 - 卡片欄位 2
+	@sold_card3 - 卡片欄位 3
+	@sold_card4 - 卡片欄位 4
+	@sold_option_id1 - 隨機選項 ID 1
+	@sold_option_val1 - 隨機選項數值 1
+	@sold_option_param1 - 隨機選項參數 1
+	@sold_option_id2 - 隨機選項 ID 2
+	@sold_option_val2 - 隨機選項數值 2
+	@sold_option_param2 - 隨機選項參數 2
+	@sold_option_id3 - 隨機選項 ID 3
+	@sold_option_val3 - 隨機選項數值 3
+	@sold_option_param3 - 隨機選項參數 3
+	@sold_option_id4 - 隨機選項 ID 4
+	@sold_option_val4 - 隨機選項數值 4
+	@sold_option_param4 - 隨機選項參數 4
+	@sold_option_id5 - 隨機選項 ID 5
+	@sold_option_val5 - 隨機選項數值 5
+	@sold_option_param5 - 隨機選項參數 5
 
-Nota: Esses rótulos só serão acionados se um comando npcshop* for executado porque eles
-comandos definem dados especiais no NPC da loja, chamado master_nd na fonte. Os rótulos acima
-são acionados no NPC cujo master_nd é fornecido na loja.
+注意：只有在執行 npcshop* 指令時，這些標籤才會觸發，
+因為這些指令會在商店 NPC 中設定特殊資料，原始碼中稱為 master_nd。
+上述標籤會在商店所指定的 master_nd 所屬 NPC 中觸發。
 
-Um exemplo completo de uma loja dinâmica pode ser encontrado em doc/sample/npc_dynamic_shop.txt.
+完整的動態商店範例可參閱 doc/sample/npc_dynamic_shop.txt。
 
 ---------------------------------------
 
 *npcshopitem "<nome>",<id do item>,<preço>{,<id do item>,<preço>{,<id do item>,<preço>{,...}}};
 *npcshopitem "<nome>",<id do item>,<preço>,<estoque>{,<id do item>,<preço>,<estoque>{,<id do item>,<preço>,<estoque>{,...}}};
 
-Este comando permite que você substitua o conteúdo de uma loja NPC ou cashshop existente. O
-a lista de vendas atual será apagada e apenas os itens especificados com o preço
-especificado estará à venda.
+此指令可取代現有 NPC 商店或現金商店的商品內容。
+目前的販售清單會被清空，之後只會販售此指令指定且設定價格的物品。
 
-A função retorna 1 se a loja foi atualizada com sucesso, ou 0 em caso de falha.
+商店更新成功時回傳 1，失敗時回傳 0。
 
 NOTAS:
 - Que você não pode usar -1 para especificar o preço de venda padrão para cashshops, pointshops ou itemsshops.
@@ -7172,7 +7167,7 @@ Este comando adicionará mais itens no final da lista de vendas para o
 loja NPC ou cashshop especificada. Se você especificar um item já para venda, esse item será
 aparecem duas vezes na lista de vendas.
 
-A função retorna 1 se a loja foi atualizada com sucesso, ou 0 em caso de falha.
+商店更新成功時回傳 1，失敗時回傳 0。
 
 NOTAS:
 - Que você não pode usar -1 para especificar o preço de venda padrão para cashshops, pointshops ou itemsshops.
@@ -7221,7 +7216,7 @@ Para outros tipos de loja, o valor do estoque não tem efeito.
 
 Se o preço for -1, ele será definido como o preço de compra padrão.
 
-A função retorna 1 se a loja foi atualizada com sucesso, ou 0 em caso de falha.
+商店更新成功時回傳 1，失敗時回傳 0。
 
 NOTAS:
 - Que você não pode usar -1 para especificar o preço de venda padrão para cashshops, pointshops ou itemsshops.
