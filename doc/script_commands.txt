@@ -7567,13 +7567,12 @@ Battle flag 定義於 battle/*.conf 檔案中，也用於 Lupus 的動態倍率�
 
 'npcspeed' 會將 NPC 的行走速度永久設定為指定數值。 Como no
 @speed comando GM, MAX_WALK_SPEED (1000) é a velocidade mais lenta possível enquanto MIN_WALK_SPEED (20) é a mais rápida
-possível (movimento instantâneo). DEFAULT_NPC_WALK_SPEED (200) é a velocidade de caminhada padrão do NPC.
+可能（瞬間移動）。DEFAULT_NPC_WALK_SPEED（200）是 NPC 的預設行走速度。
 
-'npcwalkto' iniciará o movimento do sprite do NPC em direção às coordenadas especificadas
-no mesmo mapa em que está atualmente. O script prossegue imediatamente após o
-O NPC começa a se mover.
+'npcwalkto' 會讓 NPC sprite 朝目前地圖上的指定座標移動。
+NPC 開始移動後，腳本就會立即繼續執行。
 
-'npcstop' interromperá o movimento.
+'npcstop' 會停止 NPC 的移動。
 
 O valor <flag> em npcstop afeta como a unidade é parada. Os seguintes flags são valores bitwiif (podem ser combinados usando o operador pipe):
 	USW_NONE = A unidade continuará caminhando até seu destino original.
@@ -7583,90 +7582,81 @@ O valor <flag> em npcstop afeta como a unidade é parada. Os seguintes flags sã
 	USW_FORCE_STOP = Forçar parada de movimento.
 Padrão: USW_FIXPOS | USW_MOVE_FULL_CELL | USW_FORCE_STOP
 
-Durante o trânsito, o NPC será clicável, mas invocá-lo fará com que ele
-pare de se mover, o que tornará suas coordenadas diferentes das do cliente
-calculado com base nas coordenadas de velocidade e movimento.
+移動期間仍可點擊 NPC，但呼叫 NPC 會使其停止移動；此時 NPC 的座標可能與客戶端
+根據速度及移動狀態計算出的座標不同。
 
-Apenas alguns sprites NPC têm animações de caminhada, e aqueles que têm, não recebem
-a animação invocada ao mover o NPC, devido ao problema no andar do NPC
-código, que parece um pouco bobo. Você pode ter mais sucesso definindo um job-
-id de sprite baseado em sprite em 'db/mob_avail.yml' com isto.
+只有部分 NPC sprite 具有行走動畫；即使有行走動畫，移動 NPC 時也不會觸發該動畫，
+這是 NPC 行走程式碼中的問題，實作方式並不理想。
+你可以嘗試在 'db/mob_avail.yml' 中，為該 sprite 設定對應的 job ID。
 
 ---------------------------------------
 
 *movenpc "<nome do NPC>",<x>,<y>{,<dir>};
 
-Este comando se parece com a função NPCWalkToxy, mas é um pouco diferente.
+此指令與 NPCWalkToXY 函式相似，但兩者仍有些差異。
 
-Enquanto NPCWalkToXY apenas faz o NPC 'andar' até as coordenadas fornecidas (o que
-às vezes dá problemas se o caminho não for uma linha reta sem objetos),
-este comando apenas move o NPC. Ele basicamente se teletransporta para dentro e para fora no atual
-e dado local. Direction pode ser usado para mudar a direção de visão do NPC.
+NPCWalkToXY 只會讓 NPC「走到」指定座標（若路徑不是沒有障礙物的直線，有時可能發生問題）；
+此指令則是直接移動 NPC，基本上會將 NPC 從目前位置瞬間移動到指定位置。
+也可以使用 Direction 變更 NPC 的面向。
 
 Exemplo:
 
-// Isso moverá o Bugga de suas coordenadas antigas para as novas coordenadas em 100,20 (se essas coordenadas forem legítimas).
-	moverNPC "Bugga",100,20;
+// 將 Bugga 從原本座標移動至 (100,20)（前提是該座標有效）。
+	movenpc "Bugga",100,20;
 
 ---------------------------------------
 
 =====================
-|6.- Outros comandos.|
+|6. 其他指令|
 =====================
 ---------------------------------------
 
-*depura "<mensagem>";
+*debugmes "<mensagem>";
 
-Este comando enviará uma mensagem de depuração para o console do servidor (janela do servidor de mapas). Ele
-não será exibido em nenhum outro lugar.
+此指令會將除錯訊息傳送至伺服器主控台（map-server 視窗），不會顯示在其他地方。
 
-    // Exibe "NAME clicou em mim!" na janela do servidor de mapas.
+    // 在 map-server 視窗中顯示「NAME 點擊了我！」。
     debugmes strcharinfo(0) + "clicou em mim!";
 
 ---------------------------------------
 
 *errormes "<mensagem>";
 
-Este comando enviará uma mensagem de erro para o console do servidor (janela do servidor de mapas).
-não será exibido em nenhum outro lugar.
+此指令會將錯誤訊息傳送至伺服器主控台（map-server 視窗），不會顯示在其他地方。
 
-    // Exibe "NAME clicou em mim!" na janela do servidor de mapas.
+    // 在 map-server 視窗中顯示「NAME 點擊了我！」。
     errormes strcharinfo(0) + "clicou em mim!";
 
 ---------------------------------------
 
 *logmes "<mensagem>";
 
-Este comando irá escrever a mensagem dada no arquivo de log NPC do servidor de mapas, como
-especificado em 'conf/log_athena.conf'. Na versão TXT do servidor, o log
-o arquivo é 'log/npclog.log' por padrão. Na versão SQL, se o log SQL for
-habilitado, a mensagem irá para a tabela 'npclog', caso contrário, irá para a
-mesmo arquivo de log.
+此指令會將指定訊息寫入 map-server 的 NPC 記錄檔，記錄位置由 'conf/log_athena.conf' 設定。
+在 TXT 版本中，預設記錄檔為 'log/npclog.log'。
+在 SQL 版本中，若啟用 SQL 記錄，訊息會寫入 'npclog' 資料表；否則會寫入相同的記錄檔。
 
-Se os logs não estiverem habilitados, nada acontecerá.
+若未啟用記錄功能，則不會執行任何動作。
 
 ---------------------------------------
 
 *globalmes "<mensagem>"{,"<nome do NPC>"};
 
-Este comando enviará uma mensagem para a janela de bate-papo de todos os usuários conectados no momento
-personagens.
+此指令會將訊息傳送至所有目前在線角色的聊天視窗。
 
-Se o nome do NPC for especificado, a mensagem será enviada como se o remetente fosse
-o NPC com o dito nome.
-O nome de exibição do NPC não será acrescentado na frente da mensagem.
+若有指定 NPC 名稱，訊息就會以該 NPC 的身分發送。
+訊息前方不會加上 NPC 的顯示名稱。
 
 ---------------------------------------
 
 *rand(<número>{,<número>});
 
-Esta função retorna um número ...
-(se você especificar um) ... posicionado aleatoriamente entre 0 e o número que você especificar -1.
-(se você especificar dois) ... posicionados aleatoriamente entre os dois números que você especificar.
+此函式會回傳一個隨機數值：
+（只指定一個參數時）回傳介於 0 至指定數值減 1 之間的隨機整數。
+（指定兩個參數時）回傳介於兩個指定數值之間的隨機整數。
 
-rand(10) resultaria em 0,1,2,3,4,5,6,7,8 ou 9
-rand(0,9) resultaria em 0,1,2,3,4,5,6,7,8 ou 9
-rand(2,5) resultaria em 2,3,4 ou 5
+rand(10) 會回傳 0、1、2、3、4、5、6、7、8 或 9。
+rand(0,9) 會回傳 0、1、2、3、4、5、6、7、8 或 9。
+rand(2,5) 會回傳 2、3、4 或 5。
 
 ---------------------------------------
 
