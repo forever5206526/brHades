@@ -1663,176 +1663,174 @@ S_DunWarp:
 
 ---------------------------------------
 
-*getarg(<índice>{,<valor_padrão>})
+*getarg(<索引>{,<預設值>})
 
-Esta função é usada quando você usa os comandos 'callsub' ou 'callfunc'. No
-chamada você pode especificar variáveis ​​que farão essa chamada diferente de outra
-um. Esta função retornará um argumento que a função ou sub-rotina foi
-chamado com, e é a maneira normal de obtê-los.
-Essa é outra coisa que pode fazer com que você use o mesmo código mais de uma vez.
+當使用 'callsub' 或 'callfunc' 時，可透過此函式取得呼叫時傳入的參數。
+呼叫函式時可以指定多個參數，讓同一段程式碼依照不同資料執行不同操作。
+此函式會回傳指定索引位置的參數，是取得函式參數的標準方式。
 
-A numeração dos argumentos começa com 0, ou seja, o primeiro argumento que você deu é o número 0.
-Se nenhum argumento desse tipo for fornecido, um zero será retornado.
+參數索引從 0 開始，也就是第一個傳入的參數索引為 0。
+若未提供指定索引的參數，預設會回傳 0。
 
-	lugar,50,50,6%TAB%script%TAB%Mulher1%TAB%115,{
-		mes "[Mulher]";
-		mes "Vamos ver se você ganha...";
+	prontera,50,50,6%TAB%script%TAB%女性1%TAB%115,{
+		mes "[女性]";
+		mes "來看看你能不能獲勝……";
 		callfunc "funcNPC",2;
-		mes "Muito bem, você venceu!";
+		mes "做得好，你贏了！";
 		close;
 	}
 
-	lugar,52,50,6%TAB%script%TAB%Mulher2%TAB%115,{
-		mes "[Mulher]";
-		mes "Vamos ver se você ganha...";
+	prontera,52,50,6%TAB%script%TAB%女性2%TAB%115,{
+		mes "[女性]";
+		mes "來看看你能不能獲勝……";
 		callfunc "funcNPC",5;
-		mes "Muito bem, você venceu!";
+		mes "做得好，你贏了！";
 		close;
 	}
 
-	função%TAB%script%TAB%funcNPC%TAB%{
-		.@win = rand(getarg(0));
-		if (.@win == 0) retornar;
-		mes "Desculpe, você perdeu.";
-		close;
-	|
+function%TAB%script%TAB%funcNPC%TAB%{
+	.@win = rand(getarg(0));
+	if (.@win == 0)
+		return;
+	mes "很可惜，你輸了。";
+	close;
+}
 
-O objeto NPC "woman1" chama o funcNPC. O argumento que ele fornece nesta chamada é
-declarado como 2, então quando o número aleatório é gerado pela função 'rand', ele
-só pode ser 0 ou 1. Enquanto "woman2" fornece 5 como o número do argumento 0 quando
-chamando a função, então o número aleatório pode ser 0, 1, 2, 3 ou 4, isso faz
-"woman2" tem menos probabilidade de dizer que o jogador venceu.
+NPC 物件「女性1」呼叫 funcNPC 時傳入 2，
+因此 rand 只會產生 0 或 1。
+「女性2」則將 5 作為索引 0 的參數傳入，
+因此 rand 可能產生 0、1、2、3 或 4，
+所以「女性2」讓玩家獲勝的機率較低。
 
-Você pode passar vários argumentos em uma chamada de função:
+函式呼叫時可以傳入多個參數：
 
 	callfunc "funcNPC",5,4,3;
 
-getarg(0) seria 5, getarg(1) seria 4 e getarg(2) seria 3.
+getarg(0) 會取得 5，getarg(1) 會取得 4，getarg(2) 會取得 3。
 
-'getarg' tem um argumento opcional desde o tronco r10773 e o estável r10958.
-Se o argumento de destino existir, ele será retornado.
-Caso contrário, se <default_value> estiver presente, ele será retornado,
-caso contrário, o script termina imediatamente.
+自 trunk r10773 及 stable r10958 起，'getarg' 支援選用的預設值參數。
+若指定索引的參數存在，便會回傳該參數；
+否則若有提供 <預設值>，便會回傳預設值；
+若兩者都沒有，腳本會立即結束。
 
-No exemplo anterior, getarg(2,-1) seria 3 e getarg(3,-1) seria -1.
+在前述範例中，getarg(2,-1) 會回傳 3，
+而 getarg(3,-1) 會回傳 -1。
 
 ---------------------------------------
 
-*obtercontagem()
+*getargcount()
 
-Esta função é usada quando você usa os comandos 'callsub' ou 'callfunc'. No
-chamada você pode especificar argumentos. Esta função retornará o número de argumentos
-oferecido.
+當使用 'callsub' 或 'callfunc' 呼叫函式時，可以傳入多個參數。
+此函式會回傳此次呼叫實際提供的參數數量。
 
-Exemplo:
+範例：
 	callfunc "funcNPC",5,4,3;
 	...
-	função%TAB%script%TAB%funcNPC%TAB%{
+	function%TAB%script%TAB%funcNPC%TAB%{
 		.@count = getargcount(); // 3
 		...
 	}
 
 ---------------------------------------
 
-*retornar {<valor>};
+*return {<值>};
 
-Este comando faz com que a execução do script saia da função chamada anteriormente
-com callfunc ou script com callsub e retornar ao local onde a chamada foi feita
-originado de. Opcionalmente, um valor de retorno pode ser fornecido, quando a chamada foi
-feito usando a função form.
+此指令會結束目前透過 callfunc 或 callsub 呼叫的函式／子程序，
+並返回原本發出呼叫的位置。
+若以函式形式呼叫，也可以選擇提供回傳值。
 
-Usar este comando fora de funções ou scripts referenciados por callsub irá
-resultar em erro e encerramento do script.
+若在函式之外，或在非透過 callsub 呼叫的腳本中使用此指令，
+會產生錯誤並終止腳本。
 
-	callfunc "<sua função>";// quando nada é retornado
-	set <variável>,callfunc("<sua função>");// quando um valor está sendo retornado
+	callfunc "<函式>"; // 不需要回傳值時
+	set <變數>,callfunc("<函式>"); // 需要取得回傳值時
 
 ---------------------------------------
 
-*function <nome da função>;
-*<nome da função>{(<argumento>,...<argumento>)};
-*function <nome da função> {
-<código>
+*function <函式名稱>;
+*<函式名稱>{(<參數>,...<參數>)};
+*function <函式名稱> {
+<程式碼>
 }
 
-Isso funciona como callfunc e é usado para scripts mais limpos e rápidos. A função
-deve ser definido e usado dentro de um script e funciona como um rótulo com argumentos.
-Observe que o nome pode conter apenas caracteres alfanuméricos e sublinhado.
+此語法與 callfunc 類似，可讓腳本更簡潔且執行更有效率。
+函式必須在同一個腳本中定義及使用，運作方式類似帶有參數的標籤。
+函式名稱只能包含英數字元及底線。
 
-Uso:
+使用方式：
 
-    1. Declare a função.
-	função <nome da função>;
-    2. Chame a função em qualquer lugar do script.
-       Ele também pode retornar um valor quando usado com parênteses.
-	<nome da função>;
-    3. Defina a função dentro do script.
-	<nome da função> {<código>}
+1. 宣告函式：
+	function <函式名稱>;
+2. 在腳本中的任意位置呼叫函式。
+   使用括號呼叫時，也可以取得回傳值：
+	<函式名稱>;
+3. 在腳本中定義函式：
+	<函式名稱> {<程式碼>}
 
-Exemplo:
+範例：
 
-prontera,154,189,4 script Item Vendedor 767,{
-	/* Declaração de função */
-	função SF_Selling;
+prontera,154,189,4 script Item Seller 767,{
+	/* 函式宣告 */
+	function SF_Selling;
 
 	if (Zeny > 50) {
-		mes "Bem-vindo!";
-		/* Chamada de função */
-		SF_Vendas;
+		mes "歡迎！";
+		/* 呼叫函式 */
+		SF_Selling;
 	}
-	senão me "Você precisa de 50z, desculpe!";
+	else mes "你需要 50z，抱歉！";
 	close;
 
-	/* Definição de função */
-	função SF_Selling {
-		mes "Você gostaria de comprar um phracon por 50z?";
+	/* 函式定義 */
+	function SF_Selling {
+		mes "你想用 50z 購買一個 phracon 嗎？";
 		next;
-		if (select("Sim","Não, obrigado") == 1) {
+		if (select("是","不用了") == 1) {
 			Zeny -= Zeny;
-			obter item 1010,1;
-			mes "Obrigado!";
+			getitem 1010,1;
+			mes "謝謝！";
 		}
-		retornar;
+		return;
 	}
 }
 
-Exemplo com parâmetros e valor de retorno:
+帶有參數及回傳值的範例：
 
 prontera,150,150,0 script TestNPC 123,{
-	/* Declaração de função */
-	função MyAdd;
+	/* 函式宣告 */
+	function MyAdd;
 
-	mes "Digite dois números.";
+	mes "請輸入兩個數字。";
 	next;
-	entrada .@a;
-	entrada .@b;
-	/* Chamada de função */
+	input .@a;
+	input .@b;
+	/* 呼叫函式 */
 	mes .@a + " + " + .@b + " = " + MyAdd(.@a,.@b);
 	close;
 
-	/* Definição de função */
-	função MyAdd {
-		retornar getarg(0)+getarg(1);
+	/* 函式定義 */
+	function MyAdd {
+		return getarg(0)+getarg(1);
 	}
 }
 
 
 ---------------------------------------
 
-*is_function("<nome da função>")
+*is_function("<函式名稱>")
 
-Este comando verifica se uma função existe.
-Ele retorna 1 se a função for encontrada, ou 0 se não for.
+此函式會檢查指定函式是否存在。
+若找到該函式，回傳 1；否則回傳 0。
 
-Exemplo:
+範例：
 
-	função script tente {
-		faça isso;
+	function%TAB%script%TAB%try%TAB%{
+		dothat;
 	}
 
-	- teste de script -1,{
-		.@try = is_function("tentar"); // 1
-		.@not = is_function("não"); // 0
+	-%TAB%script%TAB%test%TAB%-1,{
+		.@try = is_function("try"); // 1
+		.@not = is_function("not"); // 0
 	}
 
 ---------------------------------------
