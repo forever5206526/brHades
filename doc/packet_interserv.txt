@@ -1620,12 +1620,12 @@
 	len: 9+NAME_LENGTH+NAME_LENGTH
 	parameter:
 		- cmd：封包識別碼 (0x3809)
-		- len : Packet length
-		- nameid : ID of obtained item
-		- source : Source from where the item obtained
-		- type : Obtained type. 0: Box/Package, 1: Monster, 2: NPC
-		- name : Name of player who obtained the item
-		- srcname : Source name as alternative of source
+		- len：封包長度
+		- nameid：取得道具的 ID
+		- source：道具取得來源
+		- type：取得來源類型。0：箱子／禮盒，1：怪物，2：NPC。
+		- name：取得道具的玩家名稱
+		- srcname：來源名稱，可替代來源 ID。
 	desc:
 		- 玩家取得特殊道具時發送廣播。
 
@@ -2230,7 +2230,7 @@
 		- size
 		- account_id
 		- status：1 表示沒有可用資料。
-		- s_pet: Pet data
+		- s_pet：寵物資料
 	desc:
 		- 將封包資料傳送給玩家。
 
@@ -2571,9 +2571,9 @@
 	len: ? (Max=32000)
 	parameter:
 		- cmd：封包識別碼 (0x2b1b)
-		- size: total packet length
-		- size: Alchemist block size
-		- size: Blacksmith block size
+		- size：封包總長度
+		- size：煉金術師區塊大小
+		- size：鐵匠區塊大小
 		-
 		-
 		-
@@ -2876,7 +2876,7 @@
 		- cmd：封包識別碼 (0x2b0e)
 		- aid
 		- name
-		- operation_type: 1:block account, 2:ban account, 3:unblock account, 4:unban account, 5:changesex, 6:VIP, 7:changecharsex
+		- operation_type：1：封鎖帳號，2：停權帳號，3：解除帳號封鎖，4：解除停權，5：變更性別，6：VIP，7：變更角色性別
 		- timediff
 		- val1
 		- val2
