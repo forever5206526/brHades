@@ -1,33 +1,33 @@
-//===== rAthena Documentation ================================
-//= Source Documentation
-//===== By: ==================================================
-//= rAthena Dev Team
-//===== Last Updated: ========================================
+//===== rAthena 文件說明 ================================
+//= 封包通訊文件
+//===== 作者： ==================================================
+//= rAthena 開發團隊
+//===== 最後更新： ========================================
 //= 20180924
-//===== Description: =========================================
-//= List of all packets used by login-server (A), char-server
-//= (H), and map-server (Z) to communicate with each other.
-//= See packet_client.txt for communication to client (C).
+//===== 說明： =========================================
+//= 列出 login-server（A）、char-server
+//=（H）及 map-server（Z）彼此通訊所使用的所有封包。
+//= 與客戶端（C）通訊的封包請參閱 packet_client.txt。
 //============================================================
 
-This file provides information about rAthena's packets, ordered by number.
-This assumes knowledge of packet notation, which is detailed in
-'doc/packet_struct_notation.txt'.
+本文件依封包編號順序列出 rAthena 的封包資訊。
+閱讀本文件前，應先了解封包表示法；相關說明請參閱
+'doc/packet_struct_notation.txt'。
 
-The format of this file is as follows:
-	1. Notes
-	2. Login-Char Packets
-	3. Char/Inter Packets
-	- 3.1 Inter-Map Packets
-	- 3.2 Char-Map Packets
+本文件依照以下章節編排：
+	1. 注意事項
+	2. Login-Char 封包
+	3. Char／Inter 封包
+	- 3.1 Inter-Map 封包
+	- 3.2 Char-Map 封包
 
 ============
-| 1. Notes |
+| 1. 注意事項 |
 ============
-Currently the max packet size is 0xFFFF (see 'WFIFOSET()' in 'src/common/socket.cpp').
+目前封包最大長度為 0xFFFF（請參閱 'src/common/socket.cpp' 中的 'WFIFOSET()'）。
 
 =========================
-| 2. Login-Char Packets |
+| 2. Login-Char 封包 |
 =========================
 0x2712:
 	Type: HA
@@ -35,15 +35,15 @@ Currently the max packet size is 0xFFFF (see 'WFIFOSET()' in 'src/common/socket.
 	index: 0,2,6,10,14,15,19
 	len: 23
 	parameter:
-		- cmd : packet identification (0x2712)
-		- aid : account identification
-		- login_id1: unknown @FIXME
-		- login_id2: unknown @FIXME
-		- sex: the sex of the account
-		- ip: the ip of the connection (obsolete)
-		- request_id: unknown @FIXME
+		- cmd：封包識別碼 (0x2712)
+		- aid : 帳號識別碼
+		- login_id1: 未知 @FIXME
+		- login_id2: 未知 @FIXME
+		- sex: 帳號性別
+		- ip: 連線 IP 位址（已廢棄）
+		- request_id: 未知 @FIXME
 	desc:
-		- Request from char-server to authenticate an account.
+		- char-server 要求驗證帳號。
 
 0x2713:
 	Type: AH
@@ -51,16 +51,16 @@ Currently the max packet size is 0xFFFF (see 'WFIFOSET()' in 'src/common/socket.
 	index: 0,2,6,10,14,15,16,20
 	len: 21
 	parameter:
-		- cmd : packet identification (0x2713)
-		- aid : account identification
-		- login_id1: unknown @FIXME
-		- login_id2: unknown @FIXME
-		- sex: the sex of the account
-		- ok : 1=auth failed, 1=ok
-		- request_id: unknown @FIXME
-		- clienttype: unknown @FIXME
+		- cmd：封包識別碼 (0x2713)
+		- aid : 帳號識別碼
+		- login_id1: 未知 @FIXME
+		- login_id2: 未知 @FIXME
+		- sex: 帳號性別
+		- ok : 1=驗證失敗，1=成功
+		- request_id: 未知 @FIXME
+		- clienttype: 未知 @FIXME
 	desc:
-		- Acknowledge the authentication request from char-server
+		- 回覆 char-server 的帳號驗證請求。
 
 0x2714:
 	Type: HA
@@ -68,10 +68,10 @@ Currently the max packet size is 0xFFFF (see 'WFIFOSET()' in 'src/common/socket.
 	index: 0,2
 	len: 6
 	parameter:
-		- cmd : packet identification (0x2714)
-		- user_count: number of user present on the char-server
+		- cmd：封包識別碼 (0x2714)
+		- user_count: char-server 目前的使用者人數
 	desc:
-		- Retrieve the number of user present on a char-server
+		- 取得 char-server 目前的使用者人數。
 
 0x2715:
 	free
@@ -82,10 +82,10 @@ Currently the max packet size is 0xFFFF (see 'WFIFOSET()' in 'src/common/socket.
 	index: 0,2
 	len: 6
 	parameter:
-		- cmd : packet identification (0x2716)
-		- aid: account identification
+		- cmd：封包識別碼 (0x2716)
+		- aid: 帳號識別碼
 	desc:
-		- Request the account information of aid (see 0x2717)
+		- 要求取得 aid 的帳號資訊（參閱 0x2717）。
 
 0x2717
 	Type: AH
@@ -93,20 +93,20 @@ Currently the max packet size is 0xFFFF (see 'WFIFOSET()' in 'src/common/socket.
 	index: 0,2,6,46,50,51,52,63,68,72,73,74
 	len: 75
 	parameter:
-		- cmd: packet identification (0x2717)
-		- aid: account identification
-		- email: email of aid
-		- expiration_time: unknow @FIXME
-		- group_id: the group the aid belong too
-		- char_slots: number of slot available the account have (will be displayed on client)
-		- birthdate: birthdate of aid
-		- pincode: current pincode of aid
-		- pincode_change: new pincode of aid
-		- isvip: if this aid is currently vip or not
-		- char_vip: number of charslot that are vip (could only do creation on if you are vip)
-		- MAX_CHAR_BILLING: number of charslort that are for billing
+		- cmd：封包識別碼 (0x2717)
+		- aid: 帳號識別碼
+		- email: aid 的電子郵件地址
+		- expiration_time: 未知 @FIXME
+		- group_id: aid 所屬的群組
+		- char_slots: 帳號可用的角色欄位數量（會顯示於客戶端）
+		- birthdate: aid 的出生日期
+		- pincode: aid 目前的 PIN 碼
+		- pincode_change: aid 新的 PIN 碼
+		- isvip: 此 aid 目前是否為 VIP
+		- char_vip: VIP 專用角色欄位數量（僅 VIP 可建立角色）
+		- MAX_CHAR_BILLING: 計費用途的角色欄位數量
 	desc:
-		- Request account data
+		- 要求取得帳號資料。
 
 0x2718
 	Type: AH
@@ -114,9 +114,9 @@ Currently the max packet size is 0xFFFF (see 'WFIFOSET()' in 'src/common/socket.
 	index: 0
 	len: 2
 	parameter:
-		- cmd : packet identification (0x2718)
+		- cmd：封包識別碼 (0x2718)
 	desc:
-		- Keep alive packet, (confirm we are still connected)
+		- 連線保活封包（確認連線仍然有效）。
 
 0x2719:
 	Type: HA
@@ -124,9 +124,9 @@ Currently the max packet size is 0xFFFF (see 'WFIFOSET()' in 'src/common/socket.
 	index: 0,2
 	len: 2
 	parameter:
-		- cmd : packet identification (0x2719)
+		- cmd：封包識別碼 (0x2719)
 	desc:
-		- Ping request from char-server
+		- 來自 char-server 的 Ping 請求。
 
 0x2720:
 	Type: HA
@@ -134,7 +134,7 @@ Currently the max packet size is 0xFFFF (see 'WFIFOSET()' in 'src/common/socket.
 	index: 0,2,6,10,14
 	len: 18
 	parameter:
-		- cmd : packet identification (0x2720)
+		- cmd：封包識別碼 (0x2720)
 		- map_fd :
 		- u_fd :
 		- u_aid :
@@ -148,7 +148,7 @@ Currently the max packet size is 0xFFFF (see 'WFIFOSET()' in 'src/common/socket.
 	index: 0,2,6,10,18,19,52,92,108,132,136,140,144,122+NAME_LENGTH
 	len: 122 + NAME_LENGTH
 	parameter:
-		- cmd : packet identification (0x2721)
+		- cmd：封包識別碼 (0x2721)
 		- map_fd
 		- u_fd
 		- u_aid
@@ -172,12 +172,12 @@ Currently the max packet size is 0xFFFF (see 'WFIFOSET()' in 'src/common/socket.
 	index: 0,2,6,46
 	len: 86
 	parameter:
-		- cmd : packet identification (0x2722)
-		- aid: account identification
-		- actual_email: current email address
-		- new_email: new email address
+		- cmd：封包識別碼 (0x2722)
+		- aid: 帳號識別碼
+		- actual_email: 目前的電子郵件地址
+		- new_email: 新的電子郵件地址
 	desc:
-		- Map-server sends information to change an email of an account via char-server
+		- map-server 透過 char-server 傳送變更帳號電子郵件的資訊。
 
 0x2723:
 	Type: AH
@@ -185,14 +185,14 @@ Currently the max packet size is 0xFFFF (see 'WFIFOSET()' in 'src/common/socket.
 	index: 0,2,6
 	len: 7
 	parameter:
-		- cmd : packet identification (0x2723)
-		- aid: account identification
-		- sex: sex of account
+		- cmd：封包識別碼 (0x2723)
+		- aid: 帳號識別碼
+		- sex: 帳號性別
 			0 = SEX_FEMALE
 			1= SEX_MALE
 			2=SEX_SERVER
 	desc:
-		- Acknowledge sex update
+		- 確認性別更新。
 
 0x2724:
 	Type: HA
@@ -200,13 +200,13 @@ Currently the max packet size is 0xFFFF (see 'WFIFOSET()' in 'src/common/socket.
 	index: 0,2,6
 	len: 10
 	parameter:
-		- cmd : packet identification (0x2724)
-		- t_aid: account identification of target
-		- state: state of account
-			- 0 : unblock
-			- 5 : block (Connection refused)
+		- cmd：封包識別碼 (0x2724)
+		- t_aid: 目標帳號識別碼
+		- state: 帳號狀態
+			- 0：解除封鎖。
+			- 5：封鎖（拒絕連線）。
 	desc:
-		- Receiving an account state update request from a map-server (relayed via char-server)
+		- 接收 map-server 傳來的帳號狀態更新請求（經由 char-server 轉送）。
 
 0x2725:
 	Type: HA
@@ -214,11 +214,11 @@ Currently the max packet size is 0xFFFF (see 'WFIFOSET()' in 'src/common/socket.
 	index: 0,2,6
 	len: 10
 	parameter:
-		- cmd : packet identification (0x2725)
-		- t_aid: account identification of target
-		- timediff: tick to add or remove to a timestamp
+		- cmd：封包識別碼 (0x2725)
+		- t_aid: 目標帳號識別碼
+		- timediff: 要加到時間戳記或從時間戳記扣除的 tick 數
 	desc:
-		- Receiving of map-server via char-server a ban request (alter the ban time)
+		- 接收 map-server 經由 char-server 轉送的封鎖請求（變更封鎖時間）。
 
 0x2726:
 	Type: AH
@@ -226,7 +226,7 @@ Currently the max packet size is 0xFFFF (see 'WFIFOSET()' in 'src/common/socket.
 	index: 0,2,4,8,12,13,14,16,...
 	len: variable
 	parameter:
-		- cmd : packet identification (0x2726)
+		- cmd：封包識別碼 (0x2726)
 		- ?
 		- aid
 		- cid
@@ -238,7 +238,7 @@ Currently the max packet size is 0xFFFF (see 'WFIFOSET()' in 'src/common/socket.
 		- val
 		- valLength
 	desc:
-		- Send global account registry
+		- 傳送全域帳號註冊資料。
 
 0x2727:
 	Type: HA
@@ -246,10 +246,10 @@ Currently the max packet size is 0xFFFF (see 'WFIFOSET()' in 'src/common/socket.
 	index: 0,2
 	len: 6
 	parameter:
-		- cmd : packet identification (0x2727)
-		- aid: account identification
+		- cmd：封包識別碼 (0x2727)
+		- aid: 帳號識別碼
 	desc:
-		- Receive a request to change sex (sex is reversed)
+		- 接收變更性別的請求（性別會反轉）。
 
 0x2728:
 	Type: HA
@@ -257,17 +257,17 @@ Currently the max packet size is 0xFFFF (see 'WFIFOSET()' in 'src/common/socket.
 	index: 0,2,4,8,13
 	len: variable (reg size+4)
 	parameter:
-		- cmd : packet identification (0x2728)
-		- len:  pakcet size
-		- aid: account identification
-		- cid : char identification
+		- cmd：封包識別碼 (0x2728)
+		- len: 封包長度
+		- aid: 帳號識別碼
+		- cid : 角色識別碼
 		- keyLength
 		- key
 		- index
 		- type
 		- value
 	desc:
-		- Receive a request to fetch account_reg2 from a char-server, see packet 0x3004 (mapif_parse_Registry)
+		- 接收從 char-server 取得 account_reg2 的請求，參閱封包 0x3004（mapif_parse_Registry）。
 
 
 0x2729:
@@ -276,19 +276,19 @@ Currently the max packet size is 0xFFFF (see 'WFIFOSET()' in 'src/common/socket.
 	index: 0,2,4,8,12,13
 	len: variable (reg2 size+13)
 	parameter:
-		- cmd : packet identification (0x2729)
-		- len:  pakcet size
-		- aid: account identification
-		- cid : char identification
+		- cmd：封包識別碼 (0x2729)
+		- len: 封包長度
+		- aid: 帳號識別碼
+		- cid : 角色識別碼
 		-type:
 		-type:
 			1: account2 registry (only one used atm)
 			2: account registry
 			3: char registry
-		- str : name of variable in registry
-		- value : value of varaible in registry
+		- str : 註冊資料中的變數名稱
+		- value : 註冊資料中的變數值
 	desc:
-		- Receive account_reg2 registry, forward to map-server.
+		- 接收 account_reg2 註冊資料並轉送至 map-server。
 
 0x272a:
 	Type: HA
@@ -296,10 +296,10 @@ Currently the max packet size is 0xFFFF (see 'WFIFOSET()' in 'src/common/socket.
 	index: 0,2
 	len: 6
 	parameter:
-		- cmd : packet identification (0x272a)
-		- t_aid: account identification
+		- cmd：封包識別碼 (0x272a)
+		- t_aid: 帳號識別碼
 	desc:
-		- request unban account
+		- 要求解除帳號封鎖。
 
 
 0x272b:
@@ -308,10 +308,10 @@ Currently the max packet size is 0xFFFF (see 'WFIFOSET()' in 'src/common/socket.
 	index: 0,2
 	len: 6
 	parameter:
-		- cmd : packet identification (0x272b)
-		- t_aid: account identification
+		- cmd：封包識別碼 (0x272b)
+		- t_aid: 帳號識別碼
 	desc:
-		- Add aid to list of online user on login-server (setacconline).
+		- 將 aid 加入 login-server 的線上使用者清單（setacconline）。
 
 0x272c:
 	Type: HA
@@ -319,10 +319,10 @@ Currently the max packet size is 0xFFFF (see 'WFIFOSET()' in 'src/common/socket.
 	index: 0,2
 	len: 6
 	parameter:
-		- cmd : packet identification (0x272c)
-		- t_aid: account identification
+		- cmd：封包識別碼 (0x272c)
+		- t_aid: 帳號識別碼
 	desc:
-		- Remove aid to the list of online user (setaccoffline).
+		- 將 aid 從線上使用者清單移除（setaccoffline）。
 
 0x272d:
 	Type: HA
@@ -330,12 +330,12 @@ Currently the max packet size is 0xFFFF (see 'WFIFOSET()' in 'src/common/socket.
 	index: 0,2,4,8
 	len: 8+users*4
 	parameter:
-		- cmd : packet identification (0x272d)
-		- len : size of packet
+		- cmd：封包識別碼 (0x272d)
+		- len : 封包長度
 		- users: number of users connected to char-server
-		- aid: account identification
+		- aid: 帳號識別碼
 	desc:
-		- receive account list from char-server
+		- 接收 char-server 傳來的帳號清單。
 
 0x272e:
 	Type: HA
@@ -343,11 +343,11 @@ Currently the max packet size is 0xFFFF (see 'WFIFOSET()' in 'src/common/socket.
 	index: 0,2,4,6
 	len: 10
 	parameter:
-		- cmd : packet identification (0x272e)
-		- aid: account identification
-		- cid: char identification
+		- cmd：封包識別碼 (0x272e)
+		- aid: 帳號識別碼
+		- cid: 角色識別碼
 	desc:
-		- request accreg2 to login
+		- 向 login-server 請求 accreg2。
 
 0x272f:
 0x2730:
@@ -359,12 +359,12 @@ Currently the max packet size is 0xFFFF (see 'WFIFOSET()' in 'src/common/socket.
 	index: 0,2,6,7
 	len: 11
 	parameter:
-		- cmd : packet identification (0x2731)
-		- aid: account identification
-		- state: 0=change of status, 1=ban
-		- status|date: status or final date of a banishment
+		- cmd：封包識別碼 (0x2731)
+		- aid: 帳號識別碼
+		- state: 0=變更狀態，1=封鎖
+		- status|date: 狀態或封鎖結束日期
 	desc:
-		- Notify char-server of a state change or ban (accbannotification).
+		- 通知 char-server 帳號狀態變更或封鎖資訊（accbannotification）。
 
 0x2732:
 0x2733:
@@ -376,10 +376,10 @@ Currently the max packet size is 0xFFFF (see 'WFIFOSET()' in 'src/common/socket.
 	index: 0,2,
 	len: 6
 	parameter:
-		- cmd : packet identification (0x2734)
-		- aid: account identification
+		- cmd：封包識別碼 (0x2734)
+		- aid: 帳號識別碼
 	desc:
-		- Account is already marked as online. (Login-server request to kick a character out).
+		- 帳號已標記為在線上。（login-server 要求將角色踢除。）
 
 0x2735:
 	Type: AH
@@ -387,10 +387,10 @@ Currently the max packet size is 0xFFFF (see 'WFIFOSET()' in 'src/common/socket.
 	index: 0
 	len: 2
 	parameter:
-		- cmd : packet identification (0x2735)
+		- cmd：封包識別碼 (0x2735)
 	desc:
-		- IP address update signal from login-server.
-		- Send back the IP of char-server to login-server if IP was changed.
+		- 來自 login-server 的 IP 位址更新通知。
+		- 若 IP 已變更，則將 char-server 的 IP 回傳給 login-server。
 
 0x2736:
 	Type: HA
@@ -398,10 +398,10 @@ Currently the max packet size is 0xFFFF (see 'WFIFOSET()' in 'src/common/socket.
 	index: 0,2
 	len: 6
 	parameter:
-		- cmd : packet identification (0x2736)
-		-  ip: ip of char-server
+		- cmd：封包識別碼 (0x2736)
+		-  ip: char-server 的 IP 位址
 	desc:
-		- IP update for char-server
+		- 更新 char-server 的 IP。
 
 0x2737:
 	Type: HA
@@ -409,9 +409,9 @@ Currently the max packet size is 0xFFFF (see 'WFIFOSET()' in 'src/common/socket.
 	index: 0
 	len: 2
 	parameter:
-		- cmd : packet identification (0x2737)
+		- cmd：封包識別碼 (0x2737)
 	desc:
-		- Request to set all account as offline from char-server
+		- 要求將 char-server 上的所有帳號設為離線。
 
 0x2738:
 	Type: HA
@@ -419,11 +419,11 @@ Currently the max packet size is 0xFFFF (see 'WFIFOSET()' in 'src/common/socket.
 	index: 0,2,6
 	len: variable: 11+PINCODE_LENGTH+1
 	parameter:
-		- cmd : packet identification (0x2738)
-		- aid : account identification
-		- pincode : new pincode code
+		- cmd：封包識別碼 (0x2738)
+		- aid : 帳號識別碼
+		- pincode : 新的 PIN 碼
 	desc:
-		- Change PIN Code of an account
+		- 變更帳號 PIN 碼。
 
 0x2739:
 	Type: HA
@@ -431,10 +431,10 @@ Currently the max packet size is 0xFFFF (see 'WFIFOSET()' in 'src/common/socket.
 	index: 0,2
 	len: 6
 	parameter:
-		- cmd : packet identification (0x2739)
-		- aid : account identification
+		- cmd：封包識別碼 (0x2739)
+		- aid : 帳號識別碼
 	desc:
-		- Login-server notifies char-server for too many wrong PIN code entered. (fail auth)
+		- login-server 通知 char-server：PIN 碼錯誤輸入次數過多（驗證失敗）。
 
 0x273a
 0x273b
@@ -454,13 +454,13 @@ Currently the max packet size is 0xFFFF (see 'WFIFOSET()' in 'src/common/socket.
 	index: 0,2,6,7,11
 	len: 15
 	parameter:
-		- cmd : packet identification (0x2742)
-		- aid: account identification
-		- flag: 0x1 ack vip data to char-server, 0x2 add duration, 0x8 First request on player login
-		- timediff: tick to add to viptime
-		- mapfd: map-server link to ack if type&1
+		- cmd：封包識別碼 (0x2742)
+		- aid: 帳號識別碼
+		- flag: 0x1：確認 VIP 資料並回覆 char-server；0x2：增加有效時間；0x8：玩家登入時的首次請求
+		- timediff: 要增加至 viptime 的 tick 數
+		- mapfd: map-server 連線識別，用於 type&1 時回覆
 	desc:
-		- Received a VIP data request from char
+		- 收到 char-server 傳來的 VIP 資料請求。
 
 0x2743:
 	Type: AH
@@ -468,17 +468,17 @@ Currently the max packet size is 0xFFFF (see 'WFIFOSET()' in 'src/common/socket.
 	index: 0,2,6,10,11,15
 	len: 19
 	parameter:
-		- cmd : packet identification (0x2743)
-		- aid: account identification
-		- vip_time: timestamp of vip_time if he is vip
-		- flag: 0x1: isvip, is this account in vip mode atm, 0x2: isgm, 0x4: show rates on player
-		- groupid: group id of account
-		- mapfd: map-server link to ack
+		- cmd：封包識別碼 (0x2743)
+		- aid: 帳號識別碼
+		- vip_time: 若帳號為 VIP，則為 vip_time 的時間戳記
+		- flag: 0x1：isvip，帳號目前是否為 VIP；0x2：isgm；0x4：向玩家顯示倍率
+		- groupid: 帳號群組 ID
+		- mapfd: map-server 連線識別，用於回覆
 	desc:
-		- Transmit vip specific data to char-server (will be transfered to map-server)
+		- 傳送 VIP 專屬資料至 char-server（之後會轉送至 map-server）。
 
 =========================
-| 3.1 Inter-Map Packets |
+| 3.1 Inter-Map 封包 |
 =========================
 
 0x3000
@@ -487,8 +487,8 @@ Currently the max packet size is 0xFFFF (see 'WFIFOSET()' in 'src/common/socket.
 	index: 0,2,4,8,10,12,14,16
 	len: 16+msglen
 	parameter:
-		- cmd : packet identification (0x3000)
-		- len : packet size
+		- cmd：封包識別碼 (0x3000)
+		- len : 封包長度
 		- fontColor: (standard broadcast color=0xFF000000)
 		- fontType:
 		- fontSize:
@@ -505,8 +505,8 @@ Currently the max packet size is 0xFFFF (see 'WFIFOSET()' in 'src/common/socket.
 	index: 0,2,4,4+NAME_LENGTH,4+2*NAME_LENGTH
 	len: 52+mes_len
 	parameter:
-		- cmd : packet identification (0x3001)
-		- len: packet size
+		- cmd：封包識別碼 (0x3001)
+		- len: 封包長度
 		- name : sender name of msg
 		- nick : receiver name of msg
 		- mes : message to send
@@ -519,7 +519,7 @@ Currently the max packet size is 0xFFFF (see 'WFIFOSET()' in 'src/common/socket.
 	index: 0,2,6
 	len: 7
 	parameter:
-		- cmd : packet identification (0x3002)
+		- cmd：封包識別碼 (0x3002)
 		- id: whisper id, identifier to match current whisper session that store in inter.cpp::wis_db
 		- flag: 0=success, 1=target not found, 2=ignored by target
 	desc:
@@ -531,7 +531,7 @@ Currently the max packet size is 0xFFFF (see 'WFIFOSET()' in 'src/common/socket.
 	index: 0,2,4,4+NAME_LENGTH,8+NAME_LENGTH
 	len: variable: mes_len + 8 + NAME_LENGTH
 	parameter:
-		- cmd : packet identification (0x3003)
+		- cmd：封包識別碼 (0x3003)
 		- packet_len: mes_len + 8 + NAME_LENGTH
 		- wisp_name
 		- permission
@@ -545,9 +545,9 @@ Currently the max packet size is 0xFFFF (see 'WFIFOSET()' in 'src/common/socket.
 	index: 0,4,8,12,13
 	len:  variable : 13+regnum*(len variable name+len value) (max=288 * MAX_REG_NUM+13)
 	parameter:
-		- cmd : packet identification (0x3004)
-		- aid: account identification
-		- cid: char identification
+		- cmd：封包識別碼 (0x3004)
+		- aid: 帳號識別碼
+		- cid: 角色識別碼
 		-type:
 			1: account2 registry
 			2: account registry
@@ -563,7 +563,7 @@ Currently the max packet size is 0xFFFF (see 'WFIFOSET()' in 'src/common/socket.
 	index: 0,2,6,10,11,12
 	len: 13
 	parameter:
-		- cmd : packet identification (0x3005)
+		- cmd：封包識別碼 (0x3005)
 		- aid:
 		- cid:
 		-acc_reg2 : request  account registry (permanent variable of account, save on login-server)
@@ -578,7 +578,7 @@ Currently the max packet size is 0xFFFF (see 'WFIFOSET()' in 'src/common/socket.
 	index: 0,2,6,10,11
 	len: 12+NAME_LENGTH
 	parameter:
-		- cmd : packet identification (0x3006)
+		- cmd：封包識別碼 (0x3006)
 		- aid
 		- cid
 		- type
@@ -591,7 +591,7 @@ Currently the max packet size is 0xFFFF (see 'WFIFOSET()' in 'src/common/socket.
 	index: 0,2,6,10,14,15
 	len: 15+NAME_LENGTH
 	parameter:
-		- cmd : packet identification (0x3007)
+		- cmd：封包識別碼 (0x3007)
 		- u_fd
 		- aid
 		- group_lv
@@ -606,7 +606,7 @@ Currently the max packet size is 0xFFFF (see 'WFIFOSET()' in 'src/common/socket.
 	index: 0,2,6,4,8,9,24
 	len: 9+NAME_LENGTH+NAME_LENGTH
 	parameter:
-		- cmd : packet identification (0x3009)
+		- cmd：封包識別碼 (0x3009)
 		- len : Packet length
 		- nameid : ID of obtained item
 		- source : Source from where the item obtained
@@ -622,7 +622,7 @@ Currently the max packet size is 0xFFFF (see 'WFIFOSET()' in 'src/common/socket.
 	index 0,2,6
 	len: 10
 	parameter:
-		- cmd : packet identification (0x3018)
+		- cmd：封包識別碼 (0x3018)
 		- aid
 		- gid
 	desc:
@@ -634,7 +634,7 @@ Currently the max packet size is 0xFFFF (see 'WFIFOSET()' in 'src/common/socket.
 	index: 0,2,4,8,12
 	len: 12+guild_storage
 	parameter:
-		- cmd : packet identification (0x3019)
+		- cmd：封包識別碼 (0x3019)
 		- guild_storage
 		- aid
 		- gid
@@ -647,7 +647,7 @@ Currently the max packet size is 0xFFFF (see 'WFIFOSET()' in 'src/common/socket.
 	index: 0,2,4,28,29,30
 	len: variable: 28+party_member (max=64)
 	parameter:
-		- cmd : packet identification (0x3020)
+		- cmd：封包識別碼 (0x3020)
 		- party_member
 		- name
 		- item
@@ -662,7 +662,7 @@ Currently the max packet size is 0xFFFF (see 'WFIFOSET()' in 'src/common/socket.
 	index: 0,2,6
 	len: 10
 	parameter:
-		- cmd : packet identification (0x3021)
+		- cmd：封包識別碼 (0x3021)
 		- party_id
 		- cid
 	desc:
@@ -674,7 +674,7 @@ Currently the max packet size is 0xFFFF (see 'WFIFOSET()' in 'src/common/socket.
 	index: 0,2,4,8
 	len: variable: 8+party_member (Max=42)
 	parameter:
-		- cmd : packet identification (0x3022)
+		- cmd：封包識別碼 (0x3022)
 		- party_member
 		- party_id
 		- member
@@ -687,7 +687,7 @@ Currently the max packet size is 0xFFFF (see 'WFIFOSET()' in 'src/common/socket.
 	index: 0,2,6,10,12,14
 	len: 14
 	parameter:
-		- cmd : packet identification (0x3023)
+		- cmd：封包識別碼 (0x3023)
 		- party_id
 		- aid
 		- exp
@@ -701,7 +701,7 @@ Currently the max packet size is 0xFFFF (see 'WFIFOSET()' in 'src/common/socket.
 	index: 0,2,6,10,14,48
 	len: 49
 	parameter:
-		- cmd : packet identification (0x3024)
+		- cmd：封包識別碼 (0x3024)
 		- party_id : Party ID
 		- aid : Account ID
 		- cid : Character ID
@@ -716,7 +716,7 @@ Currently the max packet size is 0xFFFF (see 'WFIFOSET()' in 'src/common/socket.
 	index: 0,2,6,10,14,16,17
 	len: 19
 	parameter:
-		- cmd : packet identification (0x3025)
+		- cmd：封包識別碼 (0x3025)
 		- party_id
 		- aid
 		- cid
@@ -732,7 +732,7 @@ Currently the max packet size is 0xFFFF (see 'WFIFOSET()' in 'src/common/socket.
 	index: 0,2
 	len: 6
 	parameter:
-		- cmd : packet identification (0x3026)
+		- cmd：封包識別碼 (0x3026)
 		- party_id
 	desc:
 		- Request breaking party
@@ -743,7 +743,7 @@ Currently the max packet size is 0xFFFF (see 'WFIFOSET()' in 'src/common/socket.
 	index: 0,2,4,8,12
 	len: variable: 12+len
 	parameter:
-		- cmd : packet identification (0x3027)
+		- cmd：封包識別碼 (0x3027)
 		- len
 		- party_id
 		- aid
@@ -757,7 +757,7 @@ Currently the max packet size is 0xFFFF (see 'WFIFOSET()' in 'src/common/socket.
 	index: 0,2,6,10
 	len: 14
 	parameter:
-		- cmd : packet identification (0x3029)
+		- cmd：封包識別碼 (0x3029)
 		- party_id
 		- aid
 		- cid
@@ -770,7 +770,7 @@ Currently the max packet size is 0xFFFF (see 'WFIFOSET()' in 'src/common/socket.
 	index: 0,2
 	len: 6
 	parameter:
-		- cmd : packet identification (0x302a)
+		- cmd：封包識別碼 (0x302a)
 		- share_lvl
 	desc:
 		- Request to update party share level
@@ -781,7 +781,7 @@ Currently the max packet size is 0xFFFF (see 'WFIFOSET()' in 'src/common/socket.
 	index: 0,2,4,8,8+NAME_LENGTH
 	len:
 	parameter:
-		- cmd : packet identification (0x3030)
+		- cmd：封包識別碼 (0x3030)
 		- guild_member
 		- aid
 		- name
@@ -795,7 +795,7 @@ Currently the max packet size is 0xFFFF (see 'WFIFOSET()' in 'src/common/socket.
 	index: 0,2
 	len: 6
 	parameter:
-		- cmd : packet identification (0x3031)
+		- cmd：封包識別碼 (0x3031)
 		- guild_id
 	desc:
 		- Request Guild information
@@ -806,7 +806,7 @@ Currently the max packet size is 0xFFFF (see 'WFIFOSET()' in 'src/common/socket.
 	index: 0,2,4,8
 	len: variable: 8+guild_member
 	parameter:
-		- cmd : packet identification (0x3032)
+		- cmd：封包識別碼 (0x3032)
 	desc:
 		- Request to add member to the guild
 
@@ -816,7 +816,7 @@ Currently the max packet size is 0xFFFF (see 'WFIFOSET()' in 'src/common/socket.
 	index: 0,2,4,8
 	len: variable: 8+len
 	parameter:
-		- cmd : packet identification (0x3033)
+		- cmd：封包識別碼 (0x3033)
 		- len
 		- guild_id
 		- name
@@ -829,7 +829,7 @@ Currently the max packet size is 0xFFFF (see 'WFIFOSET()' in 'src/common/socket.
 	index: 0,2,6,10,14,15
 	len: 55
 	parameter:
-		- cmd : packet identification (0x3034)
+		- cmd：封包識別碼 (0x3034)
 		- guild_id
 		- aid
 		- cid
@@ -844,7 +844,7 @@ Currently the max packet size is 0xFFFF (see 'WFIFOSET()' in 'src/common/socket.
 	index: 0,2,6,10,14,15,17
 	len: 19
 	parameter:
-		- cmd : packet identification (0x3035)
+		- cmd：封包識別碼 (0x3035)
 		- guild_id
 		- aid
 		- cid
@@ -860,7 +860,7 @@ Currently the max packet size is 0xFFFF (see 'WFIFOSET()' in 'src/common/socket.
 	index: 0,2
 	len: 6
 	parameter:
-		- cmd : packet identification (0x3036)
+		- cmd：封包識別碼 (0x3036)
 		- guild_id
 	desc:
 		- Guild disbanded notification
@@ -871,7 +871,7 @@ Currently the max packet size is 0xFFFF (see 'WFIFOSET()' in 'src/common/socket.
 	index: 0,2,4,8,12
 	len: variable: 12+len
 	parameter:
-		- cmd : packet identification (0x3037)
+		- cmd：封包識別碼 (0x3037)
 		- len
 		- guild_id
 		- aid
@@ -885,7 +885,7 @@ Currently the max packet size is 0xFFFF (see 'WFIFOSET()' in 'src/common/socket.
 	index: 0,2,4,8,10
 	len: variable: 10+len
 	parameter:
-		- cmd : packet identification (0x3039)
+		- cmd：封包識別碼 (0x3039)
 		- len
 		- guild_id
 		- type
@@ -899,7 +899,7 @@ Currently the max packet size is 0xFFFF (see 'WFIFOSET()' in 'src/common/socket.
 	index: 0,2,4,8,12,16,18
 	len: variable: 18+len
 	parameter:
-		- cmd : packet identification (0x303a)
+		- cmd：封包識別碼 (0x303a)
 		- len
 		- guild_id
 		- aid
@@ -915,7 +915,7 @@ Currently the max packet size is 0xFFFF (see 'WFIFOSET()' in 'src/common/socket.
 	index: 0,2,4,8,12
 	len: variable: 12+guild_position
 	parameter:
-		- cmd : packet identification (0x303b)
+		- cmd：封包識別碼 (0x303b)
 		- guild_position
 		- guild_id
 		- idx
@@ -929,7 +929,7 @@ Currently the max packet size is 0xFFFF (see 'WFIFOSET()' in 'src/common/socket.
 	index: 0,2,6,10,14
 	len: 18
 	parameter:
-		- cmd : packet identification (0x303c)
+		- cmd：封包識別碼 (0x303c)
 		- guild_id
 		- skill_id
 		- aid
@@ -943,7 +943,7 @@ Currently the max packet size is 0xFFFF (see 'WFIFOSET()' in 'src/common/socket.
 	index: 0,2,6,10,14,18
 	len: 19
 	parameter:
-		- cmd : packet identification (0x303d)
+		- cmd：封包識別碼 (0x303d)
 		- guild_id1
 		- guild_id2
 		- account_id1
@@ -958,7 +958,7 @@ Currently the max packet size is 0xFFFF (see 'WFIFOSET()' in 'src/common/socket.
 	index: 0,2,6,66
 	len: 186
 	parameter:
-		- cmd : packet identification (0x303e)
+		- cmd：封包識別碼 (0x303e)
 		- guild_id
 		- mes1
 		- mes2
@@ -971,7 +971,7 @@ Currently the max packet size is 0xFFFF (see 'WFIFOSET()' in 'src/common/socket.
 	index: 0,2,4,8,12
 	len: variable: 12+len (Max=2012)
 	parameter:
-		- cmd : packet identification (0x303f)
+		- cmd：封包識別碼 (0x303f)
 	desc:
 		- Request to change guild emblem
 
@@ -981,7 +981,7 @@ Currently the max packet size is 0xFFFF (see 'WFIFOSET()' in 'src/common/socket.
 	index: 0,2,4
 	len: variable: 4 + num * 2,147,483,647
 	parameter:
-		- cmd : packet identification (0x3040)
+		- cmd：封包識別碼 (0x3040)
 		- num
 		- castle_ids
 	desc:
@@ -993,7 +993,7 @@ Currently the max packet size is 0xFFFF (see 'WFIFOSET()' in 'src/common/socket.
 	index: 0,2,4,5
 	len: 9
 	parameter:
-		- cmd : packet identification (0x3041)
+		- cmd：封包識別碼 (0x3041)
 		- castle_ids
 		- index
 		- value
@@ -1006,7 +1006,7 @@ Currently the max packet size is 0xFFFF (see 'WFIFOSET()' in 'src/common/socket.
 	index: 0,2,6,7
 	len: 8
 	parameter:
-		- cmd : packet identification (0x3048)
+		- cmd：封包識別碼 (0x3048)
 		- cid
 		- flag
 		- mail_type
@@ -1019,7 +1019,7 @@ Currently the max packet size is 0xFFFF (see 'WFIFOSET()' in 'src/common/socket.
 	index: 0,2
 	len: 6
 	parameter:
-		- cmd : packet identification (0x3049)
+		- cmd：封包識別碼 (0x3049)
 		- mail_id
 	desc:
 		- Mail read
@@ -1030,7 +1030,7 @@ Currently the max packet size is 0xFFFF (see 'WFIFOSET()' in 'src/common/socket.
 	index: 0,2,6,10
 	len: 11
 	parameter:
-		- cmd : packet identification (0x304a)
+		- cmd：封包識別碼 (0x304a)
 		- cid
 		- mail_id
 		- attachment_type
@@ -1043,7 +1043,7 @@ Currently the max packet size is 0xFFFF (see 'WFIFOSET()' in 'src/common/socket.
 	index: 0,2,6
 	len: 10
 	parameter:
-		- cmd : packet identification (0x304b)
+		- cmd：封包識別碼 (0x304b)
 		- cid
 		- mail_id
 	desc:
@@ -1055,7 +1055,7 @@ Currently the max packet size is 0xFFFF (see 'WFIFOSET()' in 'src/common/socket.
 	index: 0,2,6
 	len: 10
 	parameter:
-		- cmd : packet identification (0x304c)
+		- cmd：封包識別碼 (0x304c)
 		- cid
 		- mail_id
 	desc:
@@ -1067,7 +1067,7 @@ Currently the max packet size is 0xFFFF (see 'WFIFOSET()' in 'src/common/socket.
 	index: 0,2,4,8
 	len: variable: 8+mail_message
 	parameter:
-		- cmd : packet identification (0x304d)
+		- cmd：封包識別碼 (0x304d)
 		- len
 		- aid
 		- msg
@@ -1080,7 +1080,7 @@ Currently the max packet size is 0xFFFF (see 'WFIFOSET()' in 'src/common/socket.
 	index: 0,2,6
 	len: 30
 	parameter:
-		- cmd : packet identification (0x304e)
+		- cmd：封包識別碼 (0x304e)
 		- cid
 		- name
 	desc:
@@ -1092,7 +1092,7 @@ Currently the max packet size is 0xFFFF (see 'WFIFOSET()' in 'src/common/socket.
 	index: 0,2,4,8,10,14,16
 	len: variable: 16+NAME_LENGTH
 	parameter:
-		- cmd : packet identification (0x3050)
+		- cmd：封包識別碼 (0x3050)
 		- len
 		- cid
 		- type
@@ -1108,7 +1108,7 @@ Currently the max packet size is 0xFFFF (see 'WFIFOSET()' in 'src/common/socket.
 	index: 0,2,4
 	len: variable: 4+auction_data
 	parameter:
-		- cmd : packet identification (0x3051)
+		- cmd：封包識別碼 (0x3051)
 		- len
 		- auction_data
 	desc:
@@ -1120,7 +1120,7 @@ Currently the max packet size is 0xFFFF (see 'WFIFOSET()' in 'src/common/socket.
 	index: 0,2,6
 	len: 10
 	parameter:
-		- cmd : packet identification (0x3052)
+		- cmd：封包識別碼 (0x3052)
 		- cid
 		- auction_id
 	desc:
@@ -1132,7 +1132,7 @@ Currently the max packet size is 0xFFFF (see 'WFIFOSET()' in 'src/common/socket.
 	index: 0,2,6
 	len: 10
 	parameter:
-		- cmd : packet identification (0x3053)
+		- cmd：封包識別碼 (0x3053)
 		- cid
 		- auction_id
 	desc:
@@ -1144,7 +1144,7 @@ Currently the max packet size is 0xFFFF (see 'WFIFOSET()' in 'src/common/socket.
 	index: 0,2,4,8,12,16
 	len: variable: 16+NAME_LENGTH
 	parameter:
-		- cmd : packet identification (0x3055)
+		- cmd：封包識別碼 (0x3055)
 		- len
 		- cid
 		- auction_id
@@ -1158,7 +1158,7 @@ Currently the max packet size is 0xFFFF (see 'WFIFOSET()' in 'src/common/socket.
 	index: 0,2,6,10
 	len: 12
 	parameter:
-		- cmd : packet identification (0x3056)
+		- cmd：封包識別碼 (0x3056)
 		- cid
 		- aid
 		- guild_id
@@ -1171,7 +1171,7 @@ Currently the max packet size is 0xFFFF (see 'WFIFOSET()' in 'src/common/socket.
 	index: 0,2
 	len: 6
 	parameter:
-		- cmd : packet identification (0x3060)
+		- cmd：封包識別碼 (0x3060)
 		- cid
 	desc:
 		- Requests a character's quest log entries to the inter-server.
@@ -1182,7 +1182,7 @@ Currently the max packet size is 0xFFFF (see 'WFIFOSET()' in 'src/common/socket.
 	index: 0,2,4,8
 	len: variable: 8+num_quests
 	parameter:
-		- cmd : packet identification (0x3061)
+		- cmd：封包識別碼 (0x3061)
 	desc:
 		- Requests to the inter-server to save a character's quest log entries.
 
@@ -1192,7 +1192,7 @@ Currently the max packet size is 0xFFFF (see 'WFIFOSET()' in 'src/common/socket.
 	index: 0,2
 	len: 6
 	parameter:
-		- cmd : packet identification (0x3062)
+		- cmd：封包識別碼 (0x3062)
 		- cid
 	desc:
 		- Requests a character's achievement log entries to the inter-server.
@@ -1203,7 +1203,7 @@ Currently the max packet size is 0xFFFF (see 'WFIFOSET()' in 'src/common/socket.
 	index: 0,2,4,8
 	len: variable: 8+count
 	parameter:
-		- cmd : packet identification (0x3063)
+		- cmd：封包識別碼 (0x3063)
 	desc:
 		- Requests to the inter-server to save a character's achievement log entries.
 
@@ -1213,7 +1213,7 @@ Currently the max packet size is 0xFFFF (see 'WFIFOSET()' in 'src/common/socket.
 	index: 0,2,4
 	len: variable: 4+s_mercenary
 	parameter:
-		- cmd : packet identification (0x3070)
+		- cmd：封包識別碼 (0x3070)
 		- size
 		- merc
 	desc:
@@ -1225,7 +1225,7 @@ Currently the max packet size is 0xFFFF (see 'WFIFOSET()' in 'src/common/socket.
 	index: 0,2,6
 	len: 10
 	parameter:
-		- cmd : packet identification (0x3071)
+		- cmd：封包識別碼 (0x3071)
 		- merc_id
 		- cid
 	desc:
@@ -1237,7 +1237,7 @@ Currently the max packet size is 0xFFFF (see 'WFIFOSET()' in 'src/common/socket.
 	index: 0,2
 	len: 6
 	parameter:
-		- cmd : packet identification (0x3072)
+		- cmd：封包識別碼 (0x3072)
 		- merc_id
 	desc:
 		- Mercenary delete
@@ -1248,7 +1248,7 @@ Currently the max packet size is 0xFFFF (see 'WFIFOSET()' in 'src/common/socket.
 	index: 0,2,4
 	len: variable: 4+s_mercenary
 	parameter:
-		- cmd : packet identification (0x3073)
+		- cmd：封包識別碼 (0x3073)
 		- size
 		- merc
 	desc:
@@ -1260,7 +1260,7 @@ Currently the max packet size is 0xFFFF (see 'WFIFOSET()' in 'src/common/socket.
 	index: 0,2,4
 	len: variable: 4+s_elemental
 	parameter:
-		- cmd : packet identification (0x307c)
+		- cmd：封包識別碼 (0x307c)
 		- size
 		- ele
 	desc:
@@ -1272,7 +1272,7 @@ Currently the max packet size is 0xFFFF (see 'WFIFOSET()' in 'src/common/socket.
 	index: 0,2,6
 	len: 10
 	parameter:
-		- cmd : packet identification (0x307d)
+		- cmd：封包識別碼 (0x307d)
 		- ele_id
 		- cid
 	desc:
@@ -1284,7 +1284,7 @@ Currently the max packet size is 0xFFFF (see 'WFIFOSET()' in 'src/common/socket.
 	index: 0,2
 	len: 6
 	parameter:
-		- cmd : packet identification (0x307e)
+		- cmd：封包識別碼 (0x307e)
 		- ele_id
 	desc:
 		- Elemental delete
@@ -1295,7 +1295,7 @@ Currently the max packet size is 0xFFFF (see 'WFIFOSET()' in 'src/common/socket.
 	index: 0,2,4
 	len: variable: 4+s_elemental
 	parameter:
-		- cmd : packet identification (0x307f)
+		- cmd：封包識別碼 (0x307f)
 		- size
 		- ele
 	desc:
@@ -1307,7 +1307,7 @@ Currently the max packet size is 0xFFFF (see 'WFIFOSET()' in 'src/common/socket.
 	index: 0,2,6,10,12,14,16,18,20,22,23,24
 	len: variable: 24+NAME_LENGTH
 	parameter:
-		- cmd : packet identification (0x3080)
+		- cmd：封包識別碼 (0x3080)
 		- aid
 		- cid
 		- pet_class
@@ -1327,7 +1327,7 @@ Currently the max packet size is 0xFFFF (see 'WFIFOSET()' in 'src/common/socket.
 	index: 0,2,6,10
 	len: 14
 	parameter:
-		- cmd : packet identification (0x3081)
+		- cmd：封包識別碼 (0x3081)
 		- aid
 		- cid
 		- pet_id
@@ -1340,7 +1340,7 @@ Currently the max packet size is 0xFFFF (see 'WFIFOSET()' in 'src/common/socket.
 	index: 0,2,4,8
 	len: variable: 8+s_pet
 	parameter:
-		- cmd : packet identification (0x3082)
+		- cmd：封包識別碼 (0x3082)
 		- size
 		- aid
 		- s_pet: Pet data
@@ -1353,7 +1353,7 @@ Currently the max packet size is 0xFFFF (see 'WFIFOSET()' in 'src/common/socket.
 	index: 0,2
 	len 6:
 	parameter:
-		- cmd : packet identification (0x3083)
+		- cmd：封包識別碼 (0x3083)
 		- pet_id
 	desc:
 		- Delete pet data
@@ -1364,7 +1364,7 @@ Currently the max packet size is 0xFFFF (see 'WFIFOSET()' in 'src/common/socket.
 	index: 0,2,3,7
 	len: 11
 	parameter:
-		- cmd : packet identification (0x308a)
+		- cmd：封包識別碼 (0x308a)
 		- type : 0 - TABLE_INVENTORY, 1 - TABLE_CART, 2 - TABLE_STORAGE
 		- account_id
 		- char_id
@@ -1377,7 +1377,7 @@ Currently the max packet size is 0xFFFF (see 'WFIFOSET()' in 'src/common/socket.
 	index: 0,2,4,5,9,13
 	len: 11
 	parameter:
-		- cmd : packet identification (0x308b)
+		- cmd：封包識別碼 (0x308b)
 		- type : 0 - TABLE_INVENTORY, 1 - TABLE_CART, 2 - TABLE_STORAGE
 		- account_id
 		- char_id
@@ -1391,7 +1391,7 @@ Currently the max packet size is 0xFFFF (see 'WFIFOSET()' in 'src/common/socket.
 	index: 0,2,4,8
 	len: variable: 8+s_homunculus
 	parameter:
-		- cmd : packet identification (0x3090)
+		- cmd：封包識別碼 (0x3090)
 		- s_homunculus
 		- aid
 		- sh
@@ -1404,7 +1404,7 @@ Currently the max packet size is 0xFFFF (see 'WFIFOSET()' in 'src/common/socket.
 	index: 0,2,6
 	len: 10
 	parameter:
-		- cmd : packet identification (0x3091)
+		- cmd：封包識別碼 (0x3091)
 		- aid
 		- homun_id
 	desc:
@@ -1416,7 +1416,7 @@ Currently the max packet size is 0xFFFF (see 'WFIFOSET()' in 'src/common/socket.
 	index: 0,2,4,8
 	len: variable: 8+s_homunculus
 	parameter:
-		- cmd : packet identification (0x3092)
+		- cmd：封包識別碼 (0x3092)
 		- s_homunculus
 		- aid
 		- sh
@@ -1429,7 +1429,7 @@ Currently the max packet size is 0xFFFF (see 'WFIFOSET()' in 'src/common/socket.
 	index: 0,2
 	len: 6
 	parameter:
-		- cmd : packet identification (0x3093)
+		- cmd：封包識別碼 (0x3093)
 		- homun_id
 	desc:
 		- Homunculus request delete
@@ -1440,7 +1440,7 @@ Currently the max packet size is 0xFFFF (see 'WFIFOSET()' in 'src/common/socket.
 	index: 0,2,6,10
 	len: variable: 10+name
 	parameter:
-		- cmd : packet identification (0x3094)
+		- cmd：封包識別碼 (0x3094)
 		- aid
 		- cid
 		- name
@@ -1453,7 +1453,7 @@ Currently the max packet size is 0xFFFF (see 'WFIFOSET()' in 'src/common/socket.
 	index: 0
 	len: 2
 	parameter:
-		- cmd : packet identification (0x30A0)
+		- cmd：封包識別碼 (0x30A0)
 	desc:
 		- Requests the loaded clans from the inter-server
 
@@ -1463,7 +1463,7 @@ Currently the max packet size is 0xFFFF (see 'WFIFOSET()' in 'src/common/socket.
 	index: 0,2,4,8,12
 	len: variable: 12+message
 	parameter:
-		- cmd : packet identification (0x30A1)
+		- cmd：封包識別碼 (0x30A1)
 		- size
 		- clan id : the clan id the message is sent to
 		- account id : the account id of the sender
@@ -1477,7 +1477,7 @@ Currently the max packet size is 0xFFFF (see 'WFIFOSET()' in 'src/common/socket.
 	index: 0,2
 	len: 6
 	parameter:
-		- cmd : packet identification (0x30A2)
+		- cmd：封包識別碼 (0x30A2)
 		- clan id : the clan id
 	desc:
 		- Notifies the inter-server that a player has left the clan or disconnected
@@ -1488,7 +1488,7 @@ Currently the max packet size is 0xFFFF (see 'WFIFOSET()' in 'src/common/socket.
 	index: 0,2
 	len: 6
 	parameter:
-		- cmd : packet identification (0x30A3)
+		- cmd：封包識別碼 (0x30A3)
 		- clan id : the clan id
 	desc:
 		- Notifies the inter-server that a player has joined the clan or connected
@@ -1499,7 +1499,7 @@ Currently the max packet size is 0xFFFF (see 'WFIFOSET()' in 'src/common/socket.
 	index: 0,2,4,8,10,12,14,16
 	len: variable: 16+len
 	parameter:
-		- cmd : packet identification (0x3800)
+		- cmd：封包識別碼 (0x3800)
 		- len
 		- fontColor
 		- fontType
@@ -1516,7 +1516,7 @@ Currently the max packet size is 0xFFFF (see 'WFIFOSET()' in 'src/common/socket.
 	index: 0,2,4,8,32,56
 	len: variable: 56+len (Max=1991)
 	parameter:
-		- cmd : packet identification (0x3801)
+		- cmd：封包識別碼 (0x3801)
 		- len
 		- id
 		- src
@@ -1531,7 +1531,7 @@ Currently the max packet size is 0xFFFF (see 'WFIFOSET()' in 'src/common/socket.
 	index: 0,2,26
 	len: 27
 	parameter:
-		- cmd : packet identification (0x3802)
+		- cmd：封包識別碼 (0x3802)
 		- src
 		- flag
 	desc:
@@ -1543,7 +1543,7 @@ Currently the max packet size is 0xFFFF (see 'WFIFOSET()' in 'src/common/socket.
 	index: 0,2,4,4+NAME_LENGTH,8+NAME_LENGTH
 	len: variable: mes_len + 8 + NAME_LENGTH
 	parameter:
-		- cmd : packet identification (0x3803)
+		- cmd：封包識別碼 (0x3803)
 		- packet_len: mes_len + 8 + NAME_LENGTH
 		- wisp_name
 		- permission
@@ -1557,7 +1557,7 @@ Currently the max packet size is 0xFFFF (see 'WFIFOSET()' in 'src/common/socket.
 	index: 0,2,4,8,12,13,14,16,...
 	len: variable
 	parameter:
-		- cmd : packet identification (0x3804)
+		- cmd：封包識別碼 (0x3804)
 		- ?
 		- aid
 		- cid
@@ -1577,7 +1577,7 @@ Currently the max packet size is 0xFFFF (see 'WFIFOSET()' in 'src/common/socket.
 	index: 0,2,6,10,11,12
 	len: 13
 	parameter:
-		- cmd : packet identification (0x3806)
+		- cmd：封包識別碼 (0x3806)
 		- aid
 		- cid
 		- type
@@ -1592,7 +1592,7 @@ Currently the max packet size is 0xFFFF (see 'WFIFOSET()' in 'src/common/socket.
 	index: 0,2,4,8,12
 	len: variable: 12+len
 	parameter:
-		- cmd : packet identification (0x3807)
+		- cmd：封包識別碼 (0x3807)
 		- len
 		- u_fd
 		- aid
@@ -1606,7 +1606,7 @@ Currently the max packet size is 0xFFFF (see 'WFIFOSET()' in 'src/common/socket.
 	index: 0,2,6,10
 	len: variable: 10+NAME+LENGTH
 	parameter:
-		- cmd : packet identification (0x3808)
+		- cmd：封包識別碼 (0x3808)
 		- u_fd
 		- aid
 		- acc_name
@@ -1619,7 +1619,7 @@ Currently the max packet size is 0xFFFF (see 'WFIFOSET()' in 'src/common/socket.
 	index: 0,2,6,4,8,9,24
 	len: 9+NAME_LENGTH+NAME_LENGTH
 	parameter:
-		- cmd : packet identification (0x3809)
+		- cmd：封包識別碼 (0x3809)
 		- len : Packet length
 		- nameid : ID of obtained item
 		- source : Source from where the item obtained
@@ -1635,7 +1635,7 @@ Currently the max packet size is 0xFFFF (see 'WFIFOSET()' in 'src/common/socket.
 	index: 0,2,4,8,12,13
 	len: variable: 13+guild_storage
 	parameter:
-		- cmd : packet identification (0x3818)
+		- cmd：封包識別碼 (0x3818)
 		- len
 		- aid
 		- guild_id
@@ -1650,7 +1650,7 @@ Currently the max packet size is 0xFFFF (see 'WFIFOSET()' in 'src/common/socket.
 	index: 0,2,6,10
 	len: 11
 	parameter:
-		- cmd : packet identification (0x3819)
+		- cmd：封包識別碼 (0x3819)
 		- aid
 		- guild_id
 		- fail
@@ -1663,7 +1663,7 @@ Currently the max packet size is 0xFFFF (see 'WFIFOSET()' in 'src/common/socket.
 	index: 0,2,6,10,11,15
 	len: 39
 	parameter:
-		- cmd : packet identification (0x3820)
+		- cmd：封包識別碼 (0x3820)
 		- aid
 		- char_id
 		- ?
@@ -1678,7 +1678,7 @@ Currently the max packet size is 0xFFFF (see 'WFIFOSET()' in 'src/common/socket.
 	index: 0,2,4,8
 	len: 12
 	parameter:
-		- cmd : packet identification (0x3821)
+		- cmd：封包識別碼 (0x3821)
 		- ?
 		- char_id
 		- party_id
@@ -1691,7 +1691,7 @@ Currently the max packet size is 0xFFFF (see 'WFIFOSET()' in 'src/common/socket.
 	index: 0,2,6,10,14
 	len: 15
 	parameter:
-		- cmd : packet identification (0x3822)
+		- cmd：封包識別碼 (0x3822)
 		- party_id
 		- account_id
 		- char_id
@@ -1705,7 +1705,7 @@ Currently the max packet size is 0xFFFF (see 'WFIFOSET()' in 'src/common/socket.
 	index: 0,2,6,10,12,14,15?
 	len: 16?
 	parameter:
-		- cmd : packet identification (0x3823)
+		- cmd：封包識別碼 (0x3823)
 		- party_id
 		- account_id
 		- exp
@@ -1721,7 +1721,7 @@ Currently the max packet size is 0xFFFF (see 'WFIFOSET()' in 'src/common/socket.
 	index: 0,2,6,10,14,48
 	len: 49
 	parameter:
-		- cmd : packet identification (0x3824)
+		- cmd：封包識別碼 (0x3824)
 		- party_id : Party ID
 		- account_id : Account ID
 		- char_id : Character ID
@@ -1736,7 +1736,7 @@ Currently the max packet size is 0xFFFF (see 'WFIFOSET()' in 'src/common/socket.
 	index: 0,2,6,10,14,16,17,19
 	len: 20?
 	parameter:
-		- cmd : packet identification (0x3825)
+		- cmd：封包識別碼 (0x3825)
 		- party_id
 		- account_id
 		- char_id
@@ -1753,7 +1753,7 @@ Currently the max packet size is 0xFFFF (see 'WFIFOSET()' in 'src/common/socket.
 	index: 0,2,6,7
 	len: 16
 	parameter:
-		- cmd : packet identification (0x3826)
+		- cmd：封包識別碼 (0x3826)
 		- party_id
 		- flag
 		- ?
@@ -1766,7 +1766,7 @@ Currently the max packet size is 0xFFFF (see 'WFIFOSET()' in 'src/common/socket.
 	index: 0,2,4,8,12
 	len: variable: 12+len (max=512)
 	parameter:
-		- cmd : packet identification (0x3827)
+		- cmd：封包識別碼 (0x3827)
 		- len
 		- party_id
 		- account_id
@@ -1780,7 +1780,7 @@ Currently the max packet size is 0xFFFF (see 'WFIFOSET()' in 'src/common/socket.
 	index: 0,2,6
 	len: 10
 	parameter:
-		- cmd : packet identification (0x3830)
+		- cmd：封包識別碼 (0x3830)
 		- account_id
 		- guild_id
 	desc:
@@ -1792,7 +1792,7 @@ Currently the max packet size is 0xFFFF (see 'WFIFOSET()' in 'src/common/socket.
 	index: 0,2,4,8
 	len: 12
 	parameter:
-		- cmd : packet identification (0x3831)
+		- cmd：封包識別碼 (0x3831)
 		- ?
 		- guild_id
 		- ?
@@ -1805,7 +1805,7 @@ Currently the max packet size is 0xFFFF (see 'WFIFOSET()' in 'src/common/socket.
 	index: 0,2,6,10,14
 	len: 15
 	parameter:
-		- cmd : packet identification (0x3832)
+		- cmd：封包識別碼 (0x3832)
 		- guild_id
 		- account_id
 		- char_id
@@ -1819,7 +1819,7 @@ Currently the max packet size is 0xFFFF (see 'WFIFOSET()' in 'src/common/socket.
 	index: 0,2,6,10,14,15,55
 	len: variable: 55+NAME_LENGTH
 	parameter:
-		- cmd : packet identification (0x3834)
+		- cmd：封包識別碼 (0x3834)
 		- guild_id
 		- account_id
 		- char_id
@@ -1835,7 +1835,7 @@ Currently the max packet size is 0xFFFF (see 'WFIFOSET()' in 'src/common/socket.
 	index: 0,2,6,10,14,15,17
 	len: 19
 	parameter:
-		- cmd : packet identification (0x3835)
+		- cmd：封包識別碼 (0x3835)
 		- guild_id
 		- account_id
 		- char_id
@@ -1851,7 +1851,7 @@ Currently the max packet size is 0xFFFF (see 'WFIFOSET()' in 'src/common/socket.
 	index: 0,2,6
 	len: 7
 	parameter:
-		- cmd : packet identification (0x3836)
+		- cmd：封包識別碼 (0x3836)
 		- guild_id
 		- flag
 	desc:
@@ -1863,7 +1863,7 @@ Currently the max packet size is 0xFFFF (see 'WFIFOSET()' in 'src/common/socket.
 	index: 0,2,4,8,12
 	len: variable: 12+len (max=512)
 	parameter:
-		- cmd : packet identification (0x3837)
+		- cmd：封包識別碼 (0x3837)
 		- len
 		- guild_id
 		- account_id
@@ -1877,7 +1877,7 @@ Currently the max packet size is 0xFFFF (see 'WFIFOSET()' in 'src/common/socket.
 	index: 0,2,4,8,10
 	len: variable: 10+len (Max=2048)
 	parameter:
-		- cmd : packet identification (0x3839)
+		- cmd：封包識別碼 (0x3839)
 		- len
 		- guild_id
 		- type
@@ -1891,7 +1891,7 @@ Currently the max packet size is 0xFFFF (see 'WFIFOSET()' in 'src/common/socket.
 	index: 0,2,4,8,12,16,18
 	len: variable: 18+len (Max=2048)
 	parameter:
-		- cmd : packet identification (0x383a)
+		- cmd：封包識別碼 (0x383a)
 		- len
 		- guild_id
 		- account_id
@@ -1907,7 +1907,7 @@ Currently the max packet size is 0xFFFF (see 'WFIFOSET()' in 'src/common/socket.
 	index: 0,2,4,8,12
 	len: variable: 12+guild_position
 	parameter:
-		- cmd : packet identification (0x383b)
+		- cmd：封包識別碼 (0x383b)
 		- len
 		- guild_id
 		- idx
@@ -1921,7 +1921,7 @@ Currently the max packet size is 0xFFFF (see 'WFIFOSET()' in 'src/common/socket.
 	index: 0,2,6,10
 	len: 14
 	parameter:
-		- cmd : packet identification (0x383c)
+		- cmd：封包識別碼 (0x383c)
 		- guild_id
 		- skill_id
 		- account_id
@@ -1934,7 +1934,7 @@ Currently the max packet size is 0xFFFF (see 'WFIFOSET()' in 'src/common/socket.
 	index: 0,2,6,10,14,18,19
 	len: variable: 19+2*NAME_LENGTH
 	parameter:
-		- cmd : packet identification (0x383d)
+		- cmd：封包識別碼 (0x383d)
 		- guild_id1
 		- guild_id2
 		- account_id1
@@ -1948,7 +1948,7 @@ Currently the max packet size is 0xFFFF (see 'WFIFOSET()' in 'src/common/socket.
 	index: 0,2,6,66,186
 	len: 256
 	parameter:
-		- cmd : packet identification (0x383e)
+		- cmd：封包識別碼 (0x383e)
 		- guild_id
 		- mes1
 		- mes2
@@ -1962,7 +1962,7 @@ Currently the max packet size is 0xFFFF (see 'WFIFOSET()' in 'src/common/socket.
 	index: 0,2,4,8,12
 	len: variable: 12+emblem_data
 	parameter:
-		- cmd : packet identification (0x383f)
+		- cmd：封包識別碼 (0x383f)
 		- len
 		- guild_id
 		- emblem_id
@@ -1976,7 +1976,7 @@ Currently the max packet size is 0xFFFF (see 'WFIFOSET()' in 'src/common/socket.
 	index: 0,2,4
 	len: variable: 4+num*gc
 	parameter:
-		- cmd : packet identification (0x3840)
+		- cmd：封包識別碼 (0x3840)
 		- len
 		- gc
 	desc:
@@ -1988,7 +1988,7 @@ Currently the max packet size is 0xFFFF (see 'WFIFOSET()' in 'src/common/socket.
 	index: 0,2,6,10,14
 	len: 18
 	parameter:
-		- cmd : packet identification (0x3843)
+		- cmd：封包識別碼 (0x3843)
 		- guild_id
 		- aid
 		- cid
@@ -2002,7 +2002,7 @@ Currently the max packet size is 0xFFFF (see 'WFIFOSET()' in 'src/common/socket.
 	index: 0,2,4,8,9,10
 	len: variable: 10+md
 	parameter:
-		- cmd : packet identification (0x3848)
+		- cmd：封包識別碼 (0x3848)
 		- size
 		- char_id
 		- flag
@@ -2017,7 +2017,7 @@ Currently the max packet size is 0xFFFF (see 'WFIFOSET()' in 'src/common/socket.
 	index: 0,2,6,10,34
 	len: 74
 	parameter:
-		- cmd : packet identification (0x3849)
+		- cmd：封包識別碼 (0x3849)
 		- dest_id
 		- sender_id
 		- sender_name
@@ -2031,7 +2031,7 @@ Currently the max packet size is 0xFFFF (see 'WFIFOSET()' in 'src/common/socket.
 	index: 0,2,4,8,12
 	len: variable: 12+item
 	parameter:
-		- cmd : packet identification (0x384a)
+		- cmd：封包識別碼 (0x384a)
 		- size
 		- char_id
 		- zeny
@@ -2045,7 +2045,7 @@ Currently the max packet size is 0xFFFF (see 'WFIFOSET()' in 'src/common/socket.
 	index: 0,2,6,10,11
 	len: 11
 	parameter:
-		- cmd : packet identification (0x384b)
+		- cmd：封包識別碼 (0x384b)
 		- char_id
 		- mail_id
 		- failed: Fail status when delete a mail
@@ -2058,7 +2058,7 @@ Currently the max packet size is 0xFFFF (see 'WFIFOSET()' in 'src/common/socket.
 	index: 0,2,6,10,11
 	len: 11
 	parameter:
-		- cmd : packet identification (0x384c)
+		- cmd：封包識別碼 (0x384c)
 		- char_id
 		- mail_id
 		- new_mail
@@ -2071,7 +2071,7 @@ Currently the max packet size is 0xFFFF (see 'WFIFOSET()' in 'src/common/socket.
 	index: 0,2,4
 	len: variable: 4+mail_message
 	parameter:
-		- cmd : packet identification (0x384d)
+		- cmd：封包識別碼 (0x384d)
 		- size
 		- mail_message
 	desc:
@@ -2083,7 +2083,7 @@ Currently the max packet size is 0xFFFF (see 'WFIFOSET()' in 'src/common/socket.
 	index: 0,2,6,10,12,14
 	len: 38
 	parameter:
-		- cmd : packet identification (0x384e)
+		- cmd：封包識別碼 (0x384e)
 		- cid_sender
 		- cid_receiver
 		- class
@@ -2098,7 +2098,7 @@ Currently the max packet size is 0xFFFF (see 'WFIFOSET()' in 'src/common/socket.
 	index: 0,2,4,8,10,12
 	len: variable: 12+auction_data
 	parameter:
-		- cmd : packet identification (0x3850)
+		- cmd：封包識別碼 (0x3850)
 		- size
 		- char_id
 		- count
@@ -2113,7 +2113,7 @@ Currently the max packet size is 0xFFFF (see 'WFIFOSET()' in 'src/common/socket.
 	index: 0,2,4
 	len: variable: 4+auction_data
 	parameter:
-		- cmd : packet identification (0x3851)
+		- cmd：封包識別碼 (0x3851)
 		- size
 		- auction_data
 	desc:
@@ -2125,7 +2125,7 @@ Currently the max packet size is 0xFFFF (see 'WFIFOSET()' in 'src/common/socket.
 	index: 0,2,6
 	len: 7
 	parameter:
-		- cmd : packet identification (0x3852)
+		- cmd：封包識別碼 (0x3852)
 		- char_id
 		- result
 	desc:
@@ -2137,7 +2137,7 @@ Currently the max packet size is 0xFFFF (see 'WFIFOSET()' in 'src/common/socket.
 	index: 0,2,6
 	len: 7
 	parameter:
-		- cmd : packet identification (0x3853)
+		- cmd：封包識別碼 (0x3853)
 		- char_id
 		- result
 	desc:
@@ -2149,7 +2149,7 @@ Currently the max packet size is 0xFFFF (see 'WFIFOSET()' in 'src/common/socket.
 	index: 0,2,6,10
 	len: 11
 	parameter:
-		- cmd : packet identification (0x3855)
+		- cmd：封包識別碼 (0x3855)
 		- char_id
 		- bid
 		- result
@@ -2162,7 +2162,7 @@ Currently the max packet size is 0xFFFF (see 'WFIFOSET()' in 'src/common/socket.
 	index: 0,2,6
 	len: 8
 	parameter:
-		- cmd : packet identification (0x3856)
+		- cmd：封包識別碼 (0x3856)
 		- aid : account_id
 		- guild_id
 	desc:
@@ -2174,7 +2174,7 @@ Currently the max packet size is 0xFFFF (see 'WFIFOSET()' in 'src/common/socket.
 	index: 0,2,4,6,8
 	len: variable: 8+items
 	parameter:
-		- cmd : packet identification (0x3857)
+		- cmd：封包識別碼 (0x3857)
 		- size
 		- count : number of item retrieved
 		- guild_id
@@ -2188,7 +2188,7 @@ Currently the max packet size is 0xFFFF (see 'WFIFOSET()' in 'src/common/socket.
 	index: 0,2,4,8
 	len: variable: 8+quest
 	parameter:
-		- cmd : packet identification (0x3860)
+		- cmd：封包識別碼 (0x3860)
 		- size
 		- char_id
 		- quest
@@ -2201,7 +2201,7 @@ Currently the max packet size is 0xFFFF (see 'WFIFOSET()' in 'src/common/socket.
 	index: 0,2,4
 	len: 5
 	parameter:
-		- cmd : packet identification (0x3861)
+		- cmd：封包識別碼 (0x3861)
 		- char_id
 		- success
 	desc:
@@ -2213,7 +2213,7 @@ Currently the max packet size is 0xFFFF (see 'WFIFOSET()' in 'src/common/socket.
 	index: 0,2,6,8
 	len: 12
 	parameter:
-		- cmd : packet identification (0x3880)
+		- cmd：封包識別碼 (0x3880)
 		- account_id
 		- class
 		- pet_id
@@ -2226,7 +2226,7 @@ Currently the max packet size is 0xFFFF (see 'WFIFOSET()' in 'src/common/socket.
 	index: 0,2,4,6,8,9
 	len: variable: 9+s_pet
 	parameter:
-		- cmd : packet identification (0x3881)
+		- cmd：封包識別碼 (0x3881)
 		- size
 		- account_id
 		- status: 1 means no info available
@@ -2240,7 +2240,7 @@ Currently the max packet size is 0xFFFF (see 'WFIFOSET()' in 'src/common/socket.
 	index: 0,2,4
 	len: 5
 	parameter:
-		- cmd : packet identification (0x3882)
+		- cmd：封包識別碼 (0x3882)
 		- account_id
 		- flag: 1 failed to save
 	desc:
@@ -2252,7 +2252,7 @@ Currently the max packet size is 0xFFFF (see 'WFIFOSET()' in 'src/common/socket.
 	index: 0,2
 	len: 3
 	parameter:
-		- cmd : packet identification (0x3883)
+		- cmd：封包識別碼 (0x3883)
 		- flag
 	desc:
 		- Send pet deletion status
@@ -2263,7 +2263,7 @@ Currently the max packet size is 0xFFFF (see 'WFIFOSET()' in 'src/common/socket.
 	index: 0,2,4,5,9
 	len: 9+variable
 	parameter:
-		- cmd : packet identification (0x388a)
+		- cmd：封包識別碼 (0x388a)
 		- size
 		- type : Storage type, 0 - TABLE_INVENTORY, 1 - TABLE_CART, 2 - TABLE_STORAGE
 		- account_id
@@ -2278,7 +2278,7 @@ Currently the max packet size is 0xFFFF (see 'WFIFOSET()' in 'src/common/socket.
 	index: 0,2,6,7
 	len: 11
 	parameter:
-		- cmd : packet identification (0x388b)
+		- cmd：封包識別碼 (0x388b)
 		- account_id
 		- result : 1 - success, 0 - failed
 		- type : Storage type, 0 - TABLE_INVENTORY, 1 - TABLE_CART, 2 - TABLE_STORAGE
@@ -2291,7 +2291,7 @@ Currently the max packet size is 0xFFFF (see 'WFIFOSET()' in 'src/common/socket.
 	index: 0,2,6,...
 	len: 6+variable
 	parameter:
-		- cmd : packet identification (0x388c)
+		- cmd：封包識別碼 (0x388c)
 		- len : packet length
 		- storage_table : Storage table information
 	desc:
@@ -2303,7 +2303,7 @@ Currently the max packet size is 0xFFFF (see 'WFIFOSET()' in 'src/common/socket.
 	index: 0,2,4,8,9
 	len: variable: 9+s_homunculus
 	parameter:
-		- cmd : packet identification (0x3890)
+		- cmd：封包識別碼 (0x3890)
 		- size
 		- account_id
 		- flag: 0 means homunculus creation is failed
@@ -2317,7 +2317,7 @@ Currently the max packet size is 0xFFFF (see 'WFIFOSET()' in 'src/common/socket.
 	index: 0,2,4,8,9
 	len: variable: 9+s_homunculus
 	parameter:
-		- cmd : packet identification (0x3891)
+		- cmd：封包識別碼 (0x3891)
 		- size
 		- account_id
 		- flag: 0 means failed to retrieve homunculus data
@@ -2331,7 +2331,7 @@ Currently the max packet size is 0xFFFF (see 'WFIFOSET()' in 'src/common/socket.
 	index: 0,2,4
 	len: 5
 	parameter:
-		- cmd : packet identification (0x3892)
+		- cmd：封包識別碼 (0x3892)
 		- account_id
 		- flag: 1 if success
 	desc:
@@ -2343,7 +2343,7 @@ Currently the max packet size is 0xFFFF (see 'WFIFOSET()' in 'src/common/socket.
 	index: 0,2
 	len: 3
 	parameter:
-		- cmd : packet identification (0x3893)
+		- cmd：封包識別碼 (0x3893)
 		- flag: 1 Homunculus deleted
 	desc:
 		- Send homunculus deletion status
@@ -2354,7 +2354,7 @@ Currently the max packet size is 0xFFFF (see 'WFIFOSET()' in 'src/common/socket.
 	index: 0, 2, 4
 	len: variable: 4+clan*n
 	parameter:
-		- cmd : packet identification (0x38A0)
+		- cmd：封包識別碼 (0x38A0)
 		- size
 		- clan structure
 	desc:
@@ -2366,7 +2366,7 @@ Currently the max packet size is 0xFFFF (see 'WFIFOSET()' in 'src/common/socket.
 	index: 0, 2, 4
 	len: variable: 4+message
 	parameter:
-		- cmd : packet identification (0x38A1)
+		- cmd：封包識別碼 (0x38A1)
 		- size
 		- message : the data of the clan chat message packet
 	desc:
@@ -2378,14 +2378,14 @@ Currently the max packet size is 0xFFFF (see 'WFIFOSET()' in 'src/common/socket.
 	index: 0, 2, 6
 	len: 8
 	parameter:
-		- cmd : packet identification (0x38A2)
+		- cmd：封包識別碼 (0x38A2)
 		- clan id : the clan id of the clan that needs an update
 		- online count : the amount of currently connected players in the clan
 	desc:
 		- Updates the online clan member count for all other map-servers
 
 ========================
-| 3.2 Char-Map Packets |
+| 3.2 Char-Map 封包 |
 ========================
 0x2af9
 	Type: AZ
@@ -2393,7 +2393,7 @@ Currently the max packet size is 0xFFFF (see 'WFIFOSET()' in 'src/common/socket.
 	index: 0,2
 	len: 3
 	parameter:
-		- cmd : packet identification (0x2af9)
+		- cmd：封包識別碼 (0x2af9)
 		- ?
 	desc:
 		- chrif_connectack
@@ -2404,7 +2404,7 @@ Currently the max packet size is 0xFFFF (see 'WFIFOSET()' in 'src/common/socket.
 	index: 0,2,4,5+NAME_LENGTH,5+NAME_LENGTH+MAP_NAME_LENGTH,5+NAME_LENGTH+MAP_NAME_LENGTH+2
 	len: variable: 9+NAME_LENGTH+MAP_NAME_LENGTH
 	parameter:
-		- cmd : packet identification (0x2afb)
+		- cmd：封包識別碼 (0x2afb)
 		- status : 0 Success, 1 : Fail
 		- servername :
 		- defaultmap :
@@ -2419,7 +2419,7 @@ Currently the max packet size is 0xFFFF (see 'WFIFOSET()' in 'src/common/socket.
 	index: 0,2,4,8,12,16,20,24,25
 	len: variable: mmo_charstatus_len
 	parameter:
-		- cmd : packet identification (0x2afd)
+		- cmd：封包識別碼 (0x2afd)
 		- mmo_charstatus_len
 		- account_id
 		- ?
@@ -2437,7 +2437,7 @@ Currently the max packet size is 0xFFFF (see 'WFIFOSET()' in 'src/common/socket.
 	index: 0,2
 	len: 6
 	parameter:
-		- cmd : packet identification (0x2b00)
+		- cmd：封包識別碼 (0x2b00)
 	desc:
 		- Send to map-servers the users count on this char-server, (meaning the total of all map-server)
 
@@ -2447,7 +2447,7 @@ Currently the max packet size is 0xFFFF (see 'WFIFOSET()' in 'src/common/socket.
 	index: 0,2,6
 	len: 7
 	parameter:
-		- cmd : packet identification (0x2b03)
+		- cmd：封包識別碼 (0x2b03)
 		- account_id
 		- ?
 	desc:
@@ -2459,7 +2459,7 @@ Currently the max packet size is 0xFFFF (see 'WFIFOSET()' in 'src/common/socket.
 	index: 0,2,4,8
 	len: ?
 	parameter:
-		- cmd : packet identification (0x2b04)
+		- cmd：封包識別碼 (0x2b04)
 		- ?
 		- ip
 		- port
@@ -2472,7 +2472,7 @@ Currently the max packet size is 0xFFFF (see 'WFIFOSET()' in 'src/common/socket.
 	index: 0,2,6,10,14,16,18,20,24,28
 	len: 30
 	parameter:
-		- cmd : packet identification (0x2b06)
+		- cmd：封包識別碼 (0x2b06)
 		- account_id
 		- login_id1
 		- login_id2
@@ -2491,7 +2491,7 @@ Currently the max packet size is 0xFFFF (see 'WFIFOSET()' in 'src/common/socket.
 	index: 0,2,6
 	len: 30
 	parameter:
-		- cmd : packet identification (0x2b09)
+		- cmd：封包識別碼 (0x2b09)
 		- ?
 		- ?
 	desc:
@@ -2503,7 +2503,7 @@ Currently the max packet size is 0xFFFF (see 'WFIFOSET()' in 'src/common/socket.
 	index: 0,2,4,8,12,14
 	len: variable: 14+MAX_SKILLCOOLDOWN*skill_cooldown_data
 	parameter:
-		- cmd : packet identification (0x2b0b)
+		- cmd：封包識別碼 (0x2b0b)
 		- len
 		- aid
 		- cid
@@ -2518,7 +2518,7 @@ Currently the max packet size is 0xFFFF (see 'WFIFOSET()' in 'src/common/socket.
 	index:0,2,6
 	len: 10
 	parameter:
-		- cmd : packet identification (0x2b0d)
+		- cmd：封包識別碼 (0x2b0d)
 		- acc
 		- sex
 	desc:
@@ -2530,7 +2530,7 @@ Currently the max packet size is 0xFFFF (see 'WFIFOSET()' in 'src/common/socket.
 	index: 0,2,6,30,32
 	len: 34
 	parameter:
-		- cmd : packet identification (0x2b0f)
+		- cmd：封包識別碼 (0x2b0f)
 		- aid
 		- name
 		- operation
@@ -2544,7 +2544,7 @@ Currently the max packet size is 0xFFFF (see 'WFIFOSET()' in 'src/common/socket.
 	index: 0,2,6,10
 	len: 11
 	parameter:
-		- cmd : packet identification (0x2b12)
+		- cmd：封包識別碼 (0x2b12)
 		- partner_id1
 		- partner_id2
 		- ?
@@ -2557,7 +2557,7 @@ Currently the max packet size is 0xFFFF (see 'WFIFOSET()' in 'src/common/socket.
 	index: 0,2,6,7
 	len: 11
 	parameter:
-		- cmd : packet identification (0x2b14)
+		- cmd：封包識別碼 (0x2b14)
 		- id
 		- res
 		- ret_status
@@ -2570,7 +2570,7 @@ Currently the max packet size is 0xFFFF (see 'WFIFOSET()' in 'src/common/socket.
 	index: 0,2,4,6,?,?,?
 	len: ? (Max=32000)
 	parameter:
-		- cmd : packet identification (0x2b1b)
+		- cmd：封包識別碼 (0x2b1b)
 		- size: total packet length
 		- size: Alchemist block size
 		- size: Blacksmith block size
@@ -2586,7 +2586,7 @@ Currently the max packet size is 0xFFFF (see 'WFIFOSET()' in 'src/common/socket.
 	index: 0,2,4,8
 	len: variable: 14+50*status_change_data
 	parameter:
-		- cmd : packet identification (0x2b1d)
+		- cmd：封包識別碼 (0x2b1d)
 		- len
 		- aid
 		- cid
@@ -2599,7 +2599,7 @@ Currently the max packet size is 0xFFFF (see 'WFIFOSET()' in 'src/common/socket.
 	index: 0,2
 	len: 6
 	parameter:
-		- cmd : packet identification (0x2b1e)
+		- cmd：封包識別碼 (0x2b1e)
 		- new_ip
 	desc:
 		- Request forwarded from char-server for inter-server IP sync
@@ -2610,7 +2610,7 @@ Currently the max packet size is 0xFFFF (see 'WFIFOSET()' in 'src/common/socket.
 	index: 0,2,6
 	len: 7
 	parameter:
-		- cmd : packet identification (0x2b1f)
+		- cmd：封包識別碼 (0x2b1f)
 		- account_id
 		- reason
 	desc:
@@ -2622,7 +2622,7 @@ Currently the max packet size is 0xFFFF (see 'WFIFOSET()' in 'src/common/socket.
 	index: 0,2,4,8
 	len: 10
 	parameter:
-		- cmd : packet identification (0x2b20)
+		- cmd：封包識別碼 (0x2b20)
 		- len
 		- ip
 		- port
@@ -2635,7 +2635,7 @@ Currently the max packet size is 0xFFFF (see 'WFIFOSET()' in 'src/common/socket.
 	index: 0,2,6
 	len: 10
 	parameter:
-		- cmd : packet identification (0x2b21)
+		- cmd：封包識別碼 (0x2b21)
 	desc:
 		- chrif_save_ack (Received after a character has been "final saved" on the char-server)
 
@@ -2645,7 +2645,7 @@ Currently the max packet size is 0xFFFF (see 'WFIFOSET()' in 'src/common/socket.
 	index: 0,2,3,4
 	len: 8
 	parameter:
-		- cmd : packet identification (0x2b22)
+		- cmd：封包識別碼 (0x2b22)
 		- type
 		- index
 		- fame
@@ -2658,7 +2658,7 @@ Currently the max packet size is 0xFFFF (see 'WFIFOSET()' in 'src/common/socket.
 	index: 0
 	len: 2
 	parameter:
-		- cmd : packet identification (0x2b24)
+		- cmd：封包識別碼 (0x2b24)
 	desc:
 		- Map-server keep alive packet, answer back map that we alive as well
 
@@ -2668,7 +2668,7 @@ Currently the max packet size is 0xFFFF (see 'WFIFOSET()' in 'src/common/socket.
 	index: 0,2,6
 	len: ? (Max=64)
 	parameter:
-		- cmd : packet identification (0x2b25)
+		- cmd：封包識別碼 (0x2b25)
 		- father_id
 		- mother_id
 		- char_id
@@ -2681,7 +2681,7 @@ Currently the max packet size is 0xFFFF (see 'WFIFOSET()' in 'src/common/socket.
 	index: 0,2,6,10,14
 	len: 15
 	parameter:
-		- cmd : packet identification (0x2b27)
+		- cmd：封包識別碼 (0x2b27)
 		- account_id
 		- char_id
 		- login_id1
@@ -2698,11 +2698,11 @@ Currently the max packet size is 0xFFFF (see 'WFIFOSET()' in 'src/common/socket.
 	index: 0,2,6,10,11
 	len: 15
 	parameter:
-		- cmd : packet identification (0x2b2b)
+		- cmd：封包識別碼 (0x2b2b)
 		- aid
 		- vip_time
 		- groupid
-		- flag : 0x1: isvip, is this account in vip mode atm, 0x2: isgm, 0x4: show rates on player
+		- flag : 0x1：isvip，帳號目前是否為 VIP；0x2：isgm；0x4：向玩家顯示倍率
 	desc:
 		- Received vip-data from char-server, fill map-server data
 
@@ -2712,7 +2712,7 @@ Currently the max packet size is 0xFFFF (see 'WFIFOSET()' in 'src/common/socket.
 	index: 0,2,4,8
 	len: variable: 9+count*bonus_script_data
 	parameter:
-		- cmd : packet identification (0x2b2f)
+		- cmd：封包識別碼 (0x2b2f)
 	desc:
 		- Get bonus_script data(s) from table to load
 
@@ -2722,7 +2722,7 @@ Currently the max packet size is 0xFFFF (see 'WFIFOSET()' in 'src/common/socket.
 	index: 0,2
 	len: 6
 	parameter:
-		- cmd : packet identification (0x2736)
+		- cmd：封包識別碼 (0x2736)
 	desc:
 		- ip address update
 
@@ -2732,7 +2732,7 @@ Currently the max packet size is 0xFFFF (see 'WFIFOSET()' in 'src/common/socket.
 	index: 0,2,4
 	len: variable: 4+instance_start*4
 	parameter:
-		- cmd : packet identification (0x2afa)
+		- cmd：封包識別碼 (0x2afa)
 		- size
 		- map_index*instance_start
 	desc:
@@ -2744,7 +2744,7 @@ Currently the max packet size is 0xFFFF (see 'WFIFOSET()' in 'src/common/socket.
 	index: 0,2,6
 	len: 10
 	parameter:
-		- cmd : packet identification (0x2afc)
+		- cmd：封包識別碼 (0x2afc)
 		- account_id
 		- char_id
 	desc:
@@ -2756,7 +2756,7 @@ Currently the max packet size is 0xFFFF (see 'WFIFOSET()' in 'src/common/socket.
 	index: 0,2
 	len: 4
 	parameter:
-		- cmd : packet identification (0x2afe)
+		- cmd：封包識別碼 (0x2afe)
 	desc:
 		- send_usercount_tochar (unused)
 
@@ -2766,7 +2766,7 @@ Currently the max packet size is 0xFFFF (see 'WFIFOSET()' in 'src/common/socket.
 	index: 0,2,4,6+8*i,6+8+i+4
 	len: variable: 6+8*users
 	parameter:
-		- cmd : packet identification (0x2aff)
+		- cmd：封包識別碼 (0x2aff)
 		- len
 		- users
 		- account_id
@@ -2780,7 +2780,7 @@ Currently the max packet size is 0xFFFF (see 'WFIFOSET()' in 'src/common/socket.
 	index: 0,2,4,8,12
 	len: variable: mmo_charstatus_len
 	parameter:
-		- cmd : packet identification (0x2b01)
+		- cmd：封包識別碼 (0x2b01)
 	desc:
 		- charsave of char XY account XY
 
@@ -2790,7 +2790,7 @@ Currently the max packet size is 0xFFFF (see 'WFIFOSET()' in 'src/common/socket.
 	index: 0,2,6,10,14
 	len: 18
 	parameter:
-		- cmd : packet identification (0x2b02)
+		- cmd：封包識別碼 (0x2b02)
 		- id
 		- login_id1
 		- login_id2
@@ -2804,7 +2804,7 @@ Currently the max packet size is 0xFFFF (see 'WFIFOSET()' in 'src/common/socket.
 	index: 0,2,6,10,14,18,20,22,24,28,30,31,35
 	len: 39
 	parameter:
-		- cmd : packet identification (0x2b05)
+		- cmd：封包識別碼 (0x2b05)
 		- id
 		- login_id1
 		- login_id2
@@ -2826,7 +2826,7 @@ Currently the max packet size is 0xFFFF (see 'WFIFOSET()' in 'src/common/socket.
 	index: 0,2,6
 	len: 10
 	parameter:
-		- cmd : packet identification (0x2b07)
+		- cmd：封包識別碼 (0x2b07)
 		- char_id
 		- friend_id
 	desc:
@@ -2838,7 +2838,7 @@ Currently the max packet size is 0xFFFF (see 'WFIFOSET()' in 'src/common/socket.
 	index: 0,2
 	len: 6
 	parameter:
-		- cmd : packet identification (0x2b08)
+		- cmd：封包識別碼 (0x2b08)
 	desc:
 		- Search char through id on char-server
 
@@ -2848,7 +2848,7 @@ Currently the max packet size is 0xFFFF (see 'WFIFOSET()' in 'src/common/socket.
 	index: 0,2,6
 	len: 10
 	parameter:
-		- cmd : packet identification (0x2b0a)
+		- cmd：封包識別碼 (0x2b0a)
 		- account_id
 		- char_id
 	desc:
@@ -2860,7 +2860,7 @@ Currently the max packet size is 0xFFFF (see 'WFIFOSET()' in 'src/common/socket.
 	index: 0,2,6,46
 	len: 86
 	parameter:
-		- cmd : packet identification (0x2b0c)
+		- cmd：封包識別碼 (0x2b0c)
 		- id
 		- actual_email
 		- new_email
@@ -2873,7 +2873,7 @@ Currently the max packet size is 0xFFFF (see 'WFIFOSET()' in 'src/common/socket.
 	index: 0,2,30,36,40
 	len: 44
 	parameter:
-		- cmd : packet identification (0x2b0e)
+		- cmd：封包識別碼 (0x2b0e)
 		- aid
 		- name
 		- operation_type: 1:block account, 2:ban account, 3:unblock account, 4:unban account, 5:changesex, 6:VIP, 7:changecharsex
@@ -2889,7 +2889,7 @@ Currently the max packet size is 0xFFFF (see 'WFIFOSET()' in 'src/common/socket.
 	index: 0,2,6,10
 	len: 11
 	parameter:
-		- cmd : packet identification (0x2b10)
+		- cmd：封包識別碼 (0x2b10)
 		- char_id
 		- fame
 		- type
@@ -2902,7 +2902,7 @@ Currently the max packet size is 0xFFFF (see 'WFIFOSET()' in 'src/common/socket.
 	index: 0,2,6
 	len: 10
 	parameter:
-		- cmd : packet identification (0x2b11)
+		- cmd：封包識別碼 (0x2b11)
 		- partner_id1
 		- partner_id2
 	desc:
@@ -2914,7 +2914,7 @@ Currently the max packet size is 0xFFFF (see 'WFIFOSET()' in 'src/common/socket.
 	index: 0,2,4,8,12
 	len: variable: 14+MAX_SKILLCOOLDOWN*skill_cooldown_data
 	parameter:
-		- cmd : packet identification (0x2b15)
+		- cmd：封包識別碼 (0x2b15)
 		- len
 		- account_id
 		- char_id
@@ -2928,7 +2928,7 @@ Currently the max packet size is 0xFFFF (see 'WFIFOSET()' in 'src/common/socket.
 	index: 0,2,6,10
 	len: 14
 	parameter:
-		- cmd : packet identification (0x2b16)
+		- cmd：封包識別碼 (0x2b16)
 		- base_rate
 		- job_rate
 		- drop_rate
@@ -2941,7 +2941,7 @@ Currently the max packet size is 0xFFFF (see 'WFIFOSET()' in 'src/common/socket.
 	index: 0,2,6
 	len: 10
 	parameter:
-		- cmd : packet identification (0x2b17)
+		- cmd：封包識別碼 (0x2b17)
 		- char_id
 		- account_id
 	desc:
@@ -2953,7 +2953,7 @@ Currently the max packet size is 0xFFFF (see 'WFIFOSET()' in 'src/common/socket.
 	index: 0
 	len: 2
 	parameter:
-		- cmd : packet identification (0x2b18)
+		- cmd：封包識別碼 (0x2b18)
 	desc:
 		- Tell char-server to reset all chars offline
 
@@ -2963,7 +2963,7 @@ Currently the max packet size is 0xFFFF (see 'WFIFOSET()' in 'src/common/socket.
 	index: 0,2,6
 	len: 10
 	parameter:
-		- cmd : packet identification (0x2b19)
+		- cmd：封包識別碼 (0x2b19)
 		- char_id
 		- account_id
 	desc:
@@ -2975,7 +2975,7 @@ Currently the max packet size is 0xFFFF (see 'WFIFOSET()' in 'src/common/socket.
 	index: 0
 	len: 2
 	parameter:
-		- cmd : packet identification (0x2b1a)
+		- cmd：封包識別碼 (0x2b1a)
 	desc:
 		- Build the fame ranking lists and send them
 
@@ -2985,7 +2985,7 @@ Currently the max packet size is 0xFFFF (see 'WFIFOSET()' in 'src/common/socket.
 	index: 0,2,4,8,12
 	len: variable: 14+SC_MAX*status_change_data
 	parameter:
-		- cmd : packet identification (0x2b1c)
+		- cmd：封包識別碼 (0x2b1c)
 		- len
 		- account_id
 		- char_id
@@ -2999,7 +2999,7 @@ Currently the max packet size is 0xFFFF (see 'WFIFOSET()' in 'src/common/socket.
 	index: 0
 	len: 2
 	parameter:
-		- cmd : packet identification (0x2b23)
+		- cmd：封包識別碼 (0x2b23)
 	desc:
 		- pings the char-server (chrif_keepalive)
 
@@ -3009,7 +3009,7 @@ Currently the max packet size is 0xFFFF (see 'WFIFOSET()' in 'src/common/socket.
 	index: 0,2,6,10,14,15,19
 	len: 20
 	parameter:
-		- cmd : packet identification (0x2b26)
+		- cmd：封包識別碼 (0x2b26)
 		- account_id
 		- char_id
 		- login_id1
@@ -3025,7 +3025,7 @@ Currently the max packet size is 0xFFFF (see 'WFIFOSET()' in 'src/common/socket.
 	index: 0,2,6,10
 	len: variable: 10+NAME_LENGTH
 	parameter:
-		- cmd : packet identification (0x2b28)
+		- cmd：封包識別碼 (0x2b28)
 		- aid
 		- timediff
 		- character_name
@@ -3038,7 +3038,7 @@ Currently the max packet size is 0xFFFF (see 'WFIFOSET()' in 'src/common/socket.
 	index: 0,2,6
 	len: 6+NAME_LENGTH
 	parameter:
-		- cmd : packet identification (0x2b2a)
+		- cmd：封包識別碼 (0x2b2a)
 		- aid
 		- character_name
 	desc:
@@ -3050,7 +3050,7 @@ Currently the max packet size is 0xFFFF (see 'WFIFOSET()' in 'src/common/socket.
 	index: 0,2
 	len: 6
 	parameter:
-		- cmd : packet identification (0x2b2d)
+		- cmd：封包識別碼 (0x2b2d)
 	desc:
 		- Requests bonus_script data
 
@@ -3060,7 +3060,7 @@ Currently the max packet size is 0xFFFF (see 'WFIFOSET()' in 'src/common/socket.
 	index: 0,2,4,8
 	len: variable: 9+count*bonus_script_data
 	parameter:
-		- cmd : packet identification (0x2b2e)
+		- cmd：封包識別碼 (0x2b2e)
 		- len
 		- char_id
 		- count
