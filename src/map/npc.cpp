@@ -3635,7 +3635,7 @@ void npc_delsrcfile(const char* name)
  * Load all npc files
  */
 void npc_loadsrcfiles() {
-	ShowStatus("Carregando NPCs...\n");
+	ShowStatus("正在載入 NPC……\n");
 
 	auto start = std::chrono::high_resolution_clock::now(); // benchmark start
 		
