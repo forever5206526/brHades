@@ -438,150 +438,135 @@ UnEquipScript 則會在角色卸下裝備時執行。
 大於 INT64_MAX（9223372036854775807）或小於 INT64_MIN（-9223372036854775808）的數字，
 會被限制在上述邊界值，並產生警告訊息。
 
-Variáveis
----------
+變數
+----
 
-A essência de toda linguagem de programação são as variáveis ​​- lugares onde você armazena
-dados.
+所有程式語言的核心都是變數，也就是用來儲存資料的位置。
 
-Na linguagem de script brHades, nomes de variáveis ​​não diferenciam maiúsculas de minúsculas.
+在 brHades 腳本語言中，變數名稱不區分大小寫。
 
-As variáveis ​​são divididas e identificadas exclusivamente pela combinação de:
-prefixo - determina o escopo e a extensão (ou tempo de vida) da variável
-nome - um identificador que consiste em '_' e caracteres alfanuméricos
-postfix - determina o tipo da variável: inteiro ou string
+變數會依照以下三個部分的組合進行分類及唯一識別：
+前綴：決定變數的作用範圍及生命週期。
+名稱：由底線 '_' 與英數字元組成的識別名稱。
+後綴：決定變數型別，分為整數或字串。
 
-O escopo pode ser:
-global - global para todos os servidores
-local - local para o servidor
-conta - anexada à conta do personagem identificado pelo RID
-personagem - anexado ao personagem identificado por RID
-npc - anexado ao NPC
-escopo - anexado ao escopo da instância
+作用範圍可分為：
+global：全域，所有伺服器共用。
+local：本地，僅限目前伺服器。
+account：附加至 RID 所識別角色的帳號。
+character：附加至 RID 所識別的角色。
+npc：附加至 NPC。
+scope：附加至目前腳本執行範圍。
 
-A extensão pode ser:
-permanentes - Eles ainda existem quando o servidor é reiniciado.
-temporários - Eles deixam de existir quando o servidor é reiniciado.
+生命週期可分為：
+永久：伺服器重新啟動後仍會保留。
+暫時：伺服器重新啟動後即會消失。
 
-Prefixo: escopo e extensão
-nada - Uma variável permanente anexada ao caractere, a variável padrão
-           tipo. Eles são armazenados pelo char-server no `char_reg_num` e
-           `char_reg_str`.
-"@" - Uma variável temporária anexada ao caractere.
-           As versões SVN anteriores à revisão 2094 e à versão RC5 também tratarão
-           'l' como um prefixo de variável temporária, portanto, tome cuidado ao ter variável
-           nomes que começam com 'l' se você quiser compatibilidade total com versões anteriores.
-"$" - Uma variável global permanente.
-           Eles são armazenados pelo map-server na tabela de banco de dados `mapreg`.
-"$@" - Uma variável temporária global.
-           Isso é importante para scripts que são chamados sem RID
-           anexado, ou seja, não acionado por um objeto de caractere específico.
-"." - Uma variável NPC.
-           Eles existem no NPC e desaparecem quando o servidor reinicia ou o
-           O NPC é recarregado. Pode ser acessado de dentro do NPC ou chamando
-           'getvariableofnpc'. Objetos de função também podem ter .variables que
-           são acessíveis de dentro da função, no entanto 'getvariableofnpc'
-           NÃO funciona em objetos de função.
-".@" - Uma variável de escopo.
-           Eles são exclusivos para a instância e escopo. Cada instância tem seu
-           próprio escopo que termina quando o script termina. Chamar uma função com
-           callsub/callfunc inicia um novo escopo, retornando da função
-           termina. Quando um escopo termina, suas variáveis ​​são convertidas em valores
-           ('return .@var;' retorna um valor, não uma referência).
-"'" - Uma variável de instância.
-           Eles são usados ​​com o sistema de instanciação e são exclusivos para cada
-           tipo de instância. Pode ser acessado de dentro da instância ou chamando
-           'obterinstancevar'.
-"#" - Uma variável de conta local permanente.
-           Eles são armazenados pelo char-server na tabela `acc_reg_num` e
-           `acc_reg_str`.
-"##" - Uma variável de conta global permanente armazenada pelo servidor de login.
-           Eles são armazenados na tabela `global_acc_reg_num` e
-		   `reg_str_acc_global`.
-           A única diferença que você notará em relação às variáveis ​​# normais é quando
-           você tem vários char-servers conectados ao mesmo servidor de login.
-           As variáveis ​​# são exclusivas para cada char-server, enquanto as variáveis ​​##
-           são compartilhados por todos esses char-servers.
+前綴：作用範圍與生命週期
+無前綴：附加至角色的永久變數，也是預設變數類型。
+        由 char-server 儲存在 `char_reg_num` 與 `char_reg_str`。
+"@"：附加至角色的暫時變數。
+        SVN 修訂版 2094 之前及 RC5 之前的版本，也會將 'l' 視為暫時變數前綴。
+        若需要完整相容舊版本，請避免讓變數名稱以 'l' 開頭。
+"$"：永久全域變數。
+        由 map-server 儲存在資料庫資料表 `mapreg`。
+"$@"：暫時全域變數。
+        對於沒有附加 RID 的腳本特別重要，也就是未由特定角色物件觸發的腳本。
+"."：NPC 變數。
+        變數存在於 NPC 中，伺服器重新啟動或 NPC 重新載入時便會消失。
+        可在 NPC 內部存取，也可透過 'getvariableofnpc' 存取。
+        函式物件也可以有 .變數，並可在函式內部存取；
+        但 'getvariableofnpc' 無法用於函式物件。
+".@"：作用範圍變數。
+        變數只存在於目前的執行範圍。每個執行個體都有自己的範圍，
+        並會在腳本結束時終止。
+        透過 callsub/callfunc 呼叫函式時會建立新的執行範圍，
+        從函式返回時該範圍便會結束。
+        範圍結束時，其中的變數會轉換為值；
+        例如 'return .@var;' 回傳的是值，而不是參照。
+"'"：執行個體變數。
+        用於執行個體系統，每種執行個體類型都有各自獨立的變數。
+        可在執行個體內部存取，或透過 'getinstancevar' 存取。
+"#"：永久本地帳號變數。
+        由 char-server 儲存在資料表 `acc_reg_num` 與 `acc_reg_str`。
+"##"：由 login-server 儲存的永久全域帳號變數。
+        儲存在資料表 `global_acc_reg_num` 與 `global_acc_reg_str`。
+        與一般 # 變數相比，差異主要會在多台 char-server 連線至同一台 login-server 時顯現。
+        # 變數只屬於各自的 char-server；## 變數則由所有這些 char-server 共用。
 
-Posfix: inteiro ou string
-nada - variável inteira, pode armazenar números positivos e negativos, mas apenas
-          números inteiros (então não espere fazer nenhuma matemática fracionária)
-'$' - variável string, pode armazenar texto
+後綴：整數或字串
+無後綴：整數變數，可儲存正數及負數，但只能儲存整數，
+        因此不能用來執行小數運算。
+'$'：字串變數，可儲存文字。
 
-Exemplos:
-name - variável inteira de caractere permanente
-name$ - variável de cadeia de caracteres permanente
-@name - variável temporária de caractere inteiro
-@name$ - variável temporária de sequência de caracteres
-$name - variável global inteira permanente
-$name$ - variável de string global permanente
-$@name - variável inteira global temporária
-$@name$ - variável de string global temporária
-.name - variável inteira NPC
-.name$ - variável de string NPC
-.@name - variável inteira de escopo
-.@name$ - variável de string de escopo
-'nome - variável inteira de instância
-'name$ - variável de string de instância
-#name - variável inteira de conta local permanente
-#name$ - variável de string de conta local permanente
-##name - variável inteira de conta global permanente
-##name$ - variável de string de conta global permanente
+範例：
+name：角色永久整數變數
+name$：角色永久字串變數
+@name：角色暫時整數變數
+@name$：角色暫時字串變數
+$name：永久全域整數變數
+$name$：永久全域字串變數
+$@name：暫時全域整數變數
+$@name$：暫時全域字串變數
+.name：NPC 整數變數
+.name$：NPC 字串變數
+.@name：作用範圍整數變數
+.@name$：作用範圍字串變數
+'name：執行個體整數變數
+'name$：執行個體字串變數
+#name：永久本地帳號整數變數
+#name$：永久本地帳號字串變數
+##name：永久全域帳號整數變數
+##name$：永久全域帳號字串變數
 
-Se uma variável nunca foi definida, ela é considerada igual a zero para inteiros
-variáveis ​​ou uma string vazia ("", nada entre aspas) para string
-variáveis. Depois de defini-lo, a variável é tão boa quanto esquecida
-para sempre, e nenhum vestígio permanece dele, mesmo que tenha sido armazenado com caráter ou
-dados da conta.
+若變數從未被設定，整數變數會視為 0，字串變數則會視為空字串（""）。
+變數一旦設定，就會持續存在，直到其生命週期結束；
+即使變數儲存在角色或帳號資料中，未設定過的變數也不會留下任何紀錄。
 
-Algumas variáveis ​​são especiais, ou seja, já estão definidas para você pelo
-mecanismo de script. Você pode ver a lista completa em 'src/map/script_constants.hpp', que
-é um arquivo que você deve ler, pois ele também permite que você substitua muitos números
-argumentos para muitos comandos com texto mais fácil de ler. As variáveis ​​especiais mais
-comumente usadas são todas as variáveis ​​permanentes baseadas em caracteres:
+部分變數是特殊變數，由腳本引擎預先定義。
+完整清單位於 'src/map/script_constants.hpp'。
+建議閱讀此檔案，因為其中也定義了許多可用較易讀文字取代數值參數的常數。
+最常使用的特殊變數，是以下這些角色永久變數：
 
-Zeny - Quantidade de Zeny.
-Hp - Quantidade atual de pontos de vida.
-MaxHp - Quantidade máxima de pontos de vida.
-Sp - Pontos de magia atuais.
-MaxSp - Quantidade máxima de pontos de magia.
-StatusPoint - Quantidade de pontos de status restantes.
-SkillPoint - Quantidade de pontos de habilidade restantes.
-BaseLevel - Nível base do personagem.
-JobLevel - Nível de trabalho do personagem.
-BaseExp - Quantidade de pontos de experiência base.
-JobExp - Quantidade de pontos de experiência de trabalho.
-NextBaseExp - Quantidade de pontos de experiência base necessários para atingir o próximo nível.
-NextJobExp - Quantidade de pontos de experiência de trabalho necessários para atingir o próximo nível.
-Weight - Quantidade de peso que o personagem carrega atualmente.
-MaxWeight - Peso máximo que o personagem pode carregar.
-Sex - 0 se feminino, 1 se masculino.
-Class - Função do personagem.
-Upper - 0 se o personagem for de classe normal, 1 se avançado, 2 se bebê.
-BaseClass - O trabalho 'normal' 1-1 do personagem, independentemente do valor Upper.
-              Por exemplo, isso retornará Job_Acolyte para Acolyte, Priest/Monk,
-              Sumo Sacerdote/Campeão e Arcebispo/Sura. Se o personagem não tiver
-              atingiu uma classe 1-1, retornará Job_Novice.
-BaseJob - O trabalho "normal" do personagem, independentemente do valor Upper.
-              Por exemplo, isso retornará Job_Acolyte para Acolyte,
-              Bebê Acólito e Alto Acólito.
-Karma - O karma do personagem. O sistema de karma não é totalmente funcional, mas
-              isso não significa que não funcione. Não testado.
-Manner - A classificação de maneira do personagem. Torna-se negativo se o jogador
-              profere palavras proibidas através do uso de 'manner.txt' do lado do cliente
-              arquivo.
-Ap - Quantidade atual de pontos de atividade.
-MaxAp - Quantidade máxima de pontos de atividade.
+Zeny：目前持有的 Zeny 數量。
+Hp：目前 HP。
+MaxHp：最大 HP。
+Sp：目前 SP。
+MaxSp：最大 SP。
+StatusPoint：剩餘素質點數。
+SkillPoint：剩餘技能點數。
+BaseLevel：角色 Base 等級。
+JobLevel：角色 Job 等級。
+BaseExp：目前 Base 經驗值。
+JobExp：目前 Job 經驗值。
+NextBaseExp：升至下一個 Base 等級所需的經驗值。
+NextJobExp：升至下一個 Job 等級所需的經驗值。
+Weight：角色目前承載的重量。
+MaxWeight：角色可承載的最大重量。
+Sex：0 代表女性，1 代表男性。
+Class：角色職業。
+Upper：0 代表一般職業，1 代表進階職業，2 代表 Baby 職業。
+BaseClass：不受 Upper 值影響的角色一般 1-1 職業。
+          例如，無論角色是 Acolyte、Priest／Monk、
+          High Priest／Champion 或 Archbishop／Sura，都會回傳 Job_Acolyte。
+          若角色尚未轉職至 1-1 職業，則會回傳 Job_Novice。
+BaseJob：不受 Upper 值影響的角色一般職業。
+          例如，Acolyte、Baby Acolyte 及 High Acolyte 都會回傳 Job_Acolyte。
+Karma：角色的業力值。業力系統尚未完全實作，但不代表完全無法使用；目前未經測試。
+Manner：角色的行為評價。若玩家透過客戶端的 'manner.txt' 使用禁用詞語，
+        此數值便會降低。
+Ap：目前活動點數。
+MaxAp：最大活動點數。
 
-Embora elas se comportem como variáveis, nem sempre espere apenas defini-las - é
-não tenho certeza se isso funcionará para todos eles. Sempre que houver um comando
-ou uma função para set algo, geralmente é preferível usar isso. O
-uma exceção notável é a Zeny, que você pode e frequentemente irá abordar diretamente -
-configurá-lo fará com que o personagem possua esse número de Zeny.
-Se você tentar set Zeny para um número negativo, o script será encerrado com um erro.
+雖然這些特殊欄位的行為類似變數，但不應假設可以直接設定所有欄位。
+目前不確定直接指派是否對每個欄位都有效。
+若已有專用指令或函式可修改某個欄位，通常應優先使用該指令或函式。
+一個明顯例外是 Zeny，通常可以直接存取並設定；
+設定後，角色便會持有指定數量的 Zeny。
+若嘗試將 Zeny 設為負數，腳本會因錯誤而終止。
 
-Algumas constantes de origem-fim também podem ser acessadas em scripts. Esta lista está localizada em
-'src/map/script_constants.hpp', que contém constantes como definições de servidor e opções de status:
+部分伺服器常數及狀態選項也可以在腳本中存取。
+清單位於 'src/map/script_constants.hpp'，其中包含伺服器定義及狀態選項等常數：
 
 	PACKETVER, MAX_LEVEL, MAX_STORAGE, MAX_INVENTORY, MAX_CART, MAX_ZENY, MAX_PARTY,
 	MAX_GUILD, MAX_GUILDLEVEL, MAX_GUILD_STORAGE, MAX_BG_MEMBERS, MAX_CHAT_USERS,
