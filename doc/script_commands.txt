@@ -4611,10 +4611,10 @@ LOOK_BODY2 - 身體造型
 
 *getitem2 <物品 ID>,<數量>,<是否鑑定>,<精煉值>,<是否損壞>,<卡片1>,<卡片2>,<卡片3>,<卡片4>{,<帳號 ID>};
 *getitem2 "<物品名稱>",<數量>,<是否鑑定>,<精煉值>,<是否損壞>,<卡片1>,<卡片2>,<卡片3>,<卡片4>{,<帳號 ID>};
-*getitem3 <物品 ID>,<數量>,<是否鑑定>,<精煉值>,<是否損壞>,<卡片1>,<卡片2>,<卡片3>,<卡片4>,<RandomIDArray>,<RandomValueArray>,<RandomParamArray>{,<帳號 ID>};
-*getitem3 "<物品名稱>",<數量>,<是否鑑定>,<精煉值>,<是否損壞>,<卡片1>,<卡片2>,<卡片3>,<卡片4>,<RandomIDArray>,<RandomValueArray>,<RandomParamArray>{,<帳號 ID>};
-*getitem4 <物品 ID>,<數量>,<是否鑑定>,<精煉值>,<是否損壞>,<卡片1>,<卡片2>,<卡片3>,<卡片4>,<附魔階級>,<RandomIDArray>,<RandomValueArray>,<RandomParamArray>{,<帳號 ID>};
-*getitem4 "<物品名稱>",<數量>,<是否鑑定>,<精煉值>,<是否損壞>,<卡片1>,<卡片2>,<卡片3>,<卡片4>,<附魔階級>,<RandomIDArray>,<RandomValueArray>,<RandomParamArray>{,<帳號 ID>};
+*getitem3 <物品 ID>,<數量>,<是否鑑定>,<精煉值>,<是否損壞>,<卡片1>,<卡片2>,<卡片3>,<卡片4>,<隨機選項 ID 陣列>,<隨機選項數值陣列>,<隨機選項參數陣列>{,<帳號 ID>};
+*getitem3 "<物品名稱>",<數量>,<是否鑑定>,<精煉值>,<是否損壞>,<卡片1>,<卡片2>,<卡片3>,<卡片4>,<隨機選項 ID 陣列>,<隨機選項數值陣列>,<隨機選項參數陣列>{,<帳號 ID>};
+*getitem4 <物品 ID>,<數量>,<是否鑑定>,<精煉值>,<是否損壞>,<卡片1>,<卡片2>,<卡片3>,<卡片4>,<附魔階級>,<隨機選項 ID 陣列>,<隨機選項數值陣列>,<隨機選項參數陣列>{,<帳號 ID>};
+*getitem4 "<物品名稱>",<數量>,<是否鑑定>,<精煉值>,<是否損壞>,<卡片1>,<卡片2>,<卡片3>,<卡片4>,<附魔階級>,<隨機選項 ID 陣列>,<隨機選項數值陣列>,<隨機選項參數陣列>{,<帳號 ID>};
 
 此指令會將指定數量的物品交給執行指令的角色。
 若有指定選用的帳號 ID，且目標角色目前在線上，物品便會建立在該角色的背包中；
@@ -4692,9 +4692,9 @@ Card1 至 Card4 也會用來儲存具名物品的名稱資訊，以及武器與�
 但這種情況可能造成何種問題，目前尚不確定。
 
 'getitem3' 是 'getitem2' 的進階版本，另外支援物品隨機選項資料：
-<RandomIDArray>：物品隨機選項 ID 陣列變數，請參閱 db/[pre-]re/item_randomopt_db.yml。
-<RandomValueArray>：物品隨機選項數值陣列變數。
-<RandomParamArray>：物品隨機選項參數陣列變數。
+<隨機選項 ID 陣列>：物品隨機選項 ID 陣列變數，請參閱 db/[pre-]re/item_randomopt_db.yml。
+<隨機選項數值陣列>：物品隨機選項數值陣列變數。
+<隨機選項參數陣列>：物品隨機選項參數陣列變數。
 
 'getitem4' 是 'getitem3' 的進階版本，另外支援附魔階級。
 有效的附魔階級如下：
@@ -4714,8 +4714,8 @@ Card1 至 Card4 也會用來儲存具名物品的名稱資訊，以及武器與�
 
 ---------------------------------------
 
-*getitembound <id do item>,<quantidade>,<tipo de limite>{,<ID da conta>};
-*getitembound "<nome do item>",<quantidade>,<tipo de limite>{,<ID da conta>};
+*getitembound <物品 ID>,<數量>,<綁定類型>{,<帳號 ID>};
+*getitembound "<物品名稱>",<數量>,<綁定類型>{,<帳號 ID>};
 
 此指令的運作方式與 'getitem' 相同，但建立的物品會依指定的綁定類型綁定至目標角色。
 以此方式建立的物品無法丟棄、販售、拍賣或透過郵件寄送，部分情況下也無法交易或存入倉庫。
@@ -4728,12 +4728,12 @@ Bound_Char：綁定至角色的物品
 
 ---------------------------------------
 
-*getitembound2 <id do item>,<quantidade>,<identificar>,<refinar>,<atributo>,<cartão1>,<cartão2>,<cartão3>,<cartão4>,<tipo de limite>{,<ID da conta>};
-*getitembound2 "<nome do item>",<quantidade>,<identificar>,<refinar>,<atributo>,<cartão1>,<cartão2>,<cartão3>,<cartão4>,<tipo de limite>{,<ID da conta>};
-*getitembound3 <id do item>,<quantidade>,<identificar>,<refinar>,<atributo>,<cartão1>,<cartão2>,<cartão3>,<cartão4>,<tipo de limite>,<RandomIDArray>,<RandomValueArray>,<RandomParamArray>{,<ID da conta>};
-*getitembound3 "<nome do item>",<quantidade>,<identificar>,<refinar>,<atributo>,<cartão1>,<cartão2>,<cartão3>,<cartão4>,<tipo de limite>,<RandomIDArray>,<RandomValueArray>,<RandomParamArray>{,<ID da conta>};
-*getitembound4 <id do item>,<quantidade>,<identificar>,<refinar>,<atributo>,<cartão1>,<cartão2>,<cartão3>,<cartão4>,<tipo de limite>,<nota>,<RandomIDArray>,<RandomValueArray>,<RandomParamArray>{,<ID da conta>};
-*getitembound4 "<nome do item>",<quantidade>,<identificar>,<refinar>,<atributo>,<cartão1>,<cartão2>,<cartão3>,<cartão4>,<tipo de limite>,<nota>,<RandomIDArray>,<RandomValueArray>,<RandomParamArray>{,<ID da conta>};
+*getitembound2 <物品 ID>,<數量>,<是否鑑定>,<精煉值>,<是否破損>,<卡片欄位 1>,<卡片欄位 2>,<卡片欄位 3>,<卡片欄位 4>,<綁定類型>{,<帳號 ID>};
+*getitembound2 "<物品名稱>",<數量>,<是否鑑定>,<精煉值>,<是否破損>,<卡片欄位 1>,<卡片欄位 2>,<卡片欄位 3>,<卡片欄位 4>,<綁定類型>{,<帳號 ID>};
+*getitembound3 <物品 ID>,<數量>,<是否鑑定>,<精煉值>,<是否破損>,<卡片欄位 1>,<卡片欄位 2>,<卡片欄位 3>,<卡片欄位 4>,<綁定類型>,<隨機選項 ID 陣列>,<隨機選項數值陣列>,<隨機選項參數陣列>{,<帳號 ID>};
+*getitembound3 "<物品名稱>",<數量>,<是否鑑定>,<精煉值>,<是否破損>,<卡片欄位 1>,<卡片欄位 2>,<卡片欄位 3>,<卡片欄位 4>,<綁定類型>,<隨機選項 ID 陣列>,<隨機選項數值陣列>,<隨機選項參數陣列>{,<帳號 ID>};
+*getitembound4 <物品 ID>,<數量>,<是否鑑定>,<精煉值>,<是否破損>,<卡片欄位 1>,<卡片欄位 2>,<卡片欄位 3>,<卡片欄位 4>,<綁定類型>,<附魔階級>,<隨機選項 ID 陣列>,<隨機選項數值陣列>,<隨機選項參數陣列>{,<帳號 ID>};
+*getitembound4 "<物品名稱>",<數量>,<是否鑑定>,<精煉值>,<是否破損>,<卡片欄位 1>,<卡片欄位 2>,<卡片欄位 3>,<卡片欄位 4>,<綁定類型>,<附魔階級>,<隨機選項 ID 陣列>,<隨機選項數值陣列>,<隨機選項參數陣列>{,<帳號 ID>};
 
 此指令的運作方式與 'getitem2' 相同，但建立的物品會依指定的綁定類型綁定至目標角色。
 以此方式建立的物品無法丟棄、販售、拍賣或透過郵件寄送，部分情況下也無法交易或存入倉庫。
@@ -4741,9 +4741,9 @@ Bound_Char：綁定至角色的物品
 綁定類型清單請參閱 'getitembound'。
 
 'getitembound3' 是 'getitembound2' 的進階版本，另外使用物品隨機選項作為額外參數。
-<RandomIDArray>：物品隨機選項的 ID 陣列變數，請參閱 db/[pre-]re/item_randomopt_db.yml。
-<RandomValueArray>：物品隨機選項的數值陣列變數。
-<RandomParamArray>：物品隨機選項的參數陣列變數。
+<隨機選項 ID 陣列>：物品隨機選項的 ID 陣列變數，請參閱 db/[pre-]re/item_randomopt_db.yml。
+<隨機選項數值陣列>：物品隨機選項的數值陣列變數。
+<隨機選項參數陣列>：物品隨機選項的參數陣列變數。
 
 'getitembound4' 是 'getitembound3' 的進階版本，另外使用附魔階級作為額外參數。
 有效的階級如下：
@@ -4754,7 +4754,7 @@ Bound_Char：綁定至角色的物品
 	ENCHANTGRADE_A - A 級
 
 取得幽靈屬性緋紅武器的範例：
-	// +9 Adaga Carmesim [2]
+	// +9 緋紅短劍 [2]
 	setarray .@OptID[0],RDMOPT_WEAPON_ATTR_TELEKINESIS;
 	setarray .@OptVal[0],0;
 	setarray .@OptParam[0],0;
@@ -4762,8 +4762,8 @@ Bound_Char：綁定至角色的物品
 
 ---------------------------------------
 
-*getnameditem <id do item>,<nome do personagem|ID do personagem>;
-*getnameditem "<nome do item>",<nome do personagem|ID do personagem>;
+*getnameditem <物品 ID>,<角色名稱或角色 ID>;
+*getnameditem "<物品名稱>",<角色名稱或角色 ID>;
 
 建立一個以指定角色名稱簽名的物品。
 
@@ -4776,17 +4776,17 @@ Bound_Char：綁定至角色的物品
 範例：
 
 // 若 Aaron 在線上，這會給予目前連線的玩家一個由 Aaron 簽名的蘋果。
-	obter nome do item "Maçã", "Aaron";
+	getnameditem("APPLE","Aaron");
 
 // 範例用途如程式碼所示。
-	if (getnameitem("Apple","Aaron")) {
-		mes "Agora você tem uma Maçã de Aaron!";
+	if (getnameditem("APPLE","Aaron")) {
+		mes "你現在擁有一件由 Aaron 簽名的蘋果！";
 	}
 
 ---------------------------------------
 
-*rentitem <id do item>,<hora>{,<id_da_conta>};
-*rentitem "<nome do item>",<hora>{,<id_da_conta>};
+*rentitem <物品 ID>,<秒數>{,<帳號 ID>};
+*rentitem "<物品名稱>",<秒數>{,<帳號 ID>};
 
 在目前附加角色的物品欄中建立租賃物品。物品會在 <時間> 秒後到期並自動刪除。
 角色收到租賃物品時，聊天視窗會顯示通知；物品即將消失前，也會顯示提醒訊息。
@@ -4801,12 +4801,12 @@ Bound_Char：綁定至角色的物品
 
 ---------------------------------------
 
-*rentitem2 <id do item>,<hora>,<identificar>,<refinar>,<atributo>,<cartão1>,<cartão2>,<cartão3>,<cartão4>{,<id_da_conta>};
-*rentitem2 "<nome do item>",<hora>,<identificar>,<refinar>,<atributo>,<cartão1>,<cartão2>,<cartão3>,<cartão4>{,<id_da_conta>};
-*rentitem3 <id do item>,<hora>,<identificar>,<refinar>,<atributo>,<cartão1>,<cartão2>,<cartão3>,<cartão4>,<RandomIDArray>,<RandomValueArray>,<RandomParamArray>{,<id_da_conta>};
-*rentitem3 "<nome do item>",<hora>,<identificar>,<refinar>,<atributo>,<cartão1>,<cartão2>,<cartão3>,<cartão4>,<RandomIDArray>,<RandomValueArray>,<RandomParamArray>{,<id_da_conta>};
-*rentitem4 <id do item>,<hora>,<identificar>,<refinar>,<atributo>,<cartão1>,<cartão2>,<cartão3>,<cartão4>,<nota>,<RandomIDArray>,<RandomValueArray>,<RandomParamArray>{,<id_da_conta>};
-*rentitem4 "<nome do item>",<hora>,<identificar>,<refinar>,<atributo>,<cartão1>,<cartão2>,<cartão3>,<cartão4>,<nota>,<RandomIDArray>,<RandomValueArray>,<RandomParamArray>{,<id_da_conta>};
+*rentitem2 <物品 ID>,<秒數>,<是否鑑定>,<精煉值>,<是否破損>,<卡片欄位 1>,<卡片欄位 2>,<卡片欄位 3>,<卡片欄位 4>{,<帳號 ID>};
+*rentitem2 "<物品名稱>",<秒數>,<是否鑑定>,<精煉值>,<是否破損>,<卡片欄位 1>,<卡片欄位 2>,<卡片欄位 3>,<卡片欄位 4>{,<帳號 ID>};
+*rentitem3 <物品 ID>,<秒數>,<是否鑑定>,<精煉值>,<是否破損>,<卡片欄位 1>,<卡片欄位 2>,<卡片欄位 3>,<卡片欄位 4>,<隨機選項 ID 陣列>,<隨機選項數值陣列>,<隨機選項參數陣列>{,<帳號 ID>};
+*rentitem3 "<物品名稱>",<秒數>,<是否鑑定>,<精煉值>,<是否破損>,<卡片欄位 1>,<卡片欄位 2>,<卡片欄位 3>,<卡片欄位 4>,<隨機選項 ID 陣列>,<隨機選項數值陣列>,<隨機選項參數陣列>{,<帳號 ID>};
+*rentitem4 <物品 ID>,<秒數>,<是否鑑定>,<精煉值>,<是否破損>,<卡片欄位 1>,<卡片欄位 2>,<卡片欄位 3>,<卡片欄位 4>,<附魔階級>,<隨機選項 ID 陣列>,<隨機選項數值陣列>,<隨機選項參數陣列>{,<帳號 ID>};
+*rentitem4 "<物品名稱>",<秒數>,<是否鑑定>,<精煉值>,<是否破損>,<卡片欄位 1>,<卡片欄位 2>,<卡片欄位 3>,<卡片欄位 4>,<附魔階級>,<隨機選項 ID 陣列>,<隨機選項數值陣列>,<隨機選項參數陣列>{,<帳號 ID>};
 
 在目前附加角色的物品欄中建立租賃物品。物品會在 <時間> 秒後到期並自動刪除。
 詳細說明請參閱 'rentitem'。
@@ -4814,9 +4814,9 @@ Bound_Char：綁定至角色的物品
 擴充參數的說明請參閱 'getitem2'。
 
 'rentitem3' 是 'rentitem2' 的進階版本，另外使用物品隨機選項作為額外參數。
-<RandomIDArray>：物品隨機選項的 ID 陣列變數，請參閱 db/[pre-]re/item_randomopt_db.yml。
-<RandomValueArray>：物品隨機選項的數值陣列變數。
-<RandomParamArray>：物品隨機選項的參數陣列變數。
+<隨機選項 ID 陣列>：物品隨機選項的 ID 陣列變數，請參閱 db/[pre-]re/item_randomopt_db.yml。
+<隨機選項數值陣列>：物品隨機選項的數值陣列變數。
+<隨機選項參數陣列>：物品隨機選項的參數陣列變數。
 
 'rentitem4' 是 'rentitem3' 的進階版本，另外使用附魔階級作為額外參數。
 有效的階級如下：
@@ -4827,7 +4827,7 @@ Bound_Char：綁定至角色的物品
 	ENCHANTGRADE_A - A 級
 
 取得幽靈屬性緋紅武器的範例：
-	// +9 Adaga Carmesim [2]
+	// +9 緋紅短劍 [2]
 	setarray .@OptID[0],RDMOPT_WEAPON_ATTR_TELEKINESIS;
 	setarray .@OptVal[0],0;
 	setarray .@OptParam[0],0;
@@ -4835,8 +4835,8 @@ Bound_Char：綁定至角色的物品
 
 ---------------------------------------
 
-*makeitem <id do item>,<quantidade>,"<nome do mapa>",<X>,<Y>{,<canShowEffect>};
-*makeitem "<nome do item>",<quantidade>,"<nome do mapa>",<X>,<Y>{,<canShowEffect>};
+*makeitem <物品 ID>,<數量>,"<地圖名稱>",<X>,<Y>{,<是否顯示特效>};
+*makeitem "<物品名稱>",<數量>,"<地圖名稱>",<X>,<Y>{,<是否顯示特效>};
 
 此指令會在地圖指定的格子上建立物品。
 
@@ -4845,26 +4845,26 @@ Bound_Char：綁定至角色的物品
 
 與 'getitem' 相同，此指令也接受資料庫中的英文名稱欄位；若找不到指定名稱，則會建立蘋果。
 若地圖名稱指定為 "this"，則會使用呼叫角色目前所在的地圖。
-若 <canShowEffect> 旗標設為 true，且物品資料庫的 DropEffect 旗標允許，
+若 <是否顯示特效> 旗標設為 true，且物品資料庫的 DropEffect 旗標允許，
 物品掉落時便會在地面顯示柱狀特效。
 
 ---------------------------------------
 
-*makeitem2 <id do item>,<quantidade>,"<nome do mapa>",<X>,<Y>,<identificar>,<refinar>,<atributo>,<cartão1>,<cartão2>,<cartão3>,<cartão4>{,<canShowEffect>};
-*makeitem2 "<nome do item>",<quantidade>,"<nome do mapa>",<X>,<Y>,<identificar>,<refinar>,<atributo>,<cartão1>,<cartão2>,<cartão3>,<cartão4>{,<canShowEffect>};
-*makeitem3 <id do item>,<quantidade>,"<nome do mapa>",<X>,<Y>,<identificar>,<refinar>,<atributo>,<cartão1>,<cartão2>,<cartão3>,<cartão4>,<RandomIDArray>,<RandomValueArray>,<RandomParamArray>{,<canShowEffect>};
-*makeitem3 "<nome do item>",<quantidade>,"<nome do mapa>",<X>,<Y>,<identificar>,<refinar>,<atributo>,<cartão1>,<cartão2>,<cartão3>,<cartão4>,<RandomIDArray>,<RandomValueArray>,<RandomParamArray>{,<canShowEffect>};
-*makeitem4 <id do item>,<quantidade>,"<nome do mapa>",<X>,<Y>,<identificar>,<refinar>,<atributo>,<cartão1>,<cartão2>,<cartão3>,<cartão4>,<nota>,<RandomIDArray>,<RandomValueArray>,<RandomParamArray>{,<canShowEffect>};
-*makeitem4 "<nome do item>",<quantidade>,"<nome do mapa>",<X>,<Y>,<identificar>,<refinar>,<atributo>,<cartão1>,<cartão2>,<cartão3>,<cartão4>,<nota>,<RandomIDArray>,<RandomValueArray>,<RandomParamArray>{,<canShowEffect>};
+*makeitem2 <物品 ID>,<數量>,"<地圖名稱>",<X>,<Y>,<是否鑑定>,<精煉值>,<是否破損>,<卡片欄位 1>,<卡片欄位 2>,<卡片欄位 3>,<卡片欄位 4>{,<是否顯示特效>};
+*makeitem2 "<物品名稱>",<數量>,"<地圖名稱>",<X>,<Y>,<是否鑑定>,<精煉值>,<是否破損>,<卡片欄位 1>,<卡片欄位 2>,<卡片欄位 3>,<卡片欄位 4>{,<是否顯示特效>};
+*makeitem3 <物品 ID>,<數量>,"<地圖名稱>",<X>,<Y>,<是否鑑定>,<精煉值>,<是否破損>,<卡片欄位 1>,<卡片欄位 2>,<卡片欄位 3>,<卡片欄位 4>,<隨機選項 ID 陣列>,<隨機選項數值陣列>,<隨機選項參數陣列>{,<是否顯示特效>};
+*makeitem3 "<物品名稱>",<數量>,"<地圖名稱>",<X>,<Y>,<是否鑑定>,<精煉值>,<是否破損>,<卡片欄位 1>,<卡片欄位 2>,<卡片欄位 3>,<卡片欄位 4>,<隨機選項 ID 陣列>,<隨機選項數值陣列>,<隨機選項參數陣列>{,<是否顯示特效>};
+*makeitem4 <物品 ID>,<數量>,"<地圖名稱>",<X>,<Y>,<是否鑑定>,<精煉值>,<是否破損>,<卡片欄位 1>,<卡片欄位 2>,<卡片欄位 3>,<卡片欄位 4>,<附魔階級>,<隨機選項 ID 陣列>,<隨機選項數值陣列>,<隨機選項參數陣列>{,<是否顯示特效>};
+*makeitem4 "<物品名稱>",<數量>,"<地圖名稱>",<X>,<Y>,<是否鑑定>,<精煉值>,<是否破損>,<卡片欄位 1>,<卡片欄位 2>,<卡片欄位 3>,<卡片欄位 4>,<附魔階級>,<隨機選項 ID 陣列>,<隨機選項數值陣列>,<隨機選項參數陣列>{,<是否顯示特效>};
 
 此指令會在地圖指定的格子上建立物品，詳細說明請參閱 'makeitem'。
 
 擴充參數的說明請參閱 'getitem2'。
 
 'makeitem3' 是 'makeitem2' 的進階版本，另外使用物品隨機選項作為額外參數。
-<RandomIDArray>：物品隨機選項的 ID 陣列變數，請參閱 db/[pre-]re/item_randomopt_db.yml。
-<RandomValueArray>：物品隨機選項的數值陣列變數。
-<RandomParamArray>：物品隨機選項的參數陣列變數。
+<隨機選項 ID 陣列>：物品隨機選項的 ID 陣列變數，請參閱 db/[pre-]re/item_randomopt_db.yml。
+<隨機選項數值陣列>：物品隨機選項的數值陣列變數。
+<隨機選項參數陣列>：物品隨機選項的參數陣列變數。
 
 'makeitem4' 是 'makeitem3' 的進階版本，另外使用附魔階級作為額外參數。
 有效的階級如下：
@@ -4879,47 +4879,47 @@ Bound_Char：綁定至角色的物品
 	// 附帶無屬性抗性 +10%，以及對半人形或玩家的傷害減免 +5%
 	// 觸發條件：擊敗女武神蘭特克力斯
 	OnNPCKillEvent:
-		if (killedrid == 1751 && rand(0,10000) > 9950) { // Valquíria Randgris
-			obtermapxy(.@map$,.@x,.@y,BL_PC);
+		if (killedrid == 1751 && rand(0,10000) > 9950) { // 女武神蘭特克力斯
+			getmapxy(.@map$,.@x,.@y,BL_PC);
 			setarray .@OptID[0],RDMOPT_ATTR_TOLERACE_NADA,RDMOPT_RACE_TOLERACE_HUMAN;
 			setarray .@OptVal[0],10,5;
 			setarray .@OptParam[0],0;
-			makeitem3 2115,1,.@mapa$,.@x,.@y,0,0,0,0,0,0,0,.@OptID,.@OptVal,.@OptParam;
+			makeitem3 2115,1,.@map$,.@x,.@y,0,0,0,0,0,0,0,.@OptID,.@OptVal,.@OptParam;
 		}
 		end;
 
 ---------------------------------------
 
-*cleanarea "<nome do mapa>",<x1>,<y1>,<x2>,<y2>;
-*cleanmap "<nome do mapa>";
+*cleanarea "<地圖名稱>",<x1>,<y1>,<x2>,<y2>;
+*cleanmap "<地圖名稱>";
 
 這些指令會清除指定地圖地面上的所有物品，可指定 x1/y1 至 x2/y2 的矩形範圍，或清除整張地圖。
 
 ---------------------------------------
 
-*searchitem <nome do array>,"<nome do item>";
+*searchitem <陣列名稱>,"<物品名稱>";
 
 此指令會將名稱符合指定條件的物品 ID 填入指定陣列，並回傳找到的物品數量。
 基於效能考量，結果陣列最多只會包含 10 個物品。
 
-	mes "Que item você está procurando?";
-	entrada .@nome$;
-	.@qty = item de pesquisa(.@corresponde[0],.@nome$);
-	mes "Eu encontrei " + .@qty + " itens:";
-	para (.@i = 0; .@i < .@qty; .@i++)
-		// Nome de exibição (por exemplo: "Apple[0]")
+	mes "你要搜尋哪一件物品？";
+	input .@nome$;
+	.@qty = searchitem(.@matches[0],.@nome$);
+	mes "找到 " + .@qty + " 件物品：";
+	for (.@i = 0; .@i < .@qty; .@i++)
+		// 顯示名稱（例如：「Apple[0]」）
 		mes getitemname(.@matches[.@i]) + "[" + getitemslots(.@matches[.@i]) + "]";
 
 ---------------------------------------
 
-*delitem <id do item>,<valor>{,<ID da conta>};
-*delitem "<nome do item>",<quantidade>{,<ID da conta>};
+*delitem <物品 ID>,<數量>{,<帳號 ID>};
+*delitem "<物品名稱>",<數量>{,<帳號 ID>};
 
-Este comando removerá uma quantidade específica de itens do personagem invocador/alvo.
-Como todos os comandos de item, ele usa o ID do item encontrado em 'db/item_db.yml'.
+此指令會從呼叫者／目標角色身上刪除指定數量的物品。
+與所有物品指令相同，此指令使用 'db/item_db.yml' 中的物品 ID。
 
-    delitem 502,10; // A pessoa perderá 10 maçãs
-    delitem 617,1; // A pessoa perderá 1 Caixa Violeta Velha
+    delitem 502,10; // 玩家會失去 10 顆蘋果
+    delitem 617,1; // 玩家會失去 1 個舊紫色寶箱
 
 刪除物品前，建議先確認玩家確實持有足夠數量。
 若嘗試刪除的數量超過玩家持有量，玩家會失去目前持有的所有該物品，且腳本會因錯誤而終止。
@@ -4929,12 +4929,12 @@ Como todos os comandos de item, ele usa o ID do item encontrado em 'db/item_db.y
 
 ---------------------------------------
 
-*cartdelitem <id do item>,<valor>{,<ID da conta>};
-*cartdelitem "<nome do item>",<valor>{,<ID da conta>};
-*storagedelitem <id do item>,<quantidade>{,<ID da conta>};
-*storagedelitem "<nome do item>",<quantidade>{,<ID da conta>};
-*guildstoragedelitem <id do item>,<quantidade>{,<ID da conta>};
-*guildstoragedelitem "<nome do item>",<quantidade>{,<ID da conta>};
+*cartdelitem <物品 ID>,<數量>{,<帳號 ID>};
+*cartdelitem "<物品名稱>",<數量>{,<帳號 ID>};
+*storagedelitem <物品 ID>,<數量>{,<帳號 ID>};
+*storagedelitem "<物品名稱>",<數量>{,<帳號 ID>};
+*guildstoragedelitem <物品 ID>,<數量>{,<帳號 ID>};
+*guildstoragedelitem "<物品名稱>",<數量>{,<帳號 ID>};
 
 此指令的運作方式與 'delitem' 相同，但刪除的目標改為玩家的手推車、個人倉庫或公會倉庫。
 
@@ -4943,26 +4943,26 @@ Como todos os comandos de item, ele usa o ID do item encontrado em 'db/item_db.y
 
 ---------------------------------------
 
-*delitem2 <id do item>,<quantidade>,<identificar>,<refinar>,<atributo>,<cartão1>,<cartão2>,<cartão3>,<cartão4>{,<ID da conta>};
-*delitem2 "<nome do item>",<quantidade>,<identificar>,<refinar>,<atributo>,<cartão1>,<cartão2>,<cartão3>,<cartão4>{,<ID da conta>};
-*delitem3 <id do item>,<quantidade>,<identificar>,<refinar>,<atributo>,<cartão1>,<cartão2>,<cartão3>,<cartão4>,<RandomIDArray>,<RandomValueArray>,<RandomParamArray>{,<ID da conta>};
-*delitem3 "<nome do item>",<quantidade>,<identificar>,<refinar>,<atributo>,<cartão1>,<cartão2>,<cartão3>,<cartão4>,<RandomIDArray>,<RandomValueArray>,<RandomParamArray>{,<ID da conta>};
-*delitem4 <id do item>,<quantidade>,<identificar>,<refinar>,<atributo>,<cartão1>,<cartão2>,<cartão3>,<cartão4>,<nota>,<RandomIDArray>,<RandomValueArray>,<RandomParamArray>{,<ID da conta>};
-*delitem4 "<nome do item>",<quantidade>,<identificar>,<refinar>,<atributo>,<cartão1>,<cartão2>,<cartão3>,<cartão4>,<nota>,<RandomIDArray>,<RandomValueArray>,<RandomParamArray>{,<ID da conta>};
+*delitem2 <物品 ID>,<數量>,<是否鑑定>,<精煉值>,<是否破損>,<卡片欄位 1>,<卡片欄位 2>,<卡片欄位 3>,<卡片欄位 4>{,<帳號 ID>};
+*delitem2 "<物品名稱>",<數量>,<是否鑑定>,<精煉值>,<是否破損>,<卡片欄位 1>,<卡片欄位 2>,<卡片欄位 3>,<卡片欄位 4>{,<帳號 ID>};
+*delitem3 <物品 ID>,<數量>,<是否鑑定>,<精煉值>,<是否破損>,<卡片欄位 1>,<卡片欄位 2>,<卡片欄位 3>,<卡片欄位 4>,<隨機選項 ID 陣列>,<隨機選項數值陣列>,<隨機選項參數陣列>{,<帳號 ID>};
+*delitem3 "<物品名稱>",<數量>,<是否鑑定>,<精煉值>,<是否破損>,<卡片欄位 1>,<卡片欄位 2>,<卡片欄位 3>,<卡片欄位 4>,<隨機選項 ID 陣列>,<隨機選項數值陣列>,<隨機選項參數陣列>{,<帳號 ID>};
+*delitem4 <物品 ID>,<數量>,<是否鑑定>,<精煉值>,<是否破損>,<卡片欄位 1>,<卡片欄位 2>,<卡片欄位 3>,<卡片欄位 4>,<附魔階級>,<隨機選項 ID 陣列>,<隨機選項數值陣列>,<隨機選項參數陣列>{,<帳號 ID>};
+*delitem4 "<物品名稱>",<數量>,<是否鑑定>,<精煉值>,<是否破損>,<卡片欄位 1>,<卡片欄位 2>,<卡片欄位 3>,<卡片欄位 4>,<附魔階級>,<隨機選項 ID 陣列>,<隨機選項數值陣列>,<隨機選項參數陣列>{,<帳號 ID>};
 
 此指令會從呼叫者／目標角色身上刪除指定數量的物品。
 擴充參數的說明請參閱 'getitem2'。
 
 'delitem3' 是 'delitem2' 的進階版本，另外會將物品隨機選項納入比對條件。
-<RandomIDArray>：物品隨機選項的 ID 陣列變數，請參閱 db/[pre-]re/item_randomopt_db.yml。
-<RandomValueArray>：物品隨機選項的數值陣列變數。
-<RandomParamArray>：物品隨機選項的參數陣列變數。
+<隨機選項 ID 陣列>：物品隨機選項的 ID 陣列變數，請參閱 db/[pre-]re/item_randomopt_db.yml。
+<隨機選項數值陣列>：物品隨機選項的數值陣列變數。
+<隨機選項參數陣列>：物品隨機選項的參數陣列變數。
 
 'delitem4' 是 'delitem3' 的進階版本，另外會將附魔階級納入比對條件。
 
 ---------------------------------------
 
-*delitemidx <índice>{,<quantidade>{,<id do caractere>}}
+*delitemidx <索引>{,<數量>{,<角色 ID>}}
 
 此指令會刪除指定物品欄索引位置的物品。
 
@@ -4974,22 +4974,22 @@ Como todos os comandos de item, ele usa o ID do item encontrado em 'db/item_db.y
 
 刪除成功時，此指令回傳 true；若指定索引中的物品無法刪除，或該索引的物品數量不足，則回傳 false。
 
-Exemplo:
+範例：
 
-	// Isso removerá todas as Poções Vermelhas do inventário do jogador
-	obterlistadeinventário();
-	para (.@i = 0; .@i < @inventorylist_count; ++.@i)
+	// 從玩家物品欄中刪除所有紅色藥水
+	getinventorylist();
+	for (.@i = 0; .@i < @inventorylist_count; ++.@i)
 		if (@inventorylist_id[.@i] == 501)
 			delitemidx @inventorylist_idx[.@i];
 
 ---------------------------------------
 
-*cartdelitem2 <id do item>,<quantidade>,<identificar>,<refinar>,<atributo>,<cartão1>,<cartão2>,<cartão3>,<cartão4>{,<ID da conta>};
-*cartdelitem2 "<nome do item>",<quantidade>,<identificar>,<refinar>,<atributo>,<cartão1>,<cartão2>,<cartão3>,<cartão4>{,<ID da conta>};
-*storagedelitem2 <id do item>,<quantidade>,<identificar>,<refinar>,<atributo>,<cartão1>,<cartão2>,<cartão3>,<cartão4>{,<ID da conta>};
-*storagedelitem2 "<nome do item>",<quantidade>,<identificar>,<refinar>,<atributo>,<cartão1>,<cartão2>,<cartão3>,<cartão4>{,<ID da conta>};
-*guildstoragedelitem2 <id do item>,<quantidade>,<identificar>,<refinar>,<atributo>,<cartão1>,<cartão2>,<cartão3>,<cartão4>{,<ID da conta>};
-*guildstoragedelitem2 "<nome do item>",<quantidade>,<identificar>,<refinar>,<atributo>,<cartão1>,<cartão2>,<cartão3>,<cartão4>{,<ID da conta>};
+*cartdelitem2 <物品 ID>,<數量>,<是否鑑定>,<精煉值>,<是否破損>,<卡片欄位 1>,<卡片欄位 2>,<卡片欄位 3>,<卡片欄位 4>{,<帳號 ID>};
+*cartdelitem2 "<物品名稱>",<數量>,<是否鑑定>,<精煉值>,<是否破損>,<卡片欄位 1>,<卡片欄位 2>,<卡片欄位 3>,<卡片欄位 4>{,<帳號 ID>};
+*storagedelitem2 <物品 ID>,<數量>,<是否鑑定>,<精煉值>,<是否破損>,<卡片欄位 1>,<卡片欄位 2>,<卡片欄位 3>,<卡片欄位 4>{,<帳號 ID>};
+*storagedelitem2 "<物品名稱>",<數量>,<是否鑑定>,<精煉值>,<是否破損>,<卡片欄位 1>,<卡片欄位 2>,<卡片欄位 3>,<卡片欄位 4>{,<帳號 ID>};
+*guildstoragedelitem2 <物品 ID>,<數量>,<是否鑑定>,<精煉值>,<是否破損>,<卡片欄位 1>,<卡片欄位 2>,<卡片欄位 3>,<卡片欄位 4>{,<帳號 ID>};
+*guildstoragedelitem2 "<物品名稱>",<數量>,<是否鑑定>,<精煉值>,<是否破損>,<卡片欄位 1>,<卡片欄位 2>,<卡片欄位 3>,<卡片欄位 4>{,<帳號 ID>};
 
 此指令的運作方式與 'delitem2' 相同，但刪除的目標改為玩家的手推車、個人倉庫或公會倉庫。
 
@@ -4998,31 +4998,31 @@ Exemplo:
 
 ---------------------------------------
 
-*countitem(<id do item>{,<ID da conta>})
-*countitem("<nome do item>"{,<IDdaconta>})
+*countitem(<物品 ID>{,<帳號 ID>})
+*countitem("<物品名稱>"{,<帳號 ID>})
 
 此函式會回傳呼叫者角色物品欄中，指定物品 ID 的持有數量。
 
-	mes "[Verificador de Itens]";
-	mes "Hmmm, parece que você tem " + countitem(502) + " maçãs";
+	mes "[物品數量檢查]";
+	mes "嗯，你目前持有 " + countitem(502) + " 顆蘋果。";
 	close;
 
 與 'getitem' 相同，此函式也接受資料庫中的英文名稱作為參數。
 
 若要在句尾顯示數量，可以透過字串串接完成：
 
-	mes "[Verificador de Itens]";
-	mes "Hmmm, o número total de maçãs que você está segurando é " + countitem("APPLE");
+	mes "[物品數量檢查]";
+	mes "嗯，你目前持有的蘋果總數為 " + countitem("APPLE");
 	close;
 
 ---------------------------------------
 
-*cartcountitem(<id do item>{,<id da conta>})
-*cartcountitem("<nome do item>"{,<IDdaconta>})
-*storagecountitem(<id do item>{,<id da conta>})
-*storagecountitem("<nome do item>"{,<ID da conta>})
-*guildstoragecountitem(<nomeID>{,<contaID>})
-*guildstoragecountitem("<nome do item>"{,<ID da conta>})
+*cartcountitem(<物品 ID>{,<帳號 ID>})
+*cartcountitem("<物品名稱>"{,<帳號 ID>})
+*storagecountitem(<物品 ID>{,<帳號 ID>})
+*storagecountitem("<物品名稱>"{,<帳號 ID>})
+*guildstoragecountitem(<物品 ID 或名稱>{,<帳號 ID>})
+*guildstoragecountitem("<物品名稱>"{,<帳號 ID>})
 
 此指令的運作方式與 'countitem' 相同，但會改為計算玩家手推車、個人倉庫或公會倉庫中的物品數量。
 
@@ -5031,12 +5031,12 @@ Exemplo:
 
 ---------------------------------------
 
-*countitem2(<id do item>,<identificar>,<refinar>,<atributo>,<cartão1>,<cartão2>,<cartão3>,<cartão4>{,<IDdaconta>})
-*countitem2("<nome do item>",<identificar>,<refinar>,<atributo>,<cartão1>,<cartão2>,<cartão3>,<cartão4>{,<IDdaconta>})
-*countitem3(<id do item>,<identificar>,<refinar>,<atributo>,<cartão1>,<cartão2>,<cartão3>,<cartão4>,<RandomIDArray>,<RandomValueArray>,<RandomParamArray>{,<accountID>})
-*countitem3("<nome do item>",<identificar>,<refinar>,<atributo>,<cartão1>,<cartão2>,<cartão3>,<cartão4>,<RandomIDArray>,<RandomValueArray>,<RandomParamArray>{,<accountID>})
-*countitem4(<id do item>,<identificar>,<refinar>,<atributo>,<cartão1>,<cartão2>,<cartão3>,<cartão4>,<nota>,<RandomIDArray>,<RandomValueArray>,<RandomParamArray>{,<accountID>})
-*countitem4("<nome do item>",<identificar>,<refinar>,<atributo>,<cartão1>,<cartão2>,<cartão3>,<cartão4>,<nota>,<RandomIDArray>,<RandomValueArray>,<RandomParamArray>{,<accountID>})
+*countitem2(<物品 ID>,<是否鑑定>,<精煉值>,<是否破損>,<卡片欄位 1>,<卡片欄位 2>,<卡片欄位 3>,<卡片欄位 4>{,<帳號 ID>})
+*countitem2("<物品名稱>",<是否鑑定>,<精煉值>,<是否破損>,<卡片欄位 1>,<卡片欄位 2>,<卡片欄位 3>,<卡片欄位 4>{,<帳號 ID>})
+*countitem3(<物品 ID>,<是否鑑定>,<精煉值>,<是否破損>,<卡片欄位 1>,<卡片欄位 2>,<卡片欄位 3>,<卡片欄位 4>,<隨機選項 ID 陣列>,<隨機選項數值陣列>,<隨機選項參數陣列>{,<帳號 ID>})
+*countitem3("<物品名稱>",<是否鑑定>,<精煉值>,<是否破損>,<卡片欄位 1>,<卡片欄位 2>,<卡片欄位 3>,<卡片欄位 4>,<隨機選項 ID 陣列>,<隨機選項數值陣列>,<隨機選項參數陣列>{,<帳號 ID>})
+*countitem4(<物品 ID>,<是否鑑定>,<精煉值>,<是否破損>,<卡片欄位 1>,<卡片欄位 2>,<卡片欄位 3>,<卡片欄位 4>,<附魔階級>,<隨機選項 ID 陣列>,<隨機選項數值陣列>,<隨機選項參數陣列>{,<帳號 ID>})
+*countitem4("<物品名稱>",<是否鑑定>,<精煉值>,<是否破損>,<卡片欄位 1>,<卡片欄位 2>,<卡片欄位 3>,<卡片欄位 4>,<附魔階級>,<隨機選項 ID 陣列>,<隨機選項數值陣列>,<隨機選項參數陣列>{,<帳號 ID>})
 
 'countitem' 的擴充版本，用於計算已建立、插卡或精煉等特殊物品。
 
@@ -5044,20 +5044,20 @@ Exemplo:
 擴充參數的說明請參閱 'getitem2'。
 
 'countitem3' 是 'countitem2' 的進階版本，另外會將物品隨機選項納入比對條件。
-<RandomIDArray>：物品隨機選項的 ID 陣列變數，請參閱 db/[pre-]re/item_randomopt_db.yml。
-<RandomValueArray>：物品隨機選項的數值陣列變數。
-<RandomParamArray>：物品隨機選項的參數陣列變數。
+<隨機選項 ID 陣列>：物品隨機選項的 ID 陣列變數，請參閱 db/[pre-]re/item_randomopt_db.yml。
+<隨機選項數值陣列>：物品隨機選項的數值陣列變數。
+<隨機選項參數陣列>：物品隨機選項的參數陣列變數。
 
 'countitem4' 是 'countitem3' 的進階版本，另外會將附魔階級納入比對條件。
 
 ---------------------------------------
 
-*cartcountitem2(<id do item>,<identificar>,<refinar>,<atributo>,<cartão1>,<cartão2>,<cartão3>,<cartão4>{,<IDdaconta>})
-*cartcountitem2("<nome do item>",<identificar>,<refinar>,<atributo>,<cartão1>,<cartão2>,<cartão3>,<cartão4>{,<IDdaconta>})
-*storagecountitem2(<id do item>,<identificar>,<refinar>,<atributo>,<cartão1>,<cartão2>,<cartão3>,<cartão4>{,<IDdaconta>})
-*storagecountitem2("<nome do item>",<identificar>,<refinar>,<atributo>,<cartão1>,<cartão2>,<cartão3>,<cartão4>{,<IDdaconta>})
-*guildstoragecountitem2(<nomeID>,<Identificado>,<Refinar>,<Atributo>,<Cartão0>,<Cartão1>,<Cartão2>,<Cartão3>{,<IDdaconta>})
-*guildstoragecountitem2("<nome do item>",<Identificado>,<Refinar>,<Atributo>,<Cartão0>,<Cartão1>,<Cartão2>,<Cartão3>{,<IDdaconta>})
+*cartcountitem2(<物品 ID>,<是否鑑定>,<精煉值>,<是否破損>,<卡片欄位 1>,<卡片欄位 2>,<卡片欄位 3>,<卡片欄位 4>{,<帳號 ID>})
+*cartcountitem2("<物品名稱>",<是否鑑定>,<精煉值>,<是否破損>,<卡片欄位 1>,<卡片欄位 2>,<卡片欄位 3>,<卡片欄位 4>{,<帳號 ID>})
+*storagecountitem2(<物品 ID>,<是否鑑定>,<精煉值>,<是否破損>,<卡片欄位 1>,<卡片欄位 2>,<卡片欄位 3>,<卡片欄位 4>{,<帳號 ID>})
+*storagecountitem2("<物品名稱>",<是否鑑定>,<精煉值>,<是否破損>,<卡片欄位 1>,<卡片欄位 2>,<卡片欄位 3>,<卡片欄位 4>{,<帳號 ID>})
+*guildstoragecountitem2(<物品 ID 或名稱>,<Identificado>,<Refinar>,<Atributo>,<Cartão0>,<Cartão1>,<Cartão2>,<Cartão3>{,<帳號 ID>})
+*guildstoragecountitem2("<物品名稱>",<Identificado>,<Refinar>,<Atributo>,<Cartão0>,<Cartão1>,<Cartão2>,<Cartão3>{,<帳號 ID>})
 
 此指令的運作方式與 'countitem2' 相同，但會改為計算玩家手推車、個人倉庫或公會倉庫中的物品數量。
 
@@ -5066,19 +5066,19 @@ Exemplo:
 
 ---------------------------------------
 
-*rentalcountitem(<id do item>{,<id da conta>})
-*rentalcountitem("<nome do item>"{,<IDdaconta>})
+*rentalcountitem(<物品 ID>{,<帳號 ID>})
+*rentalcountitem("<物品名稱>"{,<帳號 ID>})
 
 此函式會回傳呼叫者角色物品欄中，指定物品 ID 的租賃物品數量。
 
 ---------------------------------------
 
-*rentalcountitem2(<id do item>,<identificar>,<refinar>,<atributo>,<cartão1>,<cartão2>,<cartão3>,<cartão4>{,<IDdaconta>})
-*rentalcountitem2("<nome do item>",<identificar>,<refinar>,<atributo>,<cartão1>,<cartão2>,<cartão3>,<cartão4>{,<IDdaconta>})
-*rentalcountitem3(<id do item>,<identificar>,<refinar>,<atributo>,<cartão1>,<cartão2>,<cartão3>,<cartão4>,<RandomIDArray>,<RandomValueArray>,<RandomParamArray>{,<accountID>})
-*rentalcountitem3("<nome do item>",<identificar>,<refinar>,<atributo>,<cartão1>,<cartão2>,<cartão3>,<cartão4>,<RandomIDArray>,<RandomValueArray>,<RandomParamArray>{,<accountID>})
-*rentalcountitem4(<id do item>,<identificar>,<refinar>,<atributo>,<cartão1>,<cartão2>,<cartão3>,<cartão4>,<nota>,<RandomIDArray>,<RandomValueArray>,<RandomParamArray>{,<accountID>})
-*rentalcountitem4("<nome do item>",<identificar>,<refinar>,<atributo>,<cartão1>,<cartão2>,<cartão3>,<cartão4>,<nota>,<RandomIDArray>,<RandomValueArray>,<RandomParamArray>{,<accountID>})
+*rentalcountitem2(<物品 ID>,<是否鑑定>,<精煉值>,<是否破損>,<卡片欄位 1>,<卡片欄位 2>,<卡片欄位 3>,<卡片欄位 4>{,<帳號 ID>})
+*rentalcountitem2("<物品名稱>",<是否鑑定>,<精煉值>,<是否破損>,<卡片欄位 1>,<卡片欄位 2>,<卡片欄位 3>,<卡片欄位 4>{,<帳號 ID>})
+*rentalcountitem3(<物品 ID>,<是否鑑定>,<精煉值>,<是否破損>,<卡片欄位 1>,<卡片欄位 2>,<卡片欄位 3>,<卡片欄位 4>,<隨機選項 ID 陣列>,<隨機選項數值陣列>,<隨機選項參數陣列>{,<帳號 ID>})
+*rentalcountitem3("<物品名稱>",<是否鑑定>,<精煉值>,<是否破損>,<卡片欄位 1>,<卡片欄位 2>,<卡片欄位 3>,<卡片欄位 4>,<隨機選項 ID 陣列>,<隨機選項數值陣列>,<隨機選項參數陣列>{,<帳號 ID>})
+*rentalcountitem4(<物品 ID>,<是否鑑定>,<精煉值>,<是否破損>,<卡片欄位 1>,<卡片欄位 2>,<卡片欄位 3>,<卡片欄位 4>,<附魔階級>,<隨機選項 ID 陣列>,<隨機選項數值陣列>,<隨機選項參數陣列>{,<帳號 ID>})
+*rentalcountitem4("<物品名稱>",<是否鑑定>,<精煉值>,<是否破損>,<卡片欄位 1>,<卡片欄位 2>,<卡片欄位 3>,<卡片欄位 4>,<附魔階級>,<隨機選項 ID 陣列>,<隨機選項數值陣列>,<隨機選項參數陣列>{,<帳號 ID>})
 
 'rentalcountitem' 的擴充版本，用於計算已建立、插卡或偽造等特殊租賃物品。
 
@@ -5086,22 +5086,22 @@ Exemplo:
 擴充參數的說明請參閱 'getitem2'。
 
 'rentalcountitem3' 是 'rentalcountitem2' 的進階版本，另外會將物品隨機選項納入比對條件。
-<RandomIDArray>：物品隨機選項的 ID 陣列變數，請參閱 db/[pre-]re/item_randomopt_db.yml。
-<RandomValueArray>：物品隨機選項的數值陣列變數。
-<RandomParamArray>：物品隨機選項的參數陣列變數。
+<隨機選項 ID 陣列>：物品隨機選項的 ID 陣列變數，請參閱 db/[pre-]re/item_randomopt_db.yml。
+<隨機選項數值陣列>：物品隨機選項的數值陣列變數。
+<隨機選項參數陣列>：物品隨機選項的參數陣列變數。
 
 'rentalcountitem4' 是 'rentalcountitem3' 的進階版本，另外會將附魔階級納入比對條件。
 
 ---------------------------------------
 
-*countbound({<tipo de limite>{,<id_char>}})
+*countbound({<綁定類型>{,<id_char>}})
 
 此函式會計算角色物品欄中不同綁定物品的種類數量，並設定 @bound_items[] 與 @bound_amount[] 陣列，
 分別存放符合條件的物品 ID 及其數量。若有指定綁定類型，則只會計算該類型的物品。
 
 綁定類型清單請參閱 'getitembound'。
 
-Exemplo:
+範例：
 	.@total_type = contagemlimitada();
 	mes "Você atualmente tem " + .@total_type + " diferentes tipos de itens delimitados.";
 	next;
@@ -5128,7 +5128,7 @@ getitem groupranditem(IG_Taming),1;
 
 ---------------------------------------
 
-*getrandgroupitem <id_grupo>{,<quantidade>{,<sub_grupo>{,<identificar>{,<id_caractere>}}}};
+*getrandgroupitem <id_grupo>{,<數量>{,<sub_grupo>{,<是否鑑定>{,<id_caractere>}}}};
 
 與上述範例類似，此指令會讓玩家從指定群組 "<群組 ID>" 中取得指定數量的隨機物品。
 不同群組及其編號定義於 db/(pre-)re/item_group_db.yml。
@@ -5144,7 +5144,7 @@ IT_WEAPON、IT_ARMOR、IT_PETARMOR 及 IT_SHADOWGEAR 類型的物品預設會以
 
 ---------------------------------------
 
-*getgroupitem <id_do_grupo>{,<identificar>{,<id_do_caractere>}};
+*getgroupitem <id_do_grupo>{,<是否鑑定>{,<id_do_caractere>}};
 
 依照物品群組的內容，將物品交給目前附加的玩家角色。
 此指令與 'getrandgroupitem' 不同，後者只會從指定物品群組及子群組中提供一個物品。
@@ -5203,8 +5203,8 @@ Por padrão, os requisitos para habilidades de itens não são verificados e, po
 
 ---------------------------------------
 
-*consumoitem <id do item>{,<char_id>};
-*consumeitem "<nome do item>"{,<char_id>};
+*consumoitem <物品 ID>{,<char_id>};
+*consumeitem "<物品名稱>"{,<char_id>};
 
 此指令會在目前附加的角色上執行指定物品的腳本。
 角色不需要持有該物品，而且該物品不會被消耗。
@@ -5364,8 +5364,8 @@ Os níveis de pratos válidos são:
 
 ---------------------------------------
 
-*equipar <id do item>{,<id_do_caractere>};
-*autoequip <id do item>,<opção>;
+*equipar <物品 ID>{,<id_do_caractere>};
+*autoequip <物品 ID>,<opção>;
 
 這些指令用於替目前附加的角色裝備物品。
 'equip' 會在玩家物品欄持有指定物品時裝備該物品；
@@ -5391,13 +5391,13 @@ Os níveis de pratos válidos são:
 可使用的欄位數量由伺服器限制為
 預設最多可使用 5 個欄位。
 
-Exemplo:
+範例：
 	// 讓玩家有機會購買 4 種不同的物品。
 	comprandoloja 4;
 
 ---------------------------------------
 
-*searchstores <usos>,<efeito>{,"<nome do mapa>"};
+*searchstores <usos>,<efeito>{,"<地圖名稱>"};
 
 開啟商店搜尋視窗，可搜尋販售商店及購買商店。
 
@@ -5453,7 +5453,7 @@ Exemplo:
 
 ---------------------------------------
 
-*openstorage2 <id_de_armazenamento>{,<modo>{,<id_da_conta>}};
+*openstorage2 <id_de_armazenamento>{,<modo>{,<帳號 ID>}};
 
 此指令與 'openstorage' 相同，但可透過指定的 <storage_id> 開啟額外倉庫。
 <storage_id> 對應的倉庫群組請參閱 conf/inter_server.yml。
@@ -5464,7 +5464,7 @@ Exemplo:
 	STOR_MODE_PUT：玩家可以將物品存入倉庫。
 	STOR_MODE_ALL：玩家可以從倉庫存入及取出物品（預設值）。
 
-Exemplo:
+範例：
 	if (status_vip(STATUS_VIP_ATIVO)) {
 		mes "Eu abrirei seu armazenamento Premium.";
 		mes "Obrigado por usar nosso serviço.";
@@ -5587,7 +5587,7 @@ GSTORAGE_NO_PERMISSION - 玩家沒有使用公會倉庫的權限。
 
 ---------------------------------------
 
-*guildopenstorage_log({<id do caractere>})
+*guildopenstorage_log({<角色 ID>})
 
 為目前附加的角色或指定角色 ID 開啟公會倉庫紀錄視窗。
 
@@ -5598,7 +5598,7 @@ GUILDSTORAGE_LOG_FAILED - 資料庫發生錯誤。
 
 ---------------------------------------
 
-*guild_has_permission(<permissão>{,<id do caractere>})
+*guild_has_permission(<permissão>{,<角色 ID>})
 
 檢查目前附加的玩家，或指定角色 ID 的玩家，是否具有指定權限。
 權限可以使用位元遮罩，因此能同時指定多個權限。
@@ -5620,7 +5620,7 @@ GUILD_PERM_ALL - 上述所有權限的組合。
 
 ---------------------------------------
 
-*guildgetexp <quantidade>;
+*guildgetexp <數量>;
 
 此指令會將指定數量的公會經驗值加到呼叫者角色所屬的公會。
 若角色不屬於任何公會，指令會直接失敗，不顯示訊息。
@@ -5913,7 +5913,7 @@ bLuk - Sorte
 
 ---------------------------------------
 
-*statusup2 <estatística>,<quantidade>{,<id_caractere>};
+*statusup2 <estatística>,<數量>{,<id_caractere>};
 
 Este comando alterará uma estatística específica do personagem invocador pelo
 valor especificado permanentemente. O valor pode ser negativo. Veja 'statusup'.
@@ -5937,7 +5937,7 @@ bCrt - Criativo
 
 ---------------------------------------
 
-*traitstatusup2 <estatística>,<quantidade>{,<id_caractere>};
+*traitstatusup2 <estatística>,<數量>{,<id_caractere>};
 
 Este comando mudará uma característica específica do personagem que invoca pelo
 valor especificado permanentemente. O valor pode ser negativo. Veja 'statusup'.
@@ -6044,7 +6044,7 @@ Tipos:
 
 Status_icon: Veja a seção "Ícone de status" em 'src/map/script_constants.hpp'. O padrão é SI_BLANK (-1).
 
-Exemplo:
+範例：
   - Identidade: 512
     Nome Aegis: Apple
     Nome: Apple
@@ -6152,7 +6152,7 @@ Além disso, a constante Sitting é verdadeira quando o personagem está sentado
 Este comando disfarça o jogador atual com um sprite de monstro.
 O disfarce dura até que "desfazer disfarce" seja emitido ou o jogador efetue logout.
 
-Exemplo:
+範例：
 
 disguise 1002; // Disfarce o personagem como um Poring.
 next;
@@ -6276,8 +6276,8 @@ ADOPT_MARRIED - 不能收養已婚角色（客戶端訊息）。
 
 ---------------------------------------
 
-*setpcblock <tipo>,<estado>{,<ID da conta>};
-*getpcblock {<ID da conta>};
+*setpcblock <tipo>,<estado>{,<帳號 ID>};
+*getpcblock {<帳號 ID>};
 
 'setpcblock' 指令會依照 <狀態>，在玩家目前連線期間禁止或允許指定的 <類型> 動作。
 注意：執行 @reloadscript 會移除所有 <類型> 的限制，但 PCBLOCK_IMMUNE 除外。
@@ -6328,12 +6328,12 @@ ADOPT_MARRIED - 不能收養已婚角色（客戶端訊息）。
 
 ---------------------------------------
 
-*macro_detector({<ID da conta>});
+*macro_detector({<帳號 ID>});
 *macro_detector({"<nome do personagem>"});
 
 此指令會在呼叫者角色，或指定的 <帳號 ID>/<角色名稱> 上顯示 CAPTCHA 驗證挑戰視窗。
 
-Exemplo:
+範例：
 	// Use 'getareaunits' para reunir uma área de jogadores para testar.
 	// Cria um array int dos IDs das contas.
 	.@num = getareaunits(BL_PC, "prontera", 150, 150, 160, 160, .@array[0]);
@@ -6358,7 +6358,7 @@ Exemplo:
 玩家權限常數（以 'PC_PERM' 為前綴）的完整清單，以及權限的完整說明，請參閱 'doc/permissions.txt'。
 
 
-Exemplo:
+範例：
 	if (permissão_verificação(PC_PERM_TRADE)) {
 		mes "Você tem permissão para negociar!";
 	}
@@ -6392,10 +6392,10 @@ Exemplo:
 =================================
 ---------------------------------------
 
-*monster "<nome do mapa>",<x>,<y>,"<nome a ser exibido>",<id do mob>,<quantidade>{,"<rótulo do evento>",<tamanho>,<ai>};
-*monster "<nome do mapa>",<x>,<y>,"<nome a ser exibido>","<nome do mob>",<quantidade>{,"<rótulo do evento>",<tamanho>,<ai>};
-*areamonster "<nome do mapa>",<x1>,<y1>,<x2>,<y2>,"<nome a ser exibido>",<id do mob>,<quantidade>{,"<rótulo do evento>",<tamanho>,<ai>};
-*areamonster "<nome do mapa>",<x1>,<y1>,<x2>,<y2>,"<nome a ser exibido>","<nome do mob>",<quantidade>{,"<rótulo do evento>",<tamanho>,<ai>};
+*monster "<地圖名稱>",<x>,<y>,"<nome a ser exibido>",<id do mob>,<數量>{,"<rótulo do evento>",<tamanho>,<ai>};
+*monster "<地圖名稱>",<x>,<y>,"<nome a ser exibido>","<nome do mob>",<數量>{,"<rótulo do evento>",<tamanho>,<ai>};
+*areamonster "<地圖名稱>",<x1>,<y1>,<x2>,<y2>,"<nome a ser exibido>",<id do mob>,<數量>{,"<rótulo do evento>",<tamanho>,<ai>};
+*areamonster "<地圖名稱>",<x1>,<y1>,<x2>,<y2>,"<nome a ser exibido>","<nome do mob>",<數量>{,"<rótulo do evento>",<tamanho>,<ai>};
 
 此指令會在指定地圖的座標位置，產生指定數量且具有 <怪物 ID> 或 <怪物名稱> 的怪物。
 若腳本由角色呼叫，特殊地圖名稱 "this" 會被視為呼叫者角色目前所在的地圖。
@@ -8515,7 +8515,7 @@ NPC 的參數（索引）如下：
 		- UNPC_PLUSALLSTAT：與 'bAllStats' 相同，可依指定數值增加或減少所有能力值。
 		- UNPC_DEADSIT：站立（0）、死亡（1）、坐下（2）。
 
-Exemplo:
+範例：
 	// 建立幾隻波利，並儲存其遊戲 ID。
 	// - 請注意，使用 'monster' 腳本指令時，
 	// - 所有產生怪物的 GID 都會儲存在一個陣列中，
