@@ -2844,7 +2844,7 @@ int32 status_calc_mob_(struct mob_data* md, uint8 opt)
 		std::shared_ptr<guild_castle> gc = castle_db.mapname2gc(mapdata->name);
 
 		if (gc == nullptr)
-			ShowError("status_calc_mob: No castle set at map %s\n", mapdata->name);
+			ShowError("status_calc_mob：地圖 %s 未設定城堡。\n", mapdata->name);
 		else if(gc->castle_id < 24 || md->mob_id == MOBID_EMPERIUM) {
 #ifdef RENEWAL
 			status->max_hp += 50 * (gc->defense / 5);
@@ -9156,7 +9156,7 @@ void status_set_viewdata(struct block_list *bl, int32 class_)
 			} else if (vd)
 				memcpy(&sd->vd, vd, sizeof(struct view_data));
 			else
-				ShowError("status_set_viewdata (PC): No view data for class %d\n", class_);
+				ShowError("status_set_viewdata（PC）：職業 %d 缺少外觀資料。\n", class_);
 		}
 	break;
 	case BL_MOB:
@@ -9174,7 +9174,7 @@ void status_set_viewdata(struct block_list *bl, int32 class_)
 				md->vd->hair_style = cap_value(md->vd->hair_style, MIN_HAIR_STYLE, MAX_HAIR_STYLE);
 				md->vd->hair_color = cap_value(md->vd->hair_color, MIN_HAIR_COLOR, MAX_HAIR_COLOR);
 			}else
-				ShowError("status_set_viewdata (MOB): No view data for class %d\n", class_);
+				ShowError("status_set_viewdata（MOB）：怪物類型 %d 缺少外觀資料。\n", class_);
 		}
 	break;
 	case BL_PET:
@@ -9191,7 +9191,7 @@ void status_set_viewdata(struct block_list *bl, int32 class_)
 					}
 				}
 			} else
-				ShowError("status_set_viewdata (PET): No view data for class %d\n", class_);
+				ShowError("status_set_viewdata（PET）：寵物類型 %d 缺少外觀資料。\n", class_);
 		}
 	break;
 	case BL_NPC:
@@ -9205,12 +9205,12 @@ void status_set_viewdata(struct block_list *bl, int32 class_)
 				nd->vd.body_style = class_;
 				nd->vd.hair_style = cap_value(nd->vd.hair_style, MIN_HAIR_STYLE, MAX_HAIR_STYLE);
 			} else {
-				ShowError("status_set_viewdata (NPC): Invalid view data %d\n", class_);
+				ShowError("status_set_viewdata（NPC）：外觀資料 %d 無效。\n", class_);
 				if (bl->m >= 0)
-					ShowDebug("Source (NPC): %s at %s (%d,%d)\n", nd->name, map_mapid2mapname(bl->m), bl->x, bl->y);
+					ShowDebug("來源 NPC：%s，位置：%s（%d，%d）。\n", nd->name, map_mapid2mapname(bl->m), bl->x, bl->y);
 				else
-					ShowDebug("Source (NPC): %s (invisible/not on a map)\n", nd->name);
-				ShowDebug( "Source (NPC): %s is located in: %s\n", nd->name, nd->path );
+					ShowDebug("來源 NPC：%s（隱藏狀態或不在任何地圖上）。\n", nd->name);
+				ShowDebug( "來源 NPC：%s，檔案路徑：%s。\n", nd->name, nd->path );
 			}
 			break;
 		}
@@ -9221,7 +9221,7 @@ void status_set_viewdata(struct block_list *bl, int32 class_)
 			if (vd)
 				hd->vd = vd;
 			else
-				ShowError("status_set_viewdata (HOMUNCULUS): No view data for class %d\n", class_);
+				ShowError("status_set_viewdata（HOMUNCULUS）：職業 %d 缺少外觀資料。\n", class_);
 		}
 		break;
 	case BL_MER:
@@ -9230,7 +9230,7 @@ void status_set_viewdata(struct block_list *bl, int32 class_)
 			if (vd)
 				md->vd = vd;
 			else
-				ShowError("status_set_viewdata (MERCENARY): No view data for class %d\n", class_);
+				ShowError("status_set_viewdata（MERCENARY）：傭兵類型 %d 缺少外觀資料。\n", class_);
 		}
 		break;
 	case BL_ELEM:
@@ -9239,7 +9239,7 @@ void status_set_viewdata(struct block_list *bl, int32 class_)
 			if (vd)
 				ed->vd = vd;
 			else
-				ShowError("status_set_viewdata (ELEMENTAL): No view data for class %d\n", class_);
+				ShowError("status_set_viewdata（ELEMENTAL）：元素精靈類型 %d 缺少外觀資料。\n", class_);
 		}
 		break;
 	}
@@ -9844,7 +9844,7 @@ int32 status_change_start(struct block_list* src, struct block_list* bl,enum sc_
 	sc = status_get_sc(bl);
 
 	if( !scdb ) {
-		ShowError("status_change_start: Invalid status change (%d)!\n", type);
+		ShowError("status_change_start：狀態變更類型（%d）無效！\n", type);
 		return 0;
 	}
 
@@ -9853,7 +9853,7 @@ int32 status_change_start(struct block_list* src, struct block_list* bl,enum sc_
 
 	// Scripted status changes only work for players for the time being
 	if( scdb->script != nullptr && bl->type != BL_PC ){
-		ShowError( "status_change_start: Failed to start the scripted status change %d on a non player.\n", type );
+		ShowError( "status_change_start：無法對非玩家單位套用腳本狀態變更 %d。\n", type );
 		return 0;
 	}
 
@@ -10260,7 +10260,7 @@ int32 status_change_start(struct block_list* src, struct block_list* bl,enum sc_
 						target_class = sd->class_;
 						break;
 					default:
-						ShowError( "Unknown skill id %d for SC_SPIRIT.\n", val2 );
+						ShowError( "SC_SPIRIT 使用了未知的技能 ID：%d。\n", val2 );
 						return 0;
 				}
 
@@ -12631,7 +12631,7 @@ int32 status_change_start(struct block_list* src, struct block_list* bl,enum sc_
 		default:
 			if (calc_flag.none() && scdb->skill_id == 0 && scdb->icon == EFST_BLANK && scdb->opt1 == OPT1_NONE && scdb->opt2 == OPT2_NONE && scdb->state.none() && scdb->flag.none() && scdb->endonstart.empty() && scdb->endreturn.empty() && scdb->fail.empty() && scdb->endonend.empty()) {
 				// Status change with no calc, no icon, and no skill associated...?
-				ShowWarning("status_change_start: Status %s (%d) is bare. Add the NoWarning flag to suppress this message.\n", script_get_constant_str("SC_", type), type);
+				ShowWarning("status_change_start：狀態 %s（%d）尚未實作效果內容；若要隱藏此訊息，請加入 NoWarning 旗標。\n", script_get_constant_str("SC_", type), type);
 				return 0;
 			}
 	} else // Special considerations when loading SC data.
@@ -12693,7 +12693,7 @@ int32 status_change_start(struct block_list* src, struct block_list* bl,enum sc_
 		}
 
 	if (sd && current_equip_combo_pos > 0 && tick == INFINITE_TICK) {
-		ShowWarning("sc_start: Item combo of item #%u contains an INFINITE_TICK duration. Skipping bonus.\n", sd->inventory_data[pc_checkequip(sd, current_equip_combo_pos)]->nameid);
+		ShowWarning("sc_start：物品 #%u 的套裝效果包含 INFINITE_TICK 永久持續時間，已略過此 bonus。\n", sd->inventory_data[pc_checkequip(sd, current_equip_combo_pos)]->nameid);
 		return 0;
 	}
 
@@ -13747,24 +13747,24 @@ TIMER_FUNC(status_change_timer){
 
 	bl = map_id2bl(id);
 	if(!bl) {
-		ShowDebug("status_change_timer: Null pointer id: %d data: %" PRIdPTR "\n", id, data);
+		ShowDebug("status_change_timer：空指標，ID：%d，資料：%" PRIdPTR "。\n", id, data);
 		return 0;
 	}
 
 	status_change * const sc = status_get_sc(bl);
 
 	if(!sc) {
-		ShowDebug("status_change_timer: Null pointer id: %d data: %" PRIdPTR " bl-type: %d\n", id, data, bl->type);
+		ShowDebug("status_change_timer：空指標，ID：%d，資料：%" PRIdPTR "，單位類型：%d。\n", id, data, bl->type);
 		return 0;
 	}
 	
 	struct status_change_entry * const sce = sc->getSCE(type);
 	if(!sce) {
-		ShowDebug("status_change_timer: Null pointer id: %d data: %" PRIdPTR " bl-type: %d\n", id, data, bl->type);
+		ShowDebug("status_change_timer：空指標，ID：%d，資料：%" PRIdPTR "，單位類型：%d。\n", id, data, bl->type);
 		return 0;
 	}
 	if( sce->timer != tid ) {
-		ShowError("status_change_timer: Mismatch for type %d: %d != %d (bl id %d)\n",type,tid,sce->timer, bl->id);
+		ShowError("status_change_timer：類型 %d 的計時器不相符：%d != %d（單位 ID：%d）。\n",type,tid,sce->timer, bl->id);
 		return 0;
 	}
 
@@ -15338,7 +15338,7 @@ static bool status_readdb_status_disabled( char **str, size_t columns, size_t cu
 	}
 
 	if (type <= SC_NONE || type >= SC_MAX) {
-		ShowError("status_readdb_status_disabled: Invalid SC with type %s.\n", str[0]);
+		ShowError("status_readdb_status_disabled：狀態類型 %s 無效。\n", str[0]);
 		return false;
 	}
 
