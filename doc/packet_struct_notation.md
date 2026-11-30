@@ -1,119 +1,103 @@
-//===== rAthena Documentation ================================
-//= Packet Structure Notation
-//===== By: ==================================================
-//= Ai4rei
-//===== Last Updated: ========================================
-//= 20120810
-//===== Description: =========================================
-//= Explanation how packets are and should be documented.
-//============================================================
+<!-- HadePanda 封包結構表示法說明 -->
 
-This document specifies how packets are and should be documented, to
-keep packet structure comments consistent in the entire codebase. It
-also serves as a guide to those, who are unfamiliar with the general
-packet layout.
+# 封包結構表示法
 
-All mentioned data types are assumed to be little-endian (least-
-significant byte first, least significant bit last) and of same size
-regardless of architecture.
+本文件規範封包的文件註解格式，以維持整個程式碼庫中的封包結構註解一致，也協助不熟悉一般封包配置的開發者理解格式。
 
-= Typical description of a packet =
+除非另有說明，所有資料型別皆假設採用小端序（低有效位元組在前），且不因執行平台架構而改變大小。
 
- /// Notifies the client about entering a chatroom (ZC_ENTER_ROOM).
- /// 00db <packet len>.W <chat id>.L { <role>.L <name>.24B }*
- /// role:
- ///     0 = owner (menu)
- ///     1 = normal
+## 封包的一般說明格式
 
-The first line contains a brief description of what the packet does,
-or what it is good for, followed by it's AEGIS name in parentheses;
-first two letters of the AEGIS name specify origin (first letter)
-and destination (second letter) of the packet. If the packet's name
-is not known or is not applicable (rAthena server-server packets),
-specify at least these two letters to indicate the direction of the
-packet. Do not use S(end)/R(ecv) for this, as it is inaccurate and
-location dependent (if the description is copied to different server
-or other RO-related projects, it might change it's meaning).
+```
+/// 通知客戶端進入聊天室（ZC_ENTER_ROOM）。
+/// 00db <封包長度>.W <聊天室 ID>.L { <角色>.L <名稱>.24B }*
+/// role:
+///     0 = 擁有者（選單）
+///     1 = 一般成員
+```
 
-If there are multiple versions of the packet, the AEGIS name is
-appended to the end of the packet's structure instead. If the name
-did not change between versions, a PACKETVER expression is appended,
-such as (PACKETVER >= 20111111).
+第一行簡短說明封包用途，並在括號中標示 AEGIS 名稱。AEGIS 名稱的前兩個字母分別表示封包來源與目的地。若封包名稱未知或不適用（例如伺服器間封包），至少應標示來源與目的地方向。不要使用 S（Send）／R（Receive）表示方向，因為其意義會依所在位置而改變。
 
-Second line describes the packet's field structure, beginning with a
-%04x formatted packet type, followed by the individual fields and
-their types. Each field begins with it's name enclosed in angle
-brackets ( <field name> ) followed by a dot and the data size type.
-Field names should be lower-case and without underscores. If other
-packets already have a field in common, use that name, rather than
-inventing your own (ex. "packet len" and "account id"). Repeated and
-optional fields are designated with curly and square brackets
-respectively, padded with a single space at each side.
+若同一封包有多個版本，應將 AEGIS 名稱附加於封包結構行末。若不同版本的名稱相同，則附加 PACKETVER 條件，例如 `(PACKETVER >= 20111111)`。
 
-Further lines are optional and either include details about the
-the packet's mechanics or further explanation on the packet fields'
-values.
+第二行描述封包欄位結構：先列出以 `%04x` 格式表示的封包類型，再依序列出欄位與資料型別。每個欄位以尖括號括住名稱，並以句點接續資料大小型別。欄位名稱應使用小寫且不含底線。若其他封包已有共用欄位名稱，應沿用既有名稱，不要自行創造新名稱（例如「packet len」及「account id」）。重複欄位以大括號表示，可選欄位以中括號表示，括號內外各保留一個空格。
 
-= Packet field data size type =
+後續行為選填，可補充封包運作方式或欄位值的其他說明。
 
- B = 1 byte (byte)
- W = 2 bytes (word)
- L = 4 bytes (long, dword)
- F = 4 bytes (float)
- Q = 8 bytes (quad)
+## 封包欄位資料大小型別
 
- nB = n bytes
- ?B = variable/unknown amount of bytes
- nS = n bytes, zero-terminated
- ?S = variable/unknown amount of bytes, zero-terminated
+| 標記 | 說明 |
+| --- | --- |
+| B | 1 位元組（byte） |
+| W | 2 位元組（word） |
+| L | 4 位元組（long、dword） |
+| F | 4 位元組（float） |
+| Q | 8 位元組（quad） |
+| nB | n 個位元組 |
+| ?B | 可變長度或未知數量的位元組 |
+| nS | n 個位元組，以零值結尾 |
+| ?S | 可變長度或未知數量的字串，以零值結尾 |
 
-= Repetition of packet fields =
+## 封包欄位重複表示法
 
- {} = repeated block
- {}* = variable/unknown amount of consecutive blocks
- {}*n = n times repeated block
- [] = optional fields
+| 標記 | 說明 |
+| --- | --- |
+| `{}` | 重複區塊 |
+| `{}*` | 數量可變或未知的連續區塊 |
+| `{}*n` | 重複 n 次的區塊 |
+| `[]` | 可選欄位 |
 
-= Packet origin and destination letters =
+## 封包來源與目的地代碼
 
- A = Account (Login)
- C = Client
- H = Character
- I = Inter
- S = Server (any type of server)
- Z = Zone (Map)
+| 代碼 | 說明 |
+| --- | --- |
+| A | 帳號（登入） |
+| C | 客戶端 |
+| H | 角色 |
+| I | 伺服器間通訊 |
+| S | 伺服器（任意類型） |
+| Z | 區域（地圖） |
 
-= Examples =
+## 範例
 
-Packet with nested repetition blocks:
+### 含有巢狀重複區塊的封包
 
- /// Presents a textual list of producable items (ZC_MAKABLEITEMLIST).
- /// 018d <packet len>.W { <name id>.W { <material id>.W }*3 }*
- /// material id:
- ///     unused by the client
+```
+/// 傳送可製作物品清單（ZC_MAKABLEITEMLIST）。
+/// 018d <封包長度>.W { <名稱 ID>.W { <材料 ID>.W }*3 }*
+/// material id:
+///     客戶端不使用
+```
 
-Packet with multiple versions identified with different AEGIS names:
+### 不同版本使用不同 AEGIS 名稱
 
- /// Request for server's tick.
- /// 007e <client tick>.L (CZ_REQUEST_TIME)
- /// 0360 <client tick>.L (CZ_REQUEST_TIME2)
+```
+/// 要求伺服器回傳 tick。
+/// 007e <客戶端 tick>.L (CZ_REQUEST_TIME)
+/// 0360 <客戶端 tick>.L (CZ_REQUEST_TIME2)
+```
 
-Packet with multiple versions identified with same AEGIS name:
+### 不同版本使用相同 AEGIS 名稱
 
- /// Cashshop Buy Ack (ZC_PC_CASH_POINT_UPDATE).
- /// 0289 <cash point>.L <error>.W
- /// 0289 <cash point>.L <kafra point>.L <error>.W (PACKETVER >= 20070711)
+```
+/// 商城點數購買回覆（ZC_PC_CASH_POINT_UPDATE）。
+/// 0289 <商城點數>.L <錯誤碼>.W
+/// 0289 <商城點數>.L <卡普拉點數>.L <錯誤碼>.W (PACKETVER >= 20070711)
+```
 
-Packet with combination of both different AEGIS names and different
-versions with same name:
+### 同時存在不同 AEGIS 名稱與版本
 
- /// Sends hotkey bar.
- /// 02b9 { <is skill>.B <id>.L <count>.W }*27 (ZC_SHORTCUT_KEY_LIST)
- /// 07d9 { <is skill>.B <id>.L <count>.W }*36 (ZC_SHORTCUT_KEY_LIST_V2, PACKETVER >= 20090603)
- /// 07d9 { <is skill>.B <id>.L <count>.W }*38 (ZC_SHORTCUT_KEY_LIST_V2, PACKETVER >= 20090617)
+```
+/// 傳送快捷鍵欄位。
+/// 02b9 { <是否技能>.B <ID>.L <數量>.W }*27 (ZC_SHORTCUT_KEY_LIST)
+/// 07d9 { <是否技能>.B <ID>.L <數量>.W }*36 (ZC_SHORTCUT_KEY_LIST_V2, PACKETVER >= 20090603)
+/// 07d9 { <是否技能>.B <ID>.L <數量>.W }*38 (ZC_SHORTCUT_KEY_LIST_V2, PACKETVER >= 20090617)
+```
 
-Packet for a client command:
+### 客戶端指令封包
 
- /// /item /monster (CZ_ITEM_CREATE).
- /// Request to make items or spawn monsters.
- /// 013f <item/mob name>.24B
+```
+/// /item /monster（CZ_ITEM_CREATE）。
+/// 要求建立物品或召喚怪物。
+/// 013f <物品／怪物名稱>.24B
+```
