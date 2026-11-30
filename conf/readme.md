@@ -1,118 +1,124 @@
-# Import Directories
+# 設定檔匯入目錄
 
-## What is the import directory for?
+## 匯入目錄的用途
 
-The `import/` directory provides a way for you to change your config settings without the need to even touch the main `/conf/` and `/db/` files.
+`import/` 目錄可讓您調整伺服器設定，而不必直接修改主要的 `/conf/` 與 `/db/` 檔案。
 
-By placing your custom entries into the `import/` directory within these two locations, your core files will not need to have any conflicts resolved when you update your server. You store your changes, and the rest is updated with rAthena.
+將自訂設定放入這兩個位置各自的 `import/` 目錄後，未來更新伺服器時，核心檔案就不必反覆處理自訂修改造成的衝突。您只需保留自己的變更，其餘內容即可隨上游版本更新。
 
-## How does this work?
+## 運作方式
 
-Think of "import" as in "override". Place only the settings you have changed in the import files, or settings you are "overriding".
+請將 `import` 理解為「覆寫」。只需把已修改或希望覆寫的設定項目放入匯入檔案。
 
-For example, when setting up a server there are always a few config settings that users would like to change in order for rAthena to suit their needs. The following example will show you how to use the `/conf/import/` directory correctly. (for `/db/import/` examples, see [/db/readme.md](/db/readme.md))
+例如，架設伺服器時，通常會調整部分設定以符合自己的需求。以下示範如何正確使用 `/conf/import/` 目錄。（`/db/import/` 的範例請參閱 [/db/readme.md](/db/readme.md)。）
 
-### Login Server
----
-We want to use MD5 passwords and disable `_m/f` account creation methods.
+### 登入伺服器
+
+需求：使用 MD5 密碼，並停用以 `_m/f` 建立帳號的方式。
 
 #### /conf/import/login_conf.txt
 
-	new_account: no
-	use_MD5_passwords: yes
+```
+new_account: no
+use_MD5_passwords: yes
+```
 
+### 角色伺服器
 
-### Char Server
----
-We want to change the server name to "Odin".
+需求：將伺服器名稱改為「Odin」。
 
 #### /conf/import/char_conf.txt
 
-	server_name: Odin
+```
+server_name: Odin
+```
 
+### 地圖伺服器
 
-### Map Server
----
-We want to hide all error messages and add a few custom maps.
+需求：隱藏所有錯誤訊息，並新增自訂地圖。
 
 #### /conf/import/map_conf.txt
 
-	//Makes server output more silent by omitting certain types of messages:
-	//16: Hide Error and SQL Error messages.
-	console_silent: 16
-	map: 1@toy
-	map: 1@valley
-	map: shops
+```
+// 透過省略特定類型訊息，讓伺服器輸出更精簡：
+// 16：隱藏一般錯誤與 SQL 錯誤訊息。
+console_silent: 16
+map: 1@toy
+map: 1@valley
+map: shops
+```
 
+### 伺服器間通訊
 
-### Inter Server
----
-We want to use MySQL tables instead of .txt files.
+需求：使用 MySQL 資料表，而不是文字檔。
 
 #### /conf/import/inter_conf.txt
 
-	use_sql_db: yes
+```
+use_sql_db: yes
+```
 
+### 紀錄設定
 
-### Logging Settings
----
-We want to log all items and all chat messages.
+需求：記錄所有物品及所有聊天訊息。
 
 #### /conf/import/log_conf.txt
 
-	log_filter: 1
-	// Log CHAT (Global, Whisper, Party, Guild, Main chat, Clan) (Note 3)
-	// log_chat: 63 = logs everything
-	log_chat: 63
+```
+log_filter: 1
+// 記錄聊天（全域、密語、隊伍、公會、主頻道、氏族）（註 3）
+// log_chat: 63 代表記錄所有聊天內容
+log_chat: 63
+```
 
+### 戰鬥設定
 
-### Battle Configs
----
-We want to change the way various mechanics work. For anything that would be configured in the `/conf/battle/` directory, it will go into `import/battle_conf.txt`. To help you find which configs came from where, it's generally a good idea to comment out the name of the file that specific collection of configs came from.
+需求：調整各種遊戲機制。凡是原本應設定於 `/conf/battle/` 目錄的項目，都可以放入 `import/battle_conf.txt`。為了方便確認設定來源，建議在每組設定前註明原始設定檔名稱。
 
 #### /conf/import/battle_conf.txt
 
-	// guild.conf
-	guild_exp_limit: 90
+```
+// guild.conf
+guild_exp_limit: 90
 
-	// items.conf
-	vending_over_max: no
-	vending_tax: 100
-	weapon_produce_rate: 200
-	potion_produce_rate: 200
-	produce_item_name_input: 0x03
+// items.conf
+vending_over_max: no
+vending_tax: 100
+weapon_produce_rate: 200
+potion_produce_rate: 200
+produce_item_name_input: 0x03
 
-	// misc.conf
-	duel_time_interval: 2
-	at_mapflag: yes
-	at_monsterignore: yes
-	cashshop_show_points: yes
-	hide_fav_sell: yes
-	// Whether or not mail box status is displayed upon login.
-	// Default: 0
-	// 0 = No
-	// 1 = Yes
-	// 2 = Yes, when there are unread mails
-	mail_show_status: 2
+// misc.conf
+duel_time_interval: 2
+at_mapflag: yes
+at_monsterignore: yes
+cashshop_show_points: yes
+hide_fav_sell: yes
+// 登入時是否顯示信箱狀態。
+// 預設值：0
+// 0 = 否
+// 1 = 是
+// 2 = 僅在有未讀郵件時顯示
+mail_show_status: 2
 
-	// monster.conf
-	show_mob_info: 3
+// monster.conf
+show_mob_info: 3
 
-	// party.conf
-	party_hp_mode: 1
-	display_party_name: yes
+// party.conf
+party_hp_mode: 1
+display_party_name: yes
 
-	// pet.conf
-	pet_rename: yes
+// pet.conf
+pet_rename: yes
 
-	// player.conf
-	max_aspd: 196
-	max_third_aspd: 196
-	max_extended_aspd: 196
-	vip_disp_rate: no
+// player.conf
+max_aspd: 196
+max_third_aspd: 196
+max_extended_aspd: 196
+vip_disp_rate: no
 
-	// status.conf
-	debuff_on_logout: 3
+// status.conf
+debuff_on_logout: 3
+```
 
-
-We cannot stress enough how helpful this system is for everyone. The majority of git conflicts will simply go away if users make use of the `import/` system.
+強烈建議所有人善用此系統。只要使用 `import/` 目錄，大部分 Git 更新衝突都能避免。
