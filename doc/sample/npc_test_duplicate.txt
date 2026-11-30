@@ -1,15 +1,15 @@
-//===== rAthena Script =======================================
-//= Sample: Duplicate Test
+//===== rAthena 腳本範例 =======================================
+//= 範例：NPC 複製測試
 //===== By: ==================================================
 //= rAthena Dev Team
-//===== Last Updated: ========================================
+//===== 最後更新： ========================================
 //= 20211112
-//===== Description: ========================================= 
-//= An example of how duplicate NPCs are handled:
-//=  NPC variables are shared between all duplicates.
-//=  Each duplicate knows its own map coordinates.
-//=  Duplicates always override the source NPC's trigger area (even 0x0).
-//=  'OnInit' loads the middle Poring last, for some reason.
+//===== 說明： ========================================= 
+//= 示範重複 NPC 的處理方式：
+//=  所有複製 NPC 共用相同的 NPC 變數。
+//=  每個複製 NPC 都會保留自己的地圖座標。
+//=  複製 NPC 一律會覆寫來源 NPC 的觸發範圍（即使範圍為 0x0）。
+//=  不明原因下，'OnInit' 最後才載入中間的波利。
 //============================================================
 
 prontera,150,175,4	script	Duplicate Test Script	909,{
@@ -30,7 +30,7 @@ OnTouch:
 prontera,155,175,4	duplicate(Duplicate Test Script)	Duplicate Test2	909,2,2
 prontera,160,175,4	duplicate(Duplicate Test Script)	Duplicate Test3	909,3,3
 
-//duplicate command script
+// duplicate 指令腳本
 prontera,150,168,4	script	Duplicate Command Test	909,{
 	mes "Would you like to create a new NPC?";
 	.@original_npc$ = "original_npc_unique_name";
@@ -87,12 +87,12 @@ prontera,150,168,4	script	Duplicate Command Test	909,{
 
 	if( getnpcid( 0, .@new_npc$ ) == 0 ){
 		mes "Something went wrong!";
-		mes "The new NPC could not be found!";
+		mes "找不到新的 NPC！";
 		close;
 	}
 	
 	clear;
-	mes "The new NPC is now at " + .@map$ + "," + .@x + "," + .@y;
+	mes "新的 NPC 目前位於 " + .@map$ + "," + .@x + "," + .@y;
 	end;
 }
 
