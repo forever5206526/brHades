@@ -489,14 +489,14 @@
 	parameter:
 		- cmd：封包識別碼 (0x3000)
 		- len：封包長度
-		- fontColor: (standard broadcast color=0xFF000000)
+		- fontColor：標準廣播文字顏色 = 0xFF000000
 		- fontType:
 		- fontSize:
 		- fontAlign:
 		- fontY:
-		- mes: message to send
+		- mes：要傳送的訊息
 	desc:
-		- Broadcasts a message to all map-servers connected to this char-server
+		- 向連線至此 char-server 的所有 map-server 廣播訊息。
 
 
 0x3001
@@ -507,11 +507,11 @@
 	parameter:
 		- cmd：封包識別碼 (0x3001)
 		- len: 封包長度
-		- name : sender name of msg
-		- nick : receiver name of msg
-		- mes : message to send
+		- name：訊息寄件者名稱
+		- nick：訊息接收者名稱
+		- mes：要傳送的訊息
 	desc:
-		- Send a whisper to another player
+		- 傳送密語給另一名玩家。
 
 0x3002
 	Type: ZI
@@ -520,10 +520,10 @@
 	len: 7
 	parameter:
 		- cmd：封包識別碼 (0x3002)
-		- id: whisper id, identifier to match current whisper session that store in inter.cpp::wis_db
-		- flag: 0=success, 1=target not found, 2=ignored by target
+		- id：密語識別碼，用於比對儲存在 inter.cpp::wis_db 的目前密語工作階段。
+		- flag：0=成功，1=找不到目標，2=被目標忽略
 	desc:
-		- Inform the char-server of the result of the whisper
+		- 通知 char-server 密語傳送結果。
 
 0x3003
 	Type: ZI
@@ -537,7 +537,7 @@
 		- permission
 		- message
 	desc:
-		- Transmission of GM only Wisp/Page from server to inter-server
+		- 將僅限 GM 使用的密語／公告從伺服器傳送至 inter-server。
 
 0x3004
 	Type: ZI
@@ -555,7 +555,7 @@
 		-str: register variable identity, (variable name)
 		-value: variable value
 	desc:
-		- Map-server is requesting char-server to save registry values. (type=1 will forward data to login-server)
+		- map-server 要求 char-server 儲存註冊資料。（type=1 時會將資料轉送至 login-server。）
 
 0x3005
 	Type: ZI
@@ -570,7 +570,7 @@
 		-acc_reg : request account registry (permanent variable of account , save on char-server)
 		-ch_reg :  request char registry (permanent variable of char)
 	desc:
-		- Request the registries for this player.
+		- 要求取得此玩家的註冊資料。
 
 0x3006
 	Type: ZI
@@ -595,10 +595,10 @@
 		- u_fd
 		- aid
 		- group_lv
-		- type : 0 - Full account info. 1 - Return as clif_account_name
-		- query : name or aid of player we want info
+		- type：0 - 完整帳號資訊；1 - 以 clif_account_name 格式回傳。
+		- query：欲查詢資訊之玩家名稱或 aid。
 	desc:
-		- Request acc info
+		- 要求取得帳號資訊。
 
 0x3009
 	Type: ZI
@@ -607,14 +607,14 @@
 	len: 9+NAME_LENGTH+NAME_LENGTH
 	parameter:
 		- cmd：封包識別碼 (0x3009)
-		- len : Packet length
-		- nameid : ID of obtained item
-		- source : Source from where the item obtained
-		- type : Obtained type. 0: Box/Package, 1: Monster, 2: NPC
-		- name : Name of player who obtained the item
-		- srcname : Source name as alternative of source id
+		- len：封包長度
+		- nameid：取得道具的 ID
+		- source：道具取得來源
+		- type：取得來源類型。0：箱子／禮盒，1：怪物，2：NPC。
+		- name：取得道具的玩家名稱
+		- srcname：來源名稱，可替代來源 ID。
 	desc:
-		- Send broadcasts request if player get special items.
+		- 玩家取得特殊道具時，要求發送廣播。
 
 0x3018
 	Type: ZI
@@ -626,7 +626,7 @@
 		- aid
 		- gid
 	desc:
-		- Request guild storage
+		- 要求取得公會倉庫資料。
 
 0x3019
 	Type: ZI
@@ -639,7 +639,7 @@
 		- aid
 		- gid
 	desc:
-		- Send guild storage
+		- 傳送公會倉庫資料。
 
 0x3020
 	Type: ZI
@@ -654,7 +654,7 @@
 		- item2
 		- member
 	desc:
-		- Party creation request
+		- 建立隊伍請求。
 
 0x3021
 	Type: ZI
@@ -666,7 +666,7 @@
 		- party_id
 		- cid
 	desc:
-		- Party information request
+		- 要求取得隊伍資訊。
 
 0x3022
 	Type: ZI
@@ -679,7 +679,7 @@
 		- party_id
 		- member
 	desc:
-		- Request to add a member to party
+		- 要求將成員加入隊伍。
 
 0x3023
 	Type: ZI
@@ -693,7 +693,7 @@
 		- exp
 		- item
 	desc:
-		- Request to change party configuration (exp,item share)
+		- 要求變更隊伍設定（經驗值／道具分配）。
 
 0x3024
 	Type: ZI
@@ -702,13 +702,13 @@
 	len: 49
 	parameter:
 		- cmd：封包識別碼 (0x3024)
-		- party_id : Party ID
-		- aid : Account ID
-		- cid : Character ID
-		- name : Character Name
-		- type : Leave (PARTY_MEMBER_WITHDRAW_LEAVE) or kick (PARTY_MEMBER_WITHDRAW_EXPEL) the player
+		- party_id：隊伍 ID
+		- aid：帳號 ID
+		- cid：角色 ID
+		- name：角色名稱
+		- type：玩家離隊（PARTY_MEMBER_WITHDRAW_LEAVE）或將玩家踢出隊伍（PARTY_MEMBER_WITHDRAW_EXPEL）。
 	desc:
-		- Request to leave party or kick party member
+		- 要求離開隊伍或將隊伍成員踢除。
 
 0x3025
 	Type: ZI
@@ -724,7 +724,7 @@
 		- online
 		- base_level
 	desc:
-		- Party change map
+		- 隊伍成員地圖變更。
 
 0x3026
 	Type: ZI
@@ -735,7 +735,7 @@
 		- cmd：封包識別碼 (0x3026)
 		- party_id
 	desc:
-		- Request breaking party
+		- 要求解散隊伍。
 
 0x3027
 	Type: ZI
@@ -749,7 +749,7 @@
 		- aid
 		- mes
 	desc:
-		- Sending party chat
+		- 傳送隊伍聊天訊息。
 
 0x3029
 	Type: ZI
@@ -762,7 +762,7 @@
 		- aid
 		- cid
 	desc:
-		- Request a new leader for party
+		- 要求指定新的隊伍隊長。
 
 0x302A
 	Type: ZI
@@ -773,7 +773,7 @@
 		- cmd：封包識別碼 (0x302a)
 		- share_lvl
 	desc:
-		- Request to update party share level
+		- 要求更新隊伍經驗值共享等級。
 
 0x3030
 	Type: ZI
@@ -787,7 +787,7 @@
 		- name
 		- master
 	desc:
-		- Request a Guild creation
+		- 建立公會請求。
 
 0x3031
 	Type: ZI
@@ -798,7 +798,7 @@
 		- cmd：封包識別碼 (0x3031)
 		- guild_id
 	desc:
-		- Request Guild information
+		- 要求取得公會資訊。
 
 0x3032
 	Type: ZI
@@ -808,7 +808,7 @@
 	parameter:
 		- cmd：封包識別碼 (0x3032)
 	desc:
-		- Request to add member to the guild
+		- 要求將成員加入公會。
 
 0x3033
 	Type: ZI
@@ -821,7 +821,7 @@
 		- guild_id
 		- name
 	desc:
-		- Request a new leader for guild
+		- 要求指定新的公會會長。
 
 0x3034
 	Type: ZI
@@ -836,7 +836,7 @@
 		- flag
 		- mes
 	desc:
-		- Request to leave guild
+		- 要求退出公會。
 
 0x3035
 	Type: ZI
@@ -852,7 +852,7 @@
 		- lv
 		- class_
 	desc:
-		- Update request / Lv online status of the guild members
+		- 更新公會成員的請求／等級／在線狀態。
 
 0x3036
 	Type: ZI
@@ -863,7 +863,7 @@
 		- cmd：封包識別碼 (0x3036)
 		- guild_id
 	desc:
-		- Guild disbanded notification
+		- 公會解散通知。
 
 0x3037
 	Type: ZI
@@ -877,7 +877,7 @@
 		- aid
 		- mes
 	desc:
-		- Send a guild message
+		- 傳送公會訊息。
 
 0x3039
 	Type: ZI
@@ -891,7 +891,7 @@
 		- type
 		- data
 	desc:
-		- Request a change of Guild basic information
+		- 要求變更公會基本資訊。
 
 0x303a
 	Type: ZI
@@ -907,7 +907,7 @@
 		- type
 		- data
 	desc:
-		- Request a change of Guild member information
+		- 要求變更公會成員資訊。
 
 0x303b
 	Type: ZI
@@ -921,7 +921,7 @@
 		- idx
 		- p
 	desc:
-		- Request a change of Guild title
+		- 要求變更公會職位名稱。
 
 0x303c
 	Type: ZI
@@ -935,7 +935,7 @@
 		- aid
 		- max
 	desc:
-		- Request an update of Guild skill skill_id
+		- 要求更新公會技能 skill_id。
 
 0x303d
 	Type: ZI
@@ -950,7 +950,7 @@
 		- account_id2
 		- flag
 	desc:
-		- Request a new guild alliance
+		- 要求建立新的公會同盟。
 
 0x303e
 	Type: ZI
@@ -963,7 +963,7 @@
 		- mes1
 		- mes2
 	desc:
-		- Request to change guild notice
+		- 要求變更公會公告。
 
 0x303f
 	Type: ZI
@@ -973,7 +973,7 @@
 	parameter:
 		- cmd：封包識別碼 (0x303f)
 	desc:
-		- Request to change guild emblem
+		- 要求變更公會徽章。
 
 0x3040
 	Type: ZI
@@ -985,7 +985,7 @@
 		- num
 		- castle_ids
 	desc:
-		- Requests guild castles data from char-server
+		- 向 char-server 要求取得公會城堡資料。
 
 0x3041
 	Type: ZI
@@ -998,7 +998,7 @@
 		- index
 		- value
 	desc:
-		- Request change castle guild owner and save data
+		- 要求變更城堡所屬公會並儲存資料。
 
 0x3048
 	Type: ZI
@@ -1011,7 +1011,7 @@
 		- flag
 		- mail_type
 	desc:
-		- Inbox request
+		- 要求取得收件匣。
 
 0x3049
 	Type: ZI
@@ -1022,7 +1022,7 @@
 		- cmd：封包識別碼 (0x3049)
 		- mail_id
 	desc:
-		- Mail read
+		- 讀取郵件。
 
 0x304a
 	Type: ZI
@@ -1035,7 +1035,7 @@
 		- mail_id
 		- attachment_type
 	desc:
-		- Mail get attachment
+		- 領取郵件附件。
 
 0x304b
 	Type: ZI
@@ -1047,7 +1047,7 @@
 		- cid
 		- mail_id
 	desc:
-		- Mail delete
+		- 刪除郵件。
 
 0x304c
 	Type: ZI
@@ -1059,7 +1059,7 @@
 		- cid
 		- mail_id
 	desc:
-		- Mail return
+		- 退回郵件。
 
 0x304d
 	Type: ZI
@@ -1072,7 +1072,7 @@
 		- aid
 		- msg
 	desc:
-		- Mail send
+		- 寄送郵件。
 
 0x304e
 	Type: ZI
@@ -1084,7 +1084,7 @@
 		- cid
 		- name
 	desc:
-		- Checks if a character with the given name exists.
+		- 檢查指定名稱的角色是否存在。
 
 0x3050
 	Type: ZI
@@ -1100,7 +1100,7 @@
 		- page
 		- searchtext
 	desc:
-		- Auction request list
+		- 要求取得拍賣清單。
 
 0x3051
 	Type: ZI
@@ -1112,7 +1112,7 @@
 		- len
 		- auction_data
 	desc:
-		- Auction register
+		- 登記拍賣物品。
 
 0x3052
 	Type: ZI
@@ -1124,7 +1124,7 @@
 		- cid
 		- auction_id
 	desc:
-		- Auction cancel
+		- 取消拍賣。
 
 0x3053
 	Type: ZI
@@ -1136,7 +1136,7 @@
 		- cid
 		- auction_id
 	desc:
-		- Auction close
+		- 結束拍賣。
 
 0x3055
 	Type: ZI
@@ -1150,7 +1150,7 @@
 		- auction_id
 		- bid
 	desc:
-		- Auction bid
+		- 對拍賣物品出價。
 
 0x3056
 	Type: ZI
@@ -1163,7 +1163,7 @@
 		- aid
 		- guild_id
 	desc:
-		- Itembound request
+		- 道具綁定請求。
 
 0x3060
 	Type: ZI
@@ -1174,7 +1174,7 @@
 		- cmd：封包識別碼 (0x3060)
 		- cid
 	desc:
-		- Requests a character's quest log entries to the inter-server.
+		- 向 inter-server 要求取得角色的任務紀錄。
 
 0x3061
 	Type: ZI
@@ -1184,7 +1184,7 @@
 	parameter:
 		- cmd：封包識別碼 (0x3061)
 	desc:
-		- Requests to the inter-server to save a character's quest log entries.
+		- 要求 inter-server 儲存角色的任務紀錄。
 
 0x3062
 	Type: ZI
@@ -1195,7 +1195,7 @@
 		- cmd：封包識別碼 (0x3062)
 		- cid
 	desc:
-		- Requests a character's achievement log entries to the inter-server.
+		- 向 inter-server 要求取得角色的成就紀錄。
 
 0x3063
 	Type: ZI
