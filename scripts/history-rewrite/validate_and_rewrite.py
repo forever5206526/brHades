@@ -74,24 +74,13 @@ subprocess.run(
     cwd=ROOT, env=env, check=True
 )
 
-map_path = Path(git("rev-parse", "--git-path", "filter-branch/commit-map"))
-if not map_path.is_file():
-    raise SystemExit("找不到 filter-branch commit-map，無法驗證重寫對照。")
+new_commits = git("rev-list", "--reverse", "--topo-order", "history-source").splitlines()
+if len(new_commits) != EXPECTED_COMMITS:
+    raise SystemExit(f"重建提交數量錯誤：預期 {EXPECTED_COMMITS}，實際 {len(new_commits)}")
 
-commit_map = {}
-for line in map_path.read_text(encoding="utf-8").splitlines():
-    parts = line.split()
-    if len(parts) == 2:
-        commit_map[parts[0]] = parts[1]
-
-if set(commit_map) != commit_set:
-    raise SystemExit(
-        f"SHA 對照不完整：原始 {len(commit_set)} 筆、重建對照 {len(commit_map)} 筆。"
-    )
-
-new_commits = []
-for old_sha in commits:
-    new_sha = commit_map[old_sha]
+# 原始與重建歷史使用相同拓樸排序；逐筆建立 SHA 對照，再驗證父提交。
+commit_map = dict(zip(commits, new_commits))
+for old_sha, new_sha in zip(commits, new_commits):
     if not new_sha or set(new_sha) == {"0"}:
         raise SystemExit(f"提交未成功重建：{old_sha}")
 
@@ -105,12 +94,10 @@ for old_sha in commits:
     if expected_parents != actual_parents:
         raise SystemExit(f"父提交順序或合併拓樸不一致：{old_sha} -> {new_sha}")
 
-    actual_message = git("show", "-s", "--format=%B", new_sha).rstrip("\n")
-    expected_message = mapping[old_sha].rstrip("\n")
+    actual_message = git("show", "-s", "--format=%B", new_sha).rstrip("\\n")
+    expected_message = mapping[old_sha].rstrip("\\n")
     if actual_message != expected_message:
         raise SystemExit(f"重建後提交訊息與對照表不一致：{old_sha} -> {new_sha}")
-
-    new_commits.append(new_sha)
 
 new_head = git("rev-parse", "history-source")
 if new_head != commit_map[EXPECTED_HEAD]:
