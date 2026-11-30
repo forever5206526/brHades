@@ -2320,7 +2320,7 @@ ACMD_FUNC(monster)
 		size = SZ_SMALL;
 
 	if (battle_config.etc_log)
-		ShowInfo("%s monster='%s' name='%s' id=%d count=%d (%d,%d)\n", command, monster, name, mob_id, number, sd->bl.x, sd->bl.y);
+		ShowInfo("%s：怪物識別名稱='%s'，顯示名稱='%s'，怪物 ID=%d，數量=%d，座標（%d，%d）。\n", command, monster, name, mob_id, number, sd->bl.x, sd->bl.y);
 
 	count = 0;
 	range = (int32)sqrt((float)number) +2; // calculation of an odd number (+ 4 area around)
@@ -5993,7 +5993,7 @@ ACMD_FUNC(dropall)
 			std::shared_ptr<item_data> id = item_db.find(sd->inventory.u.items_inventory[i].nameid);
 
 			if( id == nullptr ) {
-				ShowDebug("Non-existant item %d on dropall list (account_id: %d, char_id: %d)\n", sd->inventory.u.items_inventory[i].nameid, sd->status.account_id, sd->status.char_id);
+				ShowDebug("dropall 清單中包含不存在的物品 %d（帳號 ID：%d，角色 ID：%d）。\n", sd->inventory.u.items_inventory[i].nameid, sd->status.account_id, sd->status.char_id);
 				continue;
 			}
 			if( !pc_candrop(sd,&sd->inventory.u.items_inventory[i]) )
@@ -6061,7 +6061,7 @@ ACMD_FUNC(stockall)
 		if ( sd->cart.u.items_cart[i].amount > 0 ) {
 			std::shared_ptr<item_data> id = item_db.find(sd->cart.u.items_cart[i].nameid);
 			if ( id == nullptr ) {
-				ShowDebug("Non-existent item %u on stockall list (account_id: %d, char_id: %d)\n", sd->cart.u.items_cart[i].nameid, sd->status.account_id, sd->status.char_id);
+				ShowDebug("stockall 清單中包含不存在的物品 %u（帳號 ID：%d，角色 ID：%d）。\n", sd->cart.u.items_cart[i].nameid, sd->status.account_id, sd->status.char_id);
 				continue;
 			}
 			if ( type == -1 || static_cast<item_types>(type) == id->type ) {
@@ -6849,7 +6849,7 @@ ACMD_FUNC(autolootitem)
 				item_data = item_db.find( sd->state.autolootid[i] );
 
 				if( item_data == nullptr ){
-					ShowDebug("Non-existant item %d on autolootitem list (account_id: %d, char_id: %d)", sd->state.autolootid[i], sd->status.account_id, sd->status.char_id);
+					ShowDebug("autolootitem 清單中包含不存在的物品 %d（帳號 ID：%d，角色 ID：%d）。", sd->state.autolootid[i], sd->status.account_id, sd->status.char_id);
 					continue;
 				}
 
@@ -11442,7 +11442,7 @@ void atcommand_basecommands(void) {
 
 	for( i = 0; i < ARRAYLENGTH(atcommand_base); i++ ) {
 		if(atcommand_exists(atcommand_base[i].command)) { // Should not happen if atcommand_base[] array is OK
-			ShowDebug("atcommand_basecommands: duplicate ACMD_DEF for '%s'.\n", atcommand_base[i].command);
+			ShowDebug("atcommand_basecommands：管理指令 '%s' 重複定義 ACMD_DEF。\n", atcommand_base[i].command);
 			continue;
 		}
 		CREATE(atcommand, AtCommandInfo, 1);
