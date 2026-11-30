@@ -6841,28 +6841,24 @@ OBSERVAÇÃO:
 *deltimer "NPC::OnLabel";
 *addtimercount <tiques>,"NPC::OnLabel";
 
-Esses comandos criarão, destruirão e atrasarão um cronômetro de contagem regressiva - 'addtimer' para
-criar, 'deltimer' para destruir e 'addtimercount' para atrasá-lo pelo tempo especificado
-número de ticks. Para todos os três casos, o rótulo do evento fornecido é o identificador de
-esse timer. O timer roda no objeto de personagem que está anexado ao script,
-e pode ter várias instâncias. Quando o rótulo é executado, ele é executado como se o player que
-o cronômetro corre em clicou no NPC.
+這些指令可建立、刪除及延後倒數計時器：'addtimer' 用來建立，'deltimer' 用來刪除，
+'addtimercount' 則會依指定的 tick 數延後計時器。
+這三個指令都以提供的事件標籤作為計時器識別碼。計時器會在附加至腳本的角色物件上運作，
+而且可以同時存在多個執行個體。事件標籤執行時，效果如同計時器所屬玩家點擊了該 NPC。
 
-Quando esse cronômetro acabar, um novo thread de execução será iniciado no NPC especificado
-objeto no rótulo especificado.
+計時器到期時，會在指定 NPC 物件的指定事件標籤中啟動新的執行緒。
 
-Os tiques são dados em 1/1000 de segundo.
+Tick 的單位為 1/1000 秒。
 
-Mais uma coisa. Esses temporizadores são armazenados como parte dos dados do jogador. Se o jogador
-sai, todos eles são imediatamente excluídos, sem executar o script.
-Se esse comportamento for indesejável, use algum outro mecanismo de temporizador (como 'sleep').
+另外，這些計時器會儲存在玩家資料中。若玩家離線，所有計時器都會立即刪除，且不會執行腳本。
+若不希望有此行為，請改用其他計時機制（例如 'sleep'）。
 
 Exemplo:
 <Cabeçalho NPC> {
 	dispbottom "Iniciando um cronômetro de 5 segundos...";
-	adicionartimer 5000, strnpcinfo(3) + "::On5secs";
+	addtimer 5000, strnpcinfo(3) + "::On5secs";
 	end;
-Em 5 segundos:
+On5secs:
 	dispbottom "5 segundos se passaram!";
 	end;
 }
@@ -6880,54 +6876,46 @@ Em 5 segundos:
 *attachnpctimer {"<nome do personagem>"};
 *detachnpctimer {"<nome do NPC>"};
 
-Este conjunto de comandos e funções criará e gerenciará um cronômetro baseado em NPC.
-O nome do NPC pode ser omitido, caso em que o NPC que fez a chamada é usado como alvo.
+這組指令與函式可建立及管理以 NPC 為基礎的計時器。
+若省略 NPC 名稱，則會以呼叫此指令的 NPC 作為目標。
 
-Ao contrário dos comandos addtimer/deltimer que permitem que você tenha muitos temporizadores diferentes
-referenciando diferentes rótulos no mesmo NPC, cada um com sua própria contagem regressiva,
-'initnpctimer' pode ter apenas um por objeto NPC. Mas pode disparar muitos rótulos
-e informá-lo sobre quantos já foram acionados e quantos ainda permanecem.
+與 addtimer／deltimer 不同，後者允許同一 NPC 使用多個不同事件標籤的計時器，
+且每個計時器都有自己的倒數；'initnpctimer' 每個 NPC 物件只能有一個計時器。
+不過，它可以觸發多個事件標籤，並可查詢已觸發及尚待觸發的標籤數量。
 
-Este cronômetro está contando a partir de 0 em tiques de 1/1000 de segundo cada. Após
-criando este temporizador, a execução não irá parar, mas continuará alegremente
-em diante. O temporizador então invocará novos threads de execução em rótulos
-"OnTimer<tempo>:" no objeto NPC ao qual está anexado.
+此計時器會從 0 開始計數，每個 tick 為 1/1000 秒。
+建立計時器後，原本的腳本執行不會停止，而是會繼續進行。
+之後，計時器會在所附加 NPC 物件中的 "OnTimer<時間>:" 標籤啟動新的執行緒。
 
-Para criar o timer, use o 'initnpctimer', que o iniciará.
-'stopnpctimer' pausará o cronômetro, sem limpar o tique atual, enquanto
-'startnpctimer' permitirá que o timer pausado continue.
+使用 'initnpctimer' 建立並啟動計時器。
+'stopnpctimer' 會暫停計時器，但不會清除目前的 tick；
+'startnpctimer' 則會讓已暫停的計時器繼續運作。
 
-Por padrão, os temporizadores não têm um RID anexado, o que permite que eles continuem mesmo
-se o jogador que os iniciou fizer logoff. Para anexar um RID a um cronômetro, você pode
-use o "flag" opcional "attach" ao usar 'initnpctimer/startnpctimer',
-ou faça isso manualmente usando 'attachnpctimer'. Da mesma forma, o sinalizador opcional de
-stopnpctimer permite que você desconecte qualquer RID após parar o cronômetro e usando
-'detachnpctimer' você pode desanexar um RID a qualquer momento.
+預設情況下，計時器不會附加 RID，因此即使啟動計時器的玩家登出，計時器仍會繼續運作。
+若要將 RID 附加至計時器，可在使用 'initnpctimer'／'startnpctimer' 時指定選用的 "attach" 旗標，
+或手動使用 'attachnpctimer'。同樣地，'stopnpctimer' 的選用旗標可在停止計時器後解除 RID，
+也可以隨時使用 'detachnpctimer' 解除 RID。
 
-Normalmente, há apenas um único cronômetro por NPC, mas como exceção, desde que
-você anexa um player ao timer, você pode ter vários timers rodando ao mesmo tempo,
-porque elas serão armazenadas nos jogadores em vez do NPC.
-NOTA: Você precisa anexar o RID antes do cronômetro _antes_ de iniciá-lo
-obtenha um timer anexado ao jogador. Caso contrário, ele permanecerá como um timer NPC (sem efeito).
+一般而言，每個 NPC 只有一個計時器；但例外是，只要將玩家附加至計時器，
+就能同時執行多個計時器，因為這些計時器會儲存在玩家資料中，而不是 NPC 資料中。
+注意：必須先將 RID 附加至計時器，再啟動計時器，才能建立附加於玩家的計時器。
+否則計時器仍會維持為 NPC 計時器（不會附加玩家）。
 
-Se o player conectado ao npctimer fizer logout, o "OnTimerQuit:"
-o rótulo do evento desse NPC será acionado, para que você possa fazer o apropriado
-limpeza (o jogador ainda está conectado quando este evento é acionado).
+若附加至 npctimer 的玩家登出，該 NPC 的 "OnTimerQuit:" 事件標籤就會觸發，
+讓你能執行適當的清理作業（此事件觸發時，玩家仍保持附加狀態）。
 
-O comando 'setnpctimer' setá explicitamente o timer para um determinado tique.
-'getnpctimer' fornece informações do timer. Seu parâmetro define qual tipo:
+'setnpctimer' 指令會將計時器明確設定為指定 tick。
+'getnpctimer' 會回傳計時器資訊，其參數用來指定資訊類型：
 
-0 - Retornará a contagem atual de tiques do temporizador.
-1 - Retornará 1 se houver rótulos "OnTimer<ticks>:" restantes no
-     NPC especificado aguardando execução.
-2 - Retornará o número de vezes que o timer foi acionado e será acionado
-     um rótulo "OnTimer<tick>:" no NPC especificado.
+0 - 回傳計時器目前的 tick 計數。
+1 - 若指定 NPC 尚有等待執行的 "OnTimer<ticks>:" 標籤，則回傳 1。
+2 - 回傳計時器已觸發及即將觸發指定 NPC 的 "OnTimer<tick>:" 標籤次數。
 
 Exemplo 1:
 
 	<Cabeçalho NPC> {
-	// Precisamos usar attachnpctimer porque o comando mes abaixo precisa de RID attach
-		anexar npctimer;
+	// 必須使用 attachnpctimer，因為下方的 mes 指令需要附加 RID。
+		attachnpctimer;
 		initnpctimer;
 		npctalk "Não posso falar agora, me dê 10 segundos";
 		end;
@@ -6947,7 +6935,7 @@ Exemplo 1:
 		npctalk "1";
 		end;
 	OnTimer10000:
-		parar o temporizador;
+		stopnpctimer;
 		mes "[Homem]";
 		mes "Ok, podemos conversar agora";
 		detachnpctimer;
@@ -9968,7 +9956,7 @@ Ao habilitar:
 	end;
 
 OnTimer1000:
-	parar o temporizador;
+	stopnpctimer;
 	mapannounce "Erm, desculpe por isso! Este monstro era para o Grupo de Batalha 1.",bc_map,"0xFFCE00";
 	bg_monster_set_team $@Guardian, $@BG_1;
 	end;
