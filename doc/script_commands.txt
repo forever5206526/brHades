@@ -7155,8 +7155,8 @@ Exemplo 1:
 
 ---------------------------------------
 
-*npcshopadditem "<nome>",<id do item>,<preço>{,<id do item>,<preço>{,<id do item>,<preço>{,...}}};
-*npcshopadditem "<nome>",<id do item>,<preço>,<estoque>{,<id do item>,<preço>,<estoque>{,<id do item>,<preço>,<estoque>{,...}}};
+*npcshopadditem "<商店名稱>",<物品 ID>,<價格>{,<物品 ID>,<價格>{,<物品 ID>,<價格>{,...}}};
+*npcshopadditem "<商店名稱>",<物品 ID>,<價格>,<庫存>{,<物品 ID>,<價格>,<庫存>{,<物品 ID>,<價格>,<庫存>{,...}}};
 
 此指令會將更多物品新增至指定 NPC 商店或 cashshop 的販售清單末端。
 若指定的物品原本已在販售清單中，該物品就會在清單中出現兩次。
@@ -7170,7 +7170,7 @@ Exemplo 1:
 
 ---------------------------------------
 
-*npcshopdelitem "<nome>",<id do item>{,<id do item>{,<id do item>{,...}}};
+*npcshopdelitem "<商店名稱>",<物品 ID>{,<物品 ID>{,<物品 ID>{,...}}};
 
 此指令會從指定 NPC 商店或 cashshop 中移除物品。
 若要移除的物品在商店中出現多次，所有相同物品都會一併移除。
@@ -7179,7 +7179,7 @@ Exemplo 1:
 
 ---------------------------------------
 
-*npcshopattach "<nome>"{,<sinalizador>};
+*npcshopattach "<商店名稱>"{,<旗標>};
 
 此指令會將目前腳本附加至指定的 NPC 商店。
 腳本附加至商店後，只要玩家在商店中購買或販售物品，就會執行腳本的 "OnBuyItem" 與 "OnSellItem" 事件。
@@ -7197,7 +7197,7 @@ Exemplo 1:
 
 ---------------------------------------
 
-*npcshopupdate "<nome>",<item_id>,<preço>{,<estoque>}
+*npcshopupdate "<商店名稱>",<物品 ID>,<價格>{,<庫存>}
 
 更新商店中的一筆商品資料。若價格設為 0，則不會變更價格。此指令也可用於 marketshop，
 以更新庫存數量。若要設定無限庫存，請使用 -1。
@@ -7212,12 +7212,12 @@ Exemplo 1:
 
 ---------------------------------------
 
-*waitingroom "<nome da sala de bate-papo>",<limite>{,"<rótulo do evento>"{,<gatilho>{,<zeny obrigatório>{,<nível mínimo>{,<nível máximo>}}}}};
+*waitingroom "<聊天室名稱>",<人數上限>{,"<事件標籤>"{,<觸發人數>{,<必要 Zeny>{,<最低等級>{,<最高等級>}}}}};
 
 此指令會建立聊天室，聊天室由正在執行此腳本的 NPC 物件擁有，並顯示在 NPC 精靈上方。
 聊天室名稱最長為 60 個字元。
 
-<limit> 是允許進入聊天室的人數上限，並且包含目前附加的 NPC。
+<人數上限> 是允許進入聊天室的人數上限，並且包含目前附加的 NPC。
 若有提供選用的事件及觸發人數參數，當聊天室人數達到指定觸發值時，
 就會以類似 'doevent' 的方式呼叫事件標籤（"<NPC 物件名稱>::<標籤名稱>"）。
 
@@ -7242,7 +7242,7 @@ Exemplo 1:
 
 ---------------------------------------
 
-*delwaitingroom {"<nome do objeto NPC"};
+*delwaitingroom {"<NPC 物件名稱>"};
 
 此指令會刪除等候室。若未提供參數，則會刪除執行此指令之 NPC 物件所擁有的等候室；
 若有提供參數，則會刪除其他 NPC 物件所擁有的等候室。
@@ -7252,8 +7252,8 @@ Exemplo 1:
 
 ---------------------------------------
 
-*enablewaitingroomevent {"<nome do objeto NPC>"};
-*disablewaitingroomevent {"<nome do objeto NPC>"};
+*enablewaitingroomevent {"<NPC 物件名稱>"};
+*disablewaitingroomevent {"<NPC 物件名稱>"};
 *enablearena;
 *disablearena;
 
@@ -7270,11 +7270,11 @@ Exemplo 1:
 
 ---------------------------------------
 
-*getwaitingroomstate(<tipo de informação>{,"<nome do objeto NPC>"})
+*getwaitingroomstate(<資訊類型>{,"<NPC 物件名稱>"})
 
 此函式會回傳目前附加等候室的狀態資訊；若有指定 NPC，則會回傳該 NPC 所附加等候室的資訊。
 
-Os tipos de informação válidos são:
+有效的資訊類型如下：
 
 0 - 目前聊天室中的使用者數量。
 1 - 允許的使用者人數上限。
@@ -7288,7 +7288,7 @@ Os tipos de informação válidos são:
 
 ---------------------------------------
 
-*warpwaitingpc "<nome do mapa>",<x>,<y>{,<número de pessoas>};
+*warpwaitingpc "<地圖名稱>",<x>,<y>{,<傳送人數>};
 
 此指令會將目前附加至執行指令之 NPC 的等候室中，符合觸發人數的角色傳送至指定地圖與座標，
 並將這些角色移出聊天室。等待最久的玩家會優先傳送。
