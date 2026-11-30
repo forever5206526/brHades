@@ -2522,60 +2522,60 @@ BaseJob、Karma、Manner、bVit、bDex、bAgi、bStr、bInt、bLuk、Ap、MaxAp
 
 ---------------------------------------
 
-*vip_status(<tipo>,{"<nome do personagem>"})
+*vip_status(<類型>,{"<角色名稱>"})
 
-Retorna várias informações sobre o status VIP de um jogador.
+回傳玩家的各項 VIP 狀態資訊。
 
-Tipos válidos:
-VIP_STATUS_ACTIVE - Status VIP: verdadeiro se o jogador for VIP ou falso se não for
-VIP_STATUS_EXPIRE - Carimbo de data e hora de expiração do VIP se o jogador for VIP ou 0 se não for
-VIP_STATUS_REMAINING - Tempo VIP restante em segundos
+有效類型：
+VIP_STATUS_ACTIVE：VIP 狀態；玩家為 VIP 時回傳 true，否則回傳 false。
+VIP_STATUS_EXPIRE：VIP 到期時間戳記；非 VIP 玩家回傳 0。
+VIP_STATUS_REMAINING：剩餘 VIP 時間，單位為秒。
 
-OBSERVAÇÃO: Este comando só estará disponível se o Sistema VIP estiver habilitado.
-
----------------------------------------
-
-*vip_time <hora>,{"<nome do personagem>"};
-
-Altera o tempo VIP de um jogador (em minutos). Um valor positivo aumentará o tempo, e um
-valor negativo diminuirá o tempo.
-
-OBSERVAÇÃO: Este comando só estará disponível se o Sistema VIP estiver habilitado.
+注意：只有在啟用 VIP 系統時，才能使用此指令。
 
 ---------------------------------------
 
-*addspiritball <contagem>,<duração>{,<char_id>};
+*vip_time <時間>,{"<角色名稱>"};
 
-Adiciona uma bola espiritual ao jogador por "duração" em milissegundos.
+變更玩家的 VIP 時間，單位為分鐘。
+正數會增加 VIP 時間，負數則會減少 VIP 時間。
 
----------------------------------------
-
-*delspiritball <contagem>{,<id_char>};
-
-Exclui a(s) bola(s) espiritual(ais) do jogador.
+注意：只有在啟用 VIP 系統時，才能使用此指令。
 
 ---------------------------------------
 
-*contagemespíritobola {<char_id>};
+*addspiritball <數量>,<持續時間>{,<char_id>};
 
-Conta a bola espiritual que o jogador possui.
+為玩家增加指定數量的氣彈，持續時間以毫秒為單位。
 
 ---------------------------------------
 
-*ignoretimeout <sinalizador>{,<id_char>};
+*delspiritball <數量>{,<char_id>};
 
-Desabilita a função SECURE_NPCTIMEOUT no personagem que invoca o script,
-ou pelo ID/nome do personagem fornecido.
+刪除玩家指定數量的氣彈。
 
-Bandeira válida:
-0 - SECURE_NPCTIMEOUT habilitado.
-1 - Desabilite SECURE_NPCTIMEOUT.
+---------------------------------------
 
-Observação: SECURE_NPCTIMEOUT deve estar habilitado para que isso funcione.
+*countspiritball {<char_id>};
+
+計算玩家目前持有的氣彈數量。
+
+---------------------------------------
+
+*ignoretimeout <旗標>{,<char_id>};
+
+停用觸發腳本角色的 SECURE_NPCTIMEOUT 功能，
+也可以指定角色 ID 或角色名稱來套用。
+
+有效旗標：
+0：啟用 SECURE_NPCTIMEOUT。
+1：停用 SECURE_NPCTIMEOUT。
+
+注意：必須先啟用 SECURE_NPCTIMEOUT，此指令才會生效。
 
 ---------------------------------------
 \\
-2,2 Comandos relacionados a itens
+2.2 物品相關指令
 \\
 ---------------------------------------
 
