@@ -243,6 +243,7 @@
     <ClInclude Include="mercenary.hpp" />
     <ClInclude Include="mob.hpp" />
     <ClInclude Include="npc.hpp" />
+    <ClInclude Include="npc_event.hpp" />
     <ClInclude Include="packets.hpp" />
     <ClInclude Include="packets_struct.hpp" />
     <ClInclude Include="party.hpp" />
