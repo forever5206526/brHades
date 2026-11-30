@@ -2859,109 +2859,104 @@ REFINE_MATERIAL_ID：材料物品 ID。
 
 ---------------------------------------
 
-*obterlistadeinventário {<id_char>};
+*getinventorylist {<char_id>};
 
-Este comando define um monte de matrizes com uma lista completa de tudo o que
-o personagem invocador tem em seu inventário, incluindo todos os dados necessários para
-recrie esses itens perfeitamente se eles forem destruídos. Aqui está o que você ganha:
+此指令會建立多個陣列，完整列出觸發腳本角色物品欄中的所有物品，
+並包含在物品遭刪除時可用來完整重建物品所需的資料。
 
-@inventorylist_id[] - matriz de IDs de itens.
-@inventorylist_idx[] - matriz de índice de inventário de itens.
-@inventorylist_amount[] - seus valores de itens correspondentes.
-@inventorylist_equip[] - em qual posição o item está equipado (veja constantes EQP_*)
-                                     Ele conterá 0 se o item não estiver equipado.
-@inventorylist_refine[] - por quanto ele é refinado.
-@inventorylist_identify[] - se está identificado.
-@inventorylist_attribute[] - se está quebrado.
-@inventorylist_card1[] - Essas quatro matrizes contêm dados de cartão para os itens.
-@inventorylist_card2[] Esses slots de dados também são usados ​​para armazenar nomes
-@inventorylist_card3[] inscrito nos itens, para que você possa verificar explicitamente
-@inventorylist_card4[] se o personagem possui um item feito por um específico
-                                     artesão.
-@inventorylist_expire[] - tempo de expiração (carimbo de data/hora Unix). 0 significa que nunca expira.
-@inventorylist_bound[] - o tipo vinculado dos itens (veja constantes BOUND_*)
-@inventorylist_enchantgrade[] - o enchantgrade dos itens
-@inventorylist_count - o número de itens nessas listas.
-@inventorylist_option_id1[] - primeira matriz de IDs de opções aleatórias
-@inventorylist_option_value1[] - primeira matriz de valores de opções aleatórios
-@inventorylist_option_parameter1[] - primeira matriz de parâmetros de opção aleatórios
-@inventorylist_option_id2[] - segunda matriz de IDs de opções aleatórias
-@inventorylist_option_value2[] - segunda matriz de valores de opções aleatórios
-@inventorylist_option_parameter2[] - segunda matriz de parâmetros de opção aleatórios
-@inventorylist_option_id3[] - terceira matriz de IDs de opções aleatórias
-@inventorylist_option_value3[] - terceira matriz de valores de opções aleatórios
-@inventorylist_option_parameter3[] - terceira matriz de parâmetros de opção aleatórios
-@inventorylist_option_id4[] - quarta matriz de IDs de opções aleatórias
-@inventorylist_option_value4[] - quarta matriz de valores de opções aleatórios
-@inventorylist_option_parameter4[] - quarta matriz de parâmetros de opção aleatórios
-@inventorylist_option_id5[] - quinta matriz de IDs de opções aleatórias
-@inventorylist_option_value5[] - quinta matriz de valores de opções aleatórios
-@inventorylist_option_parameter5[] - quinta matriz de parâmetros de opção aleatórios
-@inventorylist_tradable - Retorna se um item é negociável ou não (passa item_db.yml, bound e restrições de aluguel).
-@inventorylist_favorite - Retorna se um item é favorito ou não
+可取得下列資料：
 
-Isso pode ser útil para salvar/restaurar o inventário de um personagem, já que nenhum outro
-comando retorna um conjunto completo de dados e também pode ser a única maneira de
-lidar corretamente com um comerciante NPC para itens com cartão e nome que poderia revendê-los
-- já que os objetos NPC não podem possuir itens, eles precisam armazenar dados dos itens em
-variáveis ​​e recriar os itens.
+@inventorylist_id[]：物品 ID 陣列。
+@inventorylist_idx[]：物品在物品欄中的索引陣列。
+@inventorylist_amount[]：各物品對應的數量。
+@inventorylist_equip[]：物品目前裝備的位置（參閱 EQP_* 常數）。
+                         若物品未裝備，值為 0。
+@inventorylist_refine[]：物品的精煉等級。
+@inventorylist_identify[]：物品是否已鑑定。
+@inventorylist_attribute[]：物品是否已損壞。
+@inventorylist_card1[]：以下四個陣列包含物品的卡片資料。
+@inventorylist_card2[]：這些資料欄位也會用來儲存物品上的刻印名稱，
+@inventorylist_card3[]：因此可以明確檢查角色是否持有特定製作者製作的物品。
+@inventorylist_card4[]：
+@inventorylist_expire[]：物品到期時間（Unix 時間戳記）；0 代表永不過期。
+@inventorylist_bound[]：物品的綁定類型（參閱 BOUND_* 常數）。
+@inventorylist_enchantgrade[]：物品的附魔等級。
+@inventorylist_count：上述清單中的物品數量。
+@inventorylist_option_id1[]：第 1 組隨機選項 ID 陣列。
+@inventorylist_option_value1[]：第 1 組隨機選項數值陣列。
+@inventorylist_option_parameter1[]：第 1 組隨機選項參數陣列。
+@inventorylist_option_id2[]：第 2 組隨機選項 ID 陣列。
+@inventorylist_option_value2[]：第 2 組隨機選項數值陣列。
+@inventorylist_option_parameter2[]：第 2 組隨機選項參數陣列。
+@inventorylist_option_id3[]：第 3 組隨機選項 ID 陣列。
+@inventorylist_option_value3[]：第 3 組隨機選項數值陣列。
+@inventorylist_option_parameter3[]：第 3 組隨機選項參數陣列。
+@inventorylist_option_id4[]：第 4 組隨機選項 ID 陣列。
+@inventorylist_option_value4[]：第 4 組隨機選項數值陣列。
+@inventorylist_option_parameter4[]：第 4 組隨機選項參數陣列。
+@inventorylist_option_id5[]：第 5 組隨機選項 ID 陣列。
+@inventorylist_option_value5[]：第 5 組隨機選項數值陣列。
+@inventorylist_option_parameter5[]：第 5 組隨機選項參數陣列。
+@inventorylist_tradable：物品是否可交易（會檢查 item_db.yml、綁定及租用限制）。
+@inventorylist_favorite：物品是否已標記為最愛。
 
-Observe que as variáveis ​​geradas por este comando são todas temporárias, anexadas a
-o caractere e o inteiro.
+此指令適合用來儲存及還原角色物品欄，
+因為沒有其他指令能一次回傳完整資料。
+對於需要重新販售含有卡片及刻印名稱物品的 NPC 商人腳本，也可能是唯一正確的處理方式：
+NPC 物件本身無法持有物品，因此必須將物品資料存入變數，再重新建立物品。
 
-Certifique-se de usar @inventorylist_count para percorrer essas matrizes, e não
-'getarraysize', porque as matrizes não são limpas automaticamente entre as execuções
-de 'getinventorylist'.
+請注意，此指令產生的變數都是角色暫時變數，並且會附加至角色。
+
+請使用 @inventorylist_count 迴圈處理這些陣列，
+不要使用 'getarraysize'。
+因為每次執行 'getinventorylist' 時，陣列不會自動清空。
 
 ---------------------------------------
 
-*cartõescnt()
+*cardscnt()
 
-Esta função retornará o número de cartões inseridos no equipamento
-a partir do qual a função é chamada.
+此函式會回傳呼叫此函式之裝備物品中已插入的卡片數量。
 
-Esta função deve ser usada em scripts de itens.
-
----------------------------------------
-
-*obterrefinamento()
-
-Esta função retornará a contagem refinada do equipamento do qual o
-a função é chamada.
-
-Esta função deve ser usada em scripts de itens.
+此函式應用於物品腳本。
 
 ---------------------------------------
 
-*getnameditem(<id do item>,"<nome a ser inscrito>"|<id do caractere>);
-*getnameditem("<nome do item>","<nome a ser inscrito>"|<id do caractere>);
+*getrefine()
 
-Esta função é equivalente a usar 'getitem', no entanto, ela não fornecerá apenas
-o personagem é um objeto de item, mas também irá inscrevê-lo com um especificado
-nome do personagem. Você não pode inscrever itens com strings arbitrárias, apenas com
-nomes de personagens que realmente existem. Embora isso não seja dito em lugar nenhum
-especificamente, aparentemente, itens nomeados podem não ter cartas, slots ou não -
-esses slots de dados são ocupados pelo ID do personagem cujo nome está inscrito. Apenas um
-continua livre e não está muito claro se um cartão pode estar lá.
+此函式會回傳呼叫此函式之裝備物品的精煉等級。
 
-Esta função retornará 1 se um item foi criado com sucesso e 0 se ele
-não foi por qualquer razão. Como 'getitem', esta função também aceitará um
-'nome em inglês' do banco de dados do item como um nome de item e retornará 0 se não
-tal item existe.
+此函式應用於物品腳本。
 
 ---------------------------------------
 
-*getitemslots(<ID do item>)
+*getnameditem(<物品 ID>,"<刻印名稱>"|<char_id>);
+*getnameditem("<物品名稱>","<刻印名稱>"|<char_id>);
 
-Esta função irá procurar o item com o número de ID especificado no banco de dados
-e retornar o número de slots que esse tipo de item possui - 0 se não forem
-com fenda. Também será 0 para todos os itens não equipáveis, naturalmente, a menos que
-alguém bagunçou o banco de dados de itens. Ele retornará -1 se não houver tal item.
+此函式的效果等同於使用 'getitem'，但除了給予角色物品之外，
+還會在物品上刻印指定角色的名稱。
+不能使用任意字串作為刻印名稱，只能使用實際存在的角色名稱。
 
-Exemplo:
+雖然文件沒有明確說明，但已命名物品似乎無法保留卡片或插槽資料；
+這些資料欄位會被用來儲存被刻印角色的 ID。
+目前只有一個欄位仍可使用，且不確定是否能在其中放入卡片。
 
-//.@slots agora tem a quantidade de slots do item com ID 1205.
-	.@slots = obteritenslots(1205);
+成功建立物品時回傳 1，若因任何原因失敗則回傳 0。
+與 'getitem' 相同，此函式也接受物品資料庫中的英文名稱作為物品名稱；
+若找不到該物品，也會回傳 0。
+
+---------------------------------------
+
+*getitemslots(<物品 ID>)
+
+此函式會依照指定 ID 查詢物品資料庫，並回傳該物品可使用的插槽數量。
+若物品沒有插槽，則回傳 0。
+所有不可裝備的物品也會回傳 0（除非物品資料庫設定錯誤）。
+若物品 ID 不存在，則回傳 -1。
+
+範例：
+
+// .@slots 會取得物品 ID 1205 的插槽數量。
+	.@slots = getitemslots(1205);
 
 ---------------------------------------
 
