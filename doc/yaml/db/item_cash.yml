@@ -1,12 +1,12 @@
 ###########################################################################
-# Item Cash Database
+# 商城道具資料庫
 ###########################################################################
 #
-# Item Cash Settings
+# 商城道具設定
 #
 ###########################################################################
-# - Tab                     Cash shop tab. Available tabs are New, Hot, Limited, Rental, Permanent, Scrolls, Consumables, Other, Sale.
-#   Items:                  List of possible items.
-#     - Item                Item name.
-#       Price               Item cost in cash points (#CASHPOINTS).
+# - Tab                     商城分頁。可用分頁為 New、Hot、Limited、Rental、Permanent、Scrolls、Consumables、Other、Sale。
+#   Items:                  可販售道具清單。
+#     - Item                道具名稱。
+#       Price               道具所需商城點數（#CASHPOINTS）。
 ###########################################################################
