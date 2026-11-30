@@ -5854,7 +5854,7 @@ conhecido veja 'doc/effect_list.txt'. Alguns números de efeito são conhecidos 
 algumas versões do cliente. (Notavelmente, a chuva está ausente de qualquer executável do cliente
 lançado depois de abril de 2005.)
 
-O parâmetro <nome do NPC> exibirá <número do efeito> em outro NPC. Se o NPC
+O parâmetro <NPC 名稱> exibirá <número do efeito> em outro NPC. Se o NPC
 especificado não existe, o comando não fará nada. Ao especificar um NPC,
 <send_target> deve ser especificado ao especificar um <Nome NPC>, especificando ÁREA
 manterá o comportamento padrão do comando.
@@ -6975,9 +6975,9 @@ Exemplo 1:
 
 ---------------------------------------
 
-*sleep {<milissegundos>};
-*sleep2 {<milissegundos>};
-*awake "<nome do NPC>";
+*sleep {<毫秒>};
+*sleep2 {<毫秒>};
+*awake "<NPC 名稱>";
 
 這些指令用來控制 NPC 腳本的暫停。
 'sleep' 與 'sleep2' 會依指定的毫秒數暫停腳本。
@@ -8489,7 +8489,7 @@ NPC 的參數（索引）如下：
 	UNPC_GROUP_ID
 	UNPC_BODYSIZE
 
-*Observações:
+*注意事項：
 		- *_SIZE：小型（0）；中型（1）；大型（2）
 	    - *_MAPID：指的是 map_data 索引（位於 src/map/map.cpp），而不是 mapindex_db 索引（位於 src/common/mapindex.cpp）
 			-- 使用 'setunitdata' 時，也可以直接提供有效的地圖名稱，而非地圖 ID
