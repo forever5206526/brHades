@@ -667,24 +667,24 @@ SC_WINKCHARM	()
 	val1:
 
 SC_CLOSECONFINE	(EFST_RG_CCONFINE_M)
-	desc: Flee bonus and counter for confined enemies
-	val1: Skill level
-	val2: Confined enemy count
-	val3: +50 Flee
+	desc: 增加 FLEE，並記錄被束縛的敵人數量。
+	val1: 技能等級
+	val2: 被束縛的敵人數量
+	val3: FLEE +50
 
 SC_CLOSECONFINE2	(EFST_RG_CCONFINE_S)
-	desc: Confines target in place
-	val1: Skill level
-	val2: MapID of caster
+	desc: 將目標束縛在原地。
+	val1: 技能等級
+	val2: 施法者的 MapID
 
 SC_DANCING	()
 	desc:
 	val1:
 
 SC_ELEMENTALCHANGE	(EFST_ARMOR_PROPERTY)
-	desc: Change armor element
-	val1: Element level
-	val2: Element (see doc/item_bonus.txt)
+	desc: 變更鎧甲屬性。
+	val1: 屬性等級
+	val2: 屬性（參閱 doc/item_bonus.txt）
 
 SC_RICHMANKIM	()
 	desc:
@@ -711,10 +711,10 @@ SC_INTOABYSS	()
 	val1:
 
 SC_SIEGFRIED	(EFST_SIEGFRIED)
-	desc: Status change for BD_SIEGFRIED
-	val1: BD_SIEGFRIED Skill level
-	val2: Increase val2% damage reduction from non-Nuetral elemental attack
-	val3: Increase status resistance value by val3% of player's current resistance.
+	desc: BD_SIEGFRIED 的狀態變更。
+	val1: BD_SIEGFRIED 技能等級
+	val2: 非無屬性攻擊的傷害減免增加 val2%。
+	val3: 玩家目前的狀態抗性增加 val3%。
 
 SC_WHISTLE	()
 	desc:
@@ -765,10 +765,10 @@ SC_SPIRIT	()
 	val1:
 
 SC_COMA	()
-	desc: Vanish HP to 1 and SP to 0
-	val1: Skill Level
-	val2: If 1 means do not remove SP
-	val3: Caster's object ID (for mob_log_damage)
+	desc: 將 HP 降至 1，並將 SP 降至 0。
+	val1: 技能等級
+	val2: 若為 1，代表不移除 SP
+	val3: 施法者的物件 ID（供 mob_log_damage 使用）
 	val4:
 
 SC_INTRAVISION	()
@@ -776,44 +776,44 @@ SC_INTRAVISION	()
 	val1:
 
 SC_INCALLSTATUS	()
-	desc: Increase all status
-	val1: +AllStats
+	desc: 提高所有能力值。
+	val1: 所有能力值增加量（AllStats）
 
 SC_INCSTR	()
-	desc: Increase STR
-	val1: + STR
+	desc: 提高 STR。
+	val1: STR 增加值
 
 SC_INCAGI	()
-	desc: Increase AGI
-	val1: + AGI
+	desc: 提高 AGI。
+	val1: AGI 增加值
 
 SC_INCVIT	()
-	desc: Incrase VIT
-	val1: + VIT
+	desc: 提高 VIT。
+	val1: VIT 增加值
 
 SC_INCINT	()
-	desc: Increase INT
-	val1: + INT
+	desc: 提高 INT。
+	val1: INT 增加值
 
 SC_INCDEX	()
-	desc: Increase DEX
-	val1: + DEX
+	desc: 提高 DEX。
+	val1: DEX 增加值
 
 SC_INCLUK	()
-	desc: Increase LUK
-	val1: + Luk
+	desc: 提高 LUK。
+	val1: LUK 增加值
 
 SC_INCHIT	()
-	desc: Increase Hit
-	val1: + Hit
+	desc: 提高命中率。
+	val1: 命中率增加值
 
 SC_INCHITRATE	()
-	desc: Incrase Hit
-	val1: +% Hit
+	desc: 提高命中率百分比。
+	val1: 命中率增加百分比
 
 SC_INCFLEE	()
-	desc: Increase Flee
-	val1: + Flee
+	desc: 提高 FLEE。
+	val1: FLEE 增加值
 
 SC_INCFLEERATE	()
 	desc: Incrase Flee
