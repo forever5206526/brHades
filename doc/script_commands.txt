@@ -7453,74 +7453,65 @@ Battle flag 定義於 battle/*.conf 檔案中，也用於 Lupus 的動態倍率�
 
 *maprespawnguildid "<nome do mapa>",<id da guilda>,<bandeira>;
 
-Este comando percorre o mapa especificado e para cada jogador e monstro
-achei que lá faz coisas.
+此指令會巡覽指定地圖，並對地圖上的每位玩家及怪物執行指定處理。
 
-A bandeira é uma máscara de bits (some números para obter os efeitos desejados)
-1 - teletransportar todos os membros da guilda para seus pontos de salvamento.
-2 - teletransportar todos os não membros da guilda (incluindo jogadores sem guilda) para seus pontos de salvamento.
-4 - remova todos os monstros que não sejam guardiões ou Emperium.
+旗標是位元遮罩（可將數值相加，以組合所需效果）：
+1 - 將所有公會成員傳送至各自的儲存點。
+2 - 將所有非公會成員（包含沒有公會的玩家）傳送至各自的儲存點。
+4 - 移除所有非守護者及非 Emperium 的怪物。
 
-A bandeira 7 significará, portanto, 'eliminar todos os mobs, exceto os guardiões e o Império e
-expulsar todos os personagens', que é o que os scripts oficiais fazem no castelo
-rendição. No início do WoE, os scripts fazem 2 (teletransportam todos os intrusos para fora).
+因此，旗標 7 代表「移除所有怪物，但保留守護者及 Emperium，並將所有角色傳送出去」。
+官方腳本在城堡易主時會執行此操作。WoE 開始時，腳本則會使用旗標 2，
+將所有入侵者傳送離開。
 
-Para exemplos, verifique os scripts WoE na distribuição.
+範例請參閱發行版本中的 WoE 腳本。
 
 ---------------------------------------
 
 *agitstart;
-*agitar;
+*agitend;
 *agitstart2;
 *agitend2;
 *agitstart3;
 *agitend3;
 
-Esses comandos iniciarão e encerrarão o War of Emperium FE, War of Emperium SE,
-ou Guerra do Emperium TE.
+這些指令可開始或結束 WoE FE、WoE SE 或 WoE TE。
 
-Isso é um pouco mais complexo do que parece, já que os comandos em si não
-realmente fazer algo interessante, exceto causar todos os 'OnAgitStart:' e
-'OnAgitEnd:', 'OnAgitStart2:' e 'OnAgitEnd2:', ou 'OnAgitStart3:' e
-'OnAgitEnd3:' no caso dos dois últimos comandos, eventos a serem executados em todos os lugares,
-respectivamente. Eles são usados ​​como gatilhos simples para executar muitos scripts complexos
-em todo o servidor e eles, por sua vez, são acionados pelo relógio com um
-'OnClock<time>:' rótulo de disparo de tempo.
+實際運作比表面上複雜一些，因為這些指令本身不會直接執行太多操作，
+主要是觸發全伺服器各處的 'OnAgitStart:'、'OnAgitEnd:'、'OnAgitStart2:'、
+'OnAgitEnd2:'、'OnAgitStart3:' 或 'OnAgitEnd3:' 事件。
+這些事件標籤是啟動大量伺服器腳本的簡單觸發器，而它們本身則會由時鐘透過
+'OnClock<time>:' 時間事件標籤觸發。
 
 ---------------------------------------
 
 *gvgon "<nome do mapa>";
 *gvgoff "<nome do mapa>";
 
-Esses comandos ativarão e desativarão o modo GVG para os mapas especificados, configurando
-bandeiras de mapa apropriadas. No modo GVG, os mapas se comportam como se estivessem durante o tempo de WoE,
-mesmo que o próprio WoE possa ou não estar em vigor.
+這些指令會透過設定適當的 mapflag，啟用或停用指定地圖的 GvG 模式。
+在 GvG 模式下，地圖會呈現 WoE 期間的行為，不論 WoE 活動本身是否正在進行。
 
 ---------------------------------------
 
 *gvgon3 "<nome do mapa>";
 *gvgoff3 "<nome do mapa>";
 
-Esses comandos se comportam de forma idêntica ao gvgon/gvgoff, mas aplicam o mapflag GVG_TE.
+這些指令的運作方式與 gvgon／gvgoff 相同，但套用的是 GVG_TE mapflag。
 
 ---------------------------------------
 
 *flagemblem <id da guilda>;
 
-Este comando só funciona quando executado por objetos NPC que tenham id de sprite 722,
-que é um sprite de bandeira de guilda 3D. Se não for, os dados mudarão, mas nada
-será visto por qualquer um. Se for invocado dessa maneira, o emblema do
-a guilda especificada aparecerá na bandeira, no entanto, se algum jogador estiver assistindo
-neste momento, eles não verão a mudança do emblema até que saiam de vista
-da bandeira e retorno.
+此指令只能由 sprite ID 為 722 的 NPC 物件執行；該 sprite 是 3D 公會旗幟。
+若不是由這類 NPC 執行，資料仍會變更，但玩家看不到任何效果。
+以正確方式呼叫時，指定公會的徽章就會顯示在旗幟上。
+不過，若玩家當時正看著旗幟，必須先離開旗幟的視野範圍再返回，才能看到徽章更新。
 
-Isso é comumente usado em scripts oficiais de guildwar com uma chamada de função que
-retorna um id de guilda:
+官方城戰腳本通常會搭配可回傳公會 ID 的函式呼叫來使用此指令：
 
-// Isso mudará o emblema na bandeira para o da guilda que a possui
-// "castelo da guilda"
+// 將旗幟上的徽章變更為擁有該「公會城堡」的公會徽章。
 
-    flagemblema GetCastleData("guildcastle",1);
+    flagemblem GetCastleData("guildcastle",1);
 
 ---------------------------------------
 
