@@ -699,7 +699,7 @@ static TIMER_FUNC(pc_spiritball_timer){
 
 	if( sd->spiritball <= 0 )
 	{
-		ShowError("pc_spiritball_timer: %d spiritball's available. (aid=%d cid=%d tid=%d)\n", sd->spiritball, sd->status.account_id, sd->status.char_id, tid);
+		ShowError("pc_spiritball_timer：目前可用氣球數量為 %d。（帳號 ID：%d，角色 ID：%d，計時器 ID：%d）\n", sd->spiritball, sd->status.account_id, sd->status.char_id, tid);
 		sd->spiritball = 0;
 		return 0;
 	}
@@ -707,7 +707,7 @@ static TIMER_FUNC(pc_spiritball_timer){
 	ARR_FIND(0, sd->spiritball, i, sd->spirit_timer[i] == tid);
 	if( i == sd->spiritball )
 	{
-		ShowError("pc_spiritball_timer: timer not found (aid=%d cid=%d tid=%d)\n", sd->status.account_id, sd->status.char_id, tid);
+		ShowError("pc_spiritball_timer：找不到計時器（帳號 ID：%d，角色 ID：%d，計時器 ID：%d）。\n", sd->status.account_id, sd->status.char_id, tid);
 		return 0;
 	}
 
@@ -1003,7 +1003,7 @@ TIMER_FUNC(pc_inventory_rental_end){
 	if( sd == nullptr )
 		return 0;
 	if( tid != sd->rental_timer ) {
-		ShowError("pc_inventory_rental_end: invalid timer id.\n");
+		ShowError("pc_inventory_rental_end：租賃物品計時器 ID 無效。\n");
 		return 0;
 	}
 
@@ -2319,7 +2319,7 @@ void pc_reg_received(map_session_data *sd)
 	map_addiddb(&sd->bl);
 	map_delnickdb(sd->status.char_id, sd->status.name);
 	if (!chrif_auth_finished(sd))
-		ShowError("pc_reg_received: Failed to properly remove player %d:%d from logging db!\n", sd->status.account_id, sd->status.char_id);
+		ShowError("pc_reg_received：無法正確地從登入資料庫移除玩家（帳號 ID：%d，角色 ID：%d）！\n", sd->status.account_id, sd->status.char_id);
 
 	chrif_skillcooldown_request(sd->status.account_id, sd->status.char_id);
 	chrif_bsdata_request(sd->status.char_id);
@@ -2456,7 +2456,7 @@ void pc_calc_skilltree(map_session_data *sd)
 
 	if( class_ == -1 )
 	{ //Unable to normalize job??
-		ShowError( "pc_calc_skilltree: Unable to normalize job %s(%d) for character %s (%d:%d)\n", job_name( sd->status.class_ ), sd->status.class_, sd->status.name, sd->status.account_id, sd->status.char_id );
+		ShowError( "pc_calc_skilltree：無法正規化職業 %s（職業 ID：%d），角色：%s（帳號 ID：%d，角色 ID：%d）。\n", job_name( sd->status.class_ ), sd->status.class_, sd->status.name, sd->status.account_id, sd->status.char_id );
 		return;
 	}
 	uint16 job_id = class_;
@@ -2657,7 +2657,7 @@ static void pc_check_skilltree(map_session_data *sd)
 
 	int32 c = pc_mapid2jobid( pc_calc_skilltree_normalize_job( sd ), sd->status.sex );
 	if (c == -1) { //Unable to normalize job??
-		ShowError("pc_check_skilltree: Unable to normalize job %d for character %s (%d:%d)\n", sd->status.class_, sd->status.name, sd->status.account_id, sd->status.char_id);
+		ShowError("pc_check_skilltree：無法正規化職業 ID %d，角色：%s（帳號 ID：%d，角色 ID：%d）。\n", sd->status.class_, sd->status.name, sd->status.account_id, sd->status.char_id);
 		return;
 	}
 	std::shared_ptr<s_skill_tree> tree = skill_tree_db.find(c);
@@ -2974,7 +2974,7 @@ int32 pc_disguise(map_session_data *sd, int32 class_)
 static void pc_bonus_autospell(std::vector<s_autospell> &spell, uint16 id, uint16 lv, short rate, short battle_flag, t_itemid card_id, uint8 flag)
 {
 	if (spell.size() == MAX_PC_BONUS) {
-		ShowWarning("pc_bonus_autospell: Reached max (%d) number of autospells per character!\n", MAX_PC_BONUS);
+		ShowWarning("pc_bonus_autospell：角色可設定的自動念咒效果已達上限（%d）！\n", MAX_PC_BONUS);
 		return;
 	}
 
@@ -3143,15 +3143,15 @@ static void pc_bonus_addeff_onskill(std::vector<s_addeffectonskill> &effect, enu
 static void pc_bonus_item_drop(std::vector<s_add_drop> &drop, t_itemid nameid, uint16 group, int32 class_, short race, int32 rate)
 {
 	if (!nameid && !group) {
-		ShowWarning("pc_bonus_item_drop: No Item ID nor Item Group ID specified.\n");
+		ShowWarning("pc_bonus_item_drop：未指定物品 ID 或物品群組 ID。\n");
 		return;
 	}
 	if (nameid && !item_db.exists(nameid)) {
-		ShowWarning("pc_bonus_item_drop: Invalid item id %u\n",nameid);
+		ShowWarning("pc_bonus_item_drop：物品 ID %u 無效。\n",nameid);
 		return;
 	}
 	if (group && !itemdb_group.exists(group)) {
-		ShowWarning("pc_bonus_item_drop: Invalid Item Group %hu\n",group);
+		ShowWarning("pc_bonus_item_drop：物品群組 ID %hu 無效。\n",group);
 		return;
 	}
 
@@ -5233,15 +5233,15 @@ bool pc_skill(map_session_data* sd, uint16 skill_id, int32 level, enum e_addskil
 	nullpo_ret(sd);
 
 	if (!skill_id || !(idx = skill_get_index(skill_id))) {
-		ShowError("pc_skill: Skill with id %d does not exist in the skill database\n", skill_id);
+		ShowError("pc_skill：技能資料庫中不存在 ID 為 %d 的技能。\n", skill_id);
 		return false;
 	}
 	if (level > MAX_SKILL_LEVEL) {
-		ShowError("pc_skill: Skill level %d too high. Max lv supported is %d\n", level, MAX_SKILL_LEVEL);
+		ShowError("pc_skill：技能等級 %d 超過允許範圍，最高支援等級為 %d。\n", level, MAX_SKILL_LEVEL);
 		return false;
 	}
 	if (type == ADDSKILL_TEMP_ADDLEVEL && sd->status.skill[idx].lv + level > MAX_SKILL_LEVEL) {
-		ShowWarning("pc_skill: Skill level bonus %d too high. Max lv supported is %d. Curr lv is %d. Set to max level.\n", level, MAX_SKILL_LEVEL, sd->status.skill[idx].lv);
+		ShowWarning("pc_skill：技能等級加成 %d 超過允許範圍，最高支援等級為 %d，目前等級為 %d；已調整為最高等級。\n", level, MAX_SKILL_LEVEL, sd->status.skill[idx].lv);
 		level = MAX_SKILL_LEVEL - sd->status.skill[idx].lv;
 	}
 
@@ -5595,7 +5595,7 @@ char pc_payzeny(map_session_data *sd, int32 zeny, enum e_log_pick_type type, uin
 	zeny = cap_value(zeny,-MAX_ZENY,MAX_ZENY); //prevent command UB
 	if( zeny < 0 )
 	{
-		ShowError("pc_payzeny: Paying negative Zeny (zeny=%d, account_id=%d, char_id=%d).\n", zeny, sd->status.account_id, sd->status.char_id);
+		ShowError("pc_payzeny：嘗試支付負數 Zeny（Zeny：%d，帳號 ID：%d，角色 ID：%d）。\n", zeny, sd->status.account_id, sd->status.char_id);
 		return 1;
 	}
 
@@ -5629,7 +5629,7 @@ char pc_getzeny(map_session_data *sd, int32 zeny, enum e_log_pick_type type, uin
 	zeny = cap_value(zeny,-MAX_ZENY,MAX_ZENY); //prevent command UB
 	if( zeny < 0 )
 	{
-		ShowError("pc_getzeny: Obtaining negative Zeny (zeny=%d, account_id=%d, char_id=%d).\n", zeny, sd->status.account_id, sd->status.char_id);
+		ShowError("pc_getzeny：嘗試取得負數 Zeny（Zeny：%d，帳號 ID：%d，角色 ID：%d）。\n", zeny, sd->status.account_id, sd->status.char_id);
 		return 1;
 	}
 
@@ -5670,7 +5670,7 @@ int32 pc_paycash(map_session_data *sd, int32 price, int32 points, e_log_pick_typ
 
 	if( sd->cashPoints < cash || sd->kafraPoints < points )
 	{
-		ShowError("pc_paycash: Not enough points (cash=%d, kafra=%d) to cover the price (cash=%d, kafra=%d) (account_id=%d, char_id=%d).\n", sd->cashPoints, sd->kafraPoints, cash, points, sd->status.account_id, sd->status.char_id);
+		ShowError("pc_paycash：點數不足，無法支付所需費用（持有商城點數：%d，持有卡普拉點數：%d；應付商城點數：%d，應付卡普拉點數：%d；帳號 ID：%d，角色 ID：%d）。\n", sd->cashPoints, sd->kafraPoints, cash, points, sd->status.account_id, sd->status.char_id);
 		return -1;
 	}
 
@@ -5716,7 +5716,7 @@ int32 pc_getcash(map_session_data *sd, int32 cash, int32 points, e_log_pick_type
 	{
 		if( cash > MAX_CASHPOINT-sd->cashPoints )
 		{
-			ShowWarning("pc_getcash: Cash point overflow (cash=%d, have cash=%d, account_id=%d, char_id=%d).\n", cash, sd->cashPoints, sd->status.account_id, sd->status.char_id);
+			ShowWarning("pc_getcash：商城點數超過上限（新增點數：%d，現有點數：%d，帳號 ID：%d，角色 ID：%d）。\n", cash, sd->cashPoints, sd->status.account_id, sd->status.char_id);
 			cash = MAX_CASHPOINT-sd->cashPoints;
 		}
 
@@ -5736,7 +5736,7 @@ int32 pc_getcash(map_session_data *sd, int32 cash, int32 points, e_log_pick_type
 	{
 		if( points > MAX_KAFRAPOINT-sd->kafraPoints )
 		{
-			ShowWarning("pc_getcash: Kafra point overflow (points=%d, have points=%d, account_id=%d, char_id=%d).\n", points, sd->kafraPoints, sd->status.account_id, sd->status.char_id);
+			ShowWarning("pc_getcash：卡普拉點數超過上限（新增點數：%d，現有點數：%d，帳號 ID：%d，角色 ID：%d）。\n", points, sd->kafraPoints, sd->status.account_id, sd->status.char_id);
 			points = MAX_KAFRAPOINT-sd->kafraPoints;
 		}
 
