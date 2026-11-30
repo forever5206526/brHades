@@ -7479,22 +7479,22 @@ Battle flag 定義於 battle/*.conf 檔案中，也用於 Lupus 的動態倍率�
 
 ---------------------------------------
 
-*gvgon "<nome do mapa>";
-*gvgoff "<nome do mapa>";
+*gvgon "<地圖名稱>";
+*gvgoff "<地圖名稱>";
 
 這些指令會透過設定適當的 mapflag，啟用或停用指定地圖的 GvG 模式。
 在 GvG 模式下，地圖會呈現 WoE 期間的行為，不論 WoE 活動本身是否正在進行。
 
 ---------------------------------------
 
-*gvgon3 "<nome do mapa>";
-*gvgoff3 "<nome do mapa>";
+*gvgon3 "<地圖名稱>";
+*gvgoff3 "<地圖名稱>";
 
 這些指令的運作方式與 gvgon／gvgoff 相同，但套用的是 GVG_TE mapflag。
 
 ---------------------------------------
 
-*flagemblem <id da guilda>;
+*flagemblem <公會 ID>;
 
 此指令只能由 sprite ID 為 722 的 NPC 物件執行；該 sprite 是 3D 公會旗幟。
 若不是由這類 NPC 執行，資料仍會變更，但玩家看不到任何效果。
@@ -7509,7 +7509,7 @@ Battle flag 定義於 battle/*.conf 檔案中，也用於 Lupus 的動態倍率�
 
 ---------------------------------------
 
-*guardian "<nome do mapa>",<x>,<y>,"<nome a ser exibido>",<id do mob>{,"<rótulo do evento>"{,<índice do guardião>}};
+*guardian "<地圖名稱>",<x>,<y>,"<顯示名稱>",<怪物 ID>{,"<事件標籤>"{,<守護者索引>}};
 
 此指令大致等同於 'monster'，但必須用於城堡守護者怪物，且只對這類怪物有效。
 它會依照城堡投資值設定守護者的能力，並處理城堡守護者專用的其他設定。
@@ -7521,7 +7521,7 @@ Battle flag 定義於 battle/*.conf 檔案中，也用於 Lupus 的動態倍率�
 
 ---------------------------------------
 
-*guardianinfo("<nome do mapa>", <número do guardião>, <tipo>);
+*guardianinfo("<地圖名稱>",<守護者編號>,<類型>);
 
 此函式會回傳指定守護者的各項資訊；若因任何原因失敗，則回傳 -1。
 主要由城堡管理 NPC 使用。
@@ -7534,7 +7534,7 @@ Battle flag 定義於 battle/*.conf 檔案中，也用於 Lupus 的動態倍率�
 
 ---------------------------------------
 
-*getguildalliance(<id1 da guilda>, <id2 da guilda>);
+*getguildalliance(<公會 ID 1>,<公會 ID 2>);
 
 此函式會回傳兩個公會之間的關係。
 
@@ -7549,13 +7549,13 @@ Battle flag 定義於 battle/*.conf 檔案中，也用於 Lupus 的動態倍率�
 
 ---------------------------------------
 //
-5.2－公會相關指令結束
+5.2. 公會相關指令結束
 //
 ---------------------------------------
 
-*npcspeed( <valor de velocidade> {,"<nome do npc>"} );
-*npcwalkto( <x>,<y> {,"<nome do npc>"} } );
-*npcstop( {"<nome do npc>", {"<sinalizador>"}});
+*npcspeed(<移動速度>{,"<NPC 名稱>"});
+*npcwalkto(<x>,<y>{,"<NPC 名稱>"});
+*npcstop({"<NPC 名稱>",{"<旗標>"}});
 
 這些指令會讓指定的 NPC 物件在地圖上移動。
 
@@ -7585,15 +7585,15 @@ Padrão: USW_FIXPOS | USW_MOVE_FULL_CELL | USW_FORCE_STOP
 
 ---------------------------------------
 
-*movenpc "<nome do NPC>",<x>,<y>{,<dir>};
+*movenpc "<NPC 名稱>",<x>,<y>{,<方向>};
 
 此指令與 NPCWalkToXY 函式相似，但兩者仍有些差異。
 
 NPCWalkToXY 只會讓 NPC「走到」指定座標（若路徑不是沒有障礙物的直線，有時可能發生問題）；
 此指令則是直接移動 NPC，基本上會將 NPC 從目前位置瞬間移動到指定位置。
-也可以使用 Direction 變更 NPC 的面向。
+也可以使用 <方向> 變更 NPC 的面向。
 
-Exemplo:
+範例：
 
 // 將 Bugga 從原本座標移動至 (100,20)（前提是該座標有效）。
 	movenpc "Bugga",100,20;
@@ -7605,21 +7605,21 @@ Exemplo:
 =====================
 ---------------------------------------
 
-*debugmes "<mensagem>";
+*debugmes "<訊息>";
 
 此指令會將除錯訊息傳送至伺服器主控台（map-server 視窗），不會顯示在其他地方。
 
     // 在 map-server 視窗中顯示「NAME 點擊了我！」。
-    debugmes strcharinfo(0) + "clicou em mim!";
+    debugmes strcharinfo(0) + " 點擊了我！";
 
 ---------------------------------------
 
-*errormes "<mensagem>";
+*errormes "<訊息>";
 
 此指令會將錯誤訊息傳送至伺服器主控台（map-server 視窗），不會顯示在其他地方。
 
     // 在 map-server 視窗中顯示「NAME 點擊了我！」。
-    errormes strcharinfo(0) + "clicou em mim!";
+    errormes strcharinfo(0) + " 點擊了我！";
 
 ---------------------------------------
 
