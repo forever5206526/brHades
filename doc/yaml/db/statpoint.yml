@@ -1,11 +1,11 @@
 ###########################################################################
-# Statpoint Database
+# 能力點數資料庫
 ###########################################################################
 #
-# Statpoint Settings
+# 能力點數設定
 #
 ###########################################################################
-# - Level             BaseLevel required.
-#   Points            Total status points given from BaseLevel 1 to 'Level'.
-#   TraitPoints       Total trait points given from BaseLevel 1 to 'Level'.
+# - Level             所需 Base 等級。
+#   Points            從 BaseLevel 1 升至 'Level' 累計取得的能力點數。
+#   TraitPoints       從 BaseLevel 1 升至 'Level' 累計取得的特性點數。
 ###########################################################################
