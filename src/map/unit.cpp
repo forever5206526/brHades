@@ -1367,15 +1367,15 @@ int32 unit_warp(struct block_list *bl,short m,short x,short y,clr_type type)
 
 	if (x < 0 || y < 0) { // Random map position.
 		if (!map_search_freecell(nullptr, m, &x, &y, -1, -1, 1)) {
-			ShowWarning("unit_warp failed. Unit Id:%d/Type:%d, target position map %d (%s) at [%d,%d]\n", bl->id, bl->type, m, map[m].name, x, y);
+			ShowWarning("unit_warp 失敗：單位 ID：%d／類型：%d，目標位置為地圖 %d（%s）的 [%d，%d]。\n", bl->id, bl->type, m, map[m].name, x, y);
 			return 2;
 
 		}
 	} else if ( bl->type != BL_NPC && map_getcell(m,x,y,CELL_CHKNOREACH)) { // Invalid target cell
-		ShowWarning("unit_warp: Specified non-walkable target cell: %d (%s) at [%d,%d]\n", m, map[m].name, x,y);
+		ShowWarning("unit_warp：指定的目標格不可行走：地圖 %d（%s），座標 [%d，%d]。\n", m, map[m].name, x,y);
 
 		if (!map_search_freecell(nullptr, m, &x, &y, 4, 4, 1)) { // Can't find a nearby cell
-			ShowWarning("unit_warp failed. Unit Id:%d/Type:%d, target position map %d (%s) at [%d,%d]\n", bl->id, bl->type, m, map[m].name, x, y);
+			ShowWarning("unit_warp 失敗：單位 ID：%d／類型：%d，目標位置為地圖 %d（%s）的 [%d，%d]。\n", bl->id, bl->type, m, map[m].name, x, y);
 			return 2;
 		}
 	}
@@ -3045,7 +3045,7 @@ int32 unit_skillcastcancel(struct block_list *bl, char type)
 		ret=delete_timer( ud->skilltimer, skill_castend_id );
 
 	if(ret < 0)
-		ShowError("delete timer error : skill_id : %d\n",ret);
+		ShowError("刪除技能計時器時發生錯誤（回傳值：%d）。\n",ret);
 
 	ud->skilltimer = INVALID_TIMER;
 
@@ -3300,11 +3300,11 @@ int32 unit_remove_map_(struct block_list *bl, clr_type clrtype, const char* file
 					sd->debug_func = "";
 				}
 
-				ShowDebug("unit_remove_map: unexpected state when removing player AID/CID:%d/%d"
-					" (active=%d connect_new=%d rewarp=%d changemap=%d debug_remove_map=%d)"
-					" from map=%s (users=%d)."
-					" Previous call from %s:%d(%s), current call from %s:%d(%s)."
-					" Please report this!!!\n",
+				ShowDebug("unit_remove_map：移除玩家時發生非預期狀態（帳號 ID／角色 ID：%d／%d）"
+					"（active=%d，connect_new=%d，rewarp=%d，changemap=%d，debug_remove_map=%d）"
+					"，地圖=%s（在線人數=%d）。"
+					"前次呼叫位置：%s:%d（%s）；目前呼叫位置：%s:%d（%s）。"
+					"請回報此問題！\n",
 					sd->status.account_id, sd->status.char_id,
 					sd->state.active, sd->state.connect_new, sd->state.rewarp, sd->state.changemap, sd->state.debug_remove_map,
 					map[bl->m].name, map[bl->m].users,
@@ -3833,7 +3833,7 @@ static TIMER_FUNC(unit_shadowscar_timer) {
  */
 void unit_addshadowscar(unit_data &ud, int32 interval) {
 	if (ud.shadow_scar_timer.size() >= MAX_SHADOW_SCAR) {
-		ShowWarning("unit_addshadowscar: Unit %s (%d) has reached the maximum amount of Shadow Scars (%d).\n", status_get_name(*ud.bl), ud.bl->id, MAX_SHADOW_SCAR);
+		ShowWarning("unit_addshadowscar：單位 %s（%d）的影痕效果已達上限（%d）。\n", status_get_name(*ud.bl), ud.bl->id, MAX_SHADOW_SCAR);
 		return;
 	}
 
