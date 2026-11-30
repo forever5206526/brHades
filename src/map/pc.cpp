@@ -208,7 +208,7 @@ uint64 AttendanceDatabase::parseBodyNode(const ryml::NodeRef& node){
 				}
 
 				if( !item_db.exists( item_id ) ){
-					ShowError( "pc_attendance_load: Unknown item ID %u for day %d.\n", item_id, day + 1 );
+					ShowError( "pc_attendance_load：第 %d 天的獎勵物品 ID %u 不存在於物品資料庫。\n", item_id, day + 1 );
 					continue;
 				}
 
@@ -223,10 +223,10 @@ uint64 AttendanceDatabase::parseBodyNode(const ryml::NodeRef& node){
 				}
 
 				if( amount == 0 ){
-					ShowWarning( "pc_attendance_load: Invalid reward count %hu for day %d. Defaulting to 1...\n", amount, day + 1 );
+					ShowWarning( "pc_attendance_load：第 %d 天的獎勵數量 %hu 無效，已改用預設值 1……\n", amount, day + 1 );
 					amount = 1;
 				}else if( amount > MAX_AMOUNT ){
-					ShowError( "pc_attendance_load: Reward count %hu above maximum %hu for day %d. Defaulting to %hu...\n", amount, MAX_AMOUNT, day + 1, MAX_AMOUNT );
+					ShowError( "pc_attendance_load：第 %d 天的獎勵數量 %hu 超過上限 %hu，已調整為 %hu……\n", amount, MAX_AMOUNT, day + 1, MAX_AMOUNT );
 					amount = MAX_AMOUNT;
 				}
 
@@ -246,7 +246,7 @@ uint64 AttendanceDatabase::parseBodyNode(const ryml::NodeRef& node){
 
 		for( int32 day = 0; day < attendance_period->rewards.size(); day++ ){
 			if( attendance_period->rewards.find( day ) == attendance_period->rewards.end() ){
-				ShowError( "pc_attendance_load: Reward for day %d is missing.\n", day + 1 );
+				ShowError( "pc_attendance_load：缺少第 %d 天的簽到獎勵資料。\n", day + 1 );
 				missing_day = true;
 				break;
 			}
@@ -1929,7 +1929,7 @@ bool pc_authok(map_session_data *sd, uint32 login_id2, time_t expiration_time, i
 	//Set the map-server used job id. [Skotlex]
 	uint64 class_ = pc_jobid2mapid(sd->status.class_);
 	if (class_ == -1 || !job_db.exists(sd->status.class_)) { //Invalid class?
-		ShowError("pc_authok: Invalid class %d for player %s (%d:%d). Class was changed to novice.\n", sd->status.class_, sd->status.name, sd->status.account_id, sd->status.char_id);
+		ShowError("pc_authok：玩家 %s（帳號 %d，角色 %d）的職業 ID %d 無效，已改為初心者。\n", sd->status.class_, sd->status.name, sd->status.account_id, sd->status.char_id);
 		sd->status.class_ = JOB_NOVICE;
 		sd->class_ = MAPID_NOVICE;
 	} else
@@ -2057,7 +2057,7 @@ bool pc_authok(map_session_data *sd, uint32 login_id2, time_t expiration_time, i
 	//warp player
 	enum e_setpos setpos_result = pc_setpos( sd, mapindex_name2id( sd->status.last_point.map ), sd->status.last_point.x, sd->status.last_point.y, CLR_OUTSIGHT );
 	if( setpos_result != SETPOS_OK ){
-		ShowError( "Last_point_map %s not found (error code %d)\n", sd->status.last_point.map, setpos_result );
+		ShowError( "找不到角色的最後儲存地圖 %s（錯誤代碼 %d）。\n", sd->status.last_point.map, setpos_result );
 
 		// try warping to a default map instead (church graveyard)
 		if (pc_setpos(sd, mapindex_name2id(MAP_PRONTERA), 273, 354, CLR_OUTSIGHT) != SETPOS_OK) {
@@ -12460,7 +12460,7 @@ void pc_check_available_item(map_session_data *sd, uint8 type)
 			if (!itemdb_available(nameid)) {
 				sprintf(output, msg_txt(sd, 709), nameid); // Item %u has been removed from your inventory.
 				clif_displaymessage(sd->fd, output);
-				ShowWarning("Removed invalid/disabled item (ID: %u, amount: %d) from inventory (char_id: %d).\n", nameid, sd->inventory.u.items_inventory[i].amount, sd->status.char_id);
+				ShowWarning("已從角色背包移除無效或已停用的物品（物品 ID：%u，數量：%d，角色 ID：%d）。\n", nameid, sd->inventory.u.items_inventory[i].amount, sd->status.char_id);
 				pc_delitem(sd, i, sd->inventory.u.items_inventory[i].amount, 4, 0, LOG_TYPE_OTHER);
 				continue;
 			}
@@ -12478,7 +12478,7 @@ void pc_check_available_item(map_session_data *sd, uint8 type)
 			if (!itemdb_available(nameid)) {
 				sprintf(output, msg_txt(sd, 710), nameid); // Item %u has been removed from your cart.
 				clif_displaymessage(sd->fd, output);
-				ShowWarning("Removed invalid/disabled item (ID: %u, amount: %d) from cart (char_id: %d).\n", nameid, sd->cart.u.items_cart[i].amount, sd->status.char_id);
+				ShowWarning("已從角色手推車移除無效或已停用的物品（物品 ID：%u，數量：%d，角色 ID：%d）。\n", nameid, sd->cart.u.items_cart[i].amount, sd->status.char_id);
 				pc_cart_delitem(sd, i, sd->cart.u.items_cart[i].amount, 0, LOG_TYPE_OTHER);
 				continue;
 			}
@@ -12496,7 +12496,7 @@ void pc_check_available_item(map_session_data *sd, uint8 type)
 			if (!itemdb_available(nameid)) {
 				sprintf(output, msg_txt(sd, 711), nameid); // Item %u has been removed from your storage.
 				clif_displaymessage(sd->fd, output);
-				ShowWarning("Removed invalid/disabled item (ID: %u, amount: %d) from storage (char_id: %d).\n", nameid, sd->storage.u.items_storage[i].amount, sd->status.char_id);
+				ShowWarning("已從角色倉庫移除無效或已停用的物品（物品 ID：%u，數量：%d，角色 ID：%d）。\n", nameid, sd->storage.u.items_storage[i].amount, sd->status.char_id);
 				storage_delitem(sd, &sd->storage, i, sd->storage.u.items_storage[i].amount);
 				continue;
 			}
