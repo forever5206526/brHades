@@ -1031,7 +1031,7 @@ bool npc_enable_target(npc_data& nd, uint32 char_id, e_npcv_status flag)
 		map_session_data *sd = map_charid2sd(char_id);
 	
 		if (!sd) {
-			ShowError("npc_enable：嘗試對無效目標執行「%s」操作，NPC：'%s'，目標 ID：%d。\n", (flag & NPCVIEW_VISIBLE) ? "show" : "hide", nd.name, char_id);
+			ShowError("npc_enable：嘗試對無效目標執行「%s」操作，NPC：'%s'，目標 ID：%d。\n", (flag & NPCVIEW_VISIBLE) ? "顯示" : "隱藏", nd.name, char_id);
 			return false;
 		}
 
