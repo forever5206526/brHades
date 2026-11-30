@@ -688,176 +688,175 @@ bonus2 bIgnoreMResRaceRate,r,n;     	目標屬於種族 r 時，忽略其 n% 的
 bonus2 bExpAddRace,r,x;             	擊敗種族 r 的敵人時，獲得的經驗值增加 x%
 bonus2 bExpAddClass,c,x;            	擊敗類別 c 的敵人時，獲得的經驗值增加 x%
 
-| 4. Status-related Bonuses |
+| 4. 狀態相關加成 |
 =============================
 
-bonus2 bAddEff,eff,n;       		Adds a n/100% chance to cause status eff on the target when attacking
-bonus2 bAddEff2,eff,n;      		Adds a n/100% chance to cause status eff on self when attacking
-bonus2 bAddEffWhenHit,eff,n;		Adds a n/100% chance to cause status eff on the enemy when being hit by physical damage
-bonus2 bResEff,eff,n;       		Adds a n/100% tolerance to status eff
+bonus2 bAddEff,eff,n;             	攻擊時，有 n/100% 機率使目標陷入狀態效果 eff。
+bonus2 bAddEff2,eff,n;            	攻擊時，有 n/100% 機率使自己陷入狀態效果 eff。
+bonus2 bAddEffWhenHit,eff,n;      	受到物理傷害攻擊時，有 n/100% 機率使敵人陷入狀態效果 eff。
+bonus2 bResEff,eff,n;             	對狀態效果 eff 的抗性增加 n/100%。
 
-bonus3 bAddEff,eff,n,atf;       		Adds a n/100% chance to cause status eff on the target when attacking
-bonus4 bAddEff,eff,n,atf,t;     		Adds a n/100% chance to cause status eff for t milliseconds on the target when attacking
-bonus3 bAddEffWhenHit,eff,n,atf;		Adds a n/100% chance to cause status eff on the target when being hit by physical damage
-bonus4 bAddEffWhenHit,eff,n,atf,t;	Adds a n/100% chance to cause status eff for t milliseconds on the target when being hit by physical damage
-                              		atf is the trigger criteria:
-                              		 Effect target: (Default: Attacked target)
-                              		  ATF_SELF   = trigger effect on self
-                              		  ATF_TARGET = trigger effect on target
-                              		 Attack range criteria: (Default: All attacks)
-                              		  ATF_SHORT  = trigger on melee attacks
-                              		  ATF_LONG   = trigger on ranged attacks
-                              		 Skill/attack type criteria: (Default: Physical/weapon)
-                             		  ATF_SKILL  = trigger on magic/misc skills
-                              		  ATF_WEAPON = trigger on weapon skill / physical attacks
-                              		  ATF_MAGIC  = trigger on magic skills
-                              		  ATF_MISC   = trigger on misc skills
+bonus3 bAddEff,eff,n,atf;         	攻擊時，有 n/100% 機率使目標陷入狀態效果 eff。
+bonus4 bAddEff,eff,n,atf,t;       	攻擊時，有 n/100% 機率使目標陷入狀態效果 eff，持續 t 毫秒。
+bonus3 bAddEffWhenHit,eff,n,atf;  	受到物理傷害攻擊時，有 n/100% 機率使目標陷入狀態效果 eff。
+bonus4 bAddEffWhenHit,eff,n,atf,t;	受到物理傷害攻擊時，有 n/100% 機率使目標陷入狀態效果 eff，持續 t 毫秒。
+                                  	atf 為觸發條件：
+                                  	效果目標：
+                                  	  ATF_SELF   = 對自己觸發效果
+                                  	  ATF_TARGET = 對目標觸發效果
+                                  	攻擊距離條件：
+                                  	  ATF_SHORT  = 近距離攻擊時觸發
+                                  	  ATF_LONG   = 遠距離攻擊時觸發
+                                  	技能／攻擊類型條件：
+                                  	  ATF_SKILL  = 魔法／其他類型技能時觸發
+                                  	  ATF_WEAPON = 武器技能／物理攻擊時觸發
+                                  	  ATF_MAGIC  = 魔法技能時觸發
+                                  	  ATF_MISC   = 其他類型技能時觸發
 
-bonus3 bAddEffOnSkill,sk,eff,n;   	Adds a n/100% chance to cause status eff on enemy when using skill sk
-bonus4 bAddEffOnSkill,sk,eff,n,atf;	Adds a n/100% chance to cause status eff on the target when using skill sk
-bonus5 bAddEffOnSkill,sk,eff,n,atf,t;	Adds a n/100% chance to cause status eff for t milliseconds on the target when using skill sk
-                                 	atf is the trigger criteria:
-                                 	  ATF_SELF   = trigger effect on self
-                                 	  ATF_TARGET = trigger effect on target
+bonus3 bAddEffOnSkill,sk,eff,n;      	使用技能 sk 時，有 n/100% 機率使敵人陷入狀態效果 eff。
+bonus4 bAddEffOnSkill,sk,eff,n,atf;  	使用技能 sk 時，有 n/100% 機率使目標陷入狀態效果 eff。
+bonus5 bAddEffOnSkill,sk,eff,n,atf,t;	使用技能 sk 時，有 n/100% 機率使目標陷入狀態效果 eff，持續 t 毫秒。
+                                    	atf 為觸發條件：
+                                    	  ATF_SELF   = 對自己觸發效果
+                                    	  ATF_TARGET = 對目標觸發效果
 
-bonus2 bComaClass,c,n;      		Adds a n/100% chance to cause Coma when attacking a target of class c (regardless the type of attack)
-bonus2 bComaRace,r,n;       		Adds a n/100% chance to cause Coma when attacking a target of race r (regardless the type of attack)
+bonus2 bComaClass,c,n;              	攻擊類別 c 的目標時，有 n/100% 機率使其陷入昏迷（不受攻擊類型限制）。
+bonus2 bComaRace,r,n;               	攻擊種族 r 的目標時，有 n/100% 機率使其陷入昏迷（不受攻擊類型限制）。
 
-bonus2 bWeaponComaEle,e,n;  		Adds a n/100% chance to cause Coma when attacking a target of element e with a normal attack
-bonus2 bWeaponComaClass,c,n;		Adds a n/100% chance to cause Coma when attacking a target of class c with a normal attack
-bonus2 bWeaponComaRace,r,n; 		Adds a n/100% chance to cause Coma when attacking a target of race r with a normal attack
+bonus2 bWeaponComaEle,e,n;          	使用普通攻擊攻擊屬性 e 的目標時，有 n/100% 機率使其陷入昏迷。
+bonus2 bWeaponComaClass,c,n;        	使用普通攻擊攻擊類別 c 的目標時，有 n/100% 機率使其陷入昏迷。
+bonus2 bWeaponComaRace,r,n;         	使用普通攻擊攻擊種族 r 的目標時，有 n/100% 機率使其陷入昏迷。
 
 ========================
-| 5. AutoSpell Bonuses |
+| 5. 自動念咒加成 |
 ========================
-NOTES:
-  - For all AutoSpell bonuses, target does not have be within the spell's range to go off.
-  -- Enable conf/battle/battle.conf::autospell_check_range to force a range check.
-  - By default, AutoSpell skills are casted on target unless it is a self or support skill (inf = 4/16).
 
-bonus3 bAutoSpell,sk,y,n;       	Adds a n/10% chance to cast skill sk of level y when attacking
-bonus3 bAutoSpellWhenHit,sk,y,n;	Adds a n/10% chance to cast skill sk of level y when being hit by a direct attack
+注意：
+  - 所有自動念咒加成的技能，即使目標不在技能射程內，仍然可以觸發。
+  - 可啟用「conf/battle/battle.conf」中的「autospell_check_range」強制檢查技能射程。
+  - 預設情況下，自動念咒技能會對目標施放；若技能屬於自身或支援技能（inf = 4/16），則會改為對自己施放。
 
-bonus4 bAutoSpell,sk,y,n,i;          	Adds a n/10% chance to cast skill sk of level y when attacking
-bonus5 bAutoSpell,sk,y,n,bf,i;       	Adds a n/10% chance to cast skill sk of level y when attacking with trigger criteria bf
-bonus4 bAutoSpellWhenHit,sk,y,n,i;   	Adds a n/10% chance to cast skill sk of level y when being hit by a direct attack
-bonus5 bAutoSpellWhenHit,sk,y,n,bf,i;	Adds a n/10% chance to cast skill sk of level y when being hit by a direct attack with trigger criteria bf
-                                        i provides additional options (bitfield):
-                                          &0 = cast on self
-                                          &1 = cast on enemy
-                                          &2 = use random skill level in [1..y]
-                                          &3 = 1+2 (random level on enemy)
+bonus3 bAutoSpell,sk,y,n;           	攻擊時，有 n/10% 機率自動施放技能 sk，技能等級為 y。
+bonus3 bAutoSpellWhenHit,sk,y,n;    	受到直接攻擊時，有 n/10% 機率自動施放技能 sk，技能等級為 y。
 
-bonus4 bAutoSpellOnSkill,sk,x,y,n;  	Adds a n/10% chance to autospell skill x at level y when using skill sk
-bonus5 bAutoSpellOnSkill,sk,x,y,n,i;	Adds a n/10% chance to autospell skill x at level y when using skill sk
-                                    	i provides additional options (bitfield):
-                                    	  &1 = forces the skill to be casted on self, rather than on the target of skill sk
-                                    	  &2 = random skill level in [1..y] is chosen
+bonus4 bAutoSpell,sk,y,n,i;         	攻擊時，有 n/10% 機率自動施放技能 sk，技能等級為 y。
+bonus5 bAutoSpell,sk,y,n,bf,i;      	符合觸發條件 bf 攻擊時，有 n/10% 機率自動施放技能 sk，技能等級為 y。
+bonus4 bAutoSpellWhenHit,sk,y,n,i;  	受到直接攻擊時，有 n/10% 機率自動施放技能 sk，技能等級為 y。
+bonus5 bAutoSpellWhenHit,sk,y,n,bf,i;	受到直接攻擊且符合觸發條件 bf 時，有 n/10% 機率自動施放技能 sk，技能等級為 y。
+                                        i 提供額外選項（位元欄位）：
+                                          &0 = 對自己施放
+                                          &1 = 對敵人施放
+                                          &2 = 在 [1..y] 範圍內隨機選擇技能等級
+                                          &3 = 同時啟用 &1 與 &2（對敵人隨機選擇技能等級）
+
+bonus4 bAutoSpellOnSkill,sk,x,y,n;   	使用技能 sk 時，有 n/10% 機率自動施放技能 x，技能等級為 y。
+bonus5 bAutoSpellOnSkill,sk,x,y,n,i;	使用技能 sk 時，有 n/10% 機率自動施放技能 x，技能等級為 y。
+                                    	i 提供額外選項（位元欄位）：
+                                    	  &1 = 強制對自己施放，而非對技能 sk 的目標施放
+                                    	  &2 = 在 [1..y] 範圍內隨機選擇技能等級
 
 ===================
-| 6. Misc Bonuses |
+| 6. 其他加成 |
 ===================
 
-HP/SP drain
+HP／SP 吸收
 -----------
-bonus bHPDrainValue,n;        		Heals +n HP with a normal attack
-bonus2 bHPDrainValueRace,r,n; 		Heals +n HP when attacking a monster of race r with normal attack
-bonus2 bHpDrainValueClass,c,n;		Heals +n HP when attacking a monster of class c with normal attack
+bonus bHPDrainValue,n;              	普通攻擊時恢復 n 點 HP。
+bonus2 bHPDrainValueRace,r,n;       	普通攻擊種族 r 的怪物時恢復 n 點 HP。
+bonus2 bHpDrainValueClass,c,n;      	普通攻擊類別 c 的怪物時恢復 n 點 HP。
 
-bonus bSPDrainValue,n;        		Heals +n SP with a normal attack
-bonus2 bSPDrainValueRace,r,n; 		Heals +n SP when attacking a monster of race r with normal attack
-bonus2 bSpDrainValueClass,c,n;		Heals +n SP when attacking a monster of class c with normal attack
+bonus bSPDrainValue,n;              	普通攻擊時恢復 n 點 SP。
+bonus2 bSPDrainValueRace,r,n;       	普通攻擊種族 r 的怪物時恢復 n 點 SP。
+bonus2 bSpDrainValueClass,c,n;      	普通攻擊類別 c 的怪物時恢復 n 點 SP。
 
-bonus2 bHPDrainRate,x,n;		Adds a x/10% chance to drain n% HP from inflicted damage when attacking
-bonus2 bSPDrainRate,x,n;		Adds a x/10% chance to drain n% SP from inflicted damage when attacking
+bonus2 bHPDrainRate,x,n;            	攻擊時，有 x/10% 機率依造成的傷害吸收 n% HP。
+bonus2 bSPDrainRate,x,n;            	攻擊時，有 x/10% 機率依造成的傷害吸收 n% SP。
 
-HP/SP vanish
+HP／SP 減少
 ------------
-bonus2 bHPVanishRate,x,n;		Add a x/10% chance of decreasing enemy's HP amount by n% with a normal attack
-bonus3 bHPVanishRaceRate,r,x,n;		Add a x/10% chance of decreasing enemy's HP amount by n% when attacking, depends on enemy race r
-bonus3 bHPVanishRate,x,n,bf;	Add a x/10% chance of decreasing enemy's HP amount by n% when attacking with trigger criteria bf
+bonus2 bHPVanishRate,x,n;           	普通攻擊時，有 x/10% 機率使敵人的 HP 減少 n%。
+bonus3 bHPVanishRaceRate,r,x,n;     	攻擊種族 r 的敵人時，有 x/10% 機率使其 HP 減少 n%。
+bonus3 bHPVanishRate,x,n,bf;        	符合觸發條件 bf 攻擊時，有 x/10% 機率使敵人的 HP 減少 n%。
 
-bonus2 bSPVanishRate,x,n;		Add a x/10% chance of decreasing enemy's SP amount by n% with a normal attack
-bonus3 bSPVanishRaceRate,r,x,n;		Add a x/10% chance of decreasing enemy's SP amount by n% when attacking, depends on enemy race r
-bonus3 bSPVanishRate,x,n,bf;	Add a x/10% chance of decreasing enemy's SP amount by n% when attacking with trigger criteria bf
+bonus2 bSPVanishRate,x,n;           	普通攻擊時，有 x/10% 機率使敵人的 SP 減少 n%。
+bonus3 bSPVanishRaceRate,r,x,n;     	攻擊種族 r 的敵人時，有 x/10% 機率使其 SP 減少 n%。
+bonus3 bSPVanishRate,x,n,bf;        	符合觸發條件 bf 攻擊時，有 x/10% 機率使敵人的 SP 減少 n%。
 
-bonus3 bStateNoRecoverRace,r,x,t;	Set a no recovery state of an enemy of race r at x/100% for t milliseconds with normal attack.
+bonus3 bStateNoRecoverRace,r,x,t;   	使用普通攻擊時，有 x/100% 機率使種族 r 的敵人進入禁止自然恢復狀態，持續 t 毫秒。
 
-HP/SP gain
+HP／SP 恢復
 ------------
-bonus bHPGainValue,n;     		Heals +n HP when killing an enemy with a melee-physical attack
-bonus bSPGainValue,n;     		Heals +n SP when killing an enemy with a melee-physical attack
-bonus2 bSPGainRace,r,n;   		Heals +n SP when killing an enemy of race r with a melee-physical attack
-bonus bLongHPGainValue,n;     		Heals +n HP when killing an enemy with a range-physical attack
-bonus bLongSPGainValue,n;     		Heals +n SP when killing an enemy with a range-physical attack
-bonus bMagicHPGainValue,n;		Heals +n HP when killing an enemy with a magical attack
-bonus bMagicSPGainValue,n;		Heals +n SP when killing an enemy with a magical attack
+bonus bHPGainValue,n;               	以近距離物理攻擊擊敗敵人時恢復 n 點 HP。
+bonus bSPGainValue,n;               	以近距離物理攻擊擊敗敵人時恢復 n 點 SP。
+bonus2 bSPGainRace,r,n;             	以近距離物理攻擊擊敗種族 r 的敵人時恢復 n 點 SP。
+bonus bLongHPGainValue,n;            	以遠距離物理攻擊擊敗敵人時恢復 n 點 HP。
+bonus bLongSPGainValue,n;            	以遠距離物理攻擊擊敗敵人時恢復 n 點 SP。
+bonus bMagicHPGainValue,n;           	以魔法攻擊擊敗敵人時恢復 n 點 HP。
+bonus bMagicSPGainValue,n;           	以魔法攻擊擊敗敵人時恢復 n 點 SP。
 
-Damage return
+傷害反射
 -------------
-bonus bShortWeaponDamageReturn,n;	Reflects n% of received melee damage back to the enemy that caused it
-bonus bLongWeaponDamageReturn,n; 	Reflects n% of received ranged damage back to the enemy that caused it
-bonus bMagicDamageReturn,n;      	Adds a n% chance to reflect targetted magic spells back to the enemy that caused it
-bonus bReduceDamageReturn,n;		Reduces reflected damage (melee/ranged/magic) by n%
+bonus bShortWeaponDamageReturn,n;    	將受到的近距離傷害反射 n% 給造成傷害的敵人。
+bonus bLongWeaponDamageReturn,n;     	將受到的遠距離傷害反射 n% 給造成傷害的敵人。
+bonus bMagicDamageReturn,n;          	有 n% 機率將指定目標的魔法技能反射給施法敵人。
+bonus bReduceDamageReturn,n;         	受到的反射傷害（近距離／遠距離／魔法）降低 n%。
 
-Strip/Break equipment
+卸除／破壞裝備
 ---------------------
-bonus bUnstripableWeapon;		Weapon cannot be taken off via Strip skills
-bonus bUnstripableArmor; 		Armor cannot be taken off via Strip skills
-bonus bUnstripableHelm;  		Helm cannot be taken off via Strip skills
-bonus bUnstripableShield;		Shield cannot be taken off via Strip skills
-bonus bUnstripable;      		All equipment cannot be taken off via strip skills
+bonus bUnstripableWeapon;            	武器不會被卸除類技能卸下。
+bonus bUnstripableArmor;             	鎧甲不會被卸除類技能卸下。
+bonus bUnstripableHelm;              	頭盔不會被卸除類技能卸下。
+bonus bUnstripableShield;            	盾牌不會被卸除類技能卸下。
+bonus bUnstripable;                  	所有裝備都不會被卸除類技能卸下。
 
-bonus bUnbreakableGarment;		Garment cannot be damaged/broken by any means
-bonus bUnbreakableWeapon; 		Weapon cannot be damaged/broken by any means
-bonus bUnbreakableArmor;  		Armor cannot be damaged/broken by any means
-bonus bUnbreakableHelm;   		Helm cannot be damaged/broken by any means
-bonus bUnbreakableShield; 		Shield cannot be damaged/broken by any means
-bonus bUnbreakableShoes;  		Shoes cannot be damaged/broken by any means
-bonus bUnbreakable,n;       		Reduces the break chance of all equipped equipment by n%
+bonus bUnbreakableGarment;           	披肩不會以任何方式損壞或破壞。
+bonus bUnbreakableWeapon;            	武器不會以任何方式損壞或破壞。
+bonus bUnbreakableArmor;             	鎧甲不會以任何方式損壞或破壞。
+bonus bUnbreakableHelm;              	頭盔不會以任何方式損壞或破壞。
+bonus bUnbreakableShield;            	盾牌不會以任何方式損壞或破壞。
+bonus bUnbreakableShoes;             	鞋子不會以任何方式損壞或破壞。
+bonus bUnbreakable,n;                	所有已裝備物品的損壞機率降低 n%。
 
-bonus bBreakWeaponRate,n;		Adds a n/100% chance to break enemy's weapon while attacking (stacks with other break chances)
-bonus bBreakArmorRate,n; 		Adds a n/100% chance to break enemy's armor while attacking (stacks with other break chances)
+bonus bBreakWeaponRate,n;            	攻擊時，有 n/100% 機率破壞敵人的武器（可與其他破壞機率疊加）。
+bonus bBreakArmorRate,n;             	攻擊時，有 n/100% 機率破壞敵人的鎧甲（可與其他破壞機率疊加）。
 
-Monster drops
+怪物掉落
 -------------
-bonus2 bDropAddRace,r,x;	Adds x% to player's drop rate when killing a monster with race r.
-bonus2 bDropAddClass,c,x;	Adds x% to player's drop rate when killing a monster with class c.
+bonus2 bDropAddRace,r,x;             	擊敗種族 r 的怪物時，玩家的道具掉落率增加 x%。
+bonus2 bDropAddClass,c,x;            	擊敗類別 c 的怪物時，玩家的道具掉落率增加 x%。
 
-bonus3 bAddMonsterIdDropItem,iid,mid,n;	Adds a n/100% chance of dropping item iid when killing monster mid
+bonus3 bAddMonsterIdDropItem,iid,mid,n;	擊敗怪物 mid 時，有 n/100% 機率掉落道具 iid。
 
-bonus2 bAddMonsterDropItem,iid,n;    	Adds a n/100% chance for item iid to be dropped when killing a monster
-bonus3 bAddMonsterDropItem,iid,r,n;  	Adds a n/100% chance for item iid to be dropped when killing a monster of race r
-bonus3 bAddClassDropItem,iid,c,n;   	Adds a n/100% chance for item iid to be dropped when killing a monster of class c
-bonus2 bAddMonsterDropItemGroup,ig,n;	Adds a n/100% chance to get an item of group type ig when killing a monster
-bonus3 bAddMonsterDropItemGroup,ig,r,n;	Adds a n/100% chance to get an item of group type ig when killing a monster of race r
-bonus3 bAddClassDropItemGroup,ig,c,n;	Adds a n/100% chance to get an item of group type ig when killing a monster of class c
-                                     	NOTE: If 'x' is negative value, then it's a part of formula:
+bonus2 bAddMonsterDropItem,iid,n;    	擊敗怪物時，有 n/100% 機率掉落道具 iid。
+bonus3 bAddMonsterDropItem,iid,r,n;  	擊敗種族 r 的怪物時，有 n/100% 機率掉落道具 iid。
+bonus3 bAddClassDropItem,iid,c,n;    	擊敗類別 c 的怪物時，有 n/100% 機率掉落道具 iid。
+bonus2 bAddMonsterDropItemGroup,ig,n;	擊敗怪物時，有 n/100% 機率取得道具群組 ig 中的道具。
+bonus3 bAddMonsterDropItemGroup,ig,r,n;	擊敗種族 r 的怪物時，有 n/100% 機率取得道具群組 ig 中的道具。
+bonus3 bAddClassDropItemGroup,ig,c,n;	擊敗類別 c 的怪物時，有 n/100% 機率取得道具群組 ig 中的道具。
+                                     	注意：若「x」為負值，則使用以下公式計算機率：
                                      	      chance = -n*(killed_mob_level/10)+1
-					NOTE: Officially, the drop bonus for groups always activates to 100% so n should be 10000 for all
-                                              official items. The actual drop rate of each item is defined in the item_group_db instead.
-                                              Please note that each time only one random item in the group is checked for its drop rate.
-                                              That means that the chance is divided by the number of items in the group.
+					注意：官方道具群組掉落加成一律以 100% 觸發，因此所有官方道具的 n 應設為 10000；各道具的實際掉落率則由 item_group_db 決定。
+					請注意：每次只會從群組中隨機挑選一項道具檢查掉落率，因此機率會依群組中的道具數量分攤。
 
-bonus2 bGetZenyNum,x,n;   		Adds a n% chance of gaining 1~x zeny when killing a monster (only the highest among all is applied)
-bonus2 bAddGetZenyNum,x,n;		Adds a n% chance of gaining 1~x zeny when killing a monster
-                          		NOTE: If n < 0, the max zeny to gain is -x*monster level.
+bonus2 bGetZenyNum,x,n;              	擊敗怪物時，有 n% 機率獲得 1 至 x Zeny（所有加成中僅套用最高值）。
+bonus2 bAddGetZenyNum,x,n;           	擊敗怪物時，有 n% 機率獲得 1 至 x Zeny。
+                                    	注意：若 n < 0，可獲得的 Zeny 上限為 -x*怪物等級。
 
-Misc effects
+其他效果
 ------------
-bonus bDoubleRate,n;      		Double Attack probability n% (works with all weapons | only the highest among all is applied)
-bonus bDoubleAddRate,n;   		Double Attack probability + n% (works with all weapons)
-bonus bSplashRange,n;     		Splash attack radius + n (only the highest among all is applied)
-bonus bSplashAddRange,n;  		Splash attack radius + n
-                          		NOTE: n=1 makes a 3*3 cells area, n=2 a 5*5 area, etc.
-bonus2 bAddSkillBlow,sk,n;		Knock back the target by n cells when using skill sk
-bonus bNoKnockback;     		Character is no longer knocked back by enemy skills with such effect
-bonus bNoGemStone;      		Skills requiring Gemstones do not require them
-                          		NOTE: Hocus Pocus still requires 1 Yellow Gemstone, Ganbantein requirements not reduced
-bonus bIntravision;     		Always see Hiding and Cloaking players/mobs
-bonus bPerfectHide;     		Hidden/cloaked character is no longer detected by monsters with 'detector' mode
-bonus bRestartFullRecover;	When reviving, HP and SP are fully healed
-bonus bClassChange,n;     		Gives a n/100% chance to change the attacked monster's class with normal attack
-bonus bAddStealRate,n;    		Increases success rate of Steal skill by n/100%
-bonus bNoMadoFuel;			Nullify Magic Gear Fuel requirement for skills.
-bonus bNoWalkDelay;				Give infinite Endure.
+bonus bDoubleRate,n;                 	二刀連擊機率 +n%（適用於所有武器；所有加成中僅套用最高值）。
+bonus bDoubleAddRate,n;              	二刀連擊機率額外增加 n%（適用於所有武器）。
+bonus bSplashRange,n;                	範圍攻擊半徑 +n（所有加成中僅套用最高值）。
+bonus bSplashAddRange,n;             	範圍攻擊半徑額外增加 n。
+                                    	注意：n=1 代表 3×3 格範圍，n=2 代表 5×5 格範圍，以此類推。
+bonus2 bAddSkillBlow,sk,n;           	使用技能 sk 時，將目標擊退 n 格。
+bonus bNoKnockback;                  	角色不會受到具有擊退效果的敵方技能擊退。
+bonus bNoGemStone;                   	使用需要寶石的技能時，不再需要消耗寶石。
+                                    	注意：心靈震波仍需要 1 顆黃色魔力礦石；Ganbantein 的需求不會減少。
+bonus bIntravision;                  	可隨時看見隱匿與偽裝中的玩家／怪物。
+bonus bPerfectHide;                  	隱匿／偽裝中的角色不會被具有「detector」模式的怪物偵測。
+bonus bRestartFullRecover;           	復活時，HP 與 SP 完全恢復。
+bonus bClassChange,n;                	使用普通攻擊時，有 n/100% 機率改變受攻擊怪物的類別。
+bonus bAddStealRate,n;               	偷竊技能成功率增加 n/100%。
+bonus bNoMadoFuel;                   	使用技能時，免除魔導機甲燃料需求。
+bonus bNoWalkDelay;                  	獲得無限霸體效果。
