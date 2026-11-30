@@ -2579,167 +2579,164 @@ VIP_STATUS_REMAINING：剩餘 VIP 時間，單位為秒。
 \\
 ---------------------------------------
 
-*getequipid({<slot de equipamento>,<char_id>})
+*getequipid({<裝備欄位>,<char_id>})
 
-Esta função retorna o ID do item do slot de item que chama o script
-no personagem invocador ou no slot de equipamento especificado. Se nada for
-equipado lá, ele retorna -1.
-Os slots de equipamento válidos são:
+此函式會回傳觸發腳本角色指定裝備欄位中的物品 ID。
+若沒有裝備物品，則回傳 -1。
+有效的裝備欄位如下：
 
-EQI_COMPOUND_ON (-1) - Slot de item que chama este script (no contexto do script de item) - exclusivo para getequipid
-EQI_ACC_L (0) - Acessório 1
-EQI_ACC_R (1) - Acessório 2
-EQI_SHOES (2) - Calçados (sapatos, botas)
-EQI_GARMENT (3) - Vestuário (silenciosos, capuzes, manteaux)
-EQI_HEAD_LOW (4) - Equipamento de cabeça inferior (barbas, algumas máscaras)
-EQI_HEAD_MID (5) - Equipamento de cabeça médio (máscaras, óculos)
-EQI_HEAD_TOP (6) - Capacete superior
-EQI_ARMOR (7) - Armadura (jaquetas, vestes)
-EQI_HAND_L (8) - Mão esquerda (armas, escudos)
-EQI_HAND_R (9) - Mão direita (armas)
-EQI_COSTUME_HEAD_TOP (10) - Chapéu de traje superior
-EQI_COSTUME_HEAD_MID (11) - Chapéu de traje médio
-EQI_COSTUME_HEAD_LOW (12) - Chapéu de traje inferior
-EQI_COSTUME_GARMENT (13) - Traje de fantasia
-EQI_AMMO (14) – Flecha/Munição
-EQI_SHADOW_ARMOR (15) - Armadura de Sombra
-EQI_SHADOW_WEAPON (16) - Arma de Sombra
-EQI_SHADOW_SHIELD (17) - Escudo de Sombra
-EQI_SHADOW_SHOES (18) - Sapatos de Sombra
-EQI_SHADOW_ACC_R (19) - Acessório de sombra 2
-EQI_SHADOW_ACC_L (20) - Acessório de sombra 1
+EQI_COMPOUND_ON (-1)：觸發此腳本的物品欄位（僅適用於物品腳本中的 getequipid）。
+EQI_ACC_L (0)：左側飾品欄。
+EQI_ACC_R (1)：右側飾品欄。
+EQI_SHOES (2)：鞋子（鞋、靴）。
+EQI_GARMENT (3)：披肩（披風、斗篷等）。
+EQI_HEAD_LOW (4)：下方頭飾（鬍鬚及部分面具）。
+EQI_HEAD_MID (5)：中間頭飾（面具、眼鏡）。
+EQI_HEAD_TOP (6)：上方頭飾（頭盔）。
+EQI_ARMOR (7)：鎧甲（外套、長袍）。
+EQI_HAND_L (8)：左手（武器、盾牌）。
+EQI_HAND_R (9)：右手（武器）。
+EQI_COSTUME_HEAD_TOP (10)：上方服裝頭飾。
+EQI_COSTUME_HEAD_MID (11)：中間服裝頭飾。
+EQI_COSTUME_HEAD_LOW (12)：下方服裝頭飾。
+EQI_COSTUME_GARMENT (13)：服裝披肩。
+EQI_AMMO (14)：箭矢／彈藥。
+EQI_SHADOW_ARMOR (15)：影子鎧甲。
+EQI_SHADOW_WEAPON (16)：影子武器。
+EQI_SHADOW_SHIELD (17)：影子盾牌。
+EQI_SHADOW_SHOES (18)：影子鞋子。
+EQI_SHADOW_ACC_R (19)：影子右側飾品。
+EQI_SHADOW_ACC_L (20)：影子左側飾品。
 
-Observe que alguns itens ocupam vários espaços de equipamento e, se o personagem estiver
-usando tal item, 'getequipid' retornará seu número de ID para cada slot.
+請注意，部分物品會同時占用多個裝備欄位。
+若角色裝備這類物品，'getequipid' 在每個被占用的欄位都會回傳相同物品 ID。
 
-Pode ser usado para verificar se você tem algo equipado ou se não tem
-algo equipado:
+可以用來檢查角色是否裝備指定物品：
 
 	if (getequipid(EQI_HEAD_TOP) == 2234)
-		mes "Que tiara linda você está usando";
-	outro
-		mes "Volte quando você estiver com uma tiara";
+		mes "你戴著一頂漂亮的頭飾。";
+	else
+		mes "請戴上頭飾後再回來。";
 	close;
 
-Você também pode usá-lo para garantir que as pessoas não passem de um ponto antes de remover um
-item totalmente deles. Digamos que você não quer que as pessoas usem Legion Plate
-armadura, mas também não quero que eles se equipem se após a verificação, você fizer isso:
+也可以在允許玩家通過某個區域之前，確認其已卸下特定裝備。
+例如，不希望玩家穿著 Legion Plate 鎧甲通過檢查，可以這樣處理：
 
 	if (getequipid(EQI_ARMOR) == 2341 || getequipid(EQI_ARMOR) == 2342) {
-		mes "Você está usando uma armadura de placas da Legião, por favor, coloque-a em seu estoque antes de continuar";
+		mes "你正穿著 Legion Plate 鎧甲，請先將它放入物品欄再繼續。";
 		close;
 	}
-	// o || é usado como um argumento ou, há 2341 e 2342 porque há
-	// duas armaduras de placas de legião diferentes, uma com uma ranhura e outra sem.
+	// 使用 ||（或）檢查兩種不同的 Legion Plate 鎧甲，
+	// 一種有插槽，另一種沒有插槽。
 
-	if (contaritem(2341) > 0 || contaritem(2432) > 0) {
-		mes "Você tem alguma armadura de placas da Legião em seu inventário, por favor, coloque-a em seu estoque antes de continuar";
+	if (countitem(2341) > 0 || countitem(2432) > 0) {
+		mes "你的物品欄中有 Legion Plate 鎧甲，請先將它放入倉庫再繼續。";
 		close;
 	}
-	mes "Eu vou deixar você passar.";
+	mes "我允許你通過。";
 	close2;
-	warp "lugar",50,50;
+	warp "place",50,50;
 	end;
 
 ---------------------------------------
 
-*getequipuniqueid(<slot de equipamento>{,<char_id>})
+*getequipuniqueid(<裝備欄位>{,<char_id>})
 
-Esta função retorna o ID exclusivo (como uma string) do item equipado no slot de equipamento
-especificado no caractere invocador. Se nada estiver equipado ali, ele retorna uma string vazia.
-Veja 'getequipid' para uma lista completa de slots de equipamentos válidos.
-
----------------------------------------
-
-*getequipname(<slot de equipamento>{,<char_id>})
-
-Retorna o jname do item equipado no slot de equipamento especificado no
-caractere de invocação, ou uma string vazia se nada estiver equipado nessa posição.
-Faz a mesma coisa que getitemname(getequipid()). Útil para um NPC declarar
-o que você está vestindo, ou talvez salvando como uma variável de string.
-Veja 'getequipid' para uma lista completa de slots de equipamentos válidos.
-
-        if ( getequipname(EQI_HEAD_TOP) != "" )
-	        mes "Então você está usando um " + getequipname(EQI_HEAD_TOP) + " na sua cabeça";
-	outro
-	        mes "Você não está usando nenhum equipamento de cabeça";
+此函式會回傳指定裝備欄位中物品的唯一 ID（字串）。
+若該欄位沒有裝備物品，則回傳空字串。
+有效裝備欄位清單請參閱 'getequipid'。
 
 ---------------------------------------
 
-*getitemname(<id do item>)
-*getitemname(<nome do item aegis>)
+*getequipname(<裝備欄位>{,<char_id>})
 
-Dado o número de ID do banco de dados de um item, esta função retornará o texto
-armazenado no campo 'Nome' em item_db_*.yml para versão de texto
-ou campo 'name_english' para versão SQL. A função retorna "null" se o item não existir.
+回傳觸發腳本角色指定裝備欄位中物品的 jname。
+若該欄位沒有裝備物品，則回傳空字串。
+此函式的效果與 getitemname(getequipid()) 相同。
+可用來讓 NPC 說出玩家目前穿戴的裝備名稱，或將名稱儲存至字串變數。
+有效裝備欄位清單請參閱 'getequipid'。
+
+	if (getequipname(EQI_HEAD_TOP) != "")
+		mes "你頭上戴著 " + getequipname(EQI_HEAD_TOP);
+	else
+		mes "你沒有戴任何頭飾";
 
 ---------------------------------------
 
-*getbrokenid(<número>{,<id_char>})
+*getitemname(<物品 ID>)
+*getitemname(<Aegis 物品名稱>)
 
-Esta função pesquisará no inventário do personagem que o invoca em busca de qualquer item quebrado
-itens e retornará seus números de ID de item. Como o personagem pode ter
-vários itens quebrados, 1 dado como argumento retornará o primeiro encontrado, 2
-retornará o segundo, etc. Retornará 0 se nenhum item for encontrado.
+給定物品資料庫 ID，此函式會回傳物品名稱文字。
+文字版資料庫會讀取 item_db_*.yml 中的 'Name' 欄位；
+SQL 版本則會讀取 'name_english' 欄位。
+若物品不存在，函式會回傳 "null"。
 
-	// Vamos ver se eles têm algo quebrado:
+---------------------------------------
+
+*getbrokenid(<編號>{,<char_id>})
+
+此函式會搜尋觸發腳本角色物品欄中的損壞物品，並回傳其物品 ID。
+角色可能同時持有多個損壞物品，因此參數 1 會回傳找到的第一個，
+參數 2 會回傳第二個，以此類推。
+若找不到指定項目，則回傳 0。
+
+	// 檢查玩家是否有損壞的物品：
 	if (getbrokenid(1) == 0)
-		mes "Você não tem nada quebrado, pare de me incomodar.";
-	outro
-	// Eles fazem, então vamos imprimir o nome do primeiro item quebrado:
-		mes "Oh, vejo que você tem um " + getitemname(getbrokenid(1)) + " quebrado aqui!";
+		mes "你沒有任何損壞的物品，不要再打擾我了。";
+	else
+		// 若有損壞物品，顯示第一個物品的名稱：
+		mes "喔，我看到你有一個損壞的 " + getitemname(getbrokenid(1)) + "！";
 	end;
 
 ---------------------------------------
 
-*getequipisequiped(<slot de equipamento>{,<char_id>})
+*getequipisequiped(<裝備欄位>{,<char_id>})
 
-Esta função retornará 1 se houver um equipamento colocado no local especificado
-slot de equipamento e 0 caso contrário. Para uma lista de slots de equipamento
-veja 'getequipid'. Função originalmente usada pelos NPCs refinadores:
+若指定裝備欄位中有裝備物品，則回傳 1；否則回傳 0。
+有效裝備欄位清單請參閱 'getequipid'。
+此函式最初由精煉 NPC 使用：
 
-    if (getequipisequiped(EQI_HEAD_TOP)) {
-        mes "[Refinador]";
-        mes "Que chapéu lindo você está usando aí...";
-        close;
-	} outro {
-		mes "[Refinador]";
-		mes "Você quer que eu refine sua cabeça idiota?";
+	if (getequipisequiped(EQI_HEAD_TOP)) {
+		mes "[精煉師]";
+		mes "你戴著一頂漂亮的帽子……";
+		close;
+	} else {
+		mes "[精煉師]";
+		mes "你想要我精煉你那顆笨頭嗎？";
 		close;
 	}
 
 ---------------------------------------
 
-*getequipisenableref(<slot de equipamento>{,<char_id>})
+*getequipisenableref(<裝備欄位>{,<char_id>})
 
-Retornará 1 se o item estiver equipado no personagem invocador no especificado
-slot de equipamento é refinável, e 0 se não for. Para uma lista de slots de equipamento
-veja 'getequipid'.
+若觸發腳本角色指定裝備欄位中的物品可以精煉，則回傳 1；
+若不能精煉，則回傳 0。
+有效裝備欄位清單請參閱 'getequipid'。
 
 	if (getequipisenableref(EQI_HEAD_TOP)) {
-		mes "[Refinador]";
-		mes "Ok, posso refinar isso";
+		mes "[精煉師]";
+		mes "好，我可以精煉這件裝備。";
 		close;
-	} outro {
-		mes "[Refinador]";
-		mes "Não consigo refinar esse chapéu!...";
+	} else {
+		mes "[精煉師]";
+		mes "我無法精煉這頂帽子！";
 		close;
 	}
 
 ---------------------------------------
 
-*getequiprefinerycnt(<slot de equipamento>{,<char_id>})
+*getequiprefinerycnt(<裝備欄位>{,<char_id>})
 
-Retorna o número atual de pontos positivos para o item no equipamento especificado
-slot. Para uma lista de slots de equipamento, veja 'getequipid'.
+回傳指定裝備欄位中物品目前的精煉等級。
+有效裝備欄位清單請參閱 'getequipid'。
 
-Pode ser usado para verificar se você atingiu um valor máximo de refino, padrão para
-isto é +10:
+可用來檢查物品是否已達到精煉上限；預設上限為 +10：
 
 	if (getequiprefinerycnt(EQI_HEAD_TOP) < 10)
-		mes "Agora atualizarei seu " + getequipname(EQI_HEAD_TOP);
-	outro
-		mes "Desculpe, não é possível refinar chapéus melhor que +10";
+		mes "現在來精煉你的 " + getequipname(EQI_HEAD_TOP);
+	else
+		mes "抱歉，頭飾無法精煉到 +10 以上。";
 	close;
 
 ---------------------------------------
