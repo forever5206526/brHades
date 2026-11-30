@@ -1,126 +1,87 @@
-# Contributor Covenant Code of Conduct
+# HadePanda 社群行為準則
 
-## Our Pledge
+## 我們的承諾
 
-We as members, contributors, and leaders pledge to make participation in our
-community a harassment-free experience for everyone, regardless of age, body
-size, visible or invisible disability, ethnicity, sex characteristics, gender
-identity and expression, level of experience, education, socio-economic status,
-nationality, personal appearance, race, religion, or sexual identity
-and orientation.
+身為社群成員、貢獻者與管理者，我們承諾讓每個人都能在免於騷擾的環境中參與社群，不因年齡、體型、可見或非可見的身心障礙、族群、性徵、性別認同與表達、經驗程度、教育程度、社會經濟地位、國籍、外貌、種族、宗教、性別認同或性傾向而受到差別待遇。
 
-We pledge to act and interact in ways that contribute to an open, welcoming,
-diverse, inclusive, and healthy community.
+我們承諾以促進開放、友善、多元、包容且健康的方式與社群互動。
 
-## Our Standards
+## 行為標準
 
-Examples of behavior that contributes to a positive environment for our
-community include:
+有助於建立正向社群環境的行為包括：
 
-* Demonstrating empathy and kindness toward other people
-* Being respectful of differing opinions, viewpoints, and experiences
-* Giving and gracefully accepting constructive feedback
-* Accepting responsibility and apologizing to those affected by our mistakes,
-  and learning from the experience
-* Focusing on what is best not just for us as individuals, but for the
-  overall community
+- 對他人展現同理心與善意。
+- 尊重不同的意見、觀點及經驗。
+- 提供建設性回饋，並以成熟態度接受回饋。
+- 為自己的行為負責；若造成他人困擾，應道歉並從經驗中學習。
+- 不只考量個人利益，也應以整體社群的福祉為優先。
 
-Examples of unacceptable behavior include:
+不可接受的行為包括：
 
-* The use of sexualized language or imagery, and sexual attention or
-  advances of any kind
-* Trolling, insulting or derogatory comments, and personal or political attacks
-* Public or private harassment
-* Publishing others' private information, such as a physical or email
-  address, without their explicit permission
-* Other conduct which could reasonably be considered inappropriate in a
-  professional setting
+- 使用帶有性意味的語言或影像，或進行任何形式的性騷擾及不受歡迎的性追求。
+- 網路挑釁、侮辱、貶低言論，以及針對個人或政治立場的攻擊。
+- 公開或私下騷擾他人。
+- 未經明確同意公開他人的私人資訊，例如住址或電子郵件地址。
+- 其他在專業環境中可合理認定為不適當的行為。
 
-## Enforcement Responsibilities
+## 執行責任
 
-Community leaders are responsible for clarifying and enforcing our standards of
-acceptable behavior and will take appropriate and fair corrective action in
-response to any behavior that they deem inappropriate, threatening, offensive,
-or harmful.
+社群管理者負責說明並執行本準則。對於其認定為不適當、具威脅性、冒犯性或有害的行為，管理者將採取適當且公平的修正措施。
 
-Community leaders have the right and responsibility to remove, edit, or reject
-comments, commits, code, wiki edits, issues, and other contributions that are
-not aligned to this Code of Conduct, and will communicate reasons for moderation
-decisions when appropriate.
+管理者有權且有責任移除、編輯或拒絕不符合本準則的留言、提交、程式碼、Wiki 修改、議題及其他貢獻；在適當情況下，管理者會說明審核決定的理由。
 
-## Scope
+## 適用範圍
 
-This Code of Conduct applies within all community spaces, and also applies when
-an individual is officially representing the community in public spaces.
-Examples of representing our community include using an official e-mail address,
-posting via an official social media account, posting on the forums with an account in a Staff group, or acting as an appointed representative at an online or offline event.
+本準則適用於所有社群空間，也適用於個人以社群正式代表身分出現在公開場合時的行為。
 
-## Enforcement
+正式代表社群的情況包括：使用官方電子郵件地址、透過官方社群媒體帳號發文、使用工作人員群組帳號在論壇發文，或受指派代表社群參加線上及實體活動。
 
-Instances of abusive, harassing, or otherwise unacceptable behavior may be
-reported to the community leaders responsible for enforcement via
-the Report Center on our forums. All complaints will be reviewed and investigated promptly and fairly.
+## 檢舉與執行
 
-All community leaders are obligated to respect the privacy and security of the
-reporter of any incident.
+若發現辱罵、騷擾或其他不可接受的行為，可透過論壇的檢舉中心向負責執行準則的社群管理者提出檢舉。所有檢舉都會迅速且公平地審查與調查。
 
-## Enforcement Guidelines
+所有社群管理者都有義務尊重檢舉者的隱私與安全。
 
-Community leaders will follow these Community Impact Guidelines in determining
-the consequences for any action they deem in violation of this Code of Conduct:
+## 執行準則
 
-### 1. Correction
+社群管理者將依下列社群影響層級，決定違反本準則時應採取的處置：
 
-**Community Impact**: Use of inappropriate language or other behavior deemed
-unprofessional or unwelcome in the community.
+### 1. 糾正
 
-**Consequence**: A private, written warning from community leaders, providing
-clarity around the nature of the violation and an explanation of why the
-behavior was inappropriate. In the event that a user is uncontactable through normal means, the offending content will be hidden. A second infraction from a user with no means of communication will result in immediate Temporary Ban. See section 3.
+**社群影響：** 使用不當言語，或有其他被認定為不專業、不受歡迎的行為。
 
-### 2. Warning
+**處置：** 社群管理者以私人書面方式提出警告，說明違規行為的性質，以及該行為不恰當的原因。若無法透過一般方式聯繫使用者，將隱藏違規內容。若該使用者再次違規且仍無法聯繫，將立即暫時停權，詳見第 3 項。
 
-**Community Impact**: A violation through a single incident or series
-of actions.
+### 2. 警告
 
-**Consequence**: A warning with consequences for continued behavior. No
-interaction with the people involved, including unsolicited interaction with
-those enforcing the Code of Conduct, for a specified period of time. This
-includes avoiding interactions in community spaces as well as external channels
-like social media. Violating these terms may lead to a temporary or
-permanent ban.
+**社群影響：** 單一事件或一連串行為違反社群準則。
 
-### 3. Temporary Ban
+**處置：** 發出警告，並說明再次違規時的後果。在指定期間內，不得與事件相關人員互動，也不得主動聯繫負責執行準則的人員。限制範圍包含社群空間及社群媒體等外部管道。違反限制可能導致暫時或永久停權。
 
-**Community Impact**: A serious violation of community standards, including
-sustained inappropriate behavior.
+### 3. 暫時停權
 
-**Consequence**: A temporary ban from any sort of interaction or public
-communication with the community for a specified period of time. No public or
-private interaction with the people involved, including unsolicited interaction
-with those enforcing the Code of Conduct, is allowed during this period.
-Violating these terms may lead to a permanent ban.
+**社群影響：** 嚴重違反社群標準，包括持續發生不當行為。
 
-### 4. Permanent Ban
+**處置：** 在指定期間內，暫時禁止使用者以任何形式參與社群互動或公開溝通。停權期間不得公開或私下聯繫事件相關人員，也不得主動聯繫負責執行準則的人員。違反限制可能導致永久停權。
 
-**Community Impact**: Demonstrating a pattern of violation of community
-standards, including sustained inappropriate behavior,  harassment of an
-individual, or aggression toward or disparagement of classes of individuals.
+### 4. 永久停權
 
-**Consequence**: A permanent ban from any sort of public interaction within
-the community.
+**社群影響：** 持續違反社群準則，包括長期不當行為、騷擾個人，或針對特定群體進行攻擊及貶抑。
 
-## Attribution
+**處置：** 永久禁止使用者在社群中進行任何公開互動。
 
-This Code of Conduct is adapted from the [Contributor Covenant][homepage],
-version 2.0, available at
-https://www.contributor-covenant.org/version/2/0/code_of_conduct.html.
+## 來源與授權
 
-Community Impact Guidelines were inspired by [Mozilla's code of conduct
-enforcement ladder](https://github.com/mozilla/diversity).
+本行為準則改編自 Contributor Covenant 2.0 版：
+https://www.contributor-covenant.org/version/2/0/code_of_conduct.html
 
-[Contributor Covenant](https://www.contributor-covenant.org)
+社群影響準則參考 Mozilla 的行為準則執行階梯：
+https://github.com/mozilla/diversity
 
-For answers to common questions about this code of conduct, see the FAQ at
-https://www.contributor-covenant.org/faq. Translations are available at
-https://www.contributor-covenant.org/translations.
+Contributor Covenant 官方網站：
+https://www.contributor-covenant.org
+
+常見問題請參閱：
+https://www.contributor-covenant.org/faq
+
+原始授權及來源資訊保留供查證。

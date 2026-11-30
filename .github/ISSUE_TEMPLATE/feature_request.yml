@@ -1,32 +1,32 @@
-name: Feature Request
-description: Suggest an idea for this project
+name: 功能建議
+description: 提出本專案的新功能或改進建議
 labels: ["type:enhancement"]
 body:
   - type: dropdown
     id: missing
     attributes:
-      label: Is your request related to a missing official feature?
+      label: 此建議是否與缺少的官方功能有關？
       options:
-        - "Yes"
-        - "No"
+        - "是"
+        - "否"
     validations:
       required: true
   - type: textarea
     id: solution
     attributes:
-      label: Describe the solution you'd like
-      description: Provide a clear and concise description of what you want to happen.
+      label: 請描述您希望採用的解決方案
+      description: 請清楚、簡潔地說明希望系統如何運作。
     validations:
       required: true
   - type: textarea
     id: alternatives
     attributes:
-      label: Describe alternatives you've considered
-      description: Let us know about other solutions you've tried or researched.
+      label: 請描述您考慮過的替代方案
+      description: 請說明曾嘗試或研究過的其他解決方式。
   - type: textarea
     id: context
     attributes:
-      label: Additional context
+      label: 其他補充資訊
       description: |
-        Is there anything else you can add about the proposal?
-        You might want to link to related issues here if you haven't already.
+        是否還有其他有助於理解此建議的資訊？
+        如有相關議題，請附上連結。

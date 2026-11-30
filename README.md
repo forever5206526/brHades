@@ -1,93 +1,37 @@
-# brHades
+# HadePanda｜仙境傳說伺服器核心
 
-#### Status - Compiladores:
+**HadePanda** 以 [brHades](https://github.com/AoShinRO/brHades) 為唯一核心基底，並選擇性整合 [PandasWS/Pandas](https://github.com/PandasWS/Pandas) develop 的相容功能。
 
-![clang](https://img.shields.io/github/actions/workflow/status/AoShinRo/brHades/build_servers_clang.yml?label=clang%20build&logo=llvm) | ![cmake](https://img.shields.io/github/actions/workflow/status/AoShinRo/brHades/build_servers_cmake.yml?label=cmake%20build&logo=cmake) | ![gcc](https://img.shields.io/github/actions/workflow/status/AoShinRo/brHades/build_servers_gcc.yml?label=gcc%20build&logo=gnu) | ![ms](https://img.shields.io/github/actions/workflow/status/AoShinRo/brHades/build_servers_msbuild.yml?label=ms%20build&logo=visualstudio) | ![CodeQL](https://img.shields.io/github/actions/workflow/status/AoShinRo/brHades/analysis_codeql.yml?label=CodeQL&logo=badge) 
---------|--------|--------|--------|--------|
+> 本儲存庫是 HadePanda 品牌的開發分支。為遵守授權及維持相容性，保留必要的上游來源、作者與版權資訊。
 
-#### Repo info:
+## 專案原則
 
-![GitHub](https://img.shields.io/github/license/AoShinRO/brHades.svg) | ![commit activity](https://img.shields.io/github/commit-activity/w/AoShinRo/brHades) | ![GitHub repo size](https://img.shields.io/github/repo-size/AoShinRo/brHades.svg) | [![Ask DeepWiki](https://deepwiki.com/badge.svg)](https://deepwiki.com/AoShinRO/brHades)
---------|--------|--------|--------
+- 保留 brHades 原有架構、行為、自訂程式碼及既有資料相容性。
+- 移植 Pandas 功能前，必須先完成架構、相依性及相容性分析；禁止以 Pandas 整套覆蓋 brHades。
+- 除非另有完整遷移方案，否則不得破壞封包格式、SQL 資料表結構、設定檔契約及外部 API。
+- 使用者可見名稱、文件、Visual Studio 方案／專案顯示名稱、執行檔及專案自有識別名稱統一使用 **HadePanda**。
+- 僅在上游來源註記、授權、相容 API、通訊協定、資料庫契約及第三方依賴等必要情況保留原識別名稱。
 
-# 
+## 儲存庫
 
-<div style="width: 2%;">
-    <img src="https://github.com/AoShinRO/brHades/blob/main/.github/brHades-Logo.png?raw=true" align="right" width="200" />
-</div>
+- 核心開發 Fork：[forever5206526/brHades](https://github.com/forever5206526/brHades)
+- 上游來源：[AoShinRO/brHades](https://github.com/AoShinRO/brHades)
+- Pandas 功能參考：[PandasWS/Pandas develop](https://github.com/PandasWS/Pandas/tree/develop)
+- 正式專案進度：[forever5206526/HadePanda](https://github.com/forever5206526/HadePanda)
 
-### Introdução
-> brHades é um projeto de desenvolvimento colaborativo com objetivo de oferecer um emulador de Ragnarok para a comunidade Brasileira.
-> Nossos agradecimentos especiais a equipe do eAthena e rAthena por desenvolver a base deste emulador e a todos que contribuem e/ou um dia contribuiram ao brHades. 
-> brHades é uma continuação do rAthena.
+## 建置與驗證
 
-Qualquer bug encontrado deve ser postado em: [Reportar Bug](https://github.com/AoShinRO/brHades/issues)
+正式建置環境以 Visual Studio 為準。支援版本及組態矩陣以專案正式建置規範為準；未實際執行並取得建置紀錄的項目，不得標示為通過。
 
-# 
+## 文件語言規範
 
-[Discord](https://discord.gg/xBtmGS3QQD)|[AzzyAI-RE](https://github.com/AoShinRO/AzzyAI-RE)|[ServerMonitor](https://github.com/AoShinRO/rAthena-ServMonitor-ByAoShinHo)|[Doações](https://github.com/AoShinRO/brHades/wiki/Doaçoes)|[Wiki](https://deepwiki.com/AoShinRO/brHades)
---------|--------|--------|--------|--------|
+專案自行維護的說明文件、操作指引、設定說明及使用者介面文字，以**繁體中文（臺灣用語）**為唯一自然語言。程式碼、指令、設定鍵、資料庫欄位、封包欄位、API 符號、第三方授權原文及必要上游識別名稱維持原樣，不得翻譯或刪除而造成相容性問題。
 
-### Leia-me
-1. [Requisitos](#1-requisitos)
-2. [Instalação](#2-instalação)
-3. [Problemas e Erros](#3-problemas-e-erros)
-4. [Mais documentação](#4-mais-documentação)
-5. [Como Contribuir](#5-como-contribuir)
-6. [Licença](#6-licença)
+## 授權
 
-## 1. Requisitos
-Antes de instalar o brHades, você precisará de certas ferramentas e aplicativos que
-diferem entre os vários sistemas operacionais disponíveis.
+本專案保留上游授權及著作權聲明。請參閱儲存庫中的 `LICENSE` 與 [brHades 上游專案](https://github.com/AoShinRO/brHades)。
 
-### Requisitos de Hardware
-Tipo | Minimo | Recommendado
-------|------|------
-CPU | 1 Core | 2 Cores
-RAM | 1 GB | 2 GB
-Disk Space | 300 MB | 500 MB
 
-### Sistema Operacional e Compilador
-Sistema Operacional | Compilador | Python para Addons
-------|------|------
-Linux  | [gcc-10+](https://www.gnu.org/software/gcc/) / [Make](https://www.gnu.org/software/make/) | [Python Linux](https://python.org.br/instalacao-linux/)
-Windows | [MS Visual Studio 2020+](https://www.visualstudio.com/downloads/) | [Microsoft Store Python 3.12](https://apps.microsoft.com/detail/9ncvdn91xzqp?hl=pt-br&gl=BR)
+## Git 提交訊息語言規範
 
-### Aplicativos Necessários
-Aplicativo | Nome
-------|------
-Database | [MySQL 5 or newer](https://www.mysql.com/downloads/) / [MariaDB 5 or newer](https://downloads.mariadb.org/)
-Git | [Windows](https://gitforwindows.org/) / [Linux](https://git-scm.com/download/linux)
-
-### Aplicativos Opcionais
-Aplicativo | Nome
-------|------
-Database | [MySQL Workbench 5 or newer](http://www.mysql.com/downloads/workbench/)
-
-## 2. Instalação
-
-### Instruçoes de Instalação
-  * [Windows](https://github.com/AoShinRO/brHades/wiki/Instalando-no-Windows)
-  * [Ubuntu](https://github.com/AoShinRO/brHades/wiki/Instalar-no-Ubuntu)
-  * [Debian](https://github.com/AoShinRO/brHades/wiki/Instalando-no-Debian)
-  * [FreeBSD](https://github.com/AoShinRO/brHades/wiki/Instalando-no-FreeBSD)
-
-## 3. Problemas e Erros
-
-Se você estiver tendo problemas para iniciar seu servidor, a primeira coisa que você deve
-fazer é verificar o que está acontecendo em seus consoles. Na maioria das vezes, todos os problemas de suporte
-pode ser resolvido simplesmente observando as mensagens de erro fornecidas. Confira o [discord](https://discord.gg/xBtmGS3QQD)
-se precisar de mais suporte para solução de problemas.
-
-## 4. Mais documentação
-brHades tem uma grande coleção de arquivos de ajuda e scripts de NPC de amostra localizados no diretório /doc/
-. Eles incluem explicações detalhadas de comandos de script de NPC, atcommands (@),
-permissões de grupo, bônus de itens e estruturas de pacotes, entre muitos outros tópicos.
-Recomendamos que todos os usuários reservem um tempo para dar uma olhada neste diretório antes de pedir
-assistência em outro lugar.
-
-## 5. Como Contribuir
-Detalhes sobre como contribuir para brHades podem ser encontrados em [COMO CONTRIBUIR](https://github.com/AoShinRo/brHades/blob/master/.github/CONTRIBUTING.md)!
-
-## 6. Licença
-Copyright (c) brHades Development Team - Licenciado sob [GNU General Public License v3.0](https://github.com/AoShinRo/brHades/blob/master/LICENSE)
+所有後續 Git 提交訊息（Commit message）一律使用繁體中文（臺灣用語），包含標題與內文；不得再使用英文提交標題或英文描述。提交標題應簡潔說明實際變更，例如「翻譯管理指令文件前段」或「更新繁體中文化進度」。必要的程式識別碼、檔名、API 名稱可保留原文，但提交訊息的敘述文字必須是繁體中文。此規範適用於核心 Fork 與正式進度紀錄庫的所有後續提交。

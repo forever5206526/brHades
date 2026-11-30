@@ -1,16 +1,16 @@
-<!-- OBSERVAÇÃO: Qualquer conteúdo dentro dessas marcas será ocultado na pré-visualização do Pull Request. -->
+<!-- 注意：此註解區塊的內容不會顯示在 Pull Request 預覽中。 -->
 
-* **Problema(s) Tratado(s)**:
+* **處理的問題**：
 
 <!--
-Por favor, especifique os [problemas](https://help.github.com/articles/autolinked-references-and-urls/#issues-and-pull-requests) do brHades que este pull request aborda.
-Se ainda não houver um problema, crie um [aqui](https://github.com/AoShinRo/brHades/issues/new) primeiro e depois vincule seu pull request a esse problema!
+請列出此 Pull Request 要處理的 HadePanda 問題。
+若尚無相關問題，請先建立新問題，再將此 Pull Request 與問題連結。
 -->
 
-* **Modo do Servidor**:
+* **伺服器模式**：
 
-<!-- Em qual modo este pull request se aplica: Pré-Renewal, Renewal ou Ambos? -->
+<!-- 此變更適用於預先更新版（PRE）、更新版（RE），或兩者皆適用？ -->
 
-* **Descrição do Pull Request**:
+* **Pull Request 說明**：
 
-<!-- Descreva como este pull request resolverá os problemas listados acima. -->
+<!-- 請說明此變更如何解決上述問題。 -->
