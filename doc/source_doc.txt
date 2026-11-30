@@ -17,7 +17,7 @@
 	5. 套件與模組用途
 	6. 命名規範
 	7. 變數說明
-	8. Building
+	8. 編譯方式
 	9. Atcommands 與腳本指令
 
 ===============
@@ -225,7 +225,7 @@ AEGIS 分為 4 種伺服器服務：
   它也負責確保各 map-serv 之間沒有重複的隊伍名稱，
   避免隊伍轉移 map-serv 時產生衝突。
 
-  Module             Description
+  模組               說明
   ------             -----------
   char               目前包含所有 char-serv（EA）程序
   -- char_clif       client <=> char-serv 連線介面（向客戶端傳送及接收封包）
@@ -300,12 +300,12 @@ AEGIS 分為 4 種伺服器服務：
 
   類型        前綴           範例
   ----        ------         -------
-  function    module_        pc_addspiritball -> located in pc.cpp file
-  structure   s_             s_quest_db
-  enum        e_             e_race
-  status      SC_            SC_INTOABYSS
-  skill       classmid_      AL_TELEPORT -> AL = Acolyte
-  bonus       SP_            SP_ATK_RATE
+  函式      module_        pc_addspiritball -> 定義於 pc.cpp 檔案
+  結構      s_             s_quest_db
+  列舉      e_             e_race
+  狀態      SC_            SC_INTOABYSS
+  技能      classmid_      AL_TELEPORT -> AL = 服事職業
+  加成      SP_            SP_ATK_RATE
 
 注意事項：
   - 若狀態名稱與技能名稱衝突，會再增加一個 '_'（例如 SC__WEAKNESS）。
@@ -401,7 +401,7 @@ Script Commands
      *        選用參數（數量不定）
               null（沒有參數）
 
-Useful functions:
+常用函式：
   script_hasdata(st,i);       // 傳回堆疊在指定索引位置是否包含資料
   script_getdata(st,i);       // 傳回指定索引位置的 script_data（資料為 glob 類型）
   script_getnum(st,val);      // 傳回指定索引位置的整數
