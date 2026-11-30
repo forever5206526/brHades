@@ -1,6 +1,6 @@
 #!/bin/sh
 
-#source var/function
+# 載入共用函式。
 . ./function.sh
 inst_launch_workaround
 
@@ -9,11 +9,11 @@ LOG_DIR="./log"
 
 print_start() {
 	#    more << EOF
-	echo "brhades is starting..."
-	echo "            (c) 2024 brhades Project"
+	echo "HadePanda 正在啟動..."
+	echo "            (c) 2024 brHades 專案"
 	echo ""
 	echo ""
-	echo "checking..."
+	echo "正在檢查..."
 	#EOF
 }
 
@@ -22,26 +22,26 @@ get_status(){
 	if [ -e ${PIDFILE} ]; then
 		PSRUN=$(pgrep -F ${PIDFILE})
 	fi
-	#return ${PSRUN} #seems to cause an issue for some os
+	#return ${PSRUN} #部分作業系統可能會因此發生問題。
 }
 
-#checking if already started, launch and mark in log
+# 檢查伺服器是否已啟動；啟動後記錄 PID 與日誌。
 start_serv(){ 
 	get_status $1
-	if [ $2 ]; then #is logging on ?
+	if [ $2 ]; then # 是否啟用記錄？
 		LOGFILE="$LOG_DIR/$1.launch.log"
 		LOGRUN="$LOG_DIR/$1.log"
 		FIFO="$1_fifo"
-		echo "stat_serv, log is enabled"
-		echo "My logfile=${LOGFILE}"
+		echo "伺服器啟動記錄：已啟用。"
+		echo "啟動記錄檔：${LOGFILE}"
 		if [ -z ${PSRUN} ]; then
 			if [ -e ./${FIFO} ]; then rm "$FIFO"; fi
 			mkfifo "$FIFO"; tee "$LOGRUN" < "$FIFO" & "./$1" > "$FIFO" 2>&1 & PID=$!
 			#"./$1" > >(tee "$LOGRUN") 2>&1 & PID=$! #bash only
 			echo "$PID" > .$1.pid
-			echo "Server '$1' started at $(date +"%m-%d-%H:%M-%S")" | tee ${LOGFILE}
+			echo "伺服器「$1」啟動時間：$(date +"%m-%d-%H:%M-%S")" | tee ${LOGFILE}
 		else
-			echo "Cannot start '$1', because it is already running p${PSRUN}" | tee ${LOGFILE}
+			echo "無法啟動「$1」，因為程序已在執行中，PID：${PSRUN}" | tee ${LOGFILE}
 		fi
 	else
 		if [ -z ${PSRUN} ]; then
@@ -57,7 +57,7 @@ start_serv(){
 watch_serv(){
 	ulimit -Sc unlimited
 
-	#now checking status and looping
+	# 開始檢查狀態並進入監控迴圈。
 	count=0;
 	while true; do
 		for i in ${L_SRV} ${C_SRV} ${M_SRV} ${W_SRV}
@@ -71,9 +71,9 @@ watch_serv(){
 			if [ -z ${PSRUN} ]; then
 				count=$((count+1))
 				#echo "fifo=$FIFO"
-				echo "server '$i' is down"
+				echo "伺服器「$i」目前未執行。"
 				echo "server '$i' is down" >> ${LOGFILE}
-				echo "restarting server at time at $(date +"%m-%d-%H:%M-%S")"
+				echo "正在重新啟動伺服器，時間：$(date +"%m-%d-%H:%M-%S")"
 				echo "restarting server at time at $(date +"%m-%d-%H:%M-%S")" >> ${LOGFILE}
 				if [ -e $FIFO ]; then rm $FIFO; fi
 				mkfifo "$FIFO"; tee "$LOGRUN" < "$FIFO" & "./$i" > "$FIFO" 2>&1 & PID=$!
@@ -93,7 +93,7 @@ restart(){
 		FIFO="$1_fifo"
 		while true; do
 			get_status ${i}
-			if [ ${PSRUN} ]; then echo "'${i}' is still running p${PSRUN} waiting for the process to end"; sleep 2;
+			if [ ${PSRUN} ]; then echo "伺服器「${i}」仍在執行，PID：${PSRUN}，等待程序結束。"; sleep 2;
 			else 
 				if [ -e ./${FIFO} ]; then rm "$FIFO"; fi
 				break
@@ -107,32 +107,32 @@ case $1 in
 	'start')
 		print_start
 		check_files
-		echo "Check complete."
-		echo "Looks like a good, nice brhades!"
+		echo "檢查完成。"
+		echo "HadePanda 環境檢查完成。"
 		if [ "$2" = "--enlog" ]; then
 		 ENLOG=1
 		 if [ ! -d "$LOG_DIR" ]; then mkdir -p $LOG_DIR; fi
-		 echo "Logging is enabled in $LOG_DIR"
+		 echo "已啟用記錄，記錄目錄：$LOG_DIR"
 		else
-		 echo "Logging is disabled"
+		 echo "未啟用記錄。"
 		fi
 		for i in ${L_SRV} ${C_SRV} ${M_SRV} ${W_SRV}
 		do
 			start_serv $i $ENLOG
 		done
-		echo "brhades was started."
+		echo "HadePanda 已啟動。"
 	;;
 	'watch')
 		if [ ! -d "$LOG_DIR" ]; then mkdir -p $LOG_DIR; fi
 		if [ -z $2 ]; then Restart_count=10; else Restart_count=$2; fi
 		if [ -z $3 ]; then Restart_sleep=3; else Restart_sleep=$3; fi
-		echo "Going to watch brhades for restart_count = $Restart_count, restart_sleep = $Restart_sleep"
+		echo "開始監控 HadePanda：重啟次數上限 = $Restart_count，檢查間隔 = $Restart_sleep 秒。"
 		for i in ${L_SRV} ${C_SRV} ${M_SRV} ${W_SRV}
 		do
 			start_serv $i 1
 		done
 		watch_serv $Restart_count $Restart_sleep
-		echo "Watching brhades now."
+		echo "HadePanda 伺服器監控已啟動。"
 	;;
 	'stop')
 		for i in ${W_SRV} ${M_SRV} ${C_SRV} ${L_SRV}
@@ -160,7 +160,7 @@ case $1 in
 		for i in ${L_SRV} ${C_SRV} ${M_SRV} ${W_SRV}
 		do
 			get_status ${i}
-			if [ ${PSRUN} ]; then echo "'${i}' is running p${PSRUN}"; else echo "'${i}' seems to be down"; fi
+			if [ ${PSRUN} ]; then echo "伺服器「${i}」正在執行，PID：${PSRUN}"; else echo "伺服器「${i}」目前未執行"; fi
 		done
 	;;
 	'val_runonce')
@@ -178,48 +178,48 @@ case $1 in
 	'help')
 		case $2 in
 			'start')
-				echo "syntax: 'start {--enlog}'"
-				echo "This option will start the servers"
-				echo "--enlog will write all terminal output into a log/\$servname.log file"
+				echo "語法：'start {--enlog}'"
+				echo "此選項會啟動所有伺服器。"
+				echo "--enlog 會將所有終端輸出寫入 log/\$servname.log 檔案。"
 			;;
 			'stop')
-				echo "This option will shut the servers down"
+				echo "此選項會停止所有伺服器。"
 			;;
 			'restart')
-				echo "syntax: 'restart {<delay>}'"
-				echo "This option will wait for the given delay and will attempt to restart the servers afterwards"
-				echo "Note: Even if the delay is over it will wait until the pid is finished before attempting to restart the servers"
+				echo "語法：'restart {<延遲秒數>}'"
+				echo "此選項會等待指定秒數，之後嘗試重新啟動所有伺服器。"
+				echo "注意：即使等待時間已結束，仍會等到原程序結束後才嘗試重新啟動伺服器。"
 			;;
 			'status')
-				echo "syntax: 'status'"
-				echo "This option will let you know whether the server are running or not"
-				echo "Note: This option is based on PID and requires that you have launched the servers with this script too"
-				echo "If this was not the case please use something like 'ps ax | grep server' to check their status"
+				echo "語法：'status'"
+				echo "此選項會顯示伺服器目前是否正在執行。"
+				echo "注意：此選項依據 PID 判斷狀態，因此伺服器必須透過本腳本啟動。"
+				echo "若伺服器不是透過本腳本啟動，請使用 'ps ax | grep server' 等指令查詢狀態。"
 			;;
 			'watch')
-				echo "syntax: 'watch {<restart_interval> <restart_count>}'"
-				echo "The watch option allows you to automatically restart the servers when one of them was stopped"
-				echo "<restart_interval> delay in seconds before rechecking if a server is down (default 10) "
-				echo "<restart_count> how many times the servers should be restarted (default 3), (-1=indefinitly)"
+				echo "語法：'watch {<檢查間隔秒數> <重啟次數上限>}'"
+				echo "watch 選項會在任一伺服器停止時，自動嘗試重新啟動。"
+				echo "<檢查間隔秒數>：每次重新檢查伺服器狀態前的等待秒數（預設 10）。"
+				echo "<重啟次數上限>：伺服器最多重新啟動幾次（預設 3；-1 代表不限次數）。"
 			;;
 			'val_runonce')
-				echo "syntax: 'val_runonce'"
-				echo "This option will run valgrind with run-once to check the servers"
+				echo "語法：'val_runonce'"
+				echo "此選項會使用 Valgrind 的 run-once 模式檢查伺服器。"
 			;;
 			'valchk')
-				echo "syntax: 'valchk'"
-				echo "This option will run valgrind with the servers"
+				echo "語法：'valchk'"
+				echo "此選項會使用 Valgrind 執行伺服器並進行檢查。"
 			;;
 			*)
-				echo "Please specify a command you would like more info on { start | stop | restart | status | watch }"
-				read -p "Enter a valid command: " readEnterKey
+				echo "請指定要查詢詳細說明的指令：{ start | stop | restart | status | watch }"
+				read -p "請輸入有效的指令：" readEnterKey
 				$0 "help" $readEnterKey
 			;;
 		esac
 	;;
 	*)
-		echo "Usage: athena-start { start | stop | restart | status | watch | help | val_runonce | valchk }"
-		read -p "Enter a valid option: " readEnterKey
+		echo "用法：athena-start { start | stop | restart | status | watch | help | val_runonce | valchk }"
+		read -p "請輸入有效的選項：" readEnterKey
 		$0 $readEnterKey
 	;;
 esac
