@@ -4893,16 +4893,14 @@ Exemplo:
 *cleanarea "<nome do mapa>",<x1>,<y1>,<x2>,<y2>;
 *cleanmap "<nome do mapa>";
 
-Esses comandos limparão todos os itens que estão no chão no mapa especificado, seja
-dentro do retângulo x1/y1-x2/y2 ou em todo o mapa.
+這些指令會清除指定地圖地面上的所有物品，可指定 x1/y1 至 x2/y2 的矩形範圍，或清除整張地圖。
 
 ---------------------------------------
 
 *searchitem <nome do array>,"<nome do item>";
 
-Este comando preencherá a matriz fornecida com o ID dos itens cujo nome corresponde
-o dado. Ele retorna o número de itens encontrados. Por razões de desempenho,
-a matriz de resultados é limitada a 10 itens.
+此指令會將名稱符合指定條件的物品 ID 填入指定陣列，並回傳找到的物品數量。
+基於效能考量，結果陣列最多只會包含 10 個物品。
 
 	mes "Que item você está procurando?";
 	entrada .@nome$;
@@ -4923,12 +4921,11 @@ Como todos os comandos de item, ele usa o ID do item encontrado em 'db/item_db.y
     delitem 502,10; // A pessoa perderá 10 maçãs
     delitem 617,1; // A pessoa perderá 1 Caixa Violeta Velha
 
-É sempre uma boa ideia verificar se o jogador realmente possui os itens antes de excluí-los.
-Se você tentar excluir mais itens que o jogador possui, o jogador perderá os que ele/ela possui
-e o script será encerrado com um erro.
+刪除物品前，建議先確認玩家確實持有足夠數量。
+若嘗試刪除的數量超過玩家持有量，玩家會失去目前持有的所有該物品，且腳本會因錯誤而終止。
 
-Assim como 'getitem', este comando também aceitará um campo 'nome em inglês' do
-banco de dados. Se o nome não for encontrado, nada será excluído.
+與 'getitem' 相同，此指令也接受資料庫中的英文名稱欄位。
+若找不到指定名稱，則不會刪除任何物品。
 
 ---------------------------------------
 
@@ -4939,11 +4936,10 @@ banco de dados. Se o nome não for encontrado, nada será excluído.
 *guildstoragedelitem <id do item>,<quantidade>{,<ID da conta>};
 *guildstoragedelitem "<nome do item>",<quantidade>{,<ID da conta>};
 
-Este comando se comporta de forma idêntica ao 'delitem', mas exclui itens do jogador
-carrinho, armazenamento ou armazenamento de guilda.
+此指令的運作方式與 'delitem' 相同，但刪除的目標改為玩家的手推車、個人倉庫或公會倉庫。
 
-Se nenhum carrinho for montado, 'cartdelitem' retornará -1.
-Se o jogador não estiver em uma guilda ou o armazenamento estiver aberto, 'guildstoragedelitem' retornará -1.
+若玩家沒有手推車，'cartdelitem' 會回傳 -1。
+若玩家不屬於任何公會，或公會倉庫目前已開啟，'guildstoragedelitem' 會回傳 -1。
 
 ---------------------------------------
 
@@ -4954,31 +4950,29 @@ Se o jogador não estiver em uma guilda ou o armazenamento estiver aberto, 'guil
 *delitem4 <id do item>,<quantidade>,<identificar>,<refinar>,<atributo>,<cartão1>,<cartão2>,<cartão3>,<cartão4>,<nota>,<RandomIDArray>,<RandomValueArray>,<RandomParamArray>{,<ID da conta>};
 *delitem4 "<nome do item>",<quantidade>,<identificar>,<refinar>,<atributo>,<cartão1>,<cartão2>,<cartão3>,<cartão4>,<nota>,<RandomIDArray>,<RandomValueArray>,<RandomParamArray>{,<ID da conta>};
 
-Este comando removerá uma quantidade específica de itens do personagem invocador/alvo.
-Veja 'getitem2' para uma explicação dos parâmetros expandidos.
+此指令會從呼叫者／目標角色身上刪除指定數量的物品。
+擴充參數的說明請參閱 'getitem2'。
 
-'delitem3' é uma versão avançada do 'delitem2' que também usa a Opção Aleatória de Item como critério.
-<RandomIDArray> : Variável de matriz de ID para opção aleatória de item, veja db/[pre-]re/item_randomopt_db.yml
-<RandomValueArray> : Variável de matriz do valor da opção aleatória do item.
-<RandomParamArray> : Variável de matriz do parâmetro da opção aleatória do item.
+'delitem3' 是 'delitem2' 的進階版本，另外會將物品隨機選項納入比對條件。
+<RandomIDArray>：物品隨機選項的 ID 陣列變數，請參閱 db/[pre-]re/item_randomopt_db.yml。
+<RandomValueArray>：物品隨機選項的數值陣列變數。
+<RandomParamArray>：物品隨機選項的參數陣列變數。
 
-'delitem4' é uma versão avançada de 'delitem3' que também usa a nota como critério.
+'delitem4' 是 'delitem3' 的進階版本，另外會將附魔階級納入比對條件。
 
 ---------------------------------------
 
 *delitemidx <índice>{,<quantidade>{,<id do caractere>}}
 
-Este comando removerá um item no índice de inventário fornecido.
+此指令會刪除指定物品欄索引位置的物品。
 
-Se <quantidade> não for especificado, isso removerá todos os itens no índice especificado.
+若未指定 <數量>，則會刪除該索引位置的所有物品。
 
-A única maneira de obter o índice de inventário é usando 'getinventorylist()'. Após excluir
-um item no índice fornecido, esse índice pode permanecer vazio até que o jogador faça login novamente, exigindo
-'getinventorylist()' seja chamado novamente. Se um item for excluído com um índice inválido, o
-o script terminará com um erro.
+只能透過 'getinventorylist()' 取得物品欄索引。刪除指定索引的物品後，
+該索引可能會一直保持空缺，直到玩家重新登入；因此必須再次呼叫 'getinventorylist()'。
+若使用無效索引刪除物品，腳本將因錯誤而終止。
 
-Este comando retorna verdadeiro em caso de sucesso e falso se o item no índice fornecido não puder ser excluído ou se
-não havia itens suficientes disponíveis no índice fornecido.
+刪除成功時，此指令回傳 true；若指定索引中的物品無法刪除，或該索引的物品數量不足，則回傳 false。
 
 Exemplo:
 
@@ -4997,19 +4991,17 @@ Exemplo:
 *guildstoragedelitem2 <id do item>,<quantidade>,<identificar>,<refinar>,<atributo>,<cartão1>,<cartão2>,<cartão3>,<cartão4>{,<ID da conta>};
 *guildstoragedelitem2 "<nome do item>",<quantidade>,<identificar>,<refinar>,<atributo>,<cartão1>,<cartão2>,<cartão3>,<cartão4>{,<ID da conta>};
 
-Este comando se comporta de forma idêntica ao 'delitem2', mas exclui itens do jogador
-carrinho, armazenamento ou armazenamento de guilda.
+此指令的運作方式與 'delitem2' 相同，但刪除的目標改為玩家的手推車、個人倉庫或公會倉庫。
 
-Se nenhum carrinho for montado, 'cartdelitem2' retornará -1.
-Se o jogador não estiver em uma guilda ou o armazenamento estiver aberto, 'guildstoragedelitem2' retornará -1.
+若玩家沒有手推車，'cartdelitem2' 會回傳 -1。
+若玩家不屬於任何公會，或公會倉庫目前已開啟，'guildstoragedelitem2' 會回傳 -1。
 
 ---------------------------------------
 
 *countitem(<id do item>{,<ID da conta>})
 *countitem("<nome do item>"{,<IDdaconta>})
 
-Esta função retornará o número de itens para o ID do item especificado que o
-o personagem invocador tem no inventário.
+此函式會回傳呼叫者角色物品欄中，指定物品 ID 的持有數量。
 
 	mes "[Verificador de Itens]";
 	mes "Hmmm, parece que você tem " + countitem(502) + " maçãs";
