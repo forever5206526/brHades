@@ -1135,55 +1135,55 @@ void ItemDatabase::loadingFinished(){
 
 		if( item->type == IT_WEAPON ){
 			if( item->weapon_level == 0 ){
-				ShowWarning( "Item %s is a weapon, but does not have a weapon level. Consider adding it. Defaulting to 1.\n", item->name.c_str() );
+				ShowWarning( "物品 %s 是武器，但未設定武器等級；建議補上此欄位，已預設為 1。\n", item->name.c_str() );
 				item->weapon_level = 1;
 			}
 
 			if( item->armor_level != 0 ){
-				ShowWarning( "Item %s is a weapon, but has an armor level. Defaulting to 0.\n", item->name.c_str() );
+				ShowWarning( "物品 %s 是武器，卻設定了防具等級，已將防具等級設為 0。\n", item->name.c_str() );
 				item->armor_level = 0;
 			}
 		}else if( item->type == IT_ARMOR ){
 			if( item->armor_level == 0 ){
-				ShowWarning( "Item %s is an armor, but does not have an armor level. Consider adding it. Defaulting to 1.\n", item->name.c_str() );
+				ShowWarning( "物品 %s 是防具，但未設定防具等級；建議補上此欄位，已預設為 1。\n", item->name.c_str() );
 				item->armor_level = 1;
 			}
 
 			if( item->weapon_level != 0 ){
-				ShowWarning( "Item %s is an armor, but has a weapon level. Defaulting to 0.\n", item->name.c_str() );
+				ShowWarning( "物品 %s 是防具，卻設定了武器等級，已將武器等級設為 0。\n", item->name.c_str() );
 				item->weapon_level = 0;
 			}
 		}else{
 			if( item->weapon_level != 0 ){
-				ShowWarning( "Item %s is not a weapon, but has a weapon level. Defaulting to 0.\n", item->name.c_str() );
+				ShowWarning( "物品 %s 不是武器，卻設定了武器等級，已將武器等級設為 0。\n", item->name.c_str() );
 				item->weapon_level = 0;
 			}
 
 			if( item->armor_level != 0 ){
-				ShowWarning( "Item %s is not an armor, but has an armor level. Defaulting to 0.\n", item->name.c_str() );
+				ShowWarning( "物品 %s 不是防具，卻設定了防具等級，已將防具等級設為 0。\n", item->name.c_str() );
 				item->armor_level = 0;
 			}
 		}
 
 		if (item->type != IT_ARMOR && item->type != IT_SHADOWGEAR && item->def > 0) {
-			ShowWarning( "Item %s is not a armor or shadowgear. Defaulting Defense to 0.\n", item->name.c_str() );
+			ShowWarning( "物品 %s 不是防具或影子裝備，已將防禦力設為 0。\n", item->name.c_str() );
 			item->def = 0;
 		}
 
 		if (item->type != IT_WEAPON && item->type != IT_AMMO && item->atk > 0) {
-			ShowWarning( "Item %s is not a weapon or ammo. Defaulting Attack to 0.\n", item->name.c_str() );
+			ShowWarning( "物品 %s 不是武器或彈藥，已將攻擊力設為 0。\n", item->name.c_str() );
 			item->atk = 0;
 		}
 
 		if (item->type != IT_WEAPON) {
 #ifdef RENEWAL
 			if (item->matk > 0) {
-				ShowWarning( "Item %s is not a weapon. Defaulting MagicAttack to 0.\n", item->name.c_str() );
+				ShowWarning( "物品 %s 不是武器，已將魔法攻擊力設為 0。\n", item->name.c_str() );
 				item->matk = 0;
 			}
 #endif
 			if (item->range > 0) {
-				ShowWarning( "Item %s is not a weapon. Defaulting Range to 0.\n", item->name.c_str() );
+				ShowWarning( "物品 %s 不是武器，已將攻擊距離設為 0。\n", item->name.c_str() );
 				item->range = 0;
 			}
 		}
@@ -1195,13 +1195,13 @@ void ItemDatabase::loadingFinished(){
 			item->value_sell = item->value_buy / 2;
 
 		if (item->value_buy / 124. < item->value_sell / 75.) {
-			ShowWarning("Buying/Selling [%d/%d] price of %s (%u) allows Zeny making exploit through buying/selling at discounted/overcharged prices! Defaulting Sell to 1 Zeny.\n", item->value_buy, item->value_sell, item->name.c_str(), item->nameid);
+			ShowWarning("物品 %s（%u）的購買／販售價格 [%d/%d] 可能讓玩家利用折扣價或超收價格套利，已將販售價格預設為 1 Zeny。\n", item->value_buy, item->value_sell, item->name.c_str(), item->nameid);
 			item->value_sell = 1;
 		}
 
 		// Shields need to have a view ID to be able to be recognized by ST_SHIELD check in skill.cpp
 		if( item->type == IT_ARMOR && ( item->equip & EQP_SHIELD ) != 0 && item->look == 0 ){
-			ShowWarning( "Item %s (%u) is a shield and should have a view id. Defaulting to Guard...\n", item->name.c_str(), item->nameid );
+			ShowWarning( "物品 %s（%u）是盾牌，應設定外觀 ID，已改用 Guard 外觀……\n", item->name.c_str(), item->nameid );
 			item->look = 1;
 		}
 	}
@@ -1289,7 +1289,7 @@ std::shared_ptr<item_data> ItemDatabase::searchname( const char *name ){
 **/
 std::string ItemDatabase::create_item_link(struct item& item, std::shared_ptr<item_data>& data){
 	if( data == nullptr ){
-		ShowError( "Tried to create itemlink for unknown item %u.\n", item.nameid );
+		ShowError( "嘗試為未知物品 ID %u 建立物品連結。\n", item.nameid );
 		return "Unknown item";
 	}
 
@@ -2978,15 +2978,15 @@ std::shared_ptr<s_item_group_entry> ItemGroupDatabase::get_random_entry(uint16 g
 	std::shared_ptr<s_item_group_db> group = this->find(group_id);
 
 	if (group == nullptr) {
-		ShowError("get_random_entry: Invalid group id %hu.\n", group_id);
+		ShowError("get_random_entry：物品群組 ID %hu 無效。\n", group_id);
 		return nullptr;
 	}
 	if (group->random.empty()) {
-		ShowError("get_random_entry: No item entries for group id %hu.\n", group_id);
+		ShowError("get_random_entry：物品群組 ID %hu 沒有物品項目。\n", group_id);
 		return nullptr;
 	}
 	if (group->random.count(sub_group) == 0) {
-		ShowError("get_random_entry: No item entries for group id %hu and sub group %hu.\n", group_id, sub_group);
+		ShowError("get_random_entry：物品群組 ID %hu 的子群組 %hu 沒有物品項目。\n", group_id, sub_group);
 		return nullptr;
 	}
 
@@ -3069,7 +3069,7 @@ uint8 ItemGroupDatabase::pc_get_itemgroup( uint16 group_id, bool identify, map_s
 	std::shared_ptr<s_item_group_db> group = this->find(group_id);
 
 	if (group == nullptr) {
-		ShowError("pc_get_itemgroup: Invalid group id '%d' specified.\n",group_id);
+		ShowError("pc_get_itemgroup：指定的物品群組 ID '%d' 無效。\n",group_id);
 		return 2;
 	}
 	if (group->random.empty())
@@ -3186,7 +3186,7 @@ struct item_data* itemdb_search(t_itemid nameid) {
 	std::shared_ptr<item_data> id;
 
 	if (!(id = item_db.find(nameid))) {
-		ShowWarning("itemdb_search: Item ID %u does not exists in the item_db. Using dummy data.\n", nameid);
+		ShowWarning("itemdb_search：物品 ID %u 不存在於 item_db，改用暫用資料。\n", nameid);
 		id = item_db.find(ITEMID_DUMMY);
 	}
 	return id.get();
@@ -3641,7 +3641,7 @@ void ItemGroupDatabase::loadingFinished() {
 	for( const auto &group : *this ){
 		for( auto it = group.second->random.begin(); it != group.second->random.end(); ){
 			if( it->second->data.empty() ){
-				ShowDebug( "Deleting empty subgroup %u from item group %hu.\n", it->first, group.first );
+				ShowDebug( "正在從物品群組 %hu 移除空的子群組 %u。\n", it->first, group.first );
 				it = group.second->random.erase( it );
 			}else{
 				it++;
@@ -3677,7 +3677,7 @@ static bool itemdb_read_noequip( char* str[], size_t columns, size_t current ){
 
 	if( id == nullptr )
 	{
-		ShowWarning("itemdb_read_noequip: Invalid item id %u.\n", nameid);
+		ShowWarning("itemdb_read_noequip：物品 ID %u 無效。\n", nameid);
 		return false;
 	}
 
@@ -3876,15 +3876,15 @@ bool itemdb_parse_roulette_db(void)
 			Sql_GetData(mmysql_handle, 4, &data, nullptr); flag = atoi(data);
 
 			if (!item_db.exists(item_id)) {
-				ShowWarning("itemdb_parse_roulette_db: Unknown item ID '%u' in level '%d'\n", item_id, level);
+				ShowWarning("itemdb_parse_roulette_db：等級 '%d' 中包含未知物品 ID '%u'。\n", item_id, level);
 				continue;
 			}
 			if (amount < 1 || amount > MAX_AMOUNT){
-				ShowWarning("itemdb_parse_roulette_db: Unsupported amount '%hu' for item ID '%u' in level '%d'\n", amount, item_id, level);
+				ShowWarning("itemdb_parse_roulette_db：等級 '%d' 的物品 ID '%u' 使用不支援的數量 '%hu'。\n", amount, item_id, level);
 				continue;
 			}
 			if (flag < 0 || flag > 1) {
-				ShowWarning("itemdb_parse_roulette_db: Unsupported flag '%d' for item ID '%u' in level '%d'\n", flag, item_id, level);
+				ShowWarning("itemdb_parse_roulette_db：等級 '%d' 的物品 ID '%u' 使用不支援的旗標 '%d'。\n", flag, item_id, level);
 				continue;
 			}
 
@@ -3911,13 +3911,13 @@ bool itemdb_parse_roulette_db(void)
 			continue;
 
 		if (rd.items[i] > limit) {
-			ShowWarning("itemdb_parse_roulette_db: nivel %d tem %d itens, apenas %d suportados, limitando...\n", i + 1, rd.items[i], limit);
+			ShowWarning("itemdb_parse_roulette_db：第 %d 級有 %d 個項目，但最多只支援 %d 個，已限制數量……\n", i + 1, rd.items[i], limit);
 			rd.items[i] = limit;
 			continue;
 		}
 
 		/** this scenario = rd.items[i] < limit **/
-		ShowWarning("itemdb_parse_roulette_db: O nivel %d tem %d itens, %d sao obrigatorios. Preenchendo com Macas...\n", i + 1, rd.items[i], limit);
+		ShowWarning("itemdb_parse_roulette_db：第 %d 級有 %d 個項目，至少需要 %d 個，正在以蘋果補足……\n", i + 1, rd.items[i], limit);
 
 		rd.items[i] = limit;
 		RECREATE(rd.nameid[i], t_itemid, rd.items[i]);
@@ -4849,7 +4849,7 @@ int32 item_data::inventorySlotNeeded(int32 quantity)
 
 void itemdb_gen_itemmoveinfo()
 {
-	ShowInfo("itemdb_gen_itemmoveinfo: Generating itemmoveinfov5.txt.\n");
+	ShowInfo("itemdb_gen_itemmoveinfo：正在產生 itemmoveinfov5.txt。\n");
 	auto starttime = std::chrono::system_clock::now();
 	auto os = std::ofstream("./generated/clientside/data/itemmoveinfov5.txt", std::ios::trunc);
 	std::map<t_itemid, std::shared_ptr<item_data>> sorted_itemdb(item_db.begin(), item_db.end());
@@ -4870,7 +4870,7 @@ void itemdb_gen_itemmoveinfo()
 	os.close();
 
 	auto currenttime = std::chrono::system_clock::now();
-	ShowInfo("itemdb_gen_itemmoveinfo: Done generating itemmoveinfov5.txt. The process took %lldms\n", std::chrono::duration_cast<std::chrono::milliseconds>(currenttime - starttime).count());
+	ShowInfo("itemdb_gen_itemmoveinfo：已完成產生 itemmoveinfov5.txt，耗時 %lld 毫秒。\n", std::chrono::duration_cast<std::chrono::milliseconds>(currenttime - starttime).count());
 }
 
 /**
