@@ -1,169 +1,166 @@
-//===== rAthena Documentation ================================
-//= Status Change Documentation
-//===== By: ==================================================
-//= rAthena Dev Team
-//===== Last Updated: ========================================
+//===== rAthena 文件說明 =====================================
+//= 狀態變更參考
+//===== 作者：=================================================
+//= rAthena 開發團隊
+//===== 最後更新：=============================================
 //= 20171207
-//===== Description: =========================================
-//= List of all Status Changes and theirs val1, val2, val3, and
-//= val4 usage in source. Providing easier guide to use
-//= sc_start, sc_start2, and sc_start4 in scripting.
-//= NOTE:
-//= - If sc_start/2/4 values based on val1~val4 information,
-//=   it's a wise decision to use flag SCSTART_LOADED(4). But,
-//=   some SCs with iteration check maybe will fail to give
-//=   iteration check if flag SCSTART_LOADED is given.
-//===== Format: =========================================
-//= <SC_Name>	(<Default_EFST>)
-//= 	desc: <any description or info related this status>
-//= 	val1: <usage for>
-//= 	val2: <usage for>
-//= 	val3: <usage for>
-//= 	val4: <usage for>
-//============================================================
+//===== 說明：=================================================
+//= 列出所有狀態變更及其在原始碼中 val1、val2、val3、val4 的用途，
+//= 方便在腳本中使用 sc_start、sc_start2 與 sc_start4。
+//= 注意：
+//= - 若 sc_start／sc_start2／sc_start4 的數值依據 val1～val4 資訊，建議使用 SCSTART_LOADED(4) 旗標。
+//= - 但部分 SC 會進行迭代檢查，若設定 SCSTART_LOADED 旗標，可能導致迭代檢查無法正常執行。
+//===== 格式：=================================================
+//= <SC_Name> (<Default_EFST>)
+//=  desc: <此狀態的說明或相關資訊>
+//=  val1: <用途>
+//=  val2: <用途>
+//=  val3: <用途>
+//=  val4: <用途>
+//=============================================================
 
 SC_STONE	()
-	desc: DEF -50%; if HP>25% lose 1% HP/5 sec; MDEF +25%; change element to Earth Lv 1; ignore Steal & Lex Aeterna; can't move/attack/pick item/use item/use skill/sit/logout
+	desc: DEF -50%；若 HP 高於 25%，每 5 秒損失 1% HP；MDEF +25%；屬性變更為地屬性 1 級；免疫偷竊與永恆詛咒；無法移動、攻擊、拾取／使用道具、使用技能、坐下或登出。
 	val1:
-	val2: Caster's object ID
-	val3: Incubation time
-	val4: Remaining tick
+	val2: 施法者的物件 ID
+	val3: 潛伏時間
+	val4: 剩餘計時
 
 SC_FREEZE	()
-	desc: DEF -50%; FLEE = 0; MDEF +25%; ignore Steal, Lex Aeterna, Storm Gust, Falling Ice Pillar; change element to Water Lv 1; can't move/attack/pick item/use item/sit/logout
+	desc: DEF -50%；FLEE = 0；MDEF +25%；免疫偷竊、永恆詛咒、暴風雪及冰柱落；屬性變更為水屬性 1 級；無法移動、攻擊、拾取／使用道具、坐下或登出。
 	val1:
 
 SC_STUN	()
-	desc: FLEE = 0; can't move/attack/pick item/use item/use skill/sit/logout
+	desc: FLEE = 0；無法移動、攻擊、拾取／使用道具、使用技能、坐下或登出。
 	val1:
 
 SC_SLEEP	()
-	desc: FLEE = 0; enemy CRIT x2; can't move/attack/pick item/use item/use skill/sit/logout
+	desc: FLEE = 0；敵人的暴擊率加倍；無法移動、攻擊、拾取／使用道具、使用技能、坐下或登出。
 	val1:
 
 SC_POISON	()
-	desc: DEF -25%; if HP>25% lose 1.5% + 2 HP/sec; SP Regeneration is disabled
-	val1: Skill Level
-	val2: Caster's object ID
+	desc: DEF -25%；若 HP 高於 25%，每秒損失 1.5% + 2 HP；停止 SP 自然恢復。
+	val1: 技能等級
+	val2: 施法者的物件 ID
 	val3:
-	val4: Remaining tick
+	val4: 剩餘計時
 
 SC_CURSE	()
-	desc: ATK-25%; LUK = 0; Movement speed -300
+	desc: ATK -25%；LUK = 0；移動速度 -300。
 	val1:
 
 SC_SILENCE	()
-	desc: Can't use active skills
+	desc: 無法使用主動技能。
 	val1:
 
 SC_CONFUSION	()
-	desc: Move randomly; Set DEF to (STR+(INT*50))
+	desc: 隨機移動；DEF 設為 (STR+(INT*50))。
 	val1:
 
 SC_BLIND	()
-	desc: HIT -25%; FLEE -25%; Black out the outter part of the screen
+	desc: HIT -25%；FLEE -25%；螢幕外圍區域變暗。
 	val1:
 
 SC_BLEEDING	(EFST_BLOODING)
-	desc: HP Regeneration is disabled; SP Regeneration is disabled; Lose HP overtime
-	val1: Skill Level
-	val2: Caster's object ID (for mob_log_damage)
+	desc: 停止 HP 與 SP 自然恢復；HP 會隨時間持續減少。
+	val1: 技能等級
+	val2: 施法者的物件 ID（供 mob_log_damage 使用）
 	val3:
-	val4: Remaining tick
+	val4: 剩餘計時
 
 SC_DPOISON	()
-	desc: DEF -25%; if HP>25% lose 10/15% HP/sec
-	val1: Skill Level
-	val2: Caster's object ID (for mob_log_damage)
+	desc: DEF -25%；若 HP 高於 25%，每秒損失 10／15% HP。
+	val1: 技能等級
+	val2: 施法者的物件 ID（供 mob_log_damage 使用）
 	val3:
-	val4: Remaining tick
+	val4: 剩餘計時
 
 SC_PROVOKE	(EFST_PROVOKE)
-	desc: Decrease DEF by (5+(5*Skill Lv))%; Increase ATK by (2+(3*Skill lv))%
+	desc: DEF 降低 (5+(5*技能等級))%；ATK 增加 (2+(3*技能等級))%。
 	val1:
 
 SC_ENDURE	(EFST_ENDURE)
-	desc: Increase MDEF by (Skill Lv); Doesn't get flinched when attacked
+	desc: MDEF 增加技能等級數值；受到攻擊時不會產生受擊停頓。
 	val1:
 
 SC_TWOHANDQUICKEN	(EFST_TWOHANDQUICKEN)
-	desc: ASPD +30%
+	desc: ASPD +30%。
 	val1:
 
 SC_CONCENTRATE	(EFST_CONCENTRATION)
-	desc: Increase AGI by (2+Skill Lv)%; Increase DEX by (2+Skill Lv)%; Reveal hidden enemies in 3x3 area around caster
+	desc: AGI 與 DEX 各增加 (2+技能等級)%；顯示施法者周圍 3×3 範圍內的隱藏敵人。
 	val1:
 
 SC_HIDING	(EFST_HIDING)
-	desc: Set OPTION_HIDE
+	desc: 設定 OPTION_HIDE。
 	val1:
 
 SC_CLOAKING	(EFST_CLOAKING)
-	desc: Set OPTION_CLOAK
+	desc: 設定 OPTION_CLOAK。
 	val1:
 
 SC_ENCPOISON	(EFST_ENCHANTPOISON)
-	desc: Change weapon element to ELE_POISON; Poisoning chance is (2.5+0.5%)
+	desc: 將武器屬性變更為 ELE_POISON；使目標中毒的機率為 (2.5+0.5%)。
 	val1:
 
 SC_POISONREACT	(EFST_POISONREACT)
-	desc: Increase ATK by (100+30*Skill Lv))%; Counter physical attack with Envenoms skill
+	desc: ATK 增加 (100+30*技能等級)%；受到物理攻擊時，以施毒技能反擊。
 	val1:
 
 SC_QUAGMIRE	(EFST_QUAGMIRE)
-	desc: Removes Increase AGI, Twhohand Quicken, Wind Walk, Adrenaline Rush, Attention Concentrate, Cart Boost, True Sight, Magnetic Field & Onehand Quicken skill effect; Movement Speed -50; Decrease AGI & DEX by (10*Skill Lv) but can't below 75% for players and 50% for mobs
+	desc: 移除加速術、雙手劍加速、風之步、速度激發、集中注意力、手推車加速、真劍百破道、磁場及單手劍加速等效果；移動速度 -50；AGI 與 DEX 各降低 (10*技能等級)，但玩家最低不低於 75%，怪物最低不低於 50%。
 	val1:
 
 SC_ANGELUS	(EFST_ANGELUS)
-	desc: Increase DEF by (5*Skill Lv)%
+	desc: DEF 增加 (5*技能等級)%。
 	val1:
 
 SC_BLESSING	(EFST_BLESSING)
-	desc: Increase STR, DEX & INT by (Skill Lv); Removes Stone and Curse status. If used on mobs will reduce their DEX and INT by 50%
+	desc: STR、DEX 與 INT 各增加技能等級數值；移除石化與詛咒狀態。若作用於怪物，則 DEX 與 INT 降低 50%。
 	val1:
 
 SC_SIGNUMCRUCIS	(EFST_CRUCIS)
-	desc: Decrease DEF of Undead and Demon mobs by (10+(4*Skill Lv))% on screen
+	desc: 螢幕範圍內不死／惡魔種族怪物的 DEF 降低 (10+(4*技能等級))%。
 	val1:
 
 SC_INCREASEAGI	(EFST_INC_AGI)
-	desc: Increase AGI and walkspeed, AL_INCAGI effect
-	val1: (hardcoded)
+	desc: 增加 AGI 與移動速度，效果與 AL_INCAGI 相同。
+	val1: （寫死於程式碼）
 
 SC_DECREASEAGI	(EFST_DEC_AGI)
-	desc: Decrease AGI and walkspeed, AL_DECAGI effect
-	val1: (hardcoded)
+	desc: 降低 AGI 與移動速度，效果與 AL_DECAGI 相同。
+	val1: （寫死於程式碼）
 
 SC_SLOWPOISON	(EFST_SLOWPOISON)
-	desc: Stop the HP reduction of SC_POISON
+	desc: 停止 SC_POISON 造成的 HP 持續減少。
 	val1:
 
 SC_IMPOSITIO	(EFST_IMPOSITIO)
-	desc: Increase ATK by (5*Skill Lv)
+	desc: ATK 增加 (5*技能等級)。
 	val1:
 
 SC_SUFFRAGIUM	(EFST_SUFFRAGIUM)
-	desc: Cast time decreased by (15*Skill Lv)%
+	desc: 詠唱時間縮短 (15*技能等級)%。
 	val1:
 
 SC_ASPERSIO	(EFST_ASPERSIO)
-	desc: Change weapon element to ELE_HOLY
+	desc: 將武器屬性變更為 ELE_HOLY。
 	val1:
 
 SC_BENEDICTIO	(EFST_BENEDICTIO)
-	desc: Change armor element to ELE_HOLY
+	desc: 將鎧甲屬性變更為 ELE_HOLY。
 	val1:
 
 SC_KYRIE	(EFST_KYRIE)
-	desc: Remove SC_ASSUMPTIO skill effect; Block damage with a total of (MaxHP*(Skill Lv*2+10)/100) or ((Skill Lv/2)+5) times
+	desc: 移除 SC_ASSUMPTIO 效果；可抵擋的總傷害為 (MaxHP*(技能等級*2+10)/100)，或抵擋 ((技能等級/2)+5) 次攻擊。
 	val1:
 
 SC_MAGNIFICAT	(EFST_MAGNIFICAT)
-	desc: SP Regeneration speed x2
+	desc: SP 恢復速度加倍。
 	val1:
 
 SC_GLORIA	(EFST_GLORIA)
-	desc: LUK +30
+	desc: LUK +30。
 	val1:
 
 SC_AETERNA	(EFST_LEXAETERNA)
