@@ -9776,15 +9776,15 @@ Retorna o ID do grupo de batalha em caso de sucesso. Retorna 0 em caso de falha.
 
 	end;
 
-Ao habilitar:
-	mapannounce "Um guardião foi convocado para o Grupo de Batalha 2!",bc_map,"0xFFCE00";
+OnEnable:
+	mapannounce "已為戰場隊伍 2 召喚一名守護者！",bc_map,"0xFFCE00";
 	set $@Guardian, bg_monster($@BG_2,"bat_a01",268,204,"Guardian",1949,"NPCNAME::OnMyMobDead");
 	initnpctimer;
 	end;
 
 OnTimer1000:
 	stopnpctimer;
-	mapannounce "Erm, desculpe por isso! Este monstro era para o Grupo de Batalha 1.",bc_map,"0xFFCE00";
+	mapannounce "抱歉！這隻怪物原本應該屬於戰場隊伍 1。",bc_map,"0xFFCE00";
 	bg_monster_set_team $@Guardian, $@BG_1;
 	end;
 
@@ -9792,112 +9792,107 @@ OnTimer1000:
 
 *bg_leave {<id_caractere>};
 
-Remove o jogador anexado do seu Grupo de Batalha.
+將目前附加的玩家從其戰場隊伍中移除。
 
-Com o Sistema de Fila do Campo de Batalha, ele também levará o jogador à posição anterior quando ele entrou ou
-para seu ponto de salvamento se o mapa tivesse MF_NOSAVE.
+若使用戰場佇列系統，還會將玩家傳回進入戰場前的位置；若地圖設有 MF_NOSAVE，則會傳送至玩家的儲存點。
 
 ---------------------------------------
 
-*bg_destroy <Grupo de Bateria>;
+*bg_destroy <Battle Group>;
 
-Destrói o Grupo de Batalha criado para aquele campo de batalha.
+摧毀為該戰場建立的戰場隊伍。
 
 ---------------------------------------
 
 *areapercentheal "<nome do mapa>",<x1>,<y1>,<x2>,<y2>,<hp>,<sp>;
 
-Restaura uma porcentagem do HP/SP máximo dos jogadores dentro de uma área definida.
-Isso é usado principalmente em scripts de campo de batalha, mas não se limita a eles.
+恢復指定範圍內玩家最大 HP／SP 的指定百分比。
+此指令主要用於戰場腳本，但不限於戰場用途。
 
-Exemplo:
-	áreapercentualheal "bat_a01",52,208,61,217,100,100;
+範例：
+	areapercentheal "bat_a01",52,208,61,217,100,100;
 	end;
 
 ---------------------------------------
 
 *bg_get_data(<Grupo de Batalha>,<tipo>);
 
-Recupera dados relacionados ao Battle Group fornecido. O tipo pode ser um dos seguintes:
+取得指定戰場隊伍的相關資料。<type> 可使用以下數值：
 
-	0 - Quantidade de jogadores que atualmente pertencem ao grupo.
-	1 - Armazene o GID dos jogadores em <Grupo de Batalha> em um array global temporário $@arenamembers,
-		armazena e também retorna a quantidade de jogadores atualmente pertencentes ao grupo em $@arenamemberscount.
+	0 - 目前屬於該隊伍的玩家數量。
+	1 - 將 <Battle Group> 中玩家的 GID 儲存至暫存全域陣列 $@arenamembers，
+		並將目前屬於該隊伍的玩家數量儲存及回傳至 $@arenamemberscount。
 
 ---------------------------------------
 
 *bg_getareusers(<Grupo de Batalha>,"<nome do mapa>",<x0>,<y0>,<x1>,<y1>);
 
-Recupera a quantidade de jogadores pertencentes ao Grupo de Batalha fornecido no dado
-mapa dentro da área retangular especificada.
+取得指定地圖及矩形範圍內，屬於指定戰場隊伍的玩家數量。
 
 ---------------------------------------
 
 *bg_updatescore "<nome do mapa>",<Pontuação Guillaume>,<Pontuação Croix>;
 
-Este comando forçará a atualização do placar exibido.
-Só pode ser usado quando o mapa é definido como um Campo de Batalha Tipo 2:
-mapflag <nome do mapa> campo de batalha 2
+此指令會強制更新目前顯示的計分板。
+只有在地圖設定為第 2 類戰場時才能使用：
+mapflag <map name> battleground 2
 
 ---------------------------------------
 
 *bg_info("<nome do campo de batalha>", <tipo>);
 
-Recupera dados relacionados a <nome do campo de batalha> fornecido do banco de dados. Requer feature.bgqueue
-para ser habilitado. <Tipo> pode ser um dos seguintes:
+從資料庫中取得指定 <戰場名稱> 的相關資料。必須啟用 feature.bgqueue。
+<type> 可使用以下數值：
 
-	BG_INFO_ID: ID do campo de batalha.
-	BG_INFO_REQUIRED_PLAYERS: Jogadores necessários para iniciar um campo de batalha (por lado).
-	BG_INFO_MAX_PLAYERS: Número máximo de jogadores permitidos em um campo de batalha.
-	BG_INFO_MIN_LEVEL: Nível mínimo permitido para entrar em um campo de batalha.
-	BG_INFO_MAX_LEVEL: Nível máximo permitido para entrar em um campo de batalha.
-	BG_INFO_MAPS: Número de mapas em um campo de batalha. Armazena um array de nomes de mapas em @bgmaps[] e uma contagem em @bgmapscount.
-	BG_INFO_DESERTER_TIME: Quantidade de tempo em segundos que um jogador é marcado como desertor.
+	BG_INFO_ID：戰場 ID。
+	BG_INFO_REQUIRED_PLAYERS：啟動戰場所需的玩家人數（每一方）。
+	BG_INFO_MAX_PLAYERS：戰場允許的玩家人數上限。
+	BG_INFO_MIN_LEVEL：加入戰場所需的最低等級。
+	BG_INFO_MAX_LEVEL：加入戰場允許的最高等級。
+	BG_INFO_MAPS：戰場地圖數量。地圖名稱會儲存在 @bgmaps[] 陣列，數量則儲存在 @bgmapscount。
+	BG_INFO_DESERTER_TIME：玩家被標記為逃兵的時間（秒）。
 
 ---------------------------------------
 
 ====================
-|10.- Comandos para animais de estimação.|
+|10. 寵物指令|
 ====================
 ---------------------------------------
 
 *bpet;
 *birthpet;
 
-Este comando abre uma janela de incubação de animais de estimação no cliente conectado ao
-invocando personagem. É usado no script de item para incubadoras de animais de estimação e irá
-deixe o jogador chocar um ovo próprio. Se o personagem não tiver ovos, ele apenas
-abrir uma janela vazia da incubadora.
-Isso ainda pode ser usado fora dos scripts de itens.
+此指令會在目前附加角色的客戶端開啟寵物孵化視窗。
+它用於寵物孵化器物品腳本，讓玩家孵化自己的寵物蛋。
+若角色沒有寵物蛋，仍會開啟空白的孵化視窗。
+此指令也可以在物品腳本以外使用。
 
 ---------------------------------------
 
 *pet {<item_id>{,flag}};
 *catchpet {<item_id>{,flag}};
 
-Este comando é usado em todos os scripts de itens para domesticar itens.
-Executar este comando fará com que o cursor de captura de animal de estimação apareça no cliente do personagem invocador
-e o jogador pode então tentar capturar um monstro.
-Se o ID do item não for especificado, o comando usará o ID do item do script do item invocado.
-Também funcionará fora de um script de item, se o ID do item for fornecido.
-As seguintes constantes podem ser usadas como parâmetro <flag>:
-	PET_CATCH_NORMAL: Tentará capturar o monstro alvo enquanto ele estiver no banco de dados de animais de estimação e
-o item de domesticação corresponde ao item de domesticação necessário no banco de dados de animais de estimação.Este é o padrão se <flag> não for especificado.
-	PET_CATCH_UNIVERSAL_NO_BOSS: Tentará capturar o monstro alvo enquanto ele estiver no banco de dados de animais de estimação e não possui o modo monstro MD_STATUS_IMMUNE.
-	PET_CATCH_UNIVERSAL_ALL: Tentará capturar o monstro alvo enquanto ele estiver no banco de dados de animais de estimação.
+此指令用於寵物捕捉道具腳本。
+執行後，呼叫角色的客戶端會顯示寵物捕捉游標，玩家即可嘗試捕捉怪物。
+若未指定物品 ID，則會使用呼叫此指令之物品腳本的物品 ID。
+若有提供物品 ID，也可以在物品腳本以外使用。
 
-Veja 'doc/mob_db_mode_list.txt' para mais informações sobre os modos monstro.
+<flag> 參數可使用以下常數：
+	PET_CATCH_NORMAL：嘗試捕捉寵物資料庫中存在的目標怪物，且馴服道具必須與寵物資料庫要求的道具相符。若未指定 <flag>，此項為預設值。
+	PET_CATCH_UNIVERSAL_NO_BOSS：嘗試捕捉寵物資料庫中的目標怪物，且怪物不得具有 MD_STATUS_IMMUNE 模式。
+	PET_CATCH_UNIVERSAL_ALL：嘗試捕捉寵物資料庫中的目標怪物。
 
-Uma lista completa de IDs de animais de estimação pode ser encontrada em 'db/(pre-)re/pet_db.yml'.
+怪物模式的更多資訊請參閱 'doc/mob_db_mode_list.txt'。
+
+完整的寵物 ID 清單請參閱 'db/(pre-)re/pet_db.yml'。
 
 ---------------------------------------
 
 *makepet <id do animal de estimação>;
 
-Este comando criará um ovo de estimação e o colocará no personagem que o invoca.
-inventário. O tipo de animal de estimação é especificado pelos números de identificação do animal de estimação listados em
-'db/(pre-)re/pet_db.yml'. O ovo é criado exatamente como se o personagem tivesse acabado de
-pegou um animal de estimação da maneira normal.
+此指令會建立一顆寵物蛋，並放入呼叫角色的道具欄。
+寵物類型由 'db/(pre-)re/pet_db.yml' 中列出的寵物 ID 指定。
+建立的寵物蛋與角色透過一般方式取得寵物蛋的效果完全相同。
 
 	// Isso fará com que você tenha um poring:
 	fazerpet 1002;
