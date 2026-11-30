@@ -5482,10 +5482,9 @@ Exemplo:
 
 *openmail({<id_char>});
 
-Isso abrirá a janela de e-mail de um personagem no cliente conectado ao
-invocando personagem.
+此指令會在目前附加角色所連線的客戶端開啟郵件視窗。
 
-Este comando não é compatível com o PACKETVER 20150513 ou mais recente.
+此指令不支援 PACKETVER 20150513 或更新版本。
 
 	mes "Feche esta janela para abrir sua caixa de entrada de e-mail.";
 	close2;
@@ -5499,22 +5498,22 @@ Este comando não é compatível com o PACKETVER 20150513 ou mais recente.
 		{,<matriz de id2 de opção aleatória>, <matriz de valor2 de opção aleatória>, <matriz de parâmetro2 de opção aleatória>{,<matriz de id3 de opção aleatória>, <matriz de valor3 de opção aleatória>, <matriz de parâmetro3 de opção aleatória>
 		{,<matriz de id4 de opção aleatória>, <matriz de valor4 de opção aleatória>, <matriz de parâmetro4 de opção aleatória>}}}}}}}}};
 
-Este comando enviará um e-mail para <id de destino>, que é um ID de personagem.
-Um <nome do remetente> pode ser especificado, mas não precisa ser do criador direto
-do e-mail e é limitado a NAME_LENGTH (24) caracteres. O e-mail <título> é limitado
-para MAIL_TITLE_LENGTH (40) caracteres. O e-mail <corpo> é limitado a MAIL_BODY_LENGTH
-(200) caracteres para PACKETVER < 20150513 ou 500 caracteres para clientes posteriores.
+此指令會將郵件寄送至 <目標 ID>，該值為角色 ID。
+可以指定 <寄件者名稱>，但不必與實際建立郵件的角色相同，長度上限為 NAME_LENGTH（24）個字元。
+郵件 <標題> 長度上限為 MAIL_TITLE_LENGTH（40）個字元。
+郵件 <內文> 在 PACKETVER < 20150513 時長度上限為 MAIL_BODY_LENGTH（200）個字元；
+較新版本的客戶端則上限為 500 個字元。
 
-<zeny> opcional e dados de item podem ser adicionados ao e-mail também. PACKETVER < 20150513
-é limitado a 1 item, enquanto os clientes posteriores são limitados a MAIL_MAX_ITEM (5).
+郵件也可以附加選用的 <zeny> 及物品資料。PACKETVER < 20150513 最多只能附加 1 個物品，
+較新版本的客戶端則最多可附加 MAIL_MAX_ITEM（5）個物品。
 
-<matriz de id do item>, <matriz de quantidade do item>, <matriz de cartão do item0>, <matriz de cartão do item1>,
-<item card2 array> e <item card3 array> devem ser todos arrays de inteiros.
+<物品 ID 陣列>、<物品數量陣列>、<物品卡片 0 陣列>、<物品卡片 1 陣列>、
+<物品卡片 2 陣列> 及 <物品卡片 3 陣列> 都必須是整數陣列。
 
-Para opções aleatórias, pode haver 5 matrizes em pares de 3 (ids, valores, parâmetros) logo após os cartões.
-Todos esses arrays também devem ser arrays inteiros.
+隨機選項最多可在卡片資料後附加 5 組陣列，每組包含 3 個陣列（ID、數值、參數）。
+這些陣列也都必須是整數陣列。
 
-Exemplo de envio de e-mail com zeny:
+附帶 Zeny 的郵件範例：
 	.@charid = obtercharid(0);
 	.@sender$ = "Poring";
 	.@title$ = "Bem-vindo";
@@ -5522,7 +5521,7 @@ Exemplo de envio de e-mail com zeny:
 	.@zeny = 5000;
 	e-mail .@charid, .@sender$, .@title$, .@body$, .@zeny;
 
-Exemplo de envio de correspondência com itens:
+附帶物品的郵件範例：
 	.@charid = obtercharid(0);
 	.@sender$ = "Angeling";
 	.@title$ = "Bem-vindo";
@@ -5537,7 +5536,7 @@ Exemplo de envio de correspondência com itens:
 	setarray .@mailcard2[0], 0, 0, 0, 4092; // Anexar cartão de trabalhador esqueleto à adaga
 	e-mail .@charid, .@sender$, .@title$, .@body$, .@zeny, .@mailitem, .@mailamount, .@mailrefine, .@mailbound, .@mailcard0, .@mailcard1, .@mailcard2;
 	
-Exemplo de envio de e-mail com itens e opções aleatórias:
+附帶物品及隨機選項的郵件範例：
 	.@charid = obtercharid(0);
 	.@sender$ = "Angeling";
 	.@title$ = "Bem-vindo";
@@ -5560,7 +5559,7 @@ Exemplo de envio de e-mail com itens e opções aleatórias:
 
 *openauction({<char_id>});
 
-Isso abrirá a janela de leilão no cliente conectado ao personagem invocador.
+此指令會在目前附加角色所連線的客戶端開啟拍賣視窗。
 
 	mes "Feche esta janela para abrir a janela do Leilão.";
 	close2;
@@ -5569,20 +5568,19 @@ Isso abrirá a janela de leilão no cliente conectado ao personagem invocador.
 
 ---------------------------------------
 \\
-4,2.- Comandos relacionados à guilda
+4.2. 公會相關指令
 \\
 ---------------------------------------
 
 *armazenamentodeguildopens()
 
-Esta função funciona da mesma forma que 'openstorage', mas abrirá um armazenamento de guilda
-janela em vez do armazenamento da guilda da guilda o personagem invocador pertence
-para.
+此函式的運作方式與 'openstorage' 相同，但會開啟公會倉庫視窗，
+而不是呼叫者角色所屬公會的倉庫。
 
-Valores de retorno:
-GSTORAGE_OPEN - Aberto com sucesso.
-GSTORAGE_STORAGE_ALREADY_OPEN - O armazenamento do jogador já está aberto.
-GSTORAGE_ALREADY_OPEN - O armazenamento da guilda já está aberto.
+回傳值：
+GSTORAGE_OPEN - 成功開啟。
+GSTORAGE_STORAGE_ALREADY_OPEN - 玩家倉庫已開啟。
+GSTORAGE_ALREADY_OPEN - 公會倉庫已開啟。
 GSTORAGE_NO_GUILD - O jogador não está em uma guilda.
 GSTORAGE_NO_STORAGE - A guilda não investiu na habilidade Expansão de Armazenamento da Guilda (somente se OFFICIAL_GUILD_STORAGE estiver habilitado).
 GSTORAGE_NO_PERMISSION - O jogador não tem permissão para usar o armazenamento da guilda.
