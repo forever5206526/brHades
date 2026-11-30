@@ -208,7 +208,7 @@ uint64 AttendanceDatabase::parseBodyNode(const ryml::NodeRef& node){
 				}
 
 				if( !item_db.exists( item_id ) ){
-					ShowError( "pc_attendance_load：第 %d 天的獎勵物品 ID %u 不存在於物品資料庫。\n", item_id, day + 1 );
+					ShowError( "pc_attendance_load：獎勵物品 ID %u（第 %d 天）不存在於物品資料庫。\n", item_id, day + 1 );
 					continue;
 				}
 
@@ -223,10 +223,10 @@ uint64 AttendanceDatabase::parseBodyNode(const ryml::NodeRef& node){
 				}
 
 				if( amount == 0 ){
-					ShowWarning( "pc_attendance_load：第 %d 天的獎勵數量 %hu 無效，已改用預設值 1……\n", amount, day + 1 );
+					ShowWarning( "pc_attendance_load：獎勵數量 %hu（第 %d 天）無效，已改用預設值 1……\n", amount, day + 1 );
 					amount = 1;
 				}else if( amount > MAX_AMOUNT ){
-					ShowError( "pc_attendance_load：第 %d 天的獎勵數量 %hu 超過上限 %hu，已調整為 %hu……\n", amount, MAX_AMOUNT, day + 1, MAX_AMOUNT );
+					ShowError( "pc_attendance_load：獎勵數量 %hu 超過上限 %hu（第 %d 天），已調整為 %hu……\n", amount, MAX_AMOUNT, day + 1, MAX_AMOUNT );
 					amount = MAX_AMOUNT;
 				}
 
@@ -1929,7 +1929,7 @@ bool pc_authok(map_session_data *sd, uint32 login_id2, time_t expiration_time, i
 	//Set the map-server used job id. [Skotlex]
 	uint64 class_ = pc_jobid2mapid(sd->status.class_);
 	if (class_ == -1 || !job_db.exists(sd->status.class_)) { //Invalid class?
-		ShowError("pc_authok：玩家 %s（帳號 %d，角色 %d）的職業 ID %d 無效，已改為初心者。\n", sd->status.class_, sd->status.name, sd->status.account_id, sd->status.char_id);
+		ShowError("pc_authok：職業 ID %d 的玩家 %s（帳號 %d，角色 %d）無效，已改為初心者職業。\n", sd->status.class_, sd->status.name, sd->status.account_id, sd->status.char_id);
 		sd->status.class_ = JOB_NOVICE;
 		sd->class_ = MAPID_NOVICE;
 	} else
