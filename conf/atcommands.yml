@@ -655,12 +655,12 @@ Body:
     Aliases:
       - clearinventory
     Help: |
-      Remove all your items.
+      移除你持有的所有道具。
   - Command: guildstorage
     Aliases:
       - gstorage
     Help: |
-      Opens guild storage.
+      開啟公會倉庫。
   - Command: idsearch
     Help: |
       參數： <道具名稱片段>
@@ -952,14 +952,14 @@ Body:
       重新載入所有腳本。
   - Command: reloadskilldb
     Help: |
-      Reload skills definition database.
+      重新載入技能定義資料庫。
   - Command: reloadstatusdb
     Help: |
-      Reload status settings.
+      重新載入狀態設定。
   - Command: reload
     Help: |
-      參數： <type>
-      Reload a database or configuration file.
+      參數： <類型>
+      重新載入資料庫或設定檔。
       itemdb                mobdb          skilldb
       atcommand       battleconf     statusdb
       pcdb                    motd             script
@@ -967,22 +967,22 @@ Body:
       cashdb
   - Command: langtype
     Help: |
-      參數： <language>
-      Changes your language setting.
+      參數： <語言>
+      變更語言設定。
   - Command: limitedsale
     Help: |
-      Opens the limited sale window.
+      開啟限時販售視窗。
   - Command: changedress
     Aliases:
       - nocosplay
     Help: |
-      Removes all character costumes.
+      移除角色身上的所有服裝外觀。
   - Command: camerainfo
     Aliases:
       - viewpointvalue
       - setcamera
     Help: |
-      Shows or updates the client's camera settings.
+      顯示或更新客戶端的攝影機設定。
   - Command: resetstat
     Aliases:
       - streset
@@ -1028,23 +1028,23 @@ Body:
       - famepoints
   - Command: enchantgradeui
     Help: |
-      Opens the enchantgrade UI.
+      開啟精煉階級介面。
   - Command: roulette
     Help: |
-      Opens the roulette UI.
+      開啟轉盤介面。
   - Command: setcard 
     Help: |
-      Adds a card or enchant to the specific slot of the equipment.
+      將卡片或附魔效果加入裝備的指定插槽。
   - Command: bodystyle
     Help: |
       參數： <1/0>
-      參數： off. Restores default job bodystyle.
-      Changes the character's bodystyle to alternate kro sprite.
+      參數： off. 恢復職業預設的身體造型。
+      將角色外觀切換為 KRO 的替代身體造型。
   - Command: resetcooltime
     Aliases:
       - resetcooldown
     Help: |
-      Resets the cooldown of all skills of the player and if active also of the homunculus or the mercenary.
+      重置玩家所有技能的冷卻時間；若生命體或傭兵處於啟用狀態，也會一併重置其技能冷卻時間。
 
 Footer:
   Imports:
