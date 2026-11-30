@@ -104,7 +104,7 @@ static BOOL WINAPI console_handler(DWORD c_event) {
 
 static void cevents_init() {
 	if (SetConsoleCtrlHandler(console_handler,TRUE)==FALSE)
-		ShowWarning ("Unable to install the console handler!\n");
+		ShowWarning ("無法安裝主控台控制事件處理常式！\n");
 }
 #endif
 
@@ -135,7 +135,7 @@ static void sig_proc(int32 sn) {
 #ifndef _WIN32
 	case SIGXFSZ:
 		// ignore and allow it to set errno to EFBIG
-		ShowWarning ("Max file size reached!\n");
+		ShowWarning ("已達檔案大小上限！\n");
 		//run_flag = 0;	// should we quit?
 		break;
 	case SIGPIPE:
@@ -239,8 +239,8 @@ const char* get_svn_revision(void) {
 			else
 			{
 				// Bin File format
-				if ( fgets(line, sizeof(line), fp) == nullptr ) { printf("Can't get bin name\n"); } // Get the name
-				if ( fgets(line, sizeof(line), fp) == nullptr ) { printf("Can't get entries kind\n"); } // Get the entries kind
+				if ( fgets(line, sizeof(line), fp) == nullptr ) { printf("無法取得 SVN 項目名稱\n"); } // Get the name
+				if ( fgets(line, sizeof(line), fp) == nullptr ) { printf("無法取得 SVN 項目類型\n"); } // Get the entries kind
 				if(fgets(line, sizeof(line), fp)) // Get the rev numver
 				{
 					snprintf(svn_version_buffer, sizeof(svn_version_buffer), "%d", atoi(line));
@@ -309,9 +309,9 @@ static void display_title(void) {
 	ShowMessage("" CL_PASS "     " CL_BOLD "                                                                    " CL_PASS "" CL_CLL "" CL_NORMAL "\n");
 
 	if( svn[0] != UNKNOWN_VERSION )
-		ShowInfo("SVN Revision: '" CL_WHITE "%s" CL_RESET "'\n", svn);
+		ShowInfo("SVN 修訂版：'" CL_WHITE "%s" CL_RESET "'\n", svn);
 	else if( git[0] != UNKNOWN_VERSION )
-		ShowInfo("Git Hash: '" CL_WHITE "%s" CL_RESET "'\n", git);
+		ShowInfo("Git 提交雜湊：'" CL_WHITE "%s" CL_RESET "'\n", git);
 }
 
 // Warning if executed as superuser (root)
@@ -320,11 +320,11 @@ void usercheck(void)
 #if !defined(BUILDBOT)
 #ifdef _WIN32
 	if (IsCurrentUserLocalAdministrator()) {
-		ShowWarning("You are running rAthena with admin privileges, it is not necessary.\n");
+		ShowWarning("您正以系統管理員權限執行 HadePanda；通常不需要使用此權限。\n");
 	}
 #else
 	if (geteuid() == 0) {
-		ShowWarning ("You are running rAthena with root privileges, it is not necessary.\n");
+		ShowWarning ("您正以 root 權限執行 HadePanda；通常不需要使用此權限。\n");
 	}
 #endif
 #endif
@@ -337,6 +337,11 @@ int32 Core::start( int32 argc, char **argv ){
 	}
 
 	this->set_status( e_core_status::CORE_INITIALIZING );
+#ifdef _WIN32
+	// 使用 UTF-8 主控台字碼頁，確保繁體中文訊息正確顯示。
+	SetConsoleOutputCP(CP_UTF8);
+	SetConsoleCP(CP_UTF8);
+#endif
 
 	{// initialize program arguments
 		char *p1;
@@ -346,7 +351,7 @@ int32 Core::start( int32 argc, char **argv ){
 			size_t n = p1-argv[0]; //calc dir name len
 			pwd = safestrncpy((char*)malloc(n + 1), argv[0], n);
 			if(chdir(pwd) != 0)
-				ShowError("Couldn't change working directory to %s for %s, runtime will probably fail",pwd,SERVER_NAME);
+				ShowError("無法將工作目錄切換至 %s（伺服器：%s），伺服器可能無法正常執行。\n",pwd,SERVER_NAME);
 			free(pwd);
 		}else{
 			// On Windows the .bat files have the executeable names as parameters without any path seperator [Lemongrass]
