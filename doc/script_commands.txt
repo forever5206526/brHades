@@ -7804,79 +7804,72 @@ soundeffect "12345678901234567890.wav", 0; // 這會產生嚴重錯誤。
 *playBGM "<nome do arquivo BGM>";
 *playBGMall "<nome do arquivo BGM>"{,"<nome do mapa>"{,<x0>,<y0>,<x1>,<y1>}};
 
-Esses dois comandos tocarão uma música de fundo para o personagem que o invoca
-somente ('playBGM') ou múltiplos caracteres ('playBGMall').
+這兩個指令會播放背景音樂：'playBGM' 只對呼叫端角色播放，'playBGMall' 則可對多個角色播放。
 
-O nome do arquivo BGM é o nome do arquivo na pasta /BGM/. Ele precisa estar na extensão .mp3.
+BGM 檔名是 /BGM/ 資料夾中的檔案名稱，檔案必須使用 .mp3 格式。
 
-Não é necessário especificar a extensão dentro do script.
-Se as coordenadas forem omitidas, o BGM será transmitido em todo o mapa. Se o nome do mapa
-é omitido também, a BGM será tocada para todo o servidor.
+腳本中不需要指定副檔名。
+若省略座標，BGM 就會在整張地圖播放；若連地圖名稱也省略，則會對整個伺服器播放。
 
-Você pode adicionar suas próprias músicas de fundo dessa forma, naturalmente.
+當然，你也可以用這種方式加入自己的背景音樂。
 
 ---------------------------------------
 
 *pvpon "<nome do mapa>";
 *pvpoff "<nome do mapa>";
 
-Esses comandos ativarão e desativarão o modo PVP para os mapas especificados. Além disso
-set os sinalizadores mencionados em 'setmapflag', 'pvpon' também criará um PVP
-temporizador e classificação como o comando GM @pvpon fará.
+這些指令會啟用或停用指定地圖的 PvP 模式。
+除了設定 'setmapflag' 中提及的旗標外，'pvpon' 也會建立 PvP 計時器及排名，
+其行為與 GM 指令 @pvpon 相同。
 
 ---------------------------------------
 
 *atcommand "<comando>";
 
-Este comando executará a linha de comando fornecida exatamente como se tivesse sido digitada em
-o teclado pelo jogador conectado ao personagem invocador, e que
-personagem pertencia a uma conta que tinha nível GM 99.
+此指令會執行指定的命令列，其效果如同目前附加角色的玩家親自在鍵盤輸入該指令，
+而且該玩家所屬帳號的 GM 等級為 99。
 
-	// Isso pedirá ao invocador um nome de personagem e então usará o '@nuke'
-	// Comando do GM sobre eles, matando-os impiedosamente.
-	entrada .@player$;
-	no comando "@nuke " + .@player$;
+	// 詢問呼叫者角色名稱，接著對該角色執行 GM 指令 '@nuke'，將其擊殺。
+	input .@player$;
+	atcommand "@nuke " + .@player$;
 
-Observe que para atcommands vinculados usando 'bindatcmd', este comando executará o
-atcommand original, não o atcommand vinculado ao script.
+請注意，對於使用 'bindatcmd' 綁定的 atcommand，此指令會執行原始 atcommand，
+而不是執行綁定至腳本的 atcommand。
 
 ---------------------------------------
 
 *charcommand "<comando>";
 
-Este comando executará a linha de comando fornecida exatamente como se tivesse sido digitada em
-o teclado de um personagem que pertencia a uma conta que tinha nível GM 99.
+此指令會執行指定的命令列，其效果如同 GM 等級為 99 的帳號所屬角色親自在鍵盤輸入該指令。
 
-Os comandos também podem ser executados sem um rid anexado.
+即使沒有附加 RID，也可以執行這些指令。
 
-	// Isso faria o mesmo que acima, mas agora
-	// não precisa de um player conectado por padrão.
-	charcommand "#opção 0 0 0 Roy";
+	// 功能與上方範例相同，但不再需要預先附加在線玩家。
+	charcommand "#option 0 0 0 Roy";
 
 ---------------------------------------
 
 *bindatcmd "<comando>","<nome do objeto NPC>::<rótulo do evento>"{,<nível do comando at>,<nível do comando char>};
 
-Este comando vinculará um rótulo de evento NPC a um comando at. Após a execução do
-atcommand, o usuário invocará o rótulo do evento NPC. Cada atcommand só é permitido
-uma ligação. Se você religar, ela substituirá a ligação original.
-Observação: o nível padrão para atcommand é 0, enquanto o nível padrão para charcommand é 100.
+此指令會將 NPC 事件標籤綁定至 atcommand。執行該 atcommand 後，就會呼叫 NPC 事件標籤。
+每個 atcommand 只能綁定一個事件；若再次綁定，就會取代原本的綁定。
+注意：atcommand 的預設等級為 0，而 charcommand 的預設等級為 100。
 
-As seguintes variáveis ​​são definidas durante a execução:
-	.@atcmd_command$ = O nome do @command usado.
-	.@atcmd_parameters$[] = Matriz contendo os parâmetros fornecidos, começando com um índice de 0.
-	.@atcmd_numparameters = O número de parâmetros definidos.
+執行期間會設定以下變數：
+	.@atcmd_command$ = 所使用的 @command 名稱。
+	.@atcmd_parameters$[] = 包含所提供參數的陣列，索引從 0 開始。
+	.@atcmd_numparameters = 已設定的參數數量。
 
 Exemplo:
 
-	Quando um usuário digita o comando "@test", um efeito anjo será mostrado.
+	當使用者輸入指令 "@test" 時，會顯示天使效果。
 
 	- script atcmd_example -1,{
 	OnInit:
-		bindatcmd "teste",strnpcinfo(3) + "::OnAtcommand";
+		bindatcmd "test",strnpcinfo(3) + "::OnAtcommand";
 		end;
 	OnAtcommand:
-		efeito especial2 EF_ANGEL2;
+		specialeffect2 EF_ANGEL2;
 		end;
 	}
 
@@ -7884,48 +7877,47 @@ Exemplo:
 
 *unbindatcmd "<comando>";
 
-Este comando desvinculará um rótulo de evento NPC de um comando at.
+此指令會解除 NPC 事件標籤與 atcommand 之間的綁定。
 
 ---------------------------------------
 
 *useatcmd "<comando>";
 
-Este comando executará um comando at vinculado ao script para o RID anexado. Se o
-o comando fornecido não está vinculado a nenhum script, este comando agirá como 'atcommand'
-e tentar executar um comando definido pela fonte.
+此指令會以目前附加的 RID 執行已綁定至腳本的 atcommand。
+若指定的指令未綁定至任何腳本，此指令就會如同 'atcommand' 一樣，
+嘗試執行原始碼中定義的指令。
 
-As três variáveis ​​.@atcmd_***** NÃO serão definidas ao invocar comandos at vinculados a script
-desta maneira.
+以此方式呼叫腳本綁定的 atcommand 時，不會設定 .@atcmd_***** 這三個變數。
 
 ---------------------------------------
 
 *camerainfo <intervalo>,<rotação>,<latitude>{,<id do caractere>};
 
-Este comando atualizará as informações da câmera do cliente com os valores fornecidos onde
-o cliente pode ser o personagem anexado ou o jogador fornecido pelo parâmetro char id.
-Observação: isso requer 2016-05-25aRagexeRE ou mais recente.
+此指令會使用提供的數值更新客戶端攝影機資訊；目標可以是目前附加的角色，
+也可以是透過角色 ID 參數指定的玩家。
+注意：此功能需要 2016-05-25aRagexeRE 或更新版本。
 
-Os valores fornecidos serão divididos por 100 e transmitidos como números de ponto flutuante.
+提供的數值會除以 100，再以浮點數形式傳送。
 
-	alcance O fator de zoom da câmera.
-				Padrão: 230000 (230,0) quando totalmente ampliado
-				Máximo: 400000 (400,0) quando totalmente ampliado
+	zoom：攝影機縮放倍率。
+				預設：230000（230.0），最大縮放。
+				最大值：400000（400.0），最大縮放。
 
-	rotação A rotação da câmera.
-				Padrão: 0 (0,0) quando nenhuma rotação é aplicada
-				Máximo: 360000 (360,0°) quando totalmente girado
+	rotation：攝影機旋轉角度。
+				預設：0（0.0），不旋轉。
+				最大值：360000（360.0°），完整旋轉。
 
-	latitude O ângulo da câmera.
-				Padrão: -50000 (-50,0)
-				Máximo: -75000 (-75,0)
+	latitude：攝影機仰角。
+				預設：-50000（-50.0）。
+				最大值：-75000（-75.0）。
 
 ---------------------------------------
 
 *refineui({<id do caractere>})
 
-Abre a interface de refinamento para o jogador anexado ou para o ID de personagem fornecido.
+為目前附加的玩家或指定角色 ID 開啟精煉介面。
 
-Este recurso requer 2016-10-12aRagexeRE ou mais recente.
+此功能需要 2016-10-12aRagexeRE 或更新版本。
 
 ---------------------------------------
 
