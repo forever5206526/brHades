@@ -9897,127 +9897,113 @@ mapflag <map name> battleground 2
 	// Isso fará com que você tenha um poring:
 	fazerpet 1002;
 
-Observe que você absolutamente tem que criar ovos de estimação com este comando. Se você tentar
-para dar um ovo de estimação com 'getitem', os dados do animal de estimação não serão criados pelo char
-servidor e o ovo desaparecerá quando alguém tentar chocá-lo.
+請務必使用此指令建立寵物蛋。若改用 'getitem' 發送寵物蛋，char-server 就不會建立寵物資料，
+當玩家嘗試孵化時，該寵物蛋就會消失。
 
 ---------------------------------------
 
 *getpetinfo(<tipo>{,<id_char>})
 
-Esta função retornará informações do animal de estimação para o animal de estimação do personagem invocador
-atualmente tem ativo. Os tipos válidos são:
+此函式會回傳目前附加角色所擁有且處於啟用狀態的寵物資訊。有效類型如下：
 
-PETINFO_ID - ID exclusivo do animal de estimação
-PETINFO_CLASS - Número da classe do animal de estimação conforme 'db/(pre-)re/pet_db.yml' - informará que tipo de animal de estimação é.
-PETINFO_NAME - Nome do animal de estimação. Retornará "null" se não houver animal de estimação.
-PETINFO_INTIMATE - Nível de aceitação de animais de estimação (pontuação de intimidade). 1000 é lealdade total.
-PETINFO_HUNGRY - Nível de fome do animal de estimação. 100 é fome total.
-PETINFO_RENAMED - Sinalizador de renomeação de animal de estimação. 0 significa que este animal de estimação ainda não foi nomeado.
-PETINFO_LEVEL - Nível do animal de estimação
-PETINFO_BLOCKID - ID do jogo do animal de estimação
-PETINFO_EGGID - ID do item ovo do animal de estimação
-PETINFO_FOODID - ID do item de comida para animais de estimação
+PETINFO_ID - 寵物唯一 ID。
+PETINFO_CLASS - 寵物職業編號，依據 'db/(pre-)re/pet_db.yml' 判斷寵物種類。
+PETINFO_NAME - 寵物名稱。若沒有寵物，則回傳 "null"。
+PETINFO_INTIMATE - 寵物親密度。1000 代表完全忠誠。
+PETINFO_HUNGRY - 寵物飢餓度。100 代表極度飢餓。
+PETINFO_RENAMED - 寵物重新命名旗標。0 代表寵物尚未重新命名。
+PETINFO_LEVEL - 寵物等級。
+PETINFO_BLOCKID - 寵物遊戲 ID。
+PETINFO_EGGID - 寵物蛋物品 ID。
+PETINFO_FOODID - 寵物食物物品 ID。
 
-PETINFO_INTIMATE pode ser usado com as seguintes constantes para verificar valores:
-ANIMAL_INTIMO_NENHUM = 0
-PET_ÍNTIMO_ESTRANHO = 1 ~ 99
-TÍMIDO_INTIMADO_DE_ANIMAL_DE_ESTIMAÇÃO = 100 ~ 249
-PET_ÍNTIMO_NEUTRO = 250 ~ 749
-CORDIAL_ÍNTIMO_DE_ANIMAL_DE_ESTIMAÇÃO = 750 ~ 909
-PET_ÍNTIMO_LEAL = 910 ~ 1000
+PETINFO_INTIMATE 可搭配以下常數檢查數值：
+PET_INTIMATE_NONE = 0
+PET_INTIMATE_AWKWARD = 1～99
+PET_INTIMATE_SHY = 100～249
+PET_INTIMATE_NEUTRAL = 250～749
+PET_INTIMATE_CORDIAL = 750～909
+PET_INTIMATE_LOYAL = 910～1000
 
-PETINFO_HUNGRY pode ser usado com as seguintes constantes para verificar valores:
-PET_FOME_NENHUM = 0
-PET_FAMÍLIA_MUITA_FAMÍLIA = 1 ~ 10
-PET_FOME_FOME = 11 ~ 25
-PET_FOME_NEUTRO = 26 ~ 75
-PET_FAMILIAR_SATISFEITO = 76 ~ 90
-PET_FAMILIARES_RECHEADOS = 91 ~ 100
+PETINFO_HUNGRY 可搭配以下常數檢查數值：
+PET_HUNGRY_NONE = 0
+PET_HUNGRY_VERY_HUNGRY = 1～10
+PET_HUNGRY_HUNGRY = 11～25
+PET_HUNGRY_NEUTRAL = 26～75
+PET_HUNGRY_SATISFIED = 76～90
+PET_HUNGRY_STUFFED = 91～100
 
-Exemplo:
-	mes "[Veterinário]";
-	mes "Seu animal de estimação + " getpetinfo(PETINFO_NAME);
+範例：
+	mes "[獸醫]";
+	mes "你的寵物 " + getpetinfo(PETINFO_NAME);
 	if (getpetinfo(PETINFO_INTIMATE) < PET_INTIMATE_LOYAL)
-		mes "tem algo para crescer em você!";
+		mes "對你的感情還有成長空間！";
 	else
-		mes "parece te amar muito!";
+		mes "看起來非常喜歡你！";
 	close;
 
 ---------------------------------------
 
 =============================
-|10.1.- Os comandos da IA ​​do Pet.|
+|10.1. 寵物 AI 指令|
 =============================
 ---------------------------------------
 
-Esses comandos só funcionarão se o personagem que os invoca tiver um animal de estimação e são destinados
-para ser executado a partir de scripts de estimação. Eles modificarão a tomada de decisão da IA ​​do animal de estimação para
-o animal de estimação atual do personagem invocador e NÃO terá nenhum independente
-efeito por si mesmos, razão pela qual apenas um deles pode estar em vigor em qualquer momento
-tempo para um pet específico. Um pet pode ter 'petloot', 'petskillbonus',
-'petskillattack' OU 'petpetskillattack2' e 'petskillsupport'.
+只有當呼叫角色擁有寵物時，這些指令才會生效，且設計上應從寵物腳本中執行。
+它們會修改目前附加角色之寵物的 AI 決策，不會自行產生獨立效果。
+因此，同一隻寵物在同一時間只能套用其中一種行為組合。寵物可以使用 'petloot'、'petskillbonus'、
+'petskillattack'，或 'petskillattack2' 與 'petskillsupport'。
 
-Todos os comandos com atrasos e durações só tornarão o comportamento ativo por
-a duração especificada de segundos, com um atraso do número especificado de
-segundos entre as ativações. As taxas são uma chance do efeito ocorrer e são
-dado em porcentagem. 'bonusrate' é adicionado à taxa normal se a intimidade do animal de estimação for
-no máximo possível.
+所有具有延遲及持續時間的指令，都只會在指定秒數內啟用行為，
+並依指定秒數的間隔重複觸發。機率以百分比表示。
+若寵物親密度達到最高等級，'bonusrate' 就會加到一般觸發機率上。
 
-O comportamento modificado com os comandos abaixo mencionados só será exibido se
-o animal de estimação é leal e opções de configuração apropriadas são definidas em
-'battle_athena.conf'.
+只有當寵物忠誠，且 'battle_athena.conf' 中設定了適當選項時，
+下列指令修改的行為才會生效。
 
-Os scripts de animais de estimação no banco de dados normalmente são executados sempre que um animal de estimação desse tipo nasce
-do ovo. Outros comandos utilizáveis ​​em scripts de itens (veja 'bônus') também
-felizmente executado a partir de scripts de animais de estimação. Aparentemente, os comandos específicos para animais de estimação também
-trabalhe em scripts de NPC e modifique o comportamento do animal de estimação atual até que o animal de estimação
-é chocado novamente. (O que também ocorrerá quando o personagem for logado novamente
-com o animal de estimação ainda fora do ovo.) Não se sabe ao certo por quanto tempo o efeito de
-tal comando executado a partir de um script NPC eventualmente persistirá, mas aparentemente,
-é possível empregá-los utilmente em scripts de itens utilizáveis ​​para criar animais de estimação
-polindo itens.
+資料庫中的寵物腳本通常會在該種類寵物從蛋中孵化時執行。
+其他可用於物品腳本的指令（請參閱 'bonus'）也可以在寵物腳本中使用。
+寵物專用指令似乎也能在 NPC 腳本中使用，並修改目前寵物的行為，
+直到寵物再次孵化為止（角色重新登入且寵物仍在蛋外時，也會再次發生孵化流程）。
+目前尚不確定從 NPC 腳本執行這類指令後，效果會持續多久；
+不過，似乎可以在可使用物品腳本中運用這些指令，製作能強化寵物的道具。
 
-Ninguém tentou isso antes, então você está basicamente sozinho aqui.
+這方面的先例不多，使用時需要自行測試。
 
 ---------------------------------------
 
 *petskillbonus <tipo de bônus>,<valor>,<duração>,<atraso>;
 
-Este comando fará com que o animal de estimação dê um bônus ao atributo do dono em certos
-duração em segundos e será repetido por um certo atraso em segundos.
+此指令會讓寵物在指定的持續時間（秒）內，為主人提供能力值加成，
+並依指定的延遲時間（秒）重複觸發。
 
-Para uma lista completa de bônus, consulte 'doc/item_bonus.txt'
-OBSERVAÇÃO: Atualmente, há suporte SOMENTE para bônus usados ​​pelo script 'bonus'.
+完整加成清單請參閱 'doc/item_bonus.txt'。
+注意：目前只支援 'bonus' 腳本指令使用的加成。
 
 ---------------------------------------
 
 *petrecovery <tipo de status>,<atraso>;
 
-Este comando fará com que o pet cure uma condição de status especificada. A cura
-as ações ocorrerão uma vez a cada Delay segundos. Para uma lista completa de status
-condições que podem ser curadas, veja a lista de constantes de condição de status 'SC_'
-em 'src/map/script_constants.hpp'.
+此指令會讓寵物治療指定的異常狀態。
+治療動作會依照 Delay 指定的秒數間隔觸發。
+可治療的異常狀態完整清單，請參閱 'src/map/script_constants.hpp' 中以 'SC_' 為前綴的狀態常數。
 
 ---------------------------------------
 
 *petloot <itens máximos>;
 
-Este comando ativará o saque de animais de estimação, com um número máximo de itens para saquear
-especificado. O animal de estimação armazenará os itens e os devolverá quando o máximo for atingido ou
-quando o desempenho do animal de estimação é ativado.
+此指令會啟用寵物拾取功能，並設定可拾取物品的數量上限。
+寵物會暫時保管拾取到的物品，達到上限或寵物表現動作觸發時，就會將物品交還給玩家。
 
 ---------------------------------------
 
 *petskillsupport <id da habilidade>,<nível da habilidade>,<atraso>,<porcentagem hp>,<porcentagem sp>;
 *petskillsupport "<nome da habilidade>",<nível da habilidade>,<atraso>,<porcentagem hp>,<porcentagem sp>;
 
-Isso fará com que o animal de estimação use uma habilidade de suporte específica no dono sempre que o
-HP e SP estão abaixo dos valores percentuais fornecidos, com um tempo de atraso especificado
-entre ativações. Os números de habilidade são conforme 'db/(pre-)re/skill_db.yml'.
+當主人的 HP 與 SP 低於指定百分比時，寵物就會對主人施放指定的輔助技能，
+每次施放之間會依照指定延遲時間等待。技能編號請參閱 'db/(pre-)re/skill_db.yml'。
 
-Não é bem certo quais estatísticas serão usadas para o elenco de habilidades,
-personagem ou os animais de estimação. Provavelmente, Skotlex pode responder a essa pergunta.
+目前尚不清楚施放技能時會使用角色還是寵物的能力值；這部分可能需要進一步確認。
 
 ---------------------------------------
 
@@ -10026,8 +10012,8 @@ personagem ou os animais de estimação. Provavelmente, Skotlex pode responder a
 *petskillattack2 <id da habilidade>,<dano>,<número de ataques>,<taxa>,<taxa de bônus>;
 *petskillattack2 "<nome da habilidade>",<dano>,<número de ataques>,<taxa>,<taxa de bônus>;
 
-Esses dois comandos farão com que o pet lance uma habilidade de ataque no inimigo do pet
-o dono está lutando no momento. IDs de habilidade e níveis são como por 'petskillsupport'.
+這兩個指令會讓寵物對主人目前正在戰鬥的敵人施放攻擊技能。
+技能 ID 與等級的設定方式，與 'petskillsupport' 相同。
 'petskillattack2' fará com que o pet lance a habilidade com uma quantidade fixa de dano
 infligido e o número especificado de ataques.
 
