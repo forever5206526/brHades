@@ -9307,32 +9307,30 @@ IWA_NOTDEAD 是否傳送死亡玩家。
 
 *instance_announce <id da instância>,"<texto>",<bandeira>{,<cor da fonte>{,<tipo da fonte>{,<tamanho da fonte>{,<alinhamento da fonte>{,<fonteY>}}}}};
 
-Transmite uma mensagem a todos os jogadores no <id da instância> atualmente residindo em
-um mapa de instância. Se 0 for especificado para <id da instância>, a instância do script
-está anexado a é usado.
+向目前位於副本地圖中的 <instance id> 內所有玩家廣播訊息。
+若 <instance id> 指定為 0，則會使用目前腳本所附加的副本。
 
-Para detalhes sobre os outros parâmetros, consulte 'anunciar'.
+其他參數的詳細說明請參閱 'announce'。
 
 ---------------------------------------
 
 *instance_check_party(<id da parte>{,<quantidade>{,<min>{,<máx>}}})
 
-Esta função verifica se uma parte atende a determinados requisitos, retornando 1 se todos
-condições forem atendidas e 0 caso contrário. Ele só verificará caracteres online.
-O comando retorna 0 se o ID da parte não existir.
+此函式會檢查隊伍是否符合指定條件；全部條件皆符合時回傳 1，否則回傳 0。
+只會檢查在線角色。若隊伍 ID 不存在，則回傳 0。
 
-quantidade - número de membros do grupo online (o padrão é 1).
-min - nível mínimo de todos os personagens do grupo (o padrão é 1).
-max - nível máximo de todos os personagens no grupo (o padrão é o nível máximo na configuração).
+quantity - 隊伍在線成員數量（預設為 1）。
+min - 隊伍所有角色的最低等級（預設為 1）。
+max - 隊伍所有角色的最高等級（預設為設定檔中的最高等級）。
 
-Exemplo:
+範例：
 
 if (instance_check_party(getcharid(1),2,2,149)) {
-	mes "Seu grupo atende aos requisitos do Memorial Dungeon.",
-	mes "Todos os membros online estão entre os níveis 1-150 e pelo menos dois estão online.";
+	mes "你的隊伍符合紀念迷宮的要求。";
+	mes "所有在線成員的等級都介於 1～150，且至少有兩名成員在線。";
 	close;
-} outro {
-	mes "Desculpe, sua festa não atende aos requisitos.";
+} else {
+	mes "抱歉，你的隊伍不符合要求。";
 	close;
 }
 
@@ -9340,21 +9338,21 @@ if (instance_check_party(getcharid(1),2,2,149)) {
 
 *instance_check_guild(<id da guilda>{,<quantidade>{,<min>{,<máx>}}})
 
-Esta função verifica se uma guilda atende a certos requisitos, retornando 1 se todos
-condições forem atendidas e 0 caso contrário. Ele só verificará caracteres online.
+此函式會檢查公會是否符合指定條件；全部條件皆符合時回傳 1，否則回傳 0。
+只會檢查在線角色。
 
-quantidade - número de membros da guilda online (o padrão é 1).
-min - nível mínimo de todos os personagens da guilda (o padrão é 1).
-max - nível máximo de todos os personagens da guilda (o padrão é o nível máximo na conf).
+quantity - 公會在線成員數量（預設為 1）。
+min - 公會所有角色的最低等級（預設為 1）。
+max - 公會所有角色的最高等級（預設為設定檔中的最高等級）。
 
-Exemplo:
+範例：
 
 if (instance_check_guild(getcharid(2),2,2,149)) {
-	mes "Sua guilda atende aos requisitos do Memorial Dungeon.",
-	mes "Todos os membros online estão entre os níveis 1-150 e pelo menos dois estão online.";
+	mes "你的公會符合紀念迷宮的要求。";
+	mes "所有在線成員的等級都介於 1～150，且至少有兩名成員在線。";
 	close;
-} outro {
-	mes "Desculpe, sua guilda não atende aos requisitos.";
+} else {
+	mes "抱歉，你的公會不符合要求。";
 	close;
 }
 
@@ -9362,21 +9360,21 @@ if (instance_check_guild(getcharid(2),2,2,149)) {
 
 *instance_check_clan(<id do clã>{,<quantidade>{,<min>{,<max>}}})
 
-Esta função verifica se um clã atende a certos requisitos, retornando 1 se todos
-condições forem atendidas e 0 caso contrário. Ele só verificará caracteres online.
+此函式會檢查氏族是否符合指定條件；全部條件皆符合時回傳 1，否則回傳 0。
+只會檢查在線角色。
 
-quantidade - número de membros do clã online (o padrão é 1).
-min - nível mínimo de todos os personagens do clã (o padrão é 1).
-max - nível máximo de todos os personagens do clã (o padrão é o nível máximo na configuração).
+quantity - 氏族在線成員數量（預設為 1）。
+min - 氏族所有角色的最低等級（預設為 1）。
+max - 氏族所有角色的最高等級（預設為設定檔中的最高等級）。
 
-Exemplo:
+範例：
 
 if (instance_check_clan(getcharid(5),2,2,149)) {
-	mes "Seu clã atende aos requisitos do Memorial Dungeon.",
-	mes "Todos os membros online estão entre os níveis 1-150 e pelo menos dois estão online.";
+	mes "你的氏族符合紀念迷宮的要求。";
+	mes "所有在線成員的等級都介於 1～150，且至少有兩名成員在線。";
 	close;
-} outro {
-	mes "Desculpe, seu clã não atende aos requisitos.";
+} else {
+	mes "抱歉，你的氏族不符合要求。";
 	close;
 }
 
@@ -9384,45 +9382,44 @@ if (instance_check_clan(getcharid(5),2,2,149)) {
 
 *instance_info("<nome da instância>",<tipo de informação>{,<índice do mapa do banco de dados da instância>});
 
-Retorna o <tipo de informação> especificado do <nome da instância> fornecido do banco de dados da instância.
-Se o <nome da instância> for desconhecido ou um <tipo de informação> inválido for fornecido, -1 será retornado.
+從副本資料庫中取得指定 <副本名稱> 的 <資訊類型>。
+若副本名稱不存在或資訊類型無效，則回傳 -1。
 
-Tipos de informação válidos:
-IIT_ID: ID do banco de dados da instância como inteiro.
-IIT_TIME_LIMIT: Tempo de vida total do banco de dados da instância como inteiro.
-IIT_IDLE_TIMEOUT: Tempo limite do banco de dados da instância como inteiro.
-IIT_ENTER_MAP: Mapa de entrada do banco de dados de instância como string.
-IIT_ENTER_X: O banco de dados de instância insere o local X como inteiro.
-IIT_ENTER_Y: O banco de dados de instância insere o local Y como inteiro.
-IIT_MAPCOUNT: Mapas totais do banco de dados de instância como inteiro.
-IIT_MAP: Nome do mapa do banco de dados de instância do <índice do mapa do banco de dados de instância> fornecido como string.
-          Se o índice for inválido, uma string vazia será retornada.
+有效的資訊類型：
+IIT_ID：副本資料庫 ID（整數）。
+IIT_TIME_LIMIT：副本資料庫中的總存續時間（整數）。
+IIT_IDLE_TIMEOUT：副本資料庫中的閒置逾時時間（整數）。
+IIT_ENTER_MAP：副本資料庫中的進入地圖（字串）。
+IIT_ENTER_X：副本資料庫中的進入位置 X 座標（整數）。
+IIT_ENTER_Y：副本資料庫中的進入位置 Y 座標（整數）。
+IIT_MAPCOUNT：副本資料庫中的地圖總數（整數）。
+IIT_MAP：指定 <副本資料庫地圖索引> 對應的地圖名稱（字串）。
+          若索引無效，則回傳空字串。
 
-Exemplo:
+範例：
 
-.@name$ = "Torre sem fim";
-mes .@name$ + " será destruído se ninguém estiver na instância por " + instance_info(.@name$,IIT_IDLETIMEOUT) + " segundos.";
-// A Torre Infinita será destruída se ninguém estiver na instância por 300 segundos.
+.@name$ = "Endless Tower";
+mes .@name$ + " 若閒置 " + instance_info(.@name$,IIT_IDLE_TIMEOUT) + " 秒，副本就會被摧毀。";
+// 若副本閒置 300 秒，Endless Tower 就會被摧毀。
 
 ---------------------------------------
 
 *instance_live_info(<tipo de informação>{,<id da instância>});
 
-Retorna o <tipo de informação> especificado da instância anexada ao npc ou, se
-um ID de instância é especificado para essa instância.
+從目前附加 NPC 所屬的副本中取得指定 <資訊類型>；也可以指定副本 ID 來查詢該副本。
 
-<Tipo de informação> válido:
-ILI_NAME - Nome da instância
-			  Retorne o nome da instância ou "" se isso falhar.
-ILI_MODE - Modo de Instância
-			  Retorne IM_NONE, IM_CHAR, IM_PARTY, IM_GUILD, IM_CLAN ou -1 se isso falhar.
-ILI_OWNER - ID do proprietário
-			  Retorna um ID de acordo com o modo de instância da instância anexada/especificada ou -1 se isso falhar.
-			  Quando o modo de instância é IM_NONE, ILI_OWNER retornará o ID do npc que criou a instância,
-			  IM_CHAR - o ID do char do proprietário
-			  IM_PARTY - o ID da festa
-			  IM_GUILD - o ID da guilda
-			  IM_CLAN - o ID do clã
+有效的 <資訊類型>：
+ILI_NAME - 副本名稱。
+			  成功時回傳副本名稱；失敗時回傳 ""。
+ILI_MODE - 副本模式。
+			  成功時回傳 IM_NONE、IM_CHAR、IM_PARTY、IM_GUILD、IM_CLAN；失敗時回傳 -1。
+ILI_OWNER - 擁有者 ID。
+			  依副本模式回傳目前附加或指定副本的擁有者 ID；失敗時回傳 -1。
+			  當副本模式為 IM_NONE 時，ILI_OWNER 會回傳建立副本的 NPC ID；
+			  IM_CHAR - 擁有者角色 ID。
+			  IM_PARTY - 隊伍 ID。
+			  IM_GUILD - 公會 ID。
+			  IM_CLAN - 氏族 ID。
 
 範例：
 	// Retorna o nome da instância anexada ao npc.
