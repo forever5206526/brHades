@@ -16,24 +16,24 @@
 # along with this program. If not, see <http://www.gnu.org/licenses/>.
 #
 ###########################################################################
-# Player Group Database
+# 玩家群組資料庫
 ###########################################################################
 #
-# Player Group Settings
+# 玩家群組設定
 #
 ###########################################################################
-# - Id                    Group ID.
-#   Name                  Group name.
-#   Level                 GM Level used for ranking groups. (Default: 0)
-#   LogCommands           Whether atcommands should be logged or not. (Default: false)
-#   Commands:             List of atcommands that can be used by this group. (Default: none)
-#     <atcommand name>    Whether the specified atcommand can be used by this group or not.
-#   CharCommands:         List of charcommands that can be used by this group. (Default: none)
-#     <charcommand name>  Whether the specified charcommand can be used by this group or not.
-#   Permissions:          List of permissions the group has. (Default: none)
-#     <permission name>   Whether the group has this permission or not.
-#   Inherit:              List of groups that will be inherited. (Default: none)
-#     <group name>        Whether this group will be inherited or not.
+# - Id                    群組 ID。
+#   Name                  群組名稱。
+#   Level                 用於群組排序的 GM 等級。（預設值：0）
+#   LogCommands           是否記錄管理指令。（預設值：false）
+#   Commands:             此群組允許使用的管理指令清單。（預設值：無）
+#     <atcommand name>    指定的管理指令是否允許此群組使用。
+#   CharCommands:         此群組允許使用的角色管理指令清單。（預設值：無）
+#     <charcommand name>  指定的角色管理指令是否允許此群組使用。
+#   Permissions:          此群組擁有的權限清單。（預設值：無）
+#     <permission name>   此群組是否擁有指定權限。
+#   Inherit:              此群組要繼承的其他群組清單。（預設值：無）
+#     <group name>        是否繼承指定群組。
 ###########################################################################
 
 Header:
@@ -42,25 +42,25 @@ Header:
 
 Body:
   - Id: 0
-    # group 0 is the default group for every new account
+    # 群組 0 是每個新帳號的預設群組。
     Name: Player
     Level: 0
     Commands:
       changedress: true
       resurrect: true
     Permissions:
-      # without this basic permissions regular players could not trade or party
+      # 若沒有這些基本權限，一般玩家將無法交易或組隊。
       can_trade: true
       can_party: true
       attendance: true
   - Id: 1
     Name: Super Player
-    # Can do everything Players can and more
+    # 除了一般玩家可執行的操作外，還能執行更多管理操作。
     Inherit:
       Player: true
     Level: 0
     Commands:
-      # Informational commands
+      # 資訊查詢指令。
       commands: true
       charcommands: true
       help: true
@@ -78,7 +78,7 @@ Body:
       showexp: true
       showzeny: true
       whereis: true
-      # Feature commands
+      # 功能類指令。
       refresh: true
       noask: true
       noks: true
@@ -175,7 +175,7 @@ Body:
       any_warp: true
   - Id: 5
     Name: VIP
-    # Can do everything Players can
+    # 可執行一般玩家能執行的所有操作。
     Inherit:
       Player: true
     Level: 0
