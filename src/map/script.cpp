@@ -4114,7 +4114,7 @@ int32 run_func(struct script_state *st)
 		return 1;
 	}
 
-\tif( script_config.warn_func_mismatch_argtypes ) {
+	if( script_config.warn_func_mismatch_argtypes ) {
 		script_check_buildin_argtype(st, func);
 	}
 
@@ -4141,7 +4141,7 @@ int32 run_func(struct script_state *st)
 		}
 	}
 
-\tif(str_data[func].func) {
+	if(str_data[func].func) {
 #if defined(SCRIPT_COMMAND_DEPRECATION)
 		if( buildin_func[str_data[func].val].deprecated ){
 			ShowWarning( "Usage of deprecated script function '%s'.\n", get_str(func) );
@@ -5012,7 +5012,6 @@ BUILDIN_FUNC(clear)
 /// The dialog is closed when the button is pressed.
 ///
 /// close;
-#ifdef HADEPANDA_NPC_EXPRESS_ENTERMAP
 BUILDIN_FUNC(unlockcmd) {
 	map_session_data* sd = map_id2sd(st->rid);
 	if (!sd)
@@ -5026,7 +5025,6 @@ BUILDIN_FUNC(unlockcmd) {
 	st->unlockcmd = 1;
 	return SCRIPT_CMD_SUCCESS;
 }
-#endif
 
 BUILDIN_FUNC(close)
 {
