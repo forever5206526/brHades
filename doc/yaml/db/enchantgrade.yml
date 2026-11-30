@@ -1,34 +1,34 @@
 ###########################################################################
-# Enchantgrade Database
+# 精煉階級資料庫
 ###########################################################################
 #
-# Enchantgrade Settings
+# 精煉階級設定
 #
 ###########################################################################
-# - Type                                Item type.
-#   Levels:                             Enchantgrade settings per item level.
-#     - Level                           Item level.
-#       Grades:                         Enchantgrade settings per grade level.
-#         - Grade                       Enchantgrade level.
-#           Chances:                    Chance settings per refine level.
-#             - Refine                  Refine level.
-#               Chance                  Base chance of success out of 0~10000.
-#           Bonus                       Enchantgrade bonus. (Default: 0)
-#           AnnounceSuccess             Announce on upgrade success. (Default: true)
-#           AnnounceFail                Announce on upgrade failure. (Default: false)
-#           Announce                    Announce on upgrade success and failure.
-#           Catalyst:                   Catalyst item to increase chance of success.
-#             Item                      The item that can be used.
-#             AmountPerStep             Amount of Item needed.
-#                                       Set to 0 to disable the catalyst.
-#             MaximumSteps              Maximum amount of times Item can be used.
-#             ChanceIncrease            Amount at which the chance increases for each Item used.
-#           Options:                    Success chance based on cost type.
-#             - Option                  Index of the client option.
-#               Item                    Required item.
-#               Amount                  Amount of required item. (Default: 1)
-#                                       Set to 0 to remove an option.
-#               Price                   Amount of zeny required. (Default: 0)
-#               BreakingRate            Chance of item breaking out of 0~10000. (Default: 0)
-#               DowngradeAmount         Number of refine levels reduced on failure. (Default: 0)
+# - Type                                道具類型。
+#   Levels:                             依道具等級設定的精煉階級資料。
+#     - Level                           道具等級。
+#       Grades:                         依精煉階級設定的資料。
+#         - Grade                       精煉階級。
+#           Chances:                    依精煉等級設定的成功機率。
+#             - Refine                  精煉等級。
+#               Chance                  基礎成功機率，範圍為 0～10000。
+#           Bonus                       精煉階級加成。（預設值：0）
+#           AnnounceSuccess             升級成功時是否公告。（預設值：true）
+#           AnnounceFail                升級失敗時是否公告。（預設值：false）
+#           Announce                    升級成功或失敗時是否公告。
+#           Catalyst:                   用來提高成功機率的催化道具。
+#             Item                      可使用的道具。
+#             AmountPerStep             每次需要的道具數量。
+#                                       設為 0 可停用催化道具。
+#             MaximumSteps              道具最多可使用的次數。
+#             ChanceIncrease            每使用一個道具時，成功機率增加的數值。
+#           Options:                    依消耗類型設定的成功機率。
+#             - Option                  客戶端選項索引。
+#               Item                    需求道具。
+#               Amount                  需求道具數量。（預設值：1）
+#                                       設為 0 可移除此選項。
+#               Price                   所需 Zeny 數量。（預設值：0）
+#               BreakingRate            道具損壞機率，範圍為 0～10000。（預設值：0）
+#               DowngradeAmount         失敗時降低的精煉等級數量。（預設值：0）
 ###########################################################################
