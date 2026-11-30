@@ -4369,155 +4369,145 @@ Exemplos:
 
 ---------------------------------------
 
-*jobchange <número do trabalho>{,<sinalizador superior>,<id_do_caractere>};
+*jobchange <職業編號>{,<進階類型旗標>,<角色 ID>};
 
-Este comando mudará a classe de trabalho do personagem que o invoca.
+此指令會變更執行指令之角色的職業。
 
-	jobchange 1; // Isso transformaria seu jogador em um Espadachim
-	jobchange 4002; // Isso transformaria seu jogador em um Espadachim Alto
+	jobchange 1; // 將角色變更為劍士
+	jobchange 4002; // 將角色變更為進階劍士
 
-Este comando funciona com números, mas você também pode usar nomes de trabalho. O comando completo
-a lista de nomes de cargos e os números aos quais correspondem pode ser encontrada em
-'src/map/script_constants.hpp'.
+此指令除了使用數字，也可以使用職業名稱。完整的職業名稱清單及其對應編號，
+請參閱 'src/map/script_constants.hpp'。
 
-	// Isso transformaria seu jogador em um Espadachim
-	mudança de emprego Job_Swordman;
-	// Isso transformaria seu jogador em um Espadachim Alto
-	mudança de emprego Job_Swordman_High;
+	// 將角色變更為劍士
+	jobchange Job_Swordman;
+	// 將角色變更為進階劍士
+	jobchange Job_Swordman_High;
 
-'flag superior' pode ser usado alternativamente para especificar o tipo de trabalho que se altera
-para. Por exemplo, jobchange Job_Swordman,1; mudará o personagem para um alto
-espadachim. Os valores superiores são:
--1 (ou quando omitido): preserva o tipo de trabalho atual.
-0: Classes normais/padrão
-1: Classes avançadas/altas
-2: Aulas para bebês
+也可以使用「進階類型旗標」指定要變更的職業類型。
+例如，jobchange Job_Swordman,1; 會將角色變更為進階劍士。
+可用的進階類型旗標如下：
+-1（或省略）：保留目前的職業類型。
+0：一般／標準職業。
+1：進階／高階職業。
+2：初心者寶寶職業。
 
-Este comando também setá uma variável permanente baseada em caracteres
-'jobchange_level' que conterá o nível do trabalho no momento imediatamente anterior
-alterando empregos, o que pode ser verificado posteriormente em scripts.
+此指令也會設定永久角色變數 'jobchange_level'，
+記錄變更職業前一刻的職業等級，之後可在腳本中查詢。
 
 ---------------------------------------
 
-*jobname(<número do trabalho>)
+*jobname(<職業編號>)
 
-Este comando recupera o nome do trabalho fornecido usando as entradas map_msg 550->655.
+此函式會使用 map_msg 550 至 655 的訊息項目，取得指定職業的名稱。
 
-	mes "[Criança]";
-	mes "Eu nunca pensei que encontraria um " + jobname(Class) + " aqui de todos os lugares.";
+	mes "[小孩]";
+	mes "真沒想到竟然會在這種地方遇到 " + jobname(Class) + "。";
 	close;
 
 ---------------------------------------
 
-*eaclass({<número do trabalho>,<char_id>})
+*eaclass({<職業編號>,<char_id>})
 
-Este comando retorna o "número de trabalho eA" correspondente à classe fornecida e
-usa a classe do jogador que invoca se nenhuma for fornecida. O número de trabalho eA também é um
-sistema de numeração de classe, mas é um que vem com constantes que o tornam fácil
-para converter entre classes. O comando retornará -1 se você passar um número de trabalho
-que não tem um número de trabalho eA equivalente.
+此函式會回傳指定職業所對應的 eA 職業編號。
+若未指定職業，則使用執行指令之角色目前的職業。
+eA 職業編號也是一套職業編號系統，並提供常數，方便在不同職業之間轉換。
+若傳入的職業編號沒有對應的 eA 職業編號，則回傳 -1。
 
 	.@eac = eaclass();
 	if ((.@eac&EAJ_BASEMASK) == EAJ_SWORDMAN)
-		mes "Seu trabalho base é Espadachim.";
+		mes "你的基礎職業是劍士。";
 	if (.@eac&EAJL_UPPER)
-		mes "Você é um trabalho de renascimento.";
+		mes "你是轉生職業。";
 	if ((.@eac&EAJ_UPPERMASK) == EAJ_SWORDMAN)
-		mes "Você deve ser um Espadachim, Espadachim Bebê ou Espadachim Alto.";
+		mes "你的職業應該是劍士、寶寶劍士或進階劍士。";
 
-Para mais informações sobre o eA Job System, consulte o arquivo docs/ea_job_system.txt.
+如需更多 eA 職業系統資訊，請參閱 docs/ea_job_system.txt。
 
 ---------------------------------------
 
-*roclass(<número do trabalho>{,<gênero>})
+*roclass(<職業編號>{,<性別>})
 
-Faz o oposto de eaclass. Ou seja, dado um número de trabalho eA, ele retorna o
-número de classe RO correspondente. Um gênero é necessário porque tanto Bardo quanto Dançarinos
-compartilham o mesmo número de trabalho eA (EAJ_BARDDANCER) e usam o jogador que o invoca
-gênero se nenhum for fornecido (se nenhum jogador estiver vinculado, masculino será usado por padrão).
-O comando retornará -1 se não houver uma classe válida para representar o especificado
-trabalho (por exemplo, se você tentar obter a versão bebê de uma aula de Taekwon).
+此函式的功能與 eaclass 相反。傳入 eA 職業編號後，會回傳對應的 RO 職業編號。
+由於詩人與舞孃共用相同的 eA 職業編號（EAJ_BARDDANCER），因此必須指定性別。
+若未提供性別，會使用執行指令之角色的性別；若沒有附加玩家，則預設為男性。
+若指定的職業沒有有效的 RO 職業可對應，便會回傳 -1
+（例如，嘗試取得跆拳系職業的寶寶版本）。
 
 	.@eac = eaclass();
-	//Verifique se a classe já foi renascida
+	// 檢查職業是否已經轉生
 	if (.@eac&EAJL_UPPER) {
-		mes "Você parece forte.";
+		mes "你看起來很強壯。";
 		close;
 	}
 	.@eac = roclass(.@eac|EAJL_UPPER);
-	//Verifique se a classe tem uma versão rebirth
+	// 檢查職業是否具有轉生版本
 	if (.@eac != -1) {
-		mes "Aposto que você mal pode esperar para se tornar um " + jobname(.@eac) + "!";
+		mes "我猜你一定很期待成為 " + jobname(.@eac) + "！";
 		close;
 	}
 
 ---------------------------------------
 
-*changebase <número de ID do trabalho>{,<ID da conta>};
+*changebase <職業 ID>{,<帳號 ID>};
 
-Este comando mudará a aparência de um personagem para a do trabalho especificado
-classe. Nada além da aparência mudará.
+此指令會將角色外觀變更為指定職業的外觀，不會變更其他任何資料。
 
-O comando será executado para o personagem que o invoca, a menos que um ID de conta seja fornecido.
+若未指定帳號 ID，則會對執行指令之角色生效。
 
-	changebase Job_Novice; // Altera o jogador para sprite Novato.
-	changebase Class; // Altera o jogador de volta para o sprite padrão.
-
----------------------------------------
-
-*classchange(<id da visualização>{,"<nome do NPC>","<sinalizador>"});
-
-Este comando é muito antigo e suas origens são envoltas em mistério.
-Ele enviará um pacote de 'alteração de ID de exibição' para todos na área imediata de
-o objeto NPC, que supostamente fará o NPC parecer um sprite diferente,
-um ID de sprite de NPC ou um ID de monstro. Este efeito não é armazenado em nenhum lugar e irá
-não persistir (o que é estranho, porque seria relativamente fácil fazer isso)
-e o mais importante, não funcionará de forma alguma, pois esse comando foi quebrado com
-a introdução de classes avançadas. O código é escrito com a suposição
-que os IDs de sprite mais baixos são os sprites de trabalho e qualquer coisa além deles é
-monstros e sprites NPC, mas desde que as classes avançadas chegaram, eles conseguiram
-Números de identificação na outra extremidade do conjunto de números onde os sprites dos monstros flutuam.
-
-Como resultado, atualmente é impossível chamar este comando com uma visualização válida
-id. Ele não fará nada se o ID da visualização for inferior a 4047. Fazendo com que ele
-executar irá, na verdade, travar o cliente.
-
-Poderia ser uma verdadeira jóia se pudesse realmente fazer o que deveria
-fazer, mas isso só acontecerá em uma revisão posterior do SVN.
-
-<Nome do NPC> vazio significa NPC anexado.
-
-Alvo para <flag>:
-- bc_area: O sprite é enviado aos jogadores nas proximidades da fonte (valor padrão).
-- bc_self: O sprite é enviado apenas para o jogador anexado.
+	changebase Job_Novice; // 將角色外觀變更為初心者。
+	changebase Class; // 將角色外觀恢復為預設外觀。
 
 ---------------------------------------
 
-*changesex({<id_char>});
+*classchange(<外觀 ID>{,"<NPC 名稱>","<旗標>"});
 
-Este comando mudará o gênero da conta do personagem anexado. Se for
-era macho, se tornará fêmea, se era fêmea, se tornará macho. O
-a mudança será escrita no servidor de personagens, o jogador receberá o
-mensagem: "Precisa de desconexão para executar solicitação de mudança de sexo..." e o jogador
-serão imediatamente chutados para a tela de login. Quando eles fizerem login novamente, eles
-ser do sexo oposto.
+這是一個非常古老的指令，其起源已難以考證。
+此指令會向 NPC 物件附近的所有玩家傳送「變更顯示 ID」封包，
+理論上可讓 NPC 顯示為其他精靈圖，例如不同的 NPC 精靈圖或怪物精靈圖。
+此效果不會儲存，也不會持續存在（這點相當奇怪，因為實作上並不困難）。
+更重要的是，由於進階職業系統加入後，此指令便已損壞，因此目前完全無法正常運作。
+原始程式碼假設較小的精靈圖 ID 都是職業精靈圖，其餘則是怪物及 NPC 精靈圖；
+但進階職業加入後，職業精靈圖的 ID 已移至怪物精靈圖所在編號範圍的另一端。
 
-Se houver algum personagem Dançarino/Cigano ou Bardo/Palhaço na conta,
-elas também terão suas habilidades redefinidas em 'changesex'.
+因此，目前無法使用有效的外觀 ID 呼叫此指令。
+外觀 ID 小於 4047 時，指令不會產生任何效果；若嘗試執行，
+反而可能導致客戶端當機。
+
+如果此指令能真正實現原本設計的功能，會是非常實用的功能，
+但目前只能期待未來的 SVN 修訂版修復。
+
+< NPC 名稱 > 留空時，代表目前附加的 NPC。
+
+<旗標> 的目標範圍：
+- bc_area：將精靈圖變更通知傳送給來源附近的玩家（預設值）。
+- bc_self：只將精靈圖變更通知傳送給目前附加的玩家。
 
 ---------------------------------------
 
-*changecharsex({<id_char>});
+*changesex({<角色 ID>});
 
-Este comando mudará o gênero do personagem anexado. Se for
-era macho, se tornará fêmea, se era fêmea, se tornará macho. O
-a mudança será escrita no servidor de personagens, o jogador receberá o
-mensagem: "Precisa de desconexão para executar solicitação de mudança de sexo..." e o jogador
-serão imediatamente chutados para a tela de login. Quando eles fizerem login novamente, eles
-ser do sexo oposto.
+此指令會變更目前附加角色所屬帳號的性別。
+若原本為男性，便會變更為女性；若原本為女性，便會變更為男性。
+變更資料會寫入角色伺服器，玩家會收到訊息：
+"需要先登出，才能執行性別變更要求……"
+接著玩家會立即被踢回登入畫面。再次登入後，性別便會變更。
 
-Se o personagem que está sendo alterado for do tipo Dançarino/Cigano ou Bardo/Palhaço,
-o personagem também terá suas habilidades reiniciadas em 'changecharsex'.
+若該帳號中有舞孃／冷豔舞姬或詩人／搞笑藝人角色，
+執行 'changesex' 時，這些角色的技能也會一併重置。
+
+---------------------------------------
+
+*changecharsex({<角色 ID>});
+
+此指令會變更目前附加角色本身的性別。
+若原本為男性，便會變更為女性；若原本為女性，便會變更為男性。
+變更資料會寫入角色伺服器，玩家會收到訊息：
+"需要先登出，才能執行性別變更要求……"
+接著玩家會立即被踢回登入畫面。再次登入後，性別便會變更。
+
+若被變更的角色屬於舞孃／冷豔舞姬或詩人／搞笑藝人職業，
+該角色的技能也會在執行 'changecharsex' 時一併重置。
 
 ---------------------------------------
 
