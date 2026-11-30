@@ -1,47 +1,39 @@
-//===== Documentação brHades=================================
-//= Comandos de script brHades
-//===== Por:====================================================
-//= Equipe de desenvolvimento brHades
-//===== Última atualização:==========================================
+//===== HadePanda 文件 =======================================
+//= 腳本指令參考手冊
+//===== 作者： ===============================================
+//= HadePanda 開發團隊
+//===== 最後更新： ===========================================
 //= 20220308
-//===== Descrição:=========================================
-//= Um manual de referência para a linguagem de script brHades.
-//= Os comandos são classificados de acordo com sua funcionalidade.
-//============================================== ===========
+//===== 說明： ===============================================
+//= HadePanda 腳本語言參考手冊。
+//= 指令依功能分類。
+//============================================================
 
-Este documento é um manual de referência para todos os comandos e funções de script
-disponível em brHades. Não é um tutorial simples. Quando as pessoas dizem para você
-"Leia a porra do manual", é o que eles querem dizer.
+本文件是 HadePanda 所有腳本指令與函式的參考手冊，並非入門教學。
+當有人請您「先閱讀手冊」時，指的就是這份文件。
 
-Este não é um lugar para lhe ensinar programação básica. Este documento não vai lhe ensinar
-você programação básica por si só. É mais uma referência para aqueles que têm em
-pelo menos uma vaga ideia do que querem fazer e querem saber quais ferramentas têm
-disponível para fazê-lo. Tentamos mantê-lo o mais simples possível, mas se você
-não entendo, obter um livro claro sobre programação em geral ajudará
-melhor do que ficar gritando por ajuda no fórum.
+本文件不負責教授基礎程式設計。它主要提供給已大致了解需求的使用者，
+協助查詢可使用哪些工具來完成目標。我們會盡量讓說明清楚易讀；
+若仍不理解，建議先閱讀一般程式設計教材，再進一步查閱本手冊。
 
-Um pouco de aprendizado nunca fez a cabeça de ninguém explodir.
+持續學習有助於解決問題，也能讓您更熟悉腳本系統。
 
-//PS: em processo de tradução, consulte também a versão en
+文件結構
+--------
 
-Estrutura
----------
+腳本指令不依特定順序排列，而是依照相關功能分組。
 
-Os comandos de script são listados sem nenhuma ordem específica, mas são agrupados por
-função relativa.
+每個項目包含：
+- 指令名稱及參數（若有）。
+- 功能說明。
+- 可行時提供簡短範例。範例可能不完整，主要用來說明實際使用方式。
 
-*Nome do comando e parâmetros (se houver).
+若要搜尋特定指令，請使用 Ctrl+F（或閱讀器提供的搜尋功能），
+輸入星號（*）及指令名稱，即可定位該指令的說明。
 
-Texto descritivo
+若發現文件有遺漏或錯誤，請回報專案維護者。
 
-	Um pequeno exemplo, se possível. Geralmente estará incompleto, está lá apenas para
-	dar uma ideia de como funciona na prática.
 
-Para encontrar um comando específico, use Ctrl+F (ou qualquer tecla que chame uma pesquisa)
-função em qualquer coisa que você esteja lendo isso) coloque um asterisco (*) seguido do comando
-nome, e ele deverá encontrar a descrição do comando para você.
-
-Se você perceber que algo está faltando, por favor nos avise!
 
 Sintaxe
 ------
