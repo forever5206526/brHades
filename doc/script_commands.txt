@@ -9548,116 +9548,114 @@ OnInit:
 
 *setquest <ID>{,<id_char>};
 
-Coloque a missão <ID> no registro de missões do usuário, cujo estado é "ativo".
+將 <ID> 任務加入使用者的任務紀錄，狀態設為 "active"。
 
-Se *questinfo for definido e o mesmo ID for especificado aqui, o ícone será limpo quando a missão for definida.
+若已設定 *questinfo，且此處指定相同的任務 ID，則設定任務時會清除該圖示。
 
 ---------------------------------------
 
-*completarquest <ID>{,<id_char>};
+*completequest <ID>{,<id_char>};
 
-Altere o estado da missão <ID> fornecida para "concluída" e remova-a do registro de missões do usuário.
+將指定 <ID> 任務的狀態變更為 "completed"，並從使用者的任務紀錄中移除。
 
 ---------------------------------------
 
 *erasequest <ID>{,<id_char>};
 
-Remove a missão do <ID> fornecido do registro de missões do usuário.
+從使用者的任務紀錄中移除指定的 <ID> 任務。
 
 ---------------------------------------
 
 *changequest <ID>,<ID2>{,<id_char>};
 
-Remove a missão do <ID> fornecido do registro de missões do usuário.
+從使用者的任務紀錄中移除指定的 <ID> 任務。
 Adicione a missão <ID2> ao registro de missões e o estado será "ativo".
 
 ---------------------------------------
 
-*checkquest(<ID>{,HORA DE BRINCAR|CAÇA{,<char_id>}})
+*checkquest(<ID>{,PLAYTIME|HUNTING{,<char_id>}})
 
-Se nenhum argumento adicional for fornecido, retorne o estado da missão:
-	-1 = Missão não iniciada (não está no registro de missões)
-	0 = A missão foi dada, mas o estado é "inativo"
-	1 = A missão foi dada e o estado é "ativo"
-	2 = Missão concluída
+若未提供其他參數，則回傳任務狀態：
+	-1 = 任務尚未開始（不在任務紀錄中）。
+	0 = 任務已接取，但狀態為 "inactive"。
+	1 = 任務已接取，且狀態為 "active"。
+	2 = 任務已完成。
 
-Se o parâmetro "PLAYTIME" for fornecido:
-	-1 = Missão não iniciada (não está no registro de missões)
-	0 = o limite de tempo ainda não foi atingido
-	1 = o limite de tempo não foi atingido, mas a missão está marcada como concluída
-	2 = o limite de tempo foi atingido
+若提供 "PLAYTIME" 參數：
+	-1 = 任務尚未開始（不在任務紀錄中）。
+	0 = 尚未達到時間限制。
+	1 = 尚未達到時間限制，但任務已標記為完成。
+	2 = 已達到時間限制。
 
-Se o parâmetro "HUNTING" for fornecido:
-	-1 = Missão não iniciada (não está no registro de missões)
-	0 = você não matou todos os monstros alvo e o limite de tempo não foi atingido.
-	1 = você não matou todos os monstros alvo, mas o limite de tempo foi atingido.
-	2 = você matou todos os monstros alvo
+若提供 "HUNTING" 參數：
+	-1 = 任務尚未開始（不在任務紀錄中）。
+	0 = 尚未擊殺所有目標怪物，且尚未達到時間限制。
+	1 = 尚未擊殺所有目標怪物，但已達到時間限制。
+	2 = 已擊殺所有目標怪物。
 
 ---------------------------------------
 
 *isbegin_quest(<ID>{,<id_char>})
 
-Retorna o estado da missão:
-	0 = Missão não iniciada (não está no registro de missão)
-	1 = A missão foi dada (o estado é "inativo" ou "ativo")
-	2 = Missão concluída
+回傳任務狀態：
+	0 = 任務尚未開始（不在任務紀錄中）。
+	1 = 任務已接取（狀態為 "inactive" 或 "active"）。
+	2 = 任務已完成。
 
 ---------------------------------------
 
 *showevent <ícone>{,<cor da marca>{,<id_do_caractere>}}
 
-Mostre uma emoção em cima de um NPC e, opcionalmente,
-uma marca colorida no minimapa como "viewpoint" ou "viewpointmap".
-Isso é usado para indicar que um NPC tem uma missão ou um evento para
-um certo jogador.
+在 NPC 上方顯示表情，也可以選擇在小地圖上顯示彩色標記，類似 "viewpoint" 或 "viewpointmap"。
+此功能用來表示 NPC 有任務或活動要提供給特定玩家。
 
-Ícones disponíveis:
+可用圖示：
 
-Remover Ícone: QTYPE_NONE
-! Ícone da missão: QTYPE_QUEST
-? Ícone da missão: QTYPE_QUEST2
-! Ícone de trabalho: QTYPE_JOB
-? Ícone de trabalho: QTYPE_JOB2
-! Ícone do evento: QTYPE_EVENT
-? Ícone do evento: QTYPE_EVENT2
-Warg: QTYPE_WARG
-Warg Face: QTYPE_WARG2 (Somente para packetver >= 20120410)
+移除圖示：QTYPE_NONE
+! 任務圖示：QTYPE_QUEST
+? 任務圖示：QTYPE_QUEST2
+! 職業圖示：QTYPE_JOB
+? 職業圖示：QTYPE_JOB2
+! 活動圖示：QTYPE_EVENT
+? 活動圖示：QTYPE_EVENT2
+Warg：QTYPE_WARG
+Warg Face：QTYPE_WARG2（僅適用於 packetver >= 20120410）
 
-Cor da marca:
-QMARK_NONE - Nenhum marcador (padrão)
-QMARK_YELLOW - Marcador Amarelo
-QMARK_GREEN - Marcador verde
-QMARK_PURPLE - Marcador roxo
+標記顏色：
+QMARK_NONE - 無標記（預設值）。
+QMARK_YELLOW - 黃色標記。
+QMARK_GREEN - 綠色標記。
+QMARK_PURPLE - 紫色標記。
 
 ---------------------------------------
 
 *open_quest_ui {<ID da missão>,{<ID do caractere>}};
 
-Abre a interface de missão para o jogador vinculado ou para o ID de personagem fornecido.
-Use 0 como ID da missão para abrir a UI da missão principal. Se o ID da missão não for 0, a UI da missão será aberta para a missão fornecida. Se os dados da missão não forem preenchidos no LUB do cliente, uma mensagem será exibida dizendo que a missão não existe.
+為目前附加的玩家或指定角色 ID 開啟任務介面。
+若任務 ID 設為 0，就會開啟主要任務介面；若任務 ID 不為 0，則會開啟指定任務的介面。
+若客戶端 LUB 中沒有填入該任務資料，就會顯示任務不存在的訊息。
 
-Este comando requer a versão do pacote 2015-12-02 ou mais recente.
+此指令需要 2015-12-02 或更新版本的封包。
 
 ---------------------------------------
 
 ============================
-|9.- Comandos do campo de batalha.|
+|9. 戰場指令|
 ============================
 ---------------------------------------
 
 *waitingroom2bg_single(<grupo de batalha>,{"<nome do mapa>",<x>,<y>{,"<nome do npc>"}});
 
-Adiciona o primeiro jogador em espera da sala de bate-papo do NPC fornecido a um grupo de campo de batalha existente.
-O jogador também será teletransportado para o ponto de spawn padrão do grupo de batalha ou para as coordenadas especificadas
-<x> e <y> no <mapa> fornecido.
-Observação: o mapa precisa do mapflag MF_BATTLEGROUND, caso contrário o jogador será removido do time do Campo de Batalha.
+將指定 NPC 聊天室中第一位等待的玩家加入現有戰場隊伍。
+玩家也會被傳送至該戰場隊伍的預設重生點，或指定 <地圖> 的 <x>、<y> 座標。
+注意：地圖必須設定 MF_BATTLEGROUND mapflag，否則玩家會被移出戰場隊伍。
 
 ---------------------------------------
 
 *waitingroom2bg("<nome do mapa>",<x>,<y>,{"<Evento ao sair>","<Evento ao morrer>"{,"<Nome do NPC>"}});
 
-<nome do mapa>,<x>,<y> referem-se a onde fica a base de "respawn", onde o grupo de jogadores irá reaparecer quando morrer.
-<On Quit Event> refere-se a um rótulo de NPC que é anexado ao personagem e é executado quando ele faz login novamente. (Opcional)
+<地圖名稱>、<x>、<y> 用來指定重生基地位置；玩家死亡時，隊伍成員會在此處重生。
+<On Quit Event> 是附加至角色的 NPC 事件標籤，並會在玩家重新登入時執行（選用）。
 <On Death Event> refere-se a um rótulo de NPC que é anexado ao personagem e é executado quando ele morre. (Opcional)
 
 Se "-" for fornecido para <nome do mapa>, o jogador não reaparecerá automaticamente após o atraso de 1 segundo.
@@ -9680,8 +9678,8 @@ Exemplo:
 
 Cria uma instância do grupo de batalha do campo de batalha que pode ser usada com outros comandos do campo de batalha.
 
-<nome do mapa>,<x>,<y> referem-se a onde fica a base de "respawn", onde o grupo de jogadores irá reaparecer quando morrer.
-<On Quit Event> refere-se a um rótulo de NPC que é anexado ao personagem e é executado quando ele faz login novamente. (Opcional)
+<地圖名稱>、<x>、<y> 用來指定重生基地位置；玩家死亡時，隊伍成員會在此處重生。
+<On Quit Event> 是附加至角色的 NPC 事件標籤，並會在玩家重新登入時執行（選用）。
 <On Death Event> refere-se a um rótulo de NPC que é anexado ao personagem e é executado quando ele morre. (Opcional)
 
 Se "-" for fornecido para <nome do mapa>, o jogador não reaparecerá automaticamente após o atraso de 1 segundo.
