@@ -918,7 +918,7 @@ bool pc_addfame(map_session_data &sd, int32 count)
 		case MAPID_ALCHEMIST:	ranktype = RANK_ALCHEMIST; break;
 		case MAPID_TAEKWON:		ranktype = RANK_TAEKWON; break;
 		default:
-			ShowWarning( "pc_addfame: Trying to add fame to class '%s'(%d).\n", job_name(sd.status.class_), sd.status.class_ );
+			ShowWarning( "pc_addfame：嘗試為職業 %s（職業 ID：%d）增加名聲值。\n", job_name(sd.status.class_), sd.status.class_ );
 			return false;
 	}
 
@@ -3028,7 +3028,7 @@ static void pc_bonus_autospell(std::vector<s_autospell> &spell, uint16 id, uint1
 static void pc_bonus_autospell_onskill(std::vector<s_autospell> &spell, uint16 src_skill, uint16 id, uint16 lv, short rate, t_itemid card_id, uint8 flag)
 {
 	if (spell.size() == MAX_PC_BONUS) {
-		ShowWarning("pc_bonus_autospell_onskill: Reached max (%d) number of autospells per character!\n", MAX_PC_BONUS);
+		ShowWarning("pc_bonus_autospell_onskill：角色可設定的技能觸發自動念咒效果已達上限（%d）！\n", MAX_PC_BONUS);
 		return;
 	}
 
@@ -3059,7 +3059,7 @@ static void pc_bonus_autospell_onskill(std::vector<s_autospell> &spell, uint16 s
 static void pc_bonus_addeff(std::vector<s_addeffect> &effect, enum sc_type sc, int32 rate, short arrow_rate, unsigned char flag, uint32 duration)
 {
 	if (effect.size() == MAX_PC_BONUS) {
-		ShowWarning("pc_bonus_addeff: Reached max (%d) number of add effects per character!\n", MAX_PC_BONUS);
+		ShowWarning("pc_bonus_addeff：角色可設定的附加狀態效果已達上限（%d）！\n", MAX_PC_BONUS);
 		return;
 	}
 
@@ -3105,7 +3105,7 @@ static void pc_bonus_addeff(std::vector<s_addeffect> &effect, enum sc_type sc, i
 static void pc_bonus_addeff_onskill(std::vector<s_addeffectonskill> &effect, enum sc_type sc, int32 rate, short skill_id, unsigned char target, uint32 duration)
 {
 	if (effect.size() == MAX_PC_BONUS) {
-		ShowWarning("pc_bonus_addeff_onskill: Reached max (%d) number of add effects per character!\n", MAX_PC_BONUS);
+		ShowWarning("pc_bonus_addeff_onskill：角色可設定的技能觸發附加狀態效果已達上限（%d）！\n", MAX_PC_BONUS);
 		return;
 	}
 
@@ -3156,7 +3156,7 @@ static void pc_bonus_item_drop(std::vector<s_add_drop> &drop, t_itemid nameid, u
 	}
 
 	if (drop.size() == MAX_PC_BONUS) {
-		ShowWarning("pc_bonus_item_drop: Reached max (%d) number of added drops per character! (nameid: %u group: %d class_: %d race: %d rate: %d)\n", MAX_PC_BONUS, nameid, group, class_, race, rate);
+		ShowWarning("pc_bonus_item_drop：角色可設定的額外掉落項目已達上限（%d；物品 ID：%u，群組 ID：%d，職業：%d，種族：%d，機率：%d）。\n", MAX_PC_BONUS, nameid, group, class_, race, rate);
 		return;
 	}
 
@@ -3233,7 +3233,7 @@ bool pc_addautobonus(std::vector<std::shared_ptr<s_autobonus>> &bonus, const cha
 	}
 
 	if (bonus.size() == MAX_PC_BONUS) {
-		ShowWarning("pc_addautobonus: Reached max (%d) number of autobonus per character!\n", MAX_PC_BONUS);
+		ShowWarning("pc_addautobonus：角色可設定的自動效果已達上限（%d）！\n", MAX_PC_BONUS);
 		return false;
 	}
 
@@ -3253,7 +3253,7 @@ bool pc_addautobonus(std::vector<std::shared_ptr<s_autobonus>> &bonus, const cha
 	std::shared_ptr<s_autobonus> entry = std::make_shared<s_autobonus>();
 
 	if (rate < -10000 || rate > 10000)
-		ShowWarning("pc_addautobonus: Item bonus rate %d exceeds -10000~10000 range, capping.\n", rate);
+		ShowWarning("pc_addautobonus：物品效果機率 %d 超出 -10000～10000 範圍，已限制在允許範圍內。\n", rate);
 
 	entry->rate = cap_value(rate, -10000, 10000);
 	entry->duration = dur;
@@ -3368,7 +3368,7 @@ static void pc_bonus_addele(map_session_data* sd, unsigned char ele, short rate,
 	struct weapon_data *wd = (sd->state.lr_flag != LR_FLAG_NONE ? &sd->left_weapon : &sd->right_weapon);
 
 	if (wd->addele2.size() == MAX_PC_BONUS) {
-		ShowWarning("pc_bonus_addele: Reached max (%d) number of add element damage bonuses per character!\n", MAX_PC_BONUS);
+		ShowWarning("pc_bonus_addele：角色可設定的屬性傷害增加效果已達上限（%d）！\n", MAX_PC_BONUS);
 		return;
 	}
 
@@ -3411,7 +3411,7 @@ static void pc_bonus_subele(map_session_data* sd, unsigned char ele, short rate,
 	nullpo_retv(sd);
 
 	if (sd->subele2.size() == MAX_PC_BONUS) {
-		ShowWarning("pc_bonus_subele: Reached max (%d) number of resist element damage bonuses per character!\n", MAX_PC_BONUS);
+		ShowWarning("pc_bonus_subele：角色可設定的屬性傷害抗性效果已達上限（%d）！\n", MAX_PC_BONUS);
 		return;
 	}
 
@@ -3452,7 +3452,7 @@ static void pc_bonus_subele(map_session_data* sd, unsigned char ele, short rate,
 static void pc_bonus_subrace(map_session_data* sd, unsigned char race, short rate, short flag)
 {
 	if (sd->subrace3.size() == MAX_PC_BONUS) {
-		ShowWarning("pc_bonus_subrace: Reached max (%d) number of resist race damage bonuses per character!\n", MAX_PC_BONUS);
+		ShowWarning("pc_bonus_subrace：角色可設定的種族傷害抗性效果已達上限（%d）！\n", MAX_PC_BONUS);
 		return;
 	}
 
@@ -3518,7 +3518,7 @@ static void pc_bonus_itembonus(std::vector<s_item_bonus> &bonus, uint16 id, int3
  */
 static void pc_bonus_addvanish(std::vector<s_vanish_bonus> &bonus, int16 rate, int16 per, int32 flag) {
 	if (bonus.size() == MAX_PC_BONUS) {
-		ShowWarning("pc_bonus_addvanish: Reached max (%d) number of vanish damage bonuses per character!\n", MAX_PC_BONUS);
+		ShowWarning("pc_bonus_addvanish：角色可設定的傷害吸收效果已達上限（%d）！\n", MAX_PC_BONUS);
 		return;
 	}
 
@@ -4295,13 +4295,13 @@ void pc_bonus(map_session_data *sd,int32 type,int32 val)
 			break;
 		default:
 			if (current_equip_combo_pos > 0) {
-				ShowWarning("pc_bonus: unknown bonus type %d %d in a combo with item #%u\n", type, val, sd->inventory_data[pc_checkequip( sd, current_equip_combo_pos )]->nameid);
+				ShowWarning("pc_bonus：物品組合中的效果類型（%d，%d）未知，物品 ID：%u。\n", type, val, sd->inventory_data[pc_checkequip( sd, current_equip_combo_pos )]->nameid);
 			}
 			else if (current_equip_card_id > 0 || current_equip_item_index > 0) {
-				ShowWarning("pc_bonus: unknown bonus type %d %d in item #%u\n", type, val, current_equip_card_id ? current_equip_card_id : sd->inventory_data[current_equip_item_index]->nameid);
+				ShowWarning("pc_bonus：物品中的效果類型（%d，%d）未知，物品 ID：%u。\n", type, val, current_equip_card_id ? current_equip_card_id : sd->inventory_data[current_equip_item_index]->nameid);
 			}
 			else {
-				ShowWarning("pc_bonus: unknown bonus type %d %d in unknown usage. Report this!\n", type, val);
+				ShowWarning("pc_bonus：未知使用情境中的效果類型（%d，%d），請回報此問題！\n", type, val);
 			}
 			break;
 	}
