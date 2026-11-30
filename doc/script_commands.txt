@@ -7104,7 +7104,7 @@ Exemplo 1:
 
 "OnBuyItem" 標籤會設定以下陣列：
 	@bought_nameid - 購買物品的 ID
-	@bought_quantity - 購買數量
+	@bought_成員數量 - 購買數量
 
 "OnSellItem" 標籤會設定以下陣列：
 	@sold_nameid - 販售物品的 ID
@@ -9140,7 +9140,7 @@ OnBarricadeBreak:
 
 *getfreecell "<地圖名稱>",<結果 X>,<結果 Y>{,<x>,<y>,<範圍 X>,<範圍 Y>,<旗標>};
 
-在指定地圖中尋找空格，並將找到的格子座標存入 <rX> 與 <rY>。
+在指定地圖中尋找空格，並將找到的格子座標存入 <結果 X> 與 <結果 Y>。
 若同時提供 <x>、<y>、<範圍 X> 及 <範圍 Y>，就會在指定地圖的特定範圍內搜尋。
 <旗標> 是位元遮罩，可使用以下數值：
 - 1 = 在整張地圖或 <x>、<y> 指定的範圍內隨機尋找空格（預設值）。
@@ -9162,25 +9162,25 @@ OnBarricadeBreak:
 
 ---------------------------------------
 
-*checkwall "<nome>";
+*checkwall "<牆壁名稱>";
 
 若指定名稱的牆壁存在，則回傳 true；否則回傳 false。
 
 ---------------------------------------
 
-*readbook <id do livro>,<página>;
+*readbook <書籍物品 ID>,<頁碼>;
 
 此指令會開啟指定書籍物品的指定頁面。
 
 ---------------------------------------
 
-*open_roulette({<char_id>})
+*open_roulette({<角色 ID>})
 
 為目前附加的角色或指定角色 ID 開啟輪盤介面。
 
 ---------------------------------------
 
-*naviregisterwarp("<Nome do Link>", "<dest_map>", <dest_x>, <dest_y>)
+*naviregisterwarp("<連結名稱>","<目的地地圖>",<目的地 X>,<目的地 Y>)
 
 只有在使用 map-server-generator 時才有用途。
 將此 NPC 額外的傳送點註冊至產生的客戶端檔案，目的地為指定地圖及 x、y 座標。
@@ -9199,9 +9199,9 @@ OnBarricadeBreak:
 ========================
 ---------------------------------------
 
-*instance_create("<nome da instância>"{,<modo da instância>{,<id do proprietário>}});
+*instance_create("<副本名稱>"{,<副本模式>{,<擁有者 ID>}});
 
-依照 <mode> 為 <owner ID> 建立副本。副本名稱及其他副本資料會從
+依照 <副本模式> 為 <擁有者 ID> 建立副本。副本名稱及其他副本資料會從
 'db/(pre-)re/instance_db.yml' 讀取。建立成功後，此指令會產生唯一的副本 ID，
 複製清單中的所有地圖與 NPC、設定副本存續時間，並觸發副本內所有 NPC 的
 "OnInstanceInit" 標籤。
@@ -9221,15 +9221,15 @@ IM_CLAN：綁定氏族。
 
 ---------------------------------------
 
-*instance_destroy {<id da instância>};
+*instance_destroy {<副本 ID>};
 
-摧毀指定 <instance id> 的副本。若未指定 ID，則會使用目前腳本所附加的副本。
+摧毀指定 <副本 ID> 的副本。若未指定 ID，則會使用目前腳本所附加的副本。
 若此操作失敗，腳本就會停止執行。
 此指令也會觸發副本內所有 NPC 的 "OnInstanceDestroy" 標籤。
 
 ---------------------------------------
 
-*instance_enter("<nome da instância>",{<x>,<y>,<char_id>,<id da instância>});
+*instance_enter("<副本名稱>"{,<x>,<y>,<角色 ID>,<副本 ID>});
 
 將目前附加的玩家傳送至指定的 <instance id>。
 若未指定 ID，則會使用呼叫玩家所附加的 IM_PARTY 副本。
@@ -9245,26 +9245,26 @@ IE_OTHER：其他錯誤（副本名稱無效，或副本與角色／隊伍／公
 
 ---------------------------------------
 
-*instance_npcname("<nome do npc>"{,<id da instância>})
+*instance_npcname("<NPC 名稱>"{,<副本 ID>})
 
 回傳副本腳本的唯一名稱。若未指定 ID，則會使用目前腳本所附加的副本。
 若操作失敗，腳本就會停止執行。
 
 ---------------------------------------
 
-*instance_mapname("<nome do mapa>"{,<id da instância>})
+*instance_mapname("<地圖名稱>"{,<副本 ID>})
 
 回傳副本地圖的唯一名稱。若未指定副本 ID，則會使用目前腳本所附加的副本。
 若操作失敗，則回傳空字串。
 
 ---------------------------------------
 
-*instance_id({<modo de instância>})
+*instance_id({<副本模式>})
 
 回傳指定模式的唯一副本 ID。
 
 預設情況下（未提供參數），此指令會回傳目前附加 NPC 的副本 ID。
-若有提供 <instance mode>，則會回傳目前附加玩家的副本 ID。
+若有提供 <副本模式>，則會回傳目前附加玩家的副本 ID。
 若操作失敗，函式會回傳 0。
 
 請注意：若要取得附加玩家的副本 ID，必須提供 <instance mode> 參數！
@@ -9284,21 +9284,21 @@ IM_CLAN：綁定角色所屬氏族。
 
 ---------------------------------------
 
-*instance_warpall "<nome do mapa>",<x>,<y>{,<id da instância>,{<flag>}};
+*instance_warpall "<地圖名稱>",<x>,<y>{,<副本 ID>{,<旗標>}};
 
 將 <instance id> 中的所有玩家傳送至 <地圖名稱> 的指定座標。
 若未指定 ID，則會使用呼叫玩家所附加的 IM_PARTY 副本。
 若操作失敗，腳本就會停止執行。
 
-<flag> 位元遮罩可用來加入限制條件。
+<旗標> 位元遮罩可用來加入限制條件。
 
-<flag> 可用的位元遮罩值：
+<旗標> 可用的位元遮罩值：
 IWA_NONE 不限制（預設值）。
 IWA_NOTDEAD 是否傳送死亡玩家。
 
 ---------------------------------------
 
-*instance_announce <id da instância>,"<texto>",<bandeira>{,<cor da fonte>{,<tipo da fonte>{,<tamanho da fonte>{,<alinhamento da fonte>{,<fonteY>}}}}};
+*instance_announce <副本 ID>,"<訊息>",<旗標>{,<字體顏色>{,<字體樣式>{,<字體大小>{,<文字對齊>{,<字體 Y 座標>}}}}};
 
 向目前位於副本地圖中的 <instance id> 內所有玩家廣播訊息。
 若 <instance id> 指定為 0，則會使用目前腳本所附加的副本。
@@ -9307,14 +9307,14 @@ IWA_NOTDEAD 是否傳送死亡玩家。
 
 ---------------------------------------
 
-*instance_check_party(<id da parte>{,<quantidade>{,<min>{,<máx>}}})
+*instance_check_party(<隊伍 ID>{,<成員數量>{,<最低等級>{,<最高等級>}}})
 
 此函式會檢查隊伍是否符合指定條件；全部條件皆符合時回傳 1，否則回傳 0。
 只會檢查在線角色。若隊伍 ID 不存在，則回傳 0。
 
 quantity - 隊伍在線成員數量（預設為 1）。
-min - 隊伍所有角色的最低等級（預設為 1）。
-max - 隊伍所有角色的最高等級（預設為設定檔中的最高等級）。
+最低等級 - 隊伍所有角色的最低等級（預設為 1）。
+最高等級 - 隊伍所有角色的最高等級（預設為設定檔中的最高等級）。
 
 範例：
 
