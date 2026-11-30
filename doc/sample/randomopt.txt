@@ -1,10 +1,10 @@
-//===== rAthena Script =======================================
-//= Sample Random Option Script
-//===== Description: =========================================
-//= Enchant a weapon with a random element option 
-//= to a weapon with no random option.
-//===== Changelogs: ==========================================
-//= 1.0 First version. [Secretdataz]
+//===== rAthena 腳本範例 =======================================
+//= 範例：隨機選項腳本
+//===== 說明： =========================================
+//= 為尚未附加隨機選項的武器
+//= 隨機附加一種屬性選項。
+//===== 變更紀錄： ==========================================
+//= 1.0 初版。[Secretdataz]
 //============================================================
 
 prontera,162,195,4	script	Elemental Master	1_M_WIZARD,{
@@ -13,7 +13,7 @@ prontera,162,195,4	script	Elemental Master	1_M_WIZARD,{
 	mes "I could enchant your weapon with an element.";
 	mes "Are you interested?";
 	next;
-	if(select("Yes, I'm interested in that.") == 1){
+	if(select("是的，我有興趣。") == 1){
 		.@id = getequipid(EQI_HAND_R);
 		for(.@i = 0; .@i < .sz; ++.@i){
 			if(.@id == .alloweditems[.@i])
@@ -21,25 +21,25 @@ prontera,162,195,4	script	Elemental Master	1_M_WIZARD,{
 		}
 		mes "[Elemental Master]";
 		if(.@id == -1) {
-			mes "You are not holding anything in your hand.";
+			mes "您目前沒有手持任何道具。";
 			close;
 		} else if(!.@allowed){
-			mes "Your item can't be enchanted.";
+			mes "您的道具無法附魔。";
 			close;
 		} else if(getequiprandomoption(EQI_HAND_R,0,ROA_ID)){
-			mes "Your weapon has already been enchanted.";
+			mes "您的武器已經附魔。";
 			close;
 		}
 		mes "Do you want to enchant your " + getitemname(.@id) + " with a random element?";
 		next;
-		if(select("Yes, proceed.") == 1){
+		if(select("是的，繼續。") == 1){
 			mes "[Elemental Master]";
 			mes "*mumble mumble*";
 			progressbar "#00FF00",2;
 			next;
 			setrandomoption(EQI_HAND_R,0,RDMOPT_WEAPON_ATTR_NOTHING + rand(10),0,0);
 			mes "[Elemental Master]";
-			mes "Here's your weapon";
+			mes "這是您的武器";
 			close;
 		}
 		close;
