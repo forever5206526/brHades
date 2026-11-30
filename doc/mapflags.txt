@@ -348,7 +348,7 @@
 	BL_PC = 玩家
 	BL_MOB = 怪物
 	BL_PET = 寵物
-	BL_HOM = 突變蜂兵
+	BL_HOM = 生命體
 	BL_MER = 傭兵
 	BL_ELEM = 元素精靈
  - 傷害：百分比調整倍率（範圍為 -100 至 100000）。
