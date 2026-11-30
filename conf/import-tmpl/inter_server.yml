@@ -35,6 +35,6 @@ Header:
 
 #Body:
 #   - ID: 1
-#     Name: "VIP Storage"
+#     Name: "VIP 儲存空間"
 #     Table: vip_storage
 #     Max: 300
