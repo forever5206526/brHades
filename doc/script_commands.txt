@@ -10527,134 +10527,123 @@ Param - 隨機選項參數。
 
 *clan_join(<id do clã>{,<id do caractere>});
 
-O jogador anexado se junta ao clã com o <clan id>. Em uma junção bem-sucedida,
-true é retornado, caso contrário false se a junção falhou.
-Se <char id> for especificado, o jogador especificado será usado em vez do anexado.
+將目前附加的玩家加入指定 <clan id> 的氏族。成功時回傳 true，失敗時回傳 false。
+若有指定 <char id>，則會使用該角色，而非目前附加的玩家。
 
 ---------------------------------------
 
 *clan_leave({<id do caractere>});
 
-O jogador anexado deixará seu clã. Em uma saída bem-sucedida, true é retornado,
-caso contrário, será falso se a licença falhou.
-Se <char id> for especificado, o jogador especificado será usado em vez do anexado.
+讓目前附加的玩家離開其氏族。成功時回傳 true，失敗時回傳 false。
+若有指定 <char id>，則會使用該角色，而非目前附加的玩家。
 
 ---------------------------------------
 
 *itemlink(<item_id>{,<refinar>{,<cartão0>{,<cartão1>{,<cartão2>{,<cartão3>,{<enchantgrade>{,<RandomIDArray>,<RandomValueArray>,<RandomParamArray>}}}}}}});
 
-Gera uma string de link de item para um item que pode ser usado para npctalk, mensagem,
-dispbottom e comandos de transmissão. O resultado é um nome de item clicável apenas
-como SHIFT+Clique na janela de inventário/carrinho/equipamento de um jogador. Este comando pode ser
-usado comigo, mas o nome do item não será clicável. Você deve usar o comando script
-"mesitemlink" para exibir links de itens em diálogos do mes, se o cliente os suportar.
+產生物品連結字串，可用於 npctalk、message、dispbottom 及廣播指令。
+產生的物品名稱可點擊，其效果類似玩家在道具欄／手推車／裝備視窗中按住 SHIFT 並點擊物品。
+此指令也可以用於 mes，但物品名稱不會變成可點擊連結。
+若客戶端支援，請使用 "mesitemlink" 腳本指令在 mes 對話中顯示可點擊的物品連結。
 
 
 範例：
 
-	npctalk "Faca [3] : "+itemlink(1201)+"";
-	npctalk "+16 Faca [3] : "+itemlink(1201,16)+"";
-	npctalk "+13 BXB Bapho+VR+EA2+EA1 : "+itemlink(18110,13,4147,4407,4833,4832)+"";
+	npctalk "Knife [3]：" + itemlink(1201);
+	npctalk "+16 Knife [3]：" + itemlink(1201,16);
+	npctalk "+13 BXB Bapho+VR+EA2+EA1：" + itemlink(18110,13,4147,4407,4833,4832);
 	setarray .@opt_ids[0],RDMOPT_VAR_ATKPERCENT,RDMOPT_VAR_ATKPERCENT,RDMOPT_VAR_ATTMPOWER,0,0;
 	setarray .@opt_values[0],3,5,20,0,0;
 	setarray .@opt_params[0],0,0,0,0,0;
-	npctalk "+13 BXB Bapho+VR+EA2+EA1 + 3 Opções: "+itemlink(18110,13,4147,4407,4833,4832,0,.@opt_ids,.@opt_values,.@opt_params)+"";
+	npctalk "+13 BXB Bapho+VR+EA2+EA1 + 3 個隨機選項：" + itemlink(18110,13,4147,4407,4833,4832,0,.@opt_ids,.@opt_values,.@opt_params);
 
 
-RandomIDArray, RandomValueArray e RandomParamArray só funcionam se o
-cliente (e servidor) suporta o recurso Opções aleatórias de itens (PACKETVER >= 20150225).
+只有當客戶端及伺服器都支援物品隨機選項功能（PACKETVER >= 20150225）時，
+RandomIDArray、RandomValueArray 與 RandomParamArray 才能使用。
 
 ---------------------------------------
 
 *mesitemlink(<item_id>{,<usar_colchetes>{,<nome_de_exibição>});
 
-Gera uma string de link de item para um item e pode ser usada com o comando mes do NPC.
-A mensagem do NPC mostrará o nome do item que poderá ser clicado e abrirá o
-descrição do item do lado do cliente.
-Por padrão, <use_brackets> é true, que envolve o link com colchetes. Envie false para desabilitar.
-Por padrão, o link será criado com o nome do item armazenado no banco de dados de itens,
-mas em alguns casos pode ser necessário substituir o <display_name> por outra coisa.
+產生物品連結字串，可搭配 NPC 的 mes 指令使用。
+NPC 訊息會顯示可點擊的物品名稱；玩家點擊後，客戶端就會開啟該物品的說明。
+<use_brackets> 預設為 true，會在連結名稱外加上方括號；設為 false 即可停用。
+預設會使用物品資料庫中的名稱建立連結，但某些情況下可能需要以其他內容取代 <display_name>。
 
 範例：
 
-	mes mesitemlink( 1201 ); // Irá exibir "[Knife]" e será clicável. Se clicado, abre a descrição para Knife [3]
-	mes "Traga-me um " + mesitemlink( 1201 ) + "."; // Exibirá "Traga-me uma [Faca]." e "[Faca]" será clicável.
-	mes "Traga-me uma " + mesitemlink( 1201, false ) + "."; // Exibirá "Traga-me uma faca." e "Faca" será clicável.
-	mes "Traga-me uma " + mesitemlink( 1201, true, "Super faca de corte" ) + "."; // Exibirá "Traga-me uma [Super faca de corte]." e "[Super faca de corte]" será clicável.
+	mes mesitemlink(1201); // 顯示可點擊的 "[Knife]"；點擊後會開啟 Knife [3] 的物品說明。
+	mes "給我一把 " + mesitemlink(1201) + "。"; // 顯示 "給我一把 [Knife]。"，其中 "[Knife]" 可點擊。
+	mes "給我一把 " + mesitemlink(1201,false) + "。"; // 顯示 "給我一把 Knife。"，其中 "Knife" 可點擊。
+	mes "給我一把 " + mesitemlink(1201,true,"Super Knife") + "。"; // 顯示 "給我一把 [Super Knife]。"，其中 "[Super Knife]" 可點擊。
 
 ========================
-|14.- Comandos de canal.|
+|14. 頻道指令|
 ========================
 ---------------------------------------
 
 *channel_create "<chname>","<alias>"{,"<senha>"{<opção>{,<atraso>{,<cor>{,<char_id>}}}}};
 
-Cria um canal público com <chname> como nome do canal. Para proteger o
-canal, use <senha> ou escreva "null" para criá-lo sem uma senha.
-O nome do canal deve começar com '#' e não pode ser o mesmo do mapa ou aliado
-nomes de canais.
+以 <chname> 作為頻道名稱建立公開頻道。
+若要保護頻道，請提供 <password>；若要建立無密碼頻道，請使用 "null"。
+頻道名稱必須以 '#' 開頭，且不能與地圖名稱或盟友頻道名稱相同。
 
-<alias> será usado para alterar o nome do canal quando a mensagem do canal
-é exibido.
+<alias> 用來替換頻道訊息中顯示的頻道名稱。
 
-Os valores de <option> são:
-	CHAN_OPT_BASE - Opção padrão incluindo CHAN_OPT_ANNOUNCE_SELF|CHAN_OPT_MSG_DELAY|CHAN_OPT_CAN_CHAT|CHAN_OPT_CAN_LEAVE
-	CHAN_OPT_ANNOUNCE_SELF - Mostrar informações do próprio jogador se ele entrou/saiu do canal
-	CHAN_OPT_ANNOUNCE_JOIN - Exibir mensagem quando o jogador estiver entrando no canal
-	CHAN_OPT_ANNOUNCE_LEAVE - Exibir mensagem quando o jogador estiver saindo do canal
-	CHAN_OPT_MSG_DELAY - Habilita atraso de chat para o canal
-	CHAN_OPT_COLOR_OVERRIDE - A cor da fonte exclusiva do jogador substituirá a cor do canal
-	CHAN_OPT_CAN_CHAT - O jogador pode conversar no canal
-	CHAN_OPT_CAN_LEAVE - O jogador pode sair do canal
-	CHAN_OPT_AUTOJOIN - Os jogadores entrarão automaticamente no canal no login
+<option> 可使用以下數值：
+	CHAN_OPT_BASE - 預設選項，包含 CHAN_OPT_ANNOUNCE_SELF|CHAN_OPT_MSG_DELAY|CHAN_OPT_CAN_CHAT|CHAN_OPT_CAN_LEAVE。
+	CHAN_OPT_ANNOUNCE_SELF - 玩家加入／離開頻道時顯示自己的相關資訊。
+	CHAN_OPT_ANNOUNCE_JOIN - 玩家加入頻道時顯示訊息。
+	CHAN_OPT_ANNOUNCE_LEAVE - 玩家離開頻道時顯示訊息。
+	CHAN_OPT_MSG_DELAY - 啟用頻道聊天延遲。
+	CHAN_OPT_COLOR_OVERRIDE - 玩家個人字體顏色會覆蓋頻道顏色。
+	CHAN_OPT_CAN_CHAT - 允許玩家在頻道聊天。
+	CHAN_OPT_CAN_LEAVE - 允許玩家離開頻道。
+	CHAN_OPT_AUTOJOIN - 玩家登入時自動加入頻道。
 
-O <atraso> é o atraso mínimo do bate-papo em milissegundos para um único jogador antes
-o jogador pode conversar novamente no mesmo canal.
+<delay> 是單一玩家在同一頻道再次發言前必須等待的最短時間，單位為毫秒。
 
-Use o código hexadecimal <cor> para set a cor deste canal, se não for definido, padrão
-a cor do canal será usada.
+使用十六進位 <color> 設定頻道顏色；若未指定，則使用頻道預設顏色。
 
-Se <char_id> for definido, o canal será um canal privado e o player
-será o proprietário do canal.
+若有指定 <char_id>，此頻道就會成為私人頻道，並由該玩家擁有。
 
-Retorna 1 em caso de sucesso.
+成功時回傳 1。
 
 	/**
-	 * Este exemplo mostrará a mensagem neste canal como
-	 * [brHades] Admin: Olá, mundo!
-	 * em vez de
-	 * #brHades Admin: Olá, mundo!
+	 * 此範例會讓頻道訊息顯示為：
+	 * [brHades] Admin: Hello, world!
+	 * 而不是：
+	 * #brHades Admin: Hello, world!
 	 **/
 	channel_create("#brHades","[brHades]");
-	channel_create("#vip","[VIP]","somente membros vip");
+	channel_create("#vip","[VIP]","VIP members only");
 
 ---------------------------------------
 
 *channel_join "<nome_do_canal>"{, <id_do_caractere>};
 
-Entre em um canal existente.
-O comando retorna 0 em caso de sucesso e estes valores em caso de falha:
--1: Canal ou player inválido
--2: Jogador já no canal
--3 : Jogador banido
--4: Limite máximo atingido
+加入現有頻道。
+成功時回傳 0；失敗時回傳以下數值：
+-1：頻道或玩家無效。
+-2：玩家已經在頻道中。
+-3：玩家已被封鎖。
+-4：已達人數上限。
 
 ---------------------------------------
 
 *channel_setopt "<chname>",<opção>,<valor>;
 
-Defina a opção para o canal. Use 1 em <valor> para defini-lo, ou 0 para desdefini-lo.
-Os valores de <option> são os mesmos que as opções 'channel_create'.
+設定頻道選項。<value> 設為 1 代表啟用，設為 0 代表停用。
+<option> 可用值與 'channel_create' 相同。
 
-Para CHAN_OPT_MSG_DELAY, o atraso em milissegundos deve ser enviado ou usar 0
-para remover o atraso em <valor>.
+若要設定 CHAN_OPT_MSG_DELAY，請在 <value> 中提供毫秒延遲；若要移除延遲，請設為 0。
 
-Retorna 1 em caso de sucesso.
+成功時回傳 1。
 
-	// Exemplo para set atraso
+	// 設定頻道延遲的範例。
 	channel_setopt("#global",CHAN_OPT_MSG_DELAY,5000);
 
-Somente para canais públicos e privados.
+僅適用於公開及私人頻道。
 
 ---------------------------------------
 
