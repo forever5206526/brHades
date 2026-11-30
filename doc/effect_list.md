@@ -1,133 +1,131 @@
 
-A seguir está uma lista compilada de efeitos visuais e sonoros que o cliente
-pode produzir ao receber um pacote com o ID 0x1f3 (01f3 <ID>.l <tipo>.l).
-Cada entrada da lista contém um número e uma breve descrição do efeito.
-Você pode produzir esses efeitos no jogo digitando "@effect <número>".
-Também é possível anexar efeitos a scripts de itens/NPCs usando `specialeffect` ou `specialeffect2`.
+以下整理客戶端收到 ID 0x1f3 封包（01f3 <ID>.l <類型>.l）時可產生的視覺與音效效果。
+清單中的每個項目都包含效果編號及簡短說明。
+可在遊戲中輸入「@effect <編號>」產生指定效果，也可以在道具／NPC 腳本中使用 `specialeffect` 或 `specialeffect2` 套用效果。
 
-|Numero|Constante|Description|
+|編號|常數|效果說明|
 |---|---|---|
-|0|EF_HIT1|	Regular Hit|
-|1|EF_HIT2|	Bash|
-|2|EF_HIT3|	Melee Skill Hit|
-|3|EF_HIT4|	Melee Skill Hit|
-|4|EF_HIT5|	Melee Skill Hit|
-|5|EF_HIT6|	Melee Skill Hit|
-|6|EF_ENTRY|Being Warped|
-|7|EF_EXIT|	Item Heal effect|
-|8|EF_WARP|	Yellow Ripple Effect|
-|9|EF_ENHANCE|Different Type of Heal|
-|10|EF_COIN|	Mammonite|
-|11|EF_ENDURE|Endure|
-|12|EF_BEGINSPELL|Yellow cast aura|
-|13|EF_GLASSWALL|Blue Box|
-|14|EF_HEALSP|Blue restoring effect|
-|15|EF_SOULSTRIKE|Soul Strike|
-|16|EF_BASH|	Hide|
-|17|EF_MAGNUMBREAK|Magnum Break|
-|18|EF_STEAL|Steal|
-|19|EF_HIDING|(Invalid)|
-|20|EF_PATTACK|Envenom/Poison|
-|21|EF_DETOXICATION|Detoxify|
-|22|EF_SIGHT|Sight|
-|23|EF_STONECURSE|Stone Curse|
-|24|EF_FIREBALL|Fire Ball|
-|25|EF_FIREWALL|Fire Wall|
-|26|EF_ICEARROW|A sound (a swipe?)|
-|27|EF_FROSTDIVER|Frost Diver (Traveling to Target)|
-|28|EF_FROSTDIVER2|Frost Diver (Hitting)|
-|29|EF_LIGHTBOLT|Lightning Bolt|
-|30|EF_THUNDERSTORM|Thunder Storm|
-|31|EF_FIREARROW|Weird bubbles launching from feet|
-|32|EF_NAPALMBEAT|Small clustered explosions|
-|33|EF_RUWACH|Ruwach|
-|34|EF_TELEPORTATION|Old Map Exit Animation (unused)|
-|35|EF_READYPORTAL|Old Warp Portal (unused)|
-|36|EF_PORTAL|Old Warp Portal (unused)|
-|37|EF_INCAGILITY|AGI Up|
-|38|EF_DECAGILITY|AGI Down|
-|39|EF_AQUA|Aqua Benedicta|
-|40|EF_SIGNUM|Signum Crucis|
-|41|EF_ANGELUS|Angelus|
-|42|EF_BLESSING|Blessing|
-|43|EF_INCAGIDEX|Dex + Agi Up|
-|44|EF_SMOKE|Little Fog Smoke.|
-|45|EF_FIREFLY|Faint Little Ball Things.|
-|46|EF_SANDWIND|Sand Wind|
-|47|EF_TORCH|Torch|
-|48|EF_SPRAYPOND|Small Piece of Glass|
-|49|EF_FIREHIT|Firebolt/Wall Hits|
-|50|EF_FIRESPLASHHIT|Spinning Fire Thing|
-|51|EF_COLDHIT|Ice Elemental Hit|
-|52|EF_WINDHIT|Wind Elemental Hit|
-|53|EF_POISONHIT|Puff of Purpulish Smoke?|
-|54|EF_BEGINSPELL2|Cast Initiation Aura (Water Element)|
-|55|EF_BEGINSPELL3|Cast Initiation Aura (Fire Element)|
-|56|EF_BEGINSPELL4|Cast Initiation Aura (Earth Element)|
-|57|EF_BEGINSPELL5|Cast Initiation Aura (Wind Element)|
-|58|EF_BEGINSPELL6|Cast Initiation Aura (Holy Element)|
-|59|EF_BEGINSPELL7|Cast Initiation Aura (Poison Element)|
-|60|EF_LOCKON|Cast target circle|
-|61|EF_WARPZONE|Old Warp Portal (NPC Warp, unused)|
-|62|EF_SIGHTRASHER|Sight Trasher|
-|63|EF_BARRIER|Moonlight Sphere|
-|64|EF_ARROWSHOT|Something Like Puruple/Yellow Light Bullet|
-|65|EF_INVENOM|Something Like Absorb of Power|
-|66|EF_CURE|	Cure|
-|67|EF_PROVOKE|Provoke|
-|68|EF_MVP|	MVP Banner|
-|69|EF_SKIDTRAP|Skid Trap|
-|70|EF_BRANDISHSPEAR|Brandish Spear|
-|71|EF_CONE|Spiral White balls|
-|72|EF_SPHERE|Bigger Spiral White balls|
-|73|EF_BOWLINGBASH|Blue/White Small Aura|
-|74|EF_ICEWALL|Ice Wall|
-|75|EF_GLORIA|Gloria|
+|0|EF_HIT1|普通命中|
+|1|EF_HIT2|Bash（怒爆）|
+|2|EF_HIT3|近戰技能命中|
+|3|EF_HIT4|近戰技能命中|
+|4|EF_HIT5|近戰技能命中|
+|5|EF_HIT6|近戰技能命中|
+|6|EF_ENTRY|傳送進入|
+|7|EF_EXIT|道具治療效果|
+|8|EF_WARP|黃色漣漪效果|
+|9|EF_ENHANCE|不同類型的治療效果|
+|10|EF_COIN|Mammonite（金錢攻擊）|
+|11|EF_ENDURE|霸體|
+|12|EF_BEGINSPELL|黃色詠唱起始光環|
+|13|EF_GLASSWALL|藍色箱子效果|
+|14|EF_HEALSP|藍色恢復效果|
+|15|EF_SOULSTRIKE|Soul Strike（心靈震波）|
+|16|EF_BASH|隱匿|
+|17|EF_MAGNUMBREAK|Magnum Break（怒爆）|
+|18|EF_STEAL|偷竊|
+|19|EF_HIDING|無效|
+|20|EF_PATTACK|施毒／中毒效果|
+|21|EF_DETOXICATION|解毒|
+|22|EF_SIGHT|火狩|
+|23|EF_STONECURSE|石化|
+|24|EF_FIREBALL|火球術|
+|25|EF_FIREWALL|火牆術|
+|26|EF_ICEARROW|揮擊音效|
+|27|EF_FROSTDIVER|冰箭術（飛向目標）|
+|28|EF_FROSTDIVER2|冰箭術（命中）|
+|29|EF_LIGHTBOLT|雷擊術|
+|30|EF_THUNDERSTORM|雷爆術|
+|31|EF_FIREARROW|從腳部發射的奇異泡泡|
+|32|EF_NAPALMBEAT|小型密集爆炸|
+|33|EF_RUWACH|光獵|
+|34|EF_TELEPORTATION|舊版地圖離開動畫（未使用）|
+|35|EF_READYPORTAL|舊版傳送門（未使用）|
+|36|EF_PORTAL|舊版傳送門（未使用）|
+|37|EF_INCAGILITY|速度激發|
+|38|EF_DECAGILITY|敏捷下降|
+|39|EF_AQUA|聖水製作|
+|40|EF_SIGNUM|十字驅魔|
+|41|EF_ANGELUS|天使之障壁|
+|42|EF_BLESSING|天使之賜福|
+|43|EF_INCAGIDEX|DEX 與 AGI 提升|
+|44|EF_SMOKE|小型煙霧|
+|45|EF_FIREFLY|微弱的小光球|
+|46|EF_SANDWIND|沙塵|
+|47|EF_TORCH|火把|
+|48|EF_SPRAYPOND|小塊玻璃效果|
+|49|EF_FIREHIT|火箭術／火牆命中|
+|50|EF_FIRESPLASHHIT|旋轉火焰效果|
+|51|EF_COLDHIT|冰屬性命中|
+|52|EF_WINDHIT|風屬性命中|
+|53|EF_POISONHIT|紫色煙霧效果|
+|54|EF_BEGINSPELL2|水屬性詠唱起始光環|
+|55|EF_BEGINSPELL3|火屬性詠唱起始光環|
+|56|EF_BEGINSPELL4|地屬性詠唱起始光環|
+|57|EF_BEGINSPELL5|風屬性詠唱起始光環|
+|58|EF_BEGINSPELL6|聖屬性詠唱起始光環|
+|59|EF_BEGINSPELL7|毒屬性詠唱起始光環|
+|60|EF_LOCKON|詠唱目標圓圈|
+|61|EF_WARPZONE|舊版 NPC 傳送門（未使用）|
+|62|EF_SIGHTRASHER|Sight Trasher（火狩爆破）|
+|63|EF_BARRIER|月光水球|
+|64|EF_ARROWSHOT|紫色／黃色光彈效果|
+|65|EF_INVENOM|能量吸收效果|
+|66|EF_CURE|治癒術|
+|67|EF_PROVOKE|挑釁|
+|68|EF_MVP|MVP 標誌|
+|69|EF_SKIDTRAP|滑動陷阱|
+|70|EF_BRANDISHSPEAR|Brandish Spear（長矛刺擊）|
+|71|EF_CONE|螺旋白色光球|
+|72|EF_SPHERE|較大的螺旋白色光球|
+|73|EF_BOWLINGBASH|藍白色小型光環|
+|74|EF_ICEWALL|冰牆術|
+|75|EF_GLORIA|榮耀之光|
 |76|EF_MAGNIFICAT|Magnificat|
-|77|EF_RESURRECTION|Resurrection|
-|78|EF_RECOVERY|Status Recovery|
-|79|EF_EARTHSPIKE|Earth Spike|
-|80|EF_SPEARBMR|Spear Boomerang|
-|81|EF_PIERCE|Skill hit|
-|82|EF_TURNUNDEAD|Turn Undead|
-|83|EF_SANCTUARY|Sanctuary|
+|77|EF_RESURRECTION|復活術|
+|78|EF_RECOVERY|狀態恢復|
+|79|EF_EARTHSPIKE|地震術|
+|80|EF_SPEARBMR|長矛迴旋投擲|
+|81|EF_PIERCE|技能命中|
+|82|EF_TURNUNDEAD|轉生術|
+|83|EF_SANCTUARY|治癒之地|
 |84|EF_IMPOSITIO|Impositio Manus|
-|85|EF_LEXAETERNA|Lex Aeterna|
-|86|EF_ASPERSIO|Aspersio|
-|87|EF_LEXDIVINA|Lex Divina|
-|88|EF_SUFFRAGIUM|Suffragium|
-|89|EF_STORMGUST|Storm Gust|
-|90|EF_LORD|	Lord of Vermilion|
+|85|EF_LEXAETERNA|永恆詛咒|
+|86|EF_ASPERSIO|聖水附加|
+|87|EF_LEXDIVINA|沉默詛咒|
+|88|EF_SUFFRAGIUM|Suffragium（神威祈福）|
+|89|EF_STORMGUST|暴風雪|
+|90|EF_LORD|雷鳴術|
 |91|EF_BENEDICTIO|B. S. Sacramenti|
-|92|EF_METEORSTORM|Meteor Storm|
-|93|EF_YUFITEL|Jupitel Thunder (Ball)|
-|94|EF_YUFITELHIT|Jupitel Thunder (Hit)|
-|95|EF_QUAGMIRE|Quagmire|
-|96|EF_FIREPILLAR|Fire Pillar|
-|97|EF_FIREPILLARBOMB|	Fire Pillar/Land Mine hit|
-|98|EF_HASTEUP|Adrenaline Rush|
-|99|EF_FLASHER|Flasher Trap|
-|100|EF_REMOVETRAP|Yellow ball fountain|
-|101|EF_REPAIRWEAPON|Weapon Repair|
-|102|EF_CRASHEARTH|Hammerfall|
-|103|EF_PERFECTION|Weapon Perfection|
-|104|EF_MAXPOWER|Maximize Power|
-|105|EF_BLASTMINE|(nothing)|
-|106|EF_BLASTMINEBOMB|Blast Mine Trap|
-|107|EF_CLAYMORE|Claymore Trap|
-|108|EF_FREEZING|Freezing Trap|
-|109|EF_BUBBLE|Bailaban Blue bubble Map Effect|
-|110|EF_GASPUSH|Trap Used by Giearth|
-|111|EF_SPRINGTRAP|Spring Trap|
+|92|EF_METEORSTORM|隕石術|
+|93|EF_YUFITEL|雷鳴術（球體）|
+|94|EF_YUFITELHIT|雷鳴術（命中）|
+|95|EF_QUAGMIRE|泥沼術|
+|96|EF_FIREPILLAR|火柱|
+|97|EF_FIREPILLARBOMB|火柱／地雷命中|
+|98|EF_HASTEUP|Adrenaline Rush（凶砍）|
+|99|EF_FLASHER|閃光陷阱|
+|100|EF_REMOVETRAP|黃色光球噴泉|
+|101|EF_REPAIRWEAPON|武器修理|
+|102|EF_CRASHEARTH|Hammerfall（鐵鎚落地）|
+|103|EF_PERFECTION|武器值最大化|
+|104|EF_MAXPOWER|最大化力量|
+|105|EF_BLASTMINE|無效果|
+|106|EF_BLASTMINEBOMB|爆破陷阱|
+|107|EF_CLAYMORE|Claymore Trap（定時炸彈陷阱）|
+|108|EF_FREEZING|凍結陷阱|
+|109|EF_BUBBLE|Bailaban 藍色泡泡地圖效果|
+|110|EF_GASPUSH|Giearth 使用的陷阱|
+|111|EF_SPRINGTRAP|彈簧陷阱|
 |112|EF_KYRIE|Kyrie Eleison|
-|113|EF_MAGNUS|Magnus Exorcismus|
-|114|EF_BOTTOM|Old Magnus Exorcismus Map Unit (unused)|
-|115|EF_BLITZBEAT|Blitz Beat|
-|116|EF_WATERBALL|Fling Watersphere|
-|117|EF_WATERBALL2|Waterball|
-|118|EF_FIREIVY|Fling Firesphere|
-|119|EF_DETECTING|Detect|
-|120|EF_CLOAKING|Cloaking|
+|113|EF_MAGNUS|Magnus Exorcismus（驅魔聖典）|
+|114|EF_BOTTOM|舊版 Magnus Exorcismus 地圖單位（未使用）|
+|115|EF_BLITZBEAT|獵鷹突擊|
+|116|EF_WATERBALL|水球投擲|
+|117|EF_WATERBALL2|水球術|
+|118|EF_FIREIVY|火球投擲|
+|119|EF_DETECTING|偵測|
+|120|EF_CLOAKING|偽裝|
 |121|EF_SONICBLOW|Sonic Blow (Part 1/2)|
 |122|EF_SONICBLOWHIT|Multi hit effect|
 |123|EF_GRIMTOOTH|Grimtooth Cast|
