@@ -841,7 +841,7 @@ bool char_memitemdata_from_sql(struct s_storage* p, int32 max, int32 id, enum st
 		memcpy(&storage[i], &item, sizeof(item));
 
 	p->amount = i;
-	ShowInfo("已從資料表 %s 載入 %s 資料，對象：%s，ID：%d（總數：%d）。\n", printname, tablename, selectoption, id, p->amount);
+	ShowInfo("已載入 %s 資料至資料表 %s，對象：%s，ID：%d（總數：%d）。\n", printname, tablename, selectoption, id, p->amount);
 
 	StringBuf_Destroy(&buf);
 
@@ -886,7 +886,7 @@ int32 char_mmo_gender( const struct char_session_data *sd, const struct mmo_char
 			}
 
 #if PACKETVER >= 20141016
-			ShowWarning( "角色 '%s'（角色 ID：%d，帳號 ID：%d）的性別代碼 '%c' 無效，改用帳號性別……\n", sex, p->name, p->char_id, p->account_id );
+			ShowWarning( "角色性別代碼 '%c' 無效，角色 '%s'（角色 ID：%d，帳號 ID：%d），改用帳號性別……\n", sex, p->name, p->char_id, p->account_id );
 #endif
 
 			return sd->sex;
@@ -1187,7 +1187,7 @@ int32 char_mmo_char_fromsql(uint32 char_id, struct mmo_charstatus* p, bool load_
 			skill_count++;
 		}
 		else
-			ShowWarning("mmo_char_fromsql：忽略角色 %s 的無效技能（技能 ID=%u，等級=%u；帳號 ID=%d，角色 ID=%d）。\n", tmp_skill.id, tmp_skill.lv, p->name, p->account_id, p->char_id);
+			ShowWarning("mmo_char_fromsql：忽略無效技能（技能 ID=%u，等級=%u），角色：%s（帳號 ID=%d，角色 ID=%d）。\n", tmp_skill.id, tmp_skill.lv, p->name, p->account_id, p->char_id);
 	}
 	StringBuf_Printf(&msg_buf, " %d skills", skill_count);
 
@@ -1222,7 +1222,7 @@ int32 char_mmo_char_fromsql(uint32 char_id, struct mmo_charstatus* p, bool load_
 		if( hotkey_num >= 0 && hotkey_num < MAX_HOTKEYS_DB )
 			memcpy(&p->hotkeys[hotkey_num], &tmp_hotkey, sizeof(tmp_hotkey));
 		else
-			ShowWarning("mmo_char_fromsql：忽略角色 %s 的無效快捷鍵（快捷鍵=%d，類型=%u，ID=%u，等級=%u；帳號 ID=%d，角色 ID=%d）。\n", hotkey_num, tmp_hotkey.type, tmp_hotkey.id, tmp_hotkey.lv, p->name, p->account_id, p->char_id);
+			ShowWarning("mmo_char_fromsql：忽略無效快捷鍵（快捷鍵=%d，類型=%u，ID=%u，等級=%u），角色：%s（帳號 ID=%d，角色 ID=%d）。\n", hotkey_num, tmp_hotkey.type, tmp_hotkey.id, tmp_hotkey.lv, p->name, p->account_id, p->char_id);
 	}
 	StringBuf_AppendStr(&msg_buf, " hotkeys");
 #endif
@@ -2864,7 +2864,7 @@ void char_config_split_startpoint( char* w1_value, char* w2_value, struct s_poin
 		size_t n = sv_split( lineitem, strlen( lineitem ), 0, ',', fields, fields_length, SV_NOESCAPE_NOTERMINATE, error );
 
 		if( error || ( n + 1 ) < fields_length ){
-			ShowDebug("%s: not enough arguments for %s! Skipping...\n", w1_value, lineitem);
+			ShowDebug("%s：參數不足，無法處理 %s，已略過。\n", w1_value, lineitem);
 			lineitem = strtok(nullptr, ":"); //next lineitem
 			continue;
 		}
@@ -2904,7 +2904,7 @@ void char_config_split_startitem(char *w1_value, char *w2_value, struct startite
 		size_t n = sv_split( lineitem, strlen( lineitem ), 0, ',', fields, fields_length, SV_NOESCAPE_NOTERMINATE, error );
 
 		if( error || ( n + 1 ) < fields_length ){
-			ShowDebug("%s: not enough arguments for %s! Skipping...\n", w1_value, lineitem);
+			ShowDebug("%s：參數不足，無法處理 %s，已略過。\n", w1_value, lineitem);
 			lineitem = strtok(nullptr, ":"); //next lineitem
 			continue;
 		}
@@ -3268,7 +3268,7 @@ bool CharacterServer::initialize( int32 argc, char *argv[] ){
 
 	//check db tables
 	if(charserv_config.char_check_db && char_checkdb() == 0){
-		ShowFatalError("char : A tables is missing in sql-server, please fix it, see (sql-files main.sql for structure) \n");
+		ShowFatalError("角色伺服器資料庫缺少必要資料表，請依照 sql-files/main.sql 的結構建立資料表。\n");
 		return false;
 	}
 	//Cleaning the tables for nullptr entrys @ startup [Sirius]
@@ -3287,7 +3287,7 @@ bool CharacterServer::initialize( int32 argc, char *argv[] ){
 	set_defaultparse(chclif_parse);
 
 	if( (char_fd = make_listen_bind(charserv_config.bind_ip,charserv_config.char_port)) == -1 ) {
-		ShowFatalError("Failed to bind to port '" CL_WHITE "%d" CL_RESET "'\n",charserv_config.char_port);
+		ShowFatalError("無法繫結至連接埠 '" CL_WHITE "%d" CL_RESET "'\n",charserv_config.char_port);
 		return false;
 	}
 
