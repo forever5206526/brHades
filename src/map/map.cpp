@@ -2789,7 +2789,7 @@ int32 map_addinstancemap(int32 src_m, int32 instance_id, bool no_mapflag)
 	if(!no_mapflag)
 		map_data_copy(dst_map, src_map);
 
-	ShowInfo("[副本] 已從地圖「%s」（%d）建立地圖「%s」（%d）。\n", dst_map->name, dst_map->m, name, src_map->m);
+	ShowInfo("[副本] 已建立地圖「%s」（%d），來源地圖為「%s」（%d）。\n", dst_map->name, dst_map->m, name, src_map->m);
 
 	map_addmap2db(dst_map);
 
@@ -4594,7 +4594,7 @@ int32 map_getmapflag_sub(int16 m, enum e_mapflag mapflag, union u_mapflag_args *
 	struct map_data *mapdata = &map[m];
 
 	if (mapflag < MF_MIN || mapflag >= MF_MAX) {
-		ShowWarning("map_getmapflag：地圖 %s 的 mapflag %d 無效。\n", mapflag, mapdata->name);
+		ShowWarning("map_getmapflag：mapflag %d 在地圖 %s 上無效。\n", mapflag, mapdata->name);
 		return -1;
 	}
 
@@ -4644,7 +4644,7 @@ bool map_setmapflag_sub(int16 m, enum e_mapflag mapflag, bool status, union u_ma
 	struct map_data *mapdata = &map[m];
 
 	if (mapflag < MF_MIN || mapflag >= MF_MAX) {
-		ShowWarning("map_setmapflag：地圖 %s 的 mapflag %d 無效。\n", mapflag, mapdata->name);
+		ShowWarning("map_setmapflag：mapflag %d 在地圖 %s 上無效。\n", mapflag, mapdata->name);
 		return false;
 	}
 
@@ -5452,7 +5452,7 @@ bool MapServer::initialize( int32 argc, char *argv[] ){
 	npc_event_do_oninit();	// Init npcs (OnInit)
 
 	if (battle_config.pk_mode)
-		ShowNotice("伺服器目前以「" CL_WHITE "PK 模式" CL_RESET "'.\n");
+		ShowNotice("伺服器目前以「" CL_WHITE "PK 模式" CL_RESET "」模式執行。\n");
 
 	ShowStatus("O servidor esta '" CL_GREEN "pronto" CL_RESET "' e escutando na porta '" CL_WHITE "%d" CL_RESET "'.\n\n", map_port);
 
