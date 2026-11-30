@@ -9035,25 +9035,22 @@ offset 參數指定開始搜尋的字串索引位置。
 offset 參數指定開始搜尋的字串索引位置。
 若找到符合項目，則回傳擷取子字串的偏移量；若沒有符合項目，則回傳 0。
 
-Este comando só está disponível se o servidor for compilado com o comando regular
-biblioteca de expressões habilitada.
+此指令只有在伺服器編譯時啟用正規表示式函式庫，才能使用。
 
 ---------------------------------------
 
 *setfont <fonte>;
 
-Este comando define a fonte atual da interface do cliente RO para uma das
-fontes armazenadas em data\*.eot usando um ID da fonte. Quando o ID
-da fonte usada atualmente é usada, a fonte de interface padrão é usada
-de novo.
+此指令會依照字型 ID，將 RO 客戶端介面的目前字型設定為 data\*.eot 中儲存的其中一種字型。
+若指定的 ID 就是目前使用的字型，則會恢復為預設介面字型。
 
-	0 - Padrão
+	0 - 預設
 	1 - RixLoveangel
-	2 - Esquilo Rix
+	2 - RixSquirrel
 	3 - NHCgogo
-	4 - RixDiário
+	4 - RixDiary
 	5 - RixMiniHeart
-	6 - Calouro Rix
+	6 - RixFreshman
 	7 - RixKid
 	8 - RixMagic
 	9 - RixJJangu
@@ -9062,39 +9059,34 @@ de novo.
 
 *showdigit <valor>{,<tipo>};
 
-Exibe o 'valor' numérico fornecido em uma fonte de relógio digital grande na parte superior
-a tela. O parâmetro opcional 'tipo' especifica aspectos visuais
-do "relógio" e pode ser um dos seguintes valores:
+在畫面上方以大型數位時鐘字型顯示指定的數值。
+選用參數 'type' 用來設定時鐘的顯示方式，可使用以下數值：
 
-	0 - Exibe o valor por 5 segundos (padrão).
-	1 - Contador incremental (1 tique/segundo).
-	2 - Contador decremental (1 tick/segundo). Não para em zero,
-		mas transborda.
-	3 - Contador decremental (2 ticks/segundo). Apenas dois dígitos, para
-		em zero.
+	0 - 顯示數值 5 秒（預設值）。
+	1 - 遞增計數器（每秒增加 1 tick）。
+	2 - 遞減計數器（每秒減少 1 tick）。到達 0 時不會停止，而是繼續溢位。
+	3 - 遞減計數器（每秒減少 2 ticks）。只顯示兩位數，並在 0 時停止。
 
-Exceto para o tipo 3, o valor é interpretado como segundos e formatado
-como tempo em dias, horas, minutos e segundos. Observe que o oficial
-O comando script não tem o parâmetro opcional.
+除了類型 3 以外，數值都會被視為秒數，並格式化為天、時、分、秒。
+請注意，官方腳本指令並沒有選用的 type 參數。
 
-	// exibe 23:59:59 por 5 segundos
-	mostrardígito 86399;
+	// 顯示 23:59:59，持續 5 秒。
+	showdigit 86399;
 
-	// contador que começa em 60 e dura 30 segundos
-	mostrardígito 60,3;
+	// 從 60 開始倒數，持續 30 秒。
+	showdigit 60,3;
 
 ---------------------------------------
 
 *setcell "<nome do mapa>",<x1>,<y1>,<x2>,<y2>,<tipo>,<sinalizador>;
 
-Cada célula do mapa tem vários "sinalizadores" que especificam as propriedades daquela célula.
-Isso inclui propriedades do terreno (capacidade de caminhar, capacidade de atirar, presença de água),
-habilidades (basílica, protetor de terras, ...) e outras (NPC próximo, sem vendas, ...).
-Cada um deles pode ser 'on' ou 'off'. Juntos, eles definem o comportamento de uma célula.
+地圖中的每個格子都有多個「旗標」，用來指定該格子的屬性。
+這些屬性包含地形（可否行走、可否射擊、是否有水）、技能效果（Basilica、Land Protector 等），
+以及其他設定（附近是否有 NPC、是否禁止販售等）。每個旗標都可以設為開啟或關閉，並共同決定格子的行為。
 
-Este comando permite que você altere esses sinalizadores para todas as células do mapa no campo especificado.
-(x1,y1)-(x2,y2) retângulo. O 'flag' pode ser 0 ou 1 (0:clear flag, 1:set flag).
-O 'type' define qual flag modificar. Opções possíveis veja 'src/map/script_constants.hpp'.
+此指令可變更指定矩形範圍（x1,y1）至（x2,y2）內所有格子的旗標。
+'flag' 可設為 0 或 1（0：清除旗標；1：設定旗標）。
+'type' 用來指定要修改的旗標；可用選項請參閱 'src/map/script_constants.hpp'。
 
 Exemplo:
 
@@ -9103,51 +9095,48 @@ Exemplo:
 	set célula "arena",135,135,165,165,célula_percorrível,0;
 	set célula "arena",140,140,160,160,célula_percorrível,1;
 
-Isso adicionará um anel improvisado no centro do mapa. O anel será
-cercado por uma 'lacuna' de 5 células de largura para evitar interferência externa e
-o resto do mapa será marcado como 'basílica', impedindo os observadores de
-conjurando quaisquer habilidades ofensivas ou lutando entre si. Note que a parede
-não será mostrado nem conhecido do lado do cliente, o que pode causar problemas de movimentação.
+這會在地圖中央建立一個臨時擂台。擂台周圍會保留 5 格寬的「空隙」，以避免外部干擾；
+地圖其餘區域則會標記為 'Basilica'，阻止觀眾施放攻擊技能或彼此戰鬥。
+請注意，這道牆不會顯示在客戶端，也不會被客戶端識別，因此可能造成移動問題。
 
-Outro exemplo:
+另一個範例：
 
 OnBarricadeDeploy:
-	set célula "schg_cas05",114,51,125,51,célula_percorrível,0;
+	setcell "schg_cas05",114,51,125,51,CELL_WALKABLE,0;
 	end;
 OnBarricadeBreak:
-	set célula "schg_cas05",114,51,125,51,célula_percorrível,1;
+	setcell "schg_cas05",114,51,125,51,CELL_WALKABLE,1;
 	end;
 
-Isso pode ser parte do script WoE:SE, onde os atacantes não têm permissão
-para prosseguir até que todas as barricadas sejam destruídas. Este script colocaria e
-remova uma fileira de celas não transitáveis ​​depois dos grupos de barricadas.
+這可以作為 WoE:SE 腳本的一部分：在所有路障被摧毀之前，攻擊方不得繼續前進。
+此腳本會在路障群組後方設置一排不可通行的格子，並在條件達成後移除。
 
 ---------------------------------------
 
 *checkcell ("<nome do mapa>",<x>,<y>,<tipo>);
 
-Este comando retornará 1 ou 0, dependendo se a célula especificada tem
-o sinalizador 'type' definido ou não. Existem vários tipos para verificar, todos imitando
-a enumeração cell_chk do servidor. Os tipos podem ser encontrados em 'src/map/script_constants.hpp'.
+若指定格子已設定 'type' 旗標，則此指令回傳 1；否則回傳 0。
+可檢查的類型有多種，皆對應伺服器的 cell_chk 列舉。
+可用類型請參閱 'src/map/script_constants.hpp'。
 
-O significado dos tipos individuais pode ser confuso, então aqui está uma visão geral:
-  - cell_chkwall/água/penhasco
-    eles verificam diretamente o 'componente do terreno' da célula especificada
-  - célula_chkpass/alcance/nopass/noreach
-    transitável = não parede e não penhasco, alcançável = transitável em relação ao mod sem empilhamento
-  - cell_chknpc/basílica/landprotector/novending/nochat
-    eles verificam sinalizadores dinâmicos específicos (seu nome indica o que eles fazem)
+各類型的意義可能不容易理解，以下是簡要說明：
+  - CELL_CHKWALL／CELL_CHKWATER／CELL_CHKCLIFF
+    直接檢查指定格子的「地形元件」。
+  - CELL_CHKPASS／CELL_CHKREACH／CELL_CHKNOPASS／CELL_CHKNOREACH
+    可通行 = 不是牆壁且不是懸崖；可到達 = 依照不堆疊模式判定是否可通行。
+  - CELL_CHKNPC／CELL_CHKBASILICA／CELL_CHKLANDPROTECTOR／CELL_CHKNOVENDING／CELL_CHKNOCHAT
+    檢查特定的動態旗標（名稱已說明其用途）。
 
-Exemplo:
-	mes "Escolha um mapa de destino.";
-	entrada .@map$;
-	mes "Tudo bem, agora me dê as coordenadas.";
-	entrada .@x;
-	entrada .@y;
-	if ( !verificarcélula(.@map$,.@x,.@y,cell_chkpass) ) {
-		mes "Não posso te teletransportar para lá, desculpe!";
+範例：
+	mes "請選擇目的地地圖。";
+	input .@map$;
+	mes "接著請輸入座標。";
+	input .@x;
+	input .@y;
+	if ( !checkcell(.@map$,.@x,.@y,CELL_CHKPASS) ) {
+		mes "抱歉，無法將你傳送到該位置！";
 		close;
-	} outro {
+	} else {
 		mes "Ok, prepare-se...";
 		close2;
 		deformar .@map$, .@x, .@y;
