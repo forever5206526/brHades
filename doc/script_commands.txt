@@ -288,172 +288,155 @@ lighthalzen,306.267,5 script(CLOAKED) Skia#ep162_04 4_EP16_SKIA,{
 	end;
 }
 
-** Defina um objeto NPC 'flutuante'.
+** 建立浮動 NPC 物件
 
--%TAB%script%TAB%<Nome do NPC>%TAB%-1,{<código>}
+-%TAB%script%TAB%<NPC 名稱>%TAB%-1,{<程式碼>}
 
-Isso setá um objeto NPC não acionável por meios normais. Isso seria
-normalmente significa que é inútil, pois não pode fazer nada, mas existem
-exceções, principalmente relacionadas à execução de scripts em um horário específico, que é o que
-esses objetos NPC flutuantes são para. Mais sobre isso abaixo.
+這會建立一個無法透過一般方式觸發的 NPC 物件。
+通常這代表它無法直接執行一般互動功能，但仍有例外，
+例如在指定時間執行腳本等用途；浮動 NPC 物件主要就是為這類情境設計。
+更多資訊請參閱後續說明。
 
-** Defina um NPC de loja/loja de dinheiro/loja de itens/loja de pontos.
+** 建立商店／商城商店／物品商店／點數商店
 
--%TAB%shop%TAB%<Nome do NPC>%TAB%<id do sprite>{,desconto},<itemid>:<preço>{,<itemid>:<preço>...}
-<nome do mapa>,<x>,<y>,<de frente>%TAB%shop%TAB%<Nome do NPC>%TAB%<id do sprite>{,desconto},<itemid>:<preço>{,<itemid>:<preço>...}
+-%TAB%shop%TAB%<NPC 名稱>%TAB%<精靈圖 ID>{,discount},<物品 ID>:<價格>{,<物品 ID>:<價格>...}
+<地圖名稱>,<x>,<y>,<面向>%TAB%shop%TAB%<NPC 名稱>%TAB%<精靈圖 ID>{,discount},<物品 ID>:<價格>{,<物品 ID>:<價格>...}
 
--%TAB%cashshop%TAB%<Nome do NPC>%TAB%<id do sprite>,<itemid>:<preço>{,<itemid>:<preço>...}
-<nome do mapa>,<x>,<y>,<voltado para>%TAB%cashshop%TAB%<Nome do NPC>%TAB%<id do sprite>,<itemid>:<preço>{,<itemid>:<preço>...}
+-%TAB%cashshop%TAB%<NPC 名稱>%TAB%<精靈圖 ID>,<物品 ID>:<價格>{,<物品 ID>:<價格>...}
+<地圖名稱>,<x>,<y>,<面向>%TAB%cashshop%TAB%<NPC 名稱>%TAB%<精靈圖 ID>,<物品 ID>:<價格>{,<物品 ID>:<價格>...}
 
--%TAB%itemshop%TAB%<Nome do NPC>%TAB%<id do sprite>,<costitemid>{:<desconto>},<itemid>:<preço>{,<itemid>:<preço>...}
-<nome do mapa>,<x>,<y>,<voltado para>%TAB%itemshop%TAB%<Nome do NPC>%TAB%<id do sprite>,<costitemid>{:<desconto>},<itemid>:<preço>{,<itemid>:<preço>...}
+-%TAB%itemshop%TAB%<NPC 名稱>%TAB%<精靈圖 ID>,<消耗物品 ID>{:<折扣>},<物品 ID>:<價格>{,<物品 ID>:<價格>...}
+<地圖名稱>,<x>,<y>,<面向>%TAB%itemshop%TAB%<NPC 名稱>%TAB%<精靈圖 ID>,<消耗物品 ID>{:<折扣>},<物品 ID>:<價格>{,<物品 ID>:<價格>...}
 
--%TAB%pointshop%TAB%<Nome do NPC>%TAB%<id do sprite>,<variável de custo>{:<desconto>},<itemid>:<preço>{,<itemid>:<preço>...}
-<nome do mapa>,<x>,<y>,<voltado para>%TAB%pointshop%TAB%<Nome do NPC>%TAB%<id do sprite>,<variável de custo>{:<desconto>},<itemid>:<preço>{,<itemid>:<preço>...}
+-%TAB%pointshop%TAB%<NPC 名稱>%TAB%<精靈圖 ID>,<消耗變數>{:<折扣>},<物品 ID>:<價格>{,<物品 ID>:<價格>...}
+<地圖名稱>,<x>,<y>,<面向>%TAB%pointshop%TAB%<NPC 名稱>%TAB%<精靈圖 ID>,<消耗變數>{:<折扣>},<物品 ID>:<價格>{,<物品 ID>:<價格>...}
 
-<nome do mapa>,<x>,<y>,<voltado para>%TAB%marketshop%TAB%<Nome do NPC>%TAB%<id do sprite>,<itemid>:<preço>:<estoque>{,<itemid>:<preço>:<estoque>...}
+<地圖名稱>,<x>,<y>,<面向>%TAB%marketshop%TAB%<NPC 名稱>%TAB%<精靈圖 ID>,<物品 ID>:<價格>:<庫存>{,<物品 ID>:<價格>:<庫存>...}
 
-Nota: Além disso, as lojas de troca podem ser definidas em npc/barters.yml
+注意：此外，也可以在 npc/barters.yml 中定義以物易物商店。
 
-Isso setá um NPC de loja, que, quando acionado (o que só pode ser feito por
-clicando) fará com que uma vitrine apareça. Nenhum código é executado na loja
-NPCs e você não pode alterar os preços de outra forma a não ser editando o script
-em si.
+這會建立商店 NPC。玩家只能透過點擊觸發商店，之後會顯示商品清單。
+商店 NPC 不會執行一般腳本程式碼，商品價格也只能透過編輯腳本本身變更。
 
-O Item ID é o número do item no banco de dados 'db/item_db.yml'. Se o preço for definido
-para -1, o 'preço de compra' fornecido no banco de dados do item será usado. Caso contrário, o
-o preço que você deu será usado para este item, que é como você cria diferentes
-preços de itens em diferentes lojas.
+物品 ID 是 'db/item_db.yml' 中的物品編號。
+若價格設定為 -1，則會使用物品資料庫中設定的 '購買價格'；
+否則會使用此處指定的價格，因此不同商店可以為同一物品設定不同價格。
 
-Opcionalmente, você pode especificar a opção de desconto e defini-la como "sim" ou "não" para habilitar ou desabilitar o desconto.
+也可以選擇指定折扣選項，並設定為 "yes" 或 "no"，以啟用或停用折扣。
 
-Existem outros tipos de lojas disponíveis:
-cashshop - use "cashshop" no lugar de "shop" para usar a interface Cash Shop, permitindo
-você pode comprar itens com pontos especiais que são armazenados como variáveis ​​de conta
-chamados #CASHPOINTS e #KAFRAPOINTS. Este tipo de loja não permitirá que você venda
-itens nele, faça apenas compras. O layout usado para set itens de venda ainda conta, e
-"<preço>" refere-se a quantos pontos serão gastos na compra deles.
+另有下列商店類型：
 
-"itemshop" e "pointshop" usam a interface da Loja, permitindo que você compre itens com um
-item ou pontos especiais de uma variável. 'pointshop' suporta apenas variáveis ​​de caracteres permanentes,
-variáveis ​​de caracteres temporárias, variáveis ​​de conta locais permanentes ou variáveis ​​de conta globais permanentes
-variáveis. Essas variáveis ​​devem ser do tipo inteiro, não string. O sinalizador 'desconto' é um
-valor opcional que faz com que o preço naquela loja seja afetado pela habilidade de desconto.
+cashshop：以 "cashshop" 取代 "shop"，即可使用商城介面。
+玩家可使用儲存於帳號變數 #CASHPOINTS 與 #KAFRAPOINTS 的特殊點數購買物品。
+此類商店只能購買，不能販售物品。
+仍須使用一般商品清單格式設定販售項目，其中 "<價格>" 代表購買該物品所需的點數。
 
-"marketshop" pode ter uma quantidade limitada de um item em estoque.
-Use -1 no campo de estoque para ter estoque ilimitado em um mercado.
+itemshop 與 pointshop：使用一般商店介面，允許玩家使用指定物品或變數中的特殊點數購買物品。
+pointshop 僅支援永久角色變數、暫時角色變數、永久本地帳號變數及永久全域帳號變數。
+這些變數必須是整數型別，不可使用字串型別。
+可選的 'discount' 旗標會讓商店價格受到折扣技能影響。
 
-** Defina uma duplicata de warp/shop/cashshop/itemshop/pointshop/NPC.
+marketshop：可為商品設定有限庫存。
+若要讓商品庫存不受限制，請在庫存欄位使用 -1。
 
-warp/warp2: <nome do mapa>,<x>,<y>,<voltado>%TAB%duplicate(<rótulo>)%TAB%<Nome do NPC>%TAB%<spanx>,<spany>
-loja/cashshop/itemshop/pointshop/npc: -%TAB%duplicate(<label>)%TAB%<Nome do NPC>%TAB%<id do sprite>
-loja/loja de dinheiro/loja de itens/loja de pontos/npc: <nome do mapa>,<x>,<y>,<de frente>%TAB%duplicate(<rótulo>)%TAB%<Nome do NPC>%TAB%<id do sprite>
-npc: -%TAB%duplicate(<rótulo>)%TAB%<Nome do NPC>%TAB%<id do sprite>,<gatilhoX>,<gatilhoY>
-npc: <nome do mapa>,<x>,<y>,<voltado>%TAB%duplicate(<rótulo>)%TAB%<Nome do NPC>%TAB%<id do sprite>,<gatilhoX>,<gatilhoY>
+** 建立 warp／shop／cashshop／itemshop／pointshop／NPC 的複製物件
 
-Isso duplicará um warp/shop/cashshop/itemshop/pointshop/NPC referenciado por 'label'.
-Duplicatas de distorção herdam o local de destino.
-Duplicatas de loja/loja de dinheiro/loja de itens/loja de pontos herdam a lista de itens.
-Duplicatas de NPCs herdam o código do script.
-O resto (nome, localização, face, ID do sprite, extensão/área de disparo)
-é obtido a partir da definição da duplicata (não herdada).
+warp/warp2：<地圖名稱>,<x>,<y>,<面向>%TAB%duplicate(<標籤>)%TAB%<NPC 名稱>%TAB%<spanX>,<spanY>
+shop/cashshop/itemshop/pointshop/npc：-%TAB%duplicate(<標籤>)%TAB%<NPC 名稱>%TAB%<精靈圖 ID>
+shop/cashshop/itemshop/pointshop/npc：<地圖名稱>,<x>,<y>,<面向>%TAB%duplicate(<標籤>)%TAB%<NPC 名稱>%TAB%<精靈圖 ID>
+npc：-%TAB%duplicate(<標籤>)%TAB%<NPC 名稱>%TAB%<精靈圖 ID>,<triggerX>,<triggerY>
+npc：<地圖名稱>,<x>,<y>,<面向>%TAB%duplicate(<標籤>)%TAB%<NPC 名稱>%TAB%<精靈圖 ID>,<triggerX>,<triggerY>
 
-** Defina um objeto de função
+這會複製由 'label' 參照的 warp、shop、cashshop、itemshop、pointshop 或 NPC。
+複製的傳送點會繼承目的地位置。
+複製的商店會繼承商品清單。
+複製的 NPC 會繼承腳本程式碼。
+其餘項目（名稱、位置、面向、精靈圖 ID、延伸範圍／觸發區域）
+則由複製物件本身的定義提供，不會從原始物件繼承。
 
-function%TAB%script%TAB%<nome da função>%TAB%{<código>}
+** 建立函式物件
 
-Isso setá um objeto de função, que pode ser chamado com o comando 'callfunc' (veja
-abaixo). Este objeto será carregado em cada servidor de mapa separadamente, para que você possa obter
-de qualquer lugar. Não é possível chamar o código neste objeto por
-qualquer coisa diferente do comando de script 'callfunc'.
+function%TAB%script%TAB%<函式名稱>%TAB%{<程式碼>}
 
-A parte do código é o código do script que será executado sempre que a função for
-chamado com 'callfunc'. Tem que estar entre chaves, diferente de outros lugares onde
-usamos chaves, elas NÃO significam um parâmetro opcional.
+這會建立函式物件，可透過 'callfunc' 指令呼叫（請參閱下文）。
+此物件會分別載入每一台地圖伺服器，因此可從任何地圖伺服器呼叫。
+除了腳本指令 'callfunc' 之外，不能使用其他方式呼叫此物件中的程式碼。
 
-Uma vez que um objeto é definido que tem um campo 'código' para sua definição, ele
-contém comandos de script que podem ser acionados e executados.
+程式碼部分是透過 'callfunc' 呼叫函式時要執行的腳本內容。
+必須以大括號包住；此處的大括號與其他地方不同，並不代表選用參數。
 
-~ GID? RID? ~
+物件定義中若包含 '程式碼' 欄位，該欄位便會包含可觸發及執行的腳本指令。
 
-O que é um RID e por que você precisa saber
------------------------------------------
+~ GID？RID？ ~
 
-A maioria dos comandos e funções de script desejará solicitar dados sobre um
-personagem, armazenar variáveis ​​referenciadas a esse personagem, enviar coisas para o
-cliente conectado a esse personagem específico. Sempre que um script é invocado por um
-personagem, é passado um chamado RID - este é o número de identificação da conta de um
-personagem que fez com que o código fosse executado ao clicar nele, entrando em seu
-Zona OnTouch, ou outra.
+什麼是 RID？為什麼需要了解它？
+--------------------------------
 
-Se você estiver escrevendo apenas NPCs comuns, não precisa se preocupar com isso. No entanto,
-se você usar funções, se você usar temporizadores, se você usar script baseado em relógio
-ativação, você precisa estar ciente de todos os casos em que uma execução de script pode ser
-acionado sem um RID anexado. Isso fará com que muitos comandos e funções
-inutilizável, pois eles querem dados de um personagem específico, querem enviar coisas para
-um cliente específico, deseja armazenar variáveis ​​específicas para aquele personagem, e eles
-não saberia em qual personagem trabalhar se não houvesse RID.
+大多數腳本指令及函式都需要取得角色資料、儲存與角色關聯的變數，
+或向該角色連線的客戶端傳送資料。
+當角色觸發腳本時，系統會傳入一個稱為 RID 的識別值；
+它是觸發程式碼執行之角色所屬帳號的識別碼。
+例如，玩家點擊 NPC、進入 NPC 的 OnTouch 區域或透過其他方式觸發腳本時，
+系統便會提供 RID。
 
-A menos que você use 'attachrid' para anexar explicitamente um caractere ao script primeiro.
+如果只撰寫一般 NPC，通常不需要特別處理 RID。
+但是，若使用函式、計時器或依時鐘觸發的腳本，
+就必須留意哪些情況會在沒有附加 RID 的狀態下執行。
+許多指令與函式需要特定角色的資料、向特定客戶端傳送內容，
+或儲存該角色專屬的變數；若沒有 RID，系統便不知道應該對哪個角色執行操作。
 
-Sempre que dizemos "invocar personagem", queremos dizer "o personagem que está LIVRE é
-anexado ao script em execução. A função de script "playerattached" pode ser
-usado para verificar qual é o player atualmente anexado ao script (ele irá
-retornar 0 se não houver nenhum jogador anexado ou se o jogador anexado não estiver mais
-está conectado ao servidor de mapas).
+除非先使用 'attachrid'，明確將角色附加至腳本，否則不會有這些角色關聯資訊。
 
-Mas e quanto ao GID?
+本文件提到「觸發腳本的角色」時，指的是目前附加至正在執行腳本的角色。
+可使用腳本函式 'playerattached' 查詢目前附加的玩家。
+若沒有附加玩家，或附加的玩家已不再連線至地圖伺服器，函式會回傳 0。
+
+那麼 GID 又是什麼？
 -------------------
 
-GID significa Game ID de algo, pode ser o GID obtido
-através de mobspawn (comandos de controle de mob) ou do ID da conta de um personagem.
-Outra maneira seria clicar com o botão direito em um mob, NPC ou personagem como personagem do GM
-para visualizar o GID.
+GID 是某個物件的 Game ID（遊戲識別碼）。
+它可能是透過 mobspawn（怪物控制指令）取得的 GID，也可能是角色的帳號 ID。
+另一種取得方式，是以 GM 角色對怪物、NPC 或角色按滑鼠右鍵查看 GID。
 
-Veja também 'getpetinfo', 'getmercinfo', 'gethominfo' e 'geteleminfo'.
+另請參閱 'getpetinfo'、'getmercinfo'、'gethominfo' 及 'geteleminfo'。
 
-Isso é usado principalmente para a nova versão de habilidade e os comandos de controle de multidão
-implementado.
+GID 主要用於新版技能系統及怪物控制指令。
 
-Scripts de itens e animais de estimação
---------------------
+物品與寵物腳本
+--------------
 
-Cada item no banco de dados de itens tem três campos especiais - Script, EquipScript
-e UnEquipScript. O primeiro é o código de script executado toda vez que um personagem equipa o item,
-com o RID do personagem que o equipa. Toda vez que eles desequipam um item, todos
-os bônus temporários dados pelos comandos de script são limpos e todos os scripts
-são executados mais uma vez para reconstruí-los. Isso também acontece em vários outros
-situações (como no login), mas a lista completa é atualmente desconhecida.
+物品資料庫中的每個物品都有三個特殊欄位：Script、EquipScript 及 UnEquipScript。
+第一個欄位是角色裝備該物品時執行的腳本程式碼，
+執行時會附加裝備該物品的角色 RID。
+每當角色卸下物品時，腳本指令所提供的所有暫時性 bonus 都會清除，
+並再次執行所有相關腳本以重新建立這些 bonus。
+其他情況也可能觸發此流程（例如登入時），但目前尚不清楚完整觸發清單。
 
-EquipScript é um pedaço de código de script executado sempre que o item é usado por um personagem
-clicando duas vezes nele. O UnEquipScript é executado sempre que o
-o equipamento é desequipado por um personagem
+EquipScript 是角色以滑鼠左鍵雙擊使用物品時執行的腳本程式碼。
+UnEquipScript 則會在角色卸下裝備時執行。
 
-Nem todos os comandos de script funcionam corretamente nos scripts de itens. Onde os comandos e
-funções são conhecidas por serem destinadas especificamente para uso em scripts de itens, elas são
-descrito como tal.
+並非所有腳本指令都能在物品腳本中正常運作。
+若已知某些指令或函式專門供物品腳本使用，文件會特別註明。
 
-Cada animal de estimação no banco de dados de animais de estimação tem um campo PetScript, que determina o animal de estimação
-comportamento. Ele é invocado sempre que um pet do tipo especificado é gerado.
-(eclodido de um ovo ou carregado do servidor de char quando um personagem que tinha
-que o animal de estimação que os segue conecta) Isso pode ocorrer em algumas outras situações como
-bem. Não espere nada além de comandos definitivamente marcados como utilizáveis ​​em
-scripts de estimação para funcionarem lá de forma confiável.
+寵物資料庫中的每隻寵物都有 PetScript 欄位，用來決定寵物的行為。
+當指定類型的寵物被召喚時，就會執行此腳本。
+例如，寵物從蛋中孵化，或角色登入時由角色伺服器載入跟隨中的寵物。
+其他情況也可能觸發此腳本。
+除了明確標示可在寵物腳本中使用的指令外，不應假設其他指令都能在此環境中可靠運作。
 
-Números
--------
+數字
+----
 
-Além dos números decimais comuns, que não são nada especiais (embora
-não espere usar frações, pois TODOS os números são inteiros nesta linguagem),
-o mecanismo de script também lida com números hexadecimais, que de outra forma seriam
-idêntico. Escrever um número como '0x<dígitos hexadecimais>' fará com que ele seja reconhecido como um
-valor hexadecimal. Observe que 0x10 é igual a 16. Observe também que se você tentar
-para 'mes 0x10' ele imprimirá '16'.
+除了普通的十進位數字外（此處沒有特殊差異；但請勿使用小數，
+因為此腳本語言中的所有數字都是整數），
+腳本引擎也支援十六進位數字，其餘處理方式與一般數字相同。
+將數字寫成 '0x<十六進位數字>'，引擎便會將其識別為十六進位值。
+例如，0x10 等於 16。
+若執行 'mes 0x10'，顯示的內容會是 '16'。
 
-Os valores numéricos não podem exceder os limites de uma variável inteira: Qualquer número
-maior que INT64_MAX (9223372036854775807) ou menor que INT64_MIN
-(-9223372036854775808) será limitado a esses valores e causará um aviso
-a ser relatado.
+數值不可超出整數變數的範圍：
+大於 INT64_MAX（9223372036854775807）或小於 INT64_MIN（-9223372036854775808）的數字，
+會被限制在上述邊界值，並產生警告訊息。
 
 Variáveis
 ---------
