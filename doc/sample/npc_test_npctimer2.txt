@@ -1,15 +1,15 @@
-//===== rAthena Script =======================================
-//= Sample: Attached NPC Timers
+//===== rAthena 腳本範例 =======================================
+//= 範例：附加式 NPC 計時器
 //===== By: ==================================================
 //= rAthena Dev Team
-//===== Last Updated: ========================================
+//===== 最後更新： ========================================
 //= 20180831
-//===== Description: ========================================= 
-//= Demonstrates attached NPC timer commands.
+//===== 說明： ========================================= 
+//= 示範附加式 NPC 計時器指令。
 //============================================================
 
 prontera,156,186,0	script	NPCtimerTest::npctimer2X0000	116,{
-	mes "What would you like to know?";
+	mes "您想了解什麼？";
 	select("Tell me my level.");
 	mes "I need time to think...";
 	attachnpctimer;
