@@ -252,71 +252,63 @@ zeny_from_mobs: yes
 
 ---------------------------------------
 
-	5 = pharmacy success
-	6 = pharmacy failure
-	7 = base level up (super novice)
-	8 = job level up (super novice)
-	9 = base level up (taekwon)
-
----------------------------------------
-
 @displayskill <skill ID> {<skill level>}
 
-Displays the animation of a skill without really using it (debug function).
+僅播放指定技能的動畫，不會實際施放技能（除錯功能）。
 
 ---------------------------------------
 
 @option {<param 1> {<param 2> {<param 3>}}}
 
-Adds visual effects to the attached character.
-If no parameter is specified, a list of available options will be returned.
+為目前角色加入視覺效果。
+若未指定參數，系統會列出所有可用選項。
 
 ---------------------------------------
 
 @displaystatus <status type> <flag> <tick> {<val1> {<val2> {<val3>}}}
 
-Displays a status change without really applying it (debug function).
+僅顯示狀態變更效果，不會真正套用狀態（除錯功能）。
 
 ---------------------------------------
 
 @send <Hex Number> {<value>}
 
-Used for testing packet sends from the client (debug function).
-Value: <type=B(default),W,L><number> or S<length>"<string>"
+用於測試客戶端封包傳送（除錯功能）。
+Value：<type=B(default),W,L><number> 或 S<length>"<string>"
 
 ---------------------------------------
 
 @mapinfo {<type 0-3> {<map>}}
 
-Displays information about the current map or the one specified.
+顯示目前地圖或指定地圖的資訊。
 
-Available types:
--- 0: General information and mapflags (always shown).
--- 1: Players.
--- 2: NPCs.
--- 3: Chatrooms.
+可用類型：
+-- 0：一般資訊及 mapflag（必定顯示）。
+-- 1：玩家。
+-- 2：NPC。
+-- 3：聊天室。
 
-Output Example:
------- Map Info ------
-Map Name: prontera | Players In Map: 1 | NPCs In Map: 127 | Chats In Map: 0
------- Map Flags ------
-Town Map
-Autotrade Enabled
-PvP Flags: 
-GvG Flags: 
-Teleport Flags: 
-No Exp Penalty: On | No Zeny Penalty: On
-Weather Flags: Displays Night | 
-Other Flags: NoBranch | Reset | 
-Other Flags: 
+輸出範例：
+------ 地圖資訊 ------
+地圖名稱：prontera | 地圖玩家數：1 | NPC 數：127 | 聊天室數：0
+------ 地圖標記 ------
+城鎮地圖
+已啟用自動交易
+PvP 標記：
+GvG 標記：
+傳送標記：
+無經驗值懲罰：開啟 | 無 Zeny 懲罰：開啟
+天氣標記：顯示夜晚 |
+其他標記：NoBranch | Reset |
+其他標記：
 
 ---------------------------------------
 
 @gat
 
-Gives information about terrain/area (debug function).
+顯示地形／區域資訊（除錯功能）。
 
-Output Example: 
+輸出範例：
 prontera (x= 165, y= 202) 00 00 00 00 00
 prontera (x= 165, y= 201) 01 00 00 00 00
 prontera (x= 165, y= 200) 01 00 00 00 00
@@ -327,83 +319,83 @@ prontera (x= 165, y= 198) 01 00 00 00 00
 
 @showrate
 
-When VIP is enabled, the rate information always be shown when every player load map.
-Use this command to disable or enable that rate information.
+啟用 VIP 時，每位玩家載入地圖都會顯示倍率資訊。
+使用此指令可開啟或關閉倍率資訊顯示。
 
 ---------------------------------------
 
 ========================
-| 2. Database Commands |
+| 2. 資料庫指令 |
 ========================
 
 @mobinfo <mob name/ID>
 
-Displays monster information (rates, stats, drops, MVP data).
+顯示怪物資訊（倍率、能力值、掉落物品及 MVP 資料）。
 
-Example:
+範例：
 @mobinfo Poring
 
-Output:
-Monster: 'Poring'/'Poring'/'PORING' (1002)
-Lv: 1 HP:60 Base EXP:27 Job EXP:20 HIT:103 FLEE:183
+輸出：
+怪物：'Poring'/'Poring'/'PORING' (1002)
+等級：1 HP:60 Base EXP:27 Job EXP:20 HIT:103 FLEE:183
 DEF:2 MDEF:5 STR:6 AGI:1 VIT:1 INT:1 DEX:6 LUK:5
-ATK:8~9 Range:1~10~12 Size:Medium Race:Plant Element:Water (Lv:1)
-Drops:
- - Jellopy 70.00% - Knife[4] 1.00% etc...
- 
+ATK:8~9 距離:1~10~12 體型:中型 種族:植物 屬性:水（Lv:1）
+掉落物品：
+ - Jellopy 70.00% - Knife[4] 1.00% 等等……
+
 ---------------------------------------
 
 @iteminfo <item name/ID>
 
-Displays item information (type, price, weight, drops).
+顯示物品資訊（類型、價格、重量及掉落來源）。
 
-Example:
+範例：
 @iteminfo Jellopy
 
-Output:
-Item: 'Jellopy'/'Jellopy'[0] (909) Type: Etc. | Extra Effect: None
-NPC Buy:6z, Sell:3z | Weight: 1.0
-- Maximal monsters drop change: 75.00%
+輸出：
+物品：'Jellopy'/'Jellopy'[0] (909) 類型：其他 | 額外效果：無
+NPC 購買：6z，販售：3z | 重量：1.0
+- 怪物最高掉落機率：75.00%
 
 ---------------------------------------
 
 @whodrops <item name/ID>
 
-Displays a list of mobs which drop the specified item.
-Only the highest drop rates are shown. 
+列出會掉落指定物品的怪物。
+僅顯示最高的掉落機率。
 
 ---------------------------------------
 
 @autoloot {<%>}
 
-Enables or disables autolooting items from killed mobs.
-If a percentage is given, only items dropped at that rate and below will be autolooted.
+啟用或停用自動拾取怪物掉落物品的功能。
+若指定百分比，則只會自動拾取掉落機率等於或低於該數值的物品。
 
 ---------------------------------------
 
 @alootid <+/- item name/ID>
 @alootid reset
 
-Starts or stops autolooting a specified item.
-Typing "reset" will clear the autoloot item list.
-By default, 10 items can be autolooted at one time.
+開始或停止自動拾取指定物品。
+輸入 "reset" 會清空自動拾取物品清單。
+預設最多可同時設定 10 種物品。
 
 ---------------------------------------
 
 @autoloottype <+/- type name/ID>
 @autoloottype reset
 
-Starts or stops autolooting a specified item type.
-Type List: healing = 0, usable = 2, etc = 3, weapon = 4, armor = 5, card = 6, petegg = 7, petarmor = 8, ammo = 10
-Typing "reset" will clear the autoloot item list.
+開始或停止自動拾取指定類型的物品。
+類型清單：healing = 0、usable = 2、etc = 3、weapon = 4、armor = 5、card = 6、petegg = 7、petarmor = 8、ammo = 10。
+輸入 "reset" 會清空自動拾取類型清單。
 
 ---------------------------------------
 
 @mobsearch <monster name>
 
-Locates and displays the position of a certain mob on the current map.
+搜尋目前地圖中的指定怪物，並顯示其座標。
 
-Output Example:
+輸出範例：
 1[155:184] Poring
 2[154:188] Poring
 3[127:146] Poring
@@ -412,32 +404,92 @@ Output Example:
 
 @idsearch <item name>
 
-Looks up an item by name (or part of a name).
+依物品名稱或部分名稱搜尋物品。
 
 ---------------------------------------
 
 @showmobs <monster name/ID>
 
-Locates and displays the position of a certain mob on your mini-map.
-This shows up as a small white cross (+).
+在小地圖上標示指定怪物的位置。
+標記會以白色小十字（+）顯示。
 
 ---------------------------------------
 
 @whereis
 
-Displays the maps in which monster normally spawns.
-This does not include mobs summoned by scripts.
+顯示指定怪物通常出現的地圖。
+不包含由腳本召喚的怪物。
 
 ---------------------------------------
 
 @skillid <skill name>
 
-Looks up a skill by name (or part of a name).
+依技能名稱或部分名稱搜尋技能。
 
 ---------------------------------------
 
 @skilltree <skill ID> <target>
 
+列出指定角色取得該技能所需的前置條件。
+
+---------------------------------------
+
+@questskill {<skill ID>}
+@lostskill {<skill ID>}
+
+永久新增或移除指定的任務技能。
+若未指定技能 ID，系統會列出可用技能清單。
+
+---------------------------------------
+
+@useskill <skill ID> <skill level> <target>
+
+對指定目標施放指定等級的技能。
+
+範例：
+@useskill 28 5 Char2
+-> 對玩家 Char2 施放 5 級治癒術（Heal）。
+
+---------------------------------------
+
+==================================
+| 3. 玩家資訊指令 |
+==================================
+
+@commands
+
+顯示玩家可使用的 @ 指令清單。
+
+---------------------------------------
+
+@charcommands
+
+顯示玩家可使用的 # 指令清單。
+
+---------------------------------------
+
+@help <command>
+
+顯示指定指令的說明訊息。
+
+---------------------------------------
+
+@exp
+
+顯示目前等級及經驗進度百分比。
+
+輸出範例：
+Base 等級：13 (3.323%) | Job 等級：10 (0.000%)
+
+---------------------------------------
+
+@stats
+
+在聊天視窗顯示目前角色的能力值。
+
+---------------------------------------
+
+@storagelist <player name>
 Lists requirements to obtain the specified skill on the target character.
 
 ---------------------------------------
