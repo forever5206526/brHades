@@ -1,4 +1,5 @@
 @echo off
+chcp 65001 >nul
 rem This is and auto-restart script for the brHades Ragnarok Online Server Emulator.
 rem It will also keep the map server OPEN after it crashes to that errors may be
 rem more easily identified
@@ -12,7 +13,7 @@ if ["%~1"]==[""] (
  REM this is for backward compatibility
  set "target=watch"
 ) else set target=%~1
-echo "target=%target%"
+echo "執行目標：%target%"
 
 REM to avoid any localization issue
 set "login_running=false"
@@ -34,7 +35,7 @@ goto :EOF
 
 
 :Stop
-echo "Stoping all serv"
+echo "正在停止所有伺服器"
 call :stopLogin
 call :stopChar
 call :stopWeb
@@ -43,7 +44,7 @@ goto :EOF
 
 :Watch
 REM this is to align terminology with athena-start, (start with restart mode)
-echo "Starting all serv"
+echo "正在啟動所有伺服器"
 set "restart_mode=on"
 call :startLogin
 call :startChar
@@ -61,20 +62,20 @@ call :startMap
 goto :EOF
 
 :getStatus
-echo "Getting status of all serv"
+echo "正在查詢所有伺服器狀態"
 call :getLoginStatus
 call :getCharStatus
 call :getWebStatus
 call :getMapStatus
 
-if "%login_running%" == "false" ( echo "login_serv is not running"
-) else echo "login_serv is running pid=%LoginServPID%"
-if "%char_running%" == "false" ( echo "char_serv is not running"
-) else echo "char_serv is running pid=%CharServPID%"
-if "%web_running%" == "false" ( echo "web_serv is not running"
-) else echo "web_serv is running pid=%WebServPID%"
-if "%map_running%" == "false" ( echo "map_serv is not running"
-) else echo "map_serv is running pid=%MapServPID%"
+if "%login_running%" == "false" ( echo "登入伺服器目前未執行"
+) else echo "登入伺服器正在執行，處理程序識別碼：%LoginServPID%"
+if "%char_running%" == "false" ( echo "角色伺服器目前未執行"
+) else echo "角色伺服器正在執行，處理程序識別碼：%CharServPID%"
+if "%web_running%" == "false" ( echo "網頁伺服器目前未執行"
+) else echo "網頁伺服器正在執行，處理程序識別碼：%WebServPID%"
+if "%map_running%" == "false" ( echo "地圖伺服器目前未執行"
+) else echo "地圖伺服器正在執行，處理程序識別碼：%MapServPID%"
 
 goto :EOF
 
@@ -109,25 +110,25 @@ REM start sub targets
 :startLogin
 call :getLoginStatus
 if "%login_running%" == "false" ( start cmd /k logserv.bat %restart_mode%
-) else echo "Login serv is already running pid=%LoginServPID%"
+) else echo "登入伺服器已在執行，處理程序識別碼：%LoginServPID%"
 goto :EOF
 
 :startChar
 call :getCharStatus
 if "%char_running%" == "false" ( start cmd /k charserv.bat %restart_mode%
-) else echo "Char serv is already running, pid=%CharServPID%"
+) else echo "角色伺服器已在執行，處理程序識別碼：%CharServPID%"
 goto :EOF
 
 :startWeb
 call :getWebStatus
 if "%web_running%" == "false" ( start cmd /k webserv.bat %restart_mode%
-) else echo "Web serv is already running, pid=%WebServPID%"
+) else echo "網頁伺服器已在執行，處理程序識別碼：%WebServPID%"
 goto :EOF
 
 :startMap
 call :getMapStatus
 if "%map_running%" == "false" ( start cmd /k mapserv.bat %restart_mode%
-) else echo "Map serv is already running, pid=%MapServPID%"
+) else echo "地圖伺服器已在執行，處理程序識別碼：%MapServPID%"
 goto :EOF
 
 REM status sub targets
