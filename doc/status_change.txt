@@ -1508,11 +1508,11 @@ SC_VENOMIMPRESS	()
 	val1:
 
 SC_POISONINGWEAPON	(EFST_POISONINGWEAPON)
-	desc: Coat the user's equipped weapon with a new poison temporarily, which grants a chance of leaving the target infected with the current poison while physically attacking.
-	val1: GC_WEAPONRESEARCH Skill Level
-	val2: Poison Type
-	val3: Success Rate
-	val4: Caster's object ID (for mob_log_damage)
+	desc: 暫時以新毒藥塗抹使用者目前裝備的武器；使用物理攻擊時，有機率使目標感染目前設定的毒藥。
+	val1: GC_WEAPONRESEARCH 技能等級
+	val2: 毒藥類型
+	val3: 成功機率
+	val4: 施法者的物件 ID（供 mob_log_damage 使用）
 
 SC_WEAPONBLOCKING	()
 	desc:
@@ -1535,60 +1535,60 @@ SC_ROLLINGCUTTER	()
 	val1:
 
 SC_TOXIN	(EFST_TOXIN)
-	desc: Inflict damage, which causes the affected entity to flinch every 10 seconds; This will interrupt the skill casting, even if protected against it
-	val1: GC_WEAPONRESEARCH Skill Level
-	val2: Caster's object ID
+	desc: 造成傷害，並使目標每 10 秒出現一次受擊停頓；即使目標受到詠唱保護，此效果仍會中斷技能詠唱。
+	val1: GC_WEAPONRESEARCH 技能等級
+	val2: 施法者的物件 ID
 	val3:
-	val4: Remaining tick
+	val4: 剩餘計時
 
 SC_PARALYSE	(EFST_PARALYSE)
-	desc: Decrease both ASPD and Flee Rate by 10% and halve Movement Speed, which does not stack with Decrease AGI, Quagmire, Marsh Of Abyss or Freezing status
-	val1: GC_WEAPONRESEARCH Skill Level
+	desc: ASPD 與 FLEE 各降低 10%，移動速度減半；此效果不會與敏捷下降、泥沼術、深淵沼澤或凍結狀態疊加。
+	val1: GC_WEAPONRESEARCH 技能等級
 	val2:
 	val3:
-	val4: Tick
+	val4: 計時值
 
 SC_VENOMBLEED	(EFST_VENOMBLEED)
-	desc: Decrease Max HP by 15%
-	val1: GC_WEAPONRESEARCH Skill Level
+	desc: 最大 HP 降低 15%。
+	val1: GC_WEAPONRESEARCH 技能等級
 	val2:
 	val3:
-	val4: Tick
+	val4: 計時值
 
 SC_MAGICMUSHROOM	(EFST_MAGICMUSHROOM)
-	desc: Force the affected entity to use /heh emote, to randomly use skills and drain 3% of Max HP every 4 seconds
-	val1: GC_WEAPONRESEARCH Skill Level
-	val2: Caster's object ID
+	desc: 強制目標使用 /heh 表情，並隨機施放技能；每 4 秒消耗最大 HP 的 3%。
+	val1: GC_WEAPONRESEARCH 技能等級
+	val2: 施法者的物件 ID
 	val3:
-	val4: Remaining tick
+	val4: 剩餘計時
 
 SC_DEATHHURT	(EFST_DEATHHURT)
-	desc: Drop the healing effectiveness by 20%; This effect stacks with Critical Wounds
-	val1: GC_WEAPONRESEARCH Skill Level
+	desc: 治療效果降低 20%；此效果可與致命傷口（Critical Wounds）疊加。
+	val1: GC_WEAPONRESEARCH 技能等級
 	val2:
 	val3:
-	val4: Tick
+	val4: 計時值
 
 SC_PYREXIA	(EFST_PYREXIA)
-	desc: Cause Blind and Hallucination statuses; If the affected entity takes damage while under the effects of this poison, it will remain in flinching motion, which will interrupt the skill casting
-	val1: GC_WEAPONRESEARCH Skill Level
+	desc: 使目標陷入盲目與幻覺狀態；若目標在此毒藥效果期間受到傷害，會持續處於受擊動作，並因此中斷技能詠唱。
+	val1: GC_WEAPONRESEARCH 技能等級
 	val2:
 	val3:
-	val4: Remaining tick
+	val4: 剩餘計時
 
 SC_OBLIVIONCURSE	(EFST_OBLIVIONCURSE)
-	desc: Force the affected entity to use /? emote, block SP Recovery and cause Oblivion status; There is a chance (100% - (Target INT * 0.8)%) of being inflicted, with a minimum of 5%
-	val1: GC_WEAPONRESEARCH Skill Level
+	desc: 強制目標使用 /? 表情、停止 SP 恢復並陷入遺忘狀態；施加機率為 (100% - (目標 INT * 0.8)%)，最低為 5%。
+	val1: GC_WEAPONRESEARCH 技能等級
 	val2:
 	val3:
-	val4: Tick
+	val4: 計時值
 
 SC_LEECHESEND	(EFST_LEECHESEND)
-	desc: Drain (Target VIT * (SkillLv - 3)) + (Target HP / 100) HP each second
-	val1: GC_WEAPONRESEARCH Skill Level
-	val2: Caster's object ID
+	desc: 每秒吸取 (目標 VIT * (技能等級 - 3)) + (目標 HP / 100) 點 HP。
+	val1: GC_WEAPONRESEARCH 技能等級
+	val2: 施法者的物件 ID
 	val3:
-	val4: Remaining tick
+	val4: 剩餘計時
 
 SC_REFLECTDAMAGE	()
 	desc:
@@ -1644,10 +1644,10 @@ SC_CRYSTALIZE	()
 
 SC_STRIKING	(EFST_STRIKING)
 	desc:
-	val1: SO_STRIKING Skill Level
-	val2: Increased ATK
-	val3: SP Drain / Sec
-	val4: Tick Left (in sec)
+	val1: SO_STRIKING 技能等級
+	val2: ATK 增加值
+	val3: 每秒 SP 消耗量
+	val4: 剩餘計時（秒）
 
 SC_WARMER	()
 	desc:
