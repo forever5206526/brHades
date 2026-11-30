@@ -228,7 +228,7 @@ int32 login_mmo_auth_new(const char* userid, const char* pass, const char sex, c
 	if( new_reg_tick == 0 )
 		new_reg_tick = gettick();
 	if( DIFF_TICK(tick, new_reg_tick) < 0 && num_regs >= login_config.allowed_regs ) {
-		ShowNotice("Account registration denied (registration limit exceeded)\n");
+		ShowNotice("帳號註冊遭拒（已超過註冊數量上限）。\n");
 		return 3;
 	}
 
@@ -241,7 +241,7 @@ int32 login_mmo_auth_new(const char* userid, const char* pass, const char sex, c
 
 	// check if the account doesn't exist already
 	if( accounts->load_str(accounts, &acc, userid) ) {
-		ShowNotice("Attempt of creation of an already existant account (account: %s, sex: %c)\n", userid, sex);
+		ShowNotice("嘗試建立已存在的帳號（帳號：%s，性別：%c）。\n", userid, sex);
 		return 1; // 1 = Incorrect Password
 	}
 
@@ -265,7 +265,7 @@ int32 login_mmo_auth_new(const char* userid, const char* pass, const char sex, c
 	if( !accounts->create(accounts, &acc) )
 		return 0;
 
-	ShowNotice("Account creation (account %s, id: %d, sex: %c)\n", acc.userid, acc.account_id, acc.sex);
+	ShowNotice("已建立帳號（帳號：%s，帳號 ID：%d，性別：%c）。\n", acc.userid, acc.account_id, acc.sex);
 
 	if( DIFF_TICK(tick, new_reg_tick) > 0 ) {// Update the registration check.
 		num_regs = 0;
@@ -308,7 +308,7 @@ int32 login_mmo_auth(struct login_session_data* sd, bool isServer) {
 		for( dnsbl_serv = strtok(login_config.dnsbl_servs,","); dnsbl_serv != nullptr; dnsbl_serv = strtok(nullptr,",") ) {
 			sprintf(ip_dnsbl, "%s.%s", r_ip, trim(dnsbl_serv));
 			if( host2ip(ip_dnsbl) ) {
-				ShowInfo("DNSBL: (%s) Blacklisted. User Kicked.\n", r_ip);
+				ShowInfo("DNSBL：IP（%s）列入封鎖清單，已拒絕使用者連線。\n", r_ip);
 				return 3;
 			}
 		}
@@ -324,7 +324,7 @@ int32 login_mmo_auth(struct login_session_data* sd, bool isServer) {
 		{
 			// Encoded password
 			if( sd->passwdenc != 0 ){
-				ShowError( "Account '%s' could not be created because client side password encryption is enabled.\n", sd->userid );
+				ShowError( "無法建立帳號 '%s'，因為已啟用客戶端密碼加密。\n", sd->userid );
 				return 0; // unregistered id
 			}
 
@@ -340,34 +340,34 @@ int32 login_mmo_auth(struct login_session_data* sd, bool isServer) {
 	}
 
 	if( !accounts->load_str(accounts, &acc, sd->userid) ) {
-		ShowNotice("Unknown account (account: %s, ip: %s)\n", sd->userid, ip);
+		ShowNotice("未知帳號（帳號：%s，IP：%s）。\n", sd->userid, ip);
 		return 0; // 0 = Unregistered ID
 	}
 
 	if( !isServer && sex_str2num( acc.sex ) == SEX_SERVER ){
-		ShowWarning( "Connection refused: ip %s tried to log into server account '%s'\n", ip, sd->userid );
+		ShowWarning( "連線遭拒：IP %s 嘗試登入伺服器帳號 '%s'。\n", ip, sd->userid );
 		return 0; // 0 = Unregistered ID
 	}
 
 	if( !login_check_password( *sd, acc ) ) {
-		ShowNotice("Invalid password (account: '%s', ip: %s)\n", sd->userid, ip);
+		ShowNotice("密碼錯誤（帳號：'%s'，IP：%s）。\n", sd->userid, ip);
 		return 1; // 1 = Incorrect Password
 	}
 
 	if( acc.expiration_time != 0 && acc.expiration_time < time(nullptr) ) {
-		ShowNotice("Connection refused (account: %s, expired ID, ip: %s)\n", sd->userid, ip);
+		ShowNotice("連線遭拒（帳號：%s，帳號已過期，IP：%s）。\n", sd->userid, ip);
 		return 2; // 2 = This ID is expired
 	}
 
 	if( acc.unban_time != 0 && acc.unban_time > time(nullptr) ) {
 		char tmpstr[24];
 		timestamp2string(tmpstr, sizeof(tmpstr), acc.unban_time, login_config.date_format);
-		ShowNotice("Connection refused (account: %s, banned until %s, ip: %s)\n", sd->userid, tmpstr, ip);
+		ShowNotice("連線遭拒（帳號：%s，封鎖期限至 %s，IP：%s）。\n", sd->userid, tmpstr, ip);
 		return 6; // 6 = Your are Prohibited to log in until %s
 	}
 
 	if( acc.state != 0 ) {
-		ShowNotice("Connection refused (account: %s, state: %d, ip: %s)\n", sd->userid, acc.state, ip);
+		ShowNotice("連線遭拒（帳號：%s，帳號狀態：%d，IP：%s）。\n", sd->userid, acc.state, ip);
 		return acc.state - 1;
 	}
 
@@ -391,19 +391,19 @@ int32 login_mmo_auth(struct login_session_data* sd, bool isServer) {
 			int32 i;
 
 			if( !sd->has_client_hash ) {
-				ShowNotice("Client didn't send client hash (account: %s, ip: %s)\n", sd->userid, ip);
+				ShowNotice("客戶端未傳送客戶端雜湊值（帳號：%s，IP：%s）。\n", sd->userid, ip);
 				return 5;
 			}
 
 			for( i = 0; i < 16; i++ )
 				sprintf(&smd5[i * 2], "%02x", sd->client_hash[i]);
 
-			ShowNotice("Invalid client hash (account: %s, sent md5: %s, ip: %s)\n", sd->userid, smd5, ip);
+			ShowNotice("客戶端雜湊值無效（帳號：%s，收到的 MD5：%s，IP：%s）。\n", sd->userid, smd5, ip);
 			return 5;
 		}
 	}
 
-	ShowNotice("Authentication accepted (account: %s, id: %d, ip: %s)\n", sd->userid, acc.account_id, ip);
+	ShowNotice("驗證通過（帳號：%s，帳號 ID：%d，IP：%s）。\n", sd->userid, acc.account_id, ip);
 
 	// update session data
 	sd->account_id = acc.account_id;
@@ -425,7 +425,7 @@ int32 login_mmo_auth(struct login_session_data* sd, bool isServer) {
 	}
 
 	if( sd->sex != 'S' && sd->account_id < START_ACCOUNT_NUM )
-		ShowWarning("Account %s has account id %d! Account IDs must be over %d to work properly!\n", sd->userid, sd->account_id, START_ACCOUNT_NUM);
+		ShowWarning("帳號 %s 的帳號 ID 為 %d！帳號 ID 必須大於 %d 才能正常運作！\n", sd->userid, sd->account_id, START_ACCOUNT_NUM);
 
 	return -1; // account OK
 }
@@ -537,7 +537,7 @@ int32 login_lan_config_read(const char *lancfgName) {
 	char line[1024], w1[64], w2[64], w3[64], w4[64];
 
 	if((fp = fopen(lancfgName, "r")) == nullptr) {
-		ShowWarning("LAN Support configuration file is not found: %s\n", lancfgName);
+		ShowWarning("找不到 LAN 支援設定檔：%s。\n", lancfgName);
 		return 1;
 	}
 
@@ -549,13 +549,13 @@ int32 login_lan_config_read(const char *lancfgName) {
 
 		if(sscanf(line,"%63[^:]: %63[^:]:%63[^:]:%63[^\r\n]", w1, w2, w3, w4) != 4)
 		{
-			ShowWarning("Error syntax of configuration file %s in line %d.\n", lancfgName, line_num);
+			ShowWarning("設定檔 %s 第 %d 行的語法錯誤。\n", lancfgName, line_num);
 			continue;
 		}
 
 		if( strcmpi(w1, "subnet") == 0 ){
 			if(subnet_count>=s_subnet) { //We skip instead of break in case we want to add other conf in that file.
-				ShowError("%s: Too many subnets defined, skipping line %d...\n", lancfgName, line_num);
+				ShowError("%s：子網路定義數量過多，略過第 %d 行……\n", lancfgName, line_num);
 				continue;
 			}
 			subnet[subnet_count].mask = str2ip(w2);
@@ -564,7 +564,7 @@ int32 login_lan_config_read(const char *lancfgName) {
 
 			if( (subnet[subnet_count].char_ip & subnet[subnet_count].mask) != (subnet[subnet_count].map_ip & subnet[subnet_count].mask) )
 			{
-				ShowError("%s: Configuration Error: The char server (%s) and map server (%s) belong to different subnetworks!\n", lancfgName, w3, w4);
+				ShowError("%s：設定錯誤：角色伺服器（%s）與地圖伺服器（%s）不屬於相同子網路！\n", lancfgName, w3, w4);
 				continue;
 			}
 
@@ -589,7 +589,7 @@ bool login_config_read(const char* cfgName, bool normal) {
 	char line[1024], w1[32], w2[1024];
 	FILE* fp = fopen(cfgName, "r");
 	if (fp == nullptr) {
-		ShowError("Configuration file (%s) not found.\n", cfgName);
+		ShowError("找不到設定檔（%s）。\n", cfgName);
 		return false;
 	}
 	while(fgets(line, sizeof(line), fp)) {
@@ -623,7 +623,7 @@ bool login_config_read(const char* cfgName, bool normal) {
 		else if(!strcmpi(w1,"console_silent")) {
 			msg_silent = atoi(w2);
 			if( msg_silent ) /* only bother if we actually have this enabled */
-				ShowInfo("Console Silent Setting: %d\n", atoi(w2));
+				ShowInfo("主控台靜音設定：%d。\n", atoi(w2));
 		}
 		else if (strcmpi(w1, "console_msg_log") == 0)
 			console_msg_log = atoi(w2);
@@ -702,10 +702,10 @@ bool login_config_read(const char* cfgName, bool normal) {
 		else if(strcmpi(w1, "chars_per_account") == 0) { //maxchars per account [Sirius]
 			login_config.char_per_account = atoi(w2);
 			if( login_config.char_per_account > MAX_CHARS ) {
-				ShowWarning("Exceeded limit of max chars per account '%d'. Capping to '%d'.\n", login_config.char_per_account, MAX_CHARS);
+				ShowWarning("每個帳號的角色數量 '%d' 超過上限，已限制為 '%d'。\n", login_config.char_per_account, MAX_CHARS);
 				login_config.char_per_account = MAX_CHARS;
 			}else if( login_config.char_per_account < 0 ){
-				ShowWarning("Max chars per account '%d' is negative. Capping to '%d'.\n", login_config.char_per_account, MIN_CHARS);
+				ShowWarning("每個帳號的角色數量 '%d' 為負數，已修正為 '%d'。\n", login_config.char_per_account, MIN_CHARS);
 				login_config.char_per_account = MIN_CHARS;
 			}
 		}
@@ -718,7 +718,7 @@ bool login_config_read(const char* cfgName, bool normal) {
 			else
 				login_config.vip_sys.char_increase = atoi(w2);
 			if (login_config.vip_sys.char_increase > (uint32)MAX_CHARS-login_config.char_per_account) {
-				ShowWarning("vip_char_increase too high, can only go up to %d, according to your char_per_account config %d\n",
+				ShowWarning("vip_char_increase 設定過高；依照 char_per_account 設定值 %d，最多只能增加至 %d。\n",
 					MAX_CHARS-login_config.char_per_account,login_config.char_per_account);
 				login_config.vip_sys.char_increase = MAX_CHARS-login_config.char_per_account;
 			}
@@ -737,7 +737,7 @@ bool login_config_read(const char* cfgName, bool normal) {
 		}
 	}
 	fclose(fp);
-	ShowInfo("Finished reading %s.\n", cfgName);
+	ShowInfo("已完成讀取設定檔：%s。\n", cfgName);
 	return true;
 }
 
