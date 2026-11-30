@@ -5224,18 +5224,18 @@ IT_WEAPON、IT_ARMOR、IT_PETARMOR 及 IT_SHADOWGEAR 類型的物品預設會以
 製作成功率與該物品等級所對應技能的成功率相同。
 若未指定技能 ID，成功率則為 50%。
 
-Os níveis de itens válidos são:
+有效的物品等級如下：
 
-1 - Armas de nível 1
-2 - Armas de nível 2
-3 - Armas de nível 3
-21 - Pedras e Metais de Ferreiro
-22 - Poções do Alquimista, Água Benta, Veneno Mortal da Cruz Assassina
-23 - Conversores Elementares
+1 - 1 級武器
+2 - 2 級武器
+3 - 3 級武器
+21 - 鐵匠用石材與金屬
+22 - 鍊金術師藥水、聖水、十字刺客致命毒藥
+23 - 屬性轉換器
 
 ---------------------------------------
 
-*cozinhar <nível do prato>;
+*cooking <料理等級>;
 
 此指令會在目前附加角色所連線的客戶端開啟料理製作視窗。
 '料理等級' 是用來決定可以製作哪個等級料理的數值。
@@ -5243,25 +5243,25 @@ Os níveis de itens válidos são:
 
 若目前角色沒有足夠的料理材料，視窗將不會顯示可製作項目。
 
-Os níveis de pratos válidos são:
+有效的料理等級如下：
 
-11 - Prato Nível 1
-12 - Prato Nível 2
-13 - Prato Nível 3
-14 - Prato Nível 4
-15 - Prato Nível 5
-16 - Prato Nível 6
-17 - Prato Nível 7
-18 - Prato Nível 8
-19 - Prato Nível 9
-20 - Prato Nível 10
+11 - 料理 1
+12 - 料理 2
+13 - 料理 3
+14 - 料理 4
+15 - 料理 5
+16 - 料理 6
+17 - 料理 7
+18 - 料理 8
+19 - 料理 9
+20 - 料理 10
 
 雖然必須指定料理等級，但即使指定為 1，實際上想製作的是 10 級料理也沒有關係；
 只要持有製作該料理所需的材料，此指令仍可正常運作。
 
 ---------------------------------------
 
-*makerune <% bônus de sucesso>{,<char_id>};
+*makerune <成功率加成>{,<角色 ID>};
 
 此指令會在目前附加角色所連線的客戶端開啟符文製作視窗。
 由於此指令在官方設定中用於製作符文原石，因此必須指定成功率加成（會加到基礎公式中）。
@@ -5271,7 +5271,7 @@ Os níveis de pratos válidos são:
 
 ---------------------------------------
 
-*successremovecards <slot de equipamento>;
+*successremovecards <裝備欄位>;
 
 此指令會從呼叫者角色指定裝備欄位中的物品，移除 db/item_db.yml 所定義卡槽內的所有卡片，
 並將移除的卡片建立為新物品交給該角色。
@@ -5279,7 +5279,7 @@ Os níveis de pratos válidos são:
 
 ---------------------------------------
 
-*failedremovecards <slot de equipamento>,<tipo>;
+*failedremovecards <裝備欄位>,<類型>;
 
 此指令會移除呼叫者角色指定裝備欄位物品中的所有卡片。
 'tipo' 用來決定物品及卡片的處理方式：
@@ -5292,20 +5292,20 @@ Os níveis de pratos válidos são:
 
 ---------------------------------------
 
-*reparar <número do item quebrado>{,<char_id>};
+*repair <損壞物品編號>{,<角色 ID>};
 
 此指令會修復一件損壞的裝備，使用的損壞物品清單與 'getbrokenid' 所提供的清單相同。
 
 ---------------------------------------
 
-*reparar todos {<char_id>};
+*repairall {<角色 ID>};
 
 此指令會修復目前附加玩家物品欄中的所有損壞裝備。
 若有任何物品成功修復，畫面會顯示修復特效；否則指令會直接結束，不顯示訊息。
 
 ---------------------------------------
 
-*successrefitem <slot de equipamento>{,<contagem>{,<id_char>}};
+*successrefitem <裝備欄位>{,<次數>{,<角色 ID>}};
 
 此指令會將呼叫者角色指定裝備欄位中的物品精煉 +1；若有指定次數，則依指定次數精煉。
 裝備欄位清單請參閱 'getequipid'。
@@ -5314,14 +5314,14 @@ Os níveis de pratos válidos são:
 
 ---------------------------------------
 
-*failedrefitem <slot de equipamento>{,<char_id>};
+*failedrefitem <裝備欄位>{,<角色 ID>};
 
 此指令會讓呼叫者角色指定裝備欄位中的物品精煉失敗，並摧毀該物品。
 角色身上也會顯示「精煉失敗」特效，聊天視窗則會顯示相應訊息。
 
 ---------------------------------------
 
-*downrefitem <slot de equipamento>{,<contagem>{,<id_char>}};
+*downrefitem <裝備欄位>{,<次數>{,<角色 ID>}};
 
 此指令會將呼叫者角色指定裝備欄位中的物品精煉等級降低 1；若有指定次數，則依指定次數降低。
 裝備欄位清單請參閱 'getequipid'。
@@ -5329,7 +5329,7 @@ Os níveis de pratos válidos são:
 
 ---------------------------------------
 
-*unequip <slot de equipamento>{,<char_id>};
+*unequip <裝備欄位>{,<角色 ID>};
 
 此指令會卸下呼叫者角色指定裝備欄位目前穿戴的裝備。
 可用裝備欄位的完整清單請參閱 'getequipid'。
@@ -5338,7 +5338,7 @@ Os níveis de pratos válidos são:
 
 ---------------------------------------
 
-*delequip <slot de equipamento>{,<char_id>};
+*delequip <裝備欄位>{,<角色 ID>};
 
 此指令會摧毀呼叫者角色指定裝備欄位中目前穿戴的物品。
 可用裝備欄位的完整清單請參閱 'getequipid'。
@@ -5347,7 +5347,7 @@ Os níveis de pratos válidos são:
 
 ---------------------------------------
 
-*breakequip <slot de equipamento>{,<char_id>};
+*breakequip <裝備欄位>{,<角色 ID>};
 
 此指令會使呼叫者角色指定裝備欄位中目前穿戴的所有物品損壞，並將其卸下。
 可用裝備欄位的完整清單請參閱 'getequipid'。
@@ -5356,14 +5356,14 @@ Os níveis de pratos válidos são:
 
 ---------------------------------------
 
-*limpar item {<char_id>};
+*clearitem {<角色 ID>};
 
 此指令會摧毀呼叫者角色物品欄中的所有物品（包括已裝備的物品）。
 不會影響其他位置的物品，例如個人倉庫或手推車。
 
 ---------------------------------------
 
-*equipar <物品 ID>{,<id_do_caractere>};
+*equip <物品 ID>{,<角色 ID>};
 *autoequip <物品 ID>,<opção>;
 
 這些指令用於替目前附加的角色裝備物品。
@@ -5374,17 +5374,17 @@ Os níveis de pratos válidos são:
 範例：
 
 // 若角色物品欄持有 1104（闊劍），此範例會將其裝備。
-	equipar 1104;
+	equip 1104;
 
 // 角色取得彎刀時，現在會自動裝備該物品。
-	autoequipamento 1104,1;
+	autoequip 1104,1;
 
 // 角色不再自動裝備取得的彎刀。
-	autoequipamento 1104,0;
+	autoequip 1104,0;
 
 ---------------------------------------
 
-*buyingstore <slots>;
+*buyingstore <欄位數量>;
 
 開啟購買商店的準備視窗，效果與技能「開設購買商店」相同，但不需要消耗技能要求的物品。
 可使用的欄位數量由伺服器限制為
@@ -5392,7 +5392,7 @@ Os níveis de pratos válidos são:
 
 範例：
 	// 讓玩家有機會購買 4 種不同的物品。
-	comprandoloja 4;
+	buyingstore 4;
 
 ---------------------------------------
 
