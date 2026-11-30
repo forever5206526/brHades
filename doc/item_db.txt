@@ -43,40 +43,40 @@ Cash         - 另一種延遲消耗類型，使用前需要玩家確認。
 SubType：表示道具武器的類別。
 
 武器類型如下：
-Fist        - Punho
-Dagger      - Adaga
-1hSword     - Espada de 1 mão
-2hSword     - Espada de 2 mãos
-1hSpear     - Lança de 1 mão
-2hSpear     - Lança de 2 mãos
-1hAxe       - Machado de 1 mão
-2hAxe       - Machado de 2 mãos
-Mace        - Maça
-Staff       - Cajado
-Bow         - Arco
-Knuckle     - Soqueira
-Musical     - Instrumento Musical
-Whip        - Chicote
-Book        - Livro
+Fist        - 拳套
+Dagger      - 短劍
+1hSword     - 單手劍
+2hSword     - 雙手劍
+1hSpear     - 單手矛
+2hSpear     - 雙手矛
+1hAxe       - 單手斧
+2hAxe       - 雙手斧
+Mace        - 鈍器
+Staff       - 法杖
+Bow         - 弓
+Knuckle     - 拳套
+Musical     - 樂器
+Whip        - 鞭子
+Book        - 書籍
 Katar       - Katar
-Revolver    - Revólver
+Revolver    - 左輪手槍
 Rifle       - Rifle
-Gatling     - Metralhadora Gatling
-Shotgun     - Espingarda
-Grenade     - Granada
+Gatling     - 格林機槍
+Shotgun     - 散彈槍
+Grenade     - 榴彈
 Huuma       - Huuma Shuriken
-2hStaff     - Cajado de 2 mãos
+2hStaff     - 雙手法杖
 
 彈藥類型如下：
-Arrow       - Flecha
-Dagger      - Adaga
-Bullet      - Bala
-Shell       - Cartucho
-Grenade     - Granada
+Arrow       - 箭矢
+Dagger      - 短劍
+Bullet      - 子彈
+Shell       - 砲彈
+Grenade     - 榴彈
 Shuriken    - Shuriken
 Kunai       - Kunai
-CannonBall  - Bala de Canhão
-ThrowWeapon - Arma de Arremesso
+CannonBall  - 加農砲彈
+ThrowWeapon - 投擲武器
 
 卡片類型如下：
 Normal（預設）
@@ -119,34 +119,34 @@ Slots：道具擁有的插槽數量。
 Jobs：可裝備此道具的職業。
 
 All          - 適用於下列所有職業。
-Acolyte      - Clérigo
-Alchemist    - Alquimista
-Archer       - Arqueiro
-Assassin     - Assassino
-BardDancer   - Menestrel/Maestro
-Blacksmith   - Ferreiro
-Crusader     - Paladino
-Gunslinger   - Justiceiro
-Hunter       - Caçador
-KagerouOboro - Kagerou/Oboro
-Knight       - Cavaleiro
-Mage         - Mago
-Merchant     - Mercador
-Monk         - Monge
-Ninja        - Ninja
-Novice       - Noviço
-Priest       - Sacerdote
-Rebellion    - Rebelde
-Rogue        - Arruaceiro
-Sage         - Sábio
-SoulLinker   - Conecta-Almas
-StarGladiator - Estrela Gladiadora
-Summoner     - Invocador
-SuperNovice  - Superaprendiz
-Swordman     - Espadachim
-Taekwon      - Taekwon
-Thief        - Ladrão
-Wizard       - Bruxo
+Acolyte      - 服事
+Alchemist    - 煉金術師
+Archer       - 弓箭手
+Assassin     - 刺客
+BardDancer   - 詩人／舞孃
+Blacksmith   - 鐵匠
+Crusader     - 十字軍
+Gunslinger   - 神槍手
+Hunter       - 獵人
+KagerouOboro - 影狼／朧
+Knight       - 騎士
+Mage         - 法師
+Merchant     - 商人
+Monk         - 武僧
+Ninja        - 忍者
+Novice       - 新手
+Priest       - 祭司
+Rebellion    - 叛亂者
+Rogue        - 流氓
+Sage         - 賢者
+SoulLinker   - 悟靈士
+StarGladiator - 拳聖
+Summoner     - 召喚師
+SuperNovice  - 超級初心者
+Swordman     - 劍士
+Taekwon      - 跆拳道士
+Thief        - 盜賊
+Wizard       - 巫師
 
 ---------------------------------------
 
@@ -406,6 +406,6 @@ PetEquipSkills：寵物可裝備的技能（僅適用 Renewal）。
 
 ---------------------------------------
 
-PetEquipEvolutions：寵物可進行的進化類型。 (Apenas Renovação)
+PetEquipEvolutions：寵物可進行的進化類型（僅適用 Renewal）。
 
 以上列出 Ragnarok Online 道具資料檔中可能包含的部分屬性與資訊。每件道具可有各自的專屬屬性，並非所有道具都會包含上述全部欄位。
