@@ -234,7 +234,7 @@ int32 map_freeblock (struct block_list *bl)
 		aFree(bl);
 		bl = nullptr;
 		if (block_free_count >= block_free_max)
-			ShowWarning("map_freeblock: too many free block! %d %d\n", block_free_count, block_free_lock);
+			ShowWarning("map_freeblock：待釋放區塊過多！區塊數：%d，鎖定數：%d。\n", block_free_count, block_free_lock);
 	} else
 		block_free[block_free_count++] = bl;
 
@@ -262,7 +262,7 @@ int32 map_freeblock_unlock (void)
 		}
 		block_free_count = 0;
 	} else if (block_free_lock < 0) {
-		ShowError("map_freeblock_unlock: lock count < 0 !\n");
+		ShowError("map_freeblock_unlock：鎖定計數小於 0！\n");
 		block_free_lock = 0;
 	}
 
@@ -273,7 +273,7 @@ int32 map_freeblock_unlock (void)
 // Called each 1s
 TIMER_FUNC(map_freeblock_timer){
 	if (block_free_lock > 0) {
-		ShowError("map_freeblock_timer: block_free_lock(%d) is invalid.\n", block_free_lock);
+		ShowError("map_freeblock_timer：block_free_lock（%d）數值無效。\n", block_free_lock);
 		block_free_lock = 1;
 		map_freeblock_unlock();
 	}
@@ -359,7 +359,7 @@ int32 map_addblock(struct block_list* bl)
 	nullpo_ret(bl);
 
 	if (bl->prev != nullptr) {
-		ShowError("map_addblock: bl->prev != nullptr\n");
+		ShowError("map_addblock：bl->prev 不為 nullptr。\n");
 		return 1;
 	}
 
@@ -369,7 +369,7 @@ int32 map_addblock(struct block_list* bl)
 
 	if( m < 0 )
 	{
-		ShowError("map_addblock: invalid map id (%d), only %d are loaded.\n", m, map_num);
+		ShowError("map_addblock：地圖 ID（%d）無效，目前僅載入 %d 張地圖。\n", m, map_num);
 		return 1;
 	}
 
@@ -380,7 +380,7 @@ int32 map_addblock(struct block_list* bl)
 
 	if( x < 0 || x >= mapdata->xs || y < 0 || y >= mapdata->ys )
 	{
-		ShowError("map_addblock: out-of-bounds coordinates (\"%s\",%d,%d), map is %dx%d\n", mapdata->name, x, y, mapdata->xs, mapdata->ys);
+		ShowError("map_addblock：地圖「%s」座標（%d，%d）超出範圍；地圖大小為 %d × %d。\n", mapdata->name, x, y, mapdata->xs, mapdata->ys);
 		return 1;
 	}
 
@@ -417,7 +417,7 @@ int32 map_delblock(struct block_list* bl)
 	if (bl->prev == nullptr) {
 		if (bl->next != nullptr) {
 			// can't delete block (already at the beginning of the chain)
-			ShowError("map_delblock error : bl->next!=nullptr\n");
+			ShowError("map_delblock：bl->next 不為 nullptr。\n");
 		}
 		return 0;
 	}
@@ -721,7 +721,7 @@ int32 map_foreachinrangeV(int32 (*func)(struct block_list*,va_list),struct block
 	}
 
 	if( bl_list_count >= BL_LIST_MAX )
-		ShowWarning("map_foreachinrange: block count too many!\n");
+		ShowWarning("map_foreachinrange：區塊數量過多！\n");
 
 	map_freeblock_lock();
 
@@ -843,7 +843,7 @@ int32 map_foreachinareaV(int32 (*func)(struct block_list*, va_list), int16 m, in
 	}
 
 	if (bl_list_count >= BL_LIST_MAX)
-		ShowWarning("map_foreachinarea: block count too many!\n");
+		ShowWarning("map_foreachinarea：區塊數量過多！\n");
 
 	map_freeblock_lock();
 
@@ -944,7 +944,7 @@ int32 map_forcountinrange(int32 (*func)(struct block_list*,va_list), struct bloc
 		}
 
 	if( bl_list_count >= BL_LIST_MAX )
-		ShowWarning("map_forcountinrange: block count too many!\n");
+		ShowWarning("map_forcountinrange：區塊數量過多！\n");
 
 	map_freeblock_lock();
 
@@ -1004,7 +1004,7 @@ int32 map_forcountinarea(int32 (*func)(struct block_list*,va_list), int16 m, int
 						bl_list[ bl_list_count++ ] = bl;
 
 	if( bl_list_count >= BL_LIST_MAX )
-		ShowWarning("map_forcountinarea: block count too many!\n");
+		ShowWarning("map_forcountinarea：區塊數量過多！\n");
 
 	map_freeblock_lock();
 
@@ -1136,7 +1136,7 @@ int32 map_foreachinmovearea(int32 (*func)(struct block_list*,va_list), struct bl
 	}
 
 	if( bl_list_count >= BL_LIST_MAX )
-		ShowWarning("map_foreachinmovearea: block count too many!\n");
+		ShowWarning("map_foreachinmovearea：區塊數量過多！\n");
 
 	map_freeblock_lock();	// Prohibit the release from memory
 
@@ -1185,7 +1185,7 @@ int32 map_foreachincell(int32 (*func)(struct block_list*,va_list), int16 m, int1
 				bl_list[ bl_list_count++ ] = bl;
 
 	if( bl_list_count >= BL_LIST_MAX )
-		ShowWarning("map_foreachincell: block count too many!\n");
+		ShowWarning("map_foreachincell：區塊數量過多！\n");
 
 	map_freeblock_lock();
 
@@ -1370,7 +1370,7 @@ int32 map_foreachinpath(int32 (*func)(struct block_list*,va_list),int16 m,int16 
 		}
 
 	if( bl_list_count >= BL_LIST_MAX )
-		ShowWarning("map_foreachinpath: block count too many!\n");
+		ShowWarning("map_foreachinpath：區塊數量過多！\n");
 
 	map_freeblock_lock();
 
@@ -1537,7 +1537,7 @@ int32 map_foreachindir(int32 (*func)(struct block_list*, va_list), int16 m, int1
 	}
 
 	if( bl_list_count >= BL_LIST_MAX )
-		ShowWarning("map_foreachindir: block count too many!\n");
+		ShowWarning("map_foreachindir：區塊數量過多！\n");
 
 	map_freeblock_lock();
 
@@ -1583,7 +1583,7 @@ int32 map_foreachinmap(int32 (*func)(struct block_list*,va_list), int16 m, int32
 					bl_list[ bl_list_count++ ] = bl;
 
 	if( bl_list_count >= BL_LIST_MAX )
-		ShowWarning("map_foreachinmap: block count too many!\n");
+		ShowWarning("map_foreachinmap：區塊數量過多！\n");
 
 	map_freeblock_lock();
 
@@ -1622,7 +1622,7 @@ int32 map_get_new_object_id(void)
 	}
 
 	if( i == last_object_id ) {
-		ShowError("map_addobject: no free object id!\n");
+		ShowError("map_addobject：沒有可用的物件 ID！\n");
 		return 0;
 	}
 
@@ -1640,7 +1640,7 @@ TIMER_FUNC(map_clearflooritem_timer){
 	struct flooritem_data* fitem = (struct flooritem_data*)idb_get(id_db, id);
 
 	if (fitem == nullptr || fitem->bl.type != BL_ITEM || (fitem->cleartimer != tid)) {
-		ShowError("map_clearflooritem_timer : error\n");
+		ShowError("map_clearflooritem_timer：地面物品計時器發生錯誤。\n");
 		return 1;
 	}
 
@@ -2671,7 +2671,7 @@ bool map_addnpc(int16 m,struct npc_data *nd)
 
 	if( mapdata->npc_num == MAX_NPC_PER_MAP )
 	{
-		ShowWarning("too many NPCs in one map %s\n",mapdata->name);
+		ShowWarning("地圖 %s 中的 NPC 數量過多。\n",mapdata->name);
 		return false;
 	}
 
@@ -2729,7 +2729,7 @@ int32 map_addinstancemap(int32 src_m, int32 instance_id, bool no_mapflag)
 
 	if(strlen(name) > 20) {
 		// against buffer overflow
-		ShowError("map_addinstancemap: Map name \"%s\" is too long.\n", name);
+		ShowError("map_addinstancemap：地圖名稱「%s」過長。\n", name);
 		return -2;
 	}
 
@@ -2745,7 +2745,7 @@ int32 map_addinstancemap(int32 src_m, int32 instance_id, bool no_mapflag)
 		dst_m = map_num++;
 	else {
 		// Out of bounds
-		ShowError("map_addinstancemap failed. map_num(%d) > map_max(%d)\n", map_num, MAX_MAP_PER_SERVER);
+		ShowError("map_addinstancemap：新增副本地圖失敗，map_num（%d）超過 map_max（%d）。\n", map_num, MAX_MAP_PER_SERVER);
 		return -3;
 	}
 
@@ -2789,7 +2789,7 @@ int32 map_addinstancemap(int32 src_m, int32 instance_id, bool no_mapflag)
 	if(!no_mapflag)
 		map_data_copy(dst_map, src_map);
 
-	ShowInfo("[Instance] Created map '%s' (%d) from '%s' (%d).\n", dst_map->name, dst_map->m, name, src_map->m);
+	ShowInfo("[副本] 已從地圖「%s」（%d）建立地圖「%s」（%d）。\n", dst_map->name, dst_map->m, name, src_map->m);
 
 	map_addmap2db(dst_map);
 
@@ -2962,7 +2962,7 @@ TIMER_FUNC(map_removemobs_timer){
 
 	if (m < 0)
 	{	//Incorrect map id!
-		ShowError("map_removemobs_timer error: timer %d points to invalid map %d\n",tid, m);
+		ShowError("map_removemobs_timer：計時器 %d 指向無效的地圖 %d。\n",tid, m);
 		return 0;
 	}
 
@@ -2970,7 +2970,7 @@ TIMER_FUNC(map_removemobs_timer){
 
 	if (mapdata->mob_delete_timer != tid)
 	{	//Incorrect timer call!
-		ShowError("map_removemobs_timer mismatch: %d != %d (map %s)\n",mapdata->mob_delete_timer, tid, mapdata->name);
+		ShowError("map_removemobs_timer：計時器不相符，%d != %d（地圖：%s）。\n",mapdata->mob_delete_timer, tid, mapdata->name);
 		return 0;
 	}
 	mapdata->mob_delete_timer = INVALID_TIMER;
@@ -3195,7 +3195,7 @@ inline static struct mapcell map_gat2cell(int32 gat) {
 		case 5: cell.walkable = 0; cell.shootable = 1; cell.water = 0; break; // gap (snipable)
 		case 6: cell.walkable = 1; cell.shootable = 1; cell.water = 0; break; // ???
 		default:
-			ShowWarning("map_gat2cell: unrecognized gat type '%d'\n", gat);
+			ShowWarning("map_gat2cell：無法識別的 GAT 類型「%d」。\n", gat);
 			break;
 	}
 
@@ -3209,7 +3209,7 @@ static int32 map_cell2gat(struct mapcell cell)
 	if( cell.walkable == 1 && cell.shootable == 1 && cell.water == 1 ) return 3;
 	if( cell.walkable == 0 && cell.shootable == 1 && cell.water == 0 ) return 5;
 
-	ShowWarning("map_cell2gat: cell has no matching gat type\n");
+	ShowWarning("map_cell2gat：找不到與此儲存格相符的 GAT 類型。\n");
 	return 1; // default to 'wall'
 }
 
@@ -3327,7 +3327,7 @@ void map_setcell(int16 m, int16 x, int16 y, cell_t cell, bool flag)
 		case CELL_ICEWALL:		 mapdata->cell[j].icewall = flag;		  break;
 		case CELL_NOBUYINGSTORE: mapdata->cell[j].nobuyingstore = flag; break;
 		default:
-			ShowWarning("map_setcell: invalid cell type '%d'\n", (int32)cell);
+			ShowWarning("map_setcell：儲存格類型「%d」無效。\n", (int32)cell);
 			break;
 	}
 }
@@ -3562,7 +3562,7 @@ static char *map_init_mapcache(FILE *fp)
 
 	// Read file into buffer..
 	if(fread(buffer, 1, size, fp) != size) {
-		ShowError("map_init_mapcache: Could not read entire mapcache file\n");
+		ShowError("map_init_mapcache：無法完整讀取地圖快取檔案。\n");
 		return nullptr;
 	}
 
@@ -3598,7 +3598,7 @@ static int32 forceinline map_readfromcache(struct map_data *m, char *buffer, cha
 		unsigned long size = (unsigned long)info->xs * (unsigned long)info->ys;
 
 		if(size > MAX_MAP_SIZE) {
-			ShowWarning("map_readfromcache: %s exceeded MAX_MAP_SIZE of %d\n", info->name, MAX_MAP_SIZE);
+			ShowWarning("map_readfromcache：地圖 %s 超過 MAX_MAP_SIZE 上限（%d）。\n", info->name, MAX_MAP_SIZE);
 			return 0; // Say not found to remove it from list.. [Shinryo]
 		}
 
@@ -3629,7 +3629,7 @@ int32 map_addmap(char* mapname)
 	}
 
 	if (map_num >= MAX_MAP_PER_SERVER - 1) {
-		ShowError("Could not add map '" CL_WHITE "%s" CL_RESET "', the limit of maps has been reached.\n", mapname);
+		ShowError("無法新增地圖「" CL_WHITE "%s" CL_RESET "」，已達地圖數量上限。\n", mapname);
 		return 1;
 	}
 
@@ -3640,7 +3640,7 @@ int32 map_addmap(char* mapname)
 
 static void map_delmapid(int32 id)
 {
-	ShowNotice("Removing map [ %s ] from maplist" CL_CLL "\n",map[id].name);
+	ShowNotice("正在從地圖清單移除地圖 [ %s ]" CL_CLL "\n",map[id].name);
 	for (int32 i = id; i < map_num - 1; i++)
 		map[i] = map[i + 1];
 	map_num--;
@@ -3885,7 +3885,7 @@ int32 map_readallmaps (void)
 		mapdata->index = idx;
 
 		if (uidb_get(map_db,(uint32)mapdata->index) != nullptr) {
-			ShowWarning("Map %s already loaded!" CL_CLL "\n", mapdata->name);
+			ShowWarning("地圖 %s 已經載入！" CL_CLL "\n", mapdata->name);
 			if (mapdata->cell) {
 				aFree(mapdata->cell);
 				mapdata->cell = nullptr;
@@ -3928,10 +3928,10 @@ int32 map_readallmaps (void)
 	}
 
 	if (maps_removed)
-		ShowNotice("Mapas removidos: '" CL_WHITE "%d" CL_RESET "'" CL_CLL ".\n", maps_removed);
+		ShowNotice("已移除地圖數量：'" CL_WHITE "%d" CL_RESET "'" CL_CLL "。\n", maps_removed);
 
 	// finished map loading
-	ShowInfo("Mapas '" CL_WHITE "%d" CL_RESET "' carregados com sucesso." CL_CLL "\n",map_num);
+	ShowInfo("已成功載入地圖數量：'" CL_WHITE "%d" CL_RESET "'" CL_CLL "\n",map_num);
 
 	return 0;
 }
@@ -3962,23 +3962,23 @@ int32 parse_console(const char* buf){
 
 	if( n != 5 ){ //end string and display
 		if( n < 2 ) {
-			ShowNotice("Type of command: '%s'\n", type);
+			ShowNotice("指令類型：'%s'\n", type);
 			command[0] = '\0';
 			mapname[0] = '\0';
 		}
 		else {
-			ShowNotice("Type of command: '%s' || Command: '%s'\n", type, command);
+			ShowNotice("指令類型：'%s' || 指令：'%s'\n", type, command);
 			mapname[0] = '\0';
 		}
 	}
 	else
-		ShowNotice("Type of command: '%s' || Command: '%s' || Map: '%s' Coords: %d %d\n", type, command, mapname, x, y);
+		ShowNotice("指令類型：'%s' || 指令：'%s' || 地圖：'%s' || 座標：%d，%d\n", type, command, mapname, x, y);
 
 	if(strcmpi("admin",type) == 0 ) {
 		if(strcmpi("map",command) == 0){
 			int16 m = map_mapname2mapid(mapname);
 			if( m < 0 ){
-				ShowWarning("Console: Unknown map.\n");
+				ShowWarning("主控台：找不到指定地圖。\n");
 				return 0;
 			}
 			sd.bl.m = m;
@@ -3987,10 +3987,10 @@ int32 parse_console(const char* buf){
 				sd.bl.x = x;
 			if( y > 0 )
 				sd.bl.y = y;
-			ShowNotice("Now at: '%s' Coords: %d %d\n", mapname, x, y);
+			ShowNotice("目前位置：'%s'，座標：%d，%d。\n", mapname, x, y);
 		}
 		else if( !is_atcommand(sd.fd, &sd, command, 2) )
-			ShowInfo("Console: Invalid atcommand.\n");
+			ShowInfo("主控台：管理指令無效。\n");
 	}
 	else if( n == 2 && strcmpi("server", type) == 0 ){
 		if( strcmpi("shutdown", command) == 0 || strcmpi("exit", command) == 0 || strcmpi("quit", command) == 0 ){
@@ -4001,11 +4001,11 @@ int32 parse_console(const char* buf){
 		ers_report();
 	}
 	else if( strcmpi("help", type) == 0 ) {
-		ShowInfo("Available commands:\n");
-		ShowInfo("\t admin:@<atcommand> => Uses an atcommand. Do NOT use commands requiring an attached player.\n");
-		ShowInfo("\t admin:map:<map> <x> <y> => Changes the map from which console commands are executed.\n");
-		ShowInfo("\t server:shutdown => Stops the server.\n");
-		ShowInfo("\t ers_report => Displays database usage.\n");
+		ShowInfo("可用的主控台指令：\n");
+		ShowInfo("\t admin:@<管理指令> => 執行管理指令；不可使用需要已附加玩家的指令。\n");
+		ShowInfo("\t admin:map:<地圖> <x> <y> => 設定主控台指令執行時使用的地圖與座標。\n");
+		ShowInfo("\t server:shutdown => 關閉伺服器。\n");
+		ShowInfo("\t ers_report => 顯示資料庫使用狀況。\n");
 	}
 
 	return 0;
@@ -4022,7 +4022,7 @@ int32 map_config_read(const char *cfgName)
 	fp = fopen(cfgName,"r");
 	if( fp == nullptr )
 	{
-		ShowError("Map configuration file not found at: %s\n", cfgName);
+		ShowError("找不到地圖設定檔：%s。\n", cfgName);
 		return 1;
 	}
 
@@ -4050,7 +4050,7 @@ int32 map_config_read(const char *cfgName)
 		else if(strcmpi(w1,"console_silent")==0) {
 			msg_silent = atoi(w2);
 			if( msg_silent ) // only bother if its actually enabled
-				ShowInfo("Console Silent Setting: %d\n", atoi(w2));
+				ShowInfo("主控台靜音設定：%d。\n", atoi(w2));
 		} else if (strcmpi(w1, "userid")==0)
 			chrif_setuserid(w2);
 		else if (strcmpi(w1, "passwd") == 0)
@@ -4097,7 +4097,7 @@ int32 map_config_read(const char *cfgName)
 		else if (strcmpi(w1, "console") == 0) {
 			console = config_switch(w2);
 			if (console)
-				ShowNotice("Console Commands are enabled.\n");
+				ShowNotice("已啟用主控台指令。\n");
 		} else if (strcmpi(w1, "enable_spy") == 0)
 			enable_spy = config_switch(w2);
 		else if (strcmpi(w1, "use_grf") == 0)
@@ -4110,10 +4110,10 @@ int32 map_config_read(const char *cfgName)
 			if (std::filesystem::exists(w2)) {
 				map_config_read(w2);
 			} else {
-				ShowError("Invalid path in configuration: %s\n", w2);
+				ShowError("設定檔中的路徑無效：%s。\n", w2);
 			}		
 		}else
-			ShowWarning("Unknown setting '%s' in file %s\n", w1, cfgName);
+			ShowWarning("設定檔 %s 中有未知的設定項目 '%s'。\n", w1, cfgName);
 	}
 
 	fclose(fp);
@@ -4128,7 +4128,7 @@ void map_reloadnpc_sub(const char *cfgName)
 	fp = fopen(cfgName,"r");
 	if( fp == nullptr )
 	{
-		ShowError("Map configuration file not found at: %s\n", cfgName);
+		ShowError("找不到地圖設定檔：%s。\n", cfgName);
 		return;
 	}
 
@@ -4156,7 +4156,7 @@ void map_reloadnpc_sub(const char *cfgName)
 		else if (strcmpi(w1, "import") == 0)
 			map_reloadnpc_sub(w2);
 		else
-			ShowWarning("Unknown setting '%s' in file %s\n", w1, cfgName);
+			ShowWarning("設定檔 %s 中有未知的設定項目 '%s'。\n", w1, cfgName);
 	}
 
 	fclose(fp);
@@ -4181,7 +4181,7 @@ int32 inter_config_read(const char *cfgName)
 
 	fp=fopen(cfgName,"r");
 	if(fp==nullptr){
-		ShowError("File not found: %s\n",cfgName);
+		ShowError("找不到檔案：%s。\n",cfgName);
 		return 1;
 	}
 	while(fgets(line, sizeof(line), fp))
@@ -4306,11 +4306,11 @@ int32 map_sql_init(void)
 	mmysql_handle = Sql_Malloc();
 	qsmysql_handle = Sql_Malloc();
 
-	ShowInfo("Connecting to the Map DB Server....\n");
+	ShowInfo("正在連線至地圖資料庫伺服器……\n");
 	if( SQL_ERROR == Sql_Connect(mmysql_handle, map_server_id.c_str(), map_server_pw.c_str(), map_server_ip.c_str(), map_server_port, map_server_db.c_str()) ||
 		SQL_ERROR == Sql_Connect(qsmysql_handle, map_server_id.c_str(), map_server_pw.c_str(), map_server_ip.c_str(), map_server_port, map_server_db.c_str()) )
 	{
-		ShowError("Couldn't connect with uname='%s',host='%s',port='%d',database='%s'\n",
+		ShowError("無法連線至資料庫：使用者='%s'，主機='%s'，連接埠='%d'，資料庫='%s'。\n",
 			map_server_id.c_str(), map_server_ip.c_str(), map_server_port, map_server_db.c_str());
 		Sql_ShowDebug(mmysql_handle);
 		Sql_Free(mmysql_handle);
@@ -4352,9 +4352,9 @@ int32 log_sql_init(void)
 	// log db connection
 	logmysql_handle = Sql_Malloc();
 
-	ShowInfo("" CL_WHITE "[SQL]" CL_RESET ": Conectando ao Banco de Dados de Log " CL_WHITE "%s" CL_RESET " Em " CL_WHITE "%s" CL_RESET "...\n",log_db_db.c_str(), log_db_ip.c_str());
+	ShowInfo("" CL_WHITE "[SQL]" CL_RESET ": 正在連線至日誌資料庫 " CL_WHITE "%s" CL_RESET "，主機 " CL_WHITE "%s" CL_RESET "...\n",log_db_db.c_str(), log_db_ip.c_str());
 	if ( SQL_ERROR == Sql_Connect(logmysql_handle, log_db_id.c_str(), log_db_pw.c_str(), log_db_ip.c_str(), log_db_port, log_db_db.c_str()) ){
-		ShowError("Nao foi possivel conectar com uname='%s',host='%s',porta='%hu',banco de dados='%s'\n",
+		ShowError("無法連線至日誌資料庫：使用者='%s'，主機='%s'，連接埠='%hu'，資料庫='%s'。\n",
 			log_db_id.c_str(), log_db_ip.c_str(), log_db_port, log_db_db.c_str());
 		Sql_ShowDebug(logmysql_handle);
 		Sql_Free(logmysql_handle);
@@ -4587,14 +4587,14 @@ bool map_getmapflag_name( enum e_mapflag mapflag, char* output ){
 int32 map_getmapflag_sub(int16 m, enum e_mapflag mapflag, union u_mapflag_args *args)
 {
 	if (m < 0 || m >= MAX_MAP_PER_SERVER) {
-		ShowWarning("map_getmapflag: Invalid map ID %d.\n", m);
+		ShowWarning("map_getmapflag：地圖 ID %d 無效。\n", m);
 		return -1;
 	}
 
 	struct map_data *mapdata = &map[m];
 
 	if (mapflag < MF_MIN || mapflag >= MF_MAX) {
-		ShowWarning("map_getmapflag: Invalid mapflag %d on map %s.\n", mapflag, mapdata->name);
+		ShowWarning("map_getmapflag：地圖 %s 的 mapflag %d 無效。\n", mapflag, mapdata->name);
 		return -1;
 	}
 
@@ -4637,14 +4637,14 @@ int32 map_getmapflag_sub(int16 m, enum e_mapflag mapflag, union u_mapflag_args *
 bool map_setmapflag_sub(int16 m, enum e_mapflag mapflag, bool status, union u_mapflag_args *args)
 {
 	if (m < 0 || m >= MAX_MAP_PER_SERVER) {
-		ShowWarning("map_setmapflag: Invalid map ID %d.\n", m);
+		ShowWarning("map_setmapflag：地圖 ID %d 無效。\n", m);
 		return false;
 	}
 
 	struct map_data *mapdata = &map[m];
 
 	if (mapflag < MF_MIN || mapflag >= MF_MAX) {
-		ShowWarning("map_setmapflag: Invalid mapflag %d on map %s.\n", mapflag, mapdata->name);
+		ShowWarning("map_setmapflag：地圖 %s 的 mapflag %d 無效。\n", mapflag, mapdata->name);
 		return false;
 	}
 
@@ -4672,27 +4672,27 @@ bool map_setmapflag_sub(int16 m, enum e_mapflag mapflag, bool status, union u_ma
 				}
 				if (mapdata->getMapFlag(MF_GVG)) {
 					mapdata->setMapFlag(MF_GVG, false);
-					ShowWarning("map_setmapflag: Unable to set GvG and PvP flags for the same map! Removing GvG flag from %s.\n", mapdata->name);
+					ShowWarning("map_setmapflag：同一張地圖不可同時啟用 GvG 與 PvP 旗標！已從地圖 %s 移除 GvG 旗標。\n", mapdata->name);
 				}
 				if (mapdata->getMapFlag(MF_GVG_TE)) {
 					mapdata->setMapFlag(MF_GVG_TE, false);
-					ShowWarning("map_setmapflag: Unable to set GvG TE and PvP flags for the same map! Removing GvG TE flag from %s.\n", mapdata->name);
+					ShowWarning("map_setmapflag：同一張地圖不可同時啟用 GvG TE 與 PvP 旗標！已從地圖 %s 移除 GvG TE 旗標。\n", mapdata->name);
 				}
 				if (mapdata->getMapFlag(MF_GVG_DUNGEON)) {
 					mapdata->setMapFlag(MF_GVG_DUNGEON, false);
-					ShowWarning("map_setmapflag: Unable to set GvG Dungeon and PvP flags for the same map! Removing GvG Dungeon flag from %s.\n", mapdata->name);
+					ShowWarning("map_setmapflag：同一張地圖不可同時啟用 GvG 地城與 PvP 旗標！已從地圖 %s 移除 GvG 地城旗標。\n", mapdata->name);
 				}
 				if (mapdata->getMapFlag(MF_GVG_CASTLE)) {
 					mapdata->setMapFlag(MF_GVG_CASTLE, false);
-					ShowWarning("map_setmapflag: Unable to set GvG Castle and PvP flags for the same map! Removing GvG Castle flag from %s.\n", mapdata->name);
+					ShowWarning("map_setmapflag：同一張地圖不可同時啟用 GvG 城堡與 PvP 旗標！已從地圖 %s 移除 GvG 城堡旗標。\n", mapdata->name);
 				}
 				if (mapdata->getMapFlag(MF_GVG_TE_CASTLE)) {
 					mapdata->setMapFlag(MF_GVG_TE_CASTLE, false);
-					ShowWarning("map_setmapflag: Unable to set GvG TE Castle and PvP flags for the same map! Removing GvG TE Castle flag from %s.\n", mapdata->name);
+					ShowWarning("map_setmapflag：同一張地圖不可同時啟用 GvG TE 城堡與 PvP 旗標！已從地圖 %s 移除 GvG TE 城堡旗標。\n", mapdata->name);
 				}
 				if (mapdata->getMapFlag(MF_BATTLEGROUND)) {
 					mapdata->setMapFlag(MF_BATTLEGROUND, false);
-					ShowWarning("map_setmapflag: Unable to set Battleground and PvP flags for the same map! Removing Battleground flag from %s.\n", mapdata->name);
+					ShowWarning("map_setmapflag：同一張地圖不可同時啟用戰場與 PvP 旗標！已從地圖 %s 移除戰場旗標。\n", mapdata->name);
 				}
 			}
 			break;
@@ -4707,11 +4707,11 @@ bool map_setmapflag_sub(int16 m, enum e_mapflag mapflag, bool status, union u_ma
 				if (mapdata->getMapFlag(MF_PVP)) {
 					mapdata->setMapFlag(MF_PVP, false);
 					if (!battle_config.pk_mode)
-						ShowWarning("map_setmapflag: Unable to set PvP and GvG flags for the same map! Removing PvP flag from %s.\n", mapdata->name);
+						ShowWarning("map_setmapflag：同一張地圖不可同時啟用 PvP 與 GvG 旗標！已從地圖 %s 移除 PvP 旗標。\n", mapdata->name);
 				}
 				if (mapdata->getMapFlag(MF_BATTLEGROUND)) {
 					mapdata->setMapFlag(MF_BATTLEGROUND, false);
-					ShowWarning("map_setmapflag: Unable to set Battleground and GvG flags for the same map! Removing Battleground flag from %s.\n", mapdata->name);
+					ShowWarning("map_setmapflag：同一張地圖不可同時啟用戰場與 GvG 旗標！已從地圖 %s 移除戰場旗標。\n", mapdata->name);
 				}
 			}
 			break;
@@ -4720,16 +4720,16 @@ bool map_setmapflag_sub(int16 m, enum e_mapflag mapflag, bool status, union u_ma
 			if (status) {
 				if (mapflag == MF_GVG_CASTLE && mapdata->getMapFlag(MF_GVG_TE_CASTLE)) {
 					mapdata->setMapFlag(MF_GVG_TE_CASTLE, false);
-					ShowWarning("map_setmapflag: Unable to set GvG TE Castle and GvG Castle flags for the same map! Removing GvG TE Castle flag from %s.\n", mapdata->name);
+					ShowWarning("map_setmapflag：同一張地圖不可同時啟用 GvG TE 城堡與 GvG 城堡旗標！已從地圖 %s 移除 GvG TE 城堡旗標。\n", mapdata->name);
 				}
 				if (mapflag == MF_GVG_TE_CASTLE && mapdata->getMapFlag(MF_GVG_CASTLE)) {
 					mapdata->setMapFlag(MF_GVG_CASTLE, false);
-					ShowWarning("map_setmapflag: Unable to set GvG Castle and GvG TE Castle flags for the same map! Removing GvG Castle flag from %s.\n", mapdata->name);
+					ShowWarning("map_setmapflag：同一張地圖不可同時啟用 GvG 城堡與 GvG TE 城堡旗標！已從地圖 %s 移除 GvG 城堡旗標。\n", mapdata->name);
 				}
 				if (mapdata->getMapFlag(MF_PVP)) {
 					mapdata->setMapFlag(MF_PVP, false);
 					if (!battle_config.pk_mode)
-						ShowWarning("npc_parse_mapflag: Unable to set PvP and GvG%s Castle flags for the same map! Removing PvP flag from %s.\n", (mapflag == MF_GVG_CASTLE ? nullptr : " TE"), mapdata->name);
+						ShowWarning("npc_parse_mapflag：同一張地圖不可同時啟用 PvP 與 GvG%s 城堡旗標！已從地圖 %s 移除 PvP 旗標。\n", (mapflag == MF_GVG_CASTLE ? nullptr : " TE"), mapdata->name);
 				}
 			}
 			mapdata->setMapFlag(mapflag, status);
@@ -4738,7 +4738,7 @@ bool map_setmapflag_sub(int16 m, enum e_mapflag mapflag, bool status, union u_ma
 			if (status && mapdata->getMapFlag(MF_PVP)) {
 				mapdata->setMapFlag(MF_PVP, false);
 				if (!battle_config.pk_mode)
-					ShowWarning("map_setmapflag: Unable to set PvP and GvG Dungeon flags for the same map! Removing PvP flag from %s.\n", mapdata->name);
+					ShowWarning("map_setmapflag：同一張地圖不可同時啟用 PvP 與 GvG 地城旗標！已從地圖 %s 移除 PvP 旗標。\n", mapdata->name);
 			}
 			mapdata->setMapFlag(mapflag, status);
 			break;
@@ -4747,11 +4747,11 @@ bool map_setmapflag_sub(int16 m, enum e_mapflag mapflag, bool status, union u_ma
 			if (status) {
 				if (mapflag == MF_NOBASEEXP && mapdata->getMapFlag(MF_BEXP) != 100) {
 					mapdata->setMapFlag(MF_BEXP, false);
-					ShowWarning("map_setmapflag: Unable to set BEXP and No Base EXP flags for the same map! Removing BEXP flag from %s.\n", mapdata->name);
+					ShowWarning("map_setmapflag：同一張地圖不可同時啟用 BEXP 與 No Base EXP 旗標！已從地圖 %s 移除 BEXP 旗標。\n", mapdata->name);
 				}
 				if (mapflag == MF_NOJOBEXP && mapdata->getMapFlag(MF_JEXP) != 100) {
 					mapdata->setMapFlag(MF_JEXP, false);
-					ShowWarning("map_setmapflag: Unable to set JEXP and No Job EXP flags for the same map! Removing JEXP flag from %s.\n", mapdata->name);
+					ShowWarning("map_setmapflag：同一張地圖不可同時啟用 JEXP 與 No Job EXP 旗標！已從地圖 %s 移除 JEXP 旗標。\n", mapdata->name);
 				}
 			}
 			mapdata->setMapFlag(mapflag, status);
@@ -4761,7 +4761,7 @@ bool map_setmapflag_sub(int16 m, enum e_mapflag mapflag, bool status, union u_ma
 				nullpo_retr(false, args);
 
 				if (mapdata->drop_list.size() == MAX_DROP_PER_MAP) {
-					ShowWarning("map_setmapflag: Reached the maximum number of drop list items for mapflag pvp_nightmaredrop on %s. Skipping.\n", mapdata->name);
+					ShowWarning("map_setmapflag：地圖 %s 的 pvp_nightmaredrop 掉落清單已達上限，略過後續項目。\n", mapdata->name);
 					break;
 				}
 
@@ -4808,11 +4808,11 @@ bool map_setmapflag_sub(int16 m, enum e_mapflag mapflag, bool status, union u_ma
 
 				if (mapflag == MF_JEXP && mapdata->getMapFlag(MF_NOJOBEXP)) {
 					mapdata->setMapFlag(MF_NOJOBEXP, false);
-					ShowWarning("map_setmapflag: Unable to set No Job EXP and JEXP flags for the same map! Removing No Job EXP flag from %s.\n", mapdata->name);
+					ShowWarning("map_setmapflag：同一張地圖不可同時啟用 No Job EXP 與 JEXP 旗標！已從地圖 %s 移除 No Job EXP 旗標。\n", mapdata->name);
 				}
 				if (mapflag == MF_BEXP && mapdata->getMapFlag(MF_NOBASEEXP)) {
 					mapdata->setMapFlag(MF_NOBASEEXP, false);
-					ShowWarning("map_setmapflag: Unable to set No Base EXP and BEXP flags for the same map! Removing No Base EXP flag from %s.\n", mapdata->name);
+					ShowWarning("map_setmapflag：同一張地圖不可同時啟用 No Base EXP 與 BEXP 旗標！已從地圖 %s 移除 No Base EXP 旗標。\n", mapdata->name);
 				}
 				mapdata->setMapFlag(mapflag, args->flag_val);
 			} else
@@ -4833,19 +4833,19 @@ bool map_setmapflag_sub(int16 m, enum e_mapflag mapflag, bool status, union u_ma
 				if (mapdata->getMapFlag(MF_PVP)) {
 					mapdata->setMapFlag(MF_PVP, false);
 					if (!battle_config.pk_mode)
-						ShowWarning("map_setmapflag: Unable to set PvP and Battleground flags for the same map! Removing PvP flag from %s.\n", mapdata->name);
+						ShowWarning("map_setmapflag：同一張地圖不可同時啟用 PvP 與戰場旗標！已從地圖 %s 移除 PvP 旗標。\n", mapdata->name);
 				}
 				if (mapdata->getMapFlag(MF_GVG)) {
 					mapdata->setMapFlag(MF_GVG, false);
-					ShowWarning("map_setmapflag: Unable to set GvG and Battleground flags for the same map! Removing GvG flag from %s.\n", mapdata->name);
+					ShowWarning("map_setmapflag：同一張地圖不可同時啟用 GvG 與戰場旗標！已從地圖 %s 移除 GvG 旗標。\n", mapdata->name);
 				}
 				if (mapdata->getMapFlag(MF_GVG_DUNGEON)) {
 					mapdata->setMapFlag(MF_GVG_DUNGEON, false);
-					ShowWarning("map_setmapflag: Unable to set GvG Dungeon and Battleground flags for the same map! Removing GvG Dungeon flag from %s.\n", mapdata->name);
+					ShowWarning("map_setmapflag：同一張地圖不可同時啟用 GvG 地城與戰場旗標！已從地圖 %s 移除 GvG 地城旗標。\n", mapdata->name);
 				}
 				if (mapdata->getMapFlag(MF_GVG_CASTLE)) {
 					mapdata->setMapFlag(MF_GVG_CASTLE, false);
-					ShowWarning("map_setmapflag: Unable to set GvG Castle and Battleground flags for the same map! Removing GvG Castle flag from %s.\n", mapdata->name);
+					ShowWarning("map_setmapflag：同一張地圖不可同時啟用 GvG 城堡與戰場旗標！已從地圖 %s 移除 GvG 城堡旗標。\n", mapdata->name);
 				}
 				mapdata->setMapFlag(mapflag, ((args->flag_val <= 0 || args->flag_val > 2) ? 1 : args->flag_val));
 			} else
@@ -4872,7 +4872,7 @@ bool map_setmapflag_sub(int16 m, enum e_mapflag mapflag, bool status, union u_ma
 
 				if (!args->flag_val) { // Signifies if it's a single skill or global damage adjustment
 					if (args->skill_damage.caster == 0) {
-						ShowError("map_setmapflag: Skill damage adjustment without casting type for map %s.\n", mapdata->name);
+						ShowError("map_setmapflag：地圖 %s 設定技能傷害調整時，未指定施法類型。\n", mapdata->name);
 						return false;
 					}
 
@@ -5157,7 +5157,7 @@ void MapServer::handle_crash(){
 			ShowFatalError("Server has crashed without a connection to the char-server, %u characters can't be saved!\n", pc_db->size(pc_db));
 		return;
 	}
-	ShowError("Server received crash signal! Attempting to save all online characters!\n");
+	ShowError("伺服器收到當機訊號！正在嘗試儲存所有在線角色！\n");
 	map_foreachpc(map_abort_sub);
 	chrif_flush_fifo();
 }
@@ -5167,20 +5167,20 @@ void MapServer::handle_crash(){
  *------------------------------------------------------*/
 void display_helpscreen(bool do_exit)
 {
-	ShowInfo("Usage: %s [options]\n", SERVER_NAME);
+	ShowInfo("使用方式：%s [選項]\n", SERVER_NAME);
 	ShowInfo("\n");
-	ShowInfo("Options:\n");
-	ShowInfo("  -?, -h [--help]\t\tDisplays this help screen.\n");
-	ShowInfo("  -v [--version]\t\tDisplays the server's version.\n");
-	ShowInfo("  --run-once\t\t\tCloses server after loading (testing).\n");
-	ShowInfo("  --map-config <file>\t\tAlternative map-server configuration.\n");
-	ShowInfo("  --battle-config <file>\tAlternative battle configuration.\n");
-	ShowInfo("  --atcommand-config <file>\tAlternative atcommand configuration.\n");
-	ShowInfo("  --script-config <file>\tAlternative script configuration.\n");
-	ShowInfo("  --msg-config <file>\t\tAlternative message configuration.\n");
-	ShowInfo("  --grf-path <file>\t\tAlternative GRF path configuration.\n");
+	ShowInfo("選項：\n");
+	ShowInfo("  -?, -h [--help]\t\t顯示此說明畫面。\n");
+	ShowInfo("  -v [--version]\t\t顯示伺服器版本。\n");
+	ShowInfo("  --run-once\t\t\t載入完成後關閉伺服器（測試用途）。\n");
+	ShowInfo("  --map-config <file>\t\t指定替代的地圖伺服器設定檔。\n");
+	ShowInfo("  --battle-config <file>\t指定替代的戰鬥設定檔。\n");
+	ShowInfo("  --atcommand-config <file>\t指定替代的管理指令設定檔。\n");
+	ShowInfo("  --script-config <file>\t指定替代的腳本設定檔。\n");
+	ShowInfo("  --msg-config <file>\t\t指定替代的訊息設定檔。\n");
+	ShowInfo("  --grf-path <file>\t\t指定替代的 GRF 路徑設定檔。\n");
 	ShowInfo("  --inter-config <file>\t\tAlternative inter-server configuration.\n");
-	ShowInfo("  --log-config <file>\t\tAlternative logging configuration.\n");
+	ShowInfo("  --log-config <file>\t\t指定替代的日誌設定檔。\n");
 	if( do_exit )
 		exit(EXIT_SUCCESS);
 }
@@ -5269,7 +5269,7 @@ int32 map_data::getMapFlag(int32 flag) const {
 #ifdef DEBUG
 	if (flag < 0 || flag > flags.size()) {
 		// This is debugged because we didn't previously check for out-of-bounds
-		ShowError("map_data::getMapFlag: flag %d out of bounds (0-%d)\n", flag, flags.size() - 1);
+		ShowError("map_data::getMapFlag：旗標 %d 超出有效範圍（0–%d）。\n", flag, flags.size() - 1);
 		return 0;
 	}
 #endif
@@ -5280,7 +5280,7 @@ void map_data::setMapFlag(int32 flag, int32 value) {
 #ifdef DEBUG
 	if (flag < 0 || flag > flags.size()) {
 		// This is debugged because we didn't previously check for out-of-bounds
-		ShowError("map_data::getMapFlag: flag %d out of bounds (0-%d)\n", flag, flags.size() - 1);
+		ShowError("map_data::getMapFlag：旗標 %d 超出有效範圍（0–%d）。\n", flag, flags.size() - 1);
 		return;
 	}
 #endif
@@ -5340,7 +5340,7 @@ bool MapServer::initialize( int32 argc, char *argv[] ){
 	map_config_read(MAP_CONF_NAME);
 
 	if (save_settings == CHARSAVE_NONE)
-		ShowWarning("O valor de 'save_settings' nao esta definido, os dados do jogador serao salvos somente a cada 'autosave_time' (%d segundos).\n", autosave_interval/1000);
+		ShowWarning("未設定 'save_settings'；玩家資料只會依照 'autosave_time'（%d 秒）設定的間隔儲存。\n", autosave_interval/1000);
 
 	// loads npcs
 	map_reloadnpc(false);
@@ -5352,15 +5352,15 @@ bool MapServer::initialize( int32 argc, char *argv[] ){
 		ip2str(addr_[0], ip_str);
 
 #if !defined(BUILDBOT)
-		ShowWarning( "Nem todos os enderecos IP em map_athena.conf estao configurados, detectando automaticamente...\n" );
+		ShowWarning( "map_athena.conf 中並未設定所有 IP 位址，正在自動偵測……\n" );
 #endif
 
 		if (naddr_ == 0)
-			ShowError("Unable to determine your IP address...\n");
+			ShowError("無法判斷本機 IP 位址……\n");
 		else if (naddr_ > 1)
-			ShowNotice("Multiple interfaces detected...\n");
+			ShowNotice("偵測到多個網路介面……\n");
 
-		ShowInfo("O padrao e %s como nosso endereco IP\n", ip_str);
+		ShowInfo("將 %s 設為預設 IP 位址。\n", ip_str);
 
 		if (!map_ip_set)
 			clif_setip(ip_str);
@@ -5447,12 +5447,12 @@ bool MapServer::initialize( int32 argc, char *argv[] ){
 	long long minutes = total_milliseconds / 60000; // 1 minuto = 60000 milissegundos
 	long long seconds = (total_milliseconds % 60000) / 1000; // Restante em segundos
 	
-	ShowInfo("Tempo de leitura das databases: %lld m, %lld s\n", minutes, seconds);
+	ShowInfo("資料庫讀取時間：%lld 分 %lld 秒。\n", minutes, seconds);
 
 	npc_event_do_oninit();	// Init npcs (OnInit)
 
 	if (battle_config.pk_mode)
-		ShowNotice("O servidor esta sendo executado em '" CL_WHITE "Modo PK" CL_RESET "'.\n");
+		ShowNotice("伺服器目前以「" CL_WHITE "PK 模式" CL_RESET "'.\n");
 
 	ShowStatus("O servidor esta '" CL_GREEN "pronto" CL_RESET "' e escutando na porta '" CL_WHITE "%d" CL_RESET "'.\n\n", map_port);
 
