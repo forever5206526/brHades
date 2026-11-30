@@ -363,8 +363,8 @@ AEGIS 分為 4 種伺服器服務：
 將函式參照加入對應的陣列。範例請參閱 'src/custom/'
 中的檔案。
 
-Atcommands
-----------
+管理指令（Atcommands）
+----------------------
 	ACMD_FUNC(name)
 	{
 		<code>
@@ -379,8 +379,8 @@ Atcommands
       1          限制在主控台中使用
       2          限制在 script_command 中使用
 
-Script Commands
----------------
+腳本指令（Script Commands）
+---------------------------
 	BUILDIN_FUNC(name)
 	{
 		<code>
@@ -396,19 +396,19 @@ Script Commands
      s        字串
      v        變數
      l        標籤
-     r        reference (of a 變數)
+     r        變數參照
      ?        選用參數（一個）
      *        選用參數（數量不定）
               null（沒有參數）
 
 常用函式：
   script_hasdata(st,i);       // 傳回堆疊在指定索引位置是否包含資料
-  script_getdata(st,i);       // 傳回指定索引位置的 script_data（資料為 glob 類型）
+  script_getdata(st,i);       // 傳回指定索引位置的 script_data（資料為全域類型）
   script_getnum(st,val);      // 傳回指定索引位置的整數
-  script_getstr(st,val);      // Returns the 字串 at the target index
-  script_getref(st,val);      // Returns the reference of a 變數 at the target index (useful for arrays, ex. 'checkweight2')
+  script_getstr(st,val);      // 傳回指定索引位置的字串
+  script_getref(st,val);      // 傳回指定索引位置的變數參照（適用於陣列，例如 'checkweight2'）
   script_getfuncname(st);     // 傳回目前函式名稱（適用於函式變體，例如 'sc_start'）
   script_pushint(st,val);     // 將整數推入堆疊
-  script_pushstr(st,val);     // Pushes a 字串 into the stack
-  script_is字串(st,i);      // Returns if the data at at the target index is a 字串
+  script_pushstr(st,val);     // 將字串推入堆疊
+  script_isstring(st,i);     // 判斷指定索引位置的資料是否為字串
   script_isint(st,i);         // 傳回指定索引位置的資料是否為整數
