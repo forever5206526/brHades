@@ -185,103 +185,94 @@ AI 怪物的自然敵對對象為一般怪物。
 使用固定座標建立的 Boss 怪物，即使指定座標受到阻擋（例如被 Icewall 阻擋），
 仍會在指定座標重生。
 
-** Nomes de NPCs
+** NPC 名稱
 
-/!\ AVISO: isso se aplica a warps, NPCs, duplicatas e lojas /!\
+/!\ 注意：此規則適用於傳送點、NPC、複製 NPC 及商店。/!\
 
-Os nomes dos NPCs são meio especiais e são formatados desta forma:
+NPC 名稱具有特殊格式，格式如下：
 
-<Nome de exibição>{::<Nome exclusivo>}
+<顯示名稱>{::<唯一名稱>}
 
-Todos os NPCs precisam ter um nome único que seja usado para fins de identificação.
-Quando você tiver que identificar um NPC pelo seu nome, você deve usar <Nome único>.
-Se <Nome exclusivo> não for fornecido, use <Nome de exibição>.
+每個 NPC 都必須有唯一名稱，以供系統識別。
+需要透過名稱指定 NPC 時，必須使用 <唯一名稱>。
+若未提供 <唯一名稱>，則會使用 <顯示名稱>。
 
-O cliente tem um recurso especial ao exibir nomes:
-se o nome de exibição contiver um caractere '#', ele ocultará essa parte do nome.
-ex: se o seu NPC for chamado de 'Hunter#hunter1', ele será exibido como 'Hunter'
+客戶端顯示名稱時有一項特殊規則：
+若顯示名稱包含 '#' 字元，該字元及其後方內容都會被隱藏。
+例如：NPC 名稱若為 'Hunter#hunter1'，畫面上只會顯示 'Hunter'。
 
-<Nome de exibição> deve ter no máximo 24 caracteres.
-<Nome exclusivo> deve ter no máximo 24 caracteres.
+<顯示名稱> 最多 24 個字元。
+<唯一名稱> 最多 24 個字元。
 
-** Defina um ponto de distorção
+** 建立傳送點
 
-<de nome do mapa>,<deX>,<deY>,<de frente>%TAB%warp%TAB%<nome do warp>%TAB%<spanx>,<spany>,<para nome do mapa>,<paraX>,<paraY>
-<de nome do mapa>,<deX>,<deY>,<de frente>%TAB%warp2%TAB%<nome do warp>%TAB%<spanx>,<spany>,<para nome do mapa>,<paraX>,<paraY>
-<de nome do mapa>,<deX>,<deY>,<voltado para>%TAB%warp(<estado>)%TAB%<nome do warp>%TAB%<spanx>,<spany>,<para nome do mapa>,<paraX>,<paraY>
-<de nome do mapa>,<deX>,<deY>,<voltado para>%TAB%warp2(<estado>)%TAB%<nome do warp>%TAB%<spanx>,<spany>,<para nome do mapa>,<paraX>,<paraY>
+<來源地圖>,<來源X>,<來源Y>,<面向>%TAB%warp%TAB%<傳送點名稱>%TAB%<spanX>,<spanY>,<目的地地圖>,<目的地X>,<目的地Y>
+<來源地圖>,<來源X>,<來源Y>,<面向>%TAB%warp2%TAB%<傳送點名稱>%TAB%<spanX>,<spanY>,<目的地地圖>,<目的地X>,<目的地Y>
+<來源地圖>,<來源X>,<來源Y>,<面向>%TAB%warp(<狀態>)%TAB%<傳送點名稱>%TAB%<spanX>,<spanY>,<目的地地圖>,<目的地X>,<目的地Y>
+<來源地圖>,<來源X>,<來源Y>,<面向>%TAB%warp2(<狀態>)%TAB%<傳送點名稱>%TAB%<spanX>,<spanY>,<目的地地圖>,<目的地X>,<目的地Y>
 
-Isso setá um NPC de teletransporte que teletransportará um jogador entre os mapas e, embora a maioria
-argumentos disso são óbvios, alguns merecem menção especial.
+這會建立一個傳送點 NPC，讓玩家在不同地圖之間傳送。
+大多數參數的用途都很直觀，以下列出需要特別注意的部分。
 
-SpanX e SpanY tornarão a distorção sensível a um personagem que não pisou
-diretamente nele, mas entrou em uma zona que está centrada na dobra de
-coordenadas e é SpanX em cada direção através do eixo X e SpanY em cada
-direção através do eixo Y.
+spanX 與 spanY 會擴大傳送點的觸發範圍。
+玩家不必直接踩在傳送點上，只要進入以傳送點座標為中心的區域即可觸發；
+X 軸兩側各延伸 spanX 格，Y 軸兩側各延伸 spanY 格。
 
-Os objetos NPC Warp também têm um nome, porque você pode usá-lo para se referir a eles mais tarde
-com 'enablenpc'/'disablenpc'
+傳送點物件也有自己的名稱，之後可透過 'enablenpc'／'disablenpc' 參照該名稱。
 
-O enfrentamento de um objeto warp é irrelevante, ele não é usado no código e todos
-os scripts atuais têm um zero ali.
+傳送點的面向設定不會影響功能，程式碼不會使用該值；
+目前所有腳本都會在此欄位填入 0。
 
-Diferentemente de 'warp', 'warp2' também será acionado por um jogador oculto.
+與 'warp' 不同，'warp2' 也會讓隱身中的玩家觸發傳送。
 
-O estado básico do warp pode ser definido em <state>. Apenas um estado pode ser definido por vez.
-Warps duplicados (incluindo warps de instância) herdam o <estado> do warp original.
+可在 <狀態> 設定傳送點的初始狀態。一次只能指定一種狀態。
+複製的傳送點（包含副本傳送點）會繼承原始傳送點的 <狀態>。
 
-<estado> válidos são:
-CLOAKED Torna o warp especificado camuflado.
-HIDDEN Torna o warp especificado oculto.
-DISABLED Desabilita o warp especificado.
+有效的 <狀態>：
+CLOAKED：使指定傳送點進入偽裝狀態。
+HIDDEN：隱藏指定傳送點。
+DISABLED：停用指定傳送點。
 
-** Defina um objeto NPC.
+** 建立 NPC 物件
 
-<nome do mapa>,<x>,<y>,<voltado para>%TAB%script%TAB%<Nome do NPC>%TAB%<id do sprite>,{<código>}
-<nome do mapa>,<x>,<y>,<voltado para>%TAB%script%TAB%<Nome do NPC>%TAB%<id do sprite>,<gatilhoX>,<gatilhoY>,{<código>}
-<nome do mapa>,<x>,<y>,<voltado>%TAB%script(<estado>)%TAB%<Nome do NPC>%TAB%<id do sprite>,{<código>}
-<nome do mapa>,<x>,<y>,<voltado>%TAB%script(<estado>)%TAB%<Nome do NPC>%TAB%<id do sprite>,<gatilhoX>,<gatilhoY>,{<código>}
+<地圖名稱>,<x>,<y>,<面向>%TAB%script%TAB%<NPC 名稱>%TAB%<sprite ID>,{<程式碼>}
+<地圖名稱>,<x>,<y>,<面向>%TAB%script%TAB%<NPC 名稱>%TAB%<sprite ID>,<triggerX>,<triggerY>,{<程式碼>}
+<地圖名稱>,<x>,<y>,<面向>%TAB%script(<狀態>)%TAB%<NPC 名稱>%TAB%<sprite ID>,{<程式碼>}
+<地圖名稱>,<x>,<y>,<面向>%TAB%script(<狀態>)%TAB%<NPC 名稱>%TAB%<sprite ID>,<triggerX>,<triggerY>,{<程式碼>}
 
-Isso colocará um objeto NPC em um mapa especificado no local especificado e
-é um comando de nível superior que você usará mais em seus scripts personalizados. Os NPCs
-são acionados ao clicar neles e/ou ao caminhar em sua área de gatilho, se
-definido, veja abaixo.
+這會在指定地圖的指定位置建立 NPC 物件。
+這是自訂腳本中最常使用的頂層指令之一。
+玩家可透過點擊 NPC，或在設定觸發區域時走入該區域來觸發 NPC，詳情如下。
 
-A direção em que o sprite do NPC ficará voltado é a direção em que ele ficará. Nem todos os sprites do NPC têm
-imagens diferentes dependendo da direção de onde você olha, então para alguns voltados
-não terá sentido. Os revestimentos são contados no sentido anti-horário em incrementos de 45
-graus, onde 0 significa voltado para o topo do mapa. (Então, para virar o sprite
-na parte inferior do mapa, você usa a posição 4, e para fazer com que pareça sudeste
-está voltado para 5.)
+NPC 外觀的面向值代表 NPC 精靈圖所朝向的方向。
+並非所有 NPC 精靈圖都具有不同方向的圖像，因此部分面向設定可能不會產生效果。
+方向以地圖上方為 0，每 45 度逆時針遞增。
+例如，若要讓精靈圖面向地圖下方，請使用 4；若要面向東南方，請使用 5。
 
-<estado> funciona como o <estado> de distorção definido acima, mas para NPCs.
+<狀態> 的作用與前述傳送點的 <狀態> 相同，但此處是套用於 NPC。
 
-Sprite ID é o número do sprite ou constante usada para exibir este NPC específico.
-Você também pode usar o ID de um monstro para exibir um sprite de monstro para este NPC.
-Também é possível usar um sprite de trabalho, mas primeiro você deve defini-lo como um
-sprite monstro em 'mob_avail.yml', uma descrição completa sobre como fazer isso não está disponível
-no escopo deste manual.
-Um Sprite ID '-1' tornará o NPC invisível (e não clicável).
-Um Sprite ID '111' criará um NPC que não tem um sprite, mas ainda é
-clicável, o que é útil se você quiser fazer um objeto clicável do 3D
-terreno.
+Sprite ID 是用來顯示此 NPC 的精靈圖編號或常數。
+也可以使用怪物 ID，讓 NPC 顯示怪物精靈圖。
+亦可使用職業精靈圖，但必須先在 'mob_avail.yml' 中將其定義為怪物精靈圖。
+如何完整設定此項目不在本手冊範圍內。
+Sprite ID '-1' 會使 NPC 隱形且無法點擊。
+Sprite ID '111' 會建立沒有精靈圖、但仍可點擊的 NPC，
+適合用來建立可點擊的 3D 地形物件。
 
-TriggerX e triggerY, se fornecidos, setão uma área, centralizada no NPC e
-abrangendo células triggerX em todas as direções em X e triggerY em todas
-direção através de Y. Entrar naquela área irá acionar o NPC. Se não
-O rótulo especial 'OnTouch:' está presente no código NPC, a execução começará
-do início do script, caso contrário, ele começará em 'OnTouch:'
-rótulo. Monstros também podem acionar o NPC, embora o rótulo 'OnTouchNPC:' seja
-usado neste caso.
+若有提供 triggerX 與 triggerY，便會建立以 NPC 為中心的觸發區域，
+X 軸兩側各延伸 triggerX 格，Y 軸兩側各延伸 triggerY 格。
+玩家進入此區域時便會觸發 NPC。
+若 NPC 程式碼中沒有特殊標籤 'OnTouch:'，執行會從腳本開頭開始；
+若有該標籤，則會從 'OnTouch:' 標籤開始執行。
+怪物也可以觸發 NPC，但此時會使用 'OnTouchNPC:' 標籤。
 
-A parte do código é o código do script que será executado sempre que o NPC estiver
-acionado. Pode conter comandos e chamadas de função, cujas descrições
-compor a maior parte deste documento. Tem que estar entre chaves, ao contrário de outros lugares
-onde usamos chaves, elas NÃO significam um parâmetro opcional.
+程式碼部分是 NPC 被觸發時要執行的腳本內容。
+其中可以包含指令及函式呼叫，本文件大部分內容都是在說明這些指令與函式。
+程式碼必須以大括號包住；此處的大括號與其他地方不同，並不代表選用參數。
 
-Exemplo de como <estado> funciona:
+<狀態> 的使用範例：
 
-// Defina um NPC camuflado:
+// 建立偽裝狀態的 NPC：
 lighthalzen,306.267,5 script Skia#ep162_04 4_EP16_SKIA,{
 	//...
 	end;
@@ -291,7 +282,7 @@ OnInit:
 	end;
 }
 
-// Outra maneira de set um NPC camuflado usando <estado> :
+// 另一種使用 <狀態> 建立偽裝狀態 NPC 的方式：
 lighthalzen,306.267,5 script(CLOAKED) Skia#ep162_04 4_EP16_SKIA,{
 	//...
 	end;
