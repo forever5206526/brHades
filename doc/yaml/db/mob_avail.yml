@@ -1,23 +1,23 @@
 ###########################################################################
-# Mob Availability and Alias Database
+# 怪物外觀與別名資料庫
 ###########################################################################
 #
-# Mob Availability and Alias Settings
+# 怪物外觀與別名設定
 #
 ###########################################################################
-# - Mob                     Mob to adjust.
-#   Sprite                  Sprite which will be sent to the client instead of Mob.
-#   Sex                     Sex (if Sprite is a player). (Default: Female)
-#   HairStyle               Hair Style ID (if Sprite is a player). (Default: 0)
-#   HairColor               Hair Color ID (if Sprite is a player). (Default: 0)
-#   ClothColor              Cloth Color ID (if Sprite is a player). (Default: 0)
-#   Weapon                  Item name of weapon (if Sprite is a player). (Default: 0)
-#   Shield                  Item name of shield (if Sprite is a player). (Default: 0)
-#   HeadTop                 Item name of headgear (if Sprite is a player). (Default: 0)
-#   HeadMid                 Item name of headgear (if Sprite is a player). (Default: 0)
-#   HeadLow                 Item name of headgear (if Sprite is a player). (Default: 0)
-#   Robe                    Item name of robe (if Sprite is a player). (Default: 0)
-#   PetEquip                Item name of pet equipment (if Mob is a valid pet). (Default: 0)
-#   Options:                Set an option for an object. (Optional)
-#     <Option>: bool
+# - Mob                     要調整的怪物。
+#   Sprite                  傳送給客戶端以取代原怪物的 Sprite。
+#   Sex                     性別（當 Sprite 為玩家時）。（預設值：Female）
+#   HairStyle               髮型 ID（當 Sprite 為玩家時）。（預設值：0）
+#   HairColor               髮色 ID（當 Sprite 為玩家時）。（預設值：0）
+#   ClothColor              服裝顏色 ID（當 Sprite 為玩家時）。（預設值：0）
+#   Weapon                  武器道具名稱（當 Sprite 為玩家時）。（預設值：0）
+#   Shield                  盾牌道具名稱（當 Sprite 為玩家時）。（預設值：0）
+#   HeadTop                 頭上裝備道具名稱（當 Sprite 為玩家時）。（預設值：0）
+#   HeadMid                 頭中裝備道具名稱（當 Sprite 為玩家時）。（預設值：0）
+#   HeadLow                 頭下裝備道具名稱（當 Sprite 為玩家時）。（預設值：0）
+#   Robe                    披風道具名稱（當 Sprite 為玩家時）。（預設值：0）
+#   PetEquip                寵物裝備道具名稱（當 Mob 是有效寵物時）。（預設值：0）
+#   Options:                設定物件的選項。（選填）
+#     <Option>: 布林值
 ###########################################################################
