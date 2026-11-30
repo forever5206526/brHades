@@ -5056,8 +5056,8 @@ Bound_Char：綁定至角色的物品
 *cartcountitem2("<物品名稱>",<是否鑑定>,<精煉值>,<是否破損>,<卡片欄位 1>,<卡片欄位 2>,<卡片欄位 3>,<卡片欄位 4>{,<帳號 ID>})
 *storagecountitem2(<物品 ID>,<是否鑑定>,<精煉值>,<是否破損>,<卡片欄位 1>,<卡片欄位 2>,<卡片欄位 3>,<卡片欄位 4>{,<帳號 ID>})
 *storagecountitem2("<物品名稱>",<是否鑑定>,<精煉值>,<是否破損>,<卡片欄位 1>,<卡片欄位 2>,<卡片欄位 3>,<卡片欄位 4>{,<帳號 ID>})
-*guildstoragecountitem2(<物品 ID 或名稱>,<Identificado>,<Refinar>,<Atributo>,<Cartão0>,<Cartão1>,<Cartão2>,<Cartão3>{,<帳號 ID>})
-*guildstoragecountitem2("<物品名稱>",<Identificado>,<Refinar>,<Atributo>,<Cartão0>,<Cartão1>,<Cartão2>,<Cartão3>{,<帳號 ID>})
+*guildstoragecountitem2(<物品 ID>,<是否鑑定>,<精煉值>,<是否破損>,<卡片欄位 1>,<卡片欄位 2>,<卡片欄位 3>,<卡片欄位 4>{,<帳號 ID>})
+*guildstoragecountitem2("<物品名稱>",<是否鑑定>,<精煉值>,<是否破損>,<卡片欄位 1>,<卡片欄位 2>,<卡片欄位 3>,<卡片欄位 4>{,<帳號 ID>})
 
 此指令的運作方式與 'countitem2' 相同，但會改為計算玩家手推車、個人倉庫或公會倉庫中的物品數量。
 
@@ -5094,7 +5094,7 @@ Bound_Char：綁定至角色的物品
 
 ---------------------------------------
 
-*countbound({<綁定類型>{,<id_char>}})
+*countbound({<綁定類型>{,<角色 ID>}})
 
 此函式會計算角色物品欄中不同綁定物品的種類數量，並設定 @bound_items[] 與 @bound_amount[] 陣列，
 分別存放符合條件的物品 ID 及其數量。若有指定綁定類型，則只會計算該類型的物品。
@@ -5102,17 +5102,17 @@ Bound_Char：綁定至角色的物品
 綁定類型清單請參閱 'getitembound'。
 
 範例：
-	.@total_type = contagemlimitada();
-	mes "Você atualmente tem " + .@total_type + " diferentes tipos de itens delimitados.";
+	.@total_type = countbound();
+	mes "你目前持有 " + .@total_type + " 種不同類型的綁定物品。";
 	next;
-	mes "A lista de itens delimitados inclui:";
+	mes "綁定物品清單如下：";
 	for(.@i = 0; .@i < .@total_type; .@i++)
 		mes "x" + @bound_amount[.@i] + " " + getitemname(@bound_items[.@i]);
 	close;
 
 ---------------------------------------
 
-*groupranditem <id do grupo>{,<sub_grupo>};
+*groupranditem <群組 ID>{,<子群組>};
 
 從指定群組中隨機選取一個物品，並回傳其 item_id。
 不同群組及其群組編號定義於 'db/(pre-)re/item_group_db.yml'。
@@ -5128,7 +5128,7 @@ getitem groupranditem(IG_Taming),1;
 
 ---------------------------------------
 
-*getrandgroupitem <id_grupo>{,<數量>{,<sub_grupo>{,<是否鑑定>{,<id_caractere>}}}};
+*getrandgroupitem <群組 ID>{,<數量>{,<子群組>{,<是否鑑定>{,<角色 ID>}}}};
 
 與上述範例類似，此指令會讓玩家從指定群組 "<群組 ID>" 中取得指定數量的隨機物品。
 不同群組及其編號定義於 db/(pre-)re/item_group_db.yml。
@@ -5144,7 +5144,7 @@ IT_WEAPON、IT_ARMOR、IT_PETARMOR 及 IT_SHADOWGEAR 類型的物品預設會以
 
 ---------------------------------------
 
-*getgroupitem <id_do_grupo>{,<是否鑑定>{,<id_do_caractere>}};
+*getgroupitem <群組 ID>{,<是否鑑定>{,<角色 ID>}};
 
 依照物品群組的內容，將物品交給目前附加的玩家角色。
 此指令與 'getrandgroupitem' 不同，後者只會從指定物品群組及子群組中提供一個物品。
@@ -5156,8 +5156,8 @@ IT_WEAPON、IT_ARMOR、IT_PETARMOR 及 IT_SHADOWGEAR 類型的物品預設會以
 
 ---------------------------------------
 
-*habilitar_itens;
-*desabilitar_itens;
+*enable_items;
+*disable_items;
 
 這些指令會切換玩家與 NPC 互動時變更裝備的功能。
 為避免可能遭到漏洞利用，指令效果僅限於目前腳本執行個體。
@@ -5168,42 +5168,41 @@ IT_WEAPON、IT_ARMOR、IT_PETARMOR 及 IT_SHADOWGEAR 類型的物品預設會以
 
 ---------------------------------------
 
-*itemskill <id da habilidade>,<nível da habilidade>{,<manter requisito>};
-*itemskill "<nome da habilidade>",<nível da habilidade>{,<manter requisito>};
+*itemskill <技能 ID>,<技能等級>{,<是否保留技能需求>};
+*itemskill "<技能名稱>",<技能等級>{,<是否保留技能需求>};
 
-Este comando é destinado a scripts de itens para replicar habilidades de uso único em utilizáveis
-itens. Não funcionará corretamente se houver uma janela de diálogo ou menu visível ou se o item não for do tipo 'Delayconsume'.
-Se a habilidade for de auto-alvo ou de auto-alvo, ela será usada imediatamente; caso contrário, uma
-o cursor de destino é exibido.
+此指令供物品腳本使用，可在可消耗物品中模擬一次性技能。
+若目前有對話視窗或選單開啟，或物品類型不是 'Delayconsume'，此指令將無法正常運作。
+若技能屬於自動指定目標類型，便會立即施放；否則會顯示目標選取游標。
 
-Se o parâmetro <manter requisito> for definido como verdadeiro, os requisitos da habilidade serão verificados.
-Por padrão, os requisitos para habilidades de itens não são verificados e, portanto, o valor padrão é falso.
+若 <是否保留技能需求> 設為 true，便會檢查技能需求。
+預設不會檢查物品技能的需求，因此此參數預設為 false。
 
-// Quando Anodyne é usado, ele lançará Endure (8), Nível 1, como se a habilidade real tivesse sido usada da árvore de habilidades.
-  - Identidade: 605
-    AegisNome: Anodyne
-    Nome: Anodyne
-    Tipo: Atraso no consumo
-    Comprar: 2000
-    Peso: 100
-    Bandeiras:
-      BuyingStore: verdadeiro
-    Roteiro: |
+// 使用 Anodyne 時，會如同從技能樹施放一般，施放 1 級 Endure（8）。
+  - Id: 605
+    AegisName: Anodyne
+    Name: Anodyne
+    Type: Delayconsume
+    Buy: 2000
+    Weight: 100
+    Flags:
+      BuyingStore: true
+    Script: |
       itenskill "SM_ENDURE",1;
 
-// Quando Sienna_Execrate_Scroll_1_5 é usado, ele lançará Sienna Execrate Nível 5 e consumirá 2 Red_Gemstones.
-  - Identidade: 23194
-    Nome da Égide: Sienna_Execrate_Scroll_1_5
-    Nome: Nível 5 Sienna Execrate
-    Tipo: Atraso no consumo
-    Comprar: 10
-    Peso: 10
-    Roteiro: |
-      itenskill "WL_SIENNAEXECRATE",5,verdadeiro;
+// 使用 Sienna_Execrate_Scroll_1_5 時，會施放 5 級 Sienna Execrate，並消耗 2 個 Red_Gemstone。
+  - Id: 23194
+    AegisName: Sienna_Execrate_Scroll_1_5
+    Name: 5 級 Sienna Execrate
+    Type: Delayconsume
+    Buy: 10
+    Weight: 10
+    Script: |
+      itenskill "WL_SIENNAEXECRATE",5,true;
 
 ---------------------------------------
 
-*consumoitem <物品 ID>{,<char_id>};
+*consumeitem <物品 ID>{,<角色 ID>};
 *consumeitem "<物品名稱>"{,<char_id>};
 
 此指令會在目前附加的角色上執行指定物品的腳本。
@@ -5214,7 +5213,7 @@ Por padrão, os requisitos para habilidades de itens não são verificados e, po
 
 ---------------------------------------
 
-*produzir <nível do item>;
+*produce <物品等級>;
 
 此指令會在目前附加角色所連線的客戶端開啟製作視窗。
 '物品等級' 是用來決定要開啟哪一種製作視窗的數值。
