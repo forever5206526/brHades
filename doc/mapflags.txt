@@ -174,114 +174,110 @@
 
 限制區域：
 1 - Aldebaran Turbo Track
-2 - Prisão
-3 - Arena de Batalha de Izlude
-4 - Mapas WoE:SE
-5 - Santuário Selado
-6 - Instâncias: Torre Infinita, Memória de Orc, Instância de Nidhoggr
-7 - Cidades
-8 - Dungeons WoE:TE
+2 - 監獄
+3 - 伊斯魯德競技場
+4 - WoE:SE 地圖
+5 - 封印神殿
+6 - 副本：無限之塔、獸人回憶、尼德霍格副本
+7 - 城鎮
+8 - WoE:TE 地城
 
 ---------------------------------------
 
 *monster_noteleport
 
-Impede que monstros se teletransportem em um mapa, incluindo através da habilidade RG_INTIMIDATE.
+禁止怪物在此地圖使用傳送功能，包括透過技能 RG_INTIMIDATE 傳送。
 
 ---------------------------------------
 
 *nobranch
 
-Desabilita o uso de itens que invocam monstros em um mapa:
-  - Dead Branch (ID 604)
-  - Bloody Branch (ID 12103)
-  - Poring Box (ID 12109)
-  - Red Pouch (ID 12024)
+禁止在此地圖使用可召喚怪物的道具：
+  - 枯樹枝（ID 604）
+  - 血跡樹枝（ID 12103）
+  - 波利盒子（ID 12109）
+  - 紅色福袋（ID 12024）
 
-Os itens listados acima podem ser modificados em db/(pre-)re/item_flag.txt
+上述道具可在 db/(pre-)re/item_flag.txt 中修改。
 
-Observe que quando 'mob_warp' está ativado em '/conf/battle/monster.conf' e a flag 4 está definida, isso também
-impedirá que os monstros sejam teletransportados para o mapa (exceto monstros escravos).
+請注意：若已在「/conf/battle/monster.conf」中啟用「mob_warp」，並設定旗標 4，也會禁止怪物傳送至此地圖（從屬怪物除外）。
 
 ---------------------------------------
 
 *noicewall
 
-Desabilita a habilidade WZ_ICEWALL em um mapa.
+禁止在此地圖使用技能 WZ_ICEWALL。
 
 ---------------------------------------
 
 *nosunmoonstarmiracle
 
-Impede que a habilidade "Solar, Lunar e Stellar Miracle" do Star Gladiator ocorra em um mapa.
+禁止星帝在此地圖觸發「太陽、月亮與星星的奇蹟」技能效果。
 
 ---------------------------------------
 
 *forcemineffect
 
-Força efeitos de habilidades mais simples, assim como o comando /mineffect.
+強制使用較簡化的技能特效，效果與指令 /mineffect 相同。
 
 ---------------------------------------
 
 *nolockon
 
-Impede o ataque a outro jogador sem pressionar shift ou usar /ns em um mapa.
+禁止玩家在此地圖未按住 Shift 或未使用 /ns 的情況下攻擊其他玩家。
 
 ---------------------------------------
 
-*nocommand	<nível do grupo>
+*nocommand	<群組等級>
 
-Impede que todos usem comandos em um mapa. Se o nível do grupo for especificado, apenas desabilita
-jogadores que possuem um nível de grupo abaixo dele.
+禁止所有玩家在此地圖使用管理指令。若有指定群組等級，則只會禁止群組等級低於該數值的玩家使用指令。
 
 ---------------------------------------
 
 
 *nomapchannelautojoin
 
-Impede que os jogadores entrem automaticamente no canal #map em um mapa.
+禁止玩家在此地圖自動加入 #map 頻道。
 
-Isso só se aplica se os canais de mapa estiverem ativados e 'map_local_channel_autojoin' estiver como verdadeiro
-em '/conf/channels.conf'.
+只有在地圖頻道功能已啟用，且「/conf/channels.conf」中的「map_local_channel_autojoin」設為 true 時，此標記才會生效。
 
 ---------------------------------------
 
 *notomb
 
-Impede que túmulos de MVP apareçam em um mapa.
+禁止在此地圖顯示 MVP 墓碑。
 
 ---------------------------------------
 
 *nocostume
 
-Desabilita sprites de trajes em um mapa.
+禁止在此地圖顯示服裝外觀。
 
-Isso apenas desabilita os sprites e não o efeito dos itens.
-Se um jogador fizer logoff em um mapa sem trajes, os sprites de traje também não serão mostrados no
-servidor de personagens.
+此標記只會停用服裝外觀，不會停用道具本身的效果。
+若玩家在不顯示服裝外觀的地圖登出，角色伺服器中也不會顯示服裝外觀。
 
 ---------------------------------------
 
 *norenewaldroppenalty
 
-Desabilita a penalidade de taxa de queda de renovação devido à diferença de nível em um mapa.
+停用此地圖因角色等級差距而產生的 Renewal 掉落率懲罰。
 
 ---------------------------------------
 
 *norenewalexppenalty
 
-Desabilita a penalidade de experiência de renovação devido à diferença de nível em um mapa.
+停用此地圖因角色等級差距而產生的 Renewal 經驗值懲罰。
 
 ---------------------------------------
 
 *nopetcapture
 
-Desabilita a capacidade de capturar pets em um mapa.
+禁止在此地圖捕捉寵物。
 
 ---------------------------------------
 
 =====================
-| 2. Relacionado à Batalha |
+| 2. 戰鬥相關 |
 =====================
 ---------------------------------------
 
@@ -290,21 +286,20 @@ Desabilita a capacidade de capturar pets em um mapa.
 *pvp_noguild
 *pvp_nocalcrank
 
-Ativa o modo Jogador vs. Jogador em um mapa e aplica os ajustes de dano correspondentes.
-'pvp_noparty' ignora alianças de grupo.
-'pvp_noguild' ignora alianças de guilda.
-'pvp_nocalcrank' desativa o cálculo das classificações de PvP.
+在此地圖啟用玩家對玩家（PvP）模式，並套用對應的傷害調整。
+「pvp_noparty」會忽略隊伍同盟關係。
+「pvp_noguild」會忽略公會同盟關係。
+「pvp_nocalcrank」會停用 PvP 排名計算。
 
 ---------------------------------------
 
-*pvp_nightmaredrop	<id>,<tipo>,<taxa>
+*pvp_nightmaredrop	<物品 ID>,<類型>,<機率>
 
-Faz com que os jogadores deixem cair itens ao morrer. Isso não está agrupado com as outras mapflags de PvP
-porque não requer necessariamente que o modo PvP seja ativado.
+使玩家在死亡時掉落道具。此標記未與其他 PvP 地圖標記合併，因為不一定需要先啟用 PvP 模式。
 
-<id> determina o que será deixado cair. Pode ser um ID de item específico ou "random".
-<tipo> especifica de onde os itens são deixados cair. Pode ser "inventory" (inventário), "equip" (equipamento) ou "all" (todos).
-<taxa> é a chance de um item ser deixado cair (10000 = 100%).
+<物品 ID> 用來指定掉落的道具，可以是特定道具 ID 或「random」。
+<類型> 用來指定道具掉落來源，可使用「inventory」（背包）、「equip」（裝備）或「all」（全部）。
+<機率> 為道具掉落機率（10000 = 100%）。
 
 ---------------------------------------
 
@@ -315,29 +310,28 @@ porque não requer necessariamente que o modo PvP seja ativado.
 *gvg_te
 *gvg_te_castle
 
-Ativa o modo Guilda vs. Guilda em um mapa e aplica os ajustes de dano correspondentes.
-'gvg_noparty' ignora alianças de grupo.
-'gvg_castle' marca um castelo de guilda. O modo GvG estará ativo apenas durante a Guerra do Emperium.
-'gvg_dungeon' marca um calabouço de guilda. Os jogadores serão teletransportados para fora após duas mortes.
-'gvg_te' e 'gvg_te_castle' marcam uma área de WOE:TE (Guerra do Emperium: Edição Teste) e aplicam restrições especiais.
+在此地圖啟用公會對公會（GvG）模式，並套用對應的傷害調整。
+「gvg_noparty」會忽略隊伍同盟關係。
+「gvg_castle」會將此地圖標記為公會城堡；只有在攻城戰期間才會啟用 GvG 模式。
+「gvg_dungeon」會將此地圖標記為公會地城；玩家死亡兩次後將被傳送離開。
+「gvg_te」與「gvg_te_castle」會將此地圖標記為 WoE:TE（攻城戰：試煉版）區域，並套用特殊限制。
 
 ---------------------------------------
 
-*battleground	{<tipo>}
+*battleground	{<類型>}
 
-Ativa os Campos de Batalha em um mapa e aplica os ajustes de dano correspondentes.
-Se <tipo> for 2, será mostrado um placar. O padrão é 1 (nada).
+在此地圖啟用戰場模式，並套用對應的傷害調整。
+若 <類型> 設為 2，則會顯示計分板；預設值為 1（不顯示）。
 
 ---------------------------------------
 
 *partylock
 *guildlock
 
-Impede a alteração de grupos e guildas em um mapa. Isso inclui criar, sair,
-convidar, expulsar, quebrar e mudar líderes.
+禁止在此地圖變更隊伍與公會資料，包括建立、退出、邀請、踢除、解散及變更隊長。
 
-Notas:
-'partylock' ainda permite que as opções de grupo sejam alteradas.
+注意：
+「partylock」仍允許變更隊伍選項。
 'guildlock' também bloqueará as mudanças nas alianças de guilda.
 
 ---------------------------------------
