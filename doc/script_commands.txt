@@ -8577,30 +8577,28 @@ Veja 'setunitdata' para mais informações sobre uso.
 
 ---------------------------------------
 
-*dia;
-*noite;
+*day;
+*night;
 
-Esses dois comandos alternarão todo o servidor entre o modo diurno e noturno
-respectivamente. Se o seu servidor estiver configurado para alternar entre dia e noite por
-configuração, ele eventualmente retornará a esse ciclo.
+這兩個指令分別會將整個伺服器切換為白天或夜晚模式。
+若伺服器已設定自動切換日夜，之後仍會恢復原本的自動循環。
 
 Exemplo:
 
 - script DiaNoite -1,{
 OnClock0600:
-	dia;
+	day;
 	end;
 OnInit:
-	// definindo o modo correto na inicialização do servidor
+	// 伺服器啟動時設定正確的日夜模式。
 	if (gettime(DT_HOUR)>=6 && gettime(DT_HOUR)<18) end;
 OnClock1800:
-	noite;
+	night;
 	end;
 }
 
-Este script permite emular o ciclo dia/noite como o servidor faz, mas também
-permite acionar efeitos adicionais em caso de mudança, como anúncios, presentes, etc.
-O ciclo dia/noite definido pela configuração deve ser desabilitado quando este script for usado.
+此腳本可模擬伺服器原本的日夜循環，也能在日夜切換時觸發額外效果，例如公告、贈禮等。
+使用此腳本時，必須停用設定檔中的自動日夜循環。
 
 ---------------------------------------
 
@@ -8609,105 +8607,96 @@ O ciclo dia/noite definido pela configuração deve ser desabilitado quando este
 *deactivatepset <número do conjunto>;
 *deletepset <número do conjunto>;
 
-Este conjunto de comandos só está disponível se o servidor for compilado com regular
-biblioteca de expressões habilitada. Compilação padrão e a maioria das distribuições binárias
-não são, o que provavelmente é ruim, já que estes, embora complexos de usar, são bastante
-fascinante.
+只有在伺服器編譯時啟用正規表示式函式庫，才能使用這組指令。
+預設編譯設定及大多數二進位發行版本都未啟用此功能；雖然這些指令使用起來較複雜，
+但功能相當強大。
 
-Eles farão o objeto NPC ouvir o texto falado publicamente pelos jogadores e
-compare-o com padrões de expressão regular e, em seguida, acione os rótulos associados
-com esses padrões de expressão regular.
+這些指令會讓 NPC 物件監聽玩家公開發言的文字，並與正規表示式模式比對，
+之後觸發與符合模式相關聯的事件標籤。
 
-Os padrões são organizados em conjuntos, que são referenciados por um número de conjunto. Você pode
-tem vários padrões de conjuntos e vários padrões podem estar ativos ao mesmo tempo.
-Os números para conjuntos de padrões começam em 1.
+模式會以集合方式管理，並透過集合編號引用。你可以建立多個模式集合，
+而且可以同時啟用多個模式。集合編號從 1 開始。
 
-'defpattern' associará um determinado padrão de expressão regular a um evento
-rótulo. Este evento será acionado sempre que algo que um jogador disser for correspondido
-por este padrão de expressão regular, se o padrão estiver ativo no momento.
+'defpattern' 會將指定的正規表示式模式與事件標籤關聯。
+只要玩家說出的內容符合此正規表示式，且該模式目前處於啟用狀態，就會觸發該事件。
 
-'activatepset' tornará o conjunto de padrões especificado ativo. Um padrão ativo
-habilitará rótulos de disparo definidos com 'defpattern', o que não acontecerá
-por padrão.
-'deactivatepset' desativará um conjunto de padrões especificado. Dando -1 como um padrão
-set número neste caso desativará todos os conjuntos de padrões definidos.
+'activatepset' 會啟用指定的模式集合。啟用後，透過 'defpattern' 定義的事件標籤才會觸發；
+這些模式預設為停用狀態。
+'deactivatepset' 會停用指定的模式集合。若集合編號指定為 -1，則會停用所有已定義的模式集合。
 
-'deletepset' excluirá um conjunto de padrões da memória, para que você possa criar um novo
-padrão definido em seu lugar.
+'deletepset' 會將指定的模式集合從記憶體中刪除，讓你可以在相同位置建立新的模式集合。
 
-Usar expressões regulares é uma grande magia. Mas com essa grande magia vem
-poder incomparável de manipulação de texto. Para uma explicação do que é um regular
-padrão de expressão é, veja algumas páginas da web:
+正規表示式是一項強大的工具，能提供非常靈活的文字處理能力。
+若想了解正規表示式模式的概念，可參考以下網站：
 
 http://www.regular-expressions.info/
 http://www.weitz.de/regex-coach/
 
-Para um exemplo disso em uso, consulte doc/sample/npc_test_pcre.txt
+使用範例請參閱 doc/sample/npc_test_pcre.txt。
 
-Com isso você poderia, por exemplo, punir automaticamente os jogadores que pedirem
-Zeny em locais públicos ou, alternativamente, dar-lhes Zeny automaticamente se
-eles querem tanto isso.
+例如，你可以自動懲罰在公共場所索取 Zeny 的玩家；或者，若玩家真的非常想要 Zeny，
+也可以自動發送給他們。
 
 ---------------------------------------
 
 *pow(<número>,<potência>)
 
-Retorna o resultado do cálculo.
+回傳計算結果。
 
-Exemplo:
-	.@i = pow(2,3); // .@i será 8
+範例：
+	.@i = pow(2,3); // .@i 的結果為 8。
 
 ---------------------------------------
 
 *sqrt(<número>)
 
-Retorna a raiz quadrada de um número.
+回傳指定數值的平方根。
 
-Exemplo:
-	.@i = sqrt(25); // .@i será 5
+範例：
+	.@i = sqrt(25); // .@i 的結果為 5。
 
 ---------------------------------------
 
-*distância(<x0>,<y0>,<x1>,<y1>)
+*distance(<x0>,<y0>,<x1>,<y1>)
 
-Retorna a distância entre 2 pontos.
+回傳兩個座標點之間的距離。
 
-Exemplo:
-	.@i = distância(100,200,101,202);
+範例：
+	.@i = distance(100,200,101,202);
 
 ---------------------------------------
 
 *min(<número ou matriz>{,<número ou matriz>,...})
 *minimum(<número ou matriz>{,<número ou matriz>,...})
 *max(<número ou matriz>{,<número ou matriz>,...})
-*máximo(<número ou matriz>{,<número ou matriz>,...})
+*maximum(<número ou matriz>{,<número ou matriz>,...})
 
-Retorna o menor (ou maior) do conjunto de parâmetros fornecidos.
-Esses parâmetros devem ser números ou matrizes numéricas.
+回傳所提供參數中的最小值或最大值。
+參數必須是數字或數值陣列。
 
-Exemplo:
-	.@minimum = min( 1, -6, -2, 8, 2 ); // .@minimum será igual a -6
-	.@maximum = max( 0, 5, 10, 4 ); // .@maximum será igual a 10
-	.@level = min( BaseLevel, 70 ); // .@level será o nível base do personagem, limitado a 70
+範例：
+	.@minimum = min( 1, -6, -2, 8, 2 ); // .@minimum 的結果為 -6。
+	.@maximum = max( 0, 5, 10, 4 ); // .@maximum 的結果為 10。
+	.@level = min( BaseLevel, 70 ); // .@level 為角色 Base 等級與 70 之間的較小值。
 
 	setarray .@testarray, 4, 5, 12, 6, 7, 3, 8, 9, 10;
 
-	.@minimum = min( .@testarray ); // .@minimum será igual a 3
-	.@maximum = max( .@testarray ); // .@maximum será igual a 12
+	 .@minimum = min( .@testarray ); // .@minimum 的結果為 3。
+	.@maximum = max( .@testarray ); // .@maximum 的結果為 12。
 
-	.@minimum = min( -6, 1, 2, 3, .@testarray ); // .@minimum será igual a -6
-	.@maximum = max( -6, 1, 2, 3, .@testarray ); // .@maximum será igual a 12
+	.@minimum = min( -6, 1, 2, 3, .@testarray ); // .@minimum 的結果為 -6。
+	.@maximum = max( -6, 1, 2, 3, .@testarray ); // .@maximum 的結果為 12。
 
 ---------------------------------------
 
 *cap_value(<número>, <mín.>, <máx.>)
 
-Retorna o número, mas limitado entre <min> e <max>.
+回傳指定數值，並將結果限制在 <min> 與 <max> 之間。
 
 Exemplo:
-	// limitado entre 0 ~ 100
-	.@value = cap_value(10, 0, 100); // .@value será igual a 10
-	.@value = cap_value(1000, 0, 100); // .@value será igual a 100
+	// 將數值限制在 0～100 之間。
+	 .@value = cap_value(10, 0, 100); // .@value 的結果為 10。
+	 .@value = cap_value(1000, 0, 100); // .@value 的結果為 100。
 	.@value = cap_value(-10, 3, 100); // .@value será igual a 3
 
 ---------------------------------------
