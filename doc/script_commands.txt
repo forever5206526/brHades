@@ -4258,76 +4258,76 @@ warpguild "prontera",x,y,Guild_ID;
 
 ---------------------------------------
 
-*savepoint "<nome do mapa>",<x>,<y>{,{<intervalo x>,<intervalo y>,}<char_id>};
-*salvar "<nome do mapa>",<x>,<y>{,{<intervalo x>,<intervalo y>,}<char_id>};
+*savepoint "<地圖名稱>",<x>,<y>{,{<range x>,<range y>,}<char_id>};
+*save "<地圖名稱>",<x>,<y>{,{<range x>,<range y>,}<char_id>};
 
-Esses comandos salvam para onde o personagem invocador retornará ao clicar
-"Retornar ao ponto de salvamento", após a morte e em alguns outros casos. As duas versões são
-equivalente. Eles ignoram todos e quaisquer mapflags e podem fazer um personagem reaparecer onde
-nenhum teletransporte é possível de outra forma.
+這兩個指令會設定觸發腳本角色的儲存點。
+角色死亡或在其他情況下點擊「返回儲存點」時，便會返回此處。
+兩種指令的效果相同。
 
-Os valores opcionais <range x> e <range y> permitem uma randomização com o
-ponto de salvamento do jogador. Os valores serão adicionados ou subtraídos aleatoriamente do <x> fornecido
-e coordenadas <y>.
+這些指令會忽略所有 mapflag，
+因此可以讓角色在一般情況下無法傳送的位置重生。
 
-	ponto de salvamento "local",350,75;
-	savepoint "place",350,75,2,2; // Salva aleatoriamente o personagem entre 348,73 e 352,77
+選用參數 <range x> 與 <range y> 可讓角色的儲存點座標隨機偏移。
+系統會在指定的 <x> 與 <y> 座標上，隨機加上或減去範圍值。
 
----------------------------------------
-
-*curar <hp>,<sp>{,<char_id>};
-
-Este comando curará uma quantidade definida de HP e/ou SP no personagem que o invoca.
-
-	heal 30000,0; // Isso vai curar 30.000 HP
-	curar 0,30000; // Isso vai curar 30.000 SP
-	curar 300.300; // Isso curará 300 HP e 300 SP
-
-Este comando apenas altera os pontos de vida e pontos de magia do invocador
-personagem e não produz nenhuma outra saída.
+	savepoint "place",350,75;
+	savepoint "place",350,75,2,2; // 將角色儲存於 348,73 至 352,77 的隨機位置。
 
 ---------------------------------------
 
-*healap <ap>{,<id_char>};
+*heal <hp>,<sp>{,<char_id>};
 
-Este comando curará uma quantidade definida de PA no personagem que o invoca.
+此指令會為觸發腳本角色恢復指定數量的 HP 及／或 SP。
 
-	healap 10; // Isso dará 10 AP
-	healap -10; // Isso removerá 10 AP
+	heal 30000,0; // 恢復 30,000 HP。
+	heal 0,30000; // 恢復 30,000 SP。
+	heal 300,300; // 恢復 300 HP 及 300 SP。
 
-Este comando apenas altera os pontos de atividade do invocador
-personagem e não produz nenhuma outra saída.
+此指令只會修改觸發腳本角色的 HP 與 SP，不會產生其他輸出。
+
+---------------------------------------
+
+*healap <ap>{,<char_id>};
+
+此指令會為觸發腳本角色恢復指定數量的 AP。
+
+	healap 10;  // 增加 10 AP。
+	healap -10; // 減少 10 AP。
+
+此指令只會修改觸發腳本角色的活動點數，不會產生其他輸出。
 
 ---------------------------------------
 
 *itemheal <hp>,<sp>{,<char_id>};
 
-Este comando cura quantidades relativas de HP e/ou SP no personagem que o invoca.
-Ao contrário de heal, este comando é destinado ao uso em scripts de itens. Ele se aplica
-bônus relacionados a poções, como classificação de alquimista, cartas e mudanças de status.
-Quando usado dentro de um script de NPC, certos bônus são omitidos.
+此指令會依照指定數量恢復觸發腳本角色的 HP 及／或 SP。
+與 'heal' 不同，此指令主要供物品腳本使用，
+會套用藥水相關加成，例如煉金術士排名、卡片及狀態變化。
+若在 NPC 腳本中使用，部分加成不會生效。
 
-O comando também aplica um bônus relacionado a SP/VIT:
-	curar = curar * [(100 + STATUS*2) / 100]
+此指令也會套用 SP／VIT 相關加成：
 
-Exemplo:
-	// Se o jogador tiver 50 vit e nenhum bônus, isso irá curar
-	// qualquer coisa entre 200 e 300 HP e 5 SP
-	itemcurar rand(100,150),5;
+	heal = heal * [(100 + STATUS*2) / 100]
+
+範例：
+	// 若玩家有 50 VIT，且沒有其他加成，
+	// 此指令會恢復 200 至 300 HP，以及 5 SP。
+	itemheal rand(100,150),5;
 
 ---------------------------------------
 
-*percentual de cura <hp>,<sp>{,<char_id>};
+*percentheal <hp>,<sp>{,<char_id>};
 
-Este comando curará o personagem invocador. Ele cura o personagem, mas não
-por um valor definido - adiciona uma porcentagem do seu HP/SP máximo.
+此指令會依照最大 HP／SP 的百分比恢復觸發腳本角色，
+而不是恢復固定數值。
 
-	percentheal 100,0; // Isso curará 100% do HP
-	percentheal 0,100; // Isso curará 100% SP
-	percentheal 50,50; // Isso curará 50% HP e 50% SP
+	percentheal 100,0; // 恢復 100% HP。
+	percentheal 0,100; // 恢復 100% SP。
+	percentheal 50,50; // 恢復 50% HP 及 50% SP。
 
-Então a quantidade que isso irá curar dependerá da quantidade total de HP ou SP
-você tem o máximo. Assim como 'heal', isso não vai chamar nenhuma animação ou efeito.
+實際恢復數量取決於角色的最大 HP 或 SP。
+與 'heal' 相同，此指令不會播放動畫或產生其他效果。
 
 ---------------------------------------
 
