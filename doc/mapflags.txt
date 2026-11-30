@@ -1,112 +1,109 @@
-//===== Documentação rAthena ================================
-//= Lista de Mapflags
-//===== Por: ==================================================
-//= Equipe de Desenvolvimento do rAthena
-//===== Última atualização: ==================================
+//===== rAthena 文件說明 =====================================
+//= 地圖標記清單
+//===== 作者：=================================================
+//= rAthena 開發團隊
+//===== 最後更新：=============================================
 //= 20130830
-//===== Descrição: ===========================================
-//= Lista de mapflags disponíveis e suas funções.
-//============================================================
+//===== 說明：=================================================
+//= 可用地圖標記及其功能清單。
+//=============================================================
 
-Este arquivo descreve as funções das mapflags, que determinam o comportamento de um mapa em várias situações. Para instruções sobre como definir uma mapflag, consulte a documentação em '/doc/script_commands.txt'.
+本文件說明各種地圖標記的功能；地圖標記會決定地圖在不同情況下的行為。若要瞭解如何設定地圖標記，請參閱「/doc/script_commands.txt」中的說明。
 
-Para pesquisar uma mapflag, escreva "*" antes do seu nome.
-O formato deste arquivo é o seguinte:
-	1. Restrições
-	2. Relacionadas a Batalha
-	3. Efeitos do Mapa
-	4. Diversos
+若要搜尋特定地圖標記，請在名稱前加上「*」。
+本文件的章節格式如下：
+	1. 限制
+	2. 戰鬥相關
+	3. 地圖效果
+	4. 其他
 
 ===================
-| 1. Restrições |
+| 1. 限制 |
 ===================
 ---------------------------------------
 
 *noreturn
 
-Desabilita o uso de itens de teletransporte em um mapa:
- - Butterfly Wing (ID 602)
- - Butterfly Wing Amarelo/Verde/Vermelho/Azul (IDs 14582-14585)
- - Pergaminho de Teleporte para Cerco (ID 14591)
- - Pergaminhos de Teleporte para Masmorra 1/2/3 (IDs 14527, 14581, 12352)
+禁止在地圖中使用傳送類道具：
+ - 蝴蝶翅膀（ID 602）
+ - 黃／綠／紅／藍色蝴蝶翅膀（ID 14582-14585）
+ - 城戰傳送卷軸（ID 14591）
+ - 地城傳送卷軸 1／2／3（ID 14527、14581、12352）
 
-Os comandos de script 'warpparty' e 'warpguild' também são bloqueados para destinos fora do mapa atual do jogador.
+此外，腳本指令「warpparty」與「warpguild」也不得將玩家傳送至目前所在地圖以外的位置。
 
 ---------------------------------------
 
 *noteleport
 
-Desabilita todos os meios de teletransporte dentro de um mapa:
- - Os itens Fly Wing (ID 601) e Giant Fly Wing (ID 12212) são desabilitados.
- - As habilidades AL_TELEPORT, TK_HIGHJUMP e SC_DIMENSIONDOOR são desabilitadas.
- - As habilidades RG_INTIMIDATE, NPC_EXPULSION e CG_TAROTCARD não teleportarão seus alvos pretendidos.
- - Comandos de script que usam "Random" como destino falharão.
- - O comando de script 'warpwaitingpc' falhará com "SavePoint" como destino.
- - O comando de script 'unitwarp' falhará para jogadores.
- - O comando de atalho @jump está desabilitado.
+禁止在地圖內使用所有傳送方式：
+ - 禁用蒼蠅翅膀（ID 601）與巨大蒼蠅翅膀（ID 12212）。
+ - 禁用技能 AL_TELEPORT、TK_HIGHJUMP 與 SC_DIMENSIONDOOR。
+ - 技能 RG_INTIMIDATE、NPC_EXPULSION 與 CG_TAROTCARD 不會傳送其指定目標。
+ - 以「Random」作為目的地的腳本指令會執行失敗。
+ - 腳本指令「warpwaitingpc」以「SavePoint」作為目的地時會執行失敗。
+ - 腳本指令「unitwarp」無法對玩家使用。
+ - 管理指令 @jump 將會停用。
 
 ---------------------------------------
 
 *nowarp
 
-Desabilita o teletransporte a partir de um mapa:
- - Os comandos de script 'warpparty' e 'warpguild' não teleportarão jogadores em mapas 'nowarp'.
- - Os comandos de atalho @warp, @go, @load e @jump estão desabilitados.
- - Os comandos de atalho @partyrecall, @guildrecall e @recallall não teleportarão jogadores em mapas 'nowarp'.
- - A habilidade GD_EMERGENCYCALL não teleportará jogadores em mapas 'nowarp'.
- - A unidade UNT_CALLFAMILY não teleportará jogadores em mapas 'nowarp'.
+禁止從此地圖傳送至其他地圖：
+ - 腳本指令「warpparty」與「warpguild」不會將玩家從設有「nowarp」標記的地圖傳送出去。
+ - 管理指令 @warp、@go、@load 與 @jump 將會停用。
+ - 管理指令 @partyrecall、@guildrecall 與 @recallall 不會傳送位於設有「nowarp」標記地圖中的玩家。
+ - 技能 GD_EMERGENCYCALL 不會傳送位於設有「nowarp」標記地圖中的玩家。
+ - 單位 UNT_CALLFAMILY 不會傳送位於設有「nowarp」標記地圖中的玩家。
 
 ---------------------------------------
 
 *nowarpto
 
-Desabilita o teletransporte para um mapa:
- - Os comandos de atalho @warp, @go, @load e @jump estão desabilitados para o mapa 'nowarpto'.
- - Os comandos de atalho @partyrecall, @guildrecall e @recallall estão desabilitados.
- - O comando /memo está desabilitado.
- - A habilidade GD_EMERGENCYCALL está desabilitada se a flag 16 de 'emergency_call' estiver ativada em
-   '/conf/battle/skill.conf'. Isso não funcionará para mapas 'gvg_castle'.
+禁止傳送至此地圖：
+ - 對設有「nowarpto」標記的地圖，管理指令 @warp、@go、@load 與 @jump 將會停用。
+ - 管理指令 @partyrecall、@guildrecall 與 @recallall 將會停用。
+ - 指令 /memo 將會停用。
+ - 若「/conf/battle/skill.conf」中的「emergency_call」旗標 16 已啟用，技能 GD_EMERGENCYCALL 將會停用。此設定不適用於設有「gvg_castle」標記的地圖。
 
 ---------------------------------------
 
 *nogo
 
-Desabilita o uso do comando @go em um mapa.
+禁止在地圖中使用管理指令 @go。
 
 ---------------------------------------
 
-*nosave	<nome do mapa>
+*nosave	<地圖名稱>
 
-Desabilita o salvamento automático em um mapa. Jogadores que fizerem logoff no mapa serão teleportados para <nome do mapa> quando
-fizerem login novamente. "SavePoint", sem aspas, também é válido para este campo.
+停用此地圖的自動儲存功能。玩家若在此地圖登出，下次登入時將被傳送至 <地圖名稱>。
+此欄位也可使用不含引號的「SavePoint」。
 
 ---------------------------------------
 
 *nomemo
 
-Desabilita o comando /memo para salvar um ponto de teletransporte em um mapa, e também desabilita o uso das habilidades de casamento
-WE_CALLPARTNER, WE_CALLPARENT e WE_CALLBABY.
+禁止在此地圖使用 /memo 指令儲存傳送點，也會停用結婚技能 WE_CALLPARTNER、WE_CALLPARENT 與 WE_CALLBABY。
 
 ---------------------------------------
 
 *noitemconsumption
 
-Desabilita o uso de itens em um mapa.
+禁止在此地圖使用道具。
 
 ---------------------------------------
 
 *notrade
 
-Desabilita a negociação em um mapa.
+禁止在此地圖進行交易。
 
 ---------------------------------------
 
 *nodrop
 
-Desabilita a queda de itens em um mapa.
+禁止在此地圖丟棄道具。
 
-Observe que os itens ainda podem ser descartados se o inventário do jogador estiver cheio e 'item_flooritem_check'
-estiver desabilitado em '/conf/battle/items.conf'.
+請注意：若玩家背包已滿，且「/conf/battle/items.conf」中的「item_flooritem_check」已停用，道具仍可能被丟棄在地面上。
 
 ---------------------------------------
 
@@ -114,17 +111,17 @@ estiver desabilitado em '/conf/battle/items.conf'.
 *nomobloot
 *nomvploot
 
-Desabilita monstros normais e MVPs de soltarem itens em um mapa. Os itens saqueados sempre serão soltos.
-'noloot' é o mesmo que 'nomobloot' e 'nomvploot' combinados.
-		
+禁止一般怪物與 MVP 在此地圖掉落道具；已被偷取的道具仍會掉落。
+「noloot」等同於同時設定「nomobloot」與「nomvploot」。
+
 ---------------------------------------
 
 *noexp
 *nobaseexp
 *nojobexp
 
-Desabilita o ganho de experiência base e de classe de monstros, incluindo bônus de MVP, em um mapa.
-'noexp' é o mesmo que 'nobaseexp' e 'nojobexp' combinados.
+禁止在此地圖獲得一般怪物提供的 Base 經驗值與 Job 經驗值，包含 MVP 經驗值加成。
+「noexp」等同於同時設定「nobaseexp」與「nojobexp」。
 
 ---------------------------------------
 
@@ -132,52 +129,50 @@ Desabilita o ganho de experiência base e de classe de monstros, incluindo bônu
 *noexppenalty
 *nozenypenalty
 
-Desabilita a perda de experiência e Zeny ao morrer em um mapa.
-'nopenalty' é o mesmo que 'noexppenalty' e 'nozenypenalty' combinados.
+禁止玩家在此地圖死亡時扣除經驗值與 Zeny。
+「nopenalty」等同於同時設定「noexppenalty」與「nozenypenalty」。
 
-Notas:
-'noexppenalty' também afeta pets, e as habilidades PR_REDEMPTIO e LG_INSPIRATION não deduzirão EXP.
-'nozenypenalty' só se aplica se 'zeny_penalty' estiver ativado em '/conf/battle/exp.conf'.
+注意：
+「noexppenalty」也會影響寵物，且技能 PR_REDEMPTIO 與 LG_INSPIRATION 不會扣除 EXP。
+只有在「/conf/battle/exp.conf」中啟用「zeny_penalty」時，「nozenypenalty」才會生效。
 
 ---------------------------------------
 
 *nochat
 
-Desabilita a criação de salas de chat em um mapa.
+禁止在此地圖建立聊天室。
 
 ---------------------------------------
 
 *novending
 
-Desabilita a criação de lojas no mapa usando a habilidade MC_VENDING.
+禁止在此地圖使用技能 MC_VENDING 開設商店。
 
 ---------------------------------------
 
 *nobuyingstore
 
-Desabilita a criação de lojas no mapa usando a habilidade ALL_BUYING_STORE.
+禁止在此地圖使用技能 ALL_BUYING_STORE 開設收購商店。
 
 ---------------------------------------
 
 *nousecart
 
-Desabilita o uso de carrinho em um mapa.
+禁止在此地圖使用手推車。
 
 ---------------------------------------
 
 *noskill
 
-Desabilita o uso de habilidades em um mapa.
+禁止在此地圖使用技能。
 
 ---------------------------------------
 
-*restricted	<zona>
+*restricted	<區域>
 
-Desabilita certos itens e habilidades em um mapa através de um número de zona especificado. Os bancos de dados de zona estão
-localizados em 'db/(pre-)re/item_noequip.txt' e 'db/(pre-)re/skill_nocast_db.txt', ambos os quais
-contêm explicações e exemplos de como essa mapflag é usada.
+透過指定的區域編號，禁止在此地圖使用特定道具與技能。區域資料庫位於「db/(pre-)re/item_noequip.txt」及「db/(pre-)re/skill_nocast_db.txt」；兩份檔案均包含此地圖標記的用途說明與範例。
 
-Zonas Restritas:
+限制區域：
 1 - Aldebaran Turbo Track
 2 - Prisão
 3 - Arena de Batalha de Izlude
