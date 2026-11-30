@@ -2960,102 +2960,113 @@ NPC 物件本身無法持有物品，因此必須將物品資料存入變數，�
 
 ---------------------------------------
 
-*getiteminfo(<ID do item>,<tipo>)
-*getiteminfo(<nome do item>,<tipo>)
-*getiteminfo(<nome do item aegis>,<tipo>)
+*getiteminfo(<物品 ID>,<類型>)
+*getiteminfo(<物品名稱>,<類型>)
+*getiteminfo(<Aegis 物品名稱>,<類型>)
 
-Esta função irá procurar o item com o número de ID especificado no banco de dados
-e retornar as informações definidas pelo argumento TYPE.
-Ele retornará -1 se não houver tal item ou "" se o nome do item aegis for solicitado.
+此函式會依照指定物品 ID 查詢資料庫，並回傳 <類型> 參數所指定的資訊。
+若物品不存在，回傳 -1；若查詢 Aegis 物品名稱，則回傳空字串。
 
-Os tipos válidos são:
-	ITEMINFO_BUY (0) - Preço de compra
-	ITEMINFO_SELL (1) - Preço de venda
-	ITEMINFO_TYPE (2) - Tipo
-	ITEMINFO_MAXCHANCE (3) - maxchance (chance máxima de queda deste item, por exemplo, 1 = 0,01%)
-		                        se = 0, então os monstros não o deixam cair (raro ou um item de missão)
-		                        se = 10000, então este item é vendido apenas em lojas de NPC
-	ITEMINFO_GENDER (4) - Gênero
-	ITEMINFO_LOCATIONS (5) - Localização(ões)
-	ITEMINFO_WEIGHT (6) - Peso
-	ITEMINFO_ATAQUE (7) - ATAQUE
-	ITEMINFO_DEFESA (8) - DEF
-	ITEMINFO_RANGE (9) - Intervalo
-	ITEMINFO_SLOT (10) - Slot
-	ITEMINFO_VIEW (11) - Ver
-	ITEMINFO_EQUIPLEVELMIN (12) - equipamento LV
-	ITEMINFO_WEAPONLEVEL (13) - arma LV
-	ITEMINFO_ALIASNAME (14) - Nome do Alias
-	ITEMINFO_EQUIPLEVELMAX (15) - equipamento LV Max
-	ITEMINFO_MAGICATTACK (16) - matk se RENEWAL for definido
-	ITEMINFO_ID (17) - ID do item
-	ITEMINFO_AEGISNAME (18) - nome do item aegis
-	ITEMINFO_ARMORLEVEL (19) - armadura LV
-	ITEMINFO_SUBTYPE (20) - Subtipo
+有效類型：
+ITEMINFO_BUY (0)：購買價格。
+ITEMINFO_SELL (1)：販售價格。
+ITEMINFO_TYPE (2)：物品類型。
+ITEMINFO_MAXCHANCE (3)：最大掉落機率（例如 1 = 0.01%）。
+    若數值為 0，代表怪物完全不會掉落此物品（稀有物品或任務物品）。
+    若數值為 10000，代表此物品只會在 NPC 商店販售。
+ITEMINFO_GENDER (4)：性別限制。
+ITEMINFO_LOCATIONS (5)：可裝備位置。
+ITEMINFO_WEIGHT (6)：重量。
+ITEMINFO_ATTACK (7)：ATK。
+ITEMINFO_DEFENSE (8)：DEF。
+ITEMINFO_RANGE (9)：射程。
+ITEMINFO_SLOT (10)：插槽數量。
+ITEMINFO_VIEW (11)：外觀 ID。
+ITEMINFO_EQUIPLEVELMIN (12)：最低裝備等級。
+ITEMINFO_WEAPONLEVEL (13)：武器等級。
+ITEMINFO_ALIASNAME (14)：別名。
+ITEMINFO_EQUIPLEVELMAX (15)：最高裝備等級。
+ITEMINFO_MAGICATTACK (16)：啟用 RENEWAL 時的 MATK。
+ITEMINFO_ID (17)：物品 ID。
+ITEMINFO_AEGISNAME (18)：Aegis 物品名稱。
+ITEMINFO_ARMORLEVEL (19)：防具等級。
+ITEMINFO_SUBTYPE (20)：子類型。
 
-Veja o exemplo em 'doc/sample/getiteminfo.txt'.
-
----------------------------------------
-
-*getequipcardid(<slot para equipamento>,<slot para cartão>)
-
-Retorna o valor do slot do item equipado no slot indicado (0, 1, 2 ou 3).
-
-Esta função retorna CARD ID, CARD0_FORGE, CARD0_CREATE ou CARD0_PET (para o cartão 0, se o item for produzido).
-É útil quando você deseja verificar se um item contém cartões ou se está assinado.
+範例請參閱 'doc/sample/getiteminfo.txt'。
 
 ---------------------------------------
 
-*mergeitem({,<id_char>});
+*getequipcardid(<裝備欄位>,<卡片欄位>)
 
-Abra a janela de mesclagem de itens para mesclar os itens disponíveis.
+回傳指定裝備欄位中物品於指定卡片欄位（0、1、2 或 3）所儲存的值。
 
-Exemplos
-1. Veja o NPC 'npc/re/other/merge_item.txt'.
-2. Uso simples:
-    mes "Vamos verificar se algum item pode ser mesclado.";
-    close2;
-    mesclar item;
-    end;
+此函式可能回傳 CARD ID、CARD0_FORGE、CARD0_CREATE，
+或 CARD0_PET（若物品為製作物品，且查詢卡片欄位 0）。
+可用來檢查物品是否插有卡片，或是否具有刻印資料。
 
 ---------------------------------------
 
-*mergeitem2({<id_item>{,<id_char>}});
-*mergeitem2({"<nome do item>"{,<char_id>}});
+*mergeitem({,<char_id>});
 
-Mesclar todos os itens empilháveis ​​separados por sinalizadores GUID
-(UniqueId em item_db ou em item_group).
-Se nenhum ID/nome de item for fornecido, todos os itens possíveis no inventário do jogador serão mesclados.
+開啟物品合併視窗，讓玩家合併目前可合併的物品。
 
----------------------------------------
+範例：
+1. 請參閱 NPC 'npc/re/other/merge_item.txt'。
+2. 簡單用法：
 
-*getequiptradability(<slot de equipamento>{,<id do caractere>});
-
-Retorna verdadeiro se o item em <slot de equipamento> for negociável.
-Caso contrário, retorna falso.
-
----------------------------------------
-
-*identifyall({<tipo>{,<id_da_conta>}});
-
-Retorna a contagem de itens não identificados no inventário do jogador.
-Se <type> for verdadeiro, o comando identificará todos os itens não identificados também (padrão).
-Se <tipo> for falso, o comando retornará apenas a contagem de itens não identificados.
+	mes "來檢查是否有可以合併的物品。";
+	close2;
+	mergeitem;
+	end;
 
 ---------------------------------------
 
-*getenchantgrade({<slot de equipamento>,<char_id>})
+*mergeitem2({<item_id>{,<char_id>}});
+*mergeitem2({"<物品名稱>"{,<char_id>}});
 
-Esta função retornará o enchantgrade do equipamento do qual o
-a função é chamada ou o slot de equipamento especificado. Se nada for
-equipado lá, ele retorna -1.
+合併以 GUID 旗標區分的所有可堆疊物品
+（UniqueId 定義於 item_db 或 item_group 中）。
+若未指定物品 ID／名稱，便會合併玩家物品欄中所有符合條件的物品。
 
-Os slots de equipamento válidos são:
+---------------------------------------
 
-EQI_COMPOUND_ON - Slot de item que chama este script (no contexto do script de item) (padrão)
+*getequiptradability(<裝備欄位>{,<char_id>});
 
-Para uma lista de outros slots de equipamento, veja 'getequipid'.
+若指定裝備欄位中的物品可以交易，則回傳 true；
+否則回傳 false。
 
+---------------------------------------
+
+*identifyall({<類型>{,<account_id>}});
+
+回傳玩家物品欄中尚未鑑定的物品數量。
+若 <類型> 為 true，除了回傳數量，也會鑑定所有尚未鑑定的物品（預設）。
+若 <類型> 為 false，則只回傳尚未鑑定的物品數量。
+
+---------------------------------------
+
+*getenchantgrade({<裝備欄位>,<char_id>})
+
+回傳呼叫此函式之裝備物品，或指定裝備欄位中物品的附魔等級。
+若指定欄位沒有裝備物品，則回傳 -1。
+
+有效裝備欄位：
+EQI_COMPOUND_ON：觸發此腳本的物品欄位（物品腳本環境中的預設值）。
+
+其他裝備欄位請參閱 'getequipid'。
+
+---------------------------------------
+
+*getitempos()
+
+回傳呼叫此函式之裝備物品的裝備位置（參閱 EQP_* 常數）。
+
+此函式應用於物品腳本。
+
+---------------------------------------
+//
+2.1. 物品相關指令結束。
+// 
 ---------------------------------------
 
 *obtertempos()
