@@ -10893,19 +10893,19 @@ NPC 訊息會顯示可點擊的物品名稱；玩家點擊後，客戶端就會�
 
 *setdialogpos(<x>, <y>)
 
-Defina a posição do diálogo do NPC em pixels.
+以像素為單位設定 NPC 對話視窗的位置。
 
 ---------------------------------------
 
 *setdialogpospercent(<x>, <y>)
 
-Defina a posição do diálogo do NPC em porcentagem do tamanho da tela.
+以螢幕尺寸的百分比設定 NPC 對話視窗的位置。
 
 ---------------------------------------
 
 *force_memo("<nome do mapa>", <x>, <y>, <memoslot>)
 
-Forçar o slot de memorando a lembrar de um mapa sem estar no mapa. (usado em missões de memorando AL_WARP)
+強制將指定地圖記錄至備忘傳送欄位，即使角色目前不在該地圖上也可以使用。（用於 AL_WARP 備忘任務）
 
 ---------------------------------------
 
