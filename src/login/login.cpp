@@ -884,18 +884,18 @@ bool LoginServer::initialize( int32 argc, char* argv[] ){
 
 	// Account database init
 	if( accounts == nullptr ) {
-		ShowFatalError("do_init: account engine not found.\n");
+		ShowFatalError("do_init：找不到帳號引擎。\n");
 		return false;
 	} else {
 		if(!accounts->init(accounts)) {
-			ShowFatalError("do_init: Failed to initialize account engine.\n");
+			ShowFatalError("do_init：帳號引擎初始化失敗。\n");
 			return false;
 		}
 	}
 
 	// server port open & binding
 	if( (login_fd = make_listen_bind(login_config.login_ip,login_config.login_port)) == -1 ) {
-		ShowFatalError("Failed to bind to port '" CL_WHITE "%d" CL_RESET "'\n",login_config.login_port);
+		ShowFatalError("無法繫結至連接埠 '" CL_WHITE "%d" CL_RESET "'\n",login_config.login_port);
 		return false;
 	}
 
