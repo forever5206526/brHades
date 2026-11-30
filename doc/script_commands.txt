@@ -9137,9 +9137,9 @@ OnBarricadeBreak:
 		mes "抱歉，無法將你傳送到該位置！";
 		close;
 	} else {
-		mes "Ok, prepare-se...";
+		mes "好的，準備出發……";
 		close2;
-		deformar .@map$, .@x, .@y;
+		warp .@map$, .@x, .@y;
 		end;
 	}
 
@@ -9147,87 +9147,83 @@ OnBarricadeBreak:
 
 *getfreecell "<nome do mapa>",<rX>,<rY>{,<x>,<y>,<intervaloX>,<intervaloY>,<sinalizador>};
 
-Encontra uma célula livre no mapa fornecido e armazena a referência à célula encontrada
-em <rX> e <rY>. Passar <x> e <y> com <rangeX> e <rangeY> permite
-pesquisando dentro de uma área específica no mapa fornecido. O <flag> é uma máscara de bits
-e tem os seguintes valores possíveis:
-- 1 = Célula aleatória no mapa ou do intervalo <x>,<y>. (padrão)
-- 2 = O alvo deve ser capaz de caminhar até o ladrilho alvo.
-- 4 = Não deve haver nenhum jogador ao redor do ladrilho alvo (use a configuração no_spawn_on_player).
+在指定地圖中尋找空格，並將找到的格子座標存入 <rX> 與 <rY>。
+若同時提供 <x>、<y>、<rangeX> 及 <rangeY>，就會在指定地圖的特定範圍內搜尋。
+<flag> 是位元遮罩，可使用以下數值：
+- 1 = 在整張地圖或 <x>、<y> 指定的範圍內隨機尋找空格（預設值）。
+- 2 = 目標必須能夠步行抵達該格子。
+- 4 = 目標格子周圍不得有玩家（使用 no_spawn_on_player 設定）。
 
 範例：
-	getfreecell("prontera",.@x,.@y); // Encontre uma célula vazia aleatória em Prontera e armazene-a dentro de .@x e .@y
-	getfreecell("prontera",.@x,.@y,150,150,5,5); // Encontre uma célula vazia aleatória em 150,150 (com um intervalo de 5x5) em Prontera e armazene-a dentro de .@x e .@y
+	getfreecell("prontera",.@x,.@y); // 在 Prontera 隨機尋找空格，並將座標存入 .@x 與 .@y。
+	getfreecell("prontera",.@x,.@y,150,150,5,5); // 在 Prontera 的 (150,150) 附近 5×5 範圍內隨機尋找空格，並將座標存入 .@x 與 .@y。
 
 ---------------------------------------
 
 *setwall "<nome do mapa>",<x>,<y>,<tamanho>,<dir>,<atirável>,"<nome>";
 *delwall "<nome>";
 
-Cria uma parede invisível, uma matriz de "setcell" começando em x, y e fazendo um
-linha do tamanho dado na direção dada. A diferença com setcell é
-esta atualização parte do cliente também para evitar o problema de falha. As instruções são as
-o mesmo que as direções dos sprites NPC: 0=norte, 1=noroeste, 2=oeste, etc.
+建立一面隱形牆，效果相當於從 x、y 開始，依指定方向及長度連續執行 setcell。
+與 setcell 不同的是，此指令也會更新客戶端，以避免客戶端發生錯誤。
+方向與 NPC sprite 的方向相同：0 = 北、1 = 西北、2 = 西等。
 
 ---------------------------------------
 
 *checkwall "<nome>";
 
-Este comando retornará verdadeiro se a parede com o nome fornecido existir, falso caso contrário.
+若指定名稱的牆壁存在，則回傳 true；否則回傳 false。
 
 ---------------------------------------
 
 *readbook <id do livro>,<página>;
 
-Este comando abrirá um item de livro na página especificada.
+此指令會開啟指定書籍物品的指定頁面。
 
 ---------------------------------------
 
-*roleta_aberta( {char_id} )
+*open_roulette({<char_id>})
 
-Abre a janela da roleta para o personagem atualmente anexado ou o personagem
-com o id de personagem fornecido.
+為目前附加的角色或指定角色 ID 開啟輪盤介面。
 
 ---------------------------------------
 
 *naviregisterwarp("<Nome do Link>", "<dest_map>", <dest_x>, <dest_y>)
 
-Útil somente ao usar o map-server-generator. Registra um warp extra deste
-npc para o mapa de destino/x/y para os arquivos de cliente gerados.
+只有在使用 map-server-generator 時才有用途。
+將此 NPC 額外的傳送點註冊至產生的客戶端檔案，目的地為指定地圖及 x、y 座標。
 
 ---------------------------------------
 
-*esconderijo de navegação
+*navihide
 
-Útil somente ao usar o map-server-generator. Oculta este npc e todos os links de
-este npc na geração de navegação.
+只有在使用 map-server-generator 時才有用途。
+在產生導航資料時，隱藏此 NPC 及其所有連結。
 
 ---------------------------------------
 
 ========================
-|7.- Comandos de instância.|
+|7. 副本相關指令|
 ========================
 ---------------------------------------
 
 *instance_create("<nome da instância>"{,<modo da instância>{,<id do proprietário>}});
 
-Cria uma instância para o <id do proprietário> de <modo>. O nome da instância, junto com
-todos os outros dados de instância são lidos de 'db/(pre-)re/instance_db.yml'. Após o sucesso,
-o comando gera um ID de instância exclusivo, duplica todos os mapas e NPCs listados,
-define o tempo de atividade e aciona o rótulo "OnInstanceInit" em todos os NPCs dentro
-a instância.
+依照 <mode> 為 <owner ID> 建立副本。副本名稱及其他副本資料會從
+'db/(pre-)re/instance_db.yml' 讀取。建立成功後，此指令會產生唯一的副本 ID，
+複製清單中的所有地圖與 NPC、設定副本存續時間，並觸發副本內所有 NPC 的
+"OnInstanceInit" 標籤。
 
-Opções do Modo de Instância:
-IM_NONE: Não vinculado a ninguém.
-IM_CHAR: Anexado a um único caractere.
-IM_PARTY: Anexado a uma parte (modo de instância padrão).
-IM_GUILD: Anexado a uma guilda.
-IM_CLAN: Anexado a um clã.
+副本模式選項：
+IM_NONE：不綁定任何對象。
+IM_CHAR：綁定單一角色。
+IM_PARTY：綁定隊伍（副本預設模式）。
+IM_GUILD：綁定公會。
+IM_CLAN：綁定氏族。
 
-O comando retorna o ID da instância em caso de sucesso e estes valores em caso de falha:
--1: Tipo inválido.
--2: Personagem/Grupo/Guilda/Clã não encontrado.
--3: A instância já existe.
+成功時回傳副本 ID；失敗時回傳以下數值：
+-1：類型無效。
+-2：找不到角色／隊伍／公會／氏族。
+-3：副本已存在。
 -4: Nenhuma instância livre (MAX_INSTANCE excedido).
 
 ---------------------------------------
