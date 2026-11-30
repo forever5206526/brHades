@@ -75,7 +75,7 @@ char console_log_filepath[32] = "./log/unknown.log";
 		buf.d_ = StringBuf_Malloc();					\
 		buf.l_ = StringBuf_Vprintf(buf.d_, fmt, args);	\
 		buf.v_ = StringBuf_Value(buf.d_);				\
-		ShowDebug("showmsg: dynamic buffer used, increase the static buffer size to %d or more.\n", buf.l_+1);\
+		ShowDebug("showmsg：已使用動態訊息緩衝區，請將靜態緩衝區大小增加至至少 %d。\n", buf.l_+1);\
 	}													\
 //define BUFVPRINTF
 
@@ -671,7 +671,7 @@ int32 _vShowMessage(enum msg_type flag, const std::string_view string, va_list a
 #endif
 	
 	if (string.empty()) {
-		ShowError("Empty string passed to _vShowMessage().\n");
+		ShowError("_vShowMessage() 收到空白訊息字串。\n");
 		return 1;
 	}
 	/**
@@ -752,7 +752,7 @@ int32 _vShowMessage(enum msg_type flag, const std::string_view string, va_list a
 			strcat(prefix,CL_RED "[Fatal Error]" CL_RESET ":" CL_CLL);
 			break;
 		default:
-			ShowError("In function _vShowMessage() -> Invalid flag passed.\n");
+			ShowError("_vShowMessage() 收到無效的訊息旗標。\n");
 			return 1;
 	}
 
