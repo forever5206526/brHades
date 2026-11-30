@@ -3491,7 +3491,7 @@ int32 map_setipport(unsigned short mapindex, uint32 ip, uint16 port)
 		return 0;
 	if(ip == clif_getip() && port == clif_getport()) {
 		//That's odd, we received info that we are the ones with this map, but... we don't have it.
-		ShowFatalError("map_setipport : received info that this map-server SHOULD have map '%s', but it is not loaded.\n",mapindex_id2name(mapindex));
+		ShowFatalError("map_setipport：收到設定，指出此地圖伺服器應載入地圖 '%s'，但目前尚未載入。\n",mapindex_id2name(mapindex));
 		exit(EXIT_FAILURE);
 	}
 	mdos->ip   = ip;
@@ -5154,7 +5154,7 @@ void MapServer::handle_crash(){
 	if (!chrif_isconnected())
 	{
 		if (pc_db->size(pc_db))
-			ShowFatalError("Server has crashed without a connection to the char-server, %u characters can't be saved!\n", pc_db->size(pc_db));
+			ShowFatalError("伺服器在未連線至角色伺服器時發生當機！%u 個角色無法儲存！\n", pc_db->size(pc_db));
 		return;
 	}
 	ShowError("伺服器收到當機訊號！正在嘗試儲存所有在線角色！\n");
@@ -5179,7 +5179,7 @@ void display_helpscreen(bool do_exit)
 	ShowInfo("  --script-config <file>\t指定替代的腳本設定檔。\n");
 	ShowInfo("  --msg-config <file>\t\t指定替代的訊息設定檔。\n");
 	ShowInfo("  --grf-path <file>\t\t指定替代的 GRF 路徑設定檔。\n");
-	ShowInfo("  --inter-config <file>\t\tAlternative inter-server configuration.\n");
+	ShowInfo("  --inter-config <file>\t指定替代的跨伺服器設定檔。\n");
 	ShowInfo("  --log-config <file>\t\t指定替代的日誌設定檔。\n");
 	if( do_exit )
 		exit(EXIT_SUCCESS);
@@ -5257,9 +5257,9 @@ const char* map_msg_txt(map_session_data *sd, int32 msg_number){
 		const char *tmp = _msg_txt(msg_number,MAP_MAX_MSG,mdb->msg);
 		if(strcmp(tmp,"??")) //to verify result
 			return tmp;
-		ShowDebug("Message #%d not found for langtype %d.\n",msg_number,lang);
+		ShowDebug("訊息 #%d 在語系類型 %d 中不存在。\n",msg_number,lang);
 	}
-	ShowDebug("Selected langtype %d not loaded, trying fallback...\n",lang);
+	ShowDebug("未載入語系類型 %d，正在嘗試使用備援語系……\n",lang);
 	if(lang != 0 && (mdb = map_lang2msgdb(0)) != nullptr) //fallback
 		return _msg_txt(msg_number,MAP_MAX_MSG,mdb->msg);
 	return "??";
