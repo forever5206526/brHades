@@ -6746,19 +6746,16 @@ OBSERVAÇÃO:
 
 *donpcevent "<nome do objeto NPC>::<rótulo do evento>";
 
-Este comando invoca o código do rótulo do evento dentro de outro NPC ou NPCs. Ele
-inicia uma instância separada de execução, e o NPC invocador irá retomar
-execução imediata.
+此指令會呼叫其他一個或多個 NPC 物件中的事件標籤程式碼。
+它會啟動獨立的執行個體，而呼叫端 NPC 會立即繼續執行。
 
-Se o rótulo do evento fornecido tiver o formato "NpcName::OnLabel", então somente
-O rótulo do evento do NPC será invocado (muito parecido com 'goto' em outro NPC). Se o
-o formulário é "::OnLabel" (nome do NPC omitido), o código do evento de todos os NPCs com determinado
-rótulo será invocado, um após o outro. Em ambos os casos, o script invocado
-será executado sem um RID anexado, independentemente de o script de invocação ter sido ou não
-anexado a um player. O nome do rótulo do evento precisa começar com "On".
+若事件標籤格式為 "NpcName::OnLabel"，則只會呼叫指定 NPC 的事件標籤
+（類似於在另一個 NPC 中執行 'goto'）。若格式為 "::OnLabel"（省略 NPC 名稱），
+則會依序呼叫所有具有該事件標籤的 NPC 程式碼。
+這兩種情況下，被呼叫的腳本都不會附加 RID，無論呼叫端腳本是否附加玩家。
+事件標籤名稱必須以 "On" 開頭。
 
-Este comando pode ser usado para fazer outros NPCs agirem como se estivessem respondendo a
-as ações do NPC invocador, como usar uma emoção ou falar.
+此指令可讓其他 NPC 看起來像是在回應呼叫端 NPC 的動作，例如播放表情或說話。
 
 	lugar,100,100,1%TAB%script%TAB%NPC1%TAB%53,{
 		mes "NPC2 copia minhas ações!";
@@ -6780,52 +6777,47 @@ as ações do NPC invocador, como usar uma emoção ou falar.
 		end;
 	}
 
-Qualquer um dos dois NPCs com quem se fala, ambos mostrarão uma emoção aleatória no momento
-ao mesmo tempo.
+無論與哪一個 NPC 對話，兩個 NPC 都會在同一時間顯示隨機表情。
 
-A partir da versão r16564, o comando agora retorna 1 ou 0 em caso de sucesso ou falha.
-Uma mensagem de depuração também é exibida no console quando nenhum evento é acionado.
+自 r16564 版本起，此指令會在成功時回傳 1，失敗時回傳 0。
+若沒有任何事件被觸發，主控台也會顯示除錯訊息。
 
 ---------------------------------------
 
 *cmdothernpc "<nome do npc>","<comando>";
 
-Isto é simplesmente "donpcevent <nome do npc>::OnCommand<comando>".
-É uma aproximação do 'cmdothernpc' da linguagem de script oficial do servidor.
+此指令實際上等同於 "donpcevent <NPC 名稱>::OnCommand<指令>"。
+它是對官方伺服器腳本語言中 'cmdothernpc' 功能的近似實作。
 
-Retorna verdadeiro se o comando foi executado no outro NPC com sucesso, falso caso contrário.
+若指令在另一個 NPC 中成功執行，則回傳 true；否則回傳 false。
 
 ---------------------------------------
 
 *npctalk "<mensagem>"{,"<nome do NPC>",<bandeira>{,<cor>}};
 
-Este comando exibirá uma mensagem como se o objeto NPC que o executa fosse um jogador
-falando - isto é, acima da cabeça deles e na janela de bate-papo.
-O nome de exibição do NPC não será acrescentado na frente da mensagem.
-Se a opção <nome do NPC> for fornecida e não estiver vazia, então o NPC exibirá a mensagem,
-caso contrário, o NPC anexado exibirá a mensagem,
-o formato da cor é RGB (0xRRGGBB). A cor é Branco por padrão.
+此指令會讓執行指令的 NPC 物件像玩家一樣發送訊息，也就是在 NPC 頭上及聊天視窗中顯示。
+訊息前方不會加上 NPC 的顯示名稱。
+若有提供非空白的 <NPC 名稱>，就由該 NPC 顯示訊息；否則由目前附加的 NPC 顯示。
+顏色格式為 RGB（0xRRGGBB），預設為白色。
 
-Alvo para <flag>:
-- bc_all: A mensagem de transmissão é enviada para todo o servidor (somente na janela de bate-papo).
-- bc_map: A mensagem é enviada para todos no mesmo mapa que a origem do npc.
-- bc_area: A mensagem é enviada aos jogadores nas proximidades da fonte (valor padrão).
-- bc_self: A mensagem é enviada apenas para o jogador anexado.
+<flag> 的可用目標：
+- bc_all：將廣播訊息傳送給全伺服器（只顯示於聊天視窗）。
+- bc_map：將訊息傳送給與來源 NPC 位於同一張地圖的所有玩家。
+- bc_area：將訊息傳送給來源附近的玩家（預設值）。
+- bc_self：只將訊息傳送給目前附加的玩家。
 
-	// Isso fará com que todos na área vejam o NPC cumprimentando o personagem
-	// que acabou de invocá-lo.
+	// 讓區域內所有玩家都能看到 NPC 向剛召喚它的角色打招呼。
 	npctalk "Olá " + strcharinfo(0) + ", como vai você?";
 
 ---------------------------------------
 
 *chatmes "<mensagem>"{,"<nome do NPC>"};
 
-Este comando exibirá uma mensagem na sala de espera (chat) do NPC.
-Se a opção <nome do NPC> for fornecida, então esse NPC exibirá a mensagem, caso contrário
-o NPC anexado exibirá a mensagem.
-Se o NPC não estiver em uma sala de espera, nada acontece.
+此指令會在 NPC 的聊天室中顯示訊息。
+若有提供 <NPC 名稱>，就由該 NPC 顯示訊息；否則由目前附加的 NPC 顯示。
+若該 NPC 不在聊天室中，則不會執行任何動作。
 
-	// Todos na sala de espera verão esta mensagem:
+	// 聊天室中的所有玩家都會看到這則訊息：
 	chatmes "Esperando 5 minutos até a próxima partida começar";
 
 ---------------------------------------
@@ -6835,9 +6827,9 @@ Se o NPC não estiver em uma sala de espera, nada acontece.
 *setnpcdisplay("<nome do npc>", "<nome de exibição>")
 *setnpcdisplay("<nome do npc>", <id da classe>)
 
-Altera o nome de exibição e/ou a classe de exibição do NPC alvo.
-Retorna 0 se for bem-sucedido, 1 se o NPC não existir.
-O tamanho é 0 = normal, 1 = pequeno e 2 = grande.
+變更目標 NPC 的顯示名稱及／或顯示職業。
+成功時回傳 0；若 NPC 不存在則回傳 1。
+體型參數：0 = 一般、1 = 小型、2 = 大型。
 
 ---------------------------------------
 \\
