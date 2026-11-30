@@ -529,166 +529,165 @@ bonus bCRate,n;         		CRate + n
 bonus bCRateRate,n;     		CRate + n%
 
 =======================
-| 2. Extended Bonuses |
+| 2. 擴充加成（補充條目） |
 =======================
 
-HP/SP
+HP／SP
 -----
-bonus bHPrecovRate,n;   		Natural HP recovery ratio + n%
-bonus bSPrecovRate,n;   		Natural SP recovery ratio + n%
-bonus2 bHPRegenRate,n,t;		Gain n HP every t milliseconds
-bonus2 bHPLossRate,n,t; 		Lose n HP every t milliseconds
-bonus2 bSPRegenRate,n,t;		Gain n SP every t milliseconds
-bonus2 bSPLossRate,n,t; 		Lose n SP every t milliseconds
-bonus2 bRegenPercentHP,n,t;		Gain n% of max HP every t milliseconds
-bonus2 bRegenPercentSP,n,t;		Gain n% of max SP every t milliseconds
-bonus bNoRegen,x;       		Stops HP or SP regeneration (x: 1=HP, 2=SP)
+bonus bHPrecovRate,n;           	自然 HP 回復倍率 + n%
+bonus bSPrecovRate,n;           	自然 SP 回復倍率 + n%
+bonus2 bHPRegenRate,n,t;        	每 t 毫秒恢復 n 點 HP
+bonus2 bHPLossRate,n,t;         	每 t 毫秒失去 n 點 HP
+bonus2 bSPRegenRate,n,t;        	每 t 毫秒恢復 n 點 SP
+bonus2 bSPLossRate,n,t;         	每 t 毫秒失去 n 點 SP
+bonus2 bRegenPercentHP,n,t;     	每 t 毫秒恢復最大 HP 的 n%
+bonus2 bRegenPercentSP,n,t;     	每 t 毫秒恢復最大 SP 的 n%
+bonus bNoRegen,x;               	停止 HP 或 SP 自然回復（x：1=HP，2=SP）
 
-bonus bUseSPrate,n;         		SP consumption + n%
-bonus2 bSkillUseSP,sk,n;    		Decreases SP consumption of skill sk by n
-bonus2 bSkillUseSPrate,sk,n;		Decreases SP consumption of skill sk by n%
+bonus bUseSPrate,n;             	SP 消耗量 + n%
+bonus2 bSkillUseSP,sk,n;        	技能 sk 的 SP 消耗量減少 n
+bonus2 bSkillUseSPrate,sk,n;    	技能 sk 的 SP 消耗量減少 n%
 
-Atk/Def
+攻擊／防禦
 -------
-bonus2 bSkillAtk,sk,n;    		Increases damage of skill sk by n%
-bonus bShortAtkRate,n;			Increases damage of short ranged attacks by n%
-bonus bLongAtkRate,n;     		Increases damage of long ranged attacks by n%
-bonus bCritAtkRate,n;     		Increases critical damage by +n%
-bonus bCritDefRate,n;			Decreases critical damage received by n%
-bonus bCriticalDef,n;     		Decreases the chance of being hit by critical hits by n%
-bonus2 bWeaponAtk,w,n;    		Adds n ATK when weapon of type w is equipped
-bonus2 bWeaponDamageRate,w,n;	Adds n% damage to normal attacks when weapon of type w is equipped
+bonus2 bSkillAtk,sk,n;          	技能 sk 的傷害增加 n%
+bonus bShortAtkRate,n;          	近距離攻擊傷害增加 n%
+bonus bLongAtkRate,n;           	遠距離攻擊傷害增加 n%
+bonus bCritAtkRate,n;           	暴擊傷害增加 n%
+bonus bCritDefRate,n;            	受到的暴擊傷害減少 n%
+bonus bCriticalDef,n;            	受到暴擊攻擊的機率降低 n%
+bonus2 bWeaponAtk,w,n;           	裝備 w 類型武器時，ATK 增加 n
+bonus2 bWeaponDamageRate,w,n;    	裝備 w 類型武器時，普通攻擊傷害增加 n%
 
-bonus bNearAtkDef,n; 			Adds n% damage reduction against melee physical attacks
-bonus bLongAtkDef,n; 			Adds n% damage reduction against ranged physical attacks
-bonus bMagicAtkDef,n;			Adds n% damage reduction against magical attacks
-bonus bMiscAtkDef,n; 			Adds n% damage reduction against MISC attacks (traps, falcon, ...)
+bonus bNearAtkDef,n;             	受到的近距離物理攻擊傷害降低 n%
+bonus bLongAtkDef,n;              	受到的遠距離物理攻擊傷害降低 n%
+bonus bMagicAtkDef,n;              	受到的魔法攻擊傷害降低 n%
+bonus bMiscAtkDef,n;               	受到的其他類型攻擊傷害降低 n%（陷阱、獵鷹等）
 
-bonus bNoWeaponDamage,n;		Adds n% reduction to received physical damage
-bonus bNoMagicDamage,n; 		Adds n% reduction to received magical effect (attack, healing, support spells are all blocked)
-bonus bNoMiscDamage,n;  		Adds n% reduction to received misc damage
+bonus bNoWeaponDamage,n;           	受到的物理傷害降低 n%
+bonus bNoMagicDamage,n;            	受到的魔法效果傷害降低 n%（攻擊、治療及支援魔法都會被阻擋）
+bonus bNoMiscDamage,n;             	受到的其他類型傷害降低 n%
 
-Healing
+治療
 -------
-bonus bHealPower,n;						Increases heal amount of all heal skills by n%
-bonus bHealPower2,n;					Increases heal amount if you are healed by any skills by n%
-bonus2 bSkillHeal,sk,n;					Increases heal amount of skill sk by n%
-bonus2 bSkillHeal2,sk,n;				Increases heal amount if you are healed by skill sk by n%
-bonus bAddItemHealRate,n;				Increases HP recovered by n% for healing items
-bonus2 bAddItemHealRate,iid,n;			Increases HP recovered by n% for item iid
-bonus2 bAddItemGroupHealRate,ig,n;		Increases HP recovered by n% for items of item group ig
-bonus bAddItemSPHealRate,n;				Increases SP recovered by n% for healing items
-bonus2 bAddItemSPHealRate,iid,n;		Increases SP recovered by n% for item iid
-bonus2 bAddItemGroupSPHealRate,ig,n;	Increases SP recovered by n% for items of item group ig
+bonus bHealPower,n;               	所有治療技能的治療量增加 n%
+bonus bHealPower2,n;              	受到任何技能治療時，治療量增加 n%
+bonus2 bSkillHeal,sk,n;           	技能 sk 的治療量增加 n%
+bonus2 bSkillHeal2,sk,n;          	受到技能 sk 治療時，治療量增加 n%
+bonus bAddItemHealRate,n;         	使用治療道具時，HP 恢復量增加 n%
+bonus2 bAddItemHealRate,iid,n;    	使用道具 iid 時，HP 恢復量增加 n%
+bonus2 bAddItemGroupHealRate,ig,n;	使用道具群組 ig 中的道具時，HP 恢復量增加 n%
+bonus bAddItemSPHealRate,n;       	使用治療道具時，SP 恢復量增加 n%
+bonus2 bAddItemSPHealRate,iid,n;  	使用道具 iid 時，SP 恢復量增加 n%
+bonus2 bAddItemGroupSPHealRate,ig,n;	使用道具群組 ig 中的道具時，SP 恢復量增加 n%
 
-Cast time/delay
+詠唱時間／延遲
 ---------------
-bonus bCastrate,n;             		Skill cast time rate + n%. (If RENEWAL_CAST is defined, this bonus is equal to bVariableCastrate)
-bonus2 bCastrate,sk,n;         		Adjust casting time of skill sk by n%.(If RENEWAL_CAST is defined, this bonus is equal to bVariableCastrate)
+bonus bCastrate,n;                	所有技能的詠唱時間倍率 + n%（若定義 RENEWAL_CAST，此加成等同於 bVariableCastrate）
+bonus2 bCastrate,sk,n;             	技能 sk 的詠唱時間倍率調整 n%（若定義 RENEWAL_CAST，此加成等同於 bVariableCastrate）
 
-bonus bFixedCastrate,n;        		Increases fixed cast time of all skills by n% (has effect in RENEWAL_CAST only)
-bonus2 bFixedCastrate,sk,n;    		Increases fixed cast time of skill sk by n% (has effect in RENEWAL_CAST only)
-bonus bVariableCastrate,n;     		Increases variable cast time of all skills by n%. (If RENEWAL_CAST is NOT defined, this bonus is equal to bCastrate)
-bonus2 bVariableCastrate,sk,n; 		Increases variable cast time of skill sk by n% (If RENEWAL_CAST is NOT defined, this bonus is equal to bCastrate)
+bonus bFixedCastrate,n;            	所有技能的固定詠唱時間倍率增加 n%（僅在 RENEWAL_CAST 模式下生效）
+bonus2 bFixedCastrate,sk,n;        	技能 sk 的固定詠唱時間倍率增加 n%（僅在 RENEWAL_CAST 模式下生效）
+bonus bVariableCastrate,n;         	所有技能的變動詠唱時間倍率增加 n%（若未定義 RENEWAL_CAST，此加成等同於 bCastrate）
+bonus2 bVariableCastrate,sk,n;     	技能 sk 的變動詠唱時間倍率增加 n%（若未定義 RENEWAL_CAST，此加成等同於 bCastrate）
 
-bonus bFixedCast,t;            		Increases fixed cast time of all skills by t milliseconds (has effect in RENEWAL_CAST only)
-bonus2 bSkillFixedCast,sk,t;   		Increases fixed cast time of skill sk by t milliseconds (has effect in RENEWAL_CAST only)
-bonus bVariableCast,t;         		Increases variable cast time of all skills by t milliseconds
-bonus2 bSkillVariableCast,sk,t;		Increases variable cast time of skill sk by t milliseconds
+bonus bFixedCast,t;                	所有技能的固定詠唱時間增加 t 毫秒（僅在 RENEWAL_CAST 模式下生效）
+bonus2 bSkillFixedCast,sk,t;       	技能 sk 的固定詠唱時間增加 t 毫秒（僅在 RENEWAL_CAST 模式下生效）
+bonus bVariableCast,t;             	所有技能的變動詠唱時間增加 t 毫秒
+bonus2 bSkillVariableCast,sk,t;    	技能 sk 的變動詠唱時間增加 t 毫秒
 
-bonus bNoCastCancel; 			Prevents casting from being interrupted when hit (does not work in GvG)
-bonus bNoCastCancel2;			Prevents casting from being interrupted when hit (works even in GvG)
+bonus bNoCastCancel;               	受到攻擊時，詠唱不會被中斷（在 GvG 模式下無效）
+bonus bNoCastCancel2;              	受到攻擊時，詠唱不會被中斷（在 GvG 模式下也有效）
 
-bonus bDelayrate,n;        		Increases skill delay by n%
-bonus2 bSkillDelay,sk,t;		Increases delay of skill sk by t milliseconds
-bonus2 bSkillCooldown,sk,t;		Increases cooldown of skill sk by t milliseconds
+bonus bDelayrate,n;                	技能延遲增加 n%
+bonus2 bSkillDelay,sk,t;            	技能 sk 的延遲增加 t 毫秒
+bonus2 bSkillCooldown,sk,t;         	技能 sk 的冷卻時間增加 t 毫秒
 
 =============================
-| 3. Group-specific Bonuses |
+| 3. 特定群組加成（補充條目） |
 =============================
 
-Damage modifiers
+傷害修正
 ----------------
-bonus2 bAddEle,e,x;       		+x% physical damage against element e
-bonus3 bAddEle,e,x,bf;    		+x% physical damage against element e with trigger criteria bf
-bonus2 bMagicAddEle,e,x;  		+x% magical damage against element e
-bonus2 bSubEle,e,x;       		+x% damage reduction against attack element e
-bonus3 bSubEle,e,x,bf;    		+x% damage reduction against attack element e with trigger criteria bf
-bonus2 bSubDefEle,e,x;    		+x% physical damage reduction from enemy with defense element e
-bonus2 bMagicSubDefEle,e,x;		+x% magic damage reduction from enemy with defense element e
+bonus2 bAddEle,e,x;                	對屬性 e 的敵人造成的物理傷害 +x%
+bonus3 bAddEle,e,x,bf;             	符合觸發條件 bf 時，對屬性 e 的敵人造成的物理傷害 +x%
+bonus2 bMagicAddEle,e,x;           	對屬性 e 的敵人造成的魔法傷害 +x%
+bonus2 bSubEle,e,x;                	受到屬性 e 攻擊時，傷害減少 x%
+bonus3 bSubEle,e,x,bf;             	符合觸發條件 bf 時，受到屬性 e 攻擊的傷害減少 x%
+bonus2 bSubDefEle,e,x;             	受到防禦屬性為 e 的敵人造成的物理傷害減少 x%
+bonus2 bMagicSubDefEle,e,x;        	受到防禦屬性為 e 的敵人造成的魔法傷害減少 x%
 
-bonus2 bAddRace,r,x;      		+x% physical damage against race r
-bonus2 bMagicAddRace,r,x; 		+x% magical damage against race r
-bonus2 bSubRace,r,x;      		+x% damage reduction against race r
-bonus3 bSubRace,r,x,bf;    		+x% damage reduction against race r with trigger criteria bf 
+bonus2 bAddRace,r,x;               	對種族 r 的敵人造成的物理傷害 +x%
+bonus2 bMagicAddRace,r,x;          	對種族 r 的敵人造成的魔法傷害 +x%
+bonus2 bSubRace,r,x;               	受到種族 r 的敵人攻擊時，傷害減少 x%
+bonus3 bSubRace,r,x,bf;            	符合觸發條件 bf 時，受到種族 r 的敵人攻擊時傷害減少 x%
 
-bonus2 bAddClass,c,x;     		+x% physical damage against class c
-bonus2 bMagicAddClass,c,x;		+x% magical damage against class c
-bonus2 bSubClass,c,x;     		+x% damage reduction against class c
+bonus2 bAddClass,c,x;              	對類別 c 的敵人造成的物理傷害 +x%
+bonus2 bMagicAddClass,c,x;         	對類別 c 的敵人造成的魔法傷害 +x%
+bonus2 bSubClass,c,x;              	受到類別 c 的敵人攻擊時，傷害減少 x%
 
-bonus2 bAddSize,s,x;      		+x% physical damage against size s
-bonus2 bMagicAddSize,s,x; 		+x% magical damage against size s
-bonus2 bSubSize,s,x;      		+x% damage reduction against size s
-bonus2 bWeaponSubSize,s,x;		+x% physical damage reduction against size s
-bonus2 bMagicSubSize,s,x;		+x% magic damage reduction against size s
-bonus bNoSizeFix;       		Ignores the size modifier when calculating damage
+bonus2 bAddSize,s,x;               	對體型 s 的敵人造成的物理傷害 +x%
+bonus2 bMagicAddSize,s,x;          	對體型 s 的敵人造成的魔法傷害 +x%
+bonus2 bSubSize,s,x;               	受到體型 s 的敵人攻擊時，傷害減少 x%
+bonus2 bWeaponSubSize,s,x;         	受到體型 s 的敵人物理攻擊時，傷害減少 x%
+bonus2 bMagicSubSize,s,x;          	受到體型 s 的敵人魔法攻擊時，傷害減少 x%
+bonus bNoSizeFix;                  	計算傷害時忽略體型修正。
 
-bonus2 bAddDamageClass,mid,x;     	+x% physical damage against monster mid
-bonus2 bAddMagicDamageClass,mid,x;	+x% magical damage against monster mid
-                                  	NOTE: Against players, mid is the player's job id.
-									LIMIT: Only 10 of these bonuses can be set. Those which exceed 10 are ignored.
+bonus2 bAddDamageClass,mid,x;      	對怪物 mid 造成的物理傷害 +x%
+bonus2 bAddMagicDamageClass,mid,x; 	對怪物 mid 造成的魔法傷害 +x%
+                                  	注意：若目標是玩家，mid 代表玩家的職業 ID。
+								限制：最多只能設定 10 個此類加成；超過 10 個的設定將被忽略。
 
-bonus2 bAddDefMonster,mid,x;      	+x% physical damage reduction against monster mid
-bonus2 bAddMDefMonster,mid,x;     	+x% magical damage reduction against monster mid
-                                  	NOTE: Against players, mid is the player's job id.
+bonus2 bAddDefMonster,mid,x;       	受到怪物 mid 造成的物理傷害減少 x%
+bonus2 bAddMDefMonster,mid,x;      	受到怪物 mid 造成的魔法傷害減少 x%
+                                  	注意：若目標是玩家，mid 代表玩家的職業 ID。
 
-bonus2 bAddRace2,mr,x;			+x% damage against monster race mr
-bonus2 bSubRace2,mr,x;			+x% damage reduction against monster race mr
-bonus2 bMagicAddRace2,mr,x;		+x% magic damage against monster race mr
+bonus2 bAddRace2,mr,x;              	對怪物種族 mr 的敵人造成的傷害 +x%
+bonus2 bSubRace2,mr,x;              	受到怪物種族 mr 的敵人攻擊時，傷害減少 x%
+bonus2 bMagicAddRace2,mr,x;         	對怪物種族 mr 的敵人造成的魔法傷害 +x%
 
-bonus2 bSubSkill,sk,n;  		Reduces n% damage received from skill sk
+bonus2 bSubSkill,sk,n;              	受到技能 sk 造成的傷害減少 n%
 
-bonus bAbsorbDmgMaxHP,n;		If the damage received is more than n% of Max HP, the damage received is [TotalDamage] - [n% of MaxHP] (Doesn't stack, will use the highest value) (Legacy rAthena behavior)
-bonus bAbsorbDmgMaxHP2,n;		If the damage received is more than n% of Max HP, the damage received is reduced to n% of MaxHP (Doesn't stack, will use the highest value) (Official behavior)
+bonus bAbsorbDmgMaxHP,n;            	若受到的傷害超過最大 HP 的 n%，實際傷害將扣除相當於最大 HP n% 的數值（不會疊加，僅套用最大值；rAthena 舊版行為）
+bonus bAbsorbDmgMaxHP2,n;           	若受到的傷害超過最大 HP 的 n%，實際傷害將限制為最大 HP 的 n%（不會疊加，僅套用最大值；官方行為）
 
-Atk/Def
+攻擊／防禦
 -------
-bonus bAtkEle,e;          		Gives the player's attacks element e
-bonus bDefEle,e;          		Gives the player's defense element e
+bonus bAtkEle,e;                    	將玩家的攻擊屬性設定為 e
+bonus bDefEle,e;                    	將玩家的防禦屬性設定為 e
 
-bonus2 bMagicAtkEle,e,x;  		Increases damage of e element magic by x%
+bonus2 bMagicAtkEle,e,x;            	屬性 e 的魔法傷害增加 x%
 
-bonus bDefRatioAtkRace,r; 		Deals more damage to enemies of race r with higher defense
-bonus bDefRatioAtkEle,e;  		Deals more damage to enemies of element e with higher defense
-bonus bDefRatioAtkClass,c;		Deals more damage to enemies of class c with higher defense
+bonus bDefRatioAtkRace,r;           	對防禦力較高的種族 r 敵人造成更多傷害
+bonus bDefRatioAtkEle,e;            	對防禦力較高的屬性 e 敵人造成更多傷害
+bonus bDefRatioAtkClass,c;          	對防禦力較高的類別 c 敵人造成更多傷害
 
-bonus4 bSetDefRace,r,n,t,y; 	Set DEF to y of an enemy of race r at n% for t milliseconds with normal attack
-bonus4 bSetMDefRace,r,n,t,y;	Set MDEF to y of an enemy of race r at n% for t milliseconds with normal attack
+bonus4 bSetDefRace,r,n,t,y;         	使用普通攻擊時，有 n% 機率將種族 r 敵人的 DEF 設為 y，持續 t 毫秒
+bonus4 bSetMDefRace,r,n,t,y;        	使用普通攻擊時，有 n% 機率將種族 r 敵人的 MDEF 設為 y，持續 t 毫秒
 
-Ignore Def
+忽略防禦
 ----------
-bonus bIgnoreDefEle,e;  		Disregard DEF against enemies of element e
-bonus bIgnoreDefRace,r; 		Disregard DEF against enemies of race r
-bonus bIgnoreDefClass,c;		Disregard DEF against enemies of class c
-bonus bIgnoreMDefRace,r;		Disregard MDEF against enemies of race r
-bonus2 bIgnoreDefRaceRate,r,n; 	Disregard n% of the target's DEF if the target belongs to race r
-bonus2 bIgnoreMdefRaceRate,r,n; 	Disregard n% of the target's MDEF if the target belongs to race r
-bonus2 bIgnoreMdefRace2Rate,mr,n; 	Disregard n% of the target's MDEF if the target belongs to monster race mr
-bonus bIgnoreMDefEle,e; 		Disregard MDEF against enemies of element e
-bonus2 bIgnoreDefClassRate,c,n;	Disregard n% of the target's DEF if the target belongs to class c
-bonus2 bIgnoreMdefClassRate,c,n;	Disregard n% of the target's MDEF if the target belongs to class c
+bonus bIgnoreDefEle,e;              	攻擊屬性為 e 的敵人時，忽略其 DEF
+bonus bIgnoreDefRace,r;             	攻擊種族 r 的敵人時，忽略其 DEF
+bonus bIgnoreDefClass,c;            	攻擊類別 c 的敵人時，忽略其 DEF
+bonus bIgnoreMDefRace,r;            	攻擊種族 r 的敵人時，忽略其 MDEF
+bonus2 bIgnoreDefRaceRate,r,n;      	目標屬於種族 r 時，忽略其 n% 的 DEF
+bonus2 bIgnoreMdefRaceRate,r,n;     	目標屬於種族 r 時，忽略其 n% 的 MDEF
+bonus2 bIgnoreMdefRace2Rate,mr,n;   	目標屬於怪物種族 mr 時，忽略其 n% 的 MDEF
+bonus bIgnoreMDefEle,e;             	攻擊屬性為 e 的敵人時，忽略其 MDEF
+bonus2 bIgnoreDefClassRate,c,n;     	目標屬於類別 c 時，忽略其 n% 的 DEF
+bonus2 bIgnoreMdefClassRate,c,n;    	目標屬於類別 c 時，忽略其 n% 的 MDEF
 
-Ignore Res
+忽略抗性
 ----------
-bonus2 bIgnoreResRaceRate,r,n;		Disregard n% of the target's Res if the target belongs to race r
-bonus2 bIgnoreMResRaceRate,r,n; 	Disregard n% of the target's MRes if the target belongs to race r
+bonus2 bIgnoreResRaceRate,r,n;      	目標屬於種族 r 時，忽略其 n% 的 Res
+bonus2 bIgnoreMResRaceRate,r,n;     	目標屬於種族 r 時，忽略其 n% 的 MRes
 
-Experience
+經驗值
 ----------
-bonus2 bExpAddRace,r,x; 		Increase exp gained by x% against enemies of race r
-bonus2 bExpAddClass,c,x;		Increase exp gained by x% against enemies of class c
+bonus2 bExpAddRace,r,x;             	擊敗種族 r 的敵人時，獲得的經驗值增加 x%
+bonus2 bExpAddClass,c,x;            	擊敗類別 c 的敵人時，獲得的經驗值增加 x%
 
-=============================
 | 4. Status-related Bonuses |
 =============================
 
