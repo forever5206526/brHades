@@ -5822,13 +5822,17 @@ size_t npc_script_event( map_session_data& sd, enum npce_event type ){
 	if (type == NPCE_MAX)
 		return 0;
 
-	std::vector<struct script_event_s>& vector = script_event[type];
+	// 複製事件清單，避免事件執行期間卸載 NPC 導致原始向量失效。
+	const std::vector<struct script_event_s> events = script_event[type];
 
-	for( struct script_event_s& evt : vector ){
-		npc_event_sub( &sd, evt.event, evt.event_name );
+	for (const struct script_event_s& evt : events) {
+		if (npc_event_rightnow(&sd, evt.event, type))
+			continue;
+
+		npc_event_sub(&sd, evt.event, evt.event_name);
 	}
 
-	return vector.size();
+	return events.size();
 }
 
 /**
@@ -5972,6 +5976,30 @@ struct npc_data* npc_duplicate_npc_for_player( struct npc_data& nd, map_session_
 	return dnd;
 }
 
+bool npc_event_is_realtime(enum npce_event type) {
+	return type == NPCX_ENTERMAP;
+}
+
+bool npc_event_rightnow(map_session_data* sd, struct event_data* ev, enum npce_event type) {
+	nullpo_retr(false, sd);
+	nullpo_retr(false, ev);
+
+	if (!npc_event_is_realtime(type))
+		return false;
+
+	enum npce_event previous_event = sd->workinevent;
+	const int64 interrupt_reg = add_str("@interrupt_npcid");
+	const int64 previous_interrupt_npcid = pc_readreg(sd, interrupt_reg);
+
+	sd->workinevent = type;
+	pc_setreg(sd, interrupt_reg, sd->npc_id);
+	run_script(ev->nd->u.scr.script, ev->pos, sd->bl.id, ev->nd->bl.id);
+	pc_setreg(sd, interrupt_reg, previous_interrupt_npcid);
+	sd->workinevent = previous_event;
+
+	return true;
+}
+
 const char *npc_get_script_event_name(int32 npce_index)
 {
 	switch (npce_index) {
@@ -5991,6 +6019,8 @@ const char *npc_get_script_event_name(int32 npce_index)
 		return script_config.kill_pc_event_name;
 	case NPCE_KILLNPC:
 		return script_config.kill_mob_event_name;
+	case NPCX_ENTERMAP:
+		return script_config.entermap_express_name;
 	default:
 		ShowError("npc_get_script_event_name: npce_index is outside the array limits: %d (max: %d).\n", npce_index, NPCE_MAX);
 		return nullptr;
