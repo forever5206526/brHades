@@ -17,7 +17,7 @@
 地圖快取產生工具使用說明：
 -------------------------------------------------------------------------------
 
-地圖快取產生工具的原始碼位於 src/tool/。使用 Makefile 時，可透過「make tools」進行編譯；使用 Visual Studio 時，則可建置「mapcache」專案。產生的執行檔名稱為「mapcache」，會放在 rAthena 專案根目錄。
+地圖快取產生工具的原始碼位於 src/tool/。請使用 Visual Studio 開啟 brHades.sln，並建置「mapcache」專案。產生的執行檔名稱為「mapcache」，位置依專案輸出目錄設定而定。
 此工具需要三個檔案路徑：第一個是包含地圖的 GRF 清單及／或資料目錄；第二個是要加入地圖快取的地圖清單；第三個是要產生的地圖快取檔案路徑。預設路徑依序為「tools/mapcache/grf_files.txt」、「db/map_index.txt」及「db/(pre-)re/map_cache.dat」。
 
 自 r16867 起，地圖快取可分別放在 db/pre-re/ 與 db/re/。這是因為 Renewal 與 Pre-Renewal 模式使用的地圖略有不同。建立快取時，請確認工具指向正確的輸出位置。
