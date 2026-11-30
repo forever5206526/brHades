@@ -7660,34 +7660,30 @@ rand(2,5) 會回傳 2、3、4 或 5。
 
 ---------------------------------------
 
-*ponto de vista <ação>,<x>,<y>,<número do ponto>,<cor>{,<ID do caractere>};
+*viewpoint <ação>,<x>,<y>,<número do ponto>,<cor>{,<ID do caractere>};
 
-Este comando marcará lugares no mini mapa no cliente conectado ao
-invocando personagem. Ele usa as coordenadas X e Y normais do mapa principal.
-As cores das marcas são definidas através de um número hexadecimal, igual aos
-usado para colorir texto na saída 'mes', mas são escritos como números hexadecimais em C.
-(Eles se parecem com 0x<seis números>.)
+此指令會在目前附加角色的客戶端小地圖上標記位置，使用一般地圖的 X、Y 座標。
+標記顏色以十六進位數值指定，與 'mes' 輸出文字使用的顏色格式相同，
+但必須使用 C 語言風格的十六進位數值（格式類似 0x<六位數字>）。
 
-Ação é o que você quer fazer com um ponto, 1 irá defini-lo, enquanto 2 irá limpá-lo
-it. 0 também irá defini-lo, mas removerá o ponto automaticamente após 15 segundos.
-O número do ponto é o número do ponto - você pode ter vários. Se mais de
-um ponto é desenhado nas mesmas coordenadas, eles irão circular, o que pode ser usado
-para criar marcas piscantes.
+<ação> 用來指定要對標記點執行的操作：1 代表設定，2 代表清除。
+0 也會設定標記，但會在 15 秒後自動移除。
+<標記編號> 是標記點的編號，可以同時設定多個標記。
+若多個標記位於相同座標，它們會輪流顯示，可用來製作閃爍標記。
 
-	// Este comando mostrará uma marca nas coordenadas X 30 Y 40, é a marca número 1,
-	// e será vermelho.
+	// 在 X=30、Y=40 的位置顯示第 1 號標記，顏色為紅色。
 
-	ponto de vista 1,30,40,1,0xFF0000;
+	viewpoint 1,30,40,1,0xFF0000;
 
-Isso criará três pontos:
+以下指令會建立三個標記點：
 
-	ponto de vista 1,30,40,1,0xFF0000;
-	ponto de vista 1,35,45,2,0xFF0000;
-	ponto de vista 1,40,50,3,0xFF0000;
+	viewpoint 1,30,40,1,0xFF0000;
+	viewpoint 1,35,45,2,0xFF0000;
+	viewpoint 1,40,50,3,0xFF0000;
 
-E é assim que você os remove:
+以下是移除這些標記點的方式：
 
-	ponto de vista 2,30,40,1,0xFF0000;
+	viewpoint 2,30,40,1,0xFF0000;
 	ponto de vista 2,35,45,2,0xFF0000;
 	ponto de vista 2,40,50,3,0xFF0000;
 
@@ -7704,24 +7700,23 @@ As cores das marcas são definidas através de um número hexadecimal, igual aos
 usado para colorir texto na saída 'mes', mas são escritos como números hexadecimais em C.
 (Eles se parecem com 0x<seis números>.)
 
-Ação é o que você quer fazer com um ponto, 1 irá defini-lo, enquanto 2 irá limpá-lo
-it. 0 também irá defini-lo, mas removerá o ponto automaticamente após 15 segundos.
-O número do ponto é o número do ponto - você pode ter vários. Se mais de
-um ponto é desenhado nas mesmas coordenadas, eles irão circular, o que pode ser usado
-para criar marcas piscantes.
+<ação> 用來指定要對標記點執行的操作：1 代表設定，2 代表清除。
+0 也會設定標記，但會在 15 秒後自動移除。
+<標記編號> 是標記點的編號，可以同時設定多個標記。
+若多個標記位於相同座標，它們會輪流顯示，可用來製作閃爍標記。
 
 	// Este comando mostrará uma marca nas coordenadas X 30 Y 40, é a marca número 1,
 	// e ficará vermelho para todos os jogadores atualmente no mapa Prontera.
 
 	mapa de ponto de vista "prontera",1,30,40,1,0xFF0000;
 
-Isso criará três pontos:
+以下指令會建立三個標記點：
 	.@map$ = "prontera";
 	viewpointmap .@map$,1,30,40,1,0xFF0000;
 	viewpointmap .@map$,1,35,45,2,0xFF0000;
 	viewpointmap .@map$,1,40,50,3,0xFF0000;
 
-E é assim que você os remove:
+以下是移除這些標記點的方式：
 	.@map$ = "prontera";
 	viewpointmap .@map$,2,30,40,1,0xFF0000;
 	viewpointmap .@map$,2,35,45,2,0xFF0000;
