@@ -1,11 +1,11 @@
-//===== rAthena Script =======================================
-//= Sample: inarray
+//===== rAthena 腳本範例 =======================================
+//= 範例：inarray
 //===== By: ==================================================
 //= rAthena Dev Team
-//===== Last Updated: ========================================
+//===== 最後更新： ========================================
 //= 20180424
-//===== Description: ========================================= 
-//= Demonstrates the 'inarray' and 'countinarray' commands.
+//===== 說明： ========================================= 
+//= 示範 'inarray' 與 'countinarray' 指令的使用方式。
 //============================================================
 
 prontera,160,190,3	script	inarray sample	847,{
@@ -13,36 +13,36 @@ prontera,160,190,3	script	inarray sample	847,{
 		case 1:	//inarray command test
 			mes "[inarray Test]";
 			setarray .@array1[0],100,200,300,400,500,600,700;
-			setarray .@array2$[0],"One Hundred","Two Hundred","Three Hundred","Four Hundred","Five Hundred","Six Hundred","Seven Hundred";
+			setarray .@array2$[0],"一百","兩百","三百","四百","五百","六百","七百";
 			
-			mes .@array2$[inarray(.@array1,100)];	//return One Hundred
-			mes .@array2$[inarray(.@array1,300)];	//return Three Hundred
+			mes .@array2$[inarray(.@array1,100)];	// 傳回一百
+			mes .@array2$[inarray(.@array1,300)];	// 傳回三百
 			
-			//mes .@array2$[inarray(.@array1,800)];	//this will return with an error
-				//800 is not an element of the array .@array1
+			//mes .@array2$[inarray(.@array1,800)];	// 此處會產生錯誤
+				// 800 不是陣列 .@array1 的元素
 				
-			mes "" + inarray(.@array1,800);	//this return -1
-				//800 is not an element of the array .@array1
+			mes "" + inarray(.@array1,800);	// 此處會傳回 -1
+				// 800 不是陣列 .@array1 的元素
 			
 			close;
 		case 2:	//countinarray command test
-			switch(select("Basic:Advanced")){
+			switch(select("基本：進階")){
 				case 1:
-					mes "[countinarray Basic Test]";
+					mes "[countinarray 基本測試]";
 					setarray .@array$[0],"rathena","ragnarok","poring","script";
-					mes "the array elements: ";
+					mes "陣列元素：";
 					for(.@i=0;.@i<getarraysize(.@array$);.@i++)
 						mes .@array$[.@i];
 					
 					input .@element$;
 					clear;
 					
-					//also in this example we are using normal variable instead of an array
-					//arrays are variables but with more than one index
-					//so you can use array or variable
+					// 此範例也使用一般變數，而非陣列
+					// 陣列也是變數，但具有多個索引
+					// 因此可以使用陣列或一般變數
 					
-					//using countinarray command
-					mes "[countinarray Basic Test]";
+					// 使用 countinarray 指令
+					mes "[countinarray 基本測試]";
 					if(countinarray(.@array$[0], .@element$) == 1)
 						mes "we found " + .@element$ + " inside the array";
 					else
@@ -69,41 +69,41 @@ prontera,160,190,3	script	inarray sample	847,{
 					mes "open the script and read to know what's going on";
 					mes " ";
 					
-					//50 and 70 are elements of the array
-					//we make new array that have the values 50 and 70
-					//you will see this all over the sample
+					// 50 與 70 都是陣列中的元素
+					// 建立一個包含 50 與 70 的新陣列
+					// 這種寫法會在本範例中多次出現
 					setarray .@array2[0],50,70;
-					//2 cases true, so the command returns 2
+					// 有 2 個條件成立，因此指令傳回 2
 					mes "searching for 50 and 70";
 					mes "return " + countinarray(.@array[0], .@array2[0]);
 					mes " ";
 					
-					//50 is an element of the array
-					//100 is not an element of the array
+					// 50 是陣列中的元素
+					// 100 不是陣列中的元素
 					setarray .@array3[0],50,100;
-					//1 case true, so the command returns 1
+					// 有 1 個條件成立，因此指令傳回 1
 					mes "searching for 50 and 100";
 					mes "return " + countinarray(.@array[0], .@array3[0]);
 					mes " ";
 					
-					//586 and 100 are not elements of the array
+					// 586 與 100 都不是陣列中的元素
 					setarray .@array4[0],586,100;
-					//0 case true, so the command returns 0
+					// 沒有條件成立，因此指令傳回 0
 					mes "searching for 586 and 100";
 					mes "return " + countinarray(.@array[0], .@array4[0]);
 					mes " ";
 					
-					//1 and 1 are elements of the array
+					// 兩個 1 都是陣列中的元素
 					setarray .@array5[0],1,1;
-					//2 cases true, so the command returns 2
+					// 有 2 個條件成立，因此指令傳回 2
 					mes "searching for 1 and 1";
 					mes "return " + countinarray(.@array[0], .@array5[0]);
 					mes " ";
 					
-					//2 is an element of the array, but it's in four indexes
-					//the command will return the number valid cases
-					//so here the command returns 4
-					//this can be used to know the count of an element inside an array
+					// 2 是陣列中的元素，但出現在四個索引位置
+					// 指令會傳回符合條件的次數
+					// 因此此處指令會傳回 4
+					// 可用此方式計算某個元素在陣列中出現的次數
 					.@variable = 2;
 					
 					mes "searching for 2";
