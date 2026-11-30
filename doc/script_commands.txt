@@ -986,43 +986,42 @@ OnThisMobDeath:
 通常就能完成相同工作，無須再使用 doevent 呼叫標籤。
 更多細節可在 npc.cpp 中搜尋 npc_event。
 
-Comandos e funções de script
---------------------------------
+腳本指令與函式
+----------------
 
-Os comandos e funções são listados aqui sem nenhuma ordem específica. Há uma
-diferença entre comandos e funções - comandos não deixam nenhum 'valor de retorno'
-que pode ser usado em uma declaração condicional, como um argumento de comando ou armazenado
-em uma variável. Chamar comandos como se fossem funções às vezes funcionará,
-mas não é aconselhável, pois isso pode levar a alguns erros difíceis de rastrear. Chamando
-funções como se fossem comandos bagunçarão a pilha, então o comando 'return'
-não retornará corretamente depois que isso acontecer em um script específico.
+本節列出可用的腳本指令與函式，未依特定順序排列。
+指令與函式之間有一項差異：指令不會產生可供條件判斷、
+作為其他指令參數或儲存至變數的「回傳值」。
+有些指令雖然可以像函式一樣呼叫，但不建議這麼做，
+因為可能造成難以追查的錯誤。
+若將函式當成指令呼叫，則可能破壞堆疊，
+導致特定腳本中的 'return' 指令無法正確返回。
 
-Todos os comandos devem terminar com ';'.
+所有指令都必須以 ';' 結尾。
 
 -------------------------
 
 
-A partir daqui, teremos os comandos classificados da seguinte forma:
+接下來會依照下列類別整理指令：
 
-1.- Comandos básicos.
-2.- Comandos de recuperação de informações.
-3.- Verificação de comandos.
-4.- Comandos relacionados ao jogador.
-5.- Comandos relacionados a mobs/NPCs.
-6.- Outros comandos.
-7.- Comandos de instância.
-8.- Comandos do Quest Log.
-9.- Comandos do campo de batalha.
-10.- Comandos para animais de estimação.
-10.1.- Os comandos da IA ​​do Pet.
-11.- Comandos do Homúnculo.
-12.- Comandos mercenários.
-13.- Comandos do partido.
-14.- Comandos de canal.
-15.- Comandos de realização.
+1. 基本指令。
+2. 資訊查詢指令。
+3. 條件檢查指令。
+4. 玩家相關指令。
+5. 怪物／NPC 相關指令。
+6. 其他指令。
+7. 副本指令。
+8. 任務紀錄指令。
+9. 戰場指令。
+10. 寵物指令。
+10.1. 寵物 AI 指令。
+11. 生命體指令。
+12. 傭兵指令。
+13. 隊伍指令。
+14. 頻道指令。
+15. 成就指令。
 
-=====================
-|1.- Comandos básicos.|
+| 1. 基本指令 |
 =====================
 ---------------------------------------
 
