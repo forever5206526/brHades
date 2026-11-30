@@ -1,53 +1,53 @@
-//===== rAthena Script =======================================
-//= Sample: Live Dialogue
-//===== By: ==================================================
+//===== rAthena 腳本範例 =======================================
+//= 範例：即時對話
+//===== 作者： ==================================================
 //= Lupus
-//===== Last Updated: ========================================
+//===== 最後更新： ========================================
 //= 20180906
-//===== Description: ========================================= 
-//= An example of an NPC with live dialogue.
-//= Note: This relies on Global_Functions.txt to run.
+//===== 說明： ========================================= 
+//= 示範具有即時對話功能的 NPC。
+//= 注意：此範例需要 Global_Functions.txt 才能執行。
 //============================================================
 
 prontera,167,177,5	script	Luppy	1107,{
 	mes "[Luppy]";
 
-	// Say a random greeting from Global_Functions.txt
+	// 從 Global_Functions.txt 隨機選取問候語。
 	mes callfunc("F_Hi");
 
-	// Say a compliment according to player's gender
-	// 1st string is for FEMALE, 2nd for MALE
-	mes callfunc("F_SexMes","What a beautiful lady!","What a handsome man!");
+	// 依照玩家性別顯示稱讚語。
+	// 第一個字串供女性使用，第二個字串供男性使用。
+	mes callfunc("F_SexMes","真是位美麗的小姐！","真是位英俊的先生！");
 
-	// Add some random greeting and goodbye into the menu
+	// 在選單中加入隨機問候語及道別語。
 	if (select(callfunc("F_Hi"), callfunc("F_Bye")) != 1) {
 		mes "[Luppy]";
-		// Add some random goodbye from Global_Functions.txt
+		// 從 Global_Functions.txt 隨機選取道別語。
 		mes callfunc("F_Bye");
 		close;
 	}
 
 	mes "[Luppy]";
-	// Give a random prize from set list of items
+	// 從指定道具清單中隨機給予一項獎勵。
 	if (@gotstuff){
-		// Again, say stuff according to player's gender
-		mes "I like "+callfunc("F_SexMes","smiling ladies!","bloody pirates!");
+		// 再次依照玩家性別顯示對應文字。
+		mes "我喜歡"+callfunc("F_SexMes","愛笑的女士！","熱血的海盜！");
 
-		// Show one of 3 emotion from the list (we added ,1 to show emotion over PLAYER's head)
+		// 從清單中隨機顯示 3 種表情之一（加入 ,1 參數，讓表情顯示在玩家頭上）。
 		emotion callfunc("F_Rand",ET_SCISSOR,ET_CHUP,ET_GOODBOY), playerattached();
 		close;
 	}
 
-	// We set a temp var to give present just once. Player can get more by relogging.
+	// 設定暫存變數，讓玩家每次登入只領取一次禮物；重新登入後即可再次領取。
 	@gotstuff = 1;
 
-	// Get item ID from the list of presents: Apple, Mastela Fruit, Yggdrasil Seed or Orange Juice
+	// 從禮物清單中取得道具 ID：蘋果、瑪絲黛拉果實、世界樹種子或柳橙汁。
 	.@itemIDfromList = callfunc("F_Rand",512,522,608,620);
 
-	// Again, say stuff according to player's gender
-	mes "Hey, "+callfunc("F_SexMes","sister!","brother!")+" I have "+getitemname(.@itemIDfromList)+" for you!";
+	// 再次依照玩家性別顯示對應文字。
+	mes "Hey, "+callfunc("F_SexMes","姊妹！","兄弟！")+"，我有"+getitemname(.@itemIDfromList)+"要送給您！";
 
-	// Get the item from the list
+	// 從清單中取得指定道具。
 	getitem .@itemIDfromList,1;
 	close;
 }
