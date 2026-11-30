@@ -1,21 +1,21 @@
-//===== rAthena Script =======================================
-//= Sample: Setiteminfo & Setitemscript
+//===== rAthena 腳本範例 =======================================
+//= 範例：setiteminfo 與 setitemscript
 //===== By: ==================================================
 //= Lupus
-//===== Last Updated: ========================================
+//===== 最後更新： ========================================
 //= 20140208
-//===== Description: ========================================= 
-//= Demonstrates 'setiteminfo' and 'setitemscript' commands.
+//===== 說明： ========================================= 
+//= 示範 'setiteminfo' 與 'setitemscript' 指令。
 //============================================================
 
 prontera,164,161,5	script	Lupus	1013,{
-	mes "Please choose an option:";
+	mes "請選擇一個選項：";
 	next;
 	switch (select("Make Knife[3] Edible", "Make Apple Equippable", "Edible Knife = Full SP", "Knife = Weapon + 3 Notes")) {
 	case 1:
 		mes "Ok. We made Knife[3] edible.";
 		setiteminfo(Knife, 2, IT_HEALING); //type = 0 : potion
-		setitemscript(Knife, "{dispbottom \"* You used Knife[3]\";}");
+		setitemscript(Knife, "{dispbottom \"* 您使用了 Knife[3]\";}");
 		break;
 	case 2:
 		mes "Ok. We made Apple equippable.";
@@ -30,7 +30,7 @@ prontera,164,161,5	script	Lupus	1013,{
 	case 3:
 		mes "Ok. Now edible Knife[3] restores your SP.";
 		setitemscript(Knife, 2, 0);
-		setitemscript(Knife, "{dispbottom \"* You ate Knife[3] + Full SP\"; percentheal 0,100;}");
+		setitemscript(Knife, "{dispbottom \"* 您使用了 Knife[3] + 完全恢復 SP\"; percentheal 0,100;}");
 		break;
 	case 4:
 		mes "Ok. We made Knife a weapon, but added 3 notes.";
