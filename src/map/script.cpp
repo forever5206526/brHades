@@ -5009,9 +5009,7 @@ BUILDIN_FUNC(clear)
 }
 
 /// Ends the script and displays the button 'close' on the npc dialog.
-/// The dialog is closed when the button is pressed.
-///
-/// close;
+/// 解除目前即時事件腳本的受限制指令清單。
 BUILDIN_FUNC(unlockcmd) {
 	map_session_data* sd = map_id2sd(st->rid);
 	if (!sd)
@@ -5026,6 +5024,9 @@ BUILDIN_FUNC(unlockcmd) {
 	return SCRIPT_CMD_SUCCESS;
 }
 
+/// The dialog is closed when the button is pressed.
+///
+/// close;
 BUILDIN_FUNC(close)
 {
 	map_session_data* sd;
