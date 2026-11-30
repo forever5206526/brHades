@@ -108,7 +108,7 @@ SC_POISONREACT	(EFST_POISONREACT)
 	val1:
 
 SC_QUAGMIRE	(EFST_QUAGMIRE)
-	desc: 移除加速術、雙手劍加速、風之步、速度激發、集中注意力、手推車加速、真劍百破道、磁場及單手劍加速等效果；移動速度 -50；AGI 與 DEX 各降低 (10*技能等級)，但玩家最低不低於 75%，怪物最低不低於 50%。
+	desc: 移除加速術、雙手劍加速、Wind Walk、Adrenaline Rush、Attention Concentrate、Cart Boost、True Sight、Magnetic Field 及 Onehand Quicken等效果；移動速度 -50；AGI 與 DEX 各降低 (10*技能等級)，但玩家最低不低於 75%，怪物最低不低於 50%。
 	val1:
 
 SC_ANGELUS	(EFST_ANGELUS)
@@ -494,21 +494,21 @@ SC_EDP	(EFST_EDP)
 	val3: 傷害增加 (50*(val1+1))。
 
 SC_TRUESIGHT	(EFST_TRUESIGHT)
-	desc: All stat +5; Damage +(2*Skill Lv)%; Crit +(Skill Lv); Hit +(3*Skill Lv)%
-	val1: Skill Lv
-	val2: Crit
-	val3: Hit
+	desc: 所有能力值 +5；傷害 +(2*技能等級)%；暴擊 +(技能等級)；命中 +(3*技能等級)%
+	val1: 技能等級
+	val2: 暴擊
+	val3: 命中
 
 SC_WINDWALK	(EFST_WINDWALK)
-	desc: +Flee; +Movement speed
-	val1: Skill Lv
-	val2: Flee
+	desc: FLEE 增加；移動速度增加
+	val1: 技能等級
+	val2: FLEE 增加值
 
 SC_MELTDOWN	(EFST_MELTDOWN)
-	desc: Breaks target's weapon and armor at a certain chance
-	val1: Skill Lv
-	val2: Chance to break weapon (100*Skill Lv)
-	val3: Change to break armor (70*Skill Lv)
+	desc: 有一定機率破壞目標的武器與鎧甲
+	val1: 技能等級
+	val2: 破壞武器的機率 (100*技能等級)
+	val3: 破壞鎧甲的機率 (70*技能等級)
 
 SC_CARTBOOST	(EFST_CARTBOOST)
 	desc:
