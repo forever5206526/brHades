@@ -6377,12 +6377,12 @@ Exemplo:
 玩家權限常數（以 'PC_PERM' 為前綴）的完整清單，以及權限的完整說明，請參閱 'doc/permissions.txt'。
 
 Exemplos:
-	// Adiciona a permissão 'can_trade' ao personagem anexado,
-	// permitindo que eles negociem, deixem cair, vendam, armazenem e enviem itens.
+	// 將 'can_trade' 權限加入目前附加的角色，
+	// 允許該角色交易、丟棄、販售、存放及寄送物品。
 	permissão_add(PC_PERM_TRADE);
 
-	// Remove a permissão 'can_party' do personagem anexado,
-	// impedindo-os de se juntar ou criar partidos.
+	// 移除目前附加角色的 'can_party' 權限，
+	// 禁止該角色加入或建立隊伍。
 	permissão_remove(PC_PERM_PARTY);
 
 ---------------------------------------
@@ -6407,13 +6407,11 @@ Exemplos:
 與永久怪物重生不同，若怪物 ID 為 -1，系統會依照伺服器針對死亡樹枝所設定的規則，
 從整個怪物資料庫中隨機選取一隻怪物。此規則也適用於其他非永久方式產生的怪物。
 
-A única coisa muito especial sobre este comando é um rótulo de evento, que é um
-parâmetro opcional. Este rótulo é escrito como '<nome do objeto NPC>::<nome do rótulo>'
-e quando o monstro for morto, ele executará o script dentro do
-objeto NPC especificado a partir do rótulo fornecido. O RID do jogador
-anexado a esta execução estará o RID do personagem assassino.
-A variável 'killedrid' é definida como a Clasif (ID do mob) do monstro morto.
-A variável 'killedgid' é definida como o ID (ID exclusivo do jogo do mob) do monstro morto.
+此指令有一個特殊功能：可選擇指定事件標籤。事件標籤的格式為
+'<NPC 物件名稱>::<標籤名稱>'。怪物被擊敗時，系統會從指定 NPC 物件中的該標籤
+開始執行腳本。此次執行所附加的玩家 RID，會是擊敗怪物的角色 RID。
+變數 'killedrid' 會設定為被擊敗怪物的怪物類別 ID。
+變數 'killedgid' 會設定為被擊敗怪物的遊戲內唯一 ID。
 
 <tamanho> pode ser:
 	Tamanho_Pequeno (0) (padrão)
@@ -6432,16 +6430,15 @@ A variável 'killedgid' é definida como o ID (ID exclusivo do jogo do mob) do m
 
     monster "lugar",60,100,"Poring",1002,1,"NPCNAME::OnLabel";
 
-As coordenadas 0,0 farão o monstro aparecer em um lugar aleatório no mapa.
+座標 0,0 會讓怪物在地圖上的隨機位置出現。
 
-O comando 'areamonster' funciona de forma muito semelhante ao comando 'monster' e não é
-significativamente diferente, mas gera os monstros dentro de um quadrado definido por
-x1/y1-x2/y2.
+'areamonster' 指令的運作方式與 'monster' 非常相似，主要差異在於它會在
+由 x1/y1 至 x2/y2 所界定的矩形範圍內產生怪物。
 
-O valor retornado é uma matriz com o ID do jogo do(s) monstro(s) gerado(s), dependendo
-na quantidade gerada. O array é armazenado em $@mobid[].
+回傳值為陣列，內容是所產生怪物的遊戲內 ID；陣列元素數量取決於產生的怪物數量。
+此陣列會儲存在 $@mobid[]。
 
-Roteiro simples para matar monstros:
+簡單的怪物擊殺任務範例：
 
 		<Definição normal de objeto NPC. Vamos supor que você o chamou de NPCNAME.>
 		mes "[Invocar Homem]";
@@ -6469,7 +6466,7 @@ Roteiro simples para matar monstros:
 		}
 		end;
 
-Para mais bons exemplos, veja qualquer script oficial de missão de trabalho 2-1 ou 2-2.
+更多範例可參閱任何官方二轉職業任務腳本。
 
 ---------------------------------------
 
@@ -6478,51 +6475,45 @@ Para mais bons exemplos, veja qualquer script oficial de missão de trabalho 2-1
 *areamobuseskill "<nome do mapa>",<x>,<y>,<intervalo>,"<nome do mob>",<id da habilidade>,<nível da habilidade>,<tempo de conjuração>,<cancelável>,<emoção>,<tipo de alvo>;
 *areamobuseskill "<nome do mapa>",<x>,<y>,<alcance>,"<nome do mob>","<nome da habilidade>",<nível da habilidade>,<tempo de conjuração>,<cancelável>,<emoção>,<tipo de alvo>;
 
-Este comando fará com que todos os monstros do <mob id> ou <mob name> especificado no
-área usa a habilidade especificada. <nome do mapa>, <x> e <y> definem o centro da área,
-que estende células <intervalo> em cada direção (ex: um intervalo de 3 criaria
-um quadrado 7x7). A habilidade pode ser especificada por <id da habilidade> ou <nome da habilidade>. <tempo de conjuração> está em
-milissegundos (1000 = 1 segundo), e o restante deve ser autoexplicativo.
+此指令會使指定範圍內符合 <怪物 ID> 或 <怪物名稱> 的所有怪物施放指定技能。
+<地圖名稱>、<x> 與 <y> 用來指定範圍中心，範圍會向各方向延伸 <範圍> 格
+（例如範圍為 3 時，會形成 7×7 的正方形）。技能可使用 <技能 ID> 或 <技能名稱> 指定。
+<詠唱時間> 的單位為毫秒（1000 = 1 秒），其餘參數的意義應可直接理解。
 
-<tipo de destino> pode ser:
-	0 = eu
-	1 = alvo atual da multidão
-	2 = o mestre da máfia
-	3 = alvo aleatório
+<目標類型> 可使用以下數值：
+	0 = 自身
+	1 = 怪物目前的目標
+	2 = 怪物的主人
+	3 = 隨機目標
 
 Exemplo:
 
-	// gera 1 Planta Brilhante na área 5x5 centralizada em (155.188)
+	// 在以 (155,188) 為中心的 5×5 範圍內產生 1 隻光輝植物。
 	areamonster "prontera",153.186.157.190,"Planta Brilhante",1083,1;
-	// faça a planta lançar um Raio Frio nível 10 em um alvo aleatório
+	// 讓該植物對隨機目標施放 10 級冰箭術。
 	areamobuseskill "prontera",155,188,2,1083,"MG_COLDBOLT",10,3000,1,ET_KEK,3;
 
 ---------------------------------------
 
 *killmonster "<nome do mapa>","<rótulo do evento>"{,<tipo>};
 
-Este comando matará todos os monstros que foram gerados com 'monstro' ou
-'addmonster' e tem um rótulo de evento especificado anexado a eles. Normalmente usado para
-livre-se dos monstros restantes da missão quando ela estiver completa.
+此指令會擊殺所有透過 'monster' 或 'addmonster' 產生，且附有指定事件標籤的怪物。
+通常用於任務完成時，清除剩餘的任務怪物。
 
-Se o rótulo for dado como "Todos", todos os monstros que têm seus tempos de respawn definidos
-para -1 (como todos os monstros invocados com o script 'monstro' ou 'areamonster'
-comando, e todos os monstros invocados com comandos do GM, mas nenhum outro - que
-ou seja, todos os monstros não permanentes) no mapa especificado serão mortos independentemente
-do valor do rótulo do evento.
+如果事件標籤指定為 "All"，則會擊殺指定地圖上所有重生時間設為 -1 的怪物，
+例如透過腳本 'monster' 或 'areamonster' 指令產生的怪物，以及透過 GM 指令召喚的怪物；
+其他怪物不受影響。換言之，這會擊殺該地圖上所有非永久怪物，且不受事件標籤值限制。
 
-A partir de r12876, killmonster agora suporta um tipo de argumento opcional. Usando 1 para o tipo
-fará com que o comando dispare eventos "OnMyMobDead" de qualquer monstro que morra
-como resultado deste comando.
+自 r12876 起，killmonster 支援選擇性的類型參數。將類型設為 1，
+會使此指令觸發因本指令而死亡之怪物的 "OnMyMobDead" 事件。
 
 ---------------------------------------
 
 *killmonsterall "<nome do mapa>"{,<tipo>};
 
-Este comando matará todos os monstros em um nome de mapa especificado, independentemente de como
-eles foram gerados ou o que são. A partir de r12873, o comportamento mudou um pouco.
-À luz de uma correção de comportamento de rótulo para comandos de geração de mobs que agora permitirão que o rótulo
-acionado quando não há jogador, killmonsterall também foi modificado para suportar isso.
+此指令會擊殺指定地圖上的所有怪物，不論怪物的種類或產生方式為何。
+自 r12873 起，此指令的行為略有調整：由於修正了怪物產生指令的事件標籤行為，
+使得即使沒有附加玩家也能觸發標籤，因此 killmonsterall 也同步修改以支援此行為。
 
 Usar isso da maneira normal/antiga significa que os rótulos não são acionados quando um jogador não o faz.
 atacar/matar um monstro. Isso ocorre porque ele quebra a compatibilidade com scripts mais antigos se
