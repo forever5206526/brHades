@@ -2207,12 +2207,12 @@ SC_MAXSPELLBOOK	()
 	val1:
 
 SC_INCMHP	()
-	desc: Increase Max HP
-	val1: + Max HP
+	desc: 提高最大 HP。
+	val1: 最大 HP 增加值
 
 SC_INCMSP	()
-	desc: Incrase Max SP
-	val1: + MaxSP
+	desc: 提高最大 SP。
+	val1: 最大 SP 增加值
 
 SC_PARTYFLEE	()
 	desc:
@@ -2263,7 +2263,7 @@ SC_AKAITSUKI	()
 	val1:
 
 SC_STYLE_CHANGE	()
-	desc: Eleanor's mode
+	desc: Eleanor 的模式。
 	val1:
 
 SC_TINDER_BREAKER	(EFST_TINDER_BREAKER_POSTDELAY)
@@ -2271,141 +2271,141 @@ SC_TINDER_BREAKER	(EFST_TINDER_BREAKER_POSTDELAY)
 	val1:
 
 SC_TINDER_BREAKER2	(EFST_TINDER_BREAKER)
-	desc: Tinder Breaker after-effect, just like Close Confine
+	desc: Tinder Breaker 的後續效果，與 Close Confine 相同。
 	val1:
 
 SC_CBC	(EFST_CBC)
-	desc: Drain HP & SP each iteration (default is each 1 sec)
+	desc: 每個計時週期消耗 HP 與 SP（預設每 1 秒執行一次）。
 	val1:
 	val2:
-	val3: %SP drain
+	val3: SP 消耗百分比
 
 SC_EQC	(EFST_EQC)
 	desc:
 	val1:
-	val2: -% Def
-	val3: -%MaxHP
+	val2: DEF 降低百分比
+	val3: 最大 HP 降低百分比
 	val4:
 
 SC_GOLDENE_FERSE	(EFST_GOLDENE_FERSE)
 	desc:
 	val1:
-	val2: +% Flee
-	val3: +% ASPD
-	val4: % Chance to convert attack as Holy element
+	val2: FLEE 增加百分比
+	val3: ASPD 增加百分比
+	val4: 將攻擊轉換為聖屬性的機率
 
 SC_ANGRIFFS_MODUS	(EFST_ANGRIFFS_MODUS)
-	desc: Drain 100 HP & 20 SP each iteration (default is each 1 sec)
-	val1: Level. Usage for +MaxHP rate (5 * level)
-	val2: +ATK
-	val3: -Flee
+	desc: 每個計時週期消耗 100 HP 與 20 SP（預設每 1 秒執行一次）。
+	val1: 等級；用於最大 HP 增加倍率 (5 * 等級)
+	val2: ATK 增加值
+	val3: FLEE 降低值
 
 SC_OVERED_BOOST	(EFST_OVERED_BOOST)
-	desc: When status ended, reduce 50% HP for player and increase 50 the Homunculus's hunger
+	desc: 狀態結束時，玩家 HP 降低 50%，並使突變蜂兵的飢餓度增加 50。
 	val1:
-	val2: Fixed Flee value
-	val3: Fixed ASPD value
-	val4: -% Def
+	val2: 固定 FLEE 值
+	val3: 固定 ASPD 值
+	val4: DEF 降低百分比
 
 SC_LIGHT_OF_REGENE	(EFST_LIGHT_OF_REGENE)
 	desc:
 	val1:
-	val2: % of HP recovery on death
+	val2: 死亡時 HP 恢復百分比
 
 SC_ASH	(EFST_VOLCANIC_ASH)
-	desc: Increase damage to Fire element enemy (ratio +150%), reduce Hit, Def, Atk & Flee.
-	val1: -% Hit
-	val2: -% Def
-	val4: -Atk & Flee
+	desc: 對火屬性敵人造成的傷害增加 150%；同時降低 HIT、DEF、ATK 與 FLEE。
+	val1: HIT 降低百分比
+	val2: DEF 降低百分比
+	val4: ATK 與 FLEE 降低值
 
 SC_GRANITIC_ARMOR	(EFST_GRANITIC_ARMOR)
-	desc: Reduce the inflicted damage, when status ended deals another damage to self
+	desc: 降低受到的傷害；狀態結束時，會再對自身造成一次傷害。
 	val1:
-	val2: -%Damage
-	val3: Damage taken on status end
+	val2: 傷害降低百分比
+	val3: 狀態結束時受到的傷害
 
 SC_MAGMA_FLOW	(EFST_MAGMA_FLOW)
 	desc:
 	val1:
-	val2: Rate to cast Magma Flow (deals damage) to target while attacking
+	val2: 攻擊時對目標施放 Magma Flow（造成傷害）的機率
 
 SC_PYROCLASTIC	(EFST_PYROCLASTIC)
 	desc:
 	val1:
-	val2: +ATK
-	val3: % Rate to cast Hammer Fall
+	val2: ATK 增加值
+	val3: 施放 Hammer Fall 的機率
 
 SC_PARALYSIS	(EFST_NEEDLE_OF_PARALYZE)
 	desc:
 	val1:
-	val2: -Def
-	val3: +% CastTime
+	val2: DEF 降低值
+	val3: 詠唱時間增加百分比
 
 SC_PAIN_KILLER	(EFST_PAIN_KILLER)
-	desc: Reduce damage for certain value, reduce ASPD rate, inflict Endure if has active SC_PARALYSIS
+	desc: 將受到的傷害降低固定數值、降低 ASPD；若 SC_PARALYSIS 已啟用，則附加霸體效果。
 	val1:
-	val2: -% ASPD
-	val3: -Damage
+	val2: ASPD 降低百分比
+	val3: 傷害降低值
 
 SC_HANBOK	()
-	desc: Visual effect. Hanbok costume!
+	desc: 外觀效果：韓服服裝。
 	val1:
 
 SC_DEFSET	()
-	desc: Vellum Weapon bonus. Set Def value
-	val1: Def fixed value
+	desc: Vellum 武器加成：設定 DEF 固定值。
+	val1: DEF 固定值
 
 SC_MDEFSET	()
-	desc: Vellum Weapon bonus. Set MDef value
-	val1: MDef fixed value
+	desc: Vellum 武器加成：設定 MDEF 固定值。
+	val1: MDEF 固定值
 
 SC_DARKCROW	(EFST_DARKCROW)
-	desc: Increase short/melee damage rate
+	desc: 提高近距離／近戰傷害倍率。
 	val1:
-	val2: +% Damage
+	val2: 傷害增加百分比
 
 SC_FULL_THROTTLE	(EFST_FULL_THROTTLE)
-	desc: Increase walk speed, increase allstats, full HP once activated
-	val1: Level, also used as Rebound level when this sc ended
-	val2: -SP each iteration
-	val3: +% Allstats
+	desc: 提高移動速度及所有能力值；啟用時 HP 完全恢復。
+	val1: 等級；此 SC 結束時也會作為 Rebound 等級
+	val2: 每個計時週期消耗的 SP
+	val3: 所有能力值增加百分比
 
 SC_REBOUND	(EFST_REBOUND)
-	desc: Full Throttle  after-effect. Reduce walk speed
+	desc: Full Throttle 的後續效果；降低移動速度。
 	val1:
 
 SC_UNLIMIT	(EFST_UNLIMIT)
-	desc: Increase attak rate & set Def/MDef to 1,
+	desc: 提高攻擊倍率，並將 DEF／MDEF 設為 1。
 	val1:
-	val2: +% Attack
+	val2: 攻擊增加百分比
 
 SC_KINGS_GRACE	(EFST_KINGS_GRACE)
-	desc: Add Max HP & heal each iteration (default 1 seconds)
+	desc: 增加最大 HP，並在每個計時週期恢復 HP（預設每 1 秒執行一次）。
 	val1:
-	val2: +HP heal
+	val2: HP 恢復量
 
 SC_TELEKINESIS_INTENSE	()
-	desc: Increase SP cost & damage of Ghost skill, reduce casttime
+	desc: 提高念屬性技能的 SP 消耗與傷害，並縮短詠唱時間。
 	val1:
-	val2: +% SP Cost
-	val3: +Damage ratio
-	val4: -CastTime
+	val2: SP 消耗增加百分比
+	val3: 傷害倍率增加值
+	val4: 詠唱時間縮短值
 
 SC_OFFERTORIUM	(EFST_OFFERTORIUM)
 	desc:
 	val1:
-	val2: +Heal Power
-	val3: +SP Cost
+	val2: 治療能力增加值
+	val3: SP 消耗量
 
 SC_FRIGG_SONG	(EFST_FRIGG_SONG)
-	desc: Add Max HP & heal each iteration (default 1 seconds)
-	val1: Skill Level
-	val2: +% MaxHP
-	val3: +HP heal
+	desc: 增加最大 HP，並在每個計時週期恢復 HP（預設每 1 秒執行一次）。
+	val1: 技能等級
+	val2: 最大 HP 增加百分比
+	val3: HP 恢復量
 
 SC_MONSTER_TRANSFORM	()
-	desc: Monster Transformation. (DO NOT USE THIS DIRECTLY, use script 'transform')
-	val1: Monster ID
+	desc: 怪物變身。（請勿直接使用此狀態，請改用腳本指令 'transform'。）
+	val1: 怪物 ID
 
 SC_ANGEL_PROTECT	()
 	desc:
@@ -2414,38 +2414,38 @@ SC_ANGEL_PROTECT	()
 SC_ILLUSIONDOPING	(EFST_ILLUSIONDOPING)
 	desc:
 	val1:
-	val2: -Hit
+	val2: HIT 降低值
 
 SC_FLASHCOMBO	()
 	desc:
 	val1:
-	val2: +ATK (isn't shown in status window)
+	val2: ATK 增加值（不會顯示於狀態視窗）
 
 SC_MOONSTAR	(EFST_MOONSTAR)
-	desc: Visual effect
+	desc: 外觀效果。
 	val1:
 
 SC_SUPER_STAR	(EFST_SUPER_STAR)
-	desc: Visual effect
+	desc: 外觀效果。
 	val1:
 
 SC_HEAT_BARREL	(EFST_HEAT_BARREL)
-	desc: (Rebellion) Reduce fixed cast time, add ASPD rate, and reduce FLEE
-	val1: SkillLv
-	val2: -Fixed Casttime (5 * val1)
-	val3: +% ASPD (6 + val1 * 2)
-	val4: -FLEE (25 + val1 * 5)
+	desc:（叛亂者）縮短固定詠唱時間、提高 ASPD 倍率並降低 FLEE。
+	val1: 技能等級
+	val2: 固定詠唱時間縮短值 (5 * val1)
+	val3: ASPD 增加百分比 (6 + val1 * 2)
+	val4: FLEE 降低值 (25 + val1 * 5)
 
 SC_P_ALTER	(EFST_P_ALTER)
-	desc: Increase attack ratio and creates a barrier like Kyrie
-	val1: SkillLv
-	val2: +ATK ratio (10 * Coin Count)
-	val3: Barrier HP (Max HP * (val1 * 5) / 100)
+	desc: 提高攻擊倍率，並建立類似 Kyrie 的防護屏障。
+	val1: 技能等級
+	val2: ATK 增加倍率 (10 * Coin 數量)
+	val3: 屏障 HP (Max HP * (val1 * 5) / 100)
 
 SC_E_CHAIN	(EFST_E_CHAIN)
-	desc: (Rebellion) Has chance to trigger Chain Action for any weapon
-	val1: SkillLv
-	val2: Coins used for success rate. (5 * val)
+	desc:（叛亂者）使用任何武器時，都有機率觸發連鎖動作。
+	val1: 技能等級
+	val2: 用於成功率計算的硬幣數量 (5 * val)
 
 SC_C_MARKER	(EFST_C_MARKER)
 	desc: (Rebellion) Crimson Marker effect, also sends the target location to the caster
