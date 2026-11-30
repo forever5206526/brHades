@@ -1027,110 +1027,112 @@ OnThisMobDeath:
 
 *mes "<string>"{,"<string>"{,...}};
 
-Este comando exibirá uma caixa na tela para o caractere invocador, se não houver
-essa caixa já é exibida e imprimirá a string especificada nela
-caixa. Normalmente não há um botão 'fechar' ou 'próximo' nesta caixa, a menos que você
-crie um com 'fechar' ou 'próximo', e enquanto estiver aberto o jogador não pode fazer muita coisa
-senão, então é importante criar um botão depois. Se a string estiver vazia,
-aparecerá como uma linha em branco.
+此指令會為觸發腳本的角色顯示訊息視窗。
+若畫面上尚未開啟訊息視窗，便會先建立一個視窗，再將指定字串顯示其中。
+此視窗預設不會顯示「關閉」或「下一步」按鈕，除非另外使用 'close' 或 'next' 建立。
+視窗開啟期間，玩家能執行的其他操作會受到限制，因此通常應在後續提供按鈕。
+若字串為空，則會顯示一行空白。
 
-	mes "Texto que aparecerá na caixa";
+	mes "顯示在視窗中的文字";
 
-Cores
-------
-Dentro da string você pode colocar códigos de cores, que irão alterar a cor do
-texto impresso depois deles. Os códigos de cores são todos '^<R><G><B>' e contêm três
-números hexadecimais representando cores como se fossem cores HTML - ^FF0000 é
-vermelho brilhante, ^00FF00 é verde brilhante, ^0000FF é azul brilhante, ^000000 é preto.
-^FF00FF é um magenta puro, mas também é uma cor considerada transparente
-sempre que o cliente estiver desenhando janelas na tela, imprimindo texto naquela cor
-terá um efeito meio estranho. Depois de set a cor de um texto para algo,
-você tem que colocá-lo de volta em preto, a menos que queira que todo o resto do texto fique em
-essa cor:
-
-	mes "Este é ^FF0000 vermelho ^000000 e este é ^00FF00 verde, ^000000 então.";
-
-Observe que a coloração do texto é tratada exclusivamente pelo cliente. Se você usar não-
-Caracteres ingleses, os códigos de cores podem ser alterados se eles ficarem presos às letras
-sem espaço de intervenção. Separando-os com espaços das letras em
-qualquer lado resolve o problema.
-
-Várias linhas
---------------
-Para exibir várias linhas de mensagem usando apenas um comando 'mes',
-use o comando script no seguinte formato:
-
-	mes "Linha 1", "Linha 2", "Linha 3";
-
-Isso exibirá 3 linhas diferentes enquanto consome apenas uma única linha em
-o arquivo de script relevante.
-
-Navegação
-----------
-Para clientes datados de 2011-10-10aRagexe em diante, você pode gerar links de navegação
-usando rótulos semelhantes a HTML:
-
-	<NAVI>Nome de exibição<INFO>nome do mapa,x,y,0,000,flag</INFO></NAVI>
-
-O parâmetro "flag" pode ser:
-0: Não abrir a janela de navegação (padrão).
-1: Abra a janela de navegação.
-
-O exemplo abaixo tornará o texto [Loja de ferramentas] clicável e iniciará a navegação
-para alberta (98.154) quando clicado.
-
-	mes "Você já deu uma olhada na <NAVI>[Loja de Ferramentas]<INFO>alberta,98,154,0,000,0</INFO></NAVI>?";
-
-Veja também 'navigateto', que pode ser usado para certos eventos de NPCs.
-
-Unid
------
-Você pode consultar itens usando links semelhantes a HTML para determinados itens:
-
-	<ITEMLINK>Nome de exibição<INFO>ID do item</INFO></ITEMLINK>
-
-Onde <Nome de exibição> é o nome que será exibido para seu link e
-<Item ID> é o ID do item que você deseja vincular quando clicado.
-
-Em 2015, o nome da tag foi alterado para <ITEM>, resultando na seguinte sintaxe:
-
-	<ITEM>Nome de exibição<INFO>ID do item</INFO></ITEM>
-
-Portanto, criamos o comando de script "mesitemlink" que permite criar a sintaxe correta
-dependendo da versão do pacote configurada. Recomendamos que você use este comando de script
-em vez de codificar as tags semelhantes a HTML. Para mais detalhes, veja a documentação para "mesitemlink".
-
-O exemplo a seguir abrirá uma janela de visualização do Red Potion:
-
-	mes "Você já consumiu uma <ITEMLINK>Poção Vermelha<INFO>501</INFO></ITEMLINK>?";
-	// Ou em 2015:
-	mes "Você já consumiu uma <ITEM>Poção Vermelha<INFO>501</INFO></ITEM>?";
-
-OBSERVAÇÃO: Esteja ciente de que os links dos itens estão quebrados em alguns clientes de 2015.
-
-URLs
+顏色
 ----
-Da mesma forma, você pode criar links para sites que abrem em uma nova janela:
 
-	<URL>Nome de exibição<INFO>http://www.example.com/</INFO></URL>";
+可以在字串中加入色彩代碼，變更其後顯示文字的顏色。
+色彩代碼格式為 '^<R><G><B>'，由三組十六進位數字組成，與 HTML 色碼相同：
+^FF0000 為亮紅色、^00FF00 為亮綠色、^0000FF 為亮藍色、^000000 為黑色。
+^FF00FF 為純洋紅色，但客戶端繪製視窗時會將其視為透明色，
+因此以此顏色顯示文字可能會產生異常效果。
+設定文字顏色後，若不希望後續文字都沿用該顏色，
+必須再將顏色設定回黑色：
 
-Missões
-------
-Você pode criar um link para uma missão:
+	mes "這是 ^FF0000 紅色 ^000000，這是 ^00FF00 綠色，^000000 如此等等。";
 
-	<QUEST>Missão<INFO>1</INFO></QUEST>
+請注意，文字著色完全由客戶端處理。
+若使用非英文文字，色彩代碼可能會在緊貼字元時被錯誤解析。
+只要在色彩代碼與前後文字之間加入空格，即可避免此問題。
 
-Mensagem
--------
-Você pode mostrar uma mensagem da tabela msgstring:
+多行訊息
+--------
+
+若要只使用一個 'mes' 指令顯示多行訊息，可使用下列格式：
+
+	mes "第一行", "第二行", "第三行";
+
+這樣只需在腳本檔案中使用一行指令，就能顯示三行不同的訊息。
+
+導航
+----
+
+若客戶端版本為 2011-10-10aRagexe 或更新版本，
+可以使用類似 HTML 標籤的語法建立導航連結：
+
+	<NAVI>顯示名稱<INFO>地圖名稱,x,y,0,000,flag</INFO></NAVI>
+
+參數 "flag" 可使用：
+0：不開啟導航視窗（預設）。
+1：開啟導航視窗。
+
+以下範例會讓文字 [道具商店] 可以點擊；
+點擊後會啟動前往 alberta (98,154) 的導航。
+
+	mes "你看過 <NAVI>[道具商店]<INFO>alberta,98,154,0,000,0</INFO></NAVI> 了嗎？";
+
+另請參閱 'navigateto'，此指令可用於某些 NPC 事件。
+
+物品連結
+--------
+
+可以使用類似 HTML 的連結標籤，建立特定物品的查詢連結：
+
+	<ITEMLINK>顯示名稱<INFO>物品 ID</INFO></ITEMLINK>
+
+其中 <顯示名稱> 是連結顯示的文字，
+<物品 ID> 則是點擊連結時要查詢的物品 ID。
+
+2015 年起，標籤名稱改為 <ITEM>，語法如下：
+
+	<ITEM>顯示名稱<INFO>物品 ID</INFO></ITEM>
+
+因此我們提供腳本指令 "mesitemlink"，可依照目前設定的封包版本產生正確語法。
+建議使用此腳本指令，而不要直接寫死類似 HTML 的標籤。
+詳細資訊請參閱 "mesitemlink" 的說明。
+
+以下範例會開啟紅色藥水的物品預覽視窗：
+
+	mes "你喝過 <ITEMLINK>紅色藥水<INFO>501</INFO></ITEMLINK> 嗎？";
+	// 2015 年版本也可以使用：
+	mes "你喝過 <ITEM>紅色藥水<INFO>501</INFO></ITEM> 嗎？";
+
+注意：部分 2015 年客戶端的物品連結功能可能無法正常運作。
+
+URL 連結
+--------
+
+同樣地，也可以建立點擊後在新視窗開啟網站的連結：
+
+	<URL>顯示名稱<INFO>http://www.example.com/</INFO></URL>";
+
+任務連結
+--------
+
+可以建立指向任務的連結：
+
+	<QUEST>任務<INFO>1</INFO></QUEST>
+
+訊息字串
+--------
+
+可以顯示 msgstring 資料表中的訊息：
 
 	<MSG>1</MSG>
 
-Pontas
-----
-Você pode mostrar uma caixa de gorjetas:
+提示框
+------
 
-	<TIPBOX>Mostrar Dica<INFO>1</INFO></TIPBOX>
+可以顯示提示框：
+
+	<TIPBOX>顯示提示<INFO>1</INFO></TIPBOX>
 
 ---------------------------------------
 
