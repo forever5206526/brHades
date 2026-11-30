@@ -1,14 +1,14 @@
 #!/bin/sh
-#source var/function
+# 載入共用函式。
 . ./function.sh
 
-#read -p "WARNING: This script is experimental. Press Ctrl+C to cancel or Enter to continue." readEnterKey
+#read -p "警告：此安裝程式仍屬實驗性功能。按 Ctrl+C 取消，或按 Enter 繼續。" readEnterKey
 
-# NOTE: This requires GNU getopt.  On Mac OS X and FreeBSD, you have to install this
-# separately; see below.
+# 注意：此程序需要 GNU getopt。在 Mac OS X 與 FreeBSD 上，必須另外安裝；
+# 詳細資訊請參閱下方說明。
 TEMP=$(getopt -o d: -l destdir: -- "$@")
-if [ $? != 0 ] ; then echo "Terminating..." >&2 ; exit 1 ; fi
-# Note the quotes around `$TEMP': they are essential!
+if [ $? != 0 ] ; then echo "參數解析失敗，安裝程序已終止。" >&2 ; exit 1 ; fi
+# TEMP 外層的引號不可省略，否則參數內容可能遭到錯誤拆分。
 eval set -- "${TEMP}"
 
 eval set -- "${TEMP}"
@@ -20,7 +20,7 @@ do
     shift
 done
 
-echo "destdir = ${PKG_PATH} "
+echo "安裝目標目錄：${PKG_PATH}"
 check_inst_right
 check_files
 mkdir -p "${PKG_PATH}/bin/"
@@ -28,7 +28,7 @@ mkdir -p "${PKG_PATH}/etc/${PKG}/"
 mkdir -p "${PKG_PATH}/usr/${PKG}/"
 mkdir -p "${PKG_PATH}/var/${PKG}/log"
 
-#we copy all file into opt/ dir and treat dir like normal unix arborescence
+# 將所有檔案複製到 opt/ 目錄，並依一般 Unix 目錄階層配置。
 cp -r db/ "${PKG_PATH}/var/${PKG}/db"
 if [ -d log ]; then cp -r log/* "${PKG_PATH}/var/${PKG}/log/"; fi
 cp -r conf/ "${PKG_PATH}/etc/${PKG}/conf"
@@ -42,4 +42,4 @@ ln -fs "${PKG_PATH}/etc/${PKG}/conf/" "${PKG_PATH}/conf"
 ln -fs "${PKG_PATH}/usr/${PKG}/npc/" "${PKG_PATH}/npc"
 ln -fs "${PKG_PATH}/athena-start" "/usr/bin/${PKG}"
 for f in $(ls "${PKG_PATH}/bin/") ; do ln -fs "${PKG_PATH}/bin/${f}" "${PKG_PATH}/${f}"; done
-echo "Installation is done. You can now control the server with '${PKG} start'"
+echo "安裝完成。現在可使用 '${PKG} start' 指令管理伺服器。"
