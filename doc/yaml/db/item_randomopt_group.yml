@@ -1,25 +1,25 @@
 ###########################################################################
-# Item Random Option Group Database
+# 道具隨機選項群組資料庫
 ###########################################################################
 #
-# Item Random Option Group Settings
+# 道具隨機選項群組設定
 #
 ###########################################################################
-# - Id                  Item Random Option Group ID.
-#   Group               Item Random Option Group constant.
-#   Slots:              Slot in which an Item Random Option is guaranteed to be applied. Max of MAX_ITEM_RDM_OPT.
-#     - Slot            Slot number.
-#       Options:        List of possible Item Random Options for slot.
-#         - Option      Item Random Option constant.
-#           MinValue    Minimum value. (Default: 0)
-#           MaxValue    Maximum value. (Default: 0)
-#           Param       Parameter value. (Default: 0)
-#           Chance      Chance applied specifically to this Item Random Option (1 = 0.01%, 10000 = 100%). (Default: 0)
-#   MaxRandom           Maximum amount of random options applied. These options are not guaranteed to be applied. Max of (MAX_ITEM_RDM_OPT - Total 'Slots'). (Default: 0)
-#   Random:             List of possible Item Random Options for remaining slots. (Optional)
+# - Id                  道具隨機選項群組 ID。
+#   Group               道具隨機選項群組常數。
+#   Slots:              保證套用道具隨機選項的插槽。最多為 MAX_ITEM_RDM_OPT。
+#     - Slot            插槽編號。
+#       Options:        此插槽可使用的道具隨機選項清單。
+#         - Option      道具隨機選項常數。
+#           MinValue    最小值。（預設值：0）
+#           MaxValue    最大值。（預設值：0）
+#           Param       參數值。（預設值：0）
+#           Chance      此道具隨機選項專用的套用機率（1 = 0.01%，10000 = 100%）。（預設值：0）
+#   MaxRandom           最多可套用的隨機選項數量。這些選項不保證一定會套用，最大值為 (MAX_ITEM_RDM_OPT - Slots 總數)。（預設值：0）
+#   Random:             剩餘插槽可使用的道具隨機選項清單。（選填）
 #     - Option          Item Random Option constant.
-#       MinValue        Minimum value. (Default: 0)
-#       MaxValue        Maximum value. (Default: 0)
-#       Param           Parameter value. (Default: 0)
-#       Chance          Chance applied specifically to this Item Random Option (1 = 0.01%, 10000 = 100%). (Default: 0)
+#       MinValue        最小值。（預設值：0）
+#       MaxValue        最大值。（預設值：0）
+#       Param           參數值。（預設值：0）
+#       Chance          此道具隨機選項專用的套用機率（1 = 0.01%，10000 = 100%）。（預設值：0）
 ###########################################################################
