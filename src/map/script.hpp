@@ -167,6 +167,7 @@ struct Script_Config {
 	const char *loadmap_event_name;
 	const char *baselvup_event_name;
 	const char *joblvup_event_name;
+	const char* entermap_express_name; // OnPCEnterMapExpress
 
 	// NPC related
 	const char* ontouch_event_name;
@@ -325,6 +326,7 @@ struct script_state {
 	struct script_state *bk_st;
 	int32 bk_npcid;
 	unsigned freeloop : 1;// used by buildin_freeloop
+	unsigned unlockcmd : 1; // 即時事件中是否已解除指令限制
 	unsigned op2ref : 1;// used by op_2
 	unsigned npc_item_flag : 1;
 	unsigned mes_active : 1;  // Store if invoking character has a NPC dialog box open.
