@@ -16,16 +16,16 @@
 # along with this program. If not, see <http://www.gnu.org/licenses/>.
 #
 ###########################################################################
-# Atcommand Database
+# 管理指令資料庫
 ###########################################################################
 #
-# Atcommand Settings
+# 管理指令設定
 #
 ###########################################################################
-# - Command                  Command name.
-#   Aliases:                 Aliases for the command. (Optional)
-#     - <AliasName>
-#   Help                     Help message for the command. (Optional)
+# - Command                  指令名稱。
+#   Aliases:                 此指令的別名。（選填）
+#     - <別名>
+#   Help                     此指令的說明文字。（選填）
 ###########################################################################
 
 Header:
