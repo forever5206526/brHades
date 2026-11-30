@@ -4669,142 +4669,130 @@ Este comando retornará o Git Hash no qual o servidor está sendo executado no m
 \\
 ---------------------------------------
 
-*getitem <id do item>,<valor>{,<ID da conta>};
-*getitem "<nome do item>",<quantidade>{,<ID da conta>};
+*getitem <物品 ID>,<數量>{,<帳號 ID>};
+*getitem "<物品名稱>",<數量>{,<帳號 ID>};
 
-Este comando dará uma quantidade de itens especificados ao personagem que o invoca.
-Se uma ID de conta opcional for especificada e o personagem alvo estiver atualmente
-online, os itens serão criados em seu inventário. Se não forem
-online, nada vai acontecer.
+此指令會將指定數量的物品交給執行指令的角色。
+若有指定選用的帳號 ID，且目標角色目前在線上，物品便會建立在該角色的背包中；
+若目標角色不在線上，則不會執行任何操作。
 
-Na primeira e mais comumente usada versão deste comando, os itens são
-referenciado pelo número de ID do banco de dados encontrado em 'db/item_db.yml'.
+最常用的第一種格式，是使用物品資料庫 'db/item_db.yml' 中的物品 ID 指定物品。
 
-	getitem 502,10 // A pessoa receberá 10 maçãs
-	getitem 617,1 // A pessoa receberá 1 Caixa Violeta Velha
+	getitem 502,10; // 給予 10 顆蘋果
+	getitem 617,1; // 給予 1 個舊紫箱
 
-Esta transação será registrada se a opção de transações geradas pelo script de log for
-habilitado.
+若已啟用腳本產生物品的交易記錄選項，此交易便會寫入記錄。
 
-Você também pode criar um item pelo seu nome no campo 'nome em inglês' no
-banco de dados de itens:
+也可以使用物品資料庫中「英文名稱」欄位的名稱建立物品：
 
-	obteritem "POÇÃO_VERMELHA",10;
+	getitem "RED_POTION",10;
 
-Que fará o que você espera. Se não conseguir encontrar esse nome no banco de dados,
-maçãs serão criadas de qualquer forma. Muitas vezes é uma IDEIA MUITO BOA usar assim.
+這會依照指定名稱建立物品。若資料庫中找不到該名稱，則會改為建立蘋果。
+在適當情況下，使用物品名稱通常是很好的做法。
 
-Isso é usado em praticamente todos os scripts de NPC que têm a ver com itens e
-vários scripts de itens. Para mais exemplos, confira qualquer script oficial.
+幾乎所有與物品有關的 NPC 腳本，以及許多物品腳本都會使用此指令。
+更多範例可參閱官方腳本。
 
 ---------------------------------------
 
-*getitem2 <id do item>,<quantidade>,<identificar>,<refinar>,<atributo>,<cartão1>,<cartão2>,<cartão3>,<cartão4>{,<ID da conta>};
-*getitem2 "<nome do item>",<quantidade>,<identificar>,<refinar>,<atributo>,<cartão1>,<cartão2>,<cartão3>,<cartão4>{,<ID da conta>};
-*getitem3 <id do item>,<quantidade>,<identificar>,<refinar>,<atributo>,<cartão1>,<cartão2>,<cartão3>,<cartão4>,<RandomIDArray>,<RandomValueArray>,<RandomParamArray>{,<ID da conta>};
-*getitem3 "<nome do item>",<quantidade>,<identificar>,<refinar>,<atributo>,<cartão1>,<cartão2>,<cartão3>,<cartão4>,<RandomIDArray>,<RandomValueArray>,<RandomParamArray>{,<ID da conta>};
-*getitem4 <id do item>,<quantidade>,<identificar>,<refinar>,<atributo>,<cartão1>,<cartão2>,<cartão3>,<cartão4>,<nota>,<RandomIDArray>,<RandomValueArray>,<RandomParamArray>{,<ID da conta>};
-*getitem4 "<nome do item>",<quantidade>,<identificar>,<refinar>,<atributo>,<cartão1>,<cartão2>,<cartão3>,<cartão4>,<nota>,<RandomIDArray>,<RandomValueArray>,<RandomParamArray>{,<ID da conta>};
+*getitem2 <物品 ID>,<數量>,<是否鑑定>,<精煉值>,<是否損壞>,<卡片1>,<卡片2>,<卡片3>,<卡片4>{,<帳號 ID>};
+*getitem2 "<物品名稱>",<數量>,<是否鑑定>,<精煉值>,<是否損壞>,<卡片1>,<卡片2>,<卡片3>,<卡片4>{,<帳號 ID>};
+*getitem3 <物品 ID>,<數量>,<是否鑑定>,<精煉值>,<是否損壞>,<卡片1>,<卡片2>,<卡片3>,<卡片4>,<RandomIDArray>,<RandomValueArray>,<RandomParamArray>{,<帳號 ID>};
+*getitem3 "<物品名稱>",<數量>,<是否鑑定>,<精煉值>,<是否損壞>,<卡片1>,<卡片2>,<卡片3>,<卡片4>,<RandomIDArray>,<RandomValueArray>,<RandomParamArray>{,<帳號 ID>};
+*getitem4 <物品 ID>,<數量>,<是否鑑定>,<精煉值>,<是否損壞>,<卡片1>,<卡片2>,<卡片3>,<卡片4>,<附魔階級>,<RandomIDArray>,<RandomValueArray>,<RandomParamArray>{,<帳號 ID>};
+*getitem4 "<物品名稱>",<數量>,<是否鑑定>,<精煉值>,<是否損壞>,<卡片1>,<卡片2>,<卡片3>,<卡片4>,<附魔階級>,<RandomIDArray>,<RandomValueArray>,<RandomParamArray>{,<帳號 ID>};
 
-Este comando dará uma quantidade de itens especificados ao personagem que o invoca.
-Se uma ID de conta opcional for especificada e o personagem alvo estiver atualmente
-online, os itens serão criados em seu inventário. Se não forem
-online, nada vai acontecer. Funciona essencialmente da mesma forma que 'getitem', mas é
-muito mais flexível.
+此指令會將指定數量的物品交給執行指令的角色。
+若有指定選用的帳號 ID，且目標角色目前在線上，物品便會建立在該角色的背包中；
+若目標角色不在線上，則不會執行任何操作。此指令的基本用途與 'getitem' 相同，
+但提供更多物品屬性設定。
 
-Os parâmetros que são diferentes de 'getitem' são:
+與 'getitem' 不同的參數如下：
 
-identificar - Se você deseja que o item seja identificado (1) ou não (0).
-refinar - Por quantos pontos positivos ele será refinado.
-              Ele não permitirá que você refine um item acima do refinamento máximo.
-atributo - Se o item está quebrado (1) ou não (0).
-card1,2,3,4 - Se você quiser um composto de cartão, coloque o número de identificação do cartão em
-              o slot de cartão específico.
+是否鑑定：1 代表已鑑定，0 代表未鑑定。
+精煉值：指定物品的精煉值；無法超過物品允許的最高精煉值。
+是否損壞：1 代表物品已損壞，0 代表未損壞。
+卡片1、2、3、4：若要設定卡片組合，請將卡片 ID 填入對應的卡片欄位。
 
-Os valores Card1-card4 também são usados ​​para armazenar informações de nome para itens nomeados, como
-bem como a propriedade elemental de armas e armaduras. Você pode criar um item nomeado
-desta forma, no entanto, se você só precisa de uma peça nomeada de equipamento padrão,
-é muito mais fácil usar a função 'getnameditem'.
+Card1 至 Card4 也會用來儲存具名物品的名稱資訊，以及武器與防具的屬性資料。
+因此，也可以透過此方式建立具名物品；但若只需要建立一般的具名裝備，
+使用 'getnameditem' 會簡單得多。
 
-Você precisará manter esses valores se quiser destruir e então perfeitamente
-recriar um item nomeado, para isso veja 'getinventorylist'.
+若要刪除後再完整還原具名物品，必須保留這些欄位的值。
+相關資訊請參閱 'getinventorylist'。
 
-Se você ainda quiser tentar criar um item nomeado com este comando porque
-'getnameditem' não fará isso por você porque é muito limitado, você pode fazer assim
-isto. Cuidado, pequena mágica à frente.
+若 'getnameditem' 的功能不足以建立所需的具名物品，也可以使用此指令，
+但設定方式較複雜，請先理解以下範例。
 
-	// Primeiro, vamos obter o ID de um personagem cujo nome estará no item.
-	// Somente o nome de um personagem existente pode estar lá.
-	// Vamos supor que nosso personagem seja 'Adam' e descobrir sua identidade.
-	.@charid = getcharid(0,"Adão");
+	// 首先，取得要寫入物品名稱的角色 ID。
+	// 只能使用已存在角色的名稱。
+	// 假設角色名稱為 'Adam'，先取得該角色的 ID。
+	.@charid = getcharid(0,"Adam");
 
-	// Agora dividimos o número de ID do personagem em duas partes com um binário
-	// operação shift. Se você não entende o que isso faz, apenas copie.
+	// 使用位元移位運算，將角色 ID 拆分成兩個部分。
+	// 若不了解這段運算，請直接依照範例使用。
 	.@card3 = .@charid & 65535;
 	.@card4 = .@charid >> 16;
 
-	// Se você estiver inscrevendo algo que não seja equipamento, .@card1 deve ser 254.
-	// Flechas também não são equipamentos.
-	.@cartão1 = 254;
+	// 若建立的不是裝備，.@card1 必須設為 254。
+	// 箭矢也不屬於裝備。
+	.@card1 = 254;
 
-	// Para equipamentos nomeados, card2 significa Star Crumbs e elemental
-	// cristais usados ​​para fazer este equipamento. Para todo o resto, é 0.
-	.@cartão2 = 0;
+	// 對具名裝備而言，card2 代表製作該裝備使用的星星碎片及屬性結晶；
+	// 其他物品則設為 0。
+	.@card2 = 0;
 
-	// Agora, vamos dar ao personagem que invocou o script alguma
-	// Maçãs de Adão:
-	getitem2 512,1,1,0,0,.@cartão1,.@cartão2,.@cartão3,.@cartão4;
+	// 將亞當蘋果交給執行腳本的角色：
+	getitem2 512,1,1,0,0,.@card1,.@card2,.@card3,.@card4;
 
-Isso não foi testado com todos os itens possíveis, então não posso prometer nada.
-experimente primeiro antes de confiar nele.
+此方法並未針對所有物品測試，因此無法保證每種物品都能正常運作。
+正式使用前，請先自行測試。
 
-Para criar o equipamento, continue este exemplo assim:
+若要建立裝備，請接續使用以下範例：
 
-	// Já temos card3 e card4 carregados com os valores corretos
-	// valores então vamos apenas configurar card1 e card2 com dados
-	// para um Ice Stiletto.
+	// card3 與 card4 已經存放正確的值，
+	// 接下來只需設定 Ice Stiletto 所需的 card1 與 card2。
 
-	// Se você estiver inscrevendo equipamento, .@card1 deve ser 255.
-	.@cartão1 = 255;
+	// 若建立的是裝備，.@card1 必須設為 255。
+	.@card1 = 255;
 
-	// Esse é o número de migalhas de estrelas em uma arma.
+	// 武器使用的星星碎片數量。
 	.@sc = 2;
 
-	// Esse é o número de propriedades elementais da arma.
+	// 武器的屬性種類。
 	.@ele = 1;
 
-	// E essa é a fórmula maluca que os torna
-	// um único número.
-	.@cartão2 = .@ele+((.@sc*5)<<8);
+	// 將上述資料組合成單一數值。
+	.@card2 = .@ele+((.@sc*5)<<8);
 
-	// Isso nos tornará um Adam's +2 VVS Ice Stiletto:
-	getitem2 1216,1,1,2,0,.@cartão1,.@cartão2,.@cartão3,.@cartão4;
+	// 建立亞當的 +2 VVS 冰屬性短劍：
+	getitem2 1216,1,1,2,0,.@card1,.@card2,.@card3,.@card4;
 
-Experimente com o número de migalhas de estrelas - não tenho certeza de quanto será
-funciona mais e do que depende. Os números de elementos válidos são:
+星星碎片數量的實際效果及限制可能因版本而異，請自行測試。
+有效的屬性編號如下：
 
-1 - Gelo, 2 - Terra, 3 - Fogo, 4 - Vento.
+1 - 冰、2 - 地、3 - 火、4 - 風。
 
-Você pode, aparentemente, até mesmo criar duplicatas do mesmo ovo de estimação com isso
-comando, criando um animal de estimação que é o mesmo, mas existe simultaneamente em dois
-ovos, e podem eclodir de qualquer um deles, embora eu não tenha certeza de que tipo de bagunça isso vai causar.
-isso realmente causa.
+此外，此指令似乎也可能建立相同寵物蛋的複本，
+使同一隻寵物同時存在於兩個蛋中，而且兩個蛋都可能孵化。
+但這種情況可能造成何種問題，目前尚不確定。
 
-'getitem3' é uma versão avançada de 'getitem2' que também usa a Opção Aleatória de Item como valores adicionais.
-<RandomIDArray> : Variável de matriz de ID para opção aleatória de item, veja db/[pre-]re/item_randomopt_db.yml
-<RandomValueArray> : Variável de matriz do valor da opção aleatória do item.
-<RandomParamArray> : Variável de matriz do parâmetro da opção aleatória do item.
+'getitem3' 是 'getitem2' 的進階版本，另外支援物品隨機選項資料：
+<RandomIDArray>：物品隨機選項 ID 陣列變數，請參閱 db/[pre-]re/item_randomopt_db.yml。
+<RandomValueArray>：物品隨機選項數值陣列變數。
+<RandomParamArray>：物品隨機選項參數陣列變數。
 
-'getitem4' é uma versão avançada de 'getitem3' que também usa a nota como valores adicionais.
-As notas válidas são:
-	ENCHANTGRADE_NONE - Sem nota
-	ENCHANTGRADE_D - Grau D
-	ENCHANTGRADE_C - Grau C
-	ENCHANTGRADE_B - Grau B
-	ENCHANTGRADE_A - Grau A
+'getitem4' 是 'getitem3' 的進階版本，另外支援附魔階級。
+有效的附魔階級如下：
+	ENCHANTGRADE_NONE - 無階級
+	ENCHANTGRADE_D - D 級
+	ENCHANTGRADE_C - C 級
+	ENCHANTGRADE_B - B 級
+	ENCHANTGRADE_A - A 級
 
-Exemplo para obter Arma Carmesim com propriedade Fantasma:
-	// +9 Adaga Carmesim [2]
+建立幽靈屬性緋紅武器的範例：
+
+	// +9 緋紅短劍 [2]
 	setarray .@OptID[0],RDMOPT_WEAPON_ATTR_TELEKINESIS;
 	setarray .@OptVal[0],0;
 	setarray .@OptParam[0],0;
