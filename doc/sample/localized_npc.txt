@@ -29,7 +29,7 @@
 //= void mes2(string name)
 //= - 顯示指定名稱的在地化文字
 //= 
-//===== Additional Comments: ================================= 
+//===== 補充說明： =================================
 //= 若要全域使用，只需將這些函式放入 Global_Functions.txt。
 //============================================================ 
 
@@ -61,7 +61,7 @@ function	script	setmes2	{
 
 	//debugmes "setmes2 \""+ .@mes2_var$ +"\", \""+ .@mes2_text$ +"\";";
 
-	// set the localized text
+	// 設定在地化文字
 	setd .@mes2_var$, .@mes2_text$;
 	return;
 }
@@ -85,7 +85,7 @@ function	script	getmes2	{
 
 //////////////////////////////////////////////////////////////
 /// 顯示在地化文字的 mes 函式。
-/// index 必須是唯一字串，且只能由
+/// 索引值必須是唯一字串，且只能由
 /// 合法的變數名稱字元組成。
 /// @param index	訊息識別名稱
 function	script	mes2	{
