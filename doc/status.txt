@@ -1,318 +1,319 @@
-//===== rAthena Documentation ================================
-//= Status Change Database Structure
-//===== By: ==================================================
-//= rAthena Dev Team
-//===== Last Updated: ========================================
+//===== rAthena 文件說明 =====================================
+//= 狀態變更資料庫結構
+//===== 作者：=================================================
+//= rAthena 開發團隊
+//===== 最後更新：=============================================
 //= 20241109
-//===== Description: =========================================
-//= Explanation of the status.yml file and structure.
-//============================================================
+//===== 說明：=================================================
+//= 說明 status.yml 檔案及其結構。
+//=============================================================
 
 ---------------------------------------
 
-Status: Status change name.
+Status：狀態變更名稱。
 
-See src/map/script_constants.hpp for SC_ constants.
-
----------------------------------------
-
-Icon: Status change icon or client effect that will be displayed client-side.
-
-See src/map/script_constants.hpp for EFST_ constants.
+SC_ 常數請參閱 src/map/script_constants.hpp。
 
 ---------------------------------------
 
-DurationLookup: Used for default duration lookup in skill_db.yml. The lookup is used for some item bonuses as default duration.
+Icon：狀態變更圖示，或要在客戶端顯示的效果。
+
+EFST_ 常數請參閱 src/map/script_constants.hpp。
 
 ---------------------------------------
 
-States: Specified states given when the SC is active.
-
-	None               - No special state. (Default)
-	NoMove             - Cannot move.
-	NoMoveCond         - Condition check for SCS_NOMOVE.
-	NoPickItem         - Cannot pick item.
-	NoPickItemCond     - Condition check for SCS_NOPICKITEM.
-	NoDropItem         - Cannot drop item.
-	NoDropItemCond     - Condition check for SCS_NODROPITEM.
-	NoCast             - Cannot cast a skill.
-	NoCastCond         - Condition check for SCS_NOCAST.
-	NoChat             - Cannot chat and open chat room.
-	NoChatCond         - Condition check for SCS_NOCHATCOND.
-	NoEquipItem        - Cannot put on equipment.
-	NoEquipItemCond    - Condition check for SCS_NOEQUIPITEM.
-	NoUnEquipItem      - Cannot put off equipment.
-	NoUnEquipItemCond  - Condition check for SCS_NOUNEQUIPITEM.
-	NoConsumeItem      - Cannot consume item.
-	NoConsumeItemCond  - Condition check for SCS_NOCONSUMEITEM.
-	NoAttack           - Cannot attack.
-	NoAttackCond       - Condition check for SCS_NOATTACK.
-	NoWarp             - Cannot warp.
-	NoWarpCond         - Condition check for SCS_NOWARP.
-	NoDeathPenalty     - Cannot lose experience on death.
-	NoDeathPenaltyCond - Condition check for SCS_NODEATHPENALTY.
-	NoInteract         - Cannot interact with client (sit/stand or talk with NPC).
-	NoInteractCond     - Condition check for SCS_NOINTERACT.
-
-States that have a suffix of "Cond" means the State has hard coded conditions in status.cpp::status_calc_state
+DurationLookup：用於 skill_db.yml 的預設持續時間查找；部分道具加成也會使用此查找結果作為預設持續時間。
 
 ---------------------------------------
 
-CalcFlags: Flag that indicates which status calculation needs to be performed. Even if the value is changed in the status_db.yml the SC must have the respective bonus defined in source.
+States：SC 生效時套用的狀態限制。
 
-	None    - Calculates nothing. (Default)
-	Base    - Base status
-	MaxHp   - Maximum HP
-	MaxSp   - Maximum SP
-	Str     - STR
-	Agi     - AGI
-	Vit     - VIT
-	Int     - INT
-	Dex     - DEX
-	Luk     - LUK
-	Batk    - Base Attack
-	Watk    - Weapon Attack
-	Matk    - Magic Attack
-	Hit     - Hit/accuracy rate
-	Flee    - Flee/dodge rate
-	Def     - Equipment Defense
-	Def2    - Defense
-	Mdef    - Equipment Magic Defense
-	Mdef2   - Magic Defense
-	Speed   - Walk speed
-	Aspd    - Attack speed
-	Dspd    - Damage delay speed
-	Cri     - Critical rate
-	Flee2   - Perfect dodge rate
-	Atk_Ele - Attack Element
-	Def_Ele - Defense Element
-	Mode    - Mode
-	Size    - Size
-	Race    - Race
-	Range   - Range
-	Regen   - Regeneration
-	MaxAp   - Maximum AP
-	Pow     - POW
-	Sta     - STA
-	Wis     - WIS
-	Spl     - SPL
-	Con     - CON
-	Crt     - CRT
-	Patk    - Physical Power
-	Smatk   - Spell Magic Attack
-	Res     - Physical Resistance
-	Mres    - Magic Resistance
-	Hplus   - Heal Plus
-	Crate   - Critical Rate
-	Dye     - Dye
-	All     - Calculates all CalcFlags
+	None               - 無特殊狀態（預設）。
+	NoMove             - 無法移動。
+	NoMoveCond         - 檢查 SCS_NOMOVE 條件。
+	NoPickItem         - 無法拾取道具。
+	NoPickItemCond     - 檢查 SCS_NOPICKITEM 條件。
+	NoDropItem         - 無法丟棄道具。
+	NoDropItemCond     - 檢查 SCS_NODROPITEM 條件。
+	NoCast             - 無法詠唱技能。
+	NoCastCond         - 檢查 SCS_NOCAST 條件。
+	NoChat             - 無法聊天或開啟聊天室。
+	NoChatCond         - 檢查 SCS_NOCHATCOND 條件。
+	NoEquipItem        - 無法穿戴裝備。
+	NoEquipItemCond    - 檢查 SCS_NOEQUIPITEM 條件。
+	NoUnEquipItem      - 無法卸下裝備。
+	NoUnEquipItemCond  - 檢查 SCS_NOUNEQUIPITEM 條件。
+	NoConsumeItem      - 無法使用消耗型道具。
+	NoConsumeItemCond  - 檢查 SCS_NOCONSUMEITEM 條件。
+	NoAttack           - 無法攻擊。
+	NoAttackCond       - 檢查 SCS_NOATTACK 條件。
+	NoWarp             - 無法傳送。
+	NoWarpCond         - 檢查 SCS_NOWARP 條件。
+	NoDeathPenalty     - 死亡時不會損失經驗值。
+	NoDeathPenaltyCond - 檢查 SCS_NODEATHPENALTY 條件。
+	NoInteract         - 無法與客戶端互動（坐下／站立或與 NPC 對話）。
+	NoInteractCond     - 檢查 SCS_NOINTERACT 條件。
+
+States 名稱以 "Cond" 結尾時，代表該狀態具有寫死於 status.cpp::status_calc_state 的條件判斷。
 
 ---------------------------------------
 
-Opt1: Special effect when status is active (Aegis: BODYSTATE_*). This option is not stackable. These effects also apply their special behaviors.
+CalcFlags：指定需要重新計算哪些狀態數值。即使在 status_db.yml 中修改此值，該 SC 仍必須在原始碼中定義對應的 bonus，才會生效。
 
-	None         - No effect (Default)
-	Stone        - Stone curse effect
-	StoneWait    - Stone curse incubation effect
-	Freeze       - Freeze effect
-	Stun         - Stun effect
-	Sleep        - Sleep effect
-	StoneWait    - Effect before Stone is really applied
-	Burning      - Burning effect
-	Imprison     - Imprison effect
-	Crystalize   - Crystalize effect
-
----------------------------------------
-
-Opt2: Special option/client effect when status is active (Aegis: HEALTHSTATE_*).
-
-	None           - No effect (Default)
-	Poison         - Posioned effect
-	Curse          - Cursed effect
-	Silence        - Silenced effect
-	SignumCrucis   - Signum Crucis effect
-	Blind          - Blind effect
-	Angelus        - Angelus effect
-	Bleeding       - Bleeding effect
-	Dpoison        - Heavy Poisoned effect
-	Fear           - Fear effect
-
----------------------------------------
-
-Opt3: Special option/client effect when status is active (Aegis: SHOW_EFST_*)
-
-	Normal            - No effect (Default)
-	Quicken           - Quicken effect
-	OverThrust        - Overthrust effect
-	EnergyCoat        - Energy Coat effect
-	ExplosionSpirits  - Explosion Spirits effect
-	SteelBody         - Steel Body effect
-	BladeStop         - Blade Stop effect
-	AuraBlade         - Aura Blade effect
-	Berserk           - Berserk effect
-	LightBlade        - Light Blade effect
-	Moonlit           - Moonlit effect
-	Marionette        - Marionette effect
-	Assumptio         - Assumptio effect
-	Warm              - Warm effect
-	Kaite             - Kaite effect
-	Bunsin            - Bunshin effect
-	SoulLink          - Soul Link effect
-	Undead            - Undead effect
-	Contract          - Contract effect
+	None    - 不進行任何計算（預設）。
+	Base    - 基本狀態。
+	MaxHp   - 最大 HP。
+	MaxSp   - 最大 SP。
+	Str     - STR。
+	Agi     - AGI。
+	Vit     - VIT。
+	Int     - INT。
+	Dex     - DEX。
+	Luk     - LUK。
+	Batk    - 基本攻擊力。
+	Watk    - 武器攻擊力。
+	Matk    - 魔法攻擊力。
+	Hit     - 命中率。
+	Flee    - 迴避率。
+	Def     - 裝備 DEF。
+	Def2    - DEF。
+	Mdef    - 裝備 MDEF。
+	Mdef2   - MDEF。
+	Speed   - 移動速度。
+	Aspd    - 攻擊速度。
+	Dspd    - 受擊延遲速度。
+	Cri     - 暴擊率。
+	Flee2   - 完全迴避率。
+	Atk_Ele - 攻擊屬性。
+	Def_Ele - 防禦屬性。
+	Mode    - 模式。
+	Size    - 體型。
+	Race    - 種族。
+	Range   - 射程。
+	Regen   - 恢復能力。
+	MaxAp   - 最大 AP。
+	Pow     - POW。
+	Sta     - STA。
+	Wis     - WIS。
+	Spl     - SPL。
+	Con     - CON。
+	Crt     - CRT。
+	Patk    - 物理攻擊力。
+	Smatk   - 魔法攻擊力。
+	Res     - 物理抗性。
+	Mres    - 魔法抗性。
+	Hplus   - 治療加成。
+	Crate   - 暴擊率。
+	Dye     - 染色。
+	All     - 計算所有 CalcFlags。
 
 ---------------------------------------
 
-Options: Special option/client effect state when status is active.
+Opt1：狀態啟用時套用的特殊效果（Aegis：BODYSTATE_*）。
+此選項不可堆疊；這些效果也會套用各自的特殊行為。
 
-	Nothing        - No effect (Default)
-	Sight          - Sight effect
-	Hide           - Hide effect
-	Cloak          - Cloaking effect
-	Falcon         - Falcon effect
-	Riding         - Riding effect
-	Invisible      - Invisible effect
-	Orcish         - Orcish effect, the ugly face!
-	Wedding        - Wedding costume
-	Ruwach         - Ruwach effect
-	ChaseWalk      - Chasewalk effect
-	Flying         - Flying effect (Star Gladiator's Union)
-	Xmas           - Christmas costume
-	Transform      - Transformation
-	Summer         - Summer costume
-	Dragon1        - Dragon
-	Dragon2        - Dragon
-	Dragon3        - Dragon
-	Dragon4        - Dragon
-	Dragon5        - Dragon
-	Wug            - Wug
-	WugRider       - Riding a Wug
-	Madogear       - Madogear
-	Hanbok         - Hanbok costume
-	Oktoberfest    - Oktoberfest costume
+	None         - 無效果（預設）。
+	Stone        - 石化效果。
+	StoneWait    - 石化潛伏效果。
+	Freeze       - 冰凍效果。
+	Stun         - 眩暈效果。
+	Sleep        - 睡眠效果。
+	StoneWait    - 石化正式生效前的效果。
+	Burning      - 燃燒效果。
+	Imprison     - 禁錮效果。
+	Crystalize   - 結晶化效果。
 
 ---------------------------------------
 
-Flags: Various status flags for specific status change events.
+Opt2：狀態啟用時套用的特殊選項／客戶端效果（Aegis：HEALTHSTATE_*）。
 
-	None                  - No special flag. (Default)
-	BlEffect              - Status should have BL_SCEFFECT as relevant effect, must have an EFST (displays on BL_PC, BL_HOM, BL_MER, BL_MOB, BL_ELEM). BL_PC is the default value.
-	DisplayPc             - Displays status effect when player logs in.
-	DislpayNpc            - Displays status effect on a NPC.
-	Debuff                - Status is considered a debuff. Used in combination with 'battle_config.debuff_on_logout'.
-	SetStand              - Sets player to standing state.
-	OverlapIgnoreLevel    - The status will successfully activate for any level if the status is already active.
-	FailedMado            - Cannot be applied if Madogear is active.
-	MadoCancel            - Cancels the status when mounting Madogear.
-	MadoEndCancel         - Cancels the status when unmounting Madogear.
-	MobLoseTarget         - When active on a monster it will lose the target.
-	RestartOnMapWarp      - Restarts the timer of a status when warping to another map.
-	SpreadEffect          - Passes the status onto a target when SC_DEADLYINFECT is active.
-	SendVal1              - Notifies the client of a status change (val1).
-	SendVal2              - Notifies the client of a status change (val2).
-	SendVal3              - Notifies the client of a status change (val3).
-
-	NoClearbuff           - Cannot be removed by 'status_change_clear_buffs()', 'sc_end SC_ALL', 'status_change_clear(3)', etc.
-	NoForcedEnd           - Cannot be removed by sc_end.
-	NoRemoveOnDead        - Cannot be removed when a player dies.
-	NoDispell             - Cannot be removed by SA_DISPELL.
-	NoClearance           - Cannot be removed by AB_CLEARANCE.
-	NoBanishingBuster     - Cannot be removed by RL_BANISHING_BUSTER.
-	NoSave                - Won't be saved when player logs out.
-	NoSaveInfinite        - Infinite duration status won't be saved when player logs out.
-	NoWarning             - Ignores the status_change_start check for statuses that have no defining features associated to them in the status database.
-
-	RemoveOnDamaged       - Removed when receiving damage.
-	RemoveOnRefresh       - Removed by RK_REFRESH.
-	RemoveOnLuxAnima      - Removed by RK_LUXANIMA.
-	RemoveOnMapWarp       - Removed when warping to another map.
-	RemoveOnChangeMap     - Removed when changing map-server.
-	RemoveChemicalProtect - Removed by AM_CP_ARMOR/AM_CP_HELM/AM_CP_SHIELD/AM_CP_WEAPON.
-	RemoveElementalOption - Removed by elemental changing modes/quitting/EL_TIDAL_WEAPON/EL_WATER_SCREEN on the master and elemental.
-	RemoveOnUnequip       - Removed when unequipping any type of equipment.
-	RemoveOnUnequipWeapon - Removed when unequipping a weapon.
-	RemoveOnUnequipArmor  - Removed when unequipping an armor.
-	RemoveOnHermode       - Removed by CG_HERMODE.
-
-	StopAttacking         - Makes the unit stop attacking.
-	StopCasting           - Makes the unit stop casting skills.
-	StopWalking           - Makes the unit stop walking.
-
-	BossResist            - Cannot be applied to Boss Monster (Mob has mode MD_STATUS_IMMUNE).
-	MvpResist             - Cannot be applied to MvP (Mob has mode MD_MVP).
-
-	SendOption            - Sends the STATE_CHANGE packet. For statuses that have Opt1, Opt2, or Opt3 values.
-	SendLook              - Sends the STATE_CHANGE packet. For statuses that have body/look changes through 'Option' flags (only for players).
-	OnTouch               - Triggers OnTouch_ NPC events. For statuses that have an invisible effect.
-	UnitMove              - Triggers when the player has moved location and invokes the skill unit on place.
-	NonPlayer             - Sends the NPC_SHOWEFST_UPDATE packet. Used to send effects to NPC/monsters.
-
-	RequireWeapon         - Status requires a weapon to be equipped.
-	RequireNoWeapon       - Status requires that no weapons be equipped.
-	RequireShield         - Status requires a shield to be equipped.
-
-	SuperNoviceAngel      - Status that is given from Super Novice Angel.
-	TaekwonAngel          - Status that is given from Taekwon Angel.
-
-	RemoveFromHomOnWarp    - Removes the status from the Homunculus when teleporting or warping to another map.
-	RemoveFromHomOnMapWarp - Removes the status from the Homunculus when warping to another map.
+	None           - 無效果（預設）。
+	Poison         - 中毒效果。
+	Curse          - 詛咒效果。
+	Silence        - 沉默效果。
+	SignumCrucis   - 十字驅魔效果。
+	Blind          - 盲目效果。
+	Angelus        - 天使之障壁效果。
+	Bleeding       - 出血效果。
+	Dpoison        - 劇毒效果。
+	Fear           - 恐懼效果。
 
 ---------------------------------------
 
-MinDuration: Minimum duration, in milliseconds, after reduction calculation for status resistance.
+Opt3：狀態啟用時套用的特殊選項／客戶端效果（Aegis：SHOW_EFST_*）。
+
+	Normal            - 無效果（預設）。
+	Quicken           - 加速效果。
+	OverThrust        - 凶砍效果。
+	EnergyCoat        - 能量外套效果。
+	ExplosionSpirits  - 爆氣效果。
+	SteelBody         - 金剛不壞效果。
+	BladeStop         - 劍術格擋效果。
+	AuraBlade         - 靈氣劍效果。
+	Berserk           - 狂暴效果。
+	LightBlade        - 光之刃效果。
+	Moonlit           - 月光效果。
+	Marionette        - 傀儡效果。
+	Assumptio         - 聖母之祈福效果。
+	Warm              - 暖身效果。
+	Kaite             - 凱易特效果。
+	Bunsin            - 分身效果。
+	SoulLink          - 靈魂連結效果。
+	Undead            - 不死屬性效果。
+	Contract          - 契約效果。
 
 ---------------------------------------
 
-MinRate: Minimum success rate, at n/10000, after reduction calculation for status resistance.
+Options：狀態啟用時套用的特殊選項／客戶端外觀狀態。
+
+	Nothing        - 無效果（預設）。
+	Sight          - 火狩效果。
+	Hide           - 隱匿效果。
+	Cloak          - 偽裝效果。
+	Falcon         - 獵鷹效果。
+	Riding         - 騎乘效果。
+	Invisible      - 隱形效果。
+	Orcish         - 獸人外觀（醜陋的臉）。
+	Wedding        - 婚禮服裝。
+	Ruwach         - 光獵效果。
+	ChaseWalk      - 暗影追蹤效果。
+	Flying         - 飛行效果（悟靈士聯合技能）。
+	Xmas           - 聖誕服裝。
+	Transform      - 變身效果。
+	Summer         - 夏日服裝。
+	Dragon1        - 龍。
+	Dragon2        - 龍。
+	Dragon3        - 龍。
+	Dragon4        - 龍。
+	Dragon5        - 龍。
+	Wug            - 狼。
+	WugRider       - 騎乘狼。
+	Madogear       - 魔導機甲。
+	Hanbok         - 韓服。
+	Oktoberfest    - 啤酒節服裝。
 
 ---------------------------------------
 
-Fail: List of status that causes the status to fail to activate.
+Flags：用於特定狀態變更事件的各種旗標。
+
+	None                  - 無特殊旗標（預設）。
+	BlEffect              - 狀態必須使用 BL_SCEFFECT 作為相關效果，且必須指定 EFST；顯示對象包含 BL_PC、BL_HOM、BL_MER、BL_MOB、BL_ELEM。預設值為 BL_PC。
+	DisplayPc             - 玩家登入時顯示狀態效果。
+	DislpayNpc            - 在 NPC 上顯示狀態效果。
+	Debuff                - 將狀態視為 Debuff；搭配 'battle_config.debuff_on_logout' 使用。
+	SetStand              - 將玩家設定為站立狀態。
+	OverlapIgnoreLevel    - 若狀態已啟用，則不論等級為何都能再次成功啟用。
+	FailedMado            - 魔導機甲啟用時無法套用。
+	MadoCancel            - 騎乘魔導機甲時取消此狀態。
+	MadoEndCancel         - 脫離魔導機甲時取消此狀態。
+	MobLoseTarget         - 怪物啟用此狀態時會失去目前目標。
+	RestartOnMapWarp      - 傳送至其他地圖時重新啟動狀態計時器。
+	SpreadEffect          - SC_DEADLYINFECT 啟用時，將狀態傳播給目標。
+	SendVal1              - 通知客戶端狀態變更（val1）。
+	SendVal2              - 通知客戶端狀態變更（val2）。
+	SendVal3              - 通知客戶端狀態變更（val3）。
+
+	NoClearbuff           - 無法透過 'status_change_clear_buffs()'、'sc_end SC_ALL'、'status_change_clear(3)' 等方式移除。
+	NoForcedEnd           - 無法透過 sc_end 移除。
+	NoRemoveOnDead        - 玩家死亡時不會移除。
+	NoDispell             - 無法透過 SA_DISPELL 移除。
+	NoClearance           - 無法透過 AB_CLEARANCE 移除。
+	NoBanishingBuster     - 無法透過 RL_BANISHING_BUSTER 移除。
+	NoSave                - 玩家登出時不會儲存。
+	NoSaveInfinite        - 玩家登出時不會儲存無限持續時間的狀態。
+	NoWarning             - 略過 status_change_start 對資料庫中未定義特徵之狀態的檢查。
+
+	RemoveOnDamaged       - 受到傷害時移除。
+	RemoveOnRefresh       - 由 RK_REFRESH 移除。
+	RemoveOnLuxAnima      - 由 RK_LUXANIMA 移除。
+	RemoveOnMapWarp       - 傳送至其他地圖時移除。
+	RemoveOnChangeMap     - 切換 map-server 時移除。
+	RemoveChemicalProtect - 由 AM_CP_ARMOR／AM_CP_HELM／AM_CP_SHIELD／AM_CP_WEAPON 移除。
+	RemoveElementalOption - 元素精靈變更模式、離開、使用 EL_TIDAL_WEAPON 或 EL_WATER_SCREEN 時，從主人及元素精靈身上移除。
+	RemoveOnUnequip       - 卸下任何類型裝備時移除。
+	RemoveOnUnequipWeapon - 卸下武器時移除。
+	RemoveOnUnequipArmor  - 卸下鎧甲時移除。
+	RemoveOnHermode       - 由 CG_HERMODE 移除。
+
+	StopAttacking         - 使單位停止攻擊。
+	StopCasting           - 使單位停止詠唱技能。
+	StopWalking           - 使單位停止移動。
+
+	BossResist            - 無法套用於 Boss 怪物（怪物具有 MD_STATUS_IMMUNE 模式）。
+	MvpResist             - 無法套用於 MVP（怪物具有 MD_MVP 模式）。
+
+	SendOption            - 傳送 STATE_CHANGE 封包，供具有 Opt1、Opt2 或 Opt3 值的狀態使用。
+	SendLook              - 傳送 STATE_CHANGE 封包，供透過 'Option' 旗標變更身體／外觀的狀態使用（僅限玩家）。
+	OnTouch               - 觸發 OnTouch_ NPC 事件，供具有隱形效果的狀態使用。
+	UnitMove              - 玩家移動位置時觸發，並在該位置呼叫技能單位。
+	NonPlayer             - 傳送 NPC_SHOWEFST_UPDATE 封包，用於 NPC／怪物的效果。
+
+	RequireWeapon         - 狀態要求角色必須裝備武器。
+	RequireNoWeapon       - 狀態要求角色不得裝備任何武器。
+	RequireShield         - 狀態要求角色必須裝備盾牌。
+
+	SuperNoviceAngel      - 由超級初學者天使賦予的狀態。
+	TaekwonAngel          - 由跆拳天使賦予的狀態。
+
+	RemoveFromHomOnWarp    - 突變蜂兵傳送或移動至其他地圖時，移除此狀態。
+	RemoveFromHomOnMapWarp - 突變蜂兵傳送至其他地圖時，移除此狀態。
 
 ---------------------------------------
 
-EndOnStart: List of status that will end if the status activates.
+MinDuration：套用狀態抗性減免計算後，允許的最短持續時間，單位為毫秒。
 
 ---------------------------------------
 
-EndReturn: List of status that will end if the status activates and it won't give its effect.
-           The statuses checked in this list are done at the beginning of status_change_start(). If at least 1 status from this list
-		   is removed then it will return back and not check anything else.
+MinRate：套用狀態抗性減免計算後，允許的最低成功機率，數值單位為 n/10000。
 
 ---------------------------------------
 
-EndOnEnd: List of status that will end when the status becomes inactive.
+Fail：會導致此狀態無法啟用的其他狀態清單。
 
 ---------------------------------------
 
-Script:	Script to execute, when starting the status change. When this is set all battle relevant status will be recalculated, after
-		executing the script. Scripted status changes can only be started on players.
+EndOnStart：此狀態啟用時會結束的其他狀態清單。
 
 ---------------------------------------
 
-Notes:
+EndReturn：此狀態啟用時會結束、且不會套用此狀態效果的其他狀態清單。
+此清單會在 status_change_start() 開始時檢查。
+若清單中至少有一個狀態被移除，函式就會直接返回，不再檢查其他項目。
 
-By default, statuses are 'Buff' (those that aren't explicitely given the 'Debuff' flag) which are removable by 'map_quit' in combination with 'battle_config.debuff_on_logout'.
+---------------------------------------
 
-The NoClearbuff flag prevents some permanent and non-permanent statuses that cannot be removed by 'status_change_clear', 'status_change_clear_buffs', 'map_quit', or other
-clearing means.
-The function 'status_change_clear_buffs' is called by CG_TAROTCARD, RK_REFRESH, RK_LUXANIMA, CG_HERMODE, PA_GOSPEL, and LG_INSPIRATION.
+EndOnEnd：此狀態失效時會結束的其他狀態清單。
 
-CG_TAROTCARD and CG_HERMODE only remove buffs while PA_GOSPEL and LG_INSPIRATION remove buffs and debuffs.
+---------------------------------------
 
-RK_REFRESH and RK_LUXANIMA only remove statuses that have the Rem_On_Rerfresh or RemoveOnLuxAnima flag. Works just like SA_DISPELL, AB_CLEARANCE, RL_BANISHING_BUSTER that has the
-effect to remove buffs or debuffs.
+Script：開始狀態變更時要執行的腳本。設定此欄位後，腳本執行完畢會重新計算所有與戰鬥相關的狀態。
+透過腳本設定的狀態變更只能對玩家啟動。
 
----- Removed comments from source ----
-- Mado is immune to increase agi, wind walk, cart boost, etc (others above) [Ind]
-- Cart Boost cannot be affected by Slow grace. Assumed if player got Slow Grace first, Cart Boost is failed since Cart Boost doesn't cancel Slow Grace effect
-  http://irowiki.org/wiki/Cart_Boost_%28Genetic%29 (view date: 2014-01-26)
-  http://irowiki.org/wiki/Cart_Boost (view date: 2014-01-26)
-- kRO Update 2014-02-12: Cannot be stacked with Platinum Alter and Madness Canceler (and otherwise?) [Cydh]
-- SC_BERSERK, SC_SATURDAYNIGHTFEVER, and SC__BLOODYLUST are all like berserk, do not everlap each other.
-- SC_STONE, SC_FREEZE, SC_DEEPSLEEP, SC_SLEEP, SC_STUN, SC_FREEZING, and SC_CRYSTALIZE cannot override other opt1 status changes. [Skotlex]
-  TODO: SC that has OPT1: SC_STONE, SC_FREEZE, SC_STUN, SC_SLEEP, SC_BURNING, SC_WHITEIMPRISON, SC_CRYSTALIZE
-- Immune to Frozen and Freezing status if under Warmer status. [Jobbie]
-- SC_ONEHAND removes the Aspd potion effect, as reported by Vicious. [Skotlex]
-- SC_ALL_RIDING. Already mounted, just dismount.
-- SC_GN_CARTBOOST andSC_CARTBOOST cancel Decrease Agi, but take no further effect [Skotlex]
+---------------------------------------
+
+備註：
+
+預設情況下，狀態都會被視為 Buff（未明確設定 Debuff 旗標的狀態）。
+搭配 'battle_config.debuff_on_logout' 時，這些狀態可由 'map_quit' 移除。
+
+NoClearbuff 旗標會保護部分永久或非永久狀態，使其無法透過 'status_change_clear'、'status_change_clear_buffs'、'map_quit' 或其他清除方式移除。
+status_change_clear_buffs 函式會由 CG_TAROTCARD、RK_REFRESH、RK_LUXANIMA、CG_HERMODE、PA_GOSPEL 及 LG_INSPIRATION 呼叫。
+
+CG_TAROTCARD 與 CG_HERMODE 只會移除 Buff；PA_GOSPEL 與 LG_INSPIRATION 則會移除 Buff 及 Debuff。
+
+RK_REFRESH 與 RK_LUXANIMA 只會移除具有 Rem_On_Rerfresh 或 RemoveOnLuxAnima 旗標的狀態。
+其作用方式與 SA_DISPELL、AB_CLEARANCE、RL_BANISHING_BUSTER 類似，會移除 Buff 或 Debuff。
+
+---- 原始碼中已移除的註解 ----
+- 魔導機甲對敏捷提升、風之步、手推車加速等效果免疫（以及上方列出的其他效果）。[Ind]
+- 手推車加速不受緩速恩典影響。推測若玩家先受到緩速恩典，手推車加速就會失敗，因為手推車加速不會取消緩速恩典效果。
+  http://irowiki.org/wiki/Cart_Boost_%28Genetic%29（查閱日期：2014-01-26）
+  http://irowiki.org/wiki/Cart_Boost（查閱日期：2014-01-26）
+- kRO 於 2014-02-12 更新：無法與白金祭壇及瘋狂凱歌疊加（以及其他效果？）。[Cydh]
+- SC_BERSERK、SC_SATURDAYNIGHTFEVER 與 SC__BLOODYLUST 的行為都類似狂暴，彼此不會重疊。
+- SC_STONE、SC_FREEZE、SC_DEEPSLEEP、SC_SLEEP、SC_STUN、SC_FREEZING 與 SC_CRYSTALIZE 無法覆蓋其他 Opt1 狀態變更。[Skotlex]
+  TODO：具有 OPT1 的 SC：SC_STONE、SC_FREEZE、SC_STUN、SC_SLEEP、SC_BURNING、SC_WHITEIMPRISON、SC_CRYSTALIZE。
+- 處於暖身狀態時，免疫冰凍與凍結狀態。[Jobbie]
+- 根據 Vicious 的回報，SC_ONEHAND 會移除攻速藥水效果。[Skotlex]
+- SC_ALL_RIDING：若已經在騎乘狀態，則直接解除騎乘。
+- SC_GN_CARTBOOST 與 SC_CARTBOOST 會取消敏捷下降，但不會產生其他效果。[Skotlex]
