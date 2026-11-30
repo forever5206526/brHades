@@ -10014,10 +10014,9 @@ PET_HUNGRY_STUFFED = 91～100
 
 這兩個指令會讓寵物對主人目前正在戰鬥的敵人施放攻擊技能。
 技能 ID 與等級的設定方式，與 'petskillsupport' 相同。
-'petskillattack2' fará com que o pet lance a habilidade com uma quantidade fixa de dano
-infligido e o número especificado de ataques.
+'petskillattack2' 會讓寵物以固定傷害值施放技能，並依指定次數攻擊。
 
-O valor de 'rate' está entre 1 e 100. 100 = 100%
+'rate' 的有效範圍為 1 至 100；100 = 100%。
 
 ---------------------------------------
 
@@ -10026,37 +10025,35 @@ O valor de 'rate' está entre 1 e 100. 100 = 100%
 *petautobonus3 <script de bônus>,<taxa>,<duração>,<id da habilidade>,{<outro script>};
 *petautobonus3 <script de bônus>,<taxa>,<duração>,"<nome da habilidade>",{<outro script>};
 
-Veja 'autobonus' para mais detalhes.
+詳細資訊請參閱 'autobonus'。
 
 ---------------------------------------
 
 ===========================
-|11.- Comandos do Homúnculo.|
+|11. 生命體指令|
 ===========================
 ---------------------------------------
 
-*evolução doméstica;
+*homevolution;
 
-Este comando tentará evoluir o homúnculo do jogador atual.
-Se não funcionar, a emoção /swt será exibida.
+此指令會嘗試進化目前玩家的生命體。
+若進化失敗，會顯示 /swt 表情。
 
-Para evoluir um homúnculo, o jogador que invoca deve ter um homúnculo,
-o homúnculo não deve ser a última evolução e
-o homúnculo deve ter mais de 91000 de intimidade com seu dono.
+若要進化生命體，呼叫指令的玩家必須擁有生命體，
+且該生命體不能已達最終進化階段，並且與主人的親密度必須高於 91000。
 
 ---------------------------------------
 
-*morfembrio;
+*morphembryo;
 
-Este comando tentará colocar o Homúnculo do jogador que o invoca em um
-estado inominável, necessário para mutação em um Homúnculo S. O jogador
-também receberá um Embrião Estranho (ID 6415) em seu inventário se
-bem-sucedido, que é excluído após a mutação.
+此指令會嘗試讓呼叫玩家的生命體進入無法命名的胚胎狀態，
+這是變異為 S 型生命體的必要條件。若成功，玩家的道具欄中也會取得一個奇異胚胎（ID 6415），
+並會在變異完成後刪除。
 
-O comando falhará se o jogador que o invoca não tiver um evoluído
-Homúnculo no nível 99 ou acima. A emoção /swt é mostrada em caso de falha.
+若呼叫玩家沒有已進化且等級達 99 或以上的生命體，指令就會失敗。
+失敗時會顯示 /swt 表情。
 
-Retorna 1 em caso de sucesso e 0 para todas as falhas.
+成功時回傳 1；任何失敗情況都回傳 0。
 
 ---------------------------------------
 
@@ -10074,55 +10071,52 @@ Se o parâmetro opcional <ID> for definido, o Homúnculo do jogador que invoca
 mudará para o ID do Homúnculo especificado. Caso contrário, um Homúnculo S aleatório
 será escolhido. Veja 'db/homunculus_db.txt' para uma lista completa de IDs.
 
-Retorna 1 em caso de sucesso e 0 para todas as falhas.
+成功時回傳 1；任何失敗情況都回傳 0。
 
 ---------------------------------------
 
-*verificarchamadahom()
+*checkhomcall()
 
-Esta função verifica se o Homúnculo do jogador anexado está ativo,
-e retornará os seguintes valores:
--1: O jogador não tem Homúnculo.
-  0: O Homúnculo do jogador está ativo.
-  1: O Homúnculo do jogador é vaporizado.
-  2: O Homúnculo do jogador está em estado de metamorfose.
+此函式會檢查目前附加玩家的生命體狀態，並回傳以下數值：
+-1：玩家沒有生命體。
+  0：玩家的生命體處於啟用狀態。
+  1：玩家的生命體已蒸發。
+  2：玩家的生命體處於變異狀態。
 
 ---------------------------------------
 
 *gethominfo(<tipo>{,<id_char>})
 
-Esta função retornará informações do Homúnculo para o Homúnculo do
-invocando o personagem, independentemente do seu estado de vaporização. Ele retorna zero ou
-"nulo" se o jogador não possuir um Homúnculo.
+此函式會回傳呼叫角色的生命體資訊，不論生命體是否處於蒸發狀態。
+若玩家沒有生命體，則回傳 0 或 "null"。
 
-Os tipos válidos são:
-0 - ID do Homúnculo
-1 - Classe Homúnculo
-2 - Nome do Homúnculo
-3 - Nível de amizade com o homúnculo (pontuação de intimidade). 100000 é lealdade total.
-4 - Nível de fome do homúnculo. 100 é completamente cheio.
-5 - Sinalizador de renomeação de homúnculo. 0 significa que este homúnculo ainda não foi nomeado.
-6 - Nível Homúnculo
-7 - ID do jogo Homunculus
+有效類型如下：
+0 - 生命體 ID。
+1 - 生命體職業。
+2 - 生命體名稱。
+3 - 生命體親密度。100000 代表完全忠誠。
+4 - 生命體飢餓度。100 代表完全飽足。
+5 - 生命體重新命名旗標。0 代表尚未重新命名。
+6 - 生命體等級。
+7 - 生命體遊戲 ID。
 
 ---------------------------------------
 
 *homshuffle;
 
-Isso irá recalcular as estatísticas do homúnculo de acordo com seu nível, do
-caractere de invocação atual.
+依照目前附加角色的生命體等級，重新計算生命體的能力值。
 
 ---------------------------------------
 
 *addhomintimacy <quantidade>{,<char_id>};
 
-Aumenta ou diminui o valor de intimidade de um homúnculo em um determinado <valor>. 100000 é lealdade total.
-Falha silenciosamente quando não há jogadores anexados ou se o jogador não tem homúnculo.
+依指定 <value> 增加或減少生命體的親密度。100000 代表完全忠誠。
+若沒有附加玩家，或玩家沒有生命體，則會直接失敗且不顯示訊息。
 
 ---------------------------------------
 
 ==========================
-|12.- Comandos mercenários.|
+|12. 傭兵指令|
 ==========================
 ---------------------------------------
 
