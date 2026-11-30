@@ -2741,129 +2741,121 @@ SQL 版本則會讀取 'name_english' 欄位。
 
 ---------------------------------------
 
-*getequipweaponlv({<slot de equipamento>{,<char_id>}})
+*getequipweaponlv({<裝備欄位>{,<char_id>}})
 
-Esta função retorna o nível da arma equipada no local especificado
-slot de equipamento no personagem invocador. Para uma lista de slots de equipamento, veja
-'obterequipamento'.
+此函式會回傳觸發腳本角色指定裝備欄位中武器的武器等級。
+有效裝備欄位清單請參閱 'getequipid'。
 
-Normalmente, apenas EQI_HAND_L e EQI_HAND_R fazem sentido, pois apenas armas têm
-um nível de arma.
+通常只有 EQI_HAND_L 與 EQI_HAND_R 有意義，因為只有武器具有武器等級。
 
-Se nenhum item estiver equipado neste slot, ou se ele não tiver um nível de arma
-de acordo com o banco de dados, 0 será retornado.
+若指定欄位沒有裝備物品，或資料庫中的物品沒有設定武器等級，
+則回傳 0。
 
-Exemplos:
+範例：
 
-    interruptor (getequipweaponlv(EQI_HAND_R)) {
-      caso 1: mes "Você está segurando uma arma de nível 1."; break;
-      caso 2: mes "Você está segurando uma arma de nível 2."; break;
-      caso 3: mes "Você está segurando uma arma de nível 3."; break;
-      caso 4: mes "Você está segurando uma arma de nível 4."; break;
-      caso 5: mes "Você está segurando uma arma de nível 5."; break;
-      caso 6: mes "Você está segurando uma arma de nível 6, hm, deve ser um design personalizado..."; break;
-      default: mes "Parece que você não tem uma arma."; break;
-    }
+	switch (getequipweaponlv(EQI_HAND_R)) {
+		case 1: mes "你手持的是 1 級武器。"; break;
+		case 2: mes "你手持的是 2 級武器。"; break;
+		case 3: mes "你手持的是 3 級武器。"; break;
+		case 4: mes "你手持的是 4 級武器。"; break;
+		case 5: mes "你手持的是 5 級武器。"; break;
+		case 6: mes "你手持的是 6 級武器，嗯，應該是自訂設計……"; break;
+		default: mes "看起來你沒有裝備武器。"; break;
+	}
 
-    if (getequipid(EQI_HAND_L) == 0) {
-        mes "Parece que você não tem nada equipado aqui.";
-        close;
-    }
-    interruptor (getequipweaponlv(EQI_HAND_L)) {
-      caso 0: mes "Você não está segurando uma arma, então ela não tem um nível."; break;
-      caso 1: mes "Você está segurando uma arma de nível 1."; break;
-      caso 2: mes "Você está segurando uma arma de nível 2."; break;
-      caso 3: mes "Você está segurando uma arma de nível 3."; break;
-      caso 4: mes "Você está segurando uma arma de nível 4."; break;
-      caso 5: mes "Você está segurando uma arma de nível 5."; break;
-      caso 6: mes "Você está segurando uma arma de nível 6, hm, deve ser um design personalizado..."; break;
-    }
+	if (getequipid(EQI_HAND_L) == 0) {
+		mes "看起來你這個欄位沒有裝備任何物品。";
+		close;
+	}
+	switch (getequipweaponlv(EQI_HAND_L)) {
+		case 0: mes "你沒有手持武器，因此沒有武器等級。"; break;
+		case 1: mes "你手持的是 1 級武器。"; break;
+		case 2: mes "你手持的是 2 級武器。"; break;
+		case 3: mes "你手持的是 3 級武器。"; break;
+		case 4: mes "你手持的是 4 級武器。"; break;
+		case 5: mes "你手持的是 5 級武器。"; break;
+		case 6: mes "你手持的是 6 級武器，嗯，應該是自訂設計……"; break;
+	}
 
 ---------------------------------------
 
-*getequiparmorlv({<slot de equipamento>{,<char_id>}})
+*getequiparmorlv({<裝備欄位>{,<char_id>}})
 
-Esta função retorna o nível de armadura do item equipado no local especificado
-slot de equipamento no personagem invocador. Para uma lista de slots de equipamento, veja
-'obterequipamento'.
+此函式會回傳觸發腳本角色指定裝備欄位中物品的防具等級。
+有效裝備欄位清單請參閱 'getequipid'。
 
-Se nenhum item estiver equipado neste slot, ou se ele não tiver um nível de armadura
-de acordo com o banco de dados, 0 será retornado.
+若指定欄位沒有裝備物品，或資料庫中的物品沒有設定防具等級，
+則回傳 0。
 
-    if (getequipid(EQI_ARMOR) == 0) {
-        mes "Parece que você não tem nada equipado aqui.";
-        close;
-    }
-    switch (getequiparmorlv(EQI_ARMOR)) {
-      caso 1: mes "Você está usando uma armadura de nível 1."; break;
-      caso 2: mes "Você está usando uma armadura de nível 2."; break;
-      caso 3: mes "Você está usando uma armadura de nível 3, hm, deve ser um design personalizado..."; break;
-    }
-
----------------------------------------
-
-*getequippercentrefinery(<slot de equipamento>{,<enriquecido>,<char_id>})
-
-Esta função calcula e retorna o valor percentual de chance de sucesso
-refinar o item encontrado no slot de equipamento especificado do personagem invocador
-por +1. Não existe uma fórmula real, a taxa de sucesso para um determinado nível de arma de
-um certo nível de refinamento é encontrado no arquivo db/(pre-)re/refine_db.yml. Para uma lista de
-slots de equipamento veja 'getequipid'.
-
-Se o parâmetro enriquecido for definido como verdadeiro, há chance de refinar o item com sucesso com
-material enriquecido é devolvido em seu lugar.
-
-Esses valores podem ser exibidos para o jogador ver ou usados ​​para calcular o
-mudança aleatória de um refinamento bem-sucedido ou malsucedido e, em seguida, prosseguir com ele
-(que é para isso que os scripts oficiais de refinaria do NPC o usam)
-
-// Isso encontrará um número aleatório de 0 a 99 e se for igual ou maior
-// do que o valor recuperado por este comando irá para L_Fail
-    if (getequippercentrefinery(EQI_HAND_L)<=rand(100)) vá para L_Fail;
+	if (getequipid(EQI_ARMOR) == 0) {
+		mes "看起來你這個欄位沒有裝備任何物品。";
+		close;
+	}
+	switch (getequiparmorlv(EQI_ARMOR)) {
+		case 1: mes "你穿著 1 級防具。"; break;
+		case 2: mes "你穿著 2 級防具。"; break;
+		case 3: mes "你穿著 3 級防具，嗯，應該是自訂設計……"; break;
+	}
 
 ---------------------------------------
 
-*getequiprefinecost(<slot de equipamento>,<tipo>,<informação>{,<id do caractere>})
+*getequippercentrefinery(<裝備欄位>{,<enriched>,<char_id>})
 
-Esta função retorna o custo de refino para o equipamento em <slot de equipamento> com base em
-argumentos passados ​​<tipo> e <informação>.
+此函式會計算並回傳觸發腳本角色指定裝備欄位中的物品，
+再精煉 +1 的成功機率百分比。
+此機率沒有直接套用的簡單公式；
+不同武器等級及精煉等級所對應的成功率，定義於
+db/(pre-)re/refine_db.yml。
+有效裝備欄位清單請參閱 'getequipid'。
 
-Os tipos de custos válidos são:
+若 enriched 參數設為 true，則會回傳使用濃縮材料精煉成功的機率。
 
-REFINE_COST_NORMAL - Para refino normal
-REFINE_COST_HD - Para refino com minérios HD
-REFINE_COST_ENRICHED - Para refino com minérios enriquecidos
+可以將這些數值顯示給玩家，也可以用來計算精煉成功或失敗的隨機結果，
+再依結果執行後續操作（官方精煉 NPC 腳本便是如此使用）。
 
-Esta função retornará o custo necessário para o refino com base no argumento <information>.
-
-Os tipos de informações válidos são:
-
-REFINAR_ZENY_CUSTO - Zeny
-REFINE_MATERIAL_ID - ID do item de material
-
-Esta função retornará -1 em caso de falha. A função falha se o tipo de custo
-é inválido ou se não há item no slot de equipamento.
+// 產生 0 至 99 的隨機數；若數值大於或等於此函式回傳值，便跳至 L_Fail。
+	if (getequippercentrefinery(EQI_HAND_L)<=rand(100)) goto L_Fail;
 
 ---------------------------------------
 
-*getareadropitem("<nome do mapa>",<x1>,<y1>,<x2>,<y2>,<item>)
+*getequiprefinecost(<裝備欄位>,<類型>,<資訊>{,<char_id>})
 
-Esta função contará todos os itens com o número de ID especificado no
-aterrar no mapa especificado dentro do quadrado x1/y1-x2/y2 nele e retornar isso
-número.
+此函式會依照傳入的 <類型> 與 <資訊>，
+回傳指定裝備欄位物品的精煉成本。
 
-Esta é a única função em que um parâmetro pode ser uma string ou uma
-número! Se for um número, significa que apenas os itens com esse número de ID de item
-será contado. Se for uma string, presume-se que significa o 'nome em inglês'
-campo do banco de dados de itens.
+有效成本類型：
+
+REFINE_COST_NORMAL：一般精煉。
+REFINE_COST_HD：使用 HD 礦石精煉。
+REFINE_COST_ENRICHED：使用濃縮礦石精煉。
+
+此函式會依照 <資訊> 參數回傳所需成本。
+
+有效資訊類型：
+
+REFINE_ZENY_COST：Zeny 數量。
+REFINE_MATERIAL_ID：材料物品 ID。
+
+若發生錯誤，函式會回傳 -1。
+成本類型無效，或指定裝備欄位沒有物品時，函式會失敗。
 
 ---------------------------------------
 
-*getequipcardcnt(<slot de equipamento>)
+*getareadropitem("<地圖名稱>",<x1>,<y1>,<x2>,<y2>,<物品>)
 
-Esta função retornará o número de cartas que foram compostas em um
-item equipado específico para o personagem invocador. Veja 'getequipid' para uma lista
-de possíveis slots de equipamento.
+此函式會計算指定地圖上，座標範圍 x1/y1 至 x2/y2 內，
+地面上指定物品的總數量，並回傳計算結果。
+
+這是少數允許參數使用字串或數字的函式之一。
+若參數為數字，便只會計算物品 ID 符合該數字的物品；
+若參數為字串，則會將其視為物品資料庫中的 '英文名稱' 欄位。
+
+---------------------------------------
+
+*getequipcardcnt(<裝備欄位>)
+
+此函式會回傳觸發腳本角色指定裝備物品上已插入的卡片數量。
+可用裝備欄位清單請參閱 'getequipid'。
 
 ---------------------------------------
 
