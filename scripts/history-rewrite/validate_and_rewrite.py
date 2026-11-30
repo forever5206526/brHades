@@ -70,7 +70,7 @@ env = os.environ.copy()
 env["HISTORY_MESSAGE_MAP"] = str(MAP_PATH)
 subprocess.run(
     ["git", "filter-branch", "--force", "--msg-filter",
-     "python3 scripts/history-rewrite/rewrite_message.py", "--", "history-source"],
+     f"python3 {ROOT / 'scripts/history-rewrite/rewrite_message.py'}", "--", "history-source"],
     cwd=ROOT, env=env, check=True
 )
 
