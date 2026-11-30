@@ -1,15 +1,14 @@
-
-//===== Documentação do rAthena =======================================
-//= Referência dos Modos de Monstros do rAthena
-//===== Por: ==========================================================
-//= Equipe de Desenvolvimento do rAthena
-//===== Última atualização: ============================================
+//===== rAthena 文件說明 =====================================
+//= rAthena 怪物模式參考
+//===== 作者：=================================================
+//= rAthena 開發團隊
+//===== 最後更新：=============================================
 //= 20160402
-//===== Descrição: =====================================================
-//= Uma descrição de referência do campo 'mode' da tabela mob_db do rAthena.
-//=======================================================================
+//===== 說明：=================================================
+//= 說明 rAthena mob_db 中的 mode 欄位。
+//=============================================================
 
-Bit Legend
+模式位元對照
 -------------------------------------------------------------------------------
 
 MD_CANMOVE            | 0x0000001 |         1
@@ -43,324 +42,184 @@ MD_DETECTOR           | 0x2000000 |  33554432
 MD_STATUSIMMUNE       | 0x4000000 |  67108864
 MD_SKILLIMMUNE        | 0x8000000 | 134217728
 
-Explicação
-Can Move: Permite que o monstro se mova/persegue personagens.
+模式說明
+-------------------------------------------------------------------------------
 
-Looter: O monstro recolherá itens próximos no chão quando estiver em estado de repouso.
+可移動（Can Move）：
+允許怪物移動及追逐角色。
 
-Aggressive: monstro agressivo normal, procurará um jogador próximo para atacar.
+拾取道具（Looter）：
+怪物處於待機狀態時，會拾取附近地面上的道具。
 
-Assist: Quando um monstro próximo da mesma classe ataca, os tipos de assistência se juntarão a eles.
+主動攻擊（Aggressive）：
+一般主動攻擊型怪物，會尋找附近玩家並發動攻擊。
 
-Cast Sensor Idle: Irá atrás de personagens que começarem a conjurar neles se estiverem parados
-ou caminhando (sem alvo).
+協助攻擊（Assist）：
+附近同類型怪物開始攻擊時，具有協助模式的怪物也會加入攻擊。
 
-No Random Walk: O monstro não andará aleatoriamente enquanto estiver
-em estado de repouso.
+待機施法感應（Cast Sensor Idle）：
+怪物處於待機或行走狀態（沒有目標）時，若有角色對其開始詠唱，怪物就會追擊該角色。
 
-No Cast Skill: O monstro não poderá lançar habilidades.
+禁止隨機行走（No Random Walk）：
+怪物處於待機狀態時，不會隨機四處行走。
 
-Can Attack: Permite que o monstro ataque/retalie quando estiver dentro do alcance de ataque.
-Observe que isso só permite o uso de ataques normais, as habilidades
-sempre são permitidas.
+禁止施放技能（No Cast Skill）：
+怪物無法施放技能。
 
-Cast Sensor Chase: Irá atrás de personagens que começarem a conjurar neles se estiverem parados
-ou perseguindo outros jogadores (mudam de alvo de perseguição)
+允許攻擊（Can Attack）：
+允許怪物在玩家進入攻擊範圍時發動攻擊或反擊。
+請注意，此旗標只允許怪物使用普通攻擊；技能仍可正常使用。
 
-Change Chase: Permite que os monstros perseguidores mudem de alvo se outro jogador
-estiver dentro do alcance de ataque (útil para atacantes à distância, por exemplo)
+追逐施法感應（Cast Sensor Chase）：
+怪物處於待機或追逐其他玩家時，若有角色對其開始詠唱，怪物就會追擊該角色，並可能切換追逐目標。
 
-Angry: Esses monstros são "hiperativos". Além de "perseguir"/"atacar", eles têm
-os estados "seguir"/"irritado". Uma vez atingidos, eles param de usar esses estados e usam
-os estados normais. Os novos estados são usados para determinar um conjunto de habilidades
-diferente para os estados "antes de serem atacados" e "depois de serem atacados". Além disso, quando
-"seguindo", eles mudam automaticamente para o personagem mais próximo.
+變更追逐目標（Change Chase）：
+追逐中的怪物若發現另一名玩家進入攻擊範圍，就可以切換追逐目標。
+例如，這對遠距離攻擊型怪物特別有用。
 
-Change Target Melee: Permite que um monstro mude de alvo quando atingido por um ataque normal
-enquanto estiver atacando outra pessoa.
+憤怒模式（Angry）：
+這類怪物具有「高度活躍」行為。除了「追逐」與「攻擊」外，還有「跟隨」與「憤怒」狀態。
+受到攻擊後，怪物會停止使用這些特殊狀態，改用一般狀態。
+特殊狀態可讓怪物在「尚未受攻擊」與「已受攻擊」時使用不同的技能組。
+此外，處於「跟隨」狀態時，怪物會自動改為跟隨距離最近的角色。
 
-Change Target Chase: Permite que um monstro mude de alvo quando atingido por qualquer ataque
-enquanto estiver perseguindo outro personagem.
+近戰受擊變更目標（Change Target Melee）：
+怪物正在攻擊其他目標時，若受到普通攻擊，允許怪物切換攻擊目標。
 
-Target Weak: Permite que monstros agressivos sejam agressivos apenas contra
-personagens que estão cinco níveis abaixo de seu próprio nível.
-Por exemplo, um monstro de nível 104 não brigará com um nível 99.
+追逐受擊變更目標（Change Target Chase）：
+怪物正在追逐其他角色時，若受到任何攻擊，允許怪物切換追逐目標。
 
-Random Target: Escolhe um novo alvo aleatório dentro do alcance a cada ataque/habilidade.
+鎖定弱者（Target Weak）：
+主動攻擊型怪物只會主動攻擊等級比自己低 5 級以上的角色。
+例如，104 級怪物不會主動攻擊 99 級角色。
 
-Ignore Melee: O monstro receberá 1 ponto de dano de ataques físicos.
+隨機目標（Random Target）：
+每次發動攻擊或技能時，都會從攻擊範圍內隨機選擇新的目標。
 
-Ignore Magic: O monstro receberá 1 ponto de dano de ataques mágicos.
+忽略近戰傷害（Ignore Melee）：
+怪物受到物理攻擊時只會承受 1 點 HP 傷害。
 
-Ignore Range: O monstro receberá 1 ponto de dano de ataques à distância.
+忽略魔法傷害（Ignore Magic）：
+怪物受到魔法攻擊時只會承受 1 點 HP 傷害。
 
-MVP: Marcado como MVP, tornando os monstros resistentes à Coma. Também exibe o
-símbolo MVP e concede aos jogadores EXP de MVP ou itens de MVP.
+忽略遠距離傷害（Ignore Range）：
+怪物受到遠距離攻擊時只會承受 1 點 HP 傷害。
 
-Ignore Misc: O monstro receberá 1 ponto de dano de ataques "nenhum".
+MVP：
+將怪物標記為 MVP，使其對 Coma（昏迷／即死類效果）具有抗性。
+同時顯示 MVP 標誌，並向玩家提供 MVP 經驗值或 MVP 道具獎勵。
 
-Knockback Immune: O monstro não poderá ser empurrado para trás.
+忽略其他類型傷害（Ignore Misc）：
+怪物受到「none」攻擊類型的傷害時，只會承受 1 點 HP 傷害。
 
-Teleport Block: Ainda não implementado.
+擊退免疫（Knockback Immune）：
+怪物不會被擊退。
 
-Fixed Item Drop: Os drops do monstro não são afetados por modificadores de drop de itens.
+禁止傳送（Teleport Block）：
+尚未實作。
 
-Detector: Permite que o monstro detecte e ataque personagens que estão se escondendo/furtivos.
+固定道具掉落（Fixed Item Drop）：
+怪物掉落不受道具掉落率修正影響。
 
-Status Immune: Imune a ser afetado por estados.
+偵測（Detector）：
+允許怪物偵測並攻擊處於隱匿／偽裝狀態的角色。
 
-Skill Immune: Imune a ser afetado por habilidades.
+狀態免疫（Status Immune）：
+免疫所有狀態效果。
 
-Tipos de Monstros Aegis
-O que a Aegis tem são tipos de monstros, onde cada tipo representa um comportamento de IA que
-é imitado por um grupo de bits de modo do rAthena. Esta é a tabela para converter de um
-para outro:
+技能免疫（Skill Immune）：
+免疫所有技能效果。
 
-Aegis/rA (descrição)
-01: 0x0081 (passivo)
-02: 0x0083 (passivo, saqueador)
-03: 0x1089 (passivo, assistente e muda-alvo corpo a corpo)
-04: 0x3885 (irritado, muda-alvo corpo a corpo/perseguir)
-05: 0x2085 (agressivo, muda-alvo perseguir)
-06: 0x0000 (passivo, imóvel, não pode atacar) [plantas]
-07: 0x108B (passivo, saqueador, assistente, muda-alvo corpo a corpo)
-08: 0x7085 (agressivo, muda-alvo corpo a corpo/perseguir, alvejar inimigos fracos)
-09: 0x3095 (agressivo, muda-alvo corpo a corpo/perseguir, sensor de lançamento ocioso) [Guardian]
-10: 0x0084 (agressivo, imóvel)
-11: 0x0084 (agressivo, imóvel) [Guardian]
-12: 0x2085 (agressivo, muda-alvo perseguir) [Guardian]
-13: 0x308D (agressivo, muda-alvo corpo a corpo/perseguir, assistente)
-17: 0x0091 (passivo, sensor de lançamento ocioso)
-19: 0x3095 (agressivo, muda-alvo corpo a corpo/perseguir, sensor de lançamento ocioso)
-20: 0x3295 (agressivo, muda-alvo corpo a corpo/perseguir, sensor de lançamento ocioso/perseguir)
-21: 0x3695 (agressivo, muda-alvo corpo a corpo/perseguir, sensor de lançamento ocioso/perseguir, muda-alvo de perseguição)
-24: 0x00A1 (passivo, não anda aleatoriamente) [Slave]
-25: 0x0001 (passivo, não pode atacar) [Pet]
-26: 0xB695 (agressivo, muda-alvo corpo a corpo/perseguir, sensor de lançamento ocioso/perseguir, muda-alvo de perseguição, alvo aleatório)
-27: 0x8084 (agressivo, imóvel, alvo aleatório)
+Aegis 怪物類型
+-------------------------------------------------------------------------------
 
-Tipos de Classe Aegis
-Aegis tem diferentes tipos de classe que não podem ser combinados, mas podem ser refletidos por
-uma combinação de bits de modo do rAthena.
-Adicione o modo listado aqui ao modo acima.
+Aegis 使用怪物類型表示 AI 行為；每種類型都可由一組 rAthena mode 位元組合模擬。
+下表提供兩種系統之間的對照：
+
+Aegis/rA（說明）
+01: 0x0081（被動）
+02: 0x0083（被動、拾取道具）
+03: 0x1089（被動、協助攻擊、近戰受擊變更目標）
+04: 0x3885（憤怒、近戰／追逐受擊變更目標）
+05: 0x2085（主動攻擊、追逐變更目標）
+06: 0x0000（被動、無法移動、無法攻擊）[植物]
+07: 0x108B（被動、拾取道具、協助攻擊、近戰受擊變更目標）
+08: 0x7085（主動攻擊、近戰／追逐變更目標、鎖定弱者）
+09: 0x3095（主動攻擊、近戰／追逐變更目標、待機施法感應）[Guardian]
+10: 0x0084（主動攻擊、無法移動）
+11: 0x0084（主動攻擊、無法移動）[Guardian]
+12: 0x2085（主動攻擊、追逐變更目標）[Guardian]
+13: 0x308D（主動攻擊、近戰／追逐變更目標、協助攻擊）
+17: 0x0091（被動、待機施法感應）
+19: 0x3095（主動攻擊、近戰／追逐變更目標、待機施法感應）
+20: 0x3295（主動攻擊、近戰／追逐變更目標、待機／追逐施法感應）
+21: 0x3695（主動攻擊、近戰／追逐變更目標、待機／追逐施法感應、追逐目標切換）
+24: 0x00A1（被動、不會隨機行走）[Slave]
+25: 0x0001（被動、無法攻擊）[Pet]
+26: 0xB695（主動攻擊、近戰／追逐變更目標、待機／追逐施法感應、追逐目標切換、隨機目標）
+27: 0x8084（主動攻擊、無法移動、隨機目標）
+
+Aegis 職業類型
+-------------------------------------------------------------------------------
+
+Aegis 具有無法彼此組合的職業類型，但可以透過 rAthena mode 位元組合表示。
+請將下列模式加入上方的 mode 位元組合。
 
 Aegis/rA
-00: 0x0000000 (monstro normal)
-01: 0x6200000 (classe de chefe, imune a mudanças de status, imune a knockback, detector)
-02: 0x4000000 (classe de guardião, imune a mudanças de status)
-04: 0xC000000 (classe de campo de batalha, imune a mudanças de status, ignora completamente todas as habilidades)
-05: 0x1000000 (classe de evento, ignora todos os ajustes de taxa de drop)
+00: 0x0000000（一般怪物）
+01: 0x6200000（Boss 類型、狀態免疫、擊退免疫、偵測）
+02: 0x4000000（Guardian 類型、狀態免疫）
+04: 0xC000000（戰場類型、狀態免疫、完全忽略所有技能）
+05: 0x1000000（活動類型、忽略所有掉落率調整）
 
-Observe que o bit de detector para monstros insetos/demônios precisa ser adicionado
-independentemente.
-Tipos de Atributos Aegis
-Os tipos de atributos Aegis são uma máscara de bits assim como os bits de modo.
-Adicione os atributos listados aqui à máscara de bits de atributo.
+注意：昆蟲／惡魔種族怪物的 Detector 位元必須另外加入。
+
+Aegis 模式屬性類型
+-------------------------------------------------------------------------------
+
+Aegis 屬性類型與 rAthena mode 位元相同，都是位元遮罩，可直接轉換。
+植物模式是多種模式位元的組合。
+請將下列模式加入上方的結果位元組合。
 
 Aegis/rA
-01: 0x0001 (vento)
-02: 0x0002 (terra)
-04: 0x0004 (fogo)
-08: 0x0008 (água)
-16: 0x0010 (sagrado)
-32: 0x0020 (sombrio)
-64: 0x0040 (veneno)
-128: 0x0080 (fantasma)
-256: 0x0100 (não morto)
-512: 0x0200 (inseto)
-1024: 0x0400 (peixe)
-2048: 0x0800 (anjo)
-4096: 0x1000 (demônio)
-8192: 0x2000 (planta)
-16384: 0x4000 (inseto)
-32768: 0x8000 (umbral)
-65536: 0x10000 (humanoide)
-131072: 0x20000 (dragão)
-262144: 0x40000 (animal)
-524288: 0x80000 (forma de morto-vivo)
-1048576: 0x100000 (anfíbio)
-2097152: 0x200000 (forma do anjo)
-4194304: 0x400000 (forma do demônio)
-8388608: 0x800000 (forma de planta)
+01: 0x010000（受到近戰攻擊時只承受 1 點傷害）
+02: 0x020000（受到魔法攻擊時只承受 1 點傷害）
+04: 0x040000（受到遠距離攻擊時只承受 1 點傷害）
+08: 0x080000（MVP、提供 MVP 獎勵、免疫即死／Coma 效果）
+16: 0x100000（受到其他類型攻擊時只承受 1 點傷害）
+32: 0x200000（免疫擊退）
+64: 0x400000（禁止傳送）
 
-Os monstros podem ter vários atributos.
-
-Por exemplo, para monstros com atributos Vento e Água, adicione 0x0001 (vento) e
-0x0008 (água) à máscara de atributos.
-
-//===== rAthena Documentation ================================
-//= rAthena Monster Modes Reference
-//===== By: ==================================================
-//= rAthena Dev Team
-//===== Last Updated: ========================================
-//= 20160402
-//===== Description: =========================================
-//= A reference description of rAthena's mob_db 'mode' field.
-//============================================================
-
-Bit Legend
+Aegis 怪物元素／種族屬性對照（舊版參考）
 -------------------------------------------------------------------------------
 
-MD_CANMOVE            | 0x0000001 |         1
-MD_LOOTER             | 0x0000002 |         2
-MD_AGGRESSIVE         | 0x0000004 |         4
-MD_ASSIST             | 0x0000008 |         8
-MD_CASTSENSORIDLE     | 0x0000010 |        16
-MD_NORANDOMWALK       | 0x0000020 |        32
-MD_NOCAST             | 0x0000040 |        64
-MD_CANATTACK          | 0x0000080 |       128
-FREE                  | 0x0000100 |       256
-MD_CASTSENSORCHASE    | 0x0000200 |       512
-MD_CHANGECHASE        | 0x0000400 |      1024
-MD_ANGRY              | 0x0000800 |      2048
-MD_CHANGETARGETMELEE  | 0x0001000 |      4096
-MD_CHANGETARGETCHASE  | 0x0002000 |      8192
-MD_TARGETWEAK         | 0x0004000 |     16384
-MD_RANDOMTARGET       | 0x0008000 |     32768
----------------------------------------------
-MD_IGNOREMELEE        | 0x0010000 |     65536
-MD_IGNOREMAGIC        | 0x0020000 |    131072
-MD_IGNORERANGED       | 0x0040000 |    262144
-MD_MVP                | 0x0080000 |    524288
-MD_IGNOREMISC         | 0x0100000 |   1048576
-MD_KNOCKBACKIMMUNE    | 0x0200000 |   2097152
-MD_TELEPORTBLOCK      | 0x0400000 |   4194304
-FREE                  | 0x0800000 |   8388608
----------------------------------------------
-MD_FIXEDITEMDROP      | 0x1000000 |  16777216
-MD_DETECTOR           | 0x2000000 |  33554432
-MD_STATUSIMMUNE       | 0x4000000 |  67108864
-MD_SKILLIMMUNE        | 0x8000000 | 134217728
-
-Explanation for modes
--------------------------------------------------------------------------------
-
-Can Move: Enables the mob to move/chase characters.
-
-Looter: The mob will loot up nearby items on the ground when it's on idle state.
-
-Aggressive: normal aggressive mob, will look for a close-by player to attack.
-
-Assist: When a nearby mob of the same class attacks, assist types will join them.
-
-Cast Sensor Idle: Will go after characters who start casting on them if idle
-	or walking (without a target).
-
-No Random Walk: The mob will not randomly walk around while in the
-	idle state.
-
-No Cast Skill: The mob will be unable to cast skills.
-
-Can Attack: Enables the mob to attack/retaliate when you are within attack
-	range. Note that this only enables them to use normal attacks, skills are
-	always allowed.
-
-Cast Sensor Chase: Will go after characters who start casting on them if idle
-	or chasing other players (they switch chase targets)
-
-Change Chase: Allows chasing mobs to switch targets if another player happens
-	to be within attack range (handy on ranged attackers, for example)
-
-Angry: These mobs are "hyper-active". Apart from "chase"/"attack", they have
-	the states "follow"/"angry". Once hit, they stop using these states and use
-	the normal ones. The new states are used to determine a different skill-set
-	for their "before attacked" and "after attacked" states. Also, when
-	"following", they automatically switch to whoever character is closest.
-
-Change Target Melee: Enables a mob to switch targets when hit by a normal attack
-	while attacking someone else.
-
-Change Target Chase: Enables a mob to switch targets when hit by any attack
-	while chasing another character.
-
-Target Weak: Allows aggressive monsters to only be aggressive against 
-	characters that are five levels below it's own level.
-	For example, a monster of level 104 will not pick fights with a level 99.
-
-Random Target: Picks a new random target in range on each attack / skill.
-
-Ignore Melee: The mob will take 1 HP damage from physical attacks.
-
-Ignore Magic: The mob will take 1 HP damage from magic attacks.
-
-Ignore Range: The mob will take 1 HP damage from ranged attacks.
-
-MVP: Flagged as MVP which makes mobs resistant to Coma. Also displays the
-	MVP sign and gives players MVP EXP or MVP items.
-
-Ignore Misc: The mob will take 1 HP damage from "none" attack type.
-
-Knockback Immune: The mob will be unable to be knocked back.
-
-Teleport Block: Not implemented yet.
-
-Fixed Item Drop: The mob's drops are not affected by item drop modifiers.
-
-Detector: Enables mob to detect and attack characters who are in hiding/cloak.
-
-Status Immune: Immune to being affected by statuses.
-
-Skill Immune: Immune to being affected by skills.
-
-Aegis Mob Types
--------------------------------------------------------------------------------
-
-What Aegis has are mob-types, where each type represents an AI behavior that
-is mimicked by a group of rA mode bits. This is the table to convert from one
-to another:
-
-Aegis/rA (description)
-01: 0x0081 (passive)
-02: 0x0083 (passive, looter)
-03: 0x1089 (passive, assist and change-target melee)
-04: 0x3885 (angry, change-target melee/chase)
-05: 0x2085 (aggressive, change-target chase)
-06: 0x0000 (passive, immobile, can't attack) [plants]
-07: 0x108B (passive, looter, assist, change-target melee)
-08: 0x7085 (aggressive, change-target melee/chase, target weak enemies)
-09: 0x3095 (aggressive, change-target melee/chase, cast sensor idle) [Guardian]
-10: 0x0084 (aggressive, immobile)
-11: 0x0084 (aggressive, immobile) [Guardian]
-12: 0x2085 (aggressive, change-target chase) [Guardian]
-13: 0x308D (aggressive, change-target melee/chase, assist)
-17: 0x0091 (passive, cast sensor idle)
-19: 0x3095 (aggressive, change-target melee/chase, cast sensor idle)
-20: 0x3295 (aggressive, change-target melee/chase, cast sensor idle/chase)
-21: 0x3695 (aggressive, change-target melee/chase, cast sensor idle/chase, chase-change target)
-24: 0x00A1 (passive, does not walk randomly) [Slave]
-25: 0x0001 (passive, can't attack) [Pet]
-26: 0xB695 (aggressive, change-target melee/chase, cast sensor idle/chase, chase-change target, random target)
-27: 0x8084 (aggressive, immobile, random target)
-
-Aegis Class Types
--------------------------------------------------------------------------------
-
-Aegis has different class types that can't be combined but can be reflected by
-a combination of rA mode bits.
-Add the mode listed here to the mode above.
+以下為原文件附帶的怪物元素及種族屬性位元對照，保留作為舊版資料參考。
 
 Aegis/rA
-00: 0x0000000 (normal monster)
-01: 0x6200000 (boss class, immune to status changes, immune to knockback, detector)
-02: 0x4000000 (guardian class, immune to status changes)
-04: 0xC000000 (battlefield class, immune to status changes, completely ignores all skills)
-05: 0x1000000 (event class, ignores all drop rate adjustments)
+01: 0x0001（風）
+02: 0x0002（地）
+04: 0x0004（火）
+08: 0x0008（水）
+16: 0x0010（聖）
+32: 0x0020（暗）
+64: 0x0040（毒）
+128: 0x0080（念）
+256: 0x0100（不死）
+512: 0x0200（昆蟲）
+1024: 0x0400（魚）
+2048: 0x0800（天使）
+4096: 0x1000（惡魔）
+8192: 0x2000（植物）
+16384: 0x4000（昆蟲）
+32768: 0x8000（陰影）
+65536: 0x10000（人形）
+131072: 0x20000（龍）
+262144: 0x40000（動物）
+524288: 0x80000（不死形態）
+1048576: 0x100000（兩棲類）
+2097152: 0x200000（天使形態）
+4194304: 0x400000（惡魔形態）
+8388608: 0x800000（植物形態）
 
-- Note that the detector bit for Insect/Demon monsters need to be added
-  independently.
-
-Aegis Attr Types
--------------------------------------------------------------------------------
-
-The Aegis attr types are a bitmask just like the rA mode bits and can be 
-directly converted. Plant mode is a combination of various of these modes.
-Add the mode listed here to the resulting mode above.
-
-Aegis/rA
-01: 0x010000 (takes 1 damage from melee attacks)
-02: 0x020000 (takes 1 damage from magic attacks)
-04: 0x040000 (takes 1 damage from ranged attacks)
-08: 0x080000 (MVP, gives MVP rewards, immune to instant death/coma effects)
-16: 0x100000 (takes 1 damage from misc attacks)
-32: 0x200000 (cannot be knocked back)
-64: 0x400000 (teleport block)
+怪物可以同時具有多種屬性。
+例如，若要設定風與水屬性的怪物，請在屬性遮罩中加入 0x0001（風）及 0x0008（水）。
