@@ -1,39 +1,39 @@
 ###########################################################################
-# Elemental Summons Database
+# 元素精靈召喚資料庫
 ###########################################################################
 #
-# Elemental Summons Settings
+# 元素精靈召喚設定
 #
 ###########################################################################
-# - Id                      Elemental ID.
-#   AegisName               Server name to reference the elemental in scripts and lookups, should use no spaces.
-#   Name                    Name in English.
-#   Level                   Level.
-#   Hp                      Additional HP. Base HP depends on caster HP. (Default: 0)
-#   Sp                      Additional SP. Base SP depends on caster SP. (Default: 1)
-#   Attack                  Additional minimum attack. Base attack depends on caster attack. (Default: 0)
-#   Attack2                 Additional maximum attack. Base attack depends on caster attack. (Default: 0)
-#   Defense                 Physical defense of the elemental, reduces melee and ranged physical attack/skill damage. Base defense depends on the caster defense. (Default: 0)
-#   MagicDefense            Magic defense of the elemental, reduces magical skill damage. Base magic defense depends on the caster magic defense. (Default: 0)
-#   Str                     Strength which affects attack. (Default: 0)
-#   Agi                     Agility which affects flee. (Default: 0)
-#   Vit                     Vitality which affects defense. (Default: 0)
-#   Int                     Intelligence which affects magic attack. (Default: 0)
-#   Dex                     Dexterity which affects hit rate. (Default: 0)
-#   Luk                     Luck which affects perfect dodge/lucky flee/perfect flee/lucky dodge rate. (Default: 0)
-#   AttackRange             Attack range. (Default: 1)
-#   SkillRange              Skill cast range. (Default: 5)
-#   ChaseRange              Chase range. (Default: 12)
-#   Size                    Size.
-#   Race                    Race. (Default: Formless)
-#   Element                 Element.
-#   ElementLevel            Level of element.
-#   WalkSpeed               Walk speed. (Default: 200)
-#   AttackDelay             Attack speed. (Default: 504)
-#   AttackMotion            Attack animation speed. Base AttackMotion depends on the caster AttackMotion. (Default: 1020)
-#   DamageMotion            Damage animation speed. (Default: 360)
-#   Mode:                   List of elemental skills by mode. (Optional)
-#     <mode>:               Mode name to define the skill available. Available modes are Passive, Assist, and Aggressive.
-#       Skill               Skill name.
-#       Level               Skill level. (Default: 1)
+# - Id                      元素精靈 ID。
+#   AegisName               腳本及查詢中使用的元素精靈伺服器端名稱，不應包含空格。
+#   Name                    英文名稱。
+#   Level                   等級。
+#   Hp                      額外 HP。基礎 HP 取決於施法者的 HP。（預設值：0）
+#   Sp                      額外 SP。基礎 SP 取決於施法者的 SP。（預設值：1）
+#   Attack                  額外最低攻擊力。基礎攻擊力取決於施法者的攻擊力。（預設值：0）
+#   Attack2                 額外最高攻擊力。基礎攻擊力取決於施法者的攻擊力。（預設值：0）
+#   Defense                 元素精靈的物理防禦力，可降低近距離及遠距離物理攻擊／技能傷害。基礎防禦力取決於施法者的防禦力。（預設值：0）
+#   MagicDefense            元素精靈的魔法防禦力，可降低魔法技能傷害。基礎魔法防禦力取決於施法者的魔法防禦力。（預設值：0）
+#   Str                     影響攻擊力的力量。（預設值：0）
+#   Agi                     影響迴避率的敏捷。（預設值：0）
+#   Vit                     影響防禦力的體質。（預設值：0）
+#   Int                     影響魔法攻擊力的智力。（預設值：0）
+#   Dex                     影響命中率的靈巧。（預設值：0）
+#   Luk                     影響完全迴避及幸運迴避機率的幸運。（預設值：0）
+#   AttackRange             攻擊距離。（預設值：1）
+#   SkillRange              技能施放距離。（預設值：5）
+#   ChaseRange              追擊距離。（預設值：12）
+#   Size                    體型。
+#   Race                    種族。（預設值：Formless）
+#   Element                 屬性。
+#   ElementLevel            屬性等級。
+#   WalkSpeed               移動速度。（預設值：200）
+#   AttackDelay             攻擊延遲。（預設值：504）
+#   AttackMotion            攻擊動畫速度。基礎 AttackMotion 取決於施法者的 AttackMotion。（預設值：1020）
+#   DamageMotion            受傷動畫速度。（預設值：360）
+#   Mode:                   依模式分類的元素精靈技能清單。（選填）
+#     <mode>:               用來定義可使用技能的模式名稱。可用模式為 Passive、Assist 及 Aggressive。
+#       Skill               技能名稱。
+#       Level               技能等級。（預設值：1）
 ###########################################################################
