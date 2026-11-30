@@ -5777,7 +5777,7 @@ int32 npc_parsesrcfile(const char* filepath)
 			map_data* mapdata = map_getmapdata(m);
 
 			if (x < 0 || x >= mapdata->xs || y < 0 || y >= mapdata->ys) {
-				ShowError("npc_parsesrcfile：地圖 '%s' 的座標（'%d'，'%d'）無效（檔案 '%s' 第 '%d' 行），已略過該行。\n", x, y, mapname, filepath, strline(buffer, p - buffer));
+				ShowError("npc_parsesrcfile：座標（'%d'，'%d'）在地圖 '%s' 中無效（檔案 '%s' 第 '%d' 行），已略過該行。\n", x, y, mapname, filepath, strline(buffer, p - buffer));
 				if (has_script && (p = npc_skip_script(p, buffer, filepath)) == nullptr)
 					break;
 				p = strchr(p, '\n');// next line
@@ -5946,7 +5946,7 @@ struct npc_data* npc_duplicate_npc_for_player( struct npc_data& nd, map_session_
 	int16 new_x, new_y;
 
 	if( !map_search_freecell( &sd.bl, 0, &new_x, &new_y, battle_config.feature_dynamicnpc_rangex, battle_config.feature_dynamicnpc_rangey, 0 ) ){
-		ShowError( "npc_duplicate_npc_for_player：找不到可用的地面格，無法為玩家 '%s'（帳號 ID：%u，角色 ID：%u）複製 NPC「%s」。\n", nd.exname, sd.status.name, sd.status.account_id, sd.status.char_id );
+		ShowError( "npc_duplicate_npc_for_player：無法複製 NPC「%s」給玩家 '%s'（帳號 ID：%u，角色 ID：%u），找不到可用的地面格。\n", nd.exname, sd.status.name, sd.status.account_id, sd.status.char_id );
 		return nullptr;
 	}
 
@@ -6103,7 +6103,7 @@ int32 npc_reload(void) {
 				}
 
 				if( mapdata->npc_num > 0 ){
-					ShowWarning( "npc_reload：地圖 %s 尚有 %d 個 NPC 未移除！\n", mapdata->npc_num, mapdata->name );
+					ShowWarning( "npc_reload：尚有 %d 個 NPC 未從地圖 %s 移除！\n", mapdata->npc_num, mapdata->name );
 				}
 			}
 		}
