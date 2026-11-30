@@ -1604,59 +1604,60 @@ prontera,50,50,6%TAB%script%TAB%男性%TAB%115,{
 
 ---------------------------------------
 
-*callsub <rótulo>{,<argumento>,...<argumento>};
-*callsub(<rótulo>{,<argumento>,...<argumento>})
+*callsub <標籤>{,<參數>,...<參數>};
+*callsub(<標籤>{,<參數>,...<參數>})
 
-Este comando irá para um rótulo especificado dentro do script atual (NÃO use
-aspas ao redor) entrando como se fosse uma chamada 'callfunc' e passando-a
-argumentos fornecidos, se houver, que podem ser recuperados lá com 'getarg'. Quando feito
-lá, você deve usar o comando 'return' para voltar ao ponto de onde
-esse rótulo foi chamado. Isso é usado quando há uma coisa específica no script
-fará repetidamente, isso permite que você use o mesmo pedaço de código quantas vezes quiser
-você gosta, para economizar espaço e tempo, sem criar objetos NPC extras que são
-necessário com 'callfunc'. Um rótulo não pode ser chamado dessa maneira de outro
-roteiro.
+此指令會跳至目前腳本中的指定標籤（標籤名稱不需要加引號），
+並以類似 'callfunc' 的方式執行，同時傳入指定參數。
+在標籤內可使用 'getarg' 取得這些參數。
+執行完成後，必須使用 'return' 返回呼叫此標籤的位置。
 
-Exemplo 1: callsub para verificação (se as verificações forem aprovadas, retornar ao script)
+當腳本中有一段操作需要重複執行時，可將該段程式碼放在同一個標籤，
+再透過 callsub 重複呼叫，以節省空間並避免建立額外的 NPC 函式物件。
+此方式只能呼叫目前腳本中的標籤，不能從其他腳本呼叫。
+
+範例 1：使用 callsub 執行檢查，檢查通過後返回原腳本。
+
 	callsub S_CheckFull, "guild_vs2",50;
-	alternar(rand(4)) {
-		caso 0: warp "guild_vs2",9,50; end;
-		caso 1: warp "guild_vs2",49,90; end;
-		caso 2: warp "guild_vs2",90,50; end;
-		caso 3: warp "guild_vs2",49,9; end;
+	switch(rand(4)) {
+		case 0: warp "guild_vs2",9,50; end;
+		case 1: warp "guild_vs2",49,90; end;
+		case 2: warp "guild_vs2",90,50; end;
+		case 3: warp "guild_vs2",49,9; end;
 	}
 
 ...
 
-S_VerificaçãoCompleta:
+S_CheckFull:
 	if (getmapusers(getarg(0)) >= getarg(1)) {
-		mes "Desculpe, esta arena está cheia. Por favor, tente novamente mais tarde.";
+		mes "抱歉，這個競技場已滿，請稍後再試。";
 		close;
 	}
-	retornar;
+	return;
 
-Exemplo 2: callsub usado repetidamente, com argumentos diferentes
-// observe como a verificação/exclusão do Zeny é reutilizada, em vez de copiar e colar para cada distorção
-	switch(select("Lago Abyss: Calabouço Amatsu: Anthell: Calabouço Ayothaya: Ilha Beacon, Pharos")) {
-		caso 1: callsub S_DunWarp,"hu_fild05",192,207;
-		caso 2: callsub S_DunWarp,"ama_in02",119,181;
-		caso 3: callsub S_DunWarp,"moc_fild20",164,145;
-		caso 4: callsub S_DunWarp,"ayo_fild02",279,150;
-		caso 5: callsub S_DunWarp,"cmd_fild07",132,125;
-		// etc
+範例 2：重複使用 callsub，並傳入不同參數。
+
+// 注意：金錢檢查與扣除只需撰寫一次，不必為每個傳送點重複複製。
+	switch(select("深淵湖:天津町地下城:螞蟻地獄:艾爾帕蘭地下城:燈塔島")) {
+		case 1: callsub S_DunWarp,"hu_fild05",192,207;
+		case 2: callsub S_DunWarp,"ama_in02",119,181;
+		case 3: callsub S_DunWarp,"moc_fild20",164,145;
+		case 4: callsub S_DunWarp,"ayo_fild02",279,150;
+		case 5: callsub S_DunWarp,"cmd_fild07",132,125;
+		// 其他選項……
 	}
 
 ...
 
 S_DunWarp:
-// getarg(0) = "nome do mapa"
+// getarg(0) = "地圖名稱"
 // getarg(1) = x
 // getarg(2) = y
 	if (Zeny >= 100) {
 		Zeny -= 100;
-		deformar getarg(0), getarg(1), getarg(2);
-	} outro {
-		mes "A viagem de masmorra custa 100 Zeny.";
+		warp getarg(0), getarg(1), getarg(2);
+	} else {
+		mes "地下城傳送服務需要 100 Zeny。";
 	}
 	close;
 
