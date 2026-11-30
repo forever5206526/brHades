@@ -3540,135 +3540,129 @@ CD_ENABLED_GUARDIAN7：若第 8 名守護者（騎士守護者）存在，則為
 
 ---------------------------------------
 
-*getmonsterinfo(<ID do mob>,<tipo>)
-*getmonsterinfo(<nome do mob>,<tipo>)
+*getmonsterinfo(<怪物 ID>,<類型>)
+*getmonsterinfo(<怪物名稱>,<類型>)
 
-Esta função irá procurar o monstro com o <ID do mob> ou <nome do mob> especificado no
-banco de dados mob e retornar as informações definidas pelo argumento <tipo>.
-Ele retornará -1 se não houver tal monstro (ou o valor do tipo for inválido),
-ou "null" se você solicitou o nome do monstro.
+此函式會依照指定怪物 ID 或怪物名稱查詢怪物資料庫，
+並回傳 <類型> 參數所指定的資訊。
+若怪物不存在或類型值無效，則回傳 -1；
+若查詢怪物名稱但找不到資料，則回傳 "null"。
 
-Os tipos válidos são:
-	MOB_NAME - nome japonês do monstro, se não houver tal monster "null" é retornado
-	MOB_LV - nível do monstro
-	MOB_MAXHP - hp máximo do monstro
-	MOB_BASEEXP - experiência base do monstro
-	MOB_JOBEXP - experiência de trabalho do monstro
-	MOB_ATK1 - ataque do monstro
-	MOB_ATK2 - atk2 do monstro
-	MOB_DEF - def do monstro
-	MOB_MDEF - mdef do monstro
-	MOB_RES - res do monstro
-	MOB_MRES - mres do monstro
-	MOB_STR - str do monstro
-	MOB_AGI - agi do monstro
-	MOB_VIT - vit do monstro
-	MOB_INT - int do monstro
-	MOB_DEX - dex do monstro
-	MOB_LUK - sorte do monstro
-	MOB_RANGE - alcance do monstro
-	MOB_RANGE2 - alcance do monstro2
-	MOB_RANGE3 - alcance do monstro3
-	MOB_SIZE - tamanho do monstro
-	MOB_RACE - corrida de monstros
-	MOB_ELEMENT - elemento do monstro (não retorna o nível do elemento, apenas o ID do elemento)
-	MOB_MODE - modo monstro
-	MOB_MVPEXP - experiência de mvp do monstro
-	MOB_ID - ID do monstro
+有效類型：
+MOB_NAME：怪物日文名稱；若怪物不存在，回傳 "null"。
+MOB_LV：怪物等級。
+MOB_MAXHP：怪物最大 HP。
+MOB_BASEEXP：怪物 Base 經驗值。
+MOB_JOBEXP：怪物 Job 經驗值。
+MOB_ATK1：怪物 ATK1。
+MOB_ATK2：怪物 ATK2。
+MOB_DEF：怪物 DEF。
+MOB_MDEF：怪物 MDEF。
+MOB_RES：怪物 RES。
+MOB_MRES：怪物 MRES。
+MOB_STR：怪物 STR。
+MOB_AGI：怪物 AGI。
+MOB_VIT：怪物 VIT。
+MOB_INT：怪物 INT。
+MOB_DEX：怪物 DEX。
+MOB_LUK：怪物 LUK。
+MOB_RANGE：怪物攻擊距離。
+MOB_RANGE2：怪物範圍 2。
+MOB_RANGE3：怪物範圍 3。
+MOB_SIZE：怪物體型。
+MOB_RACE：怪物種族。
+MOB_ELEMENT：怪物屬性（只回傳屬性 ID，不包含屬性等級）。
+MOB_MODE：怪物模式。
+MOB_MVPEXP：怪物 MVP 經驗值。
+MOB_ID：怪物 ID。
 
-Para mais detalhes, veja o exemplo em 'doc/sample/getmonsterinfo.txt'.
+詳細資訊請參閱 'doc/sample/getmonsterinfo.txt' 範例。
 
 ---------------------------------------
 
-*getmobdrops(<id do mob>)
+*getmobdrops(<怪物 ID>)
 
-Este comando encontrará todos os drops do mob especificado e retornará os IDs dos itens
-e inserir porcentagens em matrizes de variáveis ​​globais temporárias.
-'getmobdrops' retorna 1 se for bem-sucedido e 0 se o ID do mob não existir.
+此指令會搜尋指定怪物的所有掉落物品，
+並將物品 ID 及掉落機率存入全域暫時變數陣列。
+若成功，'getmobdrops' 回傳 1；若怪物 ID 不存在，則回傳 0。
 
-Ao executar isso,
+執行後會設定下列變數：
 
-$@MobDrop_item[] é uma matriz numérica temporária global que contém o
-                 IDs dos itens que o monstro deixa cair.
+$@MobDrop_item[]：包含怪物所有掉落物品 ID 的全域暫時數值陣列。
 
-$@MobDrop_rate[] é uma matriz numérica temporária global que contém o
-                 porcentagens de queda de cada item. (1 = 0,01%)
+$@MobDrop_rate[]：包含各物品掉落機率的全域暫時數值陣列。（1 = 0.01%）
 
-$@MobDrop_nosteal[] é uma matriz numérica temporária global que contém o
-                 Sinalizador StealProtected de cada item. (padrão falso)
+$@MobDrop_nosteal[]：包含各物品 StealProtected 旗標的全域暫時數值陣列。（預設 false）
 
-$@MobDrop_randomopt[] é uma matriz numérica temporária global que contém o
-                 ID do grupo de opções aleatórias de cada item. (padrão 0)
+$@MobDrop_randomopt[]：包含各物品隨機選項群組 ID 的全域暫時數值陣列。（預設 0）
 
-$@MobDrop_count é o número de itens encontrados.
+$@MobDrop_count：找到的掉落物品數量。
 
-Certifique-se de usar $@MobDrop_count para percorrer as matrizes, e não
-'getarraysize', porque as matrizes globais temporárias não são limpas entre
-execuções de 'getmobdrops'. Se um mob com 7 itens descartados for pesquisado, as matrizes
-tem 7 elementos. Mas se outro mob for procurado e ele tiver apenas 5 itens descartados,
-o servidor não limpará os arrays para você, substituindo os valores em vez disso. Então
-além de retornar os 5 itens descartados, o 6º e o 7º elementos do
-a última chamada permanece, e você receberá 5+2 itens descartados, dos quais os 2 últimos não
-pertence ao novo mob. $@MobDrop_count sempre conterá o número correto
-(5), ao contrário de 'getarraysize()' que retornaria 7 neste caso.
+請使用 $@MobDrop_count 迴圈處理這些陣列，不要使用 'getarraysize'，
+因為每次執行 'getmobdrops' 時，全域暫時陣列不會自動清空。
+例如，第一次查詢掉落 7 種物品的怪物時，陣列會有 7 個元素；
+若接著查詢只掉落 5 種物品的怪物，伺服器只會覆寫前 5 個元素，
+第 6、7 個元素仍會保留前一次查詢的資料。
+如此一來，若使用 getarraysize，就可能誤以為有 7 個掉落物品；
+但 $@MobDrop_count 會正確回傳 5。
 
-Exemplo:
+範例：
 
-	// obtém um Mob ID do usuário
-	entrada .@mob_id;
+	// 從使用者取得怪物 ID。
+	input .@mob_id;
 
-	if (getmobdrops(.@mob_id)) { // 'getmobdrops' retorna 1 em caso de sucesso
-		// copie imediatamente as variáveis ​​temporárias globais para as variáveis ​​de escopo,
-		// já que não sabemos quando 'getmobdrops' será chamado novamente para
-		// outro mob, sobrescrevendo suas variáveis ​​temporárias globais
-		.@contagem = $@MobDrop_count;
+	if (getmobdrops(.@mob_id)) { // 'getmobdrops' 成功時回傳 1。
+		// 立即將全域暫時變數複製到作用範圍變數，
+		// 避免之後再次呼叫 'getmobdrops' 查詢其他怪物時，
+		// 覆寫目前的全域暫時變數。
+		.@count = $@MobDrop_count;
 		copyarray .@item[0],$@MobDrop_item[0],.@count;
 		copyarray .@rate[0],$@MobDrop_rate[0],.@count;
 
-		mes getmonsterinfo(.@mob_id,MOB_NAME) + " - " + .@count + " gotas encontradas:";
+		mes getmonsterinfo(.@mob_id,MOB_NAME) + " - 找到 " + .@count + " 種掉落物品：";
 		for( .@i = 0; .@i < .@count; .@i++ ) {
 			mes .@item[.@i] + " (" + getitemname(.@item[.@i]) + ") " + .@rate[.@i]/100 + ((.@rate[.@i]%100 < 10) ? ".0":".") + .@rate[.@i]%100 + "%";
 		}
-	} outro {
-		mes "ID do monstro desconhecido.";
+	} else {
+		mes "未知的怪物 ID。";
 	}
 	close;
 
 ---------------------------------------
 
-*contagem de pontos de habilidade({<char_id>})
+*skillpointcount({<char_id>})
 
-Retorna a quantidade total de pontos de habilidade que um personagem possui (SkillPoint+SP's usados ​​em habilidades)
-Este comando pode ser usado para verificar a quantidade total de pontos de habilidade dos personagens atualmente conectados.
-Isso significa que os pontos de habilidade usados ​​em habilidade são contados e adicionados aos SkillPoints (número de pontos de habilidade não usados).
-Este comando não conta habilidades definidas como sinalizador 4 (permanentemente concedida) (ALL_BUYING_STORE/ALL_INCCARRY)
+回傳角色擁有的技能點數總量
+（目前剩餘 SkillPoint 加上已投入技能的技能點數）。
 
-Exemplo 1:
-	.@skillPoints = contagem de pontos de habilidade();
-	mes "Você tem " + .@skillPoints + " pontos de habilidade no total!";
+此指令可用來計算目前在線角色實際擁有的技能點數總量，
+也就是將已使用的技能點數加回未使用的 SkillPoint。
+此指令不會計入旗標為 4（永久授予）的技能（ALL_BUYING_STORE／ALL_INCCARRY）。
 
-Exemplo 2:
+範例 1：
+	.@skillPoints = skillpointcount();
+	mes "你總共擁有 " + .@skillPoints + " 點技能點數！";
+
+範例 2：
 	if (skillpointcount() > 20)
-		mes "Uau, você tem mais de 20 Pontos de Habilidade no total!";
+		mes "哇，你總共有超過 20 點技能點數！";
 
 ---------------------------------------
 
-*getscrate(<tipo de efeito>,<taxa base>{,<GID>})
+*getscrate(<狀態效果類型>,<基礎機率>{,<GID>})
 
-Esta função retornará a chance de um efeito de status afetar a invocação
-caráter, em porcentagem, modificado pela sua defesa atual contra o dito
-status. A 'taxa base' é a chance base do efeito de status ser infligido,
-em porcentagem.
+此函式會依照觸發腳本角色目前對指定狀態效果的抗性，
+計算並回傳該狀態效果實際命中的機率百分比。
+<基礎機率> 是狀態效果原始施加機率，單位為百分比。
 
-    if (rand(100) > getscrate(Eff_Blind, 50)) vá para BlindHimNow;
+	if (rand(100) > getscrate(Eff_Blind, 50)) goto BlindHimNow;
 
-Você pode ver a lista completa de tipos de efeitos disponíveis que você pode infligir em
-'src/map/script_constants.hpp' em 'Eff_'.
+可施加的完整狀態效果類型清單，
+請參閱 'src/map/script_constants.hpp' 中以 'Eff_' 開頭的常數。
 
 ---------------------------------------
 
-========================
-|3.- Verificação de comandos.|
+| 3. 條件檢查指令 |
 ========================
 ---------------------------------------
 
