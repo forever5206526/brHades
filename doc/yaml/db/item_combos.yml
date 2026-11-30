@@ -1,13 +1,13 @@
 ###########################################################################
-# Item Combo Database
+# 道具套裝資料庫
 ###########################################################################
 #
-# Settings
+# 設定
 #
 ###########################################################################
-# - Combos:                 List of combo sets.
-#    - Combo:               Sequence of items to define a combo (minimum of 2 items).
-#       - <item name>       AEGIS name of the item
-#   Script                  Script to execute when one of the combos is equipped. (Default: null)
-#   Clear                   Remove the defined combos from database. (Default: false)
+# - Combos:                 套裝組合清單。
+#    - Combo:               用來定義套裝的道具序列（至少需要 2 件道具）。
+#       - <item name>       道具的 AEGIS 名稱。
+#   Script                  裝備其中一組套裝時要執行的腳本。（預設值：null）
+#   Clear                   是否從資料庫移除已定義的套裝。（預設值：false）
 ###########################################################################
