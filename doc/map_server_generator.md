@@ -1,26 +1,25 @@
-# Map Server Generator
+# 地圖伺服器產生工具
 
-This is a tool to generate files that are hard to manually create.
+此工具可自動產生難以手動建立的檔案。
 
-## How to run
+## 執行方式
+
 ### Linux
-Run `make tools`.
-This creates a new binary called `map-server-generator`.
 
-It can be ran with: `./map-server-generator`
+執行 `make tools`，系統會產生名為 `map-server-generator` 的執行檔。
+
+執行方式：`./map-server-generator`
 
 ### Windows
-It can be ran with `./map-server-generator.exe`, or with the provided `.bat` files.
 
-## Available options
-On Linux, prefix with `--`
+可執行 `./map-server-generator.exe`，或使用專案提供的 `.bat` 批次檔。
 
-On Windows, prefix with `/`
+## 可用選項
 
-option | feature
----|---
-`generate-navi` | create navigation files
-`generate-reputation` | create reputation bson files
-`generate-itemmoveinfo` | create itemmoveinfov5.txt
+Linux 請在選項前加上 `--`；Windows 請在選項前加上 `/`。
 
-
+| 選項 | 功能 |
+| --- | --- |
+| `generate-navi` | 產生導航檔案 |
+| `generate-reputation` | 產生聲望系統 BSON 檔案 |
+| `generate-itemmoveinfo` | 產生 `itemmoveinfov5.txt` |

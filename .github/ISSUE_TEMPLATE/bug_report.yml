@@ -1,81 +1,80 @@
-name: Bug Report
-description: Create an Issue that details broken or unexpected behaviour
+name: 錯誤回報
+description: 回報程式錯誤或非預期行為
 labels: ["type:bug"]
 body:
   - type: input
     id: hash
     attributes:
-      label: brhades Hash
+      label: HadePanda 版本識別碼
       description: |
-        Please specify the brhades [GitHub hash](https://help.github.com/articles/autolinked-references-and-urls/#commit-shas) on which you encountered this issue.
-        One way to get your hash is to type `git rev-parse --short HEAD` on your console.
+        請提供發生問題時使用的 Git 提交識別碼。
+        可在命令列執行 `git rev-parse --short HEAD` 取得。
     validations:
       required: true
   - type: input
     id: date
     attributes:
-      label: Client Date
-      description: Specify the client date you are using when this Issue occured.
+      label: 客戶端日期
+      description: 請填寫目前使用的客戶端日期。
       placeholder: YYYY-MM-DD
     validations:
       required: true
   - type: dropdown
     id: mode
     attributes:
-      label: Server Mode
-      description: Specify the server-mode you are using when this Issue occured.
+      label: 伺服器模式
+      description: 請選擇發生問題時使用的伺服器模式。
       multiple: true
       options:
-        - Pre-Renewal
-        - Renewal
+        - 預先更新版（PRE）
+        - 更新版（RE）
     validations:
       required: true
   - type: textarea
     id: result
     attributes:
-      label: Result
-      description: Describe the issue that you experienced in detail.
+      label: 實際結果
+      description: 請詳細描述遇到的問題。
       placeholder: |
-        1. In this environment...
-        2. With this config...
-        3. Trigger event '...'
-        4. See error...
+        1. 在此環境中……
+        2. 使用此設定……
+        3. 執行此操作……
+        4. 出現錯誤……
     validations:
       required: true
   - type: textarea
     id: logs
     attributes:
-      label: Relevant Log Output
-      description: Please copy and paste any relevant log output. This will be automatically formatted into code, so no need for backticks.
+      label: 相關紀錄輸出
+      description: 請貼上相關紀錄或錯誤訊息；系統會自動套用程式碼格式，無須額外加入反引號。
       render: Shell
     validations:
       required: false
   - type: textarea
     id: expected
     attributes:
-      label: Expected Result
-      description: Describe what you would expect to happen in detail.
+      label: 預期結果
+      description: 請詳細描述原本預期應發生的結果。
     validations:
       required: true
   - type: textarea
     id: howto
     attributes:
-      label: How to Reproduce
-      description: If you have not stated in the description of the result already, please give us a short guide how we can reproduce your issue.
+      label: 重現步驟
+      description: 若前面的描述尚未包含，請列出可重現問題的操作步驟。
     validations:
       required: true
   - type: textarea
     id: info
     attributes:
-      label: Official Information
-      description: If possible, provide information from official servers (kRO or other sources) which prove that the result is wrong. Please take into account that iRO (especially iRO Wiki) is not always the same as kRO.
+      label: 官方資料
+      description: 若有官方伺服器（例如 kRO）或其他可信來源，請提供可證明實際結果有誤的資料。請留意 iRO 與 kRO 的行為可能不同。
     validations:
       required: true
   - type: textarea
     id: modifications
     attributes:
-      label: Modifications that may affect results
+      label: 可能影響結果的自訂修改
       description: |
-        If you are using any modifications, especially in /src/, you must type them here.
-        Even the smallest changes can cause things to break. We need to know what you have customized.
-        This can be either configurations you changed, database values you changed, or even external source modifications.
+        若有修改程式，尤其是 /src/ 內的內容，請在此列出。
+        即使是小幅修改，也可能影響執行結果。請列出自訂設定、資料庫內容或外部程式碼修改。
