@@ -154,7 +154,7 @@ EAJ_THIRDMASK：
 	不受轉生／養子狀態影響。若套用於非三轉角色，則會回傳二轉職業；
 	若該職業沒有二轉版本，則回傳一轉職業。
 
-	if ((eaclass()&EAJ_THIRDMASK) == EAJ_WARLOCK_T)
+	if ((@eac&EAJ_THIRDMASK) == EAJ_WARLOCK_T)
 		mes "看來你已經完成轉生了。";
 
 腳本指令 eaclass、roclass：
@@ -210,7 +210,7 @@ EAJ_THIRDMASK：
 	這些職業的處理方式與一般預期不同。
 	例如，初學者理論上不應被視為一轉職業，但在此職業樹系統中卻會被當作一轉職業：
 
-	EAJ_NOVICE                    -> Novice
+	EAJ_NOVICE                    -> 初學者
 	EAJ_NOVICE|EAJL_2_1           -> EAJ_SUPER_NOVICE
 	EAJ_NOVICE|EAJL_UPPER         -> EAJ_NOVICE_HIGH
 	EAJ_NOVICE|EAJL_BABY          -> EAJ_BABY
