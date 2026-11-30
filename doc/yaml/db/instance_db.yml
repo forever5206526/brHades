@@ -1,21 +1,21 @@
 ###########################################################################
-# Instance Database
+# 副本資料庫
 ###########################################################################
 #
-# Instance Settings
+# 副本設定
 #
 ###########################################################################
-# - Id                Instance ID.
-#   Name              Instance Name.
-#   TimeLimit         Total lifetime of instance in seconds. Use 0 to define infinite time. (Default: 3600)
-#   IdleTimeOut       Time before an idle instance is destroyed in seconds. Use 0 to define infinite idle time. (Default: 300)
-#   NoNpc             Prevent copying NPCs from the source map. (Default: false)
-#   NoMapFlag         Prevent copying Mapflags from the source map. (Default: false)
-#   Destroyable       Toggles the ability to destroy the instance using instance 'Destroy' button. (Default: true)
-#                     Note: the button is displayed based on parties. For any mode, it requires the party leader to be the instance owner to destroy it.
-#   Enter:            Instance entrance coordinates.
-#     Map             Map Name where players start.
-#     X               X Coordinate where players start.
-#     Y               Y Coordinate where players start.
-#   AdditionalMaps:   List of maps that are part of an instance. (Optional)
+# - Id                副本 ID。
+#   Name              副本名稱。
+#   TimeLimit         副本的總存續時間（秒）。設為 0 代表不限制時間。（預設值：3600）
+#   IdleTimeOut       副本閒置多久後自動銷毀（秒）。設為 0 代表不限制閒置時間。（預設值：300）
+#   NoNpc             是否禁止複製來源地圖中的 NPC。（預設值：false）
+#   NoMapFlag         是否禁止複製來源地圖中的地圖標記。（預設值：false）
+#   Destroyable       是否允許使用副本的 'Destroy' 按鈕銷毀副本。（預設值：true）
+#                     注意：按鈕是否顯示取決於隊伍狀態。無論何種模式，都必須由副本擁有者的隊長才能銷毀副本。
+#   Enter:            副本入口座標。
+#     Map             玩家進入副本時所在的地圖名稱。
+#     X               玩家進入副本時的 X 座標。
+#     Y               玩家進入副本時的 Y 座標。
+#   AdditionalMaps:   副本所包含的其他地圖清單。（選填）
 ###########################################################################
