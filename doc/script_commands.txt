@@ -821,42 +821,43 @@ MaxAp：最大活動點數。
 	也可用於取代其他簡單的 if-else 條件。
 	請注意，?: 的優先順序較低，大多數情況下（最好一律）都應使用括號包住。
 
-Etiquetas
-------
+事件標籤
+--------
 
-No código do script executável, algumas linhas podem ser rótulos:
+在可執行的腳本程式碼中，部分行可以定義為標籤：
 
-<nome do rótulo>:
+<標籤名稱>：
 
-Os rótulos são pontos de referência em seu script, que podem ser usados ​​para rotear
-execução com os comandos 'goto', 'menu' e 'jump_zero', invocados com 'doevent'
-e comandos 'donpcevent' e são essenciais de outra forma. O nome de um rótulo não pode ser
-com mais de 22 caracteres. (23º é o ':'.) Há alguma confusão no
-fonte sobre se é 22, 23 ou 24 em todo o lugar, então mantendo rótulos
-menos de 22 caracteres pode ser sensato. Pode conter apenas caracteres alfanuméricos
-e sublinhado. Além dos rótulos que você nomeia, também existem alguns
-rótulos especiais dos quais o mecanismo de script iniciará a execução se um especial
-evento acontece:
+標籤是腳本中的參照位置，可供 'goto'、'menu'、'jump_zero'、
+'doevent' 及 'donpcevent' 等指令轉移執行流程時使用，
+也是腳本事件運作的重要基礎。
+標籤名稱最多 22 個字元（第 23 個字元是 ':'）。
+原始程式碼各處對長度限制的描述略有差異，
+因此建議將標籤名稱限制在 22 個字元以內。
+標籤名稱只能包含英數字元及底線。
 
-OnClock<hora><minuto>:
-OnMinute<minuto>:
-OnHour<hora>:
-On<dia da semana><hora><minuto>:
-OnDay<mês><dia>:
+除了自行定義的標籤外，腳本引擎也會在特定事件發生時，
+從下列特殊標籤開始執行：
 
-Isso será executado quando o relógio do servidor atingir a data ou hora especificada. Horas
-e os minutos são dados em horário militar. ('0105' significará 01:05 AM). Dias úteis
-são Dom, Seg, Ter, Qua, Qui, Sex, Sáb. Os meses são de 01 a 12, os dias são de 01 a 31.
-Lembre-se do zero.
+OnClock<hour><minute>:
+OnMinute<minute>:
+OnHour<hour>:
+On<day of week><hour><minute>:
+OnDay<month><day>:
+
+當伺服器時鐘到達指定日期或時間時，便會執行對應標籤。
+小時與分鐘使用 24 小時制（例如 '0105' 代表凌晨 1:05）。
+星期縮寫為 Sun、Mon、Tue、Wed、Thu、Fri、Sat。
+月份範圍為 01 至 12，日期範圍為 01 至 31。
+請記得在個位數前補 0。
 
 OnInit:
 OnInterIfInit:
 OnInterIfInitOnce:
 
-O OnInit será executado sempre que o carregamento dos scripts for concluído, inclusive quando
-eles são recarregados com o comando @reloadscript. OnInterIfInit será executado quando
-o servidor de mapas se conecta a um servidor de char, OnInterIfInitOnce executará apenas
-uma vez e não será executado se o servidor de mapas se reconectar ao servidor de caracteres mais tarde.
+OnInit 會在腳本載入完成時執行，包括使用 @reloadscript 重新載入腳本時。
+OnInterIfInit 會在地圖伺服器連線至角色伺服器時執行。
+OnInterIfInitOnce 只會執行一次；之後即使地圖伺服器重新連線至角色伺服器，也不會再次執行。
 
 OnAgitStart:
 OnAgitEnd:
@@ -868,126 +869,122 @@ OnAgitStart3:
 OnAgitEnd3:
 OnAgitInit3:
 
-O OnAgitStart será executado sempre que o servidor mudar para o modo WoE, seja
-feito com o comando GM @agitstart ou com o comando de script 'AgitStart'. OnAgitEnd
-fará o mesmo no final do WoE.
+每當伺服器切換至 WoE 模式時，就會執行 OnAgitStart。
+無論是透過 GM 指令 @agitstart，或腳本指令 'AgitStart' 啟動都會觸發。
+WoE 結束時則會執行 OnAgitEnd。
 
-OnAgitInit será executado quando os dados de todos os castelos e todas as guildas que possuem um castelo
-é recebido pelo map-server do char-server após a conexão inicial.
+初次連線後，當地圖伺服器從角色伺服器收到所有城堡及城堡所屬公會資料時，
+便會執行 OnAgitInit。
 
-Nenhum RID será anexado enquanto qualquer um dos rótulos mencionados acima for acionado, portanto
-nenhuma variável baseada em personagem ou conta estará acessível até que você anexe um
-RID com 'attachrid' (veja abaixo).
+上述標籤觸發時都不會自動附加 RID。
+因此，在使用 'attachrid' 附加 RID 之前，無法存取角色或帳號變數（請參閱下文）。
 
-O acima também se aplica aos últimos três rótulos, a única diferença é que
-esses rótulos são usados ​​exclusivamente para WoE SE e são chamados de forma independente.
+上述規則也適用於最後三個標籤；唯一差異是這三個標籤專門用於 WoE SE，
+且會獨立觸發。
 
 OnInstanceInit:
 
-Este rótulo será executado quando uma instância for criada e inicializada por meio de
-o comando 'instance_create'. Ele será executado novamente se @reloadscript for usado enquanto
-uma instância está em andamento.
+建立執行個體並透過 'instance_create' 初始化時，會執行此標籤。
+若執行個體運作期間使用 @reloadscript 重新載入腳本，此標籤也會再次執行。
 
 OnInstanceDestroy:
 
-Este rótulo será executado quando uma instância for destruída por um tempo limite, excedendo
-o tempo keepalive ou através do comando 'instance_destroy'. Ele será chamado
-exatamente antes da instância ser destruída e todos os outros NPCs da instância
-ainda estará disponível neste momento.
+執行個體因逾時、超過 keepalive 時間，或透過 'instance_destroy' 指令而被銷毀時，
+會執行此標籤。
+此標籤會在執行個體正式銷毀前觸發；觸發當下，執行個體中的其他 NPC 仍可使用。
 
-Em toque:
+OnTouch:
 
-Este rótulo será executado se uma área de gatilho for definida para o objeto NPC em que está
-em. Se não estiver presente, a execução começará do início do NPC
-código. O RID do objeto de caractere de disparo será anexado.
+若 NPC 物件設定了觸發區域，玩家進入該區域時便會執行此標籤。
+若未定義此標籤，則會從 NPC 程式碼開頭開始執行。
+觸發玩家的 RID 會自動附加。
 
-Ao toque_:
+OnTouch_:
 
-Semelhante ao OnTouch, mas executará apenas uma instância. Outro personagem é
-escolhido quando o personagem que acionou o gatilho deixa a área.
+與 OnTouch 類似，但同一時間只會執行一個觸發實例。
+當觸發區域中的玩家離開後，系統才會改由另一名玩家觸發。
 
 OnTouchNPC:
 
-Semelhante ao OnTouch, mas só será acionado para monstros. Para este caso, usando
-'getattachedrid' retornará GID (ID retornado ao usar 'monster').
+與 OnTouch 類似，但只會由怪物觸發。
+在此情況下，使用 'getattachedrid' 會回傳 GID（使用 'monster' 建立怪物時取得的識別碼）。
 
-Evento OnPCLogin:
+OnPCLoginEvent:
 OnPCLogoutEvent:
 OnPCBaseLvUpEvent:
 OnPCJobLvUpEvent:
 
-É bem óbvio quando esses quatro rótulos especiais serão invocados.
+這四個特殊標籤會在名稱所代表的玩家登入、登出、Base 升級及 Job 升級事件發生時觸發。
 
 OnPCDieEvent:
 
-Este rótulo especial é acionado quando um jogador morre. A variável 'killerrid' é
-definido como a ID do assassino.
+玩家死亡時會觸發此特殊標籤。
+變數 'killerrid' 會被設定為擊殺者的 ID。
 
 OnPCKillEvent:
 
-Este rótulo especial é acionado quando um jogador mata outro jogador. A variável
-'killedrid' é definido como o ID do jogador morto.
+玩家擊殺另一名玩家時會觸發此特殊標籤。
+變數 'killedrid' 會被設定為被擊殺玩家的 ID。
 
 OnNPCKillEvent:
 
-Este rótulo especial é acionado quando um jogador mata um monstro sem rótulo.
-A variável 'killedrid' é definida como a Clasif (ID do mob) do monstro morto.
-A variável 'killedgid' é definida como o ID (ID exclusivo do jogo do mob) do monstro morto.
+玩家擊殺一般怪物時會觸發此特殊標籤。
+變數 'killedrid' 會被設定為被擊殺怪物的 Class（怪物 ID）。
+變數 'killedgid' 會被設定為被擊殺怪物的 GID（怪物的唯一遊戲識別碼）。
 
 OnPCLoadMapEvent:
 
-Este rótulo especial é acionado quando um jogador pisa em um mapa marcado com o
-'loadevent' mapflag e anexa seu RID. O fato de que este rótulo requer um
-mapflag para que funcione é porque, caso contrário, seria em todo o servidor e acionaria
-toda vez que um jogador mudasse de mapa. Imagine a carga do servidor com 1.000 jogadores
-(oh a dor...)
+玩家進入標記有 'loadevent' mapflag 的地圖時，會觸發此特殊標籤，
+並自動附加玩家 RID。
+此標籤必須搭配 mapflag 使用，否則會變成全伺服器事件，
+每當玩家切換地圖時都會觸發，造成大量伺服器負載。
+例如，若同時有 1,000 名玩家在線，負載可能會非常可觀。
 
 OnWhisperGlobal:
 
-Este rótulo especial é acionado quando um jogador sussurra o NPC e será executado com o
-RID do jogador anexado. Ele pode aceitar até dez parâmetros, que serão armazenados
-em variáveis ​​de string de caracteres temporárias separadas @whispervar0$ a @whispervar9$.
-Veja 'doc/whisper_sys.txt' para documentação adicional.
+玩家對 NPC 發送密語時會觸發此特殊標籤，並附加該玩家的 RID。
+此標籤最多可接受十個參數，並分別儲存在角色暫時字串變數
+@whispervar0$ 至 @whispervar9$。
+更多資訊請參閱 'doc/whisper_sys.txt'。
 
-Somente os rótulos especiais que não estão associados a nenhum comando de script são
-listados aqui. Existem outros tipos de rótulos que podem ser acionados de forma semelhante
-maneira, mas são descritos com seus comandos associados.
+此處只列出未與其他腳本指令直接關聯的特殊標籤。
+其他標籤也可能以類似方式觸發，但會在其對應指令的說明中介紹。
 
 OnNaviGenerate:
 
-Este rótulo especial é acionado ao executar o binário map-server-generator. Ele é usado
-em combinação com 'naviregisterwarp' para registrar warps extras para um npc.
+執行 map-server-generator 程式時會觸發此特殊標籤。
+通常會搭配 'naviregisterwarp'，為 NPC 註冊額外的傳送點。
 
-Em<nome do rótulo>:
+On<label>:
 
-Esses rótulos especiais são usados ​​principalmente com scripts Mob e comandos de script
-que requer que você aponte/vincule um comando a um mob ou outro NPC, dando um rótulo
-nome para começar. O nome do rótulo pode ser qualquer um de sua preferência, mas deve ser
-começou com "On".
+這類特殊標籤主要用於怪物腳本，以及需要將指令指定或綁定至怪物或其他 NPC 的腳本指令。
+呼叫時會提供標籤名稱作為執行起點。
+標籤名稱可以自行命名，但必須以 "On" 開頭。
 
-Exemplo:
+範例：
 
 monster "prontera",123,42,"Poringz0rd",2341,23,"Master::OnThisMobDeath";
 
 amatsu,13,152,4 script Master 767,{
-	mes "Olá";
+	mes "你好";
 	close;
 
 OnThisMobDeath:
-	announce "Ei, " + strcharinfo(0) + " acabei de matar um Poringz0rd!",bc_blue|bc_all;
+	announce "嘿，" + strcharinfo(0) + " 剛剛擊殺了一隻 Poringz0rd！",bc_blue|bc_all;
 	end;
 }
 
-Cada vez que você matar um, aquele anúncio aparecerá em azul para todos.
+每當玩家擊殺一隻該怪物時，所有玩家都會看到藍色公告訊息。
 
-Etiquetas "globais"
+「全域」標籤
+------------
 
-Há um problema com rótulos e doevent. Se você chamar um rótulo (usando doevent)
-e o rótulo chamado está no NPC que tem área de gatilho, esse rótulo deve terminar com
-“Global” para trabalhar globalmente (ou seja, se o RID estiver fora da área de gatilho, o que
-geralmente acontece porque senão não faria sentido chamar a gravadora com
-doevent, porque o OnTouch faria o trabalho). Para mais referências, procure por
-npc_event em npc.cpp.
+標籤與 doevent 搭配使用時有一項限制。
+若呼叫的標籤位於具有觸發區域的 NPC 中，該標籤必須以 "Global" 結尾，
+才能在全域範圍運作（也就是即使 RID 不在觸發區域內，也能執行）。
+一般會遇到此情況，是因為若 RID 本來就在觸發區域內，直接觸發 OnTouch
+通常就能完成相同工作，無須再使用 doevent 呼叫標籤。
+更多細節可在 npc.cpp 中搜尋 npc_event。
 
 Comandos e funções de script
 --------------------------------
