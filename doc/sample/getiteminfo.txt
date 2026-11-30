@@ -1,39 +1,39 @@
-//===== rAthena Script =======================================
-//= Sample: Getiteminfo
+//===== rAthena 腳本範例 =======================================
+//= 範例：getiteminfo
 //===== By: ==================================================
 //= Lupus
-//===== Last Updated: ========================================
+//===== 最後更新： ========================================
 //= 20140208
-//===== Description: ========================================= 
-//= Demonstrates the 'getiteminfo' command.
+//===== 說明： ========================================= 
+//= 示範 'getiteminfo' 指令的使用方式。
 //============================================================
 
 prontera,156,179,6	script	test_getiteminfo	117,{
-	switch( select( "item ID", "aegis item name", "english item name" ) ) {
+	switch( select( "道具 ID", "Aegis 道具名稱", "英文道具名稱" ) ) {
 	case 1:
-		mes "Please enter an item ID.";
+		mes "請輸入道具 ID。";
 		input .@value;
 
-		// This line uses an INTERNAL function of your client to show item name by its ID!
-		// ^nItemID^XXXX -> Item Name
-		mes "Item ID: " + .@value + " ^nItemID^" + .@value;
+		// 此行使用客戶端內部函式，依照道具 ID 顯示道具名稱！
+		// ^nItemID^XXXX -> 道具名稱
+		mes "道具 ID：" + .@value + " ^nItemID^" + .@value;
 
-		mes "Current item info:";
+		mes "目前道具資訊：";
 		for(.@id = 0; .@id <= 18; .@id++)
 			mes " getiteminfo(" + .@value + "," + .@id + ") = " + getiteminfo(.@value,.@id);
 		close;
 	case 2:
-		mes "Please enter an english item name.";
+		mes "請輸入英文道具名稱。";
 		input .@value$;
-		mes "english item name: " + .@value$;
+		mes "英文道具名稱：" + .@value$;
 		break;
 	case 3:
-		mes "Please enter an aegis item name.";
+		mes "請輸入 Aegis 道具名稱。";
 		input .@value$;
-		mes "aegis item name: " + .@value$;
+		mes "Aegis 道具名稱：" + .@value$;
 		break;
 	}
-	mes "Current item info:";
+	mes "目前道具資訊：";
 	for(.@id = 0; .@id <= 18; .@id++)
 		mes " getiteminfo(" + .@value$ + "," + .@id + ") = " + getiteminfo(.@value$,.@id);
 	close;
