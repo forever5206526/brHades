@@ -874,11 +874,11 @@ attribute：0 = 未損壞，1 = 已損壞
 /mm <map> {<x> <y>}
 /mapmove <map> {<x> <y>}
 
-Warps to the specified map.
-If no coordinates are entered, a random location will be chosen.
+傳送至指定地圖。
+若未指定座標，系統會隨機選擇位置。
 
-Restriction:
-	- Used from console
+限制：
+	- 僅限主控台使用
 
 ---------------------------------------
 
@@ -886,8 +886,8 @@ Restriction:
 /shift <player name>
 @follow <player name>
 
-Warps to the specified player.
-Additionally, @follow will track the player's movements until turned off.
+傳送至指定玩家所在位置。
+此外，@follow 會持續追蹤該玩家的移動，直到關閉此功能。
 
 ---------------------------------------
 
@@ -895,36 +895,36 @@ Additionally, @follow will track the player's movements until turned off.
 /summon <player name>
 @recallall
 
-Warps a character to your position.
-Additionally, @recallall will recall the entire server.
+將指定角色傳送至目前位置。
+此外，@recallall 會召回伺服器中的所有玩家。
 
 ---------------------------------------
 
 @tonpc <npc name>
 
-Warps to the specified npc.
+傳送至指定 NPC 所在位置。
 
 ---------------------------------------
 
 @killer
 
-Allows you to attack other players outside of PvP.
+允許你在非 PvP 地圖攻擊其他玩家。
 
 ---------------------------------------
 
 @killable
 
-Allows other players to attack you outside of PvP.
+允許其他玩家在非 PvP 地圖攻擊你。
 
 ---------------------------------------
 
 @blvl <+/- amount>
 @jlvl <+/- amount>
 
-Changes base or job level by the specified amount.
+依指定數值增加或降低 Base 等級或 Job 等級。
 
-Restriction:
-	- Used from console
+限制：
+	- 僅限主控台使用
 
 ---------------------------------------
 
@@ -935,27 +935,27 @@ Restriction:
 @dex <+/- amount>
 @luk <+/- amount>
 
-Changes the specified stat of your character.
+依指定數值調整角色的對應能力值。
 
 ---------------------------------------
 
 @allstats {<+/- amount>}
 
-Changes all stats of your character.
-If no amount is given, sets all stats to the maximum (default is 99).
+依指定數值調整角色的所有能力值。
+若未指定數值，則會將所有能力值設為上限（預設上限為 99）。
 
 ---------------------------------------
 
 @allskill
 
-Gives your character all skills in their current skill tree.
+授予角色目前職業技能樹中的所有技能。
 
 ---------------------------------------
 
 @stpoint <+/- amount>
 @skpoint <+/- amount>
 
-Changes unused status or skill points by the specified amount.
+依指定數值增加或減少未使用的素質點數或技能點數。
 
 ---------------------------------------
 
@@ -965,53 +965,53 @@ Changes unused status or skill points by the specified amount.
 /resetskill
 @reset
 
-Resets stats (@streset), skills (@skreset), or both (@reset).
+重置角色能力值（@streset）、技能（@skreset）或兩者（@reset）。
 
 ---------------------------------------
 
 @feelreset
 
-Resets a Star Gladiator's marked maps.
-Only works on Star Gladiator and Star Emperor classes.
+重置星帝／跆拳系角色標記的地圖。
+僅適用於星帝及星皇職業。
 
 ---------------------------------------
 
 @hatereset
 
-Resets a Star Gladiator's marked monsters.
-Only works on Star Gladiator and Star Emperor classes.
+重置星帝／跆拳系角色標記的怪物。
+僅適用於星帝及星皇職業。
 
 ---------------------------------------
 
 @jobchange <job name>
 @jobchange <job ID> {<upper>}
 
-Changes your job.
-An 'upper' value can be specified with a job ID to produce its normal (0), advanced (1), or baby (2) version.
-If no job is given, a list of all available jobs will be returned.
-Note that jobs 22 (Wedding), 26 (Summer), 27 (Christmas), and 28 (Hanbok) are not available via @job.
+變更角色職業。
+使用職業 ID 時，可指定 'upper' 數值選擇一般型（0）、進階型（1）或初心型（2）。
+若未指定職業，系統會列出所有可用職業。
+注意：職業 ID 22（婚禮）、26（夏季）、27（聖誕節）及 28（韓服）無法透過 @job 使用。
 
-Restriction:
-	- Used from console
+限制：
+	- 僅限主控台使用
 
 ---------------------------------------
 
 @speed <0-1000>
 
-Sets the speed at which the character walks and attacks.
-Default is 150 (0 is fastest, 1000 is slowest).
+設定角色行走及攻擊速度。
+預設值為 150（0 為最快，1000 為最慢）。
 
 ---------------------------------------
 
 @spiritball <0-100>
 
-Summons the specified amount of spirit spheres around you.
+在角色周圍召喚指定數量的氣球。
 
 ---------------------------------------
 
 @soulball <0-20>
 
-Summons the specified amount of soul spheres around you.
+在角色周圍召喚指定數量的靈魂球。
 
 ---------------------------------------
 
@@ -1019,25 +1019,25 @@ Summons the specified amount of soul spheres around you.
 @mount {<madogear type 0-2>}
 @mount2
 
-Toggles mounting/unmounting a job mount (@mount) or cash mount (@mount2).
+切換職業坐騎（@mount）或商城坐騎（@mount2）的騎乘／下馬狀態。
 
 ---------------------------------------
 
 @zeny <+/- amount>
 
-Changes Zeny by the specified amount.
+依指定數值增加或減少 Zeny。
 
 ---------------------------------------
 
 @cash <+/- amount>
 
-Changes Cash Points by the specified amount.
+依指定數值增加或減少 Cash Point。
 
 ---------------------------------------
 
 @points <+/- amount>
 
-Changes Kafra Points by the specified amount.
+依指定數值增加或減少卡普拉點數。
 
 ---------------------------------------
 
@@ -1047,62 +1047,62 @@ Changes Kafra Points by the specified amount.
 @dye <default: 0-4>
 @bodystyle <default: 0-1>
 
-Changes appearance based on the given parameters.
-The min/max values are set in '/conf/battle/client.conf'.
+依指定參數變更角色外觀。
+可用數值的最小值與最大值設定於 '/conf/battle/client.conf'。
 
-Appearance changed via @bodystyle won't save unless
-'save_body_style' is enabled in '/conf/battle/client.conf'
+透過 @bodystyle 變更的外觀不會儲存，除非在 '/conf/battle/client.conf' 中啟用 'save_body_style'。
 
 ---------------------------------------
 
 @changelook {position} <view ID>
 
-Changes the player's appearance to the specified view ID.
-If no position is given, the command defaults to headgear.
-1: Top
-2: Middle
-3: Bottom
-4: Weapon
-5: Shield
-6: Shoes
-7: Robe
+將玩家外觀變更為指定的外觀 ID。
+若未指定位置，預設會變更頭飾。
+
+1：上方
+2：中間
+3：下方
+4：武器
+5：盾牌
+6：鞋子
+7：披風
 
 ---------------------------------------
 
 @costume {<costume name>}
 
-Changes the player's visible appearance to that of the selected costume.
+將玩家的可見外觀變更為指定的服裝造型。
 
-Available costumes:
-Wedding,
-Xmas,
-Summer,
-Hanbok,
+可用服裝：
+Wedding、
+Xmas、
+Summer、
+Hanbok、
 Oktoberfest
 
-Typing the command without a costume name will display available costumes. If the
-player is wearing a costume it will be removed.
+若未指定服裝名稱，系統會顯示可用服裝清單。
+若玩家目前已穿著服裝造型，則會移除該造型。
 
 ---------------------------------------
 
 @changedress
 
-Removes all character costumes.
+移除角色所有服裝造型。
 
 ---------------------------------------
 
 @fakename {<text string>}
 
-Temporarily changes name to the specified string (lasts until player logs out).
-If no string is given, the character's real name will be re-applied.
+暫時將角色名稱變更為指定文字，直到玩家登出為止。
+若未提供文字，則會恢復角色的真實名稱。
 
 ---------------------------------------
 
 @size <0-2>
 @sizeall <0-2>
 
-Changes your size (0 = Normal, 1 = Small, 2 = Large).
-Additionally, @sizeall will change the size of all online players.
+變更角色體型（0 = 一般、1 = 小型、2 = 大型）。
+此外，@sizeall 會變更所有在線玩家的體型。
 
 ---------------------------------------
 
@@ -1113,16 +1113,16 @@ Additionally, @sizeall will change the size of all online players.
 @reject
 @leave
 
-Duel-organizing commands.
-When specifying the participant count accepted values are 2 ~ 65535.
-Some options can be found in '/conf/battle/misc.conf'.
+用於建立及管理決鬥的指令。
+指定參與人數時，有效範圍為 2 至 65535。
+部分選項可於 '/conf/battle/misc.conf' 設定。
 
 ---------------------------------------
 
 @heal {<hp> {<sp>}}
 
-Heals the specified amount of HP and SP.
-If no paramters are given, the character will be fully healed.
+恢復指定數量的 HP 與 SP。
+若未提供參數，則會將角色完全恢復。
 
 ---------------------------------------
 
@@ -1130,10 +1130,10 @@ If no paramters are given, the character will be fully healed.
 @raisemap
 @raise
 
-Resurrection commands.
-@alive will revive the attached player.
-@raisemap will revive all players on the map.
-@raise will revive all players on the server.
+復活相關指令。
+@alive：復活目前附加的玩家。
+@raisemap：復活目前地圖上的所有玩家。
+@raise：復活伺服器中的所有玩家。
 
 ---------------------------------------
 
@@ -1142,116 +1142,116 @@ Resurrection commands.
 @disguiseall <monster/npc name/ID>
 @undisguiseall
 
-Disguises or undisguises player as a monster/NPC sprite.
-Additionally, @disguiseall/@undisguiseall will disguise all online players.
+將玩家變身為怪物或 NPC 外觀，或取消變身。
+此外，@disguiseall／@undisguiseall 會對所有在線玩家執行變身或取消變身。
 
 ---------------------------------------
 
 @monsterignore
 
-Makes you immune to attacks (monsters/players/skills cannot target/hit you).
+使自己免疫所有攻擊（怪物、玩家及技能都無法指定或命中你）。
 
 ---------------------------------------
 
 @hide
 /hide
 
-Toggles GM Hide (total invisibility to characters and monsters).
+切換 GM 隱匿狀態（角色與怪物完全無法看見你）。
 
 ---------------------------------------
 
 @npctalk <npc name> <message>
 
-Command what other npcs say.
-Displays the message above the NPC's head (like the 'npctalk' script command).
+指定其他 NPC 說出訊息。
+訊息會顯示在 NPC 頭上，效果類似腳本指令 'npctalk'。
 
 ---------------------------------------
 
 @vip <+/- time> <player name>
 
-Set a player in VIP mode for a limited time.
-Time could be reduced and if below now VIP mode is removed
-Time elements: y/a, m, d/j, h, mn, s
+在指定時間內將玩家帳號設為 VIP。
+可增加或減少 VIP 剩餘時間；若時間調整至目前時間以下，則會取消 VIP 狀態。
+時間單位：y/a、m、d/j、h、mn、s。
 
-Example:
+範例：
 @vip +2h mychar
--> set mychar's account as VIP for 2 hours.
+-> 將 mychar 所屬帳號設為 VIP 2 小時。
 
 ---------------------------------------
 
 @fullstrip <player name>
 
-Unequip all items from a player.
+卸下指定玩家身上的所有裝備。
 
 ---------------------------------------
 
 @cart <cart ID>
 
-Give or remove a cart to a player and also change the cart skin based on ID:
-  0: remove cart
-1-5: normal carts
-6-9: new carts (available for PACKETVER >= 20120201)
+依指定 ID 給予或移除玩家手推車，並變更手推車外觀：
+  0：移除手推車
+1-5：一般手推車
+6-9：新式手推車（需 PACKETVER >= 20120201）
 
 ---------------------------------------
 
 @cloneequip <char_id>
 @cloneequip "<char name>"
 
-'Clone' other player's equipments then equip them.
+複製其他玩家的裝備並穿戴在目前角色身上。
 
 ---------------------------------------
 
 @clonestat <char_id>
 @clonestat "<char name>"
 
-'Clone' other player's stats.
+複製其他玩家的能力值。
 
 ---------------------------------------
 
 @limitedsale
 
-Opens the limited sale window.
+開啟限時販售視窗。
 
 ---------------------------------------
 
 @camerainfo {<range> <rotation> <latitude>}
 
-Displays/hides camera information from the client.
-If args are given, sets camera position.
+顯示或隱藏客戶端攝影機資訊。
+若有提供參數，則會設定攝影機位置。
 
 ---------------------------------------
 
 @enchantgradeui
 
-Opens the enchantgrade UI.
+開啟附魔等級提升介面。
 
 ---------------------------------------
 
 @setcard <equip position> <slot> <card_id>
 
-Adds a card or enchant to the specific slot of the equipment.
+將卡片或附魔物品加入裝備的指定插槽。
 
-<equip position>:
-1: Lower Headgear
-2: Right Hand
-4: Garment
-8: Left Accessory
-16: Body Armor
-32: Left Hand
-64: Shoes
-128: Right Accessory
-256: Top Headgear
-512: Mid Headgear
+<equip position>：
+1：下方頭飾
+2：右手
+4：披肩
+8：左側飾品
+16：鎧甲
+32：左手
+64：鞋子
+128：右側飾品
+256：上方頭飾
+512：中間頭飾
 
-<slot> number: 0-3.
-<card_id>: Can actually be any existing card or enchant item. Put 0 to remove it.
+<slot> 數值範圍：0-3。
+<card_id>：實際上可填入任何現存的卡片或附魔物品 ID。輸入 0 可移除該插槽中的物品。
 
 ---------------------------------------
 
 @resetcooltime
 /resetcooltime
 
-Resets the cooldown of all skills of the player and if active also of the homunculus or the mercenary.
+重置玩家所有技能的冷卻時間；若玩家目前有生命體或傭兵，也會一併重置其冷卻時間。
 
 ==============================
 | 5. Administrative Commands |
