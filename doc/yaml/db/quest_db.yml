@@ -1,29 +1,29 @@
 ###########################################################################
-# Quest Database
+# 任務資料庫
 ###########################################################################
 #
-# Quest Settings
+# 任務設定
 #
 ###########################################################################
-# - Id                     Quest ID.
-#   Title                  Quest title.
-#   TimeLimit              Amount of time before the quest expires. (Default: 0)
-#   Targets:               Quest objective target. (Default: null)
-#     - Mob                Name of monster to kill.
-#       Count              Amount of monsters to kill. Set to 0 to skip the target on import.
-#       Id                 Unique target index for the quest Id. Requires a positive number.
-#       Race               Monster race target. (Default: All)
-#       Size               Monster size target. (Default: All)
-#       Element            Monster element target. (Default: All)
-#       MinLevel           Minimum monster level target. If not supplied but MaxLevel defined, MinLevel is 1. Set to 0 to ignore MinLevel on import. (Default: 0)
-#       MaxLevel           Maximum monster level target. Set to 0 to ignore MaxLevel on import. (Default: 0)
-#       Location           Map name where kills are counted. (Default: All)
-#       MapName            Displayed map name in quest UI. (Default: empty string)
-#       MapMobTargets      List of monster names. Only names in the list will increase the kill counter. Only active when Id is used. (Default: all monsters)
-#         <name>: <bool>   Monster name and whether the monster is added or removed from the list.
-#   Drops:                 Quest item drop targets. (Default: null)
-#     - Mob                Monster to kill. 0 will apply to all monsters. (Default: 0)
-#       Item               Item to drop.
-#       Count              Amount of items that will drop. Non-stackable items default to 1. (Default: 1)
-#       Rate               Item drop rate. (10000 = 100%)
+# - Id                     任務 ID。
+#   Title                  任務標題。
+#   TimeLimit              任務到期前的時間長度。（預設值：0）
+#   Targets:               任務目標。（預設值：null）
+#     - Mob                要擊殺的怪物名稱。
+#       Count              要擊殺的怪物數量。匯入時設為 0 可略過此目標。
+#       Id                 此任務 ID 的唯一目標索引，必須為正整數。
+#       Race               目標怪物種族。（預設值：All）
+#       Size               目標怪物體型。（預設值：All）
+#       Element            目標怪物屬性。（預設值：All）
+#       MinLevel           目標怪物最低等級。若未指定但已設定 MaxLevel，MinLevel 會設為 1。匯入時設為 0 可忽略此限制。（預設值：0）
+#       MaxLevel           目標怪物最高等級。匯入時設為 0 可忽略此限制。（預設值：0）
+#       Location           計算擊殺數的地圖名稱。（預設值：All）
+#       MapName            任務介面中顯示的地圖名稱。（預設值：空字串）
+#       MapMobTargets      怪物名稱清單。只有清單中的怪物會增加擊殺計數，且僅在使用 Id 時生效。（預設值：所有怪物）
+#         <name>: <bool>   怪物名稱及是否將該怪物加入或移出清單。
+#   Drops:                 任務道具掉落目標。（預設值：null）
+#     - Mob                要擊殺的怪物。設為 0 時適用於所有怪物。（預設值：0）
+#       Item               要掉落的道具。
+#       Count              掉落道具數量。不可堆疊道具的預設值為 1。（預設值：1）
+#       Rate               道具掉落率。（10000 = 100%）
 ###########################################################################
