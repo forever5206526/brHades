@@ -4511,163 +4511,78 @@ eA 職業編號也是一套職業編號系統，並提供常數，方便在不�
 
 ---------------------------------------
 
-*getexp <exp_base>,<exp_job>{,<id_char>};
+*getexp <基礎經驗值>,<職業經驗值>{,<char_id>};
 
-Este comando dará ao personagem que invoca um número especificado de base e trabalho
-pontos de experiência. Usado para uma recompensa de missão. Valores negativos não funcionarão.
+此指令會給予執行指令之角色指定數量的基礎經驗值及職業經驗值，
+通常用於任務獎勵。不可使用負數。
 
-Os valores de EXP são ajustados pelo valor de configuração 'quest_exp_rate', bônus VIP, Guilda
-Itens com impostos e aumento de EXP, como Manual de Batalha, Chiclete ou itens que tenham
-SC_EXPBOOST ou SC_ITEMBOOST.
+經驗值會受到 'quest_exp_rate' 設定、VIP 加成、公會經驗值稅率，
+以及戰鬥手冊、口香糖等經驗值加成道具影響；
+具有 SC_EXPBOOST 或 SC_ITEMBOOST 狀態時也會套用相應效果。
 
-	obterexp 10000,5000;
-
----------------------------------------
-
-*getexp2 <exp_base>,<exp_job>{,<id_char>};
-
-Este comando é uma versão de segurança do comando 'set' para BaseExp e JobExp. Se estiver usando
-'set' enquanto o valor BaseExp ou JobExp for maior que 2.147.483.647 (INT_MAX) irá
-causando erro de estouro.
-
-Ao contrário de 'getexp', este comando ignora os fatores de ajuste!
+	getexp 10000,5000;
 
 ---------------------------------------
 
-*getbaseexp_ratio(<porcentagem>{,<nível_base>{,id_caractere});
+*getexp2 <基礎經驗值>,<職業經驗值>{,<char_id>};
 
-Retorna a quantidade de experiência base que representa o <porcentual> fornecido do
-experiência básica necessária em <base_level>. Se nenhum nível básico for especificado, a base
-nível do personagem anexado será usado.
+此指令是針對 BaseExp 與 JobExp 的安全設定版本。
+若使用 'set' 設定 BaseExp 或 JobExp，且數值超過 2,147,483,647（INT_MAX），
+便可能造成整數溢位錯誤。
 
----------------------------------------
-
-*getjobexp_ratio(<porcentagem>{,<nível_de_trabalho>{,char_id});
-
-Retorna a quantidade de experiência de trabalho que representa o <porcentual> fornecido do
-experiência de trabalho necessária em <job_level>. Se nenhum nível de trabalho for especificado, o trabalho
-nível do personagem anexado será usado.
+與 'getexp' 不同，此指令不會套用任何經驗值倍率或加成。
 
 ---------------------------------------
 
-*setlook <tipo de aparência>,<valor da aparência>{,<char_id>};
-*changelook <tipo de aparência>,<valor da aparência>{,<char_id>};
+*getbaseexp_ratio(<百分比>{,<基礎等級>{,<角色 ID>}});
 
-'setlook' alterará os dados de aparência para o caractere invocador. É usado
-principalmente para mudar a paleta usada em cabelos e roupas: você especifica qual visual
-tipo que você deseja alterar e, em seguida, a paleta que deseja usar. Certifique-se de especificar
-um número de paleta que existe/pode ser usado pelo cliente que você usa.
-'changelook' funciona da mesma forma, mas é apenas do lado do cliente (não salva o valor da aparência).
-
-	// Isso mudará a cor do seu cabelo, para que ele use a paleta 8, seja qual for a sua cor.
-	// paleta 8 é, seu cabelo vai usar essa cor
-
-	set look COR_DO_CABELO,8;
-
-	// Isso mudará a cor das suas roupas, então elas estão usando a paleta 1, tanto faz
-	// sua paleta 1 é, suas roupas usarão esse conjunto de cores.
-
-	setlook COR_DAS_ROUPAS_OLHAR,1;
-
-Aqui estão os possíveis tipos de aparência:
-
-LOOK_BASE - Sprite base
-LOOK_HAIR - Penteado
-LOOK_WEAPON - Arma
-LOOK_HEAD_BOTTOM - Cabeça inferior
-LOOK_HEAD_TOP - Cabeça superior
-LOOK_HEAD_MID - Cabeça no meio
-LOOK_HAIR_COLOR - Cor do cabelo
-LOOK_CLOTHES_COLOR - Cor da roupa
-LOOK_SHIELD - Escudo
-LOOK_SHOES - Sapatos
-LOOK_BODY2 - Estilo de corpo
-
-O que significa "sapatos" é uma incógnita, pergunte à Gravity - o cliente não faz nada
-com esse valor. Ele ainda quer isso do servidor, então ele é mantido, mas
-normalmente não faz nada.
-
-Apenas os dados de aparência para penteado, cor do cabelo e cor da roupa são salvos no
-banco de dados do servidor char e persistirá. O estilo do corpo também persistirá se 'save_body_style'
-a configuração está habilitada em '/conf/battle/client.conf'. O resto muda livremente conforme o personagem
-coloca e remove equipamentos, altera mapas, faz login e logout e de outra forma você
-não deve esperar configurá-los. Na verdade, mexer com eles geralmente é
-perigoso, faça por sua conta e risco, não foi testado o que isso realmente fará -
-não causará corrupção do banco de dados e provavelmente não causará uma falha no servidor, mas
-é fácil travar o cliente com qualquer coisa incomum.
-
-No entanto, pode ser uma maneira fácil de verificar rapidamente se há IDs de exibição vazias para
-sprites, o que é essencial para fazer chapéus personalizados.
-
-Como muitas pessoas têm paletas diferentes para cabelos e roupas, é
-impossível dizer a você quais são todos os números de cores. Se você quer um sério
-por exemplo, há um script Stylist dentro da instalação padrão do brHades que
-você pode olhar em: 'npc/custom/stylist.txt'
+依照指定的 <百分比>，回傳指定 <基礎等級> 所需基礎經驗值的對應數量。
+若未指定基礎等級，則使用目前附加角色的基礎等級。
 
 ---------------------------------------
 
-*pushpc <direção>,<células>;
+*getjobexp_ratio(<百分比>{,<職業等級>{,<char_id>}});
 
-Este comando empurrará o jogador atualmente conectado para a direção fornecida
-quantidade de células quadradas. A direção é a mesma usada ao declarar NPCs, e
-pode ser especificado usando uma das constantes DIR_* (src/map/script_constants.hpp).
-
-O knock-back não é restringido por itens ou bandeiras do mapa, apenas obstáculos são levados
-em consideração. Se não houver espaço suficiente para executar o push (por exemplo, devido a um
-parede), o personagem é empurrado apenas até o obstáculo.
-
-	// empurra o personagem 5 células na direção das 3 horas a partir de seu
-	// posição atual.
-	pushpc DIR_EAST, 5;
+依照指定的 <百分比>，回傳指定 <職業等級> 所需職業經驗值的對應數量。
+若未指定職業等級，則使用目前附加角色的職業等級。
 
 ---------------------------------------
 
-*recalculatestat;
+*setlook <外觀類型>,<外觀值>{,<char_id>};
+*changelook <外觀類型>,<外觀值>{,<char_id>};
 
-Este comando forçará um recálculo de estatísticas para o jogador anexado.
+'setlook' 會變更執行指令之角色的外觀資料。
+此指令主要用來變更頭髮及服裝所使用的調色盤：
+先指定要變更的外觀類型，再指定要使用的調色盤編號。
+請確認指定的調色盤編號存在於目前使用的客戶端中。
 
----------------------------------------
+'changelook' 的作用相同，但只會變更客戶端顯示，不會儲存外觀值。
 
-*needed_status_point(<tipo>,<val>{,<id do caractere>});
+	// 將頭髮顏色變更為調色盤 8。
+	// 不論原本使用哪種顏色，頭髮都會套用調色盤 8。
+	setlook LOOK_HAIR_COLOR,8;
 
-Retorna o número de pontos de estatística necessários para alterar a estatística especificada <tipo> por <val>.
-Se <val> for negativo, retorna o número de pontos de estatísticas que seriam necessários para
-aumenta a estatística especificada de (valor atual - <val>) para o valor atual.
+	// 將服裝顏色變更為調色盤 1。
+	// 不論原本使用哪種調色盤，服裝都會套用調色盤 1。
+	setlook LOOK_CLOTHES_COLOR,1;
 
----------------------------------------
+可用的外觀類型如下：
 
-*jobcanentermap("<nome do mapa>"{,<JobID>});
+LOOK_BASE - 基礎外觀精靈圖
+LOOK_HAIR - 髮型
+LOOK_WEAPON - 武器
+LOOK_HEAD_BOTTOM - 頭部下方裝飾
+LOOK_HEAD_TOP - 頭部上方裝飾
+LOOK_HEAD_MID - 頭部中間裝飾
+LOOK_HAIR_COLOR - 頭髮顏色
+LOOK_CLOTHES_COLOR - 服裝顏色
+LOOK_SHIELD - 盾牌
+LOOK_SHOES - 鞋子
+LOOK_BODY2 - 身體造型
 
-Retorna verdadeiro se o jogador (decidido pelo trabalho) puder entrar no mapa, falso caso contrário.
-
-Para 'JobID' opcional, veja a constante de Job_*, ou use a classe do jogador, BaseJob,
-e BaseClass. Se nenhum jogador estiver anexado, este parâmetro deve ter um valor.
-
-Veja também db/[pre-]re/job_noenter_map.txt
-
----------------------------------------
-
-*obter_revisão()
-
-Este comando retornará o número de revisão do SVN que o servidor está atualmente
-continuando.
-
-	if (obter_revisão() >= 15000)
-		mes "Bem-vindo a brHades!";
-
----------------------------------------
-
-*obter_githash()
-
-Este comando retornará o Git Hash no qual o servidor está sendo executado no momento.
-
-	mes "Bem-vindo ao brHades! Hash do Git: " + get_githash();
-
----------------------------------------
-\\
-4,1.- Comandos relacionados a itens
-\\
----------------------------------------
+「鞋子」的實際用途仍不明，可能需要向 Gravity 確認。
+客戶端目前不會對此數值產生任何效果，但仍會向伺服器要求該資料，
+因此保留此欄位；一般情況下不會有作用。
 
 *getitem <物品 ID>,<數量>{,<帳號 ID>};
 *getitem "<物品名稱>",<數量>{,<帳號 ID>};
