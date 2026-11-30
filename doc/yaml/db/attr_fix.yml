@@ -1,11 +1,11 @@
 ###########################################################################
-# Elemental Attribute Damage Adjustment Tables
+# 屬性傷害調整表
 ###########################################################################
 #
-# Elemental Attribute Damage Adjustment Settings
+# 屬性傷害調整設定
 #
 ###########################################################################
-# - Level                        Level of the Attribute.
-#   <element>:                   Attacker's weapon element.
-#       <element>: <value>       Target's defense element. <value> in %, default 100. Value accepted from -100 to 200.
+# - Level                        屬性等級。
+#   <element>:                   攻擊者的武器屬性。
+#       <element>: <value>       目標的防禦屬性。<value> 以百分比表示，預設值為 100，可設定範圍為 -100 至 200。
 ###########################################################################
