@@ -1129,29 +1129,29 @@ SC_KSPROTECTED	()
 	val1:
 
 SC_ARMOR_RESIST	()
-	desc: Adjust element resistance by percentage
-	val1: Water resistance
-	val2: Earth resistance
-	val3: Fire resistance
-	val4: Wind resistance
+	desc: 依百分比調整各屬性抗性。
+	val1: 水屬性抗性
+	val2: 地屬性抗性
+	val3: 火屬性抗性
+	val4: 風屬性抗性
 
 SC_SPCOST_RATE	(EFST_ATKER_BLOOD)
-	desc: Reduce SP cost
-	val1: +% Rate
+	desc: 降低 SP 消耗量。
+	val1: SP 消耗量降低百分比
 
 SC_COMMONSC_RESIST	(EFST_TARGET_BLOOD)
-	desc: Increase resistance of status changes, only againts SC_STONE, SC_FREEZE, SC_STUN, SC_SLEEP, SC_POISON, SC_CURSE, SC_SILENCE, SC_CONFUSION, SC_BLIND, SC_BLEEDING, and SC_DPOISON
-	val1: +% Resistance
+	desc: 提高狀態變更抗性；僅適用於 SC_STONE、SC_FREEZE、SC_STUN、SC_SLEEP、SC_POISON、SC_CURSE、SC_SILENCE、SC_CONFUSION、SC_BLIND、SC_BLEEDING 與 SC_DPOISON。
+	val1: 抗性增加百分比
 
 SC_SEVENWIND	()
 	desc:
 	val1:
 
 SC_DEF_RATE	(EFST_PROTECT_DEF)
-	desc: Increase Def by %
-	val1: +% Def
+	desc: 依百分比提高 DEF。
+	val1: DEF 增加百分比
 
-SC_SPREGEN	()	/* NOT AVAILABLE YET */
+SC_SPREGEN	() /* 尚未提供 */
 	desc:
 	val1:
 
@@ -1187,42 +1187,42 @@ SC_REBIRTH	()
 	desc:
 	val1:
 
-SC_SKILLCASTRATE	()	/* NOT AVAILABLE YET */
+SC_SKILLCASTRATE	() /* 尚未提供 */
 	desc:
 	val1:
 
-SC_DEFRATIOATK	()	/* NOT AVAILABLE YET */
+SC_DEFRATIOATK	() /* 尚未提供 */
 	desc:
 	val1:
 
-SC_HPDRAIN	()	/* NOT AVAILABLE YET */
+SC_HPDRAIN	() /* 尚未提供 */
 	desc:
 	val1:
 
-SC_SKILLATKBONUS	()	/* NOT AVAILABLE YET */
+SC_SKILLATKBONUS	() /* 尚未提供 */
 	desc:
 	val1:
 
 SC_ITEMSCRIPT	()
-	desc: Timer script from other item script
-	val1: Item ID
-	val2: Status Icon
+	desc: 由其他道具腳本啟動的計時器腳本。
+	val1: 道具 ID
+	val2: 狀態圖示
 
 SC_S_LIFEPOTION	(EFST_S_LIFEPOTION)
-	desc: Increase HP each interval
-	val1: if < 0 will be percentage. If > 0 is fixed HP heal value
-	val2: Interval per seconds
+	desc: 每個間隔恢復 HP。
+	val1: 若小於 0，代表以百分比恢復；若大於 0，代表固定 HP 恢復量。
+	val2: 恢復間隔（秒）
 
 SC_L_LIFEPOTION	(EFST_L_LIFEPOTION)
-	desc: Increase HP each interval
-	val1: if < 0 will be percentage. If > 0 is fixed HP heal value
-	val2: Interval per seconds
+	desc: 每個間隔恢復 HP。
+	val1: 若小於 0，代表以百分比恢復；若大於 0，代表固定 HP 恢復量。
+	val2: 恢復間隔（秒）
 
 SC_JEXPBOOST	()
 	desc:
 	val1:
 
-SC_IGNOREDEF	()	/* NOT AVAILABLE YET */
+SC_IGNOREDEF	() /* 尚未提供 */
 	desc:
 	val1:
 
@@ -1239,54 +1239,54 @@ SC_INVINCIBLEOFF	()
 	val1:
 
 SC_MANU_ATK	(EFST_MANU_ATK)
-	desc: Increase Weapon Damage rate to Manuk monsters
-	val1: +% Damage
-	val2: (hardcoded to 1 mark as Manuk group bonus)
+	desc: 提高對 Manuk 怪物造成的武器傷害倍率。
+	val1: 傷害增加百分比
+	val2: 寫死為 1，表示 Manuk 群組加成。
 
 SC_MANU_DEF	(EFST_MANU_DEF)
-	desc: Increase Defense rate against Manuk monsters
-	val1: +% Defense
-	val2: (hardcoded to 1 mark as Manuk group bonus)
+	desc: 提高對 Manuk 怪物的防禦倍率。
+	val1: 防禦增加百分比
+	val2: 寫死為 1，表示 Manuk 群組加成。
 
 SC_SPL_ATK	(EFST_SPL_ATK)
-	desc: Increase Weapon Damage rate to Splendide Monster
-	val1: +% Damage
-	val2: (hardcoded to 1 mark as Splendide group bonus)
+	desc: 提高對 Splendide 怪物造成的武器傷害倍率。
+	val1: 傷害增加百分比
+	val2: 寫死為 1，表示 Splendide 群組加成。
 
 SC_SPL_DEF	(EFST_SPL_DEF)
-	desc: Increase Defense rate against Splendide Monster
-	val1: +% Defense
-	val2: (hardcoded to 1 mark as Splendide group bonus)
+	desc: 提高對 Splendide 怪物的防禦倍率。
+	val1: 防禦增加百分比
+	val2: 寫死為 1，表示 Splendide 群組加成。
 
 SC_MANU_MATK	(EFST_MANU_MATK)
-	desc: Increase Magic Damage rate to Manuk monsters
-	val1: +% Magic damage
-	val2: (hardcoded to 1 mark as Manuk group bonus)
+	desc: 提高對 Manuk 怪物造成的魔法傷害倍率。
+	val1: 魔法傷害增加百分比
+	val2: 寫死為 1，表示 Manuk 群組加成。
 
 SC_SPL_MATK	(EFST_SPL_MATK)
-	desc: Increase Magic Damage to Splendide Monster
-	val1: +% Damage
-	val2: (hardcoded to 1 mark as Splendide group bonus)
+	desc: 提高對 Splendide 怪物造成的魔法傷害。
+	val1: 傷害增加百分比
+	val2: 寫死為 1，表示 Splendide 群組加成。
 
 SC_FOOD_STR_CASH	(EFST_FOOD_STR_CASH)
-	desc: Increase STR (cannot be stacked with SC_STRFOOD, ignored if value is lower)
-	val1: +STR
+	desc: 提高 STR（不可與 SC_STRFOOD 疊加；若數值較低則忽略）。
+	val1: STR 增加值
 
 SC_FOOD_AGI_CASH	(EFST_FOOD_AGI_CASH)
-	desc: Increase AGI (cannot be stacked with SC_AGIFOOD, ignored if value is lower)
-	val1: +AGI
+	desc: 提高 AGI（不可與 SC_AGIFOOD 疊加；若數值較低則忽略）。
+	val1: AGI 增加值
 
 SC_FOOD_VIT_CASH	(EFST_FOOD_VIT_CASH)
-	desc: Increase VIT (cannot be stacked with SC_VITFOOD, ignored if value is lower)
-	val1: +VIT
+	desc: 提高 VIT（不可與 SC_VITFOOD 疊加；若數值較低則忽略）。
+	val1: VIT 增加值
 
 SC_FOOD_DEX_CASH	(EFST_FOOD_DEX_CASH)
-	desc: Increase DEX (cannot be stacked with SC_DEXFOOD, ignored if value is lower)
-	val1: +DEX
+	desc: 提高 DEX（不可與 SC_DEXFOOD 疊加；若數值較低則忽略）。
+	val1: DEX 增加值
 
 SC_FOOD_INT_CASH	(EFST_FOOD_INT_CASH)
-	desc: Increase INT (cannot be stacked with SC_INTFOOD, ignored if value is lower)
-	val1: +INT
+	desc: 提高 INT（不可與 SC_INTFOOD 疊加；若數值較低則忽略）。
+	val1: INT 增加值
 
 SC_FOOD_LUK_CASH	(EFST_FOOD_LUK_CASH)
 	desc: Increase LUK (cannot be stacked with SC_LUKFOOD, ignored if value is lower)
