@@ -114,7 +114,7 @@ bool web_config_read(const char* cfgName, bool normal) {
 	char line[1024], w1[32], w2[1024];
 	FILE* fp = fopen(cfgName, "r");
 	if (fp == nullptr) {
-		ShowError("Configuration file (%s) not found.\n", cfgName);
+		ShowError("找不到設定檔（%s）。\n", cfgName);
 		return false;
 	}
 	while (fgets(line, sizeof(line), fp)) {
@@ -141,7 +141,7 @@ bool web_config_read(const char* cfgName, bool normal) {
 		else if (!strcmpi(w1, "console_silent")) {
 			msg_silent = atoi(w2);
 			if (msg_silent) /* only bother if we have actually this enabled */
-				ShowInfo("Console Silent Setting: %d\n", msg_silent);
+				ShowInfo("主控台靜音設定：%d。\n", msg_silent);
 		}
 		else if (!strcmpi(w1, "console_msg_log"))
 			console_msg_log = atoi(w2);
@@ -153,14 +153,14 @@ bool web_config_read(const char* cfgName, bool normal) {
 			if (std::filesystem::exists(w2)) {
 				web_config_read(w2, normal);
 			} else {
-				ShowError("Invalid path in configuration: %s\n", w2);
+				ShowError("設定檔中的路徑無效：%s。\n", w2);
 			}
 		}
 		else if (!strcmpi(w1, "allow_gifs"))
 			web_config.allow_gifs = config_switch(w2) == 1;
 	}
 	fclose(fp);
-	ShowInfo("Finished reading %s.\n", cfgName);
+	ShowInfo("已完成讀取設定檔：%s。\n", cfgName);
 	return true;
 }
 
@@ -174,7 +174,7 @@ int32 inter_config_read(const char* cfgName)
 
 	fp = fopen(cfgName, "r");
 	if(fp == nullptr) {
-		ShowError("File not found: %s\n", cfgName);
+		ShowError("找不到檔案：%s。\n", cfgName);
 		return 1;
 	}
 
@@ -261,7 +261,7 @@ int32 inter_config_read(const char* cfgName)
 	}
 	fclose(fp);
 
-	ShowInfo ("Done reading %s.\n", cfgName);
+	ShowInfo ("已完成讀取設定檔：%s。\n", cfgName);
 
 	return 0;
 }
@@ -284,16 +284,16 @@ void web_set_defaults() {
 int32 web_sql_init(void) {
 	// login db connection
 	login_handle = Sql_Malloc();
-	ShowInfo("Conectando ao servidor Login DB.....\n");
+	ShowInfo("正在連線至登入資料庫……\n");
 
 	if (SQL_ERROR == Sql_Connect(login_handle, login_server_id.c_str(), login_server_pw.c_str(), login_server_ip.c_str(), login_server_port, login_server_db.c_str())) {
-		ShowError("Nao foi possivel conectar com uname='%s',host='%s',porta='%hu',banco de dados='%s'\n",
+		ShowError("無法連線至資料庫（使用者：'%s'，主機：'%s'，連接埠：'%hu'，資料庫：'%s'）。\n",
 			login_server_id.c_str(), login_server_ip.c_str(), login_server_port, login_server_db.c_str());
 		Sql_ShowDebug(login_handle);
 		Sql_Free(login_handle);
 		exit(EXIT_FAILURE);
 	}
-	ShowStatus("Conexao bem-sucedida! (Conexao do servidor de login)\n");
+	ShowStatus("登入伺服器資料庫連線成功！\n");
 
 	if (!default_codepage.empty()) {
 		if (SQL_ERROR == Sql_SetEncoding(login_handle, default_codepage.c_str()))
@@ -301,7 +301,7 @@ int32 web_sql_init(void) {
 	}
 
 	char_handle = Sql_Malloc();
-	ShowInfo("Conectando ao servidor Char DB.....\n");
+	ShowInfo("正在連線至角色資料庫……\n");
 
 	if (SQL_ERROR == Sql_Connect(char_handle, char_server_id.c_str(), char_server_pw.c_str(), char_server_ip.c_str(), char_server_port, char_server_db.c_str())) {
 		ShowError("Nao foi possivel conectar com uname='%s',host='%s',porta='%hu',banco de dados='%s'\n",
@@ -310,7 +310,7 @@ int32 web_sql_init(void) {
 		Sql_Free(char_handle);
 		exit(EXIT_FAILURE);
 	}
-	ShowStatus("Conexao bem-sucedida! (Conexao do servidor Char)\n");
+	ShowStatus("角色伺服器資料庫連線成功！\n");
 
 	if (!default_codepage.empty()) {
 		if (SQL_ERROR == Sql_SetEncoding(char_handle, default_codepage.c_str()))
@@ -318,7 +318,7 @@ int32 web_sql_init(void) {
 	}
 
 	map_handle = Sql_Malloc();
-	ShowInfo("Conectando ao servidor Map DB.....\n");
+	ShowInfo("正在連線至地圖資料庫……\n");
 
 	if (SQL_ERROR == Sql_Connect(map_handle, map_server_id.c_str(), map_server_pw.c_str(), map_server_ip.c_str(), map_server_port, map_server_db.c_str())) {
 		ShowError("Nao foi possivel conectar com uname='%s',host='%s',porta='%hu',banco de dados='%s'\n",
@@ -327,7 +327,7 @@ int32 web_sql_init(void) {
 		Sql_Free(map_handle);
 		exit(EXIT_FAILURE);
 	}
-	ShowStatus("Conexao bem-sucedida! (Conexao do servidor de mapas)\n");
+	ShowStatus("地圖伺服器資料庫連線成功！\n");
 
 	if (!default_codepage.empty()) {
 		if (SQL_ERROR == Sql_SetEncoding(map_handle, default_codepage.c_str()))
@@ -335,7 +335,7 @@ int32 web_sql_init(void) {
 	}
 
 	web_handle = Sql_Malloc();
-	ShowInfo("Conectando ao servidor Web DB.....\n");
+	ShowInfo("正在連線至網頁伺服器資料庫……\n");
 
 	if (SQL_ERROR == Sql_Connect(web_handle, web_server_id.c_str(), web_server_pw.c_str(), web_server_ip.c_str(), web_server_port, web_server_db.c_str())) {
 		ShowError("Nao foi possivel conectar com uname='%s',host='%s',porta='%hu',banco de dados='%s'\n",
@@ -344,7 +344,7 @@ int32 web_sql_init(void) {
 		Sql_Free(web_handle);
 		exit(EXIT_FAILURE);
 	}
-	ShowStatus("Conexao bem-sucedida! (Conexao com o servidor Web)\n");
+	ShowStatus("網頁伺服器資料庫連線成功！\n");
 
 	if (!default_codepage.empty()) {
 		if (SQL_ERROR == Sql_SetEncoding(web_handle, default_codepage.c_str()))
@@ -357,16 +357,16 @@ int32 web_sql_init(void) {
 
 int32 web_sql_close(void)
 {
-	ShowStatus("Fechar conexao de login com o banco de dados...\n");
+	ShowStatus("正在關閉登入資料庫連線……\n");
 	Sql_Free(login_handle);
 	login_handle = nullptr;
-	ShowStatus("Fechar conexao de banco de dados Char...\n");
+	ShowStatus("正在關閉角色資料庫連線……\n");
 	Sql_Free(char_handle);
 	char_handle = nullptr;
-	ShowStatus("Fechar conexao de banco de dados Map...\n");
+	ShowStatus("正在關閉地圖資料庫連線……\n");
 	Sql_Free(map_handle);
 	map_handle = nullptr;
-	ShowStatus("Fechar conexao de banco de dados Web...\n");
+	ShowStatus("正在關閉網頁伺服器資料庫連線……\n");
 	Sql_Free(web_handle);
 	web_handle = nullptr;
 
@@ -378,14 +378,14 @@ int32 web_sql_close(void)
  *  dealloc..., function called at exit of the web-server
  */
 void WebServer::finalize(){
-	ShowStatus("Finalizando...\n");
+	ShowStatus("正在結束……\n");
 #ifdef WEB_SERVER_ENABLE
 	http_server->stop();
 	svr_thr.join();
 	web_sql_close();
 #endif
 	do_final_msg();
-	ShowStatus("Finalizado.\n");
+	ShowStatus("已結束。\n");
 }
 
 /**
@@ -405,7 +405,7 @@ void WebServer::handle_crash(){
  *------------------------------------------------------*/
 void display_helpscreen(bool do_exit)
 {
-	ShowInfo("Usage: %s\n", SERVER_NAME);
+	ShowInfo("用法：%s\n", SERVER_NAME);
 	if( do_exit )
 		exit(EXIT_SUCCESS);
 }
@@ -436,7 +436,7 @@ void logger(const Request & req, const Response & res) {
 
 bool WebServer::initialize( int32 argc, char* argv[] ){
 #ifndef WEB_SERVER_ENABLE
-	ShowStatus("The web-server is " CL_GREEN "stopping" CL_RESET " (PACKETVER too old to use).\n\n");
+	ShowStatus("網頁伺服器目前正在" CL_GREEN "停止" CL_RESET "（PACKETVER 版本過舊，無法使用）。\n\n");
 	this->signal_shutdown();
 	return true;
 #else
@@ -454,7 +454,7 @@ bool WebServer::initialize( int32 argc, char* argv[] ){
 
 	web_sql_init();
 
-	ShowStatus("Iniciando servidor...\n");
+	ShowStatus("正在啟動網頁伺服器……\n");
 
 	http_server = std::make_shared<httplib::Server>();
 	// set up routes
@@ -492,11 +492,11 @@ bool WebServer::initialize( int32 argc, char* argv[] ){
 	}
 
 	if (!http_server->is_running()) {
-		ShowError("O servidor web nao iniciou, parando.\n");
+		ShowError("網頁伺服器啟動失敗，正在停止。\n");
 		return false;
 	}
 
-	ShowStatus("O servidor web esta " CL_GREEN "pronto" CL_RESET " (o servidor esta escutando na porta %u).\n\n", web_config.web_port);
+	ShowStatus("網頁伺服器目前" CL_GREEN "已就緒" CL_RESET "（正在監聽連接埠 %u）。\n\n", web_config.web_port);
 	return true;
 #endif
 }
