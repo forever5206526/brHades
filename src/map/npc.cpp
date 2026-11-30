@@ -1318,7 +1318,7 @@ int32 npc_event_doall(const char* name)
 
 // runs the specified event(global only) and reports call count
 void npc_event_runall( const char* eventname ){
-	ShowStatus( "Evento '" CL_WHITE "%s" CL_RESET "' executado com '" CL_WHITE "%d" CL_RESET "' NPCs.\n", eventname, npc_event_doall( eventname ) );
+	ShowStatus( "事件 '" CL_WHITE "%s" CL_RESET "' 已由 '" CL_WHITE "%d" CL_RESET "' 個 NPC 執行。\n", eventname, npc_event_doall( eventname ) );
 }
 
 // runs the specified event, with a RID attached (global only)
@@ -1347,7 +1347,7 @@ int32 npc_event_doall_path( const char* event_name, const char* path ){
 		}
 	}
 
-	ShowStatus( "Evento '" CL_WHITE "%s" CL_RESET "' executado com '" CL_WHITE "%d" CL_RESET "' NPCs.\n", event_name, count );
+	ShowStatus( "事件 '" CL_WHITE "%s" CL_RESET "' 已由 '" CL_WHITE "%d" CL_RESET "' 個 NPC 執行。\n", event_name, count );
 
 	mapit_free(iter);
 	return count;
@@ -3641,7 +3641,7 @@ void npc_loadsrcfiles() {
 		
 	for (const auto& file : npc_src_files) {
 #ifdef DETAILED_LOADING_OUTPUT
-		ShowStatus("Carregando arquivo NPC: %s" CL_CLL "\r", file.c_str());
+		ShowStatus("正在載入 NPC 腳本檔案：%s" CL_CLL "\r", file.c_str());
 #endif
 		npc_parsesrcfile(file.c_str());
 	}
@@ -4967,7 +4967,7 @@ static void npc_market_fromsql(void) {
 	}
 	Sql_FreeResult(mmysql_handle);
 
-	ShowStatus("Carregamento concluido de '" CL_WHITE "%d" CL_RESET "' entradas para '" CL_WHITE "%d" CL_RESET "' Mercados de NPC da tabela '" CL_WHITE "%s" CL_RESET "'.\n",count, db_size(NPCMarketDB), market_table);
+	ShowStatus("NPC 商店載入完成：共處理 '" CL_WHITE "%d" CL_RESET "' 筆資料，建立 '" CL_WHITE "%d" CL_RESET "' 個商店（資料表：'" CL_WHITE "%s" CL_RESET "'）。\n",count, db_size(NPCMarketDB), market_table);
 }
 #endif
 
