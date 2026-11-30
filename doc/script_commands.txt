@@ -6662,7 +6662,7 @@ ID 必須有效，且須符合 db/[pre-]re/item_randomopt_group.yml 中的定義
 
 範例：
 	monster "prontera",0,0,"Quest Poring",1002,1;
-	mob_setidleevent $@mobid[0], "NPC名稱::OnIdle";
+	mob_setidleevent $@mobid[0], "ExampleNPC::OnIdle";
 	end;
 
 閒置事件標籤：
@@ -7139,7 +7139,7 @@ On5secs:
 
 "OnBuyItem" 標籤會設定以下陣列：
 	@bought_nameid - 購買物品的 ID
-	@bought_成員數量 - 購買數量
+	@bought_quantity - 購買數量
 
 "OnSellItem" 標籤會設定以下陣列：
 	@sold_nameid - 販售物品的 ID
