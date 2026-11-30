@@ -7923,131 +7923,127 @@ Exemplo:
 
 *openstylist({<id do caractere>})
 
-Abre a interface do estilista para o jogador anexado ou para o ID de personagem fornecido.
+為目前附加的玩家或指定角色 ID 開啟造型師介面。
 
-Este recurso requer a versão do pacote 2015-11-04 ou mais recente.
+此功能需要 2015-11-04 或更新版本的封包。
 
 ---------------------------------------
 
 *laphine_synthesis({<id do item>})
 *laphine_synthesis({<"nome do item">})
 
-Abre a interface de síntese do Laphine para <ID do item> ou <nome do item> para o player anexado.
-Se executado dentro de um script de item, <ID do item> ou <nome do item> é opcional.
+為目前附加的玩家開啟 Laphine 合成介面，並指定 <物品 ID> 或 <物品名稱>。
+若在物品腳本中執行，則 <物品 ID> 或 <物品名稱> 為選用參數。
 
-Este recurso requer a versão do pacote 2016-06-01 ou mais recente.
+此功能需要 2016-06-01 或更新版本的封包。
 
 ---------------------------------------
 
 *atualização_laphine()
 
-Abre a interface de atualização do laphine para o player conectado.
+為目前附加的玩家開啟 Laphine 升級介面。
 
-Este recurso requer a versão do pacote 2017-07-26 ou mais recente.
+此功能需要 2017-07-26 或更新版本的封包。
 
-Esta função deve ser usada em scripts de itens.
+此函式必須在物品腳本中使用。
 
 ---------------------------------------
 
 *openbank({<id do caractere>})
 
-Abre a interface do banco para o jogador vinculado ou para o ID do personagem fornecido.
+為目前附加的玩家或指定角色 ID 開啟銀行介面。
 
-Este comando requer a versão do pacote 2015-12-02 ou mais recente.
+此指令需要 2015-12-02 或更新版本的封包。
 
 ---------------------------------------
 
 *enchantgradeui {<id do caractere>};
 
-Abre a interface do usuário do enchantgrade para o personagem anexado ou o jogador fornecido pelo parâmetro char ID.
+為目前附加的角色或透過角色 ID 參數指定的玩家開啟 enchantgrade 介面。
 
-Este comando requer a versão do pacote 2020-07-24 ou mais recente.
+此指令需要 2020-07-24 或更新版本的封包。
 
 ---------------------------------------
 
 *set_reputation_points(<tipo>,<pontos>{,<id do caractere>})
 
-Define os pontos de reputação via <pontos> para o grupo de reputação <tipo> para o jogador anexado ou o ID de personagem fornecido.
-<type> é o índice do lado do cliente, conforme armazenado no campo Id dos arquivos de banco de dados reputation.yml.
+將目前附加玩家或指定角色 ID 的 <類型> 聲望群組點數設定為 <點數>。
+<type> 是客戶端使用的索引，儲存於 reputation.yml 資料庫檔案的 Id 欄位。
 
 ---------------------------------------
 
 *get_reputation_points(<tipo>{,<id do caractere>})
 
-Obtém os pontos de reputação para o grupo de reputação <tipo> do jogador anexado ou do ID de personagem fornecido.
-<type> é o índice do lado do cliente, conforme armazenado no campo Id dos arquivos de banco de dados reputation.yml.
+取得目前附加玩家或指定角色 ID 的 <類型> 聲望群組點數。
+<type> 是客戶端使用的索引，儲存於 reputation.yml 資料庫檔案的 Id 欄位。
 
 ---------------------------------------
 
 *add_reputation_points(<tipo>,<pontos>{,<id do caractere>})
 
-Adiciona os pontos de reputação via <pontos> para o grupo de reputação <tipo> para o jogador anexado ou para o ID de personagem fornecido.
-<type> é o índice do lado do cliente, conforme armazenado no campo Id dos arquivos de banco de dados reputation.yml.
+將 <點數> 加入目前附加玩家或指定角色 ID 的 <類型> 聲望群組。
+<type> 是客戶端使用的索引，儲存於 reputation.yml 資料庫檔案的 Id 欄位。
 
 ---------------------------------------
 
 *item_reform({<id do item>{,<id do caractere>}})
 *item_reform({<"nome do item">{,<id do caractere>}})
 
-Abre a interface de reforma de itens para <ID do item> ou <nome do item> para o jogador anexado ou o ID do personagem fornecido.
-Se executado dentro de um script de item, <ID do item> ou <nome do item> é opcional.
+為目前附加的玩家或指定角色 ID 開啟物品改造介面，並指定 <物品 ID> 或 <物品名稱>。
+若在物品腳本中執行，則 <物品 ID> 或 <物品名稱> 為選用參數。
 
-Este recurso requer a versão do pacote 2021-11-03 ou mais recente.
+此功能需要 2021-11-03 或更新版本的封包。
 
 ---------------------------------------
 
 *item_enchant(<índice LUA do lado do cliente>{,<ID do caractere>});
 
-Abre a interface de encantamento para o personagem anexado ou o jogador fornecido pelo parâmetro <char ID>.
-Se o jogador exceder 70% do peso, o cliente não abrirá a IU de encantamento e acionará um
-mensagem de erro em vez disso.
+為目前附加的角色或透過 <角色 ID> 參數指定的玩家開啟附魔介面。
+若玩家負重超過 70%，客戶端將不會開啟附魔介面，而是顯示錯誤訊息。
 
-Este comando requer a versão do pacote 2021-11-03 ou mais recente.
+此指令需要 2021-11-03 或更新版本的封包。
 
 ---------------------------------------
 
 *opentips({<ID da dica>,{<ID do caractere>}});
 
-Abre a interface do usuário da caixa de dicas para o jogador anexado ou para o ID do personagem fornecido.
+為目前附加的玩家或指定角色 ID 開啟提示方塊介面。
 
-Este comando requer a versão do pacote 2017-11-22 ou mais recente.
+此指令需要 2017-11-22 或更新版本的封包。
 
 ---------------------------------------
 
 *specialpopup(<ID do pop-up>);
 
-Abra o pop-up e/ou mostre o texto pelo ID da lista definida no arquivo spopup.lub do cliente.
-O pop-up e o texto só ficam visíveis se o jogador for teleportado de um mapa para outro.
+依照客戶端 spopup.lub 檔案中定義的清單 ID，開啟彈出視窗及／或顯示文字。
+只有當玩家從一張地圖傳送至另一張地圖時，彈出視窗及文字才會顯示。
 
-Este comando requer a versão do pacote 2022-10-05 ou mais recente.
+此指令需要 2022-10-05 或更新版本的封包。
 
 ---------------------------------------
 \\
-6,1.- Comandos relacionados à unidade
+6.1－單位相關指令
 \\
 ---------------------------------------
 
 *unitwalk <GID>,<x>,<y>{,"<rótulo do evento>"};
 *unitwalkto <GID>,<GID de destino>{,"<rótulo do evento>"};
 
-Este comando dirá a um <GID> para caminhar até uma posição, definida como um conjunto de
-coordenadas ou outro objeto. O comando retorna 1 para sucesso e 0 em caso de falha.
+此指令會讓指定的 <GID> 移動至某個位置；位置可由座標或另一個物件指定。
+成功時回傳 1，失敗時回傳 0。
 
-Se as coordenadas forem passadas, o <GID> caminhará até as coordenadas x,y fornecidas no
-mapa atual da unidade. Embora não haja como se mover por um mapa inteiro com 1 comando
-uso, isso pode ser usado em um loop para mover longas distâncias.
+若提供座標，<GID> 就會在目前所在的地圖上移動至指定的 x、y 座標。
+雖然無法透過單次指令讓單位穿越整張地圖，但可以在迴圈中重複呼叫，以移動較長距離。
 
-Se um ID de objeto for passado, o <GID> inicial irá para o <GID de destino> (semelhante a
-caminhando para atacar). Isto é baseado na distância de <GID> para <ID do alvo>. Este comando
-usa uma verificação de caminhada difícil, então ele calculará um caminho de caminhada com obstáculos. Enviar um caminho ruim
-o ID de destino resultará em um erro.
+若提供物件 ID，起始 <GID> 就會朝 <目標 GID> 移動（類似移動並攻擊目標）。
+移動路徑會依照 <GID> 與 <目標 ID> 之間的距離計算。
+此指令會執行嚴格的行走檢查，因此會計算避開障礙物的路徑；若提供無效的目標 ID，就會發生錯誤。
 
-Um rótulo de evento opcional também pode ser passado, que será executado quando o <GID> for atingido
-as coordenadas fornecidas ou <Target GID>.
+也可以選擇提供事件標籤；當 <GID> 抵達指定座標或 <目標 GID> 時，就會執行該標籤。
 
 範例：
 
-// Faz o jogador caminhar até as coordenadas (150,150).
+// 讓玩家移動至座標 (150,150)。
 	unitwalk getcharid(3),150.150;
 
 // Executa uma verificação condicional com o comando e relata sucesso ou falha ao jogador.
