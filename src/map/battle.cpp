@@ -461,7 +461,7 @@ int64 battle_attr_fix(struct block_list *src, struct block_list *target, int64 d
 		atk_elem = rnd()%ELE_ALL;
 
 	if (!CHK_ELEMENT(def_type) || !CHK_ELEMENT_LEVEL(def_lv)) {
-		ShowError("battle_attr_fix: unknown attribute type: atk=%d def_type=%d def_lv=%d\n",atk_elem,def_type,def_lv);
+		ShowError("battle_attr_fix：未知的屬性類型（攻擊屬性=%d，防禦類型=%d，防禦等級=%d）。\n",atk_elem,def_type,def_lv);
 		return damage;
 	}
 
@@ -4354,7 +4354,7 @@ static void battle_calc_skill_base_damage(struct Damage* wd, struct block_list *
 					wd->masteryAtk /= wd->miscflag;
 #endif
 				} else
-					ShowError("0 enemies targeted by %d:%s, divide per 0 avoided!\n", skill_id, skill_get_name(skill_id));
+					ShowError("技能 %d：%s 未命中任何敵人，已避免除以零錯誤！\n", skill_id, skill_get_name(skill_id));
 			}
 
 			//Add any bonuses that modify the base atk (pre-skills)
@@ -8200,7 +8200,7 @@ struct Damage battle_calc_magic_attack(struct block_list *src,struct block_list 
 					if (mflag>0)
 						ad.damage /= mflag;
 					else
-						ShowError("0 enemies targeted by %d:%s, divide per 0 avoided!\n", skill_id, skill_get_name(skill_id));
+						ShowError("技能 %d：%s 未命中任何敵人，已避免除以零錯誤！\n", skill_id, skill_get_name(skill_id));
 				}
 
 				switch(skill_id) {
@@ -9720,7 +9720,7 @@ struct Damage battle_calc_misc_attack(struct block_list *src,struct block_list *
 		if(mflag > 0)
 			md.damage /= mflag;
 		else
-			ShowError("0 enemies targeted by %d:%s, divide per 0 avoided!\n", skill_id, skill_get_name(skill_id));
+			ShowError("技能 %d：%s 未命中任何敵人，已避免除以零錯誤！\n", skill_id, skill_get_name(skill_id));
 	}
 
 	if (!nk[NK_IGNOREFLEE]) {
@@ -9887,7 +9887,7 @@ struct Damage battle_calc_attack(int32 attack_type,struct block_list *bl,struct 
 		case BF_MAGIC:  d = battle_calc_magic_attack(bl,target,skill_id,skill_lv,flag);  break;
 		case BF_MISC:   d = battle_calc_misc_attack(bl,target,skill_id,skill_lv,flag);   break;
 		default:
-			ShowError("battle_calc_attack: unknown attack type! %d (skill_id=%d, skill_lv=%d)\n", attack_type, skill_id, skill_lv);
+			ShowError("battle_calc_attack：未知的攻擊類型 %d（技能 ID=%d，技能等級=%d）！\n", attack_type, skill_id, skill_lv);
 			memset(&d,0,sizeof(d));
 			break;
 		}
@@ -12027,7 +12027,7 @@ int32 battle_set_value(const char* w1, const char* w2)
 		return 0; // not found
 
 	if (val < battle_data[i].min || val > battle_data[i].max) {
-		ShowWarning("Value for setting '%s': %s is invalid (min:%i max:%i)! Defaulting to %i...\n", w1, w2, battle_data[i].min, battle_data[i].max, battle_data[i].defval);
+		ShowWarning("設定 '%s' 的值 %s 無效（最小值：%i，最大值：%i），已改用預設值 %i……\n", w1, w2, battle_data[i].min, battle_data[i].max, battle_data[i].defval);
 		val = battle_data[i].defval;
 	}
 
@@ -12087,157 +12087,157 @@ void battle_adjust_conf()
 
 #if PACKETVER < 20100000
 	if( battle_config.feature_mesitemlink ){
-		ShowWarning( "conf/battle/feature.conf:mesitemlink is enabled but it requires PACKETVER 2010-01-01 or newer, disabling...\n" );
+		ShowWarning( "conf/battle/feature.conf：已啟用 mesitemlink，但此功能需要 PACKETVER 2010-01-01 或更新版本，已停用……\n" );
 		battle_config.feature_mesitemlink = 0;
 	}
 #elif PACKETVER == 20151029 || PACKETVER == 20151104
 	// The feature is broken on those two clients or maybe even more. For more details check ItemDatabase::create_item_link_for_mes [Lemongrass]
 	if( battle_config.feature_mesitemlink ){
-		ShowWarning( "conf/battle/feature.conf:mesitemlink is enabled but it is broken on this specific PACKETVER, disabling...\n" );
+		ShowWarning( "conf/battle/feature.conf：已啟用 mesitemlink，但此 PACKETVER 版本無法正常使用，已停用……\n" );
 		battle_config.feature_mesitemlink = 0;
 	}
 #endif
 
 #if PACKETVER < 20100427
 	if (battle_config.feature_buying_store) {
-		ShowWarning("conf/battle/feature.conf:buying_store is enabled but it requires PACKETVER 2010-04-27 or newer, disabling...\n");
+		ShowWarning("conf/battle/feature.conf：已啟用 buying_store，但此功能需要 PACKETVER 2010-04-27 或更新版本，已停用……\n");
 		battle_config.feature_buying_store = 0;
 	}
 #endif
 
 #if PACKETVER < 20100803
 	if (battle_config.feature_search_stores) {
-		ShowWarning("conf/battle/feature.conf:search_stores is enabled but it requires PACKETVER 2010-08-03 or newer, disabling...\n");
+		ShowWarning("conf/battle/feature.conf：已啟用 search_stores，但此功能需要 PACKETVER 2010-08-03 或更新版本，已停用……\n");
 		battle_config.feature_search_stores = 0;
 	}
 #endif
 
 #if PACKETVER < 20120101
 	if (battle_config.feature_bgqueue) {
-		ShowWarning("conf/battle/feature.conf:bgqueue is enabled but it requires PACKETVER 2012-01-01 or newer, disabling...\n");
+		ShowWarning("conf/battle/feature.conf：已啟用 bgqueue，但此功能需要 PACKETVER 2012-01-01 或更新版本，已停用……\n");
 		battle_config.feature_bgqueue = 0;
 	}
 #endif
 
 #if PACKETVER > 20120000 && PACKETVER < 20130515 /* Exact date (when it started) not known */
 	if (battle_config.feature_auction) {
-		ShowWarning("conf/battle/feature.conf:feature.auction is enabled but it is not stable on PACKETVER " EXPAND_AND_QUOTE(PACKETVER) ", disabling...\n");
-		ShowWarning("conf/battle/feature.conf:feature.auction change value to '2' to silence this warning and maintain it enabled\n");
+		ShowWarning("conf/battle/feature.conf：已啟用 feature.auction，但目前 PACKETVER 版本尚不穩定，已停用……PACKETVER " EXPAND_AND_QUOTE(PACKETVER) ", disabling...\n");
+		ShowWarning("conf/battle/feature.conf：若要保留 feature.auction 啟用狀態並隱藏此警告，請將設定值改為 '2'。\n");
 		battle_config.feature_auction = 0;
 	}
 #elif PACKETVER >= 20141112
 	if (battle_config.feature_auction) {
-		ShowWarning("conf/battle/feature.conf:feature.auction is enabled but it is not available for clients from 2014-11-12 on, disabling...\n");
-		ShowWarning("conf/battle/feature.conf:feature.auction change value to '2' to silence this warning and maintain it enabled\n");
+		ShowWarning("conf/battle/feature.conf：已啟用 feature.auction，但 2014-11-12 起的客戶端不支援此功能，已停用……\n");
+		ShowWarning("conf/battle/feature.conf：若要保留 feature.auction 啟用狀態並隱藏此警告，請將設定值改為 '2'。\n");
 		battle_config.feature_auction = 0;
 	}
 #endif
 
 #if PACKETVER < 20130724
 	if (battle_config.feature_banking) {
-		ShowWarning("conf/battle/feature.conf banking is enabled but it requires PACKETVER 2013-07-24 or newer, disabling...\n");
+		ShowWarning("conf/battle/feature.conf：已啟用 banking，但此功能需要 PACKETVER 2013-07-24 或更新版本，已停用……\n");
 		battle_config.feature_banking = 0;
 	}
 #endif
 
 #if PACKETVER < 20131223
 	if (battle_config.mvp_exp_reward_message) {
-		ShowWarning("conf/battle/client.conf MVP EXP reward message is enabled but it requires PACKETVER 2013-12-23 or newer, disabling...\n");
+		ShowWarning("conf/battle/client.conf：已啟用 MVP EXP 獎勵訊息，但此功能需要 PACKETVER 2013-12-23 或更新版本，已停用……\n");
 		battle_config.mvp_exp_reward_message = 0;
 	}
 #endif
 
 #if PACKETVER < 20141022
 	if (battle_config.feature_roulette) {
-		ShowWarning("conf/battle/feature.conf roulette is enabled but it requires PACKETVER 2014-10-22 or newer, disabling...\n");
+		ShowWarning("conf/battle/feature.conf：已啟用 roulette，但此功能需要 PACKETVER 2014-10-22 或更新版本，已停用……\n");
 		battle_config.feature_roulette = 0;
 	}
 #endif
 
 #if PACKETVER < 20150513
 	if (battle_config.feature_achievement) {
-		ShowWarning("conf/battle/feature.conf achievement is enabled but it requires PACKETVER 2015-05-13 or newer, disabling...\n");
+		ShowWarning("conf/battle/feature.conf：已啟用 achievement，但此功能需要 PACKETVER 2015-05-13 或更新版本，已停用……\n");
 		battle_config.feature_achievement = 0;
 	}
 #endif
 
 #if PACKETVER < 20151104
 	if( battle_config.feature_itemlink ){
-		ShowWarning( "conf/battle/feature.conf:itemlink is enabled but it requires PACKETVER 2015-11-04 or newer, disabling...\n" );
+		ShowWarning( "conf/battle/feature.conf：已啟用 itemlink，但此功能需要 PACKETVER 2015-11-04 或更新版本，已停用……\n" );
 		battle_config.feature_itemlink = 0;
 	}
 #endif
 
 #if PACKETVER < 20151104
 	if( battle_config.feature_stylist ){
-		ShowWarning("conf/battle/feature.conf stylist is enabled but it requires PACKETVER 2015-11-04 or newer, disabling...\n");
+		ShowWarning("conf/battle/feature.conf：已啟用 stylist，但此功能需要 PACKETVER 2015-11-04 或更新版本，已停用……\n");
 		battle_config.feature_stylist = 0;
 	}
 #endif
 
 #if PACKETVER < 20141008
 	if (battle_config.feature_petevolution) {
-		ShowWarning("conf/battle/feature.conf petevolution is enabled but it requires PACKETVER 2014-10-08 or newer, disabling...\n");
+		ShowWarning("conf/battle/feature.conf：已啟用 petevolution，但此功能需要 PACKETVER 2014-10-08 或更新版本，已停用……\n");
 		battle_config.feature_petevolution = 0;
 	}
 	if (battle_config.feature_pet_autofeed) {
-		ShowWarning("conf/battle/feature.conf pet auto feed is enabled but it requires PACKETVER 2014-10-08 or newer, disabling...\n");
+		ShowWarning("conf/battle/feature.conf：已啟用寵物自動餵食，但此功能需要 PACKETVER 2014-10-08 或更新版本，已停用……\n");
 		battle_config.feature_pet_autofeed = 0;
 	}
 #endif
 
 #if PACKETVER < 20161012
 	if (battle_config.feature_refineui) {
-		ShowWarning("conf/battle/feature.conf refine UI is enabled but it requires PACKETVER 2016-10-12 or newer, disabling...\n");
+		ShowWarning("conf/battle/feature.conf：已啟用精煉介面，但此功能需要 PACKETVER 2016-10-12 或更新版本，已停用……\n");
 		battle_config.feature_refineui = 0;
 	}
 #endif
 
 #if PACKETVER < 20170208
 	if (battle_config.feature_equipswitch) {
-		ShowWarning("conf/battle/feature.conf equip switch is enabled but it requires PACKETVER 2017-02-08 or newer, disabling...\n");
+		ShowWarning("conf/battle/feature.conf：已啟用裝備切換，但此功能需要 PACKETVER 2017-02-08 或更新版本，已停用……\n");
 		battle_config.feature_equipswitch = 0;
 	}
 #endif
 
 #if PACKETVER < 20170920
 	if( battle_config.feature_homunculus_autofeed ){
-		ShowWarning("conf/battle/feature.conf homunculus autofeeding is enabled but it requires PACKETVER 2017-09-20 or newer, disabling...\n");
+		ShowWarning("conf/battle/feature.conf：已啟用生命體自動餵食，但此功能需要 PACKETVER 2017-09-20 或更新版本，已停用……\n");
 		battle_config.feature_homunculus_autofeed = 0;
 	}
 #endif
 
 #if PACKETVER < 20180307
 	if( battle_config.feature_attendance ){
-		ShowWarning("conf/battle/feature.conf attendance system is enabled but it requires PACKETVER 2018-03-07 or newer, disabling...\n");
+		ShowWarning("conf/battle/feature.conf：已啟用簽到系統，但此功能需要 PACKETVER 2018-03-07 或更新版本，已停用……\n");
 		battle_config.feature_attendance = 0;
 	}
 #endif
 
 #if PACKETVER < 20180321
 	if( battle_config.feature_privateairship ){
-		ShowWarning("conf/battle/feature.conf private airship system is enabled but it requires PACKETVER 2018-03-21 or newer, disabling...\n");
+		ShowWarning("conf/battle/feature.conf：已啟用私人飛空艇系統，但此功能需要 PACKETVER 2018-03-21 或更新版本，已停用……\n");
 		battle_config.feature_privateairship = 0;
 	}
 #endif
 
 #if !( PACKETVER_MAIN_NUM >= 20190116 || PACKETVER_RE_NUM >= 20190116 || PACKETVER_ZERO_NUM >= 20181226 )
 	if( battle_config.feature_barter ){
-		ShowWarning("conf/battle/feature.conf barter shop system is enabled but it requires PACKETVER 2019-01-16 or newer, disabling...\n");
+		ShowWarning("conf/battle/feature.conf：已啟用以物易物商店系統，但此功能需要 PACKETVER 2019-01-16 或更新版本，已停用……\n");
 		battle_config.feature_barter = 0;
 	}
 #endif
 
 #if !( PACKETVER_MAIN_NUM >= 20191120 || PACKETVER_RE_NUM >= 20191106 || PACKETVER_ZERO_NUM >= 20191127 )
 	if( battle_config.feature_barter_extended ){
-		ShowWarning("conf/battle/feature.conf extended barter shop system is enabled but it requires PACKETVER 2019-11-06 or newer, disabling...\n");
+		ShowWarning("conf/battle/feature.conf：已啟用擴充以物易物商店系統，但此功能需要 PACKETVER 2019-11-06 或更新版本，已停用……\n");
 		battle_config.feature_barter_extended = 0;
 	}
 #endif
 
 #ifndef CELL_NOSTACK
 	if (battle_config.custom_cell_stack_limit != 1)
-		ShowWarning("Battle setting 'custom_cell_stack_limit' takes no effect as this server was compiled without Cell Stack Limit support.\n");
+		ShowWarning("戰鬥設定 'custom_cell_stack_limit' 不會生效，因為此伺服器編譯時未啟用 Cell Stack Limit 支援。\n");
 #endif
 
 }
@@ -12257,7 +12257,7 @@ int32 battle_config_read(const char* cfgName)
 
 	fp = fopen(cfgName,"r");
 	if (fp == nullptr)
-		ShowError("File not found: %s\n", cfgName);
+		ShowError("找不到檔案：%s。\n", cfgName);
 	else {
 		char line[1024], w1[1024], w2[1024];
 
@@ -12287,7 +12287,7 @@ int32 battle_config_read(const char* cfgName)
 					*symbol != atcommand_symbol)
 					charcommand_symbol = *symbol;
 			}else if( battle_set_value(w1, w2) == 0 )
-				ShowWarning("Unknown setting '%s' in file %s\n", w1, cfgName);
+				ShowWarning("設定檔 %s 中有未知的設定項目 '%s'。\n", w1, cfgName);
 		}
 
 		fclose(fp);
