@@ -5007,11 +5007,9 @@ Exemplo:
 	mes "Hmmm, parece que você tem " + countitem(502) + " maçãs";
 	close;
 
-Assim como 'getitem', esta função também aceitará um 'nome em inglês' do
-banco de dados como argumento.
+與 'getitem' 相同，此函式也接受資料庫中的英文名稱作為參數。
 
-Se você quiser indicar o número no final de uma frase, você pode fazê-lo por
-somando strings:
+若要在句尾顯示數量，可以透過字串串接完成：
 
 	mes "[Verificador de Itens]";
 	mes "Hmmm, o número total de maçãs que você está segurando é " + countitem("APPLE");
@@ -5026,11 +5024,10 @@ somando strings:
 *guildstoragecountitem(<nomeID>{,<contaID>})
 *guildstoragecountitem("<nome do item>"{,<ID da conta>})
 
-Este comando se comporta de forma idêntica ao 'countitem', mas conta os itens do jogador
-carrinho, armazenamento ou armazenamento de guilda.
+此指令的運作方式與 'countitem' 相同，但會改為計算玩家手推車、個人倉庫或公會倉庫中的物品數量。
 
-Se nenhum carrinho for montado, 'cartcountitem' retornará -1.
-Se o jogador não estiver em uma guilda ou o armazenamento estiver aberto, 'guildstoragecountitem' retornará -1.
+若玩家沒有手推車，'cartcountitem' 會回傳 -1。
+若玩家不屬於任何公會，或公會倉庫目前已開啟，'guildstoragecountitem' 會回傳 -1。
 
 ---------------------------------------
 
@@ -5041,18 +5038,17 @@ Se o jogador não estiver em uma guilda ou o armazenamento estiver aberto, 'guil
 *countitem4(<id do item>,<identificar>,<refinar>,<atributo>,<cartão1>,<cartão2>,<cartão3>,<cartão4>,<nota>,<RandomIDArray>,<RandomValueArray>,<RandomParamArray>{,<accountID>})
 *countitem4("<nome do item>",<identificar>,<refinar>,<atributo>,<cartão1>,<cartão2>,<cartão3>,<cartão4>,<nota>,<RandomIDArray>,<RandomValueArray>,<RandomParamArray>{,<accountID>})
 
-Versão expandida da função 'countitem', usada para itens criados/cardados/forjados.
+'countitem' 的擴充版本，用於計算已建立、插卡或精煉等特殊物品。
 
-Esta função retornará o número de itens para o ID do item especificado e
-outros parâmetros que o personagem invocador tem no inventário.
-Veja 'getitem2' para uma explicação dos parâmetros expandidos.
+此函式會依指定的物品 ID 及其他參數，計算呼叫者角色物品欄中的符合項目數量。
+擴充參數的說明請參閱 'getitem2'。
 
-'countitem3' é uma versão avançada de 'countitem2' que também usa a Opção Aleatória de Item como critério.
-<RandomIDArray> : Variável de matriz de ID para opção aleatória de item, veja db/[pre-]re/item_randomopt_db.yml
-<RandomValueArray> : Variável de matriz do valor da opção aleatória do item.
-<RandomParamArray> : Variável de matriz do parâmetro da opção aleatória do item.
+'countitem3' 是 'countitem2' 的進階版本，另外會將物品隨機選項納入比對條件。
+<RandomIDArray>：物品隨機選項的 ID 陣列變數，請參閱 db/[pre-]re/item_randomopt_db.yml。
+<RandomValueArray>：物品隨機選項的數值陣列變數。
+<RandomParamArray>：物品隨機選項的參數陣列變數。
 
-'countitem4' é uma versão avançada de 'countitem3' que também usa a nota como critério.
+'countitem4' 是 'countitem3' 的進階版本，另外會將附魔階級納入比對條件。
 
 ---------------------------------------
 
@@ -5063,19 +5059,17 @@ Veja 'getitem2' para uma explicação dos parâmetros expandidos.
 *guildstoragecountitem2(<nomeID>,<Identificado>,<Refinar>,<Atributo>,<Cartão0>,<Cartão1>,<Cartão2>,<Cartão3>{,<IDdaconta>})
 *guildstoragecountitem2("<nome do item>",<Identificado>,<Refinar>,<Atributo>,<Cartão0>,<Cartão1>,<Cartão2>,<Cartão3>{,<IDdaconta>})
 
-Este comando se comporta de forma idêntica ao 'countitem2', mas conta os itens do jogador
-carrinho, armazenamento ou armazenamento de guilda.
+此指令的運作方式與 'countitem2' 相同，但會改為計算玩家手推車、個人倉庫或公會倉庫中的物品數量。
 
-Se nenhum carrinho estiver montado, 'cartcountitem2' retornará -1.
-Se o jogador não estiver em uma guilda ou o armazenamento estiver aberto, 'guildstoragecountitem2' retornará -1.
+若玩家沒有手推車，'cartcountitem2' 會回傳 -1。
+若玩家不屬於任何公會，或公會倉庫目前已開啟，'guildstoragecountitem2' 會回傳 -1。
 
 ---------------------------------------
 
 *rentalcountitem(<id do item>{,<id da conta>})
 *rentalcountitem("<nome do item>"{,<IDdaconta>})
 
-Esta função retornará o número de itens de aluguel para o ID do item especificado que o
-o personagem invocador tem no inventário.
+此函式會回傳呼叫者角色物品欄中，指定物品 ID 的租賃物品數量。
 
 ---------------------------------------
 
@@ -5086,28 +5080,26 @@ o personagem invocador tem no inventário.
 *rentalcountitem4(<id do item>,<identificar>,<refinar>,<atributo>,<cartão1>,<cartão2>,<cartão3>,<cartão4>,<nota>,<RandomIDArray>,<RandomValueArray>,<RandomParamArray>{,<accountID>})
 *rentalcountitem4("<nome do item>",<identificar>,<refinar>,<atributo>,<cartão1>,<cartão2>,<cartão3>,<cartão4>,<nota>,<RandomIDArray>,<RandomValueArray>,<RandomParamArray>{,<accountID>})
 
-Versão expandida da função 'rentalcountitem', usada para itens criados/cardados/falsificados.
+'rentalcountitem' 的擴充版本，用於計算已建立、插卡或偽造等特殊租賃物品。
 
-Esta função retornará o número de itens de aluguel para o ID do item especificado e
-outros parâmetros que o personagem invocador tem no inventário.
-Veja 'getitem2' para uma explicação dos parâmetros expandidos.
+此函式會依指定的物品 ID 及其他參數，計算呼叫者角色物品欄中的租賃物品數量。
+擴充參數的說明請參閱 'getitem2'。
 
-'rentalcountitem3' é uma versão avançada de 'rentalcountitem2' que também usa a Opção Aleatória de Item como critério.
-<RandomIDArray> : Variável de matriz de ID para opção aleatória de item, veja db/[pre-]re/item_randomopt_db.yml
-<RandomValueArray> : Variável de matriz do valor da opção aleatória do item.
-<RandomParamArray> : Variável de matriz do parâmetro da opção aleatória do item.
+'rentalcountitem3' 是 'rentalcountitem2' 的進階版本，另外會將物品隨機選項納入比對條件。
+<RandomIDArray>：物品隨機選項的 ID 陣列變數，請參閱 db/[pre-]re/item_randomopt_db.yml。
+<RandomValueArray>：物品隨機選項的數值陣列變數。
+<RandomParamArray>：物品隨機選項的參數陣列變數。
 
-'rentalcountitem4' é uma versão avançada de 'rentalcountitem3' que também usa a nota como critério.
+'rentalcountitem4' 是 'rentalcountitem3' 的進階版本，另外會將附魔階級納入比對條件。
 
 ---------------------------------------
 
 *countbound({<tipo de limite>{,<id_char>}})
 
-Esta função retornará o número de itens delimitados diferentes no caractere
-inventário e define as matrizes @bound_items[] e @bound_amount[] contendo todos os IDs de itens do
-itens contados e suas respectivas quantidades. Se um tipo vinculado for especificado, somente esses itens serão contados.
+此函式會計算角色物品欄中不同綁定物品的種類數量，並設定 @bound_items[] 與 @bound_amount[] 陣列，
+分別存放符合條件的物品 ID 及其數量。若有指定綁定類型，則只會計算該類型的物品。
 
-Para uma lista de tipos vinculados, consulte 'getitembound'.
+綁定類型清單請參閱 'getitembound'。
 
 Exemplo:
 	.@total_type = contagemlimitada();
@@ -5122,64 +5114,57 @@ Exemplo:
 
 *groupranditem <id do grupo>{,<sub_grupo>};
 
-Retorna o item_id de um item aleatório escolhido do grupo especificado. O
-diferentes grupos e seus números de grupo são especificados em 'db/(pre-)re/item_group_db.yml'.
+從指定群組中隨機選取一個物品，並回傳其 item_id。
+不同群組及其群組編號定義於 'db/(pre-)re/item_group_db.yml'。
 
-Quando usado em conjunto com outras funções, você pode obter um item aleatório. Para
-exemplo, para uma isca de animal de estimação aleatória:
+搭配其他函式使用時，可以取得隨機物品。例如，取得隨機寵物誘餌：
 
 getitem groupranditem(IG_Taming),1;
 
-'sub_group' é usado para obter os itens aleatórios disponíveis do grupo de itens de um grupo aleatório especificado
-grupo. 0 para grupo de itens 'obrigatórios' e grupo de itens aleatórios é de 1 a 5 (MAX_ITEMGROUP_RANDGROUP+1).
+'sub_group' 用於取得指定物品群組中某個子群組可用的隨機物品。
+0 代表「必定取得」物品群組；隨機物品群組的編號為 1 至 5（MAX_ITEMGROUP_RANDGROUP+1）。
 
-Mais informações, veja doc/item_group.txt.
+更多資訊請參閱 doc/item_group.txt。
 
 ---------------------------------------
 
 *getrandgroupitem <id_grupo>{,<quantidade>{,<sub_grupo>{,<identificar>{,<id_caractere>}}}};
 
-Semelhante ao exemplo acima, este comando permite que os jogadores obtenham o especificado
-quantidade de um item aleatório do grupo "<id do grupo>". Os diferentes grupos e
-o número do grupo é especificado em db/(pre-)re/item_group_db.yml
+與上述範例類似，此指令會讓玩家從指定群組 "<群組 ID>" 中取得指定數量的隨機物品。
+不同群組及其編號定義於 db/(pre-)re/item_group_db.yml。
 
-Se 'quantidade' não for definida ou for 0, será usada a quantidade definida na lista de Grupos de Itens.
+若未設定 '數量' 或其值為 0，則使用物品群組清單中定義的數量。
 
-Se 'sub_group' não for definido, o valor será 1 (já que o grupo aleatório é 1 ~ 5 e 0 é
-grupo de itens 'obrigatórios').
+若未設定 'sub_group'，預設值為 1（隨機物品群組編號為 1 至 5，而 0 代表「必定取得」物品群組）。
 
-Para itens com tipo IT_WEAPON, IT_ARMOR, IT_PETARMOR e IT_SHADOWGEAR serão fornecidos
-como item não identificado (conforme definido por itemdb_isidentified em src/map/itemdb.cpp), exceto
-se 'identificar' for definido com valor 1.
+IT_WEAPON、IT_ARMOR、IT_PETARMOR 及 IT_SHADOWGEAR 類型的物品預設會以未鑑定狀態提供
+（由 src/map/itemdb.cpp 中的 itemdb_isidentified 定義），除非將 'identify' 設為 1。
 
-Mais informações, veja doc/item_group.txt.
+更多資訊請參閱 doc/item_group.txt。
 
 ---------------------------------------
 
 *getgroupitem <id_do_grupo>{,<identificar>{,<id_do_caractere>}};
 
-Dá item(ns) ao jogador anexado com base no conteúdo do grupo de itens.
-Isso não funciona como 'getrandgroupitem' que fornece apenas 1 item para o especificado
-grupo de itens e subgrupo.
+依照物品群組的內容，將物品交給目前附加的玩家角色。
+此指令與 'getrandgroupitem' 不同，後者只會從指定物品群組及子群組中提供一個物品。
 
-Para itens com tipo IT_WEAPON, IT_ARMOR, IT_PETARMOR e IT_SHADOWGEAR serão fornecidos
-como item não identificado (conforme definido por itemdb_isidentified em src/map/itemdb.cpp), exceto
-se 'identificar' for definido com valor 1.
+IT_WEAPON、IT_ARMOR、IT_PETARMOR 及 IT_SHADOWGEAR 類型的物品預設會以未鑑定狀態提供
+（由 src/map/itemdb.cpp 中的 itemdb_isidentified 定義），除非將 'identify' 設為 1。
 
-Mais informações, veja doc/item_group.txt.
+更多資訊請參閱 doc/item_group.txt。
 
 ---------------------------------------
 
 *habilitar_itens;
 *desabilitar_itens;
 
-Esses comandos alternam a capacidade de alterar o equipamento ao interagir com
-um NPC. Para evitar possíveis explorações, os comandos afetam o script específico
-somente instância. Observe que se um script diferente também chamar enable_items, ele
-irá substituir a última chamada (então você pode querer chamar este comando no início
-do seu script sem assumir que ele ainda está em vigor).
+這些指令會切換玩家與 NPC 互動時變更裝備的功能。
+為避免可能遭到漏洞利用，指令效果僅限於目前腳本執行個體。
+請注意，若其他腳本也呼叫 enable_items，便會覆蓋前一次呼叫的設定；
+因此建議在腳本開始時呼叫此指令，不要假設先前的設定仍然有效。
 
-A configuração padrão, 'item_enabled_npc', é definida em 'conf/battle/items.conf'.
+預設設定 'item_enabled_npc' 定義於 'conf/battle/items.conf'。
 
 ---------------------------------------
 
