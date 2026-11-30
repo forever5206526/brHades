@@ -1,12 +1,12 @@
 ###########################################################################
-# Abracadabra Database
+# 魔力之書資料庫
 ###########################################################################
 #
-# Abracadabra Settings
+# 魔力之書設定
 #
 ###########################################################################
-# - Skill             Skill to be casted by Abracadabra.
-#   Probability:      Probability of skill compared to others in database (1 = 0.01%, 10000 = 100%). (Default: 500)
-#     - Level         Skill level.
-#       Probability   Probability at specific skill level (1 = 0.01%, 10000 = 100%). (Default: 0)
+# - Skill             魔力之書可施放的技能。
+#   Probability:      此技能相較於資料庫中其他技能的施放機率（1 = 0.01%，10000 = 100%）。（預設值：500）
+#     - Level         技能等級。
+#       Probability   指定技能等級的施放機率（1 = 0.01%，10000 = 100%）。（預設值：0）
 ###########################################################################
