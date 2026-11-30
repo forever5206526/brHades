@@ -1,22 +1,22 @@
-//===== rAthena Script =======================================
-//= Sample: Skill
+//===== rAthena 腳本範例 =======================================
+//= 範例：技能
 //===== By: ==================================================
 //= rAthena Dev Team
-//===== Last Updated: ========================================
+//===== 最後更新： ========================================
 //= 20140208
-//===== Description: ========================================= 
-//= Demonstrates the 'skill' command.
+//===== 說明： ========================================= 
+//= 示範 'skill' 指令。
 //============================================================
 
-// skill <skill id>,<level>{,<flag>};
-//	flag=0 Grants the skill permanently
-//	flag=1 Grants the skill temporarily
-//	flag=2 Level bonus, stackable
-// If flag is undefined, it defaults to 1
-// View db/(pre-)re/skill_db.txt for skill IDs
+// skill <技能 ID>,<等級>{,<旗標>};
+//	flag=0 永久授予技能
+//	flag=1 暫時授予技能
+//	flag=2 等級加成，可堆疊
+// 若未指定 flag，預設值為 1
+// 技能 ID 請參閱 db/(pre-)re/skill_db.txt
 
 prontera,157,182,0	script	Skills	116,{
-	mes "What skill would you like?";
+	mes "您想使用哪個技能？";
 	next;
 	switch(select("First Aid:Play Dead:Heal:None")) {
 	case 1:
