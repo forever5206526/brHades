@@ -1,18 +1,18 @@
-//===== rAthena Script =======================================
-//= Sample: NPC Timers
+//===== rAthena 腳本範例 =======================================
+//= 範例：NPC 計時器
 //===== By: ==================================================
 //= rAthena Dev Team
-//===== Last Updated: ========================================
+//===== 最後更新： ========================================
 //= 20121003
-//===== Description: ========================================= 
-//= Demonstrates NPC timer commands.
+//===== 說明： ========================================= 
+//= 示範 NPC 計時器指令。
 //============================================================
 
 prontera,156,183,0	script	NPCtimerTest::npctimerX0000	116,{
 	mes "Timer value" + getnpctimer(0);
 	mes "State timer" + getnpctimer(1,"npctimerX0000");
 	mes "Number of events" + getnpctimer(2);
-	switch(select("Initialization:Stop:Start:Settings")) {
+	switch(select("初始化：停止：啟動：設定")) {
 	case 1:
 		initnpctimer;
 		close;
