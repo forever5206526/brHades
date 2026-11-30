@@ -609,7 +609,7 @@ int32 instance_create(int32 owner_id, const char *name, e_instance_mode mode) {
 	std::shared_ptr<s_instance_db> db = instance_search_db_name(name);
 
 	if (!db) {
-		ShowError("instance_create: Unknown instance %s creation was attempted.\n", name);
+		ShowError("instance_create：嘗試建立不存在的副本設定 %s。\n", name);
 		return -1;
 	}
 
@@ -623,7 +623,7 @@ int32 instance_create(int32 owner_id, const char *name, e_instance_mode mode) {
 			break;
 		case IM_CHAR:
 			if (!(sd = map_charid2sd(owner_id))) {
-				ShowError("instance_create: Character %d not found for instance '%s'.\n", owner_id, name);
+				ShowError("instance_create：找不到副本 '%s' 所需的角色 ID %d。\n", owner_id, name);
 				return -2;
 			}
 			if (sd->instance_id > 0)
@@ -631,7 +631,7 @@ int32 instance_create(int32 owner_id, const char *name, e_instance_mode mode) {
 			break;
 		case IM_PARTY:
 			if (!(pd = party_search(owner_id))) {
-				ShowError("instance_create: Party %d not found for instance '%s'.\n", owner_id, name);
+				ShowError("instance_create：找不到副本 '%s' 所需的隊伍 ID %d。\n", owner_id, name);
 				return -2;
 			}
 			if (pd->instance_id > 0)
@@ -639,7 +639,7 @@ int32 instance_create(int32 owner_id, const char *name, e_instance_mode mode) {
 			break;
 		case IM_GUILD:
 			if (!(gd = guild_search(owner_id))) {
-				ShowError("instance_create: Guild %d not found for instance '%s'.\n", owner_id, name);
+				ShowError("instance_create：找不到副本 '%s' 所需的公會 ID %d。\n", owner_id, name);
 				return -2;
 			}
 			if (gd->instance_id > 0)
@@ -647,14 +647,14 @@ int32 instance_create(int32 owner_id, const char *name, e_instance_mode mode) {
 			break;
 		case IM_CLAN:
 			if (!(cd = clan_search(owner_id))) {
-				ShowError("instance_create: Clan %d not found for instance '%s'.\n", owner_id, name);
+				ShowError("instance_create：找不到副本 '%s' 所需的氏族 ID %d。\n", owner_id, name);
 				return -2;
 			}
 			if (cd->instance_id > 0)
 				return -3; // Clan already instancing
 			break;
 		default:
-			ShowError("instance_create: Unknown mode %u for owner_id %d and name %s.\n", mode, owner_id, name);
+			ShowError("instance_create：副本名稱 %s 的擁有者 ID %d 指定了未知模式 %u。\n", mode, owner_id, name);
 			return -2;
 	}
 
@@ -699,7 +699,7 @@ int32 instance_create(int32 owner_id, const char *name, e_instance_mode mode) {
 	clif_instance_create(instance_id, instance_wait.id.size());
 	instance_subscription_timer(0,0,0,0);
 
-	ShowInfo("[Instance] Created: %s (%d)\n", name, instance_id);
+	ShowInfo("[副本] 已建立：%s（%d）。\n", name, instance_id);
 
 	// Start the instance timer on instance creation
 	instance_startkeeptimer(entry, instance_id);
@@ -740,7 +740,7 @@ size_t instance_addmap( int32 instance_id ){
 
 	// Add initial map
 	if ((m = map_addinstancemap(db->enter.map, instance_id, db->nomapflag)) < 0) {
-		ShowError("instance_addmap: Failed to create initial map for instance '%s' (%d).\n", db->name.c_str(), instance_id);
+		ShowError("instance_addmap：無法為副本 '%s'（%d）建立初始地圖。\n", db->name.c_str(), instance_id);
 		return 0;
 	}
 
@@ -823,7 +823,7 @@ int16 instance_mapid(int16 m, int32 instance_id)
 	const char *name = map_mapid2mapname(m);
 
 	if (name == nullptr) {
-		ShowError("instance_mapid: Map ID %d does not exist.\n", m);
+		ShowError("instance_mapid：地圖 ID %d 不存在。\n", m);
 		return -1;
 	}
 
@@ -1055,7 +1055,7 @@ e_instance_enter instance_enter(map_session_data *sd, int32 instance_id, const c
 	std::shared_ptr<s_instance_db> db = instance_search_db_name(name);
 
 	if (!db) {
-		ShowError("instance_enter: Unknown instance \"%s\".\n", name);
+		ShowError("instance_enter：未知的副本「%s」。\n", name);
 		return IE_OTHER;
 	}
 
@@ -1281,14 +1281,14 @@ void do_reload_instance(void)
 					instance_id = cd->instance_id;
 					break;
 				default:
-					ShowError("do_reload_instance: Unexpected instance mode for instance %s (id=%d, mode=%u).\n", (db) ? db->name.c_str() : "Unknown", mapdata->instance_id, (uint8)idata->mode);
+					ShowError("do_reload_instance：副本 %s 的模式不符合預期（ID=%d，模式=%u）。\n", (db) ? db->name.c_str() : "Unknown", mapdata->instance_id, (uint8)idata->mode);
 					continue;
 			}
 			if (db && instance_enter(sd, instance_id, db->name.c_str(), -1, -1) == IE_OK) { // All good
 				clif_displaymessage(sd->fd, msg_txt(sd, 515)); // Instance has been reloaded
 				instance_reqinfo(sd, instance_id);
 			} else // Something went wrong
-				ShowError("do_reload_instance: Error setting character at instance start: character_id=%d instance=%s.\n", sd->status.char_id, db->name.c_str());
+				ShowError("do_reload_instance：設定副本起始角色時發生錯誤（角色 ID=%d，副本=%s）。\n", sd->status.char_id, db->name.c_str());
 		}
 	}
 	mapit_free(iter);
