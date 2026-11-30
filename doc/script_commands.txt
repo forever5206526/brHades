@@ -9709,18 +9709,18 @@ QMARK_PURPLE - 紫色標記。
 為戰場使用者介面系統預約一張戰場地圖。地圖預約後，系統就不會再建立相同的佇列，
 並允許玩家加入正在進行的戰場活動。
 
-若 <ended> 為 true，則會將戰場標記為已結束，避免新玩家加入。
+若 <是否結束> 為 true，則會將戰場標記為已結束，避免新玩家加入。
 此狀態用於玩家領取戰場徽章的期間。
 
 ---------------------------------------
 
-*bg_unbook("<nome_do_mapa_do_campo_de_batalha>");
+*bg_unbook("<戰場地圖名稱>");
 
 從戰場 UI 系統中取消預約指定地圖。地圖取消預約後，就能再次建立佇列。
 
 ---------------------------------------
 
-*bg_desert({<id_char>});
+*bg_desert({<角色 ID>});
 
 功能與 'bg_leave' 相同，但會將玩家標記為逃兵，使其在 battleground_db 指定的時間內無法加入其他佇列（預設為 10 分鐘）。
 
@@ -9728,7 +9728,7 @@ QMARK_PURPLE - 紫色標記。
 
 ---------------------------------------
 
-*bg_warp <Grupo de Batalha>,"<nome do mapa>",<x>,<y>;
+*bg_warp <戰場隊伍 ID>,"<地圖名稱>",<x>,<y>;
 
 此指令類似 'warp'。
 將 <戰場隊伍> 的所有成員傳送至指定地圖及座標。
@@ -9740,8 +9740,8 @@ QMARK_PURPLE - 紫色標記。
 
 ---------------------------------------
 
-*bg_monster <Grupo de Batalha>,"<nome do mapa>",<x>,<y>,"<nome a ser exibido>",<id do mob>,"<rótulo do evento>";
-*bg_monster(<Grupo de Batalha>,"<nome do mapa>",<x>,<y>,"<nome a ser exibido>",<id do mob>,"<rótulo do evento>");
+*bg_monster <戰場隊伍 ID>,"<地圖名稱>",<x>,<y>,"<顯示名稱>",<怪物 ID>,"<事件標籤>";
+*bg_monster(<戰場隊伍 ID>,"<地圖名稱>",<x>,<y>,"<顯示名稱>",<怪物 ID>,"<事件標籤>");
 
 此指令類似 "monster"。
 產生一隻效忠於指定戰場隊伍的怪物。
@@ -9760,7 +9760,7 @@ QMARK_PURPLE - 紫色標記。
 
 ---------------------------------------
 
-*bg_monster_set_team <GID>,<Grupo de Batalha>;
+*bg_monster_set_team <GID>,<戰場隊伍 ID>;
 
 此指令會變更戰場中怪物的效忠隊伍。
 可在使用 'bg_monster' 產生怪物時取得其 GID。
@@ -9783,7 +9783,7 @@ OnTimer1000:
 
 ---------------------------------------
 
-*bg_leave {<id_caractere>};
+*bg_leave {<角色 ID>};
 
 將目前附加的玩家從其戰場隊伍中移除。
 
@@ -9791,13 +9791,13 @@ OnTimer1000:
 
 ---------------------------------------
 
-*bg_destroy <Battle Group>;
+*bg_destroy <戰場隊伍 ID>;
 
 摧毀為該戰場建立的戰場隊伍。
 
 ---------------------------------------
 
-*areapercentheal "<nome do mapa>",<x1>,<y1>,<x2>,<y2>,<hp>,<sp>;
+*areapercentheal "<地圖名稱>",<x1>,<y1>,<x2>,<y2>,<HP 百分比>,<SP 百分比>;
 
 恢復指定範圍內玩家最大 HP／SP 的指定百分比。
 此指令主要用於戰場腳本，但不限於戰場用途。
@@ -9808,7 +9808,7 @@ OnTimer1000:
 
 ---------------------------------------
 
-*bg_get_data(<Grupo de Batalha>,<tipo>);
+*bg_get_data(<戰場隊伍 ID>,<類型>);
 
 取得指定戰場隊伍的相關資料。<type> 可使用以下數值：
 
@@ -9818,13 +9818,13 @@ OnTimer1000:
 
 ---------------------------------------
 
-*bg_getareusers(<Grupo de Batalha>,"<nome do mapa>",<x0>,<y0>,<x1>,<y1>);
+*bg_getareusers(<戰場隊伍 ID>,"<地圖名稱>",<x0>,<y0>,<x1>,<y1>);
 
 取得指定地圖及矩形範圍內，屬於指定戰場隊伍的玩家數量。
 
 ---------------------------------------
 
-*bg_updatescore "<nome do mapa>",<Pontuação Guillaume>,<Pontuação Croix>;
+*bg_updatescore "<地圖名稱>",<Guillaume 隊伍分數>,<Croix 隊伍分數>;
 
 此指令會強制更新目前顯示的計分板。
 只有在地圖設定為第 2 類戰場時才能使用：
@@ -9832,7 +9832,7 @@ mapflag <map name> battleground 2
 
 ---------------------------------------
 
-*bg_info("<nome do campo de batalha>", <tipo>);
+*bg_info("<戰場名稱>",<類型>);
 
 從資料庫中取得指定 <戰場名稱> 的相關資料。必須啟用 feature.bgqueue。
 <type> 可使用以下數值：
