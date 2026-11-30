@@ -9588,7 +9588,7 @@ Adicione a missão <ID2> ao registro de missões e o estado será "ativo".
 
 ---------------------------------------
 
-*isbegin_quest(<ID>{,<id_char>})
+*isbegin_quest(<任務 ID>{,<角色 ID>})
 
 回傳任務狀態：
 	0 = 任務尚未開始（不在任務紀錄中）。
@@ -9597,7 +9597,7 @@ Adicione a missão <ID2> ao registro de missões e o estado será "ativo".
 
 ---------------------------------------
 
-*showevent <ícone>{,<cor da marca>{,<id_do_caractere>}}
+*showevent <圖示>{,<小地圖標記顏色>{,<角色 ID>}}
 
 在 NPC 上方顯示表情，也可以選擇在小地圖上顯示彩色標記，類似 "viewpoint" 或 "viewpointmap"。
 此功能用來表示 NPC 有任務或活動要提供給特定玩家。
@@ -9622,7 +9622,7 @@ QMARK_PURPLE - 紫色標記。
 
 ---------------------------------------
 
-*open_quest_ui {<ID da missão>,{<ID do caractere>}};
+*open_quest_ui {<任務 ID>,{<角色 ID>}};
 
 為目前附加的玩家或指定角色 ID 開啟任務介面。
 若任務 ID 設為 0，就會開啟主要任務介面；若任務 ID 不為 0，則會開啟指定任務的介面。
@@ -9637,7 +9637,7 @@ QMARK_PURPLE - 紫色標記。
 ============================
 ---------------------------------------
 
-*waitingroom2bg_single(<grupo de batalha>,{"<nome do mapa>",<x>,<y>{,"<nome do npc>"}});
+*waitingroom2bg_single(<戰場隊伍 ID>,{"<地圖名稱>",<x>,<y>{,"<NPC 名稱>"}});
 
 將指定 NPC 聊天室中第一位等待的玩家加入現有戰場隊伍。
 玩家也會被傳送至該戰場隊伍的預設重生點，或指定 <地圖> 的 <x>、<y> 座標。
@@ -9645,7 +9645,7 @@ QMARK_PURPLE - 紫色標記。
 
 ---------------------------------------
 
-*waitingroom2bg("<nome do mapa>",<x>,<y>,{"<Evento ao sair>","<Evento ao morrer>"{,"<Nome do NPC>"}});
+*waitingroom2bg("<地圖名稱>",<x>,<y>,{"<離開事件>","<死亡事件>"{,"<NPC 名稱>"}});
 
 <地圖名稱>、<x>、<y> 用來指定重生基地位置；玩家死亡時，隊伍成員會在此處重生。
 <On Quit Event> 是附加至角色的 NPC 事件標籤，並會在玩家重新登入時執行（選用）。
@@ -9667,9 +9667,9 @@ QMARK_PURPLE - 紫色標記。
 
 ---------------------------------------
 
-*bg_create("<nome do mapa>",<x>,<y>{,"<Evento ao sair>","<Evento ao morrer>"});
+*bg_create("<地圖名稱>",<x>,<y>{,"<離開事件>","<死亡事件>"});
 
-Cria uma instância do grupo de batalha do campo de batalha que pode ser usada com outros comandos do campo de batalha.
+建立一個戰場隊伍實例，供其他戰場指令使用。
 
 <地圖名稱>、<x>、<y> 用來指定重生基地位置；玩家死亡時，隊伍成員會在此處重生。
 <On Quit Event> 是附加至角色的 NPC 事件標籤，並會在玩家重新登入時執行（選用）。
@@ -9679,11 +9679,11 @@ Cria uma instância do grupo de batalha do campo de batalha que pode ser usada c
 這樣可以更靈活地處理 <On Death Event>。玩家必須在 <On Death Event> 結束前，
 由腳本將其傳送至所需位置。
 
-Retorna o ID do grupo de batalha em caso de sucesso. Retorna 0 em caso de falha.
+成功時回傳戰場隊伍 ID；失敗時回傳 0。
 
 ---------------------------------------
 
-*bg_join(<grupo de batalha>,{"<nome do mapa>",{<x>,<y>{,<id do caractere>}});
+*bg_join(<戰場隊伍 ID>,{"<地圖名稱>",{<x>,<y>{,<角色 ID>}});
 
 將目前附加的玩家（或指定的 <char id>）加入現有戰場隊伍。
 玩家也會被傳送至該戰場隊伍的預設重生點，或指定 <地圖> 的 <x>、<y> 座標。
@@ -9693,7 +9693,7 @@ Retorna o ID do grupo de batalha em caso de sucesso. Retorna 0 em caso de falha.
 
 ---------------------------------------
 
-*bg_team_setxy <ID do Grupo de Batalha>,<x>,<y>;
+*bg_team_setxy <戰場隊伍 ID>,<x>,<y>;
 
 將指定戰場隊伍在同一張地圖上的重生點更新為 x、y 座標。<戰場隊伍 ID> 可透過 getcharid(4) 取得。
 
@@ -9704,7 +9704,7 @@ Retorna o ID do grupo de batalha em caso de sucesso. Retorna 0 em caso de falha.
 
 ---------------------------------------
 
-*bg_reserve("<nome_do_mapa_do_campo_de_batalha>"{,<finalizado>});
+*bg_reserve("<戰場地圖名稱>"{,<是否結束>});
 
 為戰場使用者介面系統預約一張戰場地圖。地圖預約後，系統就不會再建立相同的佇列，
 並允許玩家加入正在進行的戰場活動。
