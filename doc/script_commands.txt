@@ -9422,119 +9422,119 @@ ILI_OWNER - 擁有者 ID。
 			  IM_CLAN - 氏族 ID。
 
 範例：
-	// Retorna o nome da instância anexada ao npc.
+	// 取得目前附加 NPC 所屬的副本名稱。
 	.@instance_name$ = instance_live_info(ILI_NAME);
 
-	// Retorna o ID do proprietário da guilda do ID de instância fornecido.
+	// 取得指定公會副本的擁有者 ID。
 	.@owner = instance_live_info(ILI_OWNER, instance_id(IM_GUILD));
 
 ---------------------------------------
 
 *instance_list(<"nome do mapa">{,<modo de instância>});
 
-Cria a matriz '.@instance_list' com possíveis IDs de instância para o <nome do mapa> fornecido e <modo> opcional.
-Retorna o tamanho do array '.@instance_list'.
+建立 '.@instance_list' 陣列，內容為指定 <地圖名稱> 及選用 <模式> 可用的副本 ID。
+回傳 '.@instance_list' 陣列的大小。
 
-Opções de modo de instância: IM_NONE, IM_CHAR, IM_PARTY, IM_GUILD ou IM_CLAN
-Se o modo de instância não for fornecido, ele retornará todos os IDs de instância para esse mapa.
+副本模式選項：IM_NONE、IM_CHAR、IM_PARTY、IM_GUILD 或 IM_CLAN。
+若未提供副本模式，則會回傳該地圖的所有副本 ID。
 
 範例：
-	// Este exemplo pressupõe que há várias instâncias no mapa de Prontera.
+	// 此範例假設 Prontera 地圖上有多個副本。
 	.@size = instance_list("prontera");
-	para ( .@i = 0; .@i < .@tamanho; ++.@i )
+	for ( .@i = 0; .@i < .@size; ++.@i )
 		mes instance_mapname("prontera", .@instance_list[.@i]);
-	//a saída seria uma lista de todas as cópias do prontera que estão ativas no servidor.
+	// 輸出會列出伺服器上所有啟用中的 Prontera 副本。
 
 ---------------------------------------
 
 *getinstancevar(<variável>,<id da instância>);
 
-Retorna uma referência a uma variável de instância (prefixo ') do ID de instância específico.
-Isso só pode ser usado para obter ' variáveis.
+回傳指定副本 ID 中的副本變數參照（以 ' 為前綴）。
+此指令只能用來取得 ' 變數。
 
 範例：
-	// Isso setá a variável .@s para o valor da variável 'var' do ID de instância específico.
+	// 將指定副本 ID 中的 'var' 變數值指定給 .@s。
 	set .@s, getinstancevar('var, instance_id(IM_PARTY));
 
-	// Isso setá a variável 'var' do ID de instância específico como 1.
+	// 將指定副本 ID 中的 'var' 變數設為 1。
 	set getinstancevar('var, instance_id(IM_GUILD)), 1;
 
 ---------------------------------------
 
 *setinstancevar(<variável>,<valor>,<id da instância>);
 
-Este comando setá uma variável de instância para o valor resultante da expressão.
-Veja o comando 'set' para mais informações.
+此指令會將副本變數設定為運算式的結果值。
+詳細資訊請參閱 'set' 指令。
 
-Retorna a referência da variável.
+回傳該變數的參照。
 
 範例：
-	// Isso setá a variável 'var' do ID de instância específico como 9.
+	// 將指定副本 ID 中的 'var' 變數設為 9。
 	setinstancevar('var, 9, instance_id(IM_GUILD));
 
 ---------------------------------------
 
 =========================
-|8.- Comandos do Quest Log.|
+|8. 任務紀錄指令|
 =========================
 ---------------------------------------
 
 *questinfo <Ícone>{,<Cor da marca do mapa>{,"<condição>"}};
 
-Este comando deve ser usado somente em rótulos OnInit/OnInstanceInit.
-Mostre uma emoção em cima de um NPC e, opcionalmente, uma marca colorida no minimapa, como "viewpoint" ou "viewpointmap".
-Quando um usuário realiza alguma ação, cada NPC é verificado em busca de informações de missão que foram definidas no mapa.
-Se questinfo estiver presente, ele verificará se o jogador atende à condição.
-Se ele/ela fizer isso ou nenhuma condição tiver sido definida, a bolha aparecerá.
+此指令只能在 OnInit／OnInstanceInit 事件標籤中使用。
+它會在 NPC 上方顯示表情，也可以選擇在小地圖上顯示彩色標記，類似 "viewpoint" 或 "viewpointmap"。
+當玩家執行某項動作時，系統會檢查地圖上每個 NPC 所設定的任務資訊。
+若 NPC 設有 questinfo，系統就會檢查玩家是否符合條件。
+若玩家符合條件，或未設定任何條件，就會顯示提示泡泡。
 
-Disponível <Ícone>:
+可用的 <圖示>：
 
-Nenhum ícone: QTYPE_NONE
-! Ícone da missão: QTYPE_QUEST
-? Ícone da missão: QTYPE_QUEST2
-! Ícone de trabalho: QTYPE_JOB
-? Ícone de trabalho: QTYPE_JOB2
-! Ícone do evento: QTYPE_EVENT
-? Ícone do evento: QTYPE_EVENT2
-Warg: QTYPE_WARG (somente para packetver < 20170315)
-Warg Face: QTYPE_WARG2 (Somente para packetver >= 20120410 e < 20170315)
-Clique em mim: QTYPE_CLICKME (somente para packetver >= 20170315)
-Missão diária: QTYPE_DAILYQUEST (somente para packetver >= 20170315)
-! Ícone do evento: QTYPE_EVENT3 (somente para packetver >= 20170315)
-Job Quest: QTYPE_JOBQUEST (Somente para packetver >= 20170315)
-Jumping Poring: QTYPE_JUMPING_PORING (Somente para packetver >= 20170315)
+無圖示：QTYPE_NONE
+! 任務圖示：QTYPE_QUEST
+? 任務圖示：QTYPE_QUEST2
+! 職業圖示：QTYPE_JOB
+? 職業圖示：QTYPE_JOB2
+! 活動圖示：QTYPE_EVENT
+? 活動圖示：QTYPE_EVENT2
+Warg：QTYPE_WARG（僅適用於 packetver < 20170315）
+Warg Face：QTYPE_WARG2（僅適用於 packetver >= 20120410 且 < 20170315）
+點擊我：QTYPE_CLICKME（僅適用於 packetver >= 20170315）
+每日任務：QTYPE_DAILYQUEST（僅適用於 packetver >= 20170315）
+! 活動圖示：QTYPE_EVENT3（僅適用於 packetver >= 20170315）
+職業任務：QTYPE_JOBQUEST（僅適用於 packetver >= 20170315）
+跳躍波利：QTYPE_JUMPING_PORING（僅適用於 packetver >= 20170315）
 
-<Map Mark Color>, quando usado, cria uma marca no minimapa do usuário na posição do NPC,
-os valores de cores disponíveis são:
+若有使用 <Map Mark Color>，就會在使用者的小地圖上，於 NPC 所在位置建立標記。
+可用的顏色值如下：
 
-QMARK_NONE - Nenhum marcador (padrão)
-QMARK_YELLOW - Marcador Amarelo
-QMARK_GREEN - Marcador verde
-QMARK_PURPLE - Marcador roxo
+QMARK_NONE - 無標記（預設值）。
+QMARK_YELLOW - 黃色標記。
+QMARK_GREEN - 綠色標記。
+QMARK_PURPLE - 紫色標記。
 
-<condição> pode ser qualquer expressão semelhante à <condição> no comando 'if'.
+<condition> 可以是任何類似 'if' 指令中 <condition> 的運算式。
 
-Lista de ações do jogador para acionar a condição questinfo:
-- Item adicionado/removido do inventário do jogador
-- Mudança de nível de base/trabalho
-- Mudança de emprego
-- Missão dada/apagada/concluída
-- Objetivo da missão atualizado (o personagem matou um monstro alvo da missão)
-- Deformar
+可觸發 questinfo 條件檢查的玩家動作：
+- 物品加入或移出玩家道具欄。
+- Base／Job 等級變更。
+- 職業變更。
+- 任務接取／刪除／完成。
+- 任務目標更新（角色擊殺任務指定怪物）。
+- 傳送。
 
 
-Exemplo:
-izlude,100,100,4 script Teste 844,{
-	mes "[Teste]";
-	mes "Olá Mundo.";
+範例：
+izlude,100,100,4 script TestNPC 844,{
+	mes "[TestNPC]";
+	mes "Hello World.";
 	close;
 
 OnInit:
-	// Exibe um ícone se o jogador completou a missão de caça fornecida e sua variável 'unknown_var' estiver acima de 0
-	questinfo QTYPE_QUEST, QMARK_AMARELO, "checkquest(1001,HUNTING) == 2 && unknown_var > 0";
+	// 若玩家已完成指定狩獵任務，且變數 'unknown_var' 大於 0，就顯示圖示。
+	questinfo QTYPE_QUEST, QMARK_YELLOW, "checkquest(1001,HUNTING) == 2 && unknown_var > 0";
 
-	//.. ou exibir um ícone se o jogador não iniciou a missão dada e ele/ela tem uma poção vermelha no inventário
-	questinfo QTYPE_QUEST, QMARK_AMARELO, "!isbegin_quest(1001) && countitem(501) == 1";
+	// 若玩家尚未開始指定任務，且道具欄中有一瓶紅色藥水，也會顯示圖示。
+	questinfo QTYPE_QUEST, QMARK_YELLOW, "!isbegin_quest(1001) && countitem(501) == 1";
 	end;
 }
 
@@ -9542,8 +9542,7 @@ OnInit:
 
 *questinfo_refresh {<id_char>};
 
-Este comando atualiza cada bolha de missão que foi definida no mapa de acordo
-para a condição questinfo para o jogador anexado/dado.
+此指令會依照 questinfo 條件，更新地圖上為目前附加或指定玩家設定的所有任務提示泡泡。
 
 ---------------------------------------
 
