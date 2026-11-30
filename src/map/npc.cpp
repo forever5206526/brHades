@@ -3906,7 +3906,7 @@ static const char* npc_parse_warp(char* w1, char* w2, char* w3, char* w4, const 
 	uint16 i = mapindex_name2id(to_mapname);
 
 	if (i == 0) {
-		ShowError("npc_parse_warp：未知的目的地地圖 '%s'，位於檔案 '%s' 第 '%d' 行。\n * w1=%s\n * w2=%s\n * w3=%s\n * w4=%s\n", filepath, strline(buffer, start - buffer), to_mapname, w1, w2, w3, w4);
+		ShowError("npc_parse_warp：地圖 '%s'（檔案 '%s' 第 '%d' 行）指定了未知目的地 '%s'。\n * w1=%s\n * w2=%s\n * w3=%s\n * w4=%s\n", filepath, strline(buffer, start - buffer), to_mapname, w1, w2, w3, w4);
 		return strchr(start, '\n');// skip and continue
 	}
 
@@ -4153,7 +4153,7 @@ static const char* npc_parse_shop(char* w1, char* w2, char* w3, char* w4, const 
 				id->name.c_str(), nameid2, value, (int32)(value * 0.75), id->value_sell, (int32)(id->value_sell * 1.24), filepath, strline(buffer, start - buffer));
 		}
 		if (type == NPCTYPE_MARKETSHOP && qty < -1) {
-			ShowWarning("npc_parse_shop: Item %s [%u] is stocked with invalid value %hd, changed to unlimited (-1). File '%s', line '%d'.\n",
+			ShowWarning("npc_parse_shop：物品 %s [%u] 的庫存數量 %hd 無效，已改為不限量（-1）。檔案 '%s' 第 '%d' 行。\n",
 				id->name.c_str(), nameid2, qty, filepath, strline(buffer, start - buffer));
 			qty = -1;
 		}
@@ -4355,7 +4355,7 @@ static const char* npc_skip_script(const char* start, const char* buffer, const 
 		}
 		else if( *p == '\0' )
 		{// end of buffer
-			ShowError("檔案 '%s' 第 '%d' 行缺少 %d 個右大括號。\n", curly_count, filepath, strline(buffer,p-buffer));
+			ShowError("缺少 %d 個右大括號，位置：檔案 '%s' 第 '%d' 行。\n", curly_count, filepath, strline(buffer,p-buffer));
 			return nullptr;// can't continue
 		}
 	}
@@ -4504,7 +4504,7 @@ static const char* npc_parse_script(char* w1, char* w2, char* w3, char* w4, cons
 	// Loop through labels to export them as necessary
 	for (i = 0; i < nd->u.scr.label_list_num; i++) {
 		if (npc_event_export(nd, i)) {
-			ShowWarning("npc_parse_script：事件重複 %s::%s（%s）。\n",
+			ShowWarning("npc_parse_script：事件 %s::%s（%s）重複定義。\n",
 				nd->exname, nd->u.scr.label_list[i].name, filepath);
 		}
 		npc_timerevent_export(nd, i);
@@ -4664,7 +4664,7 @@ const char* npc_parse_duplicate(char* w1, char* w2, char* w3, char* w4, const ch
 	// Loop through labels to export them as necessary
 	for (i = 0; i < nd->u.scr.label_list_num; i++) {
 		if (npc_event_export(nd, i)) {
-			ShowWarning("npc_parse_duplicate : duplicate event %s::%s (%s)\n",
+			ShowWarning("npc_parse_duplicate：事件 %s::%s（%s）重複定義。\n",
 				nd->exname, nd->u.scr.label_list[i].name, filepath);
 		}
 		npc_timerevent_export(nd, i);
@@ -4911,7 +4911,7 @@ static void npc_market_checkall(void) {
 	if (!db_size(NPCMarketDB))
 		return;
 	else {
-		ShowInfo("Verificando '" CL_WHITE "%d" CL_RESET "' Mercados NPC...\n", db_size(NPCMarketDB));
+		ShowInfo("正在檢查 NPC 市集數量：'" CL_WHITE "%d" CL_RESET "' 個……\n", db_size(NPCMarketDB));
 		NPCMarketDB->foreach(NPCMarketDB, npc_market_checkall_sub);
 		ShowStatus("Concluida a verificacao de '" CL_WHITE "%d" CL_RESET "' Mercados NPC.\n", db_size(NPCMarketDB));
 		NPCMarketDB->clear(NPCMarketDB, npc_market_free);
@@ -4951,12 +4951,12 @@ static void npc_market_fromsql(void) {
 		std::shared_ptr<item_data> id = item_db.find(list.nameid);
 
 		if (id == nullptr) {
-			ShowWarning("npc_market_fromsql: Item de venda invalido na tabela '%s' (id '%u').\n", market_table, list.nameid);
+			ShowWarning("npc_market_fromsql：資料表 '%s' 中的販售物品無效（ID：'%u'）。\n", market_table, list.nameid);
 			continue;
 		}
 
 		if (list.value * 0.75 < id->value_sell * 1.24) { // Exploit possible: you can buy and sell back with profit
-//			ShowWarning("npc_market_fromsql: O preco de compra com desconto (%d->%d) do item %s [%u] e menor que o preco de venda cobrado a mais (%d->%d) na tabela '%s'. Atribuindo ao valor de venda atual.\n",
+//			ShowWarning("npc_market_fromsql：資料表 '%s' 中物品 %s [%u] 的折扣後購買價格（%d->%d）低於加價後售價（%d->%d），已調整為目前售價。\n",
 //						id->name.c_str(), list.nameid, list.value, (int32)(list.value * 0.75), id->value_sell, (int32)(id->value_sell * 1.24), market_table);
 			list.value = id->value_sell;
 		}
@@ -5168,7 +5168,7 @@ static const char* npc_parse_function(char* w1, char* w2, char* w3, char* w4, co
 	script_start = strstr(start, "\t{");
 	end = strchr(start, '\n');
 	if (*w4 != '{' || script_start == nullptr || (end != nullptr && script_start > end)) {
-		ShowError("npc_parse_function: Missing left curly '%%TAB%%{' in file '%s', line '%d'. Skipping the rest of the file.\n * w1=%s\n * w2=%s\n * w3=%s\n * w4=%s\n", filepath, strline(buffer, start - buffer), w1, w2, w3, w4);
+		ShowError("npc_parse_function：檔案 '%s' 第 '%d' 行缺少左大括號 '%%TAB%%{'，已略過檔案其餘內容。\n * w1=%s\n * w2=%s\n * w3=%s\n * w4=%s\n", filepath, strline(buffer, start - buffer), w1, w2, w3, w4);
 		return nullptr;// can't continue
 	}
 	++script_start;
@@ -5185,7 +5185,7 @@ static const char* npc_parse_function(char* w1, char* w2, char* w3, char* w4, co
 	if (func_db->put(func_db, db_str2key(w3), db_ptr2data(script), &old_data)) {
 		struct script_code* oldscript = (struct script_code*)db_data2ptr(&old_data);
 
-		ShowInfo("npc_parse_function: Overwriting user function [%s] (%s:%d)\n", w3, filepath, strline(buffer, start - buffer));
+		ShowInfo("npc_parse_function：正在覆寫使用者函式 [%s]（%s：%d）。\n", w3, filepath, strline(buffer, start - buffer));
 		script_free_code(oldscript);
 	}
 
@@ -5237,12 +5237,12 @@ static const char* npc_parse_mob(char* w1, char* w2, char* w3, char* w4, const c
 		|| sscanf(w3, "%23[^,],%11d", mobname, &mob_lv) < 1
 		|| (w4count = sscanf(w4, "%23[^,],%11d,%11u,%11u,%77[^,],%11d,%11d[^\t\r\n]", sprite, &num, &delay, &mob.delay2, mob.eventname, &size, &ai)) < 2)
 	{
-		ShowError("npc_parse_mob: Invalid mob definition in file '%s', line '%d'.\n * w1=%s\n * w2=%s\n * w3=%s\n * w4=%s\n", filepath, strline(buffer, start - buffer), w1, w2, w3, w4);
+		ShowError("npc_parse_mob：檔案 '%s' 第 '%d' 行的怪物定義無效。\n * w1=%s\n * w2=%s\n * w3=%s\n * w4=%s\n", filepath, strline(buffer, start - buffer), w1, w2, w3, w4);
 		return strchr(start, '\n');// skip and continue
 	}
 	if (mapindex_name2id(mapname) == 0)
 	{
-		ShowError("npc_parse_mob: Unknown map '%s' in file '%s', line '%d'.\n", mapname, filepath, strline(buffer, start - buffer));
+		ShowError("npc_parse_mob：找不到地圖 '%s'（檔案 '%s' 第 '%d' 行）。\n", mapname, filepath, strline(buffer, start - buffer));
 		return strchr(start, '\n');// skip and continue
 	}
 	m = map_mapname2mapid(mapname);
@@ -5254,7 +5254,7 @@ static const char* npc_parse_mob(char* w1, char* w2, char* w3, char* w4, const c
 
 	if (x < 0 || x >= mapdata->xs || y < 0 || y >= mapdata->ys)
 	{
-		ShowError("npc_parse_mob: Spawn coordinates out of range: %s (%d,%d), map size is (%d,%d) - %s %s (file '%s', line '%d').\n", mapdata->name, x, y, (mapdata->xs - 1), (mapdata->ys - 1), w1, w3, filepath, strline(buffer, start - buffer));
+		ShowError("npc_parse_mob：地圖 %s 的怪物生成座標（%d，%d）超出範圍，地圖大小為（%d，%d）；資料：%s %s（檔案 '%s' 第 '%d' 行）。\n", mapdata->name, x, y, (mapdata->xs - 1), (mapdata->ys - 1), w1, w3, filepath, strline(buffer, start - buffer));
 		return strchr(start, '\n');// skip and continue
 	}
 
@@ -5267,24 +5267,24 @@ static const char* npc_parse_mob(char* w1, char* w2, char* w3, char* w4, const c
 		std::shared_ptr<s_mob_db> mob = mobdb_search_aegisname(sprite);
 
 		if (mob == nullptr) {
-			ShowError("npc_parse_mob: Unknown mob name %s (file '%s', line '%d').\n", sprite, filepath, strline(buffer, start - buffer));
+			ShowError("npc_parse_mob：未知的怪物名稱 %s（檔案 '%s' 第 '%d' 行）。\n", sprite, filepath, strline(buffer, start - buffer));
 			return strchr(start, '\n');// skip and continue
 		}
 		mob_id = mob->id;
 	}
 	else if (mobdb_checkid(mob_id) == 0) {	// check monster ID if exists!
-		ShowError("npc_parse_mob: Unknown mob ID %d (file '%s', line '%d').\n", mob_id, filepath, strline(buffer, start - buffer));
+		ShowError("npc_parse_mob：未知的怪物 ID %d（檔案 '%s' 第 '%d' 行）。\n", mob_id, filepath, strline(buffer, start - buffer));
 		return strchr(start, '\n');// skip and continue
 	}
 
 	if (num < 1 || num > 1000)
 	{
-		ShowError("npc_parse_mob: Invalid number of monsters %d, must be inside the range [1,1000] (file '%s', line '%d').\n", num, filepath, strline(buffer, start - buffer));
+		ShowError("npc_parse_mob：怪物數量 %d 無效，必須介於 1 至 1000（檔案 '%s' 第 '%d' 行）。\n", num, filepath, strline(buffer, start - buffer));
 		return strchr(start, '\n');// skip and continue
 	}
 
 	if (w4count > 2 && delay != 5000 && delay < battle_config.mob_respawn_time) {
-		ShowWarning("npc_parse_mob: Invalid delay %u for mob ID %d (file '%s', line '%d'), defaulting to 5 seconds.\n", delay, mob_id, filepath, strline(buffer, start - buffer));
+		ShowWarning("npc_parse_mob：怪物 ID %d 的延遲時間 %u 無效（檔案 '%s' 第 '%d' 行），已改用 5 秒。\n", delay, mob_id, filepath, strline(buffer, start - buffer));
 		mob.delay1 = 5000;
 	}
 	else
@@ -5292,19 +5292,19 @@ static const char* npc_parse_mob(char* w1, char* w2, char* w3, char* w4, const c
 
 	if (mob.state.size > SZ_BIG && size != -1)
 	{
-		ShowError("npc_parse_mob: Invalid size number %d for mob ID %d (file '%s', line '%d').\n", mob.state.size, mob_id, filepath, strline(buffer, start - buffer));
+		ShowError("npc_parse_mob：怪物 ID %d 的體型數值 %d 無效（檔案 '%s' 第 '%d' 行）。\n", mob.state.size, mob_id, filepath, strline(buffer, start - buffer));
 		return strchr(start, '\n');
 	}
 
 	if ((mob.state.ai < AI_NONE || mob.state.ai >= AI_MAX) && ai != -1)
 	{
-		ShowError("npc_parse_mob: Invalid ai %d for mob ID %d (file '%s', line '%d').\n", mob.state.ai, mob_id, filepath, strline(buffer, start - buffer));
+		ShowError("npc_parse_mob：怪物 ID %d 的 AI 類型 %d 無效（檔案 '%s' 第 '%d' 行）。\n", mob.state.ai, mob_id, filepath, strline(buffer, start - buffer));
 		return strchr(start, '\n');
 	}
 
 	if ((mob_lv == 0 || mob_lv > MAX_LEVEL) && mob_lv != -1)
 	{
-		ShowError("npc_parse_mob: Invalid level %d for mob ID %d (file '%s', line '%d').\n", mob_lv, mob_id, filepath, strline(buffer, start - buffer));
+		ShowError("npc_parse_mob：怪物 ID %d 的等級 %d 無效（檔案 '%s' 第 '%d' 行）。\n", mob_lv, mob_id, filepath, strline(buffer, start - buffer));
 		return strchr(start, '\n');
 	}
 
@@ -5323,7 +5323,7 @@ static const char* npc_parse_mob(char* w1, char* w2, char* w3, char* w4, const c
 		mob.state.ai = static_cast<enum mob_ai>(ai);
 
 	if (mob.xs < 0) {
-		ShowWarning("npc_parse_mob: Negative x-span %hd for mob ID %d (file '%s', line '%d'). Defaulting to map-wide.\n", mob.xs, mob_id, filepath, strline(buffer, start - buffer));
+		ShowWarning("npc_parse_mob：怪物 ID %d 的 X 軸生成範圍 %hd 為負數（檔案 '%s' 第 '%d' 行），已改用整張地圖範圍。\n", mob.xs, mob_id, filepath, strline(buffer, start - buffer));
 		mob.xs = 0;
 	}
 	else if (mob.xs == 0 && mob.x > 0) {
@@ -5333,7 +5333,7 @@ static const char* npc_parse_mob(char* w1, char* w2, char* w3, char* w4, const c
 	}
 
 	if (mob.ys < 0) {
-		ShowWarning("npc_parse_mob: Negative y-span %hd for mob ID %d (file '%s', line '%d'). Defaulting to map-wide.\n", mob.ys, mob_id, filepath, strline(buffer, start - buffer));
+		ShowWarning("npc_parse_mob：怪物 ID %d 的 Y 軸生成範圍 %hd 為負數（檔案 '%s' 第 '%d' 行），已改用整張地圖範圍。\n", mob.ys, mob_id, filepath, strline(buffer, start - buffer));
 		mob.ys = 0;
 	}
 	else if (mob.ys == 0 && mob.y > 0) {
@@ -5362,7 +5362,7 @@ static const char* npc_parse_mob(char* w1, char* w2, char* w3, char* w4, const c
 	}
 
 	if (mob.delay1 > 0xfffffff || mob.delay2 > 0xfffffff) {
-		ShowError("npc_parse_mob: Invalid spawn delays %u %u (file '%s', line '%d').\n", mob.delay1, mob.delay2, filepath, strline(buffer, start - buffer));
+		ShowError("npc_parse_mob：怪物生成延遲 %u、%u 無效（檔案 '%s' 第 '%d' 行）。\n", mob.delay1, mob.delay2, filepath, strline(buffer, start - buffer));
 		return strchr(start, '\n');// skip and continue
 	}
 
@@ -5377,7 +5377,7 @@ static const char* npc_parse_mob(char* w1, char* w2, char* w3, char* w4, const c
 	//Verify dataset.
 	if (!mob_parse_dataset(&mob))
 	{
-		ShowError("npc_parse_mob: Invalid dataset for monster ID %d (file '%s', line '%d').\n", mob_id, filepath, strline(buffer, start - buffer));
+		ShowError("npc_parse_mob：怪物 ID %d 的資料無效（檔案 '%s' 第 '%d' 行）。\n", mob_id, filepath, strline(buffer, start - buffer));
 		return strchr(start, '\n');// skip and continue
 	}
 
@@ -5430,12 +5430,12 @@ static const char* npc_parse_mapflag(char* w1, char* w2, char* w3, char* w4, con
 
 	// w1=<mapname>
 	if (sscanf(w1, "%15[^,]", mapname) != 1) {
-		ShowError("npc_parse_mapflag: Invalid mapflag definition in file '%s', line '%d'.\n * w1=%s\n * w2=%s\n * w3=%s\n * w4=%s\n", filepath, strline(buffer, start - buffer), w1, w2, w3, w4);
+		ShowError("npc_parse_mapflag：檔案 '%s' 第 '%d' 行的地圖旗標定義無效。\n * w1=%s\n * w2=%s\n * w3=%s\n * w4=%s\n", filepath, strline(buffer, start - buffer), w1, w2, w3, w4);
 		return strchr(start, '\n');// skip and continue
 	}
 	m = map_mapname2mapid(mapname);
 	if (m < 0) {
-		ShowWarning("npc_parse_mapflag: Unknown map '%s' in file '%s', line '%d'.\n * w1=%s\n * w2=%s\n * w3=%s\n * w4=%s\n", mapname, filepath, strline(buffer, start - buffer), w1, w2, w3, w4);
+		ShowWarning("npc_parse_mapflag：找不到地圖 '%s'（檔案 '%s' 第 '%d' 行）。\n * w1=%s\n * w2=%s\n * w3=%s\n * w4=%s\n", mapname, filepath, strline(buffer, start - buffer), w1, w2, w3, w4);
 		return strchr(start, '\n');// skip and continue
 	}
 
@@ -5446,7 +5446,7 @@ static const char* npc_parse_mapflag(char* w1, char* w2, char* w3, char* w4, con
 
 	switch (mapflag) {
 	case MF_INVALID:
-		ShowError("npc_parse_mapflag: unrecognized mapflag '%s' (file '%s', line '%d').\n", w3, filepath, strline(buffer, start - buffer));
+		ShowError("npc_parse_mapflag：無法識別的地圖旗標 '%s'（檔案 '%s' 第 '%d' 行）。\n", w3, filepath, strline(buffer, start - buffer));
 		break;
 	case MF_NOSAVE: {
 		char savemap[MAP_NAME_LENGTH_EXT];
@@ -5460,7 +5460,7 @@ static const char* npc_parse_mapflag(char* w1, char* w2, char* w3, char* w4, con
 		else if (state && sscanf(w4, "%15[^,],%6hd,%6hd", savemap, &args.nosave.x, &args.nosave.y) == 3) {
 			args.nosave.map = mapindex_name2id(savemap);
 			if (!args.nosave.map) {
-				ShowWarning("npc_parse_mapflag: Specified save point map '%s' for mapflag 'nosave' not found (file '%s', line '%d'), using 'SavePoint'.\n * w1=%s\n * w2=%s\n * w3=%s\n * w4=%s\n", savemap, filepath, strline(buffer, start - buffer), w1, w2, w3, w4);
+				ShowWarning("npc_parse_mapflag：找不到 mapflag 'nosave' 指定的存檔地圖 '%s'（檔案 '%s' 第 '%d' 行），改用 'SavePoint'。\n * w1=%s\n * w2=%s\n * w3=%s\n * w4=%s\n", savemap, filepath, strline(buffer, start - buffer), w1, w2, w3, w4);
 				args.nosave.x = -1;
 				args.nosave.y = -1;
 			}
@@ -5479,7 +5479,7 @@ static const char* npc_parse_mapflag(char* w1, char* w2, char* w3, char* w4, con
 				args.nightmaredrop.drop_id = -1;
 			else if (!item_db.exists((args.nightmaredrop.drop_id = strtol(drop_arg1, nullptr, 10)))) {
 				args.nightmaredrop.drop_id = 0;
-				ShowWarning("npc_parse_mapflag: Invalid item ID '%d' supplied for mapflag 'pvp_nightmaredrop' (file '%s', line '%d'), removing.\n * w1=%s\n * w2=%s\n * w3=%s\n * w4=%s\n", args.nightmaredrop.drop_id, filepath, strline(buffer, start - buffer), w1, w2, w3, w4);
+				ShowWarning("npc_parse_mapflag：mapflag 'pvp_nightmaredrop' 指定的物品 ID '%d' 無效（檔案 '%s' 第 '%d' 行），已移除該項設定。\n * w1=%s\n * w2=%s\n * w3=%s\n * w4=%s\n", args.nightmaredrop.drop_id, filepath, strline(buffer, start - buffer), w1, w2, w3, w4);
 				break;
 			}
 			if (!strcmpi(drop_arg2, "inventory"))
@@ -5530,7 +5530,7 @@ static const char* npc_parse_mapflag(char* w1, char* w2, char* w3, char* w4, con
 			if (sscanf(w4, "%11d", &args.flag_val) == 1)
 				map_setmapflag_sub(m, MF_RESTRICTED, true, &args);
 			else // Could not be read, no value defined; don't remove as other restrictions may be set on the map
-				ShowWarning("npc_parse_mapflag: Zone value not set for the restricted mapflag! Skipped flag from %s (file '%s', line '%d').\n", map_mapid2mapname(m), filepath, strline(buffer, start - buffer));
+				ShowWarning("npc_parse_mapflag：限制型地圖旗標未設定 Zone 值！已略過地圖 %s 的旗標（檔案 '%s' 第 '%d' 行）。\n", map_mapid2mapname(m), filepath, strline(buffer, start - buffer));
 		}
 		else
 			map_setmapflag(m, MF_RESTRICTED, false);
@@ -5574,7 +5574,7 @@ static const char* npc_parse_mapflag(char* w1, char* w2, char* w3, char* w4, con
 					int64 val_tmp;
 
 					if (!script_get_constant(caster_constant, &val_tmp)) {
-						ShowError("npc_parse_mapflag: Unknown constant '%s'. Skipping (file '%s', line '%d').\n", caster_constant, filepath, strline(buffer, start - buffer));
+						ShowError("npc_parse_mapflag：未知常數 '%s'，已略過（檔案 '%s' 第 '%d' 行）。\n", caster_constant, filepath, strline(buffer, start - buffer));
 						break;
 					}
 
@@ -5592,7 +5592,7 @@ static const char* npc_parse_mapflag(char* w1, char* w2, char* w3, char* w4, con
 				if (strcmp(skill_name, "all") == 0) // Adjust damage for all skills
 					map_setmapflag_sub(m, MF_SKILL_DAMAGE, true, &args);
 				else if (skill_name2id(skill_name) <= 0)
-					ShowWarning("npc_parse_mapflag: Invalid skill name '%s' for Skill Damage mapflag. Skipping (file '%s', line '%d').\n", skill_name, filepath, strline(buffer, start - buffer));
+					ShowWarning("npc_parse_mapflag：Skill Damage 地圖旗標的技能名稱 '%s' 無效，已略過（檔案 '%s' 第 '%d' 行）。\n", skill_name, filepath, strline(buffer, start - buffer));
 				else { // Adjusted damage for specified skill
 					args.flag_val = 1;
 					map_setmapflag_sub(m, MF_SKILL_DAMAGE, true, &args);
@@ -5615,7 +5615,7 @@ static const char* npc_parse_mapflag(char* w1, char* w2, char* w3, char* w4, con
 				args.skill_duration.skill_id = skill_name2id(skill_name);
 
 				if (!args.skill_duration.skill_id)
-					ShowError("npc_parse_mapflag: skill_duration: Invalid skill name '%s' for Skill Duration mapflag. Skipping (file '%s', line '%d')\n", skill_name, filepath, strline(buffer, start - buffer));
+					ShowError("npc_parse_mapflag：skill_duration：Skill Duration 地圖旗標的技能名稱 '%s' 無效，已略過（檔案 '%s' 第 '%d' 行）。\n", skill_name, filepath, strline(buffer, start - buffer));
 				else {
 					args.skill_duration.per = cap_value(args.skill_duration.per, 0, UINT16_MAX);
 					map_setmapflag_sub(m, MF_SKILL_DURATION, true, &args);
