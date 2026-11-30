@@ -6391,10 +6391,10 @@ ADOPT_MARRIED - 不能收養已婚角色（客戶端訊息）。
 =================================
 ---------------------------------------
 
-*monster "<地圖名稱>",<x>,<y>,"<nome a ser exibido>",<id do mob>,<數量>{,"<rótulo do evento>",<tamanho>,<ai>};
-*monster "<地圖名稱>",<x>,<y>,"<nome a ser exibido>","<nome do mob>",<數量>{,"<rótulo do evento>",<tamanho>,<ai>};
-*areamonster "<地圖名稱>",<x1>,<y1>,<x2>,<y2>,"<nome a ser exibido>",<id do mob>,<數量>{,"<rótulo do evento>",<tamanho>,<ai>};
-*areamonster "<地圖名稱>",<x1>,<y1>,<x2>,<y2>,"<nome a ser exibido>","<nome do mob>",<數量>{,"<rótulo do evento>",<tamanho>,<ai>};
+*monster "<地圖名稱>",<x>,<y>,"<顯示名稱>",<怪物 ID>,<數量>{,"<事件標籤>",<體型>,<AI 類型>};
+*monster "<地圖名稱>",<x>,<y>,"<顯示名稱>","<怪物名稱>",<數量>{,"<事件標籤>",<體型>,<AI 類型>};
+*areamonster "<地圖名稱>",<x1>,<y1>,<x2>,<y2>,"<顯示名稱>",<怪物 ID>,<數量>{,"<事件標籤>",<體型>,<AI 類型>};
+*areamonster "<地圖名稱>",<x1>,<y1>,<x2>,<y2>,"<顯示名稱>","<怪物名稱>",<數量>{,"<事件標籤>",<體型>,<AI 類型>};
 
 此指令會在指定地圖的座標位置，產生指定數量且具有 <怪物 ID> 或 <怪物名稱> 的怪物。
 若腳本由角色呼叫，特殊地圖名稱 "this" 會被視為呼叫者角色目前所在的地圖。
