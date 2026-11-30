@@ -573,7 +573,7 @@ int32 login_lan_config_read(const char *lancfgName) {
 	}
 
 	if( subnet_count > 1 ) /* only useful if there is more than 1 available */
-		ShowStatus("Read information about %d subnetworks.\n", subnet_count);
+		ShowStatus("已讀取 %d 個子網路資訊。\n", subnet_count);
 
 	fclose(fp);
 	return 0;
@@ -605,7 +605,7 @@ bool login_config_read(const char* cfgName, bool normal) {
 				login_config.login_ip = host2ip(w2);
 				if( login_config.login_ip ) {
 					char ip_str[16];
-					ShowStatus("Endereco IP de vinculacao do servidor de login: %s -> %s\n", w2, ip2str(login_config.login_ip, ip_str));
+					ShowStatus("登入伺服器綁定 IP 位址：%s -> %s\n", w2, ip2str(login_config.login_ip, ip_str));
 				}
 			}
 			else if( !strcmpi(w1, "login_port") )
@@ -810,7 +810,7 @@ void LoginServer::finalize(){
 	}
 
 	login_log(0, "login server", 100, "login server shutdown");
-	ShowStatus("Finalizando...\n");
+	ShowStatus("正在結束……\n");
 
 	if( login_config.log_login )
 		loginlog_final();
@@ -837,11 +837,11 @@ void LoginServer::finalize(){
 		login_fd = -1;
 	}
 
-	ShowStatus("Finalizado.\n");
+	ShowStatus("已結束。\n");
 }
 
 void LoginServer::handle_shutdown(){
-	ShowStatus("Desligando...\n");
+	ShowStatus("正在關閉……\n");
 	// TODO proper shutdown procedure; kick all characters, wait for acks, ...  [FlavioJS]
 	do_shutdown_loginchrif();
 	flush_fifos();
