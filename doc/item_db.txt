@@ -58,13 +58,13 @@ Knuckle     - 拳套
 Musical     - 樂器
 Whip        - 鞭子
 Book        - 書籍
-Katar       - Katar
+Katar       - 拳刃
 Revolver    - 左輪手槍
-Rifle       - Rifle
+Rifle       - 步槍
 Gatling     - 格林機槍
 Shotgun     - 散彈槍
 Grenade     - 榴彈
-Huuma       - Huuma Shuriken
+Huuma       - 風魔手裏劍
 2hStaff     - 雙手法杖
 
 彈藥類型如下：
@@ -191,12 +191,12 @@ Costume_Head_Mid       - 中段頭飾 服飾
 Costume_Head_Low       - 下段頭飾 服飾
 Costume_Garment        - 披肩 服飾
 Ammo                   - 彈藥
-Shadow_Armor           - 鎧甲 Sombria
+Shadow_Armor           - 影子鎧甲
 Shadow_Weapon          - 影子武器
 Shadow_Shield          - 影子盾牌
-Shadow_Shoes           - 鞋子 Sombrios
-Shadow_Right_Accessory - 右側飾品 Sombrio (Brinco)
-Shadow_Left_Accessory  - 左側飾品 Sombrio (Pingente)
+Shadow_Shoes           - 影子鞋子
+Shadow_Right_Accessory - 影子右側飾品（耳環）
+Shadow_Left_Accessory  - 影子左側飾品（墜飾）
 
 Both_Hand              - 右手 + 左手
 Both_Accessory         - 右側飾品 + 左側飾品
