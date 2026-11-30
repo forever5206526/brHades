@@ -30,12 +30,12 @@ jobs:
           git config user.name "HadePanda History Rewrite"
           git config user.email "hadepanda-history-rewrite@users.noreply.github.com"
 
-      - name: 重建完整歷史
+      - name: 重建候選歷史並逐筆驗證
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
           set -euo pipefail
-          git fetch origin main
-          git branch -f history-source origin/main
+          git fetch origin 57a800b3827ca50cbf2bbe302158f1e1dd99fcaf
+          git branch -f history-source 57a800b3827ca50cbf2bbe302158f1e1dd99fcaf
           python3 scripts/history-rewrite/validate_and_rewrite.py
           git push origin refs/heads/history-source:refs/heads/rewrite/historical-commits-zh --force
