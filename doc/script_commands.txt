@@ -10191,7 +10191,7 @@ PET_HUNGRY_STUFFED = 91～100
 ======================
 ---------------------------------------
 
-*getpartyname(<id da parte>)
+*getpartyname(<隊伍 ID>)
 
 此函式會回傳指定隊伍 ID 的名稱。
 若該隊伍 ID 不存在，則回傳 "null"。
@@ -10203,7 +10203,7 @@ PET_HUNGRY_STUFFED = 91～100
 
 ---------------------------------------
 
-*getpartymember <id da parte>{,<tipo>{,<variável_de_matriz>}};
+*getpartymember <隊伍 ID>{,<類型>{,<目標陣列變數>}};
 
 此指令會找出指定隊伍的所有成員，並依照 "type" 的值，將成員名稱、角色 ID 或帳號 ID
 存入暫存全域陣列。此類指令會在執行時填入特殊變數，不會執行其他動作。
@@ -10285,27 +10285,27 @@ $@partymembercount 是找到的隊伍成員數量。
 	select("是");
 
 	// 當腳本遇到 next、menu、sleep 或 input 等會暫停執行的指令時，
-	// os jogadores podem convidar ou /sair e fazer mudanças em seu grupo. Para evitar
-	// isso, chamamos getpartymember novamente e comparamos com os valores originais.
+	// 玩家可能會邀請或移除隊伍成員，導致隊伍組成變更。為避免此情況，
+	// 再次呼叫 getpartymember，並與先前儲存的資料比對。
 
-	obtermembro do grupo obtercharid(1), 1;
-	if ($@partymembercount! = .register_num) {
-		mes "Você fez mudanças no seu grupo!";
+	getpartymember getcharid(1),1;
+	if ($@partymembercount != .register_num) {
+		mes "你的隊伍成員已經變更！";
 		close;
 	}
-	para ( .@i = 0; .@i < $@partymembercount; .@i++ ) {
+	for ( .@i = 0; .@i < $@partymembercount; .@i++ ) {
 		if ( .@partymembercid[.@i] != $@partymembercid[.@i] ) {
 			mes "Você fez mudanças no seu grupo!";
 			close;
 		}
 	}
 
-	// Finalmente, é seguro começar o evento!
-	warpparty "mapa_de_eventos", 0,0, getcharid(1);
+	// 現在可以安全地開始活動！
+	warpparty "event_map",0,0,getcharid(1);
 
 ---------------------------------------
 
-*getpartyleader(<id da parte>{,<tipo>})
+*getpartyleader(<隊伍 ID>{,<類型>})
 
 此函式會回傳指定隊伍 ID 的隊長資訊。
 若省略 type，預設回傳隊長名稱。
@@ -10321,13 +10321,13 @@ $@partymembercount 是找到的隊伍成員數量。
 
 ---------------------------------------
 
-*is_party_leader({<ID do partido>})
+*is_party_leader({<隊伍 ID>})
 
 若目前附加玩家是自己隊伍的隊長，或是指定隊伍 ID 的隊長，此指令就會回傳 true。
 
 ---------------------------------------
 
-*party_create("<nome da festa>"{,<id do personagem>{,<compartilhamento do item>,<tipo de compartilhamento do item>}});
+*party_create("<隊伍名稱>"{,<角色 ID>{,<物品分配>,<物品分配方式>}});
 
 以目前附加角色或指定角色作為隊長建立隊伍。
 成功時回傳 1，並將建立的隊伍 ID 設定至暫存全域變數 "$@party_create_id"。
@@ -10344,13 +10344,13 @@ $@partymembercount 是找到的隊伍成員數量。
 
 ---------------------------------------
 
-*party_destroy(<id da parte>);
+*party_destroy(<隊伍 ID>);
 
 解散指定隊伍。成功時回傳 1，失敗時回傳 0。
 
 ---------------------------------------
 
-*party_addmember(<id do grupo>,<id do personagem>);
+*party_addmember(<隊伍 ID>,<角色 ID>);
 
 將玩家加入現有隊伍。
 
@@ -10364,7 +10364,7 @@ $@partymembercount 是找到的隊伍成員數量。
 
 ---------------------------------------
 
-*party_delmember({<id do personagem>,<id do grupo>});
+*party_delmember({<角色 ID>,<隊伍 ID>});
 
 將玩家從隊伍中移除。若未指定玩家，則會對呼叫指令的玩家執行。
 若該玩家是隊伍中最後一名成員，隊伍就會解散。
@@ -10377,7 +10377,7 @@ $@partymembercount 是找到的隊伍成員數量。
 
 ---------------------------------------
 
-*party_changeleader(<id do grupo>,<id do personagem>);
+*party_changeleader(<隊伍 ID>,<角色 ID>);
 
 將隊伍隊長職位轉移給指定角色。
 
