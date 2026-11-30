@@ -1,22 +1,22 @@
 #!/bin/sh
-#source var/function
+# 載入共用函式。
 . ./function.sh
-echo "My pkg path is ${PKG_PATH}"
+echo "套件安裝目錄：${PKG_PATH}"
 
 check_inst_right
-read -p "WARNING: This script is experimental. Press Ctrl+C to cancel or Enter to continue." readEnterKey
+read -p "警告：此操作將移除安裝內容。按 Ctrl+C 取消，或按 Enter 繼續。" readEnterKey
 case $1 in
 	'bin')
-		echo "Starting binary cleanup"
+		echo "正在清除伺服器執行檔。"
 		rm -rf "${PKG_PATH:?}"/bin/*
-		echo "Binary files have been deleted"
+		echo "伺服器執行檔已刪除。"
 	;;
 	'all')
-		echo "Starting uninstall"
+		echo "正在完整解除安裝。"
 		rm -rf "${PKG_PATH:?}"
 		rm -rf "/usr/bin/${PKG:?}"
-		echo "Uninstallation has succeed"
+		echo "已完成解除安裝。"
 	;;
 	*)
-		echo "Usage: Please enter a target './uninstall { all | bin }'"
+		echo "用法：請指定目標 './uninstall { all | bin }'。"
 esac
