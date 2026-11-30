@@ -8845,21 +8845,21 @@ http://www.weitz.de/regex-coach/
 
 ---------------------------------------
 
-*getstrlen("<string>")
+*getstrlen("<字串>")
 
 此函式會回傳指定字串的長度。
 可用來檢查玩家輸入的內容是否超過角色名稱或其他欄位的長度限制，並要求玩家重新輸入。
 
 ---------------------------------------
 
-*charisalpha("<string>",<posição>)
+*charisalpha("<字串>",<索引>)
 
 若指定字串中 <位置> 的字元是字母，則回傳 1；若不是字母（例如數字或空格），則回傳 0。
 第一個字元的位置為 0。
 
 ---------------------------------------
 
-*charat(<string>,<índice>)
+*charat(<字串>,<索引>)
 
 回傳指定索引位置的字元。若索引超出範圍，則回傳空字串。
 字串的第一個字元索引為 0。
@@ -8869,7 +8869,7 @@ http://www.weitz.de/regex-coach/
 
 ---------------------------------------
 
-*setchar(<string>,<caractere>,<índice>)
+*setchar(<字串>,<字元>,<索引>)
 
 回傳原始字串，並將指定索引位置的字元替換為 <char>。
 若索引超出範圍，則回傳原始字串。
@@ -8880,7 +8880,7 @@ http://www.weitz.de/regex-coach/
 
 ---------------------------------------
 
-*insertchar(<string>,<caractere>,<índice>)
+*insertchar(<字串>,<字元>,<索引>)
 
 回傳原始字串，並在指定索引位置插入指定字元。
 若索引超出範圍，則會將字元插入最接近的字串端點。
@@ -8891,7 +8891,7 @@ http://www.weitz.de/regex-coach/
 
 ---------------------------------------
 
-*delchar(<string>,<índice>)
+*delchar(<字串>,<索引>)
 
 回傳原始字串，並移除指定索引位置的字元。
 若索引超出範圍，則回傳原始字串。
@@ -8901,8 +8901,8 @@ http://www.weitz.de/regex-coach/
 
 ---------------------------------------
 
-*strtoupper(<string>)
-*strtolower(<string>)
+*strtoupper(<字串>)
+*strtolower(<字串>)
 
 回傳指定字串的大寫或小寫形式。
 所有非字母字元都會保留。
@@ -8912,8 +8912,8 @@ http://www.weitz.de/regex-coach/
 
 ---------------------------------------
 
-*charisupper(<string>,<índice>)
-*charislower(<string>,<índice>)
+*charisupper(<字串>,<索引>)
+*charislower(<字串>,<索引>)
 
 若指定字串中索引位置的字元為大寫或小寫字母，則回傳 1；否則回傳 0。
 非字母字元一律回傳 0。
@@ -8923,7 +8923,7 @@ http://www.weitz.de/regex-coach/
 
 ---------------------------------------
 
-*substr(<string>,<índice_inicial>,<índice_final>)
+*substr(<字串>,<起始索引>,<結束索引>)
 
 回傳指定字串中，包含起始與結束索引位置的子字串。
 若索引超出範圍，或起始索引大於結束索引，則回傳空字串。
@@ -8933,7 +8933,7 @@ http://www.weitz.de/regex-coach/
 
 ---------------------------------------
 
-*explode(<destination_array>,<string>,<delimitador>)
+*explode(<目標陣列>,<字串>,<分隔符號>)
 
 依照指定的分隔符號，將字串拆分成多個子字串，並存入指定的字串陣列。
 只會使用分隔符號參數中的第一個字元。若分隔符號為空字串，
@@ -8950,7 +8950,7 @@ http://www.weitz.de/regex-coach/
 
 ---------------------------------------
 
-*implode(<string_array>{,<glue>})
+*implode(<字串陣列>{,<連接字串>})
 
 將指定字串陣列中的所有子字串合併為單一字串。
 若有指定 glue 參數，則會在每個子字串之間插入該內容。
@@ -8961,7 +8961,7 @@ http://www.weitz.de/regex-coach/
 
 ---------------------------------------
 
-*sprintf(<formato>[,param[,param[,...]]])
+*sprintf(<格式字串>[,<參數>[,<參數>[,...]]])
 
 C 語言風格的 sprintf。回傳字串的格式與 PHP 相同。支援所有 C 格式指定符，唯獨不支援 %n。
 更多資訊請參閱 www.cplusplus.com 的 sprintf 說明。
@@ -8974,7 +8974,7 @@ C 語言風格的 sprintf。回傳字串的格式與 PHP 相同。支援所有 C
 
 ---------------------------------------
 
-*sscanf(<string>,<formato>[,parâmetro[,parâmetro[,...]]])
+*sscanf(<字串>,<格式字串>[,<參數>[,<參數>[,...]]])
 
 C 語言風格的 sscanf。支援所有 C 格式指定符。
 更多資訊請參閱 www.cplusplus.com 的 sscanf 說明。參數數量只受 rA 腳本引擎限制。
@@ -8985,7 +8985,7 @@ C 語言風格的 sscanf。支援所有 C 格式指定符。
 
 ---------------------------------------
 
-*strpos(<palheiro>,<agulha>{,<deslocamento>})
+*strpos(<主字串>,<搜尋字串>{,<起始偏移量>})
 
 PHP 風格的 strpos。用來在字串（主字串）中尋找子字串。
 offset 參數指定開始搜尋的字串索引位置。
