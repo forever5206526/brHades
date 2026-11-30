@@ -1254,81 +1254,81 @@ Oktoberfest
 重置玩家所有技能的冷卻時間；若玩家目前有生命體或傭兵，也會一併重置其冷卻時間。
 
 ==============================
-| 5. Administrative Commands |
+| 5. 管理指令 |
 ==============================
 
 @langtype <language>
 
-Changes the language attached to the player's account (#langtype).
-If no parameter is given, a list of available languages is displayed.
-All languages are defined in '/src/common/msg_conf.hpp'.
+變更目前角色帳號使用的語言（#langtype）。
+若未提供參數，系統會顯示可用語言清單。
+所有語言均定義於 '/src/common/msg_conf.hpp'。
 
 ---------------------------------------
 
 @email <current@email.tld> <new@email.tld>
 
-Changes the email address attached the player's account.
-Note: This command doesn't validate the email address itself, but checks the structure of the email (xxx@xxx).
+變更目前角色帳號所綁定的電子郵件地址。
+注意：此指令不會驗證電子郵件地址是否真實存在，只會檢查格式是否符合 xxx@xxx。
 
-Example:
+範例：
 @email a@b.com b@b.com
 
-Output:
-Fail message: Invalid email. If you have default e-mail, type a@a.com.
-Success message: Information sent to login-server via char-server.
+輸出：
+失敗訊息：Invalid email. If you have default e-mail, type a@a.com.
+成功訊息：Information sent to login-server via char-server.
 
 ---------------------------------------
 
 @changesex
 
-Changes the gender attached to the player's account.
+變更目前角色帳號所設定的性別。
 
 ---------------------------------------
 
 @changecharsex
 
-Changes the gender attached to the player's character.
+變更目前角色角色資料所設定的性別。
 
 ---------------------------------------
 
 @marry <player 1> <player 2>
 @divorce <player>
 
-Marries or divorces two players.
+讓兩名玩家結婚或離婚。
 
 ---------------------------------------
 
 @adopt <player>
 
-Adopts the specified player with the attached character as one of the parents.
+由目前附加的角色擔任其中一位父母，收養指定玩家。
 
 ---------------------------------------
 
 @refineui
 
-Opens the refine user interface.
+開啟裝備精煉介面。
 
-Note: This command requires packet version 2016-10-12 or newer.
+注意：此指令需要客戶端封包版本 2016-10-12 或更新版本。
 
 ---------------------------------------
 
 @stylist
 
-Opens the stylist user interface.
+開啟造型師介面。
 
-Note: This command requires packet version 2015-11-04 or newer.
+注意：此指令需要客戶端封包版本 2015-11-04 或更新版本。
 
 ---------------------------------------
 
 @request <message>
 
-Sends a message to all connected GMs (via the GM whisper system).
+透過 GM 密語系統，向所有已連線的 GM 發送訊息。
 
 ---------------------------------------
 
 @gmotd
 
-Displays the motd file to all players.
+向所有玩家顯示 MOTD（每日訊息）檔案內容。
 
 ---------------------------------------
 
@@ -1339,10 +1339,10 @@ Displays the motd file to all players.
 /lb <message>
 /nlb <message>
 
-Announces a message in yellow text.
-Except for /nb and /nlb, the message will be prefixed with the name of the attached character.
-@broadcast will be shown to the entire server.
-@localbroadcast will be shown on the player's map only.
+以黃色文字公告訊息。
+除了 /nb 與 /nlb 之外，訊息前方都會加上目前附加角色的名稱。
+@broadcast：向整個伺服器公告。
+@localbroadcast：只向目前玩家所在的地圖公告。
 
 ---------------------------------------
 
@@ -1351,22 +1351,22 @@ Except for /nb and /nlb, the message will be prefixed with the name of the attac
 @kamic <color> <message>
 @lkami <message>
 
-Announces a message without a name prefix.
-@kami will broadcast in yellow text.
-@kamib will broadcast in blue text.
-@kamic will broadcast in the specified color (a hexadecimal value).
-@lkami will broadcast on the attached character's current map.
+公告訊息時不會加上角色名稱前綴。
+@kami：以黃色文字公告。
+@kamib：以藍色文字公告。
+@kamic：使用指定顏色公告，顏色以十六進位值表示。
+@lkami：只在目前附加角色所在的地圖公告。
 
-Example:
-@kamic FF0000 This message is in red.
+範例：
+@kamic FF0000 這是一則紅色訊息。
 
 ---------------------------------------
 
 @killmonster
 @killmonster2
 
-Kills all monsters on the map.
-Additionally, @killmonster2 will prevent the monsters from dropping items (except looted items).
+殺死目前地圖上的所有怪物。
+此外，@killmonster2 會阻止怪物掉落物品，但怪物已拾取的物品除外。
 
 ---------------------------------------
 
@@ -1375,11 +1375,11 @@ Additionally, @killmonster2 will prevent the monsters from dropping items (excep
 @doommap
 @doom
 
-Kill commands.
-@kill will kill the attached player.
-@nuke will kill the specified player and deal area splash damage.
-@doommap will kill all players on the map.
-@doom will kill all players on the server.
+玩家擊殺指令。
+@kill：殺死目前附加的玩家。
+@nuke：殺死指定玩家，並造成範圍濺射傷害。
+@doommap：殺死目前地圖上的所有玩家。
+@doom：殺死伺服器中的所有玩家。
 
 ---------------------------------------
 
@@ -1387,8 +1387,8 @@ Kill commands.
 @mutearea <time>
 @unmute <player name>
 
-Mutes or unmutes a player (prevents talking, usage of skills, and commands).
-@mutearea will mute every player on screen for the specified time.
+禁言或解除指定玩家的禁言狀態。禁言期間會限制聊天、技能使用及指令使用。
+@mutearea 會在指定時間內，禁言畫面範圍內的所有玩家。
 
 ---------------------------------------
 
@@ -1396,63 +1396,63 @@ Mutes or unmutes a player (prevents talking, usage of skills, and commands).
 @jailfor <time> <player name>
 @unjail <player name>
 
-Sends the specified character to jail.
-If a time is not specified (jailfor), the player will be jailed indefinitely.
+將指定角色送入監獄。
+若使用 @jailfor 時未指定時間，玩家將被無限期監禁。
 
 ---------------------------------------
 
 @kick <player name/ID>
 
-Kick a player from the server.
+將指定玩家踢出伺服器。
 
-Restriction:
-	- Used from 'atcommand' or 'useatcmd' by autotrader
+限制：
+	- 由自動販售角色透過 'atcommand' 或 'useatcmd' 執行
 
 ---------------------------------------
 
 @kickall
 /killall
 
-Disconnects a user or all users from the server.
+中斷指定使用者或所有使用者與伺服器的連線。
 
 ---------------------------------------
 
 @ban <+/- time> <player name>
 @unban <player name>
 
-Bans or unbans a player account for a limited time.
-Time elements: y/a, m, d/j, h, mn, s
+在指定期間封鎖或解除封鎖玩家帳號。
+時間單位：y/a、m、d/j、h、mn、s。
 
-Example:
+範例：
 @ban +2d Char2
--> bans Char2's account for 2 days.
+-> 封鎖 Char2 的帳號 2 天。
 
 ---------------------------------------
 
 @block <player name>
 @unblock <player name>
 
-Blocks or unblocks a player from logging in indefinitely.
+永久封鎖或解除封鎖指定玩家的登入權限。
 
 ---------------------------------------
 
 @charban <+/- time> <player name>
 @charunban <player name>
 
-Bans or unbans a player for a limited time. 
-(Very similar to @ban and but for 1 character only)
-Time elements: y/a, m, d/j, h, mn, s
+在指定期間封鎖或解除封鎖玩家。
+（功能與 @ban 類似，但只會影響單一角色。）
+時間單位：y/a、m、d/j、h、mn、s。
 
-Example:
+範例：
 @charban +2d Char2
--> bans Char2's for 2 days.
+-> 封鎖 Char2 角色 2 天。
 
 ---------------------------------------
 
 @mapexit
 
-Sends quit signal to mapserver, saving all data and causing a graceful shutdown.
-This will also send a packet to clients causing them to close.
+向地圖伺服器發送結束訊號，儲存所有資料並正常關閉伺服器。
+同時也會向客戶端發送封包，使客戶端關閉。
 
 ---------------------------------------
 
@@ -1473,126 +1473,125 @@ This will also send a packet to clients causing them to close.
 @reloadattendancedb
 @reloadbarterdb
 
-Reloads a database or configuration file.
+重新載入指定資料庫或設定檔。
 
-Databases:
--- instancedb: Instance Database
--- itemdb: Item Database
--- mobdb: Monster Database
--- questdb: Quest Database
--- script: NPC Scripts and Barter Database
--- skilldb: Skill Database
--- achievementdb: Achievement Database
--- attendancedb: Attendance Database
--- barterdb: Barter Database
+資料庫：
+-- instancedb：副本資料庫
+-- itemdb：物品資料庫
+-- mobdb：怪物資料庫
+-- questdb：任務資料庫
+-- script：NPC 腳本及交易資料庫
+-- skilldb：技能資料庫
+-- achievementdb：成就資料庫
+-- attendancedb：簽到資料庫
+-- barterdb：以物易物資料庫
 
-Configuration files:
--- atcommand: Atcommand Settings
--- battleconf: Battle Settings (may require relog)
--- motd: Message of the Day
--- msgconf: Message Configuration
--- pcdb: Player Settings
--- statusdb: Status Settings
+設定檔：
+-- atcommand：管理指令設定
+-- battleconf：戰鬥設定（可能需要重新登入）
+-- motd：每日訊息
+-- msgconf：訊息設定
+-- pcdb：玩家設定
+-- statusdb：狀態設定
 
-Affected files:
--- atcommand: atcommands.yml, groups.conf
--- battleconf: battle_athena.conf, battle_conf.txt
--- instancedb: instance_db.yml
--- itemdb: item_db.yml, item_group_db.yml, item_noequip.txt, item_combos.yml, item_randomopt_db.yml, item_randomopt_group.yml
--- mobdb: mob_db.yml, mob_item_ratio.yml, mob_chat_db.yml, mob_avail.yml, mob_summon.yml, pet_db.yml, homunculus_db.txt, homun_skill_tree.txt, exp_homun.yml, mercenary_db.yml, elemental_db.yml
--- motd: motd.txt
--- msgconf: atcommands.yml
--- pcdb: statpoint.yml, job_exp.yml, skill_tree.yml, attr_fix.yml, job_stats.yml, job_basepoints.yml, level_penalty.yml
--- questdb: quest_db.yml
--- script: /npc/*.txt, /npc/*.conf, /npc/barters.yml
--- skilldb: skill_db.yml, skill_nocast_db.txt, skill_changematerial_db.txt, skill_damage_db.txt, abra_db.yml, create_arrow_db.yml, produce_db.txt, spellbook_db.yml, magicmushroom_db.yml
--- statusdb: attr_fix.yml, size_fix.yml, refine.yml
--- achievementdb: achievement_db.yml
--- attendancedb: attendance.yml
--- barterdb: /npc/barters.yml
+受影響檔案：
+-- atcommand：atcommands.yml、groups.conf
+-- battleconf：battle_athena.conf、battle_conf.txt
+-- instancedb：instance_db.yml
+-- itemdb：item_db.yml、item_group_db.yml、item_noequip.txt、item_combos.yml、item_randomopt_db.yml、item_randomopt_group.yml
+-- mobdb：mob_db.yml、mob_item_ratio.yml、mob_chat_db.yml、mob_avail.yml、mob_summon.yml、pet_db.yml、homunculus_db.txt、homun_skill_tree.txt、exp_homun.yml、mercenary_db.yml、elemental_db.yml
+-- motd：motd.txt
+-- msgconf：atcommands.yml
+-- pcdb：statpoint.yml、job_exp.yml、skill_tree.yml、attr_fix.yml、job_stats.yml、job_basepoints.yml、level_penalty.yml
+-- questdb：quest_db.yml
+-- script：/npc/*.txt、/npc/*.conf、/npc/barters.yml
+-- skilldb：skill_db.yml、skill_nocast_db.txt、skill_changematerial_db.txt、skill_damage_db.txt、abra_db.yml、create_arrow_db.yml、produce_db.txt、spellbook_db.yml、magicmushroom_db.yml
+-- statusdb：attr_fix.yml、size_fix.yml、refine.yml
+-- achievementdb：achievement_db.yml
+-- attendancedb：attendance.yml
+-- barterdb：/npc/barters.yml
 
-Restriction:
-	- Used from 'atcommand' or 'useatcmd'. For @reload & @reloadscript
+限制：
+	- @reload 與 @reloadscript 僅能透過 'atcommand' 或 'useatcmd' 執行
 
 ---------------------------------------
 
 @set <variable> {<value>}
 
-Changes a player or account variable to the specified value.
-If no value is given, the variable's current value will be displayed.
-Note that the value of a string variable may be typed with or without double quotes.
+將玩家或帳號變數變更為指定數值。
+若未提供數值，則會顯示該變數目前的值。
+字串變數的值可使用或不使用雙引號輸入。
 
 ---------------------------------------
 
 @setbattleflag <flag> <value> {<reload>}
 
-Changes a battle_config flag without rebooting the server.
-If a value is given for reload, then the server will attempt to reload the mob database
-if the config being changed is EXP/drop related.
+不需重新啟動伺服器，即可變更 battle_config 旗標。
+若有指定 reload 參數，且變更的設定與經驗值或掉落率有關，伺服器會嘗試重新載入怪物資料庫。
 
 ---------------------------------------
 
 @adjgroup <group ID>
 
-Temporarily changes the group of a character (lasts until player logs out).
-The groups are defined in '/conf/groups.conf'.
+暫時變更角色的群組（直到玩家登出為止）。
+群組定義於 '/conf/groups.conf'。
 
 ---------------------------------------
 
 @addperm {<permission name>}
 @rmvperm {<permission name>}
 
-Temporarily changes the permissions of a character (lasts until player logs out).
-If no permission is given, a list of available permissions will be returned.
+暫時變更角色的權限（直到玩家登出為止）。
+若未指定權限名稱，系統會列出所有可用權限。
 
 ---------------------------------------
 
 @npcmove <x> <y> <npc name>
 
-Moves an NPC to a specified coordinate on its map.
+將 NPC 移動至其所在地圖上的指定座標。
 
 ---------------------------------------
 
 @hidenpc <npc name>
 @shownpc <npc name>
 
-Toggles the visibility of an NPC's sprite.
+切換 NPC 外觀的顯示或隱藏狀態。
 
 ---------------------------------------
 
 @loadnpc <path>
 
-Loads an NPC script by path.
+依指定路徑載入 NPC 腳本。
 
-Example:
+範例：
 @loadnpc npc/custom/jobmaster.txt
 
 ---------------------------------------
 
 @unloadnpc <npc name>
 
-Unloads an NPC.
+卸載指定 NPC。
 
-Example:
+範例：
 @unloadnpc Job Master
 
 ---------------------------------------
 
 @unloadnpcfile <path>
 
-Unloads all NPCs in a file.
+卸載指定檔案中的所有 NPC。
 
-Example:
+範例：
 @unloadnpcfile npc/custom/jobmaster.txt
 
 ---------------------------------------
 
 @reloadnpcfile <path>
 
-Unloads and loads an NPC.
-Same as @unloadnpcfile and @loadnpc but ran as one command.
+卸載並重新載入指定 NPC 檔案。
+此指令相當於依序執行 @unloadnpcfile 與 @loadnpc，但會以單一指令完成。
 
-Example:
+範例：
 @reloadnpcfile npc/custom/jobmaster.txt
 
 ---------------------------------------
