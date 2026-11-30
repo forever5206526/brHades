@@ -1,48 +1,48 @@
-//===== Documentação do rAthena ===============================
-//= Estrutura do Banco de Dados de Itens
-//===== Por: ==================================================
-//= Equipe de Desenvolvimento do rAthena
-//===== Última Atualização: ==================================
+//===== rAthena 文件說明 ===============================
+//= 道具資料庫結構
+//===== 作者： ==================================================
+//= rAthena 開發團隊
+//===== 最後更新： ==================================
 //= 20220402
-//===== Descrição: ==========================================
-//= Explicação do arquivo item_db.yml e sua estrutura.
+//===== 說明： ==========================================
+//= 說明 item_db.yml 檔案及其結構。
 //============================================================
 
 ---------------------------------------
 
-Id: ID do item.
+Id：道具 ID。
 
 ---------------------------------------
 
-AegisName: Nome do servidor usado para referenciar o item em scripts e pesquisas, não deve conter espaços.
+AegisName：伺服器端用於在腳本及查詢中識別道具的名稱，不可包含空格。
 
 ---------------------------------------
 
-Name: Nome em inglês para exibição em comandos de atalho e scripts.
+Name：用於快捷指令及腳本輸出顯示的英文名稱。
 
 ---------------------------------------
 
-Type: Tipo do item.
+Type：道具類型。
 
-Healing      - Item de cura.
-Usable       - Item utilizável.
-Etc          - Item variado.
-Armor        - Item de Armadura/Vestimenta/Sapatos/Chapéu/Acessório.
-Weapon       - Item de arma.
-Card         - Item de carta.
-PetEgg       - Item de ovo de mascote.
-PetArmor     - Item de equipamento de mascote.
-Ammo         - Item de munição (flechas, balas, etc.).
-DelayConsume - Item utilizável com consumo atrasado (destinado a 'itemskill').
-               Itens que usam o comando de script 'itemskill' são consumidos após selecionar um alvo. Qualquer outro comando NÃO consome o item.
-ShadowGear   - Item de Equipamento Sombrio.
-Cash         - Outro consumo atrasado que requer confirmação do usuário antes de usar o item.
+Healing      - 治療道具。
+Usable       - 可使用道具。
+Etc          - 其他道具。
+Armor        - 盔甲／披肩／鞋子／頭飾／飾品裝備。
+Weapon       - 武器道具。
+Card         - 卡片道具。
+PetEgg       - 寵物蛋道具。
+PetArmor     - 寵物裝備道具。
+Ammo         - 彈藥道具（箭矢、子彈等）。
+DelayConsume - 延遲消耗的可使用道具（供 'itemskill' 使用）。
+               使用 'itemskill' 腳本指令的道具，會在選擇目標後才消耗；其他任何指令都不會消耗此道具。
+ShadowGear   - 影子裝備道具。
+Cash         - 另一種延遲消耗類型，使用前需要玩家確認。
 
 ---------------------------------------
 
-SubType: Indica a classe da arma do item.
+SubType：表示道具武器的類別。
 
-Para armas, os tipos são:
+武器類型如下：
 Fist        - Punho
 Dagger      - Adaga
 1hSword     - Espada de 1 mão
@@ -67,7 +67,7 @@ Grenade     - Granada
 Huuma       - Huuma Shuriken
 2hStaff     - Cajado de 2 mãos
 
-Para munição, os tipos são:
+彈藥類型如下：
 Arrow       - Flecha
 Dagger      - Adaga
 Bullet      - Bala
@@ -78,47 +78,47 @@ Kunai       - Kunai
 CannonBall  - Bala de Canhão
 ThrowWeapon - Arma de Arremesso
 
-Para cartas, os tipos são:
-Normal (padrão)
-Enchant (encantamento)
+卡片類型如下：
+Normal（預設）
+Enchant（附魔）
 
 ---------------------------------------
 
-Buy: Preço de compra padrão. Quando não especificado, é o dobro do preço de venda.
+Buy：預設購買價格；未指定時，為 Sell 的兩倍。
 
 ---------------------------------------
 
-Sell: Preço de venda padrão. Quando não especificado, é a metade do preço de compra.
+Sell：預設販售價格；未指定時，為 Buy 的一半。
 
 ---------------------------------------
 
-Weight: Peso do item. Cada múltiplo de 10 é 1 peso.
+Weight：道具重量；每 10 點代表 1 單位重量。
 
 ---------------------------------------
 
-Attack: Ataque da arma.
+Attack：武器攻擊力。
 
 ---------------------------------------
 
-MagicAttack: Ataque mágico da arma. (Apenas Renovação)
+MagicAttack：武器魔法攻擊力（僅適用 Renewal）。
 
 ---------------------------------------
 
-Defense: Defesa da armadura.
+Defense：防具防禦力。
 
 ---------------------------------------
 
-Range: Alcance do ataque da arma.
+Range：武器攻擊距離。
 
 ---------------------------------------
 
-Slots: Quantidade de slots que o item possui.
+Slots：道具擁有的插槽數量。
 
 ---------------------------------------
 
-Jobs: Classes que podem equipar o item.
+Jobs：可裝備此道具的職業。
 
-All          - Aplica-se a todas as classes listadas abaixo.
+All          - 適用於下列所有職業。
 Acolyte      - Clérigo
 Alchemist    - Alquimista
 Archer       - Arqueiro
@@ -150,557 +150,262 @@ Wizard       - Bruxo
 
 ---------------------------------------
 
-Classes: Tipos de classe equipáveis.
+Classes：可裝備道具的職業類別。
 
-All         - Aplica-se a todas as classes.
-Normal      - Classes normais (sem classes Bebê/Transcendentais/Terceiras).
-Upper       - Classes Transcendentais (sem classes Transcendentais-Terceiras).
-Baby        - Classes Bebê (sem classes Terceiras-Bebê).
-Third       - Classes Terceiras (sem classes Transcendentais-Terceiras ou Terceiras-Bebê).
-Third_Upper - Classes Transcendentais-Terceiras.
-Third_Baby  - Classes Terceiras-Bebê.
-Fourth      - Classes Quartas.
-All_Upper   - Todas as classes Transcendentais.
-All_Baby    - Todas as classes Bebê.
-All_Third   - Aplica-se a todas as classes Terceiras.
+All         - 適用於所有職業。
+Normal      - 一般職業（不包含 Baby、Transcendent 及 Third 職業）。
+Upper       - 轉生職業（不包含 Transcendent-Third 職業）。
+Baby        - 嬰兒職業（不包含 Third-Baby 職業）。
+Third       - 三轉職業（不包含 Transcendent-Third 或 Third-Baby 職業）。
+Third_Upper - 轉生三轉職業。
+Third_Baby  - 嬰兒三轉職業。
+Fourth      - 四轉職業。
+All_Upper   - 所有轉生職業。
+All_Baby    - 所有嬰兒職業。
+All_Third   - 適用於所有三轉職業。
 
 ---------------------------------------
 
-Gender: Restrição de gênero.
+Gender：性別限制。
 
-Female - Feminino
-Male   - Masculino
-Both   - Ambos
+Female - 女性
+Male   - 男性
+Both   - 不限
 
 ---------------------------------------
 
-Locations: Localizações do equipamento.
+Locations：裝備位置。
 
-Head_Top               - Chapéu Superior
-Head_Mid               - Chapéu Médio
-Head_Low               - Chapéu Inferior
-Armor                  - Armadura
-Right_Hand             - Arma (Mão Direita)
-Left_Hand              - Escudo (Mão Esquerda)
-Garment                - Vestimenta/Manto
-Shoes                  - Sapatos
-Right_Accessory        - Acessório Direito
-Left_Accessory         - Acessório Esquerdo
-Costume_Head_Top       - Chapéu Superior de Fantasia
-Costume_Head_Mid       - Chapéu Médio de Fantasia
-Costume_Head_Low       - Chapéu Inferior de Fantasia
-Costume_Garment        - Vestimenta/Manto de Fantasia
-Ammo                   - Munição
-Shadow_Armor           - Armadura Sombria
-Shadow_Weapon          - Arma Sombria
-Shadow_Shield          - Escudo Sombrio
-Shadow_Shoes           - Sapatos Sombrios
-Shadow_Right_Accessory - Acessório Direito Sombrio (Brinco)
-Shadow_Left_Accessory  - Acessório Esquerdo Sombrio (Pingente)
+Head_Top               - 上段頭飾
+Head_Mid               - 中段頭飾
+Head_Low               - 下段頭飾
+Armor                  - 鎧甲
+Right_Hand             - 武器（右手）
+Left_Hand              - 盾牌（左手）
+Garment                - 披肩
+Shoes                  - 鞋子
+Right_Accessory        - 右側飾品
+Left_Accessory         - 左側飾品
+Costume_Head_Top       - 上段頭飾 服飾
+Costume_Head_Mid       - 中段頭飾 服飾
+Costume_Head_Low       - 下段頭飾 服飾
+Costume_Garment        - 披肩 服飾
+Ammo                   - 彈藥
+Shadow_Armor           - 鎧甲 Sombria
+Shadow_Weapon          - 影子武器
+Shadow_Shield          - 影子盾牌
+Shadow_Shoes           - 鞋子 Sombrios
+Shadow_Right_Accessory - 右側飾品 Sombrio (Brinco)
+Shadow_Left_Accessory  - 左側飾品 Sombrio (Pingente)
 
-Both_Hand              - Mão Direita + Mão Esquerda
-Both_Accessory         - Acessório Direito + Acessório Esquerdo
+Both_Hand              - 右手 + 左手
+Both_Accessory         - 右側飾品 + 左側飾品
 
 ---------------------------------------
 
-WeaponLevel: Nível da arma. Usado para refinamento.
+WeaponLevel：武器等級，用於精煉。
 
 ---------------------------------------
 
-EquipLevelMin: Nível base necessário para poder equipar.
+EquipLevelMin：裝備所需的最低 Base Level。
 
 ---------------------------------------
 
-EquipLevelMax: Só é possível equipar se o nível base for menor que esse.
+EquipLevelMax：只有 Base Level 低於此數值時才能裝備。
 
 ---------------------------------------
 
-Refineable: Define se o item pode ser refinado.
+Refineable：設定道具是否可以精煉。
 
 ---------------------------------------
 
-Gradable: Define se o item pode ser aprimorado.
+Gradable：設定道具是否可以進行 Grade 強化。
 
 ---------------------------------------
 
-View: Para itens normais, define uma visualização substituta para o sprite do item.
+View：一般道具可指定替代顯示用的道具外觀。
 
 ---------------------------------------
 
-AliasName: Usa o AegisName de outro item que será enviado ao cliente em vez deste item.
-           Isso faz com que os itens apareçam visualmente como outros sem precisar alterar os dados do cliente.
+AliasName：使用其他道具的 AegisName 取代此道具名稱傳送給客戶端。
+           如此可讓道具在視覺上呈現為其他道具，而不必修改客戶端資料。
 
 ---------------------------------------
 
-Flags: Diferentes tipos de flags para um item.
+Flags：道具可設定的各種旗標。
 
-BuyingStore  - Se o item está disponível para Compras em Lojas.
-DeadBranch   - Se o item é do tipo Dead Branch.
-Container    - Se o item faz parte de um Contêiner.
-UniqueId     - Se o item é um conjunto único.
-BindOnEquip  - Se o item está vinculado ao personagem ao ser equipado.
-DropAnnounce - Se o item possui um anúncio especial ao ser dropado pelo personagem.
-NoConsume    - Se o item é consumido ao ser usado.
-DropEffect   - Se o item possui um efeito especial no chão quando dropado por um monstro.
+BuyingStore  - 道具是否可供購物商店收購。
+DeadBranch   - 道具是否屬於枯樹枝類型。
+Container    - 道具是否屬於容器。
+UniqueId     - 道具是否為唯一堆疊物件。
+BindOnEquip  - 裝備後是否綁定至角色。
+DropAnnounce - 角色掉落道具時是否顯示特殊公告。
+NoConsume    - 使用時是否消耗道具。
+DropEffect   - 怪物掉落道具時，地面是否顯示特殊效果。
 
 ---------------------------------------
 
-Delay: Atraso de uso do item.
-  Duration - Duração do atraso em segundos.
-  Status   - Mudança de status usada para controlar o atraso.
+Delay：道具使用延遲。
+  Duration - 延遲時間（秒）。
+  Status   - 用於追蹤延遲的狀態變更。
 
 ---------------------------------------
 
-Stack: Quantidade de empilhamento do item.
-  Amount       - Quantidade máxima que pode ser empilhada.
-  Inventory    - Se o empilhamento se aplica ao inventário do jogador.
-  Cart         - Se o empilhamento se aplica ao carrinho do jogador.
-  Storage      - Se o empilhamento se aplica ao armazenamento do jogador.
-  GuildStorage - Se o empilhamento se aplica ao armazenamento da guilda do jogador.
+Stack：道具堆疊設定。
+  Amount       - 可堆疊的最大數量。
+  Inventory    - 是否可在玩家背包中堆疊。
+  Cart         - 是否可在玩家手推車中堆疊。
+  Storage      - 是否可在玩家倉庫中堆疊。
+  GuildStorage - 是否可在玩家公會倉庫中堆疊。
 
 ---------------------------------------
 
-NoUse: Condições em que o item não pode ser usado.
-  Override - Nível do grupo para substituir essas condições.
-  Sitting  - Se o item não pode ser usado enquanto o personagem está sentado.
+NoUse：道具禁止使用條件。
+  Override - 可覆寫這些條件的群組等級。
+  Sitting  - 是否禁止角色坐下時使用道具。
 
 ---------------------------------------
 
-Trade: Restrições de negociação.
-  Override       - Nível do grupo para substituir essas condições.
-  NoDrop         - Se o item não pode ser dropado.
-  NoTrade        - Se o item não pode ser negociado.
-  TradePartner   - Se o item não pode ser negociado com o parceiro do jogador.
-  NoSell         - Se o item não pode ser vendido.
-  NoCart         - Se o item não pode ser colocado em um carrinho.
-  NoStorage      - Se o item não pode ser colocado em um armazenamento.
-  NoGuildStorage - Se o item não pode ser colocado em um armazenamento de guilda.
-  NoMail         - Se o item não pode ser enviado por correio.
-  NoAuction      - Se o item não pode ser leiloado.
+Trade：交易限制。
+  Override       - 可覆寫這些限制的群組等級。
+  NoDrop         - 是否禁止丟棄道具。
+  NoTrade        - 是否禁止交易道具。
+  TradePartner   - 是否禁止與玩家的伴侶交易。
+  NoSell         - 是否禁止販售道具。
+  NoCart         - 是否禁止放入手推車。
+  NoStorage      - 是否禁止放入倉庫。
+  NoGuildStorage - 是否禁止放入公會倉庫。
+  NoMail         - 是否禁止透過郵件寄送。
+  NoAuction      - 是否禁止放入拍賣。
 
 ---------------------------------------
 
-Stackable: Define se o item é empilhável.
+Stackable：設定道具是否可堆疊。
 
 ---------------------------------------
 
-Sprite: Nome do arquivo de sprite do item.
+Sprite：道具圖像資源檔名。
 
 ---------------------------------------
 
-Script: Script de item personalizado.
+Script：道具使用時執行的自訂腳本。
 
 ---------------------------------------
 
-OnEquip_Script: Script executado quando o item é equipado.
+OnEquip_Script：裝備道具時執行的腳本。
 
 ---------------------------------------
 
-OnUnequip_Script: Script executado quando o item é desequipado.
+OnUnequip_Script：卸下道具時執行的腳本。
 
 ---------------------------------------
 
-OnConsume_Script: Script executado quando o item é consumido.
+OnConsume_Script：消耗道具時執行的腳本。
 
 ---------------------------------------
 
-OnActivate_Script: Script executado quando o item é ativado.
+OnActivate_Script：啟動道具時執行的腳本。
 
 ---------------------------------------
 
-OnTrigger_Script: Script executado quando o item é acionado (usado).
+OnTrigger_Script：觸發（使用）道具時執行的腳本。
 
 ---------------------------------------
 
-OnDestroy_Script: Script executado quando o item é destruído.
+OnDestroy_Script：道具被摧毀時執行的腳本。
 
 ---------------------------------------
 
-UnEquip_After_Script: Script executado após desequipar o item.
+UnEquip_After_Script：卸下道具後執行的腳本。
 
 ---------------------------------------
 
-Bonuses: Bônus do item.
-  Stats       - Bônus de atributos (força, agilidade, etc.).
-  Skills      - Bônus de habilidades (aumento de dano, recuperação de SP, etc.).
-  Race        - Bônus de raça (humano, demônio, etc.).
-  Element     - Bônus de elemento (fogo, água, etc.).
-  Resistances - Bônus de resistências (imunidade a status negativos, etc.).
-  Damage      - Bônus de dano (aumento de dano físico/mágico, etc.).
-  Heal        - Bônus de cura (aumento de cura, recuperação de SP, etc.).
-  SP          - Bônus de SP (aumento de SP máximo, regeneração de SP, etc.).
-  HP          - Bônus de HP (aumento de HP máximo, regeneração de HP, etc.).
-  Misc        - Outros bônus (velocidade de ataque, velocidade de lançamento de habilidades, etc.).
+Bonuses：道具加成。
+  Stats       - 能力值加成（STR、AGI 等）。
+  Skills      - 技能加成（增加傷害、SP 恢復等）。
+  Race        - 種族加成（人形、惡魔等）。
+  Element     - 屬性加成（火、水等）。
+  Resistances - 抗性加成（負面狀態免疫等）。
+  Damage      - 傷害加成（增加物理／魔法傷害等）。
+  Heal        - 治療加成（提高治療量、SP 恢復等）。
+  SP          - SP 加成（提高最大 SP、SP 自然恢復等）。
+  HP          - HP 加成（提高最大 HP、HP 自然恢復等）。
+  Misc        - 其他加成（攻擊速度、技能詠唱速度等）。
 
 ---------------------------------------
 
-Required_Equipment: Equipamentos necessários para poder equipar o item.
+Required_Equipment：裝備此道具所需的其他裝備。
 
 ---------------------------------------
 
-Scripts_Equipment: Scripts executados quando certos equipamentos são equipados.
+Scripts_Equipment：裝備特定裝備時執行的腳本。
 
 ---------------------------------------
 
-Set_Bonus: Bônus de conjunto.
+Set_Bonus：套裝加成。
 
 ---------------------------------------
 
-Trade_Slot: Número do slot de troca utilizado para negociação.
+Trade_Slot：交易時使用的交易欄位編號。
 
 ---------------------------------------
 
-Trade_Cart_Slot: Número do slot de troca do carrinho utilizado para negociação.
+Trade_Cart_Slot：交易時使用的手推車交易欄位編號。
 
 ---------------------------------------
 
-Stack_Attribute: Atributo de empilhamento do item. (Apenas Renovação)
+Stack_Attribute：道具堆疊屬性（僅適用 Renewal）。
 
 ---------------------------------------
 
-Attribute: Atributos do item. (Apenas Renovação)
+Attribute：道具屬性（僅適用 Renewal）。
 
 ---------------------------------------
 
-Socket_Enchant: Encantamento de socket para o item. (Apenas Renovação)
+Socket_Enchant：道具插槽附魔（僅適用 Renewal）。
 
 ---------------------------------------
 
-Description: Descrição do item em inglês.
+Description：道具英文說明。
 
 ---------------------------------------
 
-ItemSlots: Slots necessários para equipar o item. (Apenas Renovação)
+ItemSlots：裝備此道具所需的插槽數量（僅適用 Renewal）。
 
 ---------------------------------------
 
-Cannot_Disassemble: Define se o item não pode ser desmontado.
+Cannot_Disassemble：設定道具是否不可拆解。
 
 ---------------------------------------
 
-PetInfo: Informações sobre o mascote. (Apenas Renovação)
+PetInfo：寵物資訊（僅適用 Renewal）。
 
 ---------------------------------------
 
-PetCapture: Define se o mascote pode ser capturado. (Apenas Renovação)
+PetCapture：設定寵物是否可以捕捉（僅適用 Renewal）。
 
 ---------------------------------------
 
-PetEgg_FormID: ID do formulário do ovo de mascote. (Apenas Renovação)
+PetEgg_FormID：寵物蛋表單 ID（僅適用 Renewal）。
 
 ---------------------------------------
 
-PetMaxLoyalty: Lealdade máxima do mascote. (Apenas Renovação)
+PetMaxLoyalty：寵物最高親密度（僅適用 Renewal）。
 
 ---------------------------------------
 
-PetEquipLevels: Níveis de equipamento do mascote. (Apenas Renovação)
+PetEquipLevels：寵物裝備等級（僅適用 Renewal）。
 
 ---------------------------------------
 
-PetEquipWeapons: Armas equipáveis pelo mascote. (Apenas Renovação)
+PetEquipWeapons：寵物可裝備的武器（僅適用 Renewal）。
 
 ---------------------------------------
 
-PetEquipSkills: Habilidades equipáveis pelo mascote. (Apenas Renovação)
+PetEquipSkills：寵物可裝備的技能（僅適用 Renewal）。
 
 ---------------------------------------
 
-PetEquipEvolutions: Evoluções possíveis para o mascote. (Apenas Renovação)
+PetEquipEvolutions：寵物可進行的進化類型。 (Apenas Renovação)
 
-Essas são algumas das propriedades e informações que podem ser encontradas nos arquivos de dados de um item do jogo Ragnarok Online. Cada item pode ter propriedades específicas e nem todos os campos mencionados acima estarão presentes em todos os itens.
-
-
-//===== rAthena Documentation ================================
-//= Item Database Structure
-//===== By: ==================================================
-//= rAthena Dev Team
-//===== Last Updated: ========================================
-//= 20220402
-//===== Description: =========================================
-//= Explanation of the item_db.yml file and structure.
-//============================================================
-
----------------------------------------
-
-Id: Item ID.
-
----------------------------------------
-
-AegisName: Server name to reference the item in scripts and lookups, should use no spaces.
-
----------------------------------------
-
-Name: Name in English for displaying as output for atcommands and script commands.
-
----------------------------------------
-
-Type: Item's type.
-
-Healing      - Healing item.
-Usable       - Usable item.
-Etc          - Etc item.
-Armor        - Armor/Garment/Boots/Headgear/Accessory item.
-Weapon       - Weapon item.
-Card         - Card item.
-PetEgg       - Pet egg item.
-PetArmor     - Pet equipment item.
-Ammo         - Ammo (Arrows/Bullets/etc) item.
-DelayConsume - Usable with delayed consumption (intended for 'itemskill').
-               Items using the 'itemskill' script command are consumed after selecting a target. Any other command will NOT consume the item.
-ShadowGear   - Shadow Equipment item.
-Cash         - Another delayed consume that requires user confirmation before using the item.
-
----------------------------------------
-
-SubType: Indicates the weapon-class of the item.
-
-For weapons, the types are:
-Fist
-Dagger
-1hSword
-2hSword
-1hSpear
-2hSpear
-1hAxe
-2hAxe
-Mace
-Staff
-Bow
-Knuckle
-Musical
-Whip
-Book
-Katar
-Revolver
-Rifle
-Gatling
-Shotgun
-Grenade
-Huuma
-2hStaff
-
-For ammo, the types are:
-Arrow
-Dagger
-Bullet
-Shell
-Grenade
-Shuriken
-Kunai
-CannonBall
-ThrowWeapon
-
-For cards, the types are:
-Normal (default)
-Enchant
-
----------------------------------------
-
-Buy: Default buying price. When not specified, becomes double the sell price.
-
----------------------------------------
-
-Sell: Default selling price. When not specified, becomes half the buy price.
-
----------------------------------------
-
-Weight: Item's weight. Each 10 is 1 weight.
-
----------------------------------------
-
-Attack: Weapon's attack.
-
----------------------------------------
-
-MagicAttack: Weapon's magic attack. (Renewal only)
-
----------------------------------------
-
-Defense: Armor's defense.
-
----------------------------------------
-
-Range: Weapon's attack range.
-
----------------------------------------
-
-Slots: Amount of slots the item possesses.
-
----------------------------------------
-
-Jobs: Equippable jobs.
-
-All          - Applies to all jobs listed below.
-Acolyte
-Alchemist
-Archer
-Assassin
-BardDancer   - Applies to Bard and Dancer.
-Blacksmith
-Crusader
-Gunslinger
-Hunter
-KagerouOboro - Applies to Kagerou and Oboro.
-Knight
-Mage
-Merchant
-Monk
-Ninja
-Novice
-Priest
-Rebellion
-Rogue
-Sage
-SoulLinker
-StarGladiator
-Summoner
-SuperNovice
-Swordman
-Taekwon
-Thief
-Wizard
-
----------------------------------------
-
-Classes: Equippable upper-types.
-
-All         - Applies to all classes.
-Normal      - Normal classes (no Baby/Transcendent/Third classes).
-Upper       - Transcedent classes (no Transcedent-Third classes).
-Baby        - Baby classes (no Third-Baby classes).
-Third       - Third classes (no Transcedent-Third or Third-Baby classes).
-Third_Upper - Transcedent-Third classes.
-Third_Baby  - Third-Baby classes.
-Fourth      - Fourth classes.
-All_Upper   - All Transcedent classes
-All_Baby    - All baby classes
-All_Third   - Applies to all Third classes.
-
----------------------------------------
-
-Gender: Gender restriction.
-
-Female
-Male
-Both
-
----------------------------------------
-
-Locations: Equipment's placement.
-
-Head_Top               - Upper Headgear
-Head_Mid               - Middle Headgear
-Head_Low               - Lower Headgear
-Armor                  - Armor
-Right_Hand             - Weapon
-Left_Hand              - Shield
-Garment                - Garment/Robe
-Shoes                  - Shoes
-Right_Accessory        - Accessory Right
-Left_Accessory         - Accessory Left
-Costume_Head_Top       - Costume Top Headgear
-Costume_Head_Mid       - Costume Mid Headgear
-Costume_Head_Low       - Costume Low Headgear
-Costume_Garment        - Costume Garment/Robe
-Ammo                   - Ammo
-Shadow_Armor           - Shadow Armor
-Shadow_Weapon          - Shadow Weapon
-Shadow_Shield          - Shadow Shield
-Shadow_Shoes           - Shadow Shoes
-Shadow_Right_Accessory - Shadow Accessory Right (Earring)
-Shadow_Left_Accessory  - Shadow Accessory Left (Pendant)
-
-Both_Hand              - Right_Hand + Left_Hand
-Both_Accessory         - Right_Accessory + Left_Accessory
-
----------------------------------------
-
-WeaponLevel: Weapon level. Used for refinement.
-
----------------------------------------
-
-EquipLevelMin: Base level required to be able to equip.
-
----------------------------------------
-
-EquipLevelMax: Only able to equip if base level is lower than this.
-
----------------------------------------
-
-Refineable: Defines if the item can be refined.
-
----------------------------------------
-
-Gradable: Defines if the item can be graded.
-
----------------------------------------
-
-View: For normal items, defines a replacement view-sprite for the item.
-
----------------------------------------
-
-AliasName: Use the AegisName of another item which will be sent to the client instead of this item.
-           This makes items visually appear as another without having to change the client data.
-
----------------------------------------
-
-Flags: Different types of flags for an item.
-
-BuyingStore  - If the item is available to Buying Stores.
-DeadBranch   - If the item is a Dead Branch type.
-Container    - If the item is part of a Container.
-UniqueId     - If the item is a unique stack.
-BindOnEquip  - If the item is bound to the character upon equipping.
-DropAnnounce - If the item has a special announcement to self on drop.
-NoConsume    - If the item is consumed on use.
-DropEffect   - If the item has a special effect on the ground when dropped by a monster.
-
----------------------------------------
-
-Delay: Item use delay.
-  Duration - Duration of delay in seconds.
-  Status   - Status Change used to keep track of the delay.
-
----------------------------------------
-
-Stack: Item stack amount.
-  Amount       - Maximum amount that can be stacked.
-  Inventory    - If the stack is applied to player's inventory.
-  Cart         - If the stack is applied to the player's cart.
-  Storage      - If the stack is applied to the player's storage.
-  GuildStorage - If the stack is applied to the player's guild storage.
-
----------------------------------------
-
-NoUse: Conditions when the item is unusable.
-  Override - Group level to override these conditions.
-  Sitting  - If the item can not be used while sitting.
-
----------------------------------------
-
-Trade: Trade restrictions.
-  Override       - Group level to override these conditions.
-  NoDrop         - If the item can not be dropped.
-  NoTrade        - If the item can not be traded.
-  TradePartner   - If the item can not be traded to the player's partner.
-  NoSell         - If the item can not be sold.
-  NoCart         - If the item can not be put in a cart.
-  NoStorage      - If the item can not be put in a storage.
-  NoGuildStorage - If the item can not be put in a guild storage.
-  NoMail         - If the item can not be put in a mail.
-  NoAuction      - If the item can not be put in an auction.
-
----------------------------------------
-
-Script: Script to execute when the item is used/equipped.
-
----------------------------------------
-
-EquipScript: Script to execute when the item is equipped.
-             Warning, not all item bonuses will work here as expected.
-
----------------------------------------
-
-UnEquipScript: Script to execute when the item is unequipped or when a rental item expires.
-               Warning, not all item bonuses will work here as expected.
+以上列出 Ragnarok Online 道具資料檔中可能包含的部分屬性與資訊。每件道具可有各自的專屬屬性，並非所有道具都會包含上述全部欄位。
