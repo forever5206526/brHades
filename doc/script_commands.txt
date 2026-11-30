@@ -9656,19 +9656,19 @@ QMARK_PURPLE - 紫色標記。
 
 <地圖名稱>、<x>、<y> 用來指定重生基地位置；玩家死亡時，隊伍成員會在此處重生。
 <On Quit Event> 是附加至角色的 NPC 事件標籤，並會在玩家重新登入時執行（選用）。
-<On Death Event> refere-se a um rótulo de NPC que é anexado ao personagem e é executado quando ele morre. (Opcional)
+<On Death Event> 是附加至角色的 NPC 事件標籤，並會在玩家死亡時執行（選用）。
 
-Se "-" for fornecido para <nome do mapa>, o jogador não reaparecerá automaticamente após o atraso de 1 segundo.
-Isso permite uma melhor manipulação de <On Death Event>. O jogador terá que ser teletransportado para o local desejado
-no final de <On Death Event>.
+若 <地圖名稱> 指定為 "-"，玩家就不會在 1 秒延遲後自動重生。
+這樣可以更靈活地處理 <On Death Event>。玩家必須在 <On Death Event> 結束前，
+由腳本將其傳送至所需位置。
 
-Ao contrário do comando anterior, o último anexará um GRUPO em uma sala de espera ao campo de batalha e
-define a matriz $@arenamembers[0] onde 0 contém os IDs do primeiro grupo e 1 contém os IDs do segundo.
+與前一個指令不同，此指令會將等候室中的整個隊伍加入戰場，
+並設定 $@arenamembers[0] 陣列，其中索引 0 儲存第一隊的 ID，索引 1 儲存第二隊的 ID。
 
-Se o parâmetro opcional Nome do NPC for omitido, a sala de espera do NPC atual será usada.
+若省略選用的 NPC 名稱參數，就會使用目前 NPC 的等候室。
 
-Exemplo:
-	// O Grupo de Batalha será chamado de $@KvM01BG_id1 e, quando morrer, reaparecerá em bat_c01,52,129.
+範例：
+	// 戰場隊伍 ID 會儲存在 $@KvM01BG_id1；玩家死亡時會在 bat_c01,52,129 重生。
 	set $@KvM01BG_id1, waitingroom2bg("bat_c01",52,129,"KvM01_BG::OnGuillaumeQuit","KvM01_BG::OnGuillaumeDie");
 	end;
 
@@ -9680,11 +9680,11 @@ Cria uma instância do grupo de batalha do campo de batalha que pode ser usada c
 
 <地圖名稱>、<x>、<y> 用來指定重生基地位置；玩家死亡時，隊伍成員會在此處重生。
 <On Quit Event> 是附加至角色的 NPC 事件標籤，並會在玩家重新登入時執行（選用）。
-<On Death Event> refere-se a um rótulo de NPC que é anexado ao personagem e é executado quando ele morre. (Opcional)
+<On Death Event> 是附加至角色的 NPC 事件標籤，並會在玩家死亡時執行（選用）。
 
-Se "-" for fornecido para <nome do mapa>, o jogador não reaparecerá automaticamente após o atraso de 1 segundo.
-Isso permite uma melhor manipulação de <On Death Event>. O jogador terá que ser teletransportado para o local desejado
-no final de <On Death Event>.
+若 <地圖名稱> 指定為 "-"，玩家就不會在 1 秒延遲後自動重生。
+這樣可以更靈活地處理 <On Death Event>。玩家必須在 <On Death Event> 結束前，
+由腳本將其傳送至所需位置。
 
 Retorna o ID do grupo de batalha em caso de sucesso. Retorna 0 em caso de falha.
 
@@ -9692,59 +9692,56 @@ Retorna o ID do grupo de batalha em caso de sucesso. Retorna 0 em caso de falha.
 
 *bg_join(<grupo de batalha>,{"<nome do mapa>",{<x>,<y>{,<id do caractere>}});
 
-Adiciona um jogador anexado ou <char id> se especificado para um grupo de campo de batalha existente. O jogador também será teletransportado
-para o ponto de surgimento padrão do grupo de batalha ou para as coordenadas especificadas <x> e <y> no <mapa> fornecido.
-Observação: o mapa precisa do mapflag MF_BATTLEGROUND, caso contrário o jogador será removido do time do Campo de Batalha.
+將目前附加的玩家（或指定的 <char id>）加入現有戰場隊伍。
+玩家也會被傳送至該戰場隊伍的預設重生點，或指定 <地圖> 的 <x>、<y> 座標。
+注意：地圖必須設定 MF_BATTLEGROUND mapflag，否則玩家會被移出戰場隊伍。
 
-Retorna true em caso de sucesso. Retorna false em caso de falha.
+成功時回傳 true；失敗時回傳 false。
 
 ---------------------------------------
 
 *bg_team_setxy <ID do Grupo de Batalha>,<x>,<y>;
 
-Atualiza o ponto de respawn do Grupo de Batalha fornecido para x,y no mesmo mapa. <ID do Grupo de Batalha> pode ser recuperado
-usando getcharid(4).
+將指定戰場隊伍在同一張地圖上的重生點更新為 x、y 座標。<戰場隊伍 ID> 可透過 getcharid(4) 取得。
 
-Exemplo:
+範例：
 	bg_team_setxy getcharid(4),56,212;
-	mapannounce "bat_a01", "O grupo [1] assumiu a oficina e agora irá reaparecer lá.",bc_map,"0xFFCE00";
+	mapannounce "bat_a01", "隊伍 [1] 已佔領工坊，現在將在此處重生。",bc_map,"0xFFCE00";
 	end;
 
 ---------------------------------------
 
 *bg_reserve("<nome_do_mapa_do_campo_de_batalha>"{,<finalizado>});
 
-Reserva um mapa de campo de batalha para o sistema de interface de usuário do campo de batalha. Quando um mapa é reservado, ele impede outro semelhante
-a fila seja criada e permitirá que os jogadores participem de um evento ativo do Battlegrounds.
+為戰場使用者介面系統預約一張戰場地圖。地圖預約後，系統就不會再建立相同的佇列，
+並允許玩家加入正在進行的戰場活動。
 
-Se <ended> for verdadeiro, então o campo de batalha é marcado como terminado para evitar que novos jogadores entrem. Este estado é destinado
-para o período em que os jogadores podem obter seus emblemas.
+若 <ended> 為 true，則會將戰場標記為已結束，避免新玩家加入。
+此狀態用於玩家領取戰場徽章的期間。
 
 ---------------------------------------
 
 *bg_unbook("<nome_do_mapa_do_campo_de_batalha>");
 
-Remove um mapa Battleground para o Battleground UI System. Quando um mapa é desmarcado, ele permite que uma fila seja criada.
+從戰場 UI 系統中取消預約指定地圖。地圖取消預約後，就能再次建立佇列。
 
 ---------------------------------------
 
 *bg_desert({<id_char>});
 
-O mesmo que 'bg_leave', mas dá ao jogador o status de desertor para que ele não possa entrar em outra fila naquele momento
-definido em battleground_db (10 minutos por padrão).
+功能與 'bg_leave' 相同，但會將玩家標記為逃兵，使其在 battleground_db 指定的時間內無法加入其他佇列（預設為 10 分鐘）。
 
-Com o Sistema de Fila do Campo de Batalha, ele também levará o jogador à posição anterior quando ele entrou ou
-para seu ponto de salvamento se o mapa tivesse MF_NOSAVE.
+若使用戰場佇列系統，還會將玩家傳回進入戰場前的位置；若地圖設有 MF_NOSAVE，則會傳送至玩家的儲存點。
 
 ---------------------------------------
 
 *bg_warp <Grupo de Batalha>,"<nome do mapa>",<x>,<y>;
 
-Semelhante ao comando 'warp'.
-Coloca todos os membros do <Grupo de Batalha> no mapa e coordenadas especificados.
+此指令類似 'warp'。
+將 <戰場隊伍> 的所有成員傳送至指定地圖及座標。
 
-Exemplo:
-	//coloque o grupo de batalha um para Tierra Gorge na posição inicial.
+範例：
+	// 將第一支戰場隊伍傳送至 Tierra Gorge 的起始位置。
 	bg_warp $@TierraBG1_id1,"bat_a01",352,342;
 	end;
 
@@ -9753,18 +9750,18 @@ Exemplo:
 *bg_monster <Grupo de Batalha>,"<nome do mapa>",<x>,<y>,"<nome a ser exibido>",<id do mob>,"<rótulo do evento>";
 *bg_monster(<Grupo de Batalha>,"<nome do mapa>",<x>,<y>,"<nome a ser exibido>",<id do mob>,"<rótulo do evento>");
 
-Semelhante ao comando "monstro".
-Gera um monstro com lealdade ao Grupo de Batalha fornecido.
-Não permite a invocação de múltiplos monstros.
-Os monstros são semelhantes aos da Guerra do Emperium, pois o Grupo de Batalha especificado é considerado amigável.
+此指令類似 "monster"。
+產生一隻效忠於指定戰場隊伍的怪物。
+此指令不支援一次召喚多隻怪物。
+其行為類似 WoE 怪物：指定的戰場隊伍會被視為友方。
 
-Exemplo:
-	// Pode ser usado de duas maneiras diferentes.
-	bg_monster $@TierraBG1_id2,"bat_a01",167,50,"Depósito de alimentos",1910,"Depósito de alimentos#1::OnMyMobDead";
+範例：
+	// 此指令有兩種不同的使用方式。
+	bg_monster $@TierraBG1_id2,"bat_a01",167,50,"Food Storage",1910,"Food Storage#1::OnMyMobDead";
 	end;
 
-	// Alternativamente, você pode set um ID para o monstro usando "set".
-	// Isso se torna útil quando usado com o comando abaixo.
+	// 也可以使用 "set" 為怪物指定 ID。
+	// 搭配下方指令時會很有用。
 	set $@Guardian_3, bg_monster($@TierraBG1_id2,"bat_a01",268,204,"Guardian",1949,"NPCNAME::OnMyMobDead");
 	end;
 
@@ -9772,10 +9769,10 @@ Exemplo:
 
 *bg_monster_set_team <GID>,<Grupo de Batalha>;
 
-Este comando mudará a lealdade de um monstro em um campo de batalha.
-O GID pode ser definido ao gerar o monstro através do comando 'bg_monster'.
+此指令會變更戰場中怪物的效忠隊伍。
+可在使用 'bg_monster' 產生怪物時取得其 GID。
 
-Exemplo:
+範例：
 
 	end;
 
