@@ -6515,23 +6515,21 @@ Exemplo:
 自 r12873 起，此指令的行為略有調整：由於修正了怪物產生指令的事件標籤行為，
 使得即使沒有附加玩家也能觸發標籤，因此 killmonsterall 也同步修改以支援此行為。
 
-Usar isso da maneira normal/antiga significa que os rótulos não são acionados quando um jogador não o faz.
-atacar/matar um monstro. Isso ocorre porque ele quebra a compatibilidade com scripts mais antigos se
-forçado a usar o novo método. No entanto, se você deseja usar o novo tipo de rótulo com este
-comando, simplesmente use 1 para tipo. Qualquer outro número não será reconhecido.
+以一般／舊有方式使用時，若玩家沒有攻擊或擊殺怪物，事件標籤就不會觸發。
+這是為了避免強制採用新方法而破壞舊腳本的相容性。若要讓此指令使用新的標籤行為，
+只要將類型設為 1 即可；其他數值都不會被辨識。
 
 ---------------------------------------
 
 *strmobinfo(<tipo>,<id do monstro>);
 
-Esta função retornará informações sobre um registro de monstro no banco de dados, como
-por 'db/(pre-)re/mob_db.yml'. Tipo é o tipo de informação retornada. Tipos válidos são:
-Ele retornará 0 se não houver tal monstro (ou o valor do tipo for inválido),
-ou uma string vazia se você solicitou o nome do monstro.
+此函式會回傳怪物資料庫記錄的資訊，例如 'db/(pre-)re/mob_db.yml' 中的資料。
+<類型> 用來指定要回傳的資訊種類。若怪物不存在或類型值無效，會回傳 0；
+若要求回傳怪物名稱，則會回傳空字串。
 
-1 - campo 'nome em inglês' no banco de dados, uma string.
-2 - campo 'nome japonês' no banco de dados, uma string.
-     Todos os outros valores retornados são números:
+1 - 資料庫中的 '英文名稱' 欄位，字串。
+2 - 資料庫中的 '日文名稱' 欄位，字串。
+     其他所有回傳值皆為數字：
 3 - Nível.
 4 - HP máximo.
 5 - SP máximo.
@@ -6542,68 +6540,57 @@ ou uma string vazia se você solicitou o nome do monstro.
 
 *mobcount("<nome do mapa>","<rótulo do evento>")
 
-Esta função contará todos os monstros no mapa especificado que tenham um determinado
-rótulo do evento e retornar o número ou 0 se não encontrar nenhum. Naturalmente, apenas
-monstros gerados com os comandos de script 'monster' e 'areamonster' podem ter campos não vazios
-rótulo do evento.
-Se você passar para esta função uma string vazia para o rótulo do evento, ela retornará
-a contagem total de monstros sem rótulo de evento, incluindo monstros que aparecem permanentemente.
-Com o sistema de mobs dinâmicos habilitado, onde os mobs não são mantidos
-na memória para mapas sem pessoas reais jogando neles, isso retornará 0
-para qualquer mapa desse tipo.
+此函式會計算指定地圖上具有指定事件標籤的怪物數量，並回傳計數結果；若找不到符合條件的怪物，
+則回傳 0。只有透過腳本指令 'monster' 與 'areamonster' 產生的怪物，
+才可能具有非空白的事件標籤。
+如果傳入空字串作為事件標籤，函式會回傳沒有事件標籤的怪物總數，
+其中也包含永久重生的怪物。
+若啟用動態怪物系統，沒有玩家實際遊玩的地圖便不會將怪物保留在記憶體中，
+因此查詢這類地圖時會回傳 0。
 Se o rótulo do evento for dado como "todos", todos os monstros serão contados, independentemente de
 tendo qualquer etiqueta de evento anexada.
 
-Se o nome do mapa for dado como "este", o mapa em que o personagem invocador está será
-ser usado. Se o mapa não for encontrado, ou o invocador não for um personagem enquanto o mapa
-é "this", retornará -1.
+若地圖名稱指定為 "this"，則會使用召喚者角色目前所在的地圖。
+若找不到該地圖，或指定 "this" 時召喚者並非角色，則回傳 -1。
 
 ---------------------------------------
 
 *clone "<nome do mapa>",<x>,<y>,"<evento>",<id do caractere>{,<id_mestre>{,<modo>{,<sinalizador>,<duração>}}}
 
-Este comando cria um monstro que é uma cópia de outro jogador. O primeiro
-quatro argumentos servem ao mesmo propósito que no comando de script monster, O
-<char id> é o id do personagem do jogador a ser clonado (o jogador deve estar online).
-Se <master id> for fornecido, o clone será um 'escravo/minion' dele. Master_id
-deve ser um ID de personagem de outro jogador online.
+此指令會建立一隻複製其他玩家資料的怪物。前四個參數的用途與腳本指令 monster 相同。
+<char id> 是要複製之玩家的角色 ID（該玩家必須在線）。
+若有提供 <master id>，複製體就會成為該玩家的從屬怪物；Master_id
+必須是另一位在線玩家的角色 ID。
 
 O modo pode ser especificado para determinar o comportamento do clone. Seu
 os valores são os mesmos que os usados ​​para o campo mode no mob_db. O
 o modo padrão é agressivo, auxilia, pode se mover, pode atacar.
 
-A bandeira pode ser zero ou um atualmente. Se zero, o clone é um normal
-monstro que terá como alvo os jogadores, se houver, é considerado um monstro invocado,
-e como tal, ele mirará em outros monstros. O padrão é zero.
+目前旗標只能設為 0 或 1。若設為 0，複製體會是一般怪物，並以玩家為目標；
+若有玩家將其視為召喚怪物，則會改以其他怪物為目標。預設值為 0。
 
-A duração especifica quanto tempo o clone viverá antes de ser removido automaticamente.
-Especificado em segundos, o padrão é sem limite (zero).
+持續時間用來指定複製體在自動移除前可存活多久，單位為秒。
+預設不設限（0）。
 
-O valor retornado é o ID do monstro do clone gerado. Se o comando falhar,
-o valor retornado é zero.
+回傳值為所建立複製體的怪物 ID。若指令執行失敗，則回傳 0。
 
 ---------------------------------------
 
 *invocar "nome do monstro",<id do monstro>{,<Tempo limite>{,"rótulo do evento"}};
 
-Este comando invocará um monstro. (veja também 'monstro') Ao contrário dos monstros gerados
-com outros comandos, este irá preparar o monstro para lutar para proteger o
-invocando personagem. O nome do monstro e o id do mob obedecem às mesmas regras que o dado
-no início deste documento para spawns permanentes de monstros com o
-exceções mencionadas ao descrever o comando 'monstro'.
+此指令會召喚一隻怪物（另請參閱 'monster'）。與其他指令產生的怪物不同，
+此指令會讓怪物為保護召喚者角色而戰鬥。怪物名稱與怪物 ID 的規則，
+與本文件開頭所述的永久怪物重生規則相同，但 'monster' 指令說明中提及的例外情況除外。
 
-O efeito da habilidade 'Chamar Homúnculo' será exibido centralizado no
-invocando personagem.
+技能 '召喚生命體' 的效果會顯示在召喚者角色的中央位置。
 
-O tempo limite é o tempo em milissegundos que a invocação dura e é definido como padrão
-para 60000 (1 minuto). Observe que também o valor 0 setá o temporizador para o padrão,
-e não é possível criar uma semente que dure para sempre.
-Se um rótulo de evento for fornecido, após o monstro ser morto, o rótulo do evento será
-executado como se fosse por 'donpcevent'.
+逾時值代表召喚持續時間，單位為毫秒，預設為 60000（1 分鐘）。
+請注意，指定 0 也會將計時器設為預設值，因此無法建立永久存在的召喚怪物。
+若有提供事件標籤，怪物被擊敗後就會執行該事件標籤，效果等同於呼叫 'donpcevent'。
 
-O valor retornado é o ID do jogo do monstro gerado.
+回傳值為所產生怪物的遊戲內 ID。
 
-// Invocará um monstro do tipo galho morto para lutar pelo personagem.
+// 召喚一隻死亡樹枝類型的怪物，讓牠替角色戰鬥。
 invocar "--ja--",-1;
 
 ---------------------------------------
@@ -6613,11 +6600,10 @@ invocar "--ja--",-1;
 *delmonsterdrop <id do monstro>,<id do item>;
 *delmonsterdrop "<nome do monstro>",<id do item>;
 
-Esses comandos adicionarão ou excluirão temporariamente um drop de monstro, que será redefinido
-quando o banco de dados mob recarrega ou o servidor desliga. Eles retornam true em caso de sucesso, false caso contrário.
+這些指令會暫時新增或刪除怪物掉落物品；重新載入怪物資料庫或關閉伺服器時，
+這些變更就會重設。成功時回傳 true，否則回傳 false。
 
-Se o monstro já dropar o item especificado, sua taxa de drop será atualizada com
-a taxa dada (100 = 1%).
+如果該怪物原本就會掉落指定物品，則會將其掉落率更新為指定數值（100 = 1%）。
 
 Se <steal protected> for verdadeiro, o item será protegido contra TF_STEAL (padrão falso).
 <random option group id> vincula o item ao ID do grupo de opções aleatório fornecido (padrão 0).
