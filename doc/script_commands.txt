@@ -7253,224 +7253,196 @@ Exemplo 1:
 若有提供參數，則會刪除其他 NPC 物件所擁有的等候室。
 這是移除等候室的唯一方式，其他操作都不會讓等候室消失。
 
-Não está claro o que acontece com uma sala de espera se o NPC for desabilitado com
-'disablenpc', a propósito.
+另外，目前尚不清楚使用 'disablenpc' 停用 NPC 時，其等候室會如何處理。
 
 ---------------------------------------
 
 *enablewaitingroomevent {"<nome do objeto NPC>"};
 *disablewaitingroomevent {"<nome do objeto NPC>"};
 *enablearena;
-*desabilitararena;
+*disablearena;
 
-Isso habilitará e desabilitará o acionamento do evento da sala de espera (consulte
-'waitingroom') respectivamente. Opcionalmente, fornecer um nome de objeto NPC fará isso
-para um objeto NPC especificado. A sala de bate-papo não desaparecerá quando o acionamento for
-desabilitado e habilitado dessa maneira e os jogadores não serão expulsos dele.
-Habilitar um evento de sala de bate-papo também fará com que ele verifique imediatamente se o
-número de usuários excedeu o valor do gatilho e acionou o evento
-de acordo.
+這些指令分別會啟用或停用等候室事件的觸發功能（請參閱 'waitingroom'）。
+也可以選擇提供 NPC 物件名稱，以指定要操作的 NPC。
+透過這種方式停用或重新啟用事件時，聊天室不會消失，玩家也不會被踢出聊天室。
+重新啟用聊天室事件時，系統也會立即檢查目前人數是否已超過觸發值，並視情況觸發事件。
 
-Normalmente, sempre que uma sala de espera era criada para garantir que apenas uma
-personagem está, por exemplo, tentando passar em um teste de missão de trabalho, e nenhum outro
-personagens estão presentes na sala para bagunçar o roteiro.
+通常會建立等候室，以確保同一時間只有一名角色參與某項測試，例如職業任務考試，
+避免其他角色進入房間而干擾腳本執行。
 
-Os comandos 'enablearena'/'disablearena' são apenas aliases sem parâmetro.
-Eles supostamente são deixados aqui para compatibilidade com scripts oficiais do servidor,
-mas nenhum script brHades usa isso no momento.
+'enablearena'／'disablearena' 是不帶參數的別名指令。
+保留這些指令是為了相容官方伺服器腳本，但目前 brHades 沒有任何腳本使用它們。
 
 ---------------------------------------
 
 *getwaitingroomstate(<tipo de informação>{,"<nome do objeto NPC>"})
 
-Esta função retornará informações sobre o estado da sala de espera para o
-sala de espera anexa ou para uma sala de espera anexada ao NPC especificado se
-qualquer.
+此函式會回傳目前附加等候室的狀態資訊；若有指定 NPC，則會回傳該 NPC 所附加等候室的資訊。
 
 Os tipos de informação válidos são:
 
-0 - Número de usuários conversando no momento.
-1 - Número máximo de usuários permitidos.
-2 - Retornará 1 se a sala de espera tiver um gatilho definido.
-      0 caso contrário.
-3 - Retornará 1 se a sala de espera estiver desativada no momento.
-      0 caso contrário.
-4 - O Título da sala de espera (string)
-5 - Senha da sala de espera, se houver. Não adianta, pois não tem como
-      Defina uma senha para uma sala de espera agora mesmo.
-16 - Nome do evento da sala de espera (string)
-32 - Se a sala de espera está cheia ou não.
-33 - Se a quantidade de usuários na sala de espera é maior que o gatilho
-      número.
+0 - 目前聊天室中的使用者數量。
+1 - 允許的使用者人數上限。
+2 - 若等候室已設定觸發人數則回傳 1，否則回傳 0。
+3 - 若等候室目前已停用則回傳 1，否則回傳 0。
+4 - 等候室標題（字串）。
+5 - 等候室密碼（若有）。目前無法為等候室設定密碼，因此此項沒有實際用途。
+16 - 等候室事件名稱（字串）。
+32 - 等候室是否已滿。
+33 - 等候室目前人數是否大於觸發人數。
 
 ---------------------------------------
 
 *warpwaitingpc "<nome do mapa>",<x>,<y>{,<número de pessoas>};
 
-Este comando warpá a quantidade de caracteres igual ao número de gatilho de
-o chat da sala de espera anexado ao objeto NPC executando este comando para o
-mapa e coordenadas especificados, expulsando-os do chat. Aqueles que esperam o
-o mais longo será distorcido primeiro. Ele também pode fazer uma distorção aleatória no mesmo mapa
-("Aleatório" em vez do nome do mapa) e vá para o ponto de salvamento ("SavePoint").
+此指令會將目前附加至執行指令之 NPC 的等候室中，符合觸發人數的角色傳送至指定地圖與座標，
+並將這些角色移出聊天室。等待最久的玩家會優先傳送。
+也可以在同一張地圖內隨機傳送（地圖名稱使用 "Random"），或傳送至儲存點（"SavePoint"）。
 
-A lista de personagens a serem teletransportados é retirada da lista de membros da sala de bate-papo.
-Aqueles que não estiverem na sala de bate-papo não serão considerados, mesmo que estejam falando com
-o NPC em questão. Se o número de pessoas for dado, exatamente essa quantidade de pessoas
-será deformado.
+要傳送的角色清單會從聊天室成員清單中取得。
+不在聊天室中的角色不會被列入，即使他們正在與該 NPC 對話也一樣。
+若有指定人數，則會傳送恰好該數量的角色。
 
-Este comando também pode rastrear quem acabou de ser distorcido. Ele faz isso definindo
-variáveis ​​especiais:
+此指令也能追蹤剛才被傳送的角色，方法是設定以下特殊變數：
 
-$@warpwaitingpc[] é uma matriz que contém os números account_id do
-                  personagens que foram apenas distorcidos.
-$@warpwaitingpcnum contém o número do caractere que acabou de ser distorcido.
+$@warpwaitingpc[] 是陣列，包含剛才被傳送角色的 account_id。
+$@warpwaitingpcnum 則包含剛才被傳送的角色數量。
 
-Veja também 'getpartymember' para obter conselhos sobre o que fazer com essas variáveis.
+如何使用這些變數，另請參閱 'getpartymember'。
 
-A maneira óbvia de usar isso de forma eficaz seria criar uma sala de espera para
-dois personagens para serem teletransportados para um mapa PVP aleatório para um duelo um contra um, por
-exemplo.
+一個常見的用途是建立只允許兩名角色進入的等候室，然後將兩人傳送至隨機 PvP 地圖進行一對一決鬥。
 
 ---------------------------------------
 
 *waitingroomkick "<nome do objeto NPC>" , "<nome do personagem>";
 
-Este comando expulsa o personagem fornecido da sala de espera anexado ao NPC fornecido.
+此指令會將指定角色從指定 NPC 所附加的等候室中踢出。
 
 ---------------------------------------
 
 *getwaitingroomusers "<nome do objeto NPC>";
 
-Este comando obtém todos os personagens na sala de espera do NPC fornecido e armazena
-seus gids na matriz .@waitingroom_users[]. Além disso, armazena o número de caracteres
-na variável .@waitingroom_usercount.
+此指令會取得指定 NPC 等候室中的所有角色，並將其 GID 儲存在 .@waitingroom_users[] 陣列中。
+此外，也會將角色數量儲存在 .@waitingroom_usercount 變數中。
 
 ---------------------------------------
 
 *kickwaitingroomall {"<nome do objeto NPC>"};
 
-Este comando expulsa todos de uma sala de espera específica.
+此指令會將指定等候室中的所有角色踢出。
 
 ---------------------------------------
 
 *setmapflagnosave "<nome do mapa>","<nome do mapa alternativo>",<x>,<y>;
 
-Este comando define o sinalizador 'nosave' para o mapa especificado e também fornece um
-ponto alternativo de respawn após relogin.
+此指令會為指定地圖設定 'nosave' mapflag，並指定玩家重新登入後的替代重生地點。
 
-Isso não torna um mapa impossível de salvar como você faria normalmente
-pense, 'savepoint' ainda funcionará. No entanto, ele fará o mapa especificado
-envie os jogadores que estão se reconectando para o mapa alternativo fornecido nas coordenadas
-especificado.
+這不代表地圖完全無法儲存；一般的 'savepoint' 仍然有效。
+不過，玩家重新連線時，指定地圖會將玩家送往所提供的替代地圖及座標。
 
 ---------------------------------------
 
 *setmapflag "<nome do mapa>",<sinalizador>{,<zona>{,<tipo>}};
 
-Este comando marca um mapa especificado com o sinalizador de mapa fornecido, o que alterará o
-comportamento do mapa. Uma lista completa de mapflags está localizada em 'src/map/script_constants.hpp' com
-o prefixo 'mf_' e a documentação pode ser encontrada em 'doc/mapflags.txt'.
+此指令會將指定的 mapflag 套用至地圖，藉此改變地圖行為。
+完整的 mapflag 清單位於 'src/map/script_constants.hpp'，常數名稱以 'mf_' 為前綴；
+相關說明請參閱 'doc/mapflags.txt'。
 
-As bandeiras do mapa alteram o comportamento do mapa em relação ao teletransporte (mf_nomemo,
-mf_noteleport, mf_nowarp, mf_nogo), armazenando o local quando desconectado
-(mf_nosave), uso de branch morto (mf_nobranch), penalidades em caso de morte
-(mf_nopenalty, mf_nozenypenalty), comportamento PVP (mf_pvp, mf_pvp_noparty,
-mf_pvp_noguild), comportamento WoE (mf_gvg,mf_gvg_noparty), capacidade de usar
-habilidades ou abrir acordos comerciais (mf_notrade, mf_novending, mf_noskill, mf_noicewall),
-efeitos climáticos atuais (mf_snow, mf_fog, mf_sakura, mf_leaves, mf_rain, mf_clouds,
-mf_fireworks) e se a noite estará em vigor neste mapa (mf_nightenabled).
+地圖旗標可調整地圖的傳送行為（mf_nomemo、mf_noteleport、mf_nowarp、mf_nogo）、
+登出時的位置儲存方式（mf_nosave）、死亡樹枝使用限制（mf_nobranch）、死亡懲罰
+（mf_nopenalty、mf_nozenypenalty）、PvP 行為（mf_pvp、mf_pvp_noparty、mf_pvp_noguild）、
+城戰行為（mf_gvg、mf_gvg_noparty）、技能使用或開啟交易商店的能力
+（mf_notrade、mf_novending、mf_noskill、mf_noicewall）、目前天氣效果
+（mf_snow、mf_fog、mf_sakura、mf_leaves、mf_rain、mf_clouds、mf_fireworks），
+以及此地圖是否啟用夜晚效果（mf_nightenabled）。
 
-O parâmetro opcional <zone> é usado para set a zona para mapflags 'restritos',
-Bypass de nível GM para 'nocommand', experiência base/trabalho para 'bexp'/'jexp' e
-bandeira para 'campo de batalha'.
+選用參數 <zone> 用來設定「restricted」mapflag 的區域、'nocommand' 的 GM 等級略過值、
+'bexp'／'jexp' 的 Base／Job 經驗值，以及 'battleground' 的旗標值。
 
-Para o sinalizador de mapa 'skill_damage':
-	- set a bandeira aqui ajustará o dano global (todas as habilidades) no mapa.
-	- <zona> é o valor de ajuste de dano de -100 a 100000 das habilidades.
-	- Veja 'getmapflag' para os diferentes valores <type>.
-Para o sinalizador de mapa 'skill_duration':
-	- <zona> é o ID da habilidade a ser ajustada.
-	- <tipo> é a porcentagem de ajuste de 0 a 100000.
+對於 'skill_damage' mapflag：
+	- 在此設定旗標會調整該地圖中所有技能的整體傷害。
+	- <zone> 是技能傷害調整值，範圍為 -100 至 100000。
+	- 不同的 <type> 數值請參閱 'getmapflag'。
+對於 'skill_duration' mapflag：
+	- <zone> 是要調整的技能 ID。
+	- <type> 是調整百分比，範圍為 0 至 100000。
 
 ---------------------------------------
 
 *removemapflag "<nome do mapa>",<sinalizador>{,<zona>};
 
-Este comando remove um mapflag de um mapa especificado.
-Veja 'setmapflag' para uma lista de mapflags.
+此指令會移除指定地圖上的 mapflag。
+mapflag 清單請參閱 'setmapflag'。
 
-O parâmetro opcional 'zone' é usado para remover a zona de mapflags restritos.
+選用參數 'zone' 用來移除 restricted mapflag 的區域設定。
 
 ---------------------------------------
 
 *getmapflag("<nome do mapa>",<sinalizador>{,<tipo>})
 
-Este comando verifica o status de um determinado mapflag e retorna o estado do mapflag.
-0 significa OFF, e 1 significa ON. Veja 'setmapflag' para uma lista de mapflags.
+此函式會檢查指定 mapflag 的狀態並回傳結果。
+0 代表 OFF，1 代表 ON。mapflag 清單請參閱 'setmapflag'。
 
-Para MF_RESTRICTED, o valor da zona do mapa é retornado.
+若指定 MF_RESTRICTED，則會回傳地圖的 zone 值。
 
-O parâmetro opcional 'type' é usado no mapflag 'skill_damage':
-SKILLDMG_MAX: se mapflag estiver definido (padrão)
-SKILLDMG_PC: dano contra jogadores
-SKILLDMG_MOB: dano contra mobs
-SKILLDMG_BOSS: dano contra chefes
-SKILLDMG_OTHER: dano contra outro
-SKILLDMG_CASTER: tipo de conjurador
+選用參數 'type' 用於 'skill_damage' mapflag：
+SKILLDMG_MAX：套用 mapflag 時的預設值。
+SKILLDMG_PC：對玩家造成的傷害。
+SKILLDMG_MOB：對一般怪物造成的傷害。
+SKILLDMG_BOSS：對 Boss 造成的傷害。
+SKILLDMG_OTHER：對其他目標造成的傷害。
+SKILLDMG_CASTER：施法者類型。
 
 ---------------------------------------
 
 *setbattleflag "<bandeira de batalha>",<valor>{,<recarregar>};
 *getbattleflag("<bandeira de batalha>")
 
-Define ou obtém o valor do sinalizador de batalha fornecido.
-Os sinalizadores de batalha são os sinalizadores encontrados nos arquivos battle / *.conf e também são usados ​​no script de taxas variáveis ​​do Lupus.
-Se o valor de recarga for fornecido, o servidor tentará recarregar os dados do monstro
-para aplicar corretamente as novas taxas. Isso se aplica às configurações do tipo EXP/Drop. O servidor
-tentará apenas recarregar configurações específicas.
+設定或取得指定 battle flag 的值。
+Battle flag 定義於 battle/*.conf 檔案中，也用於 Lupus 的動態倍率腳本。
+若有提供重新載入參數，伺服器會嘗試重新載入怪物資料，以正確套用新的倍率。
+此功能適用於 EXP／掉落率類設定；伺服器只會嘗試重新載入特定設定。
 
 範例：
 
-// setá a taxa de experiência base para 20x (2000%) - Os dados do monstro continuarão a usar as taxas anteriores no início do servidor
-	setBattleFlag "taxa_de_exp_base",2000;
+// 將 Base 經驗倍率設為 20 倍（2000%）；怪物資料仍會沿用伺服器啟動時載入的舊倍率。
+	setbattleflag "base_exp_rate",2000;
 
-// setá a taxa de experiência base para 20x (2000%) - Os dados do monstro serão recarregados para o novo valor
-	setBattleFlag "base_exp_rate",2000,verdadeiro;
+// 將 Base 經驗倍率設為 20 倍（2000%）；怪物資料會重新載入並套用新倍率。
+	setbattleflag "base_exp_rate",2000,true;
 
-// Retornará o valor da taxa de experiência baif (quando usado após o exemplo acima, imprimirá 2000).
-	mes getBattleFlag("base_exp_rate");
+// 取得 Base 經驗倍率（若接續上方範例執行，會輸出 2000）。
+	mes getbattleflag("base_exp_rate");
 
 ---------------------------------------
 
 *warpportal <fonte x>,<fonte y>,"<nome do mapa>",<alvo x>,<alvo y>;
 
-Cria um portal de dobra idêntico à habilidade "Portal de dobra" do Acólito.
-As coordenadas de origem especificam a localização do portal no mapa do NPC invocador.
-O mapa de destino e as coordenadas determinam o destino do portal.
+建立一個與服事技能「瞬間移動」相同的傳送門。
+來源座標指定傳送門在呼叫 NPC 所在地圖中的位置；目的地地圖及座標則決定傳送門的出口。
 
 範例：
 
-// Criará um portal de teletransporte no mapa do NPC em 150.150 levando a prontera, coordenadas 150.180.
-	portal de guerra 150.150,"prontera",150.180;
+// 在 NPC 所在地圖的 (150,150) 建立傳送門，目的地為 prontera 的 (150,180)。
+	warpportal 150,150,"prontera",150,180;
 
 ---------------------------------------
 
 *mapwarp "<do mapa>","<para o mapa>",<x>,<y>{,<tipo>,<ID>};
 
-Este comando coletará todos os personagens localizados no mapa From e os teletransportará
-atacado para o mesmo ponto no mapa, ou distribuí-los aleatoriamente lá se
-as coordenadas são zero. "Aleatório" é entendido como um nome especial para mapear e
-significará embaralhar aleatoriamente todos no mesmo mapa.
+此指令會收集位於來源地圖上的所有角色，並將他們傳送至目的地地圖的指定座標。
+若座標為 0，則會在目的地地圖中隨機分散傳送。
+"Random" 是特殊地圖名稱，代表將所有角色隨機分配至同一地圖中的位置。
 
-Opcionalmente, um tipo e ID podem ser especificados. Os tipos disponíveis são:
+也可以選擇指定類型及 ID。可用類型如下：
 
-0 - Todos
-1 - Guild
-2 - Festa
+0 - 全部角色
+1 - 公會
+2 - 隊伍
 
-Exemplo:
+範例：
 
-// Teleportará todos os membros da guilda com ID 63 no mapa prontera para o mapa alberta.
+// 將 prontera 地圖上公會 ID 63 的所有成員傳送至 alberta。
 	mapwarp "prontera","alberta",150,150,1,63;
 
 ---------------------------------------
