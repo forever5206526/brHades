@@ -9862,15 +9862,15 @@ mapflag <map name> battleground 2
 
 ---------------------------------------
 
-*pet {<item_id>{,flag}};
-*catchpet {<item_id>{,flag}};
+*pet {<物品 ID>{,<旗標>}};
+*catchpet {<物品 ID>{,<旗標>}};
 
 此指令用於寵物捕捉道具腳本。
 執行後，呼叫角色的客戶端會顯示寵物捕捉游標，玩家即可嘗試捕捉怪物。
 若未指定物品 ID，則會使用呼叫此指令之物品腳本的物品 ID。
 若有提供物品 ID，也可以在物品腳本以外使用。
 
-<flag> 參數可使用以下常數：
+<旗標> 參數可使用以下常數：
 	PET_CATCH_NORMAL：嘗試捕捉寵物資料庫中存在的目標怪物，且馴服道具必須與寵物資料庫要求的道具相符。若未指定 <flag>，此項為預設值。
 	PET_CATCH_UNIVERSAL_NO_BOSS：嘗試捕捉寵物資料庫中的目標怪物，且怪物不得具有 MD_STATUS_IMMUNE 模式。
 	PET_CATCH_UNIVERSAL_ALL：嘗試捕捉寵物資料庫中的目標怪物。
@@ -9881,21 +9881,21 @@ mapflag <map name> battleground 2
 
 ---------------------------------------
 
-*makepet <id do animal de estimação>;
+*makepet <寵物 ID>;
 
 此指令會建立一顆寵物蛋，並放入呼叫角色的道具欄。
 寵物類型由 'db/(pre-)re/pet_db.yml' 中列出的寵物 ID 指定。
 建立的寵物蛋與角色透過一般方式取得寵物蛋的效果完全相同。
 
-	// Isso fará com que você tenha um poring:
-	fazerpet 1002;
+	// 這會讓你取得一顆波利寵物蛋：
+	makepet 1002;
 
 請務必使用此指令建立寵物蛋。若改用 'getitem' 發送寵物蛋，char-server 就不會建立寵物資料，
 當玩家嘗試孵化時，該寵物蛋就會消失。
 
 ---------------------------------------
 
-*getpetinfo(<tipo>{,<id_char>})
+*getpetinfo(<類型>{,<角色 ID>})
 
 此函式會回傳目前附加角色所擁有且處於啟用狀態的寵物資訊。有效類型如下：
 
@@ -9965,7 +9965,7 @@ PET_HUNGRY_STUFFED = 91～100
 
 ---------------------------------------
 
-*petskillbonus <tipo de bônus>,<valor>,<duração>,<atraso>;
+*petskillbonus <加成類型>,<數值>,<持續時間>,<觸發間隔>;
 
 此指令會讓寵物在指定的持續時間（秒）內，為主人提供能力值加成，
 並依指定的延遲時間（秒）重複觸發。
@@ -9975,7 +9975,7 @@ PET_HUNGRY_STUFFED = 91～100
 
 ---------------------------------------
 
-*petrecovery <tipo de status>,<atraso>;
+*petrecovery <狀態類型>,<觸發間隔>;
 
 此指令會讓寵物治療指定的異常狀態。
 治療動作會依照 Delay 指定的秒數間隔觸發。
@@ -9983,15 +9983,15 @@ PET_HUNGRY_STUFFED = 91～100
 
 ---------------------------------------
 
-*petloot <itens máximos>;
+*petloot <物品數量上限>;
 
 此指令會啟用寵物拾取功能，並設定可拾取物品的數量上限。
 寵物會暫時保管拾取到的物品，達到上限或寵物表現動作觸發時，就會將物品交還給玩家。
 
 ---------------------------------------
 
-*petskillsupport <id da habilidade>,<nível da habilidade>,<atraso>,<porcentagem hp>,<porcentagem sp>;
-*petskillsupport "<nome da habilidade>",<nível da habilidade>,<atraso>,<porcentagem hp>,<porcentagem sp>;
+*petskillsupport <技能 ID>,<技能等級>,<觸發間隔>,<HP 百分比>,<SP 百分比>;
+*petskillsupport "<技能名稱>",<技能等級>,<觸發間隔>,<HP 百分比>,<SP 百分比>;
 
 當主人的 HP 與 SP 低於指定百分比時，寵物就會對主人施放指定的輔助技能，
 每次施放之間會依照指定延遲時間等待。技能編號請參閱 'db/(pre-)re/skill_db.yml'。
@@ -10000,10 +10000,10 @@ PET_HUNGRY_STUFFED = 91～100
 
 ---------------------------------------
 
-*petskillattack <id da habilidade>,<nível da habilidade>,<taxa>,<taxa de bônus>;
-*petskillattack "<nome da habilidade>",<nível da habilidade>,<taxa>,<taxa de bônus>;
-*petskillattack2 <id da habilidade>,<dano>,<número de ataques>,<taxa>,<taxa de bônus>;
-*petskillattack2 "<nome da habilidade>",<dano>,<número de ataques>,<taxa>,<taxa de bônus>;
+*petskillattack <技能 ID>,<技能等級>,<觸發機率>,<額外機率>;
+*petskillattack "<技能名稱>",<技能等級>,<觸發機率>,<額外機率>;
+*petskillattack2 <技能 ID>,<傷害>,<攻擊次數>,<觸發機率>,<額外機率>;
+*petskillattack2 "<技能名稱>",<傷害>,<攻擊次數>,<觸發機率>,<額外機率>;
 
 這兩個指令會讓寵物對主人目前正在戰鬥的敵人施放攻擊技能。
 技能 ID 與等級的設定方式，與 'petskillsupport' 相同。
@@ -10013,10 +10013,10 @@ PET_HUNGRY_STUFFED = 91～100
 
 ---------------------------------------
 
-*petautobonus <script de bônus>,<taxa>,<duração>{,<sinalizador>,{<outro script>}};
-*petautobonus2 <script de bônus>,<taxa>,<duração>{,<sinalizador>,{<outro script>}};
-*petautobonus3 <script de bônus>,<taxa>,<duração>,<id da habilidade>,{<outro script>};
-*petautobonus3 <script de bônus>,<taxa>,<duração>,"<nome da habilidade>",{<outro script>};
+*petautobonus <加成腳本>,<觸發機率>,<持續時間>{,<旗標>,{<其他腳本>}};
+*petautobonus2 <加成腳本>,<觸發機率>,<持續時間>{,<旗標>,{<其他腳本>}};
+*petautobonus3 <加成腳本>,<觸發機率>,<持續時間>,<技能 ID>,{<其他腳本>};
+*petautobonus3 <加成腳本>,<觸發機率>,<持續時間>,"<技能名稱>",{<其他腳本>};
 
 詳細資訊請參閱 'autobonus'。
 
@@ -10050,19 +10050,16 @@ PET_HUNGRY_STUFFED = 91～100
 
 ---------------------------------------
 
-*hommutate {<ID>};
+*hommutate {<生命體職業 ID>};
 
-Este comando tentará transformar o Homúnculo do jogador que o invoca em
-um Homúnculo S. O Estranho Embrião (ID 6415) é excluído em caso de sucesso.
+此指令會嘗試將呼叫玩家的生命體變異為 S 型生命體。成功時會消耗奇異胚胎（ID 6415）。
 
-O comando falhará se o jogador que o invoca não tiver um evoluído
-Homúnculo no nível 99 ou superior, se não estiver no estado embrionário
-(do comando 'morphembryo'), ou se o jogador que invoca não
-possui um Embrião Estranho. A emoção /swt é mostrada em caso de falha.
+若呼叫玩家沒有已進化且等級達 99 或以上的生命體、生命體未處於胚胎狀態
+（需先執行 'morphembryo'），或玩家沒有奇異胚胎，指令就會失敗。
+失敗時會顯示 /swt 表情。
 
-Se o parâmetro opcional <ID> for definido, o Homúnculo do jogador que invoca
-mudará para o ID do Homúnculo especificado. Caso contrário, um Homúnculo S aleatório
-será escolhido. Veja 'db/homunculus_db.txt' para uma lista completa de IDs.
+若有指定選用的 <生命體職業 ID>，就會將呼叫玩家的生命體變更為指定職業；
+否則會隨機選擇一種 S 型生命體。完整 ID 清單請參閱 'db/homunculus_db.txt'。
 
 成功時回傳 1；任何失敗情況都回傳 0。
 
@@ -10078,7 +10075,7 @@ será escolhido. Veja 'db/homunculus_db.txt' para uma lista completa de IDs.
 
 ---------------------------------------
 
-*gethominfo(<tipo>{,<id_char>})
+*gethominfo(<類型>{,<角色 ID>})
 
 此函式會回傳呼叫角色的生命體資訊，不論生命體是否處於蒸發狀態。
 若玩家沒有生命體，則回傳 0 或 "null"。
@@ -10101,7 +10098,7 @@ será escolhido. Veja 'db/homunculus_db.txt' para uma lista completa de IDs.
 
 ---------------------------------------
 
-*addhomintimacy <quantidade>{,<char_id>};
+*addhomintimacy <數量>{,<角色 ID>};
 
 依指定 <value> 增加或減少生命體的親密度。100000 代表完全忠誠。
 若沒有附加玩家，或玩家沒有生命體，則會直接失敗且不顯示訊息。
@@ -10113,7 +10110,7 @@ será escolhido. Veja 'db/homunculus_db.txt' para uma lista completa de IDs.
 ==========================
 ---------------------------------------
 
-*mercenary_create <classe>,<tempo do contrato>;
+*mercenary_create <職業 ID>,<合約時間>;
 
 此指令會依指定時間（毫秒）召喚一名傭兵。
 所有可用職業的清單請參閱 'db/mercenary_db.txt'。
@@ -10122,7 +10119,7 @@ será escolhido. Veja 'db/homunculus_db.txt' para uma lista completa de IDs.
 
 ---------------------------------------
 
-*mercenary_delete {<id do caractere>{,<resposta>}};
+*mercenary_delete {<角色 ID>{,<回應類型>}};
 
 此指令會移除玩家的傭兵。
 'response' 參數可使用以下數值：
@@ -10140,14 +10137,14 @@ será escolhido. Veja 'db/homunculus_db.txt' para uma lista completa de IDs.
 
 ---------------------------------------
 
-*mercenary_sc_start <tipo>,<tique>,<val1>;
+*mercenary_sc_start <狀態類型>,<持續時間>,<參數 1>;
 
 此指令的功能與 'sc_start' 相同，但影響的是目前附加角色的傭兵。
 
 ---------------------------------------
 
-*mercenary_get_calls(<guilda>);
-*mercenary_set_calls <guilda>,<valor>;
+*mercenary_get_calls(<公會類型>);
+*mercenary_set_calls <公會類型>,<數值>;
 
 設定或取得目前附加角色所屬傭兵公會的召喚次數。
 公會參數可使用以下常數之一：
@@ -10158,8 +10155,8 @@ será escolhido. Veja 'db/homunculus_db.txt' para uma lista completa de IDs.
 
 ---------------------------------------
 
-*mercenary_get_faith(<guilda>);
-*mercenary_set_faith <guilda>,<valor>;
+*mercenary_get_faith(<公會類型>);
+*mercenary_set_faith <公會類型>,<數值>;
 
 設定或取得目前附加角色所屬傭兵公會的忠誠度。
 公會參數可使用以下常數之一：
@@ -10170,7 +10167,7 @@ será escolhido. Veja 'db/homunculus_db.txt' para uma lista completa de IDs.
 
 ---------------------------------------
 
-*getmercinfo(<tipo>{,<id do caractere>});
+*getmercinfo(<類型>{,<角色 ID>});
 
 取得目前附加角色的傭兵資訊。若有提供角色 ID，則會改為取得該角色的資訊。
 <type> 用來指定要取得的資訊，可使用以下數值：
