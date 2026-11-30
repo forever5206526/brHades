@@ -208,13 +208,13 @@ zeny_from_mobs: yes
 
 ---------------------------------------
 
-@mapflag <flag> <value 0-1>
+@mapflag <旗標> <數值 0-1>
 
 設定目前地圖的 mapflag（1 = 開啟，0 = 關閉）。
 
 ---------------------------------------
 
-@addwarp <map> <x> <y> <npc name>
+@addwarp <地圖> <X 座標> <Y 座標> <NPC 名稱>
 
 在角色目前座標建立傳送點，該傳送點會持續存在，直到伺服器下次重新啟動。
 名稱參數為必填；若指定名稱已存在，伺服器會自動產生新名稱，並只在聊天視窗顯示一次。
@@ -227,14 +227,14 @@ zeny_from_mobs: yes
 
 ---------------------------------------
 
-@effect <effect ID>
+@effect <效果 ID>
 
 在角色身上或周圍產生視覺效果。
 效果 ID 與說明清單請參閱 `/doc/effect_list.txt`。
 
 ---------------------------------------
 
-@misceffect <effect ID>
+@misceffect <效果 ID>
 
 在角色身上播放指定的特殊視覺效果。
 
@@ -252,7 +252,7 @@ zeny_from_mobs: yes
 
 ---------------------------------------
 
-@displayskill <skill ID> {<skill level>}
+@displayskill <技能 ID> {<技能等級>}
 
 僅播放指定技能的動畫，不會實際施放技能（除錯功能）。
 
@@ -265,20 +265,20 @@ zeny_from_mobs: yes
 
 ---------------------------------------
 
-@displaystatus <status type> <flag> <tick> {<val1> {<val2> {<val3>}}}
+@displaystatus <狀態類型> <旗標> <計時值> {<val1> {<val2> {<val3>}}}
 
 僅顯示狀態變更效果，不會真正套用狀態（除錯功能）。
 
 ---------------------------------------
 
-@send <Hex Number> {<value>}
+@send <十六進位數值> {<value>}
 
 用於測試客戶端封包傳送（除錯功能）。
 Value：<type=B(default),W,L><number> 或 S<length>"<string>"
 
 ---------------------------------------
 
-@mapinfo {<type 0-3> {<map>}}
+@mapinfo {<類型 0-3> {<地圖>}}
 
 顯示目前地圖或指定地圖的資訊。
 
@@ -328,7 +328,7 @@ prontera (x= 165, y= 198) 01 00 00 00 00
 | 2. 資料庫指令 |
 ========================
 
-@mobinfo <mob name/ID>
+@mobinfo <怪物名稱／ID>
 
 顯示怪物資訊（倍率、能力值、掉落物品及 MVP 資料）。
 
@@ -345,7 +345,7 @@ ATK:8~9 距離:1~10~12 體型:中型 種族:植物 屬性:水（Lv:1）
 
 ---------------------------------------
 
-@iteminfo <item name/ID>
+@iteminfo <道具名稱／ID>
 
 顯示物品資訊（類型、價格、重量及掉落來源）。
 
@@ -359,7 +359,7 @@ NPC 購買：6z，販售：3z | 重量：1.0
 
 ---------------------------------------
 
-@whodrops <item name/ID>
+@whodrops <道具名稱／ID>
 
 列出會掉落指定物品的怪物。
 僅顯示最高的掉落機率。
@@ -373,7 +373,7 @@ NPC 購買：6z，販售：3z | 重量：1.0
 
 ---------------------------------------
 
-@alootid <+/- item name/ID>
+@alootid <+/- 道具名稱／ID>
 @alootid reset
 
 開始或停止自動拾取指定物品。
@@ -391,7 +391,7 @@ NPC 購買：6z，販售：3z | 重量：1.0
 
 ---------------------------------------
 
-@mobsearch <monster name>
+@mobsearch <怪物名稱>
 
 搜尋目前地圖中的指定怪物，並顯示其座標。
 
@@ -402,7 +402,7 @@ NPC 購買：6z，販售：3z | 重量：1.0
 
 ---------------------------------------
 
-@idsearch <item name>
+@idsearch <道具名稱>
 
 依物品名稱或部分名稱搜尋物品。
 
@@ -428,21 +428,21 @@ NPC 購買：6z，販售：3z | 重量：1.0
 
 ---------------------------------------
 
-@skilltree <skill ID> <target>
+@skilltree <技能 ID> <target>
 
 列出指定角色取得該技能所需的前置條件。
 
 ---------------------------------------
 
-@questskill {<skill ID>}
-@lostskill {<skill ID>}
+@questskill {<技能 ID>}
+@lostskill {<技能 ID>}
 
 永久新增或移除指定的任務技能。
 若未指定技能 ID，系統會列出可用技能清單。
 
 ---------------------------------------
 
-@useskill <skill ID> <skill level> <target>
+@useskill <技能 ID> <技能等級> <target>
 
 對指定目標施放指定等級的技能。
 
@@ -479,7 +479,7 @@ NPC 購買：6z，販售：3z | 重量：1.0
 顯示目前等級及經驗進度百分比。
 
 輸出範例：
-Base Level: 13 (3.323%) | Job Level: 10 (0.000%)
+Base 等級：13（3.323%）｜Job 等級：10（0.000%）
 
 ---------------------------------------
 
@@ -489,13 +489,13 @@ Base Level: 13 (3.323%) | Job Level: 10 (0.000%)
 
 ---------------------------------------
 
-@storagelist <player name>
+@storagelist <玩家名稱>
 
 顯示指定玩家的卡普拉倉庫內容。
 
 ---------------------------------------
 
-@cartlist <player name>
+@cartlist <玩家名稱>
 
 顯示指定玩家的手推車內容。
 
@@ -519,9 +519,9 @@ Base Level: 13 (3.323%) | Job Level: 10 (0.000%)
 
 ---------------------------------------
 
-@whomap {<map>}
-@whomap2 {<map>}
-@whomap3 {<map>}
+@whomap {<地圖>}
+@whomap2 {<地圖>}
+@whomap3 {<地圖>}
 
 列出指定地圖中的在線角色。
 若有指定地圖，只會列出位於該地圖的角色。
@@ -545,9 +545,9 @@ Base Level: 13 (3.323%) | Job Level: 10 (0.000%)
 顯示各地圖上的玩家分布情形，並列出各地圖玩家所占百分比。
 
 輸出範例：
-prontera: 1 (50%)
-prt_fild01: 1 (50%)
-all: 2
+prontera：1（50%）
+prt_fild01：1（50%）
+總計：2
 
 ---------------------------------------
 
@@ -561,11 +561,11 @@ all: 2
 @jailtime
 
 顯示剩餘的監禁時間。
-若曾使用 @jail 將玩家監禁至無限期，聊天視窗會顯示 "You have been jailed indefinitely"。
+若曾使用 @jail 將玩家監禁至無限期，聊天視窗會顯示 "您已被無限期監禁"。
 
 ---------------------------------------
 
-@accinfo <player name/account id>
+@accinfo <玩家名稱／帳號 ID>
 
 依帳號 ID 或角色名稱搜尋帳號，並顯示詳細資訊。
 只有當目標帳號的群組等級低於目前使用者時，才會顯示密碼。
@@ -575,15 +575,15 @@ all: 2
 @accinfo Test%
 
 輸出：
--- Account 2000001 --
-User: user123 | GM Group: 0 | State: 0
-Password: password123
-Account e-mail: a@a.com
-Last IP: 127.0.0.1 (Unknown)
-This user has logged 27 times, the last time were at 2012-11-24 17:29:07
--- Character Details --
-[Slot/CID: 0/150001] Test1 | High Swordsman | Level: 99/50 | Off
-[Slot/CID: 1/150002] Test2 | Rune Knight | Level: 150/50 | On
+-- 帳號 2000001 --
+使用者：user123｜GM 群組：0｜狀態：0
+密碼：password123
+帳號電子郵件：a@a.com
+上次 IP：127.0.0.1（未知）
+此使用者已登入 27 次，最後登入時間為 2012-11-24 17:29:07
+-- 角色詳細資訊 --
+[欄位／CID：0/150001] Test1｜高階劍士｜等級：99/50｜離線
+[欄位／CID：1/150002] Test2｜符文騎士｜等級：150/50｜在線
 
 ---------------------------------------
 
@@ -591,9 +591,9 @@ This user has logged 27 times, the last time were at 2012-11-24 17:29:07
 | 4. 動作指令 |
 ======================
 
-@me <message>
+@me <訊息>
 
-以一般聊天訊息格式顯示文字，格式為 "*name <message>*"，而非 "name: <message>"。
+以一般聊天訊息格式顯示文字，格式為 "*name <訊息>*"，而非 "name: <訊息>"。
 
 ---------------------------------------
 
@@ -623,7 +623,7 @@ This user has logged 27 times, the last time were at 2012-11-24 17:29:07
 
 ---------------------------------------
 
-@trade <player name>
+@trade <玩家名稱>
 
 與指定玩家開啟交易視窗。
 
@@ -637,7 +637,7 @@ This user has logged 27 times, the last time were at 2012-11-24 17:29:07
 ---------------------------------------
 
 @monster <monster name/ID> {<amount>}
-/monster <monster name>
+/monster <怪物名稱>
 @monstersmall <monster name/ID> {<amount>}
 @monsterbig <monster name/ID> {<amount>}
 
@@ -654,9 +654,9 @@ This user has logged 27 times, the last time were at 2012-11-24 17:29:07
 
 ---------------------------------------
 
-@clone <player name/ID>
-@slaveclone <player name/ID>
-@evilclone <player name/ID>
+@clone <玩家名稱／ID>
+@slaveclone <玩家名稱／ID>
+@evilclone <玩家名稱／ID>
 
 建立指定玩家的分身。
 @clone：建立支援型分身。
@@ -665,14 +665,14 @@ This user has logged 27 times, the last time were at 2012-11-24 17:29:07
 
 ---------------------------------------
 
-@item <item name/ID>{:<item name/ID>:...} {<amount>}
-/item <item name>
+@item <道具名稱／ID>{:<道具名稱／ID>:...} {<amount>}
+/item <道具名稱>
 
 建立一個或多個物品。
 
 ---------------------------------------
 
-@item2 <item name/ID> <quantity> <identify_flag> <refine> <attribute> <card1> <card2> <card3> <card4>
+@item2 <道具名稱／ID> <quantity> <identify_flag> <refine> <attribute> <card1> <card2> <card3> <card4>
 
 依指定參數建立物品（卡片欄位可填入任何物品）。
 identify_flag：0 = 未鑑定，1 = 已鑑定
@@ -680,8 +680,8 @@ attribute：0 = 未損壞，1 = 已損壞
 
 ---------------------------------------
 
-@itembound <item name/ID>{:<item name/ID>:...} <amount> <bound type>
-@itembound2 <item name/ID> <quantity> <identify_flag> <refine> <attribute> <card1> <card2> <card3> <card4> <bound type>
+@itembound <道具名稱／ID>{:<道具名稱／ID>:...} <amount> <bound type>
+@itembound2 <道具名稱／ID> <quantity> <identify_flag> <refine> <attribute> <card1> <card2> <card3> <card4> <bound type>
 
 建立綁定至角色的物品。
 此類物品不可丟棄、販售、擺攤、拍賣或郵寄；部分綁定類型也會限制交易或存入倉庫。
@@ -694,13 +694,13 @@ attribute：0 = 未損壞，1 = 已損壞
 
 ---------------------------------------
 
-@delitem <item name/ID> <amount>
+@delitem <道具名稱／ID> <amount>
 
 從玩家物品欄刪除指定物品及數量。
 
 ---------------------------------------
 
-@produce <equip name/ID> <element> <# of Very's>
+@produce <裝備名稱／ID> <element> <屬性點數>
 
 依指定參數製作武器。
 
@@ -710,7 +710,7 @@ attribute：0 = 未損壞，1 = 已損壞
 
 ---------------------------------------
 
-@refine <equip position> <+/- amount>
+@refine <裝備位置> <+/- 數量>
 
 依指定數值精煉已裝備的物品。
 0：所有裝備
@@ -733,7 +733,7 @@ attribute：0 = 未損壞，1 = 已損壞
 
 ---------------------------------------
 
-@grade <equip position> <+/- amount>
+@grade <裝備位置> <+/- 數量>
 
 依指定數值對已裝備物品進行附魔等級提升。
 0：所有裝備
@@ -756,7 +756,7 @@ attribute：0 = 未損壞，1 = 已損壞
 
 ---------------------------------------
 
-@dropall {<item type>}
+@dropall {<道具類型>}
 
 依指定物品類型丟棄物品欄中的物品。
 
@@ -778,7 +778,7 @@ attribute：0 = 未損壞，1 = 已損壞
 
 ---------------------------------------
 
-@stockall {<item type>}
+@stockall {<道具類型>}
 
 依指定物品類型，將手推車中的物品全部移至物品欄。
 
@@ -852,14 +852,14 @@ attribute：0 = 未損壞，1 = 已損壞
 
 ---------------------------------------
 
-@jump {<x> <y>}
+@jump {<X 座標> <Y 座標>}
 
 傳送至目前地圖的指定座標。
 若未指定座標，系統會隨機選擇位置。
 
 ---------------------------------------
 
-@go {<location name/ID>}
+@go {<地點名稱／ID>}
 
 傳送至主要城市中的預設地點。
 若未指定 ID，聊天視窗會列出所有可用地圖。
@@ -870,9 +870,9 @@ attribute：0 = 未損壞，1 = 已損壞
 
 ---------------------------------------
 
-@warp <map> {<x> <y>}
-/mm <map> {<x> <y>}
-/mapmove <map> {<x> <y>}
+@warp <地圖> {<X 座標> <Y 座標>}
+/mm <地圖> {<X 座標> <Y 座標>}
+/mapmove <地圖> {<X 座標> <Y 座標>}
 
 傳送至指定地圖。
 若未指定座標，系統會隨機選擇位置。
@@ -882,17 +882,17 @@ attribute：0 = 未損壞，1 = 已損壞
 
 ---------------------------------------
 
-@jumpto <player name/ID>
-/shift <player name>
-@follow <player name>
+@jumpto <玩家名稱／ID>
+/shift <玩家名稱>
+@follow <玩家名稱>
 
 傳送至指定玩家所在位置。
 此外，@follow 會持續追蹤該玩家的移動，直到關閉此功能。
 
 ---------------------------------------
 
-@recall <player name>
-/summon <player name>
+@recall <玩家名稱>
+/summon <玩家名稱>
 @recallall
 
 將指定角色傳送至目前位置。
@@ -900,7 +900,7 @@ attribute：0 = 未損壞，1 = 已損壞
 
 ---------------------------------------
 
-@tonpc <npc name>
+@tonpc <NPC 名稱>
 
 傳送至指定 NPC 所在位置。
 
@@ -918,8 +918,8 @@ attribute：0 = 未損壞，1 = 已損壞
 
 ---------------------------------------
 
-@blvl <+/- amount>
-@jlvl <+/- amount>
+@blvl <+/- 數量>
+@jlvl <+/- 數量>
 
 依指定數值增加或降低 Base 等級或 Job 等級。
 
@@ -928,18 +928,18 @@ attribute：0 = 未損壞，1 = 已損壞
 
 ---------------------------------------
 
-@str <+/- amount>
-@agi <+/- amount>
-@vit <+/- amount>
-@int <+/- amount>
-@dex <+/- amount>
-@luk <+/- amount>
+@str <+/- 數量>
+@agi <+/- 數量>
+@vit <+/- 數量>
+@int <+/- 數量>
+@dex <+/- 數量>
+@luk <+/- 數量>
 
 依指定數值調整角色的對應能力值。
 
 ---------------------------------------
 
-@allstats {<+/- amount>}
+@allstats {<+/- 數量>}
 
 依指定數值調整角色的所有能力值。
 若未指定數值，則會將所有能力值設為上限（預設上限為 99）。
@@ -952,8 +952,8 @@ attribute：0 = 未損壞，1 = 已損壞
 
 ---------------------------------------
 
-@stpoint <+/- amount>
-@skpoint <+/- amount>
+@stpoint <+/- 數量>
+@skpoint <+/- 數量>
 
 依指定數值增加或減少未使用的素質點數或技能點數。
 
@@ -983,7 +983,7 @@ attribute：0 = 未損壞，1 = 已損壞
 
 ---------------------------------------
 
-@jobchange <job name>
+@jobchange <職業名稱>
 @jobchange <job ID> {<upper>}
 
 變更角色職業。
@@ -1023,19 +1023,19 @@ attribute：0 = 未損壞，1 = 已損壞
 
 ---------------------------------------
 
-@zeny <+/- amount>
+@zeny <+/- 數量>
 
 依指定數值增加或減少 Zeny。
 
 ---------------------------------------
 
-@cash <+/- amount>
+@cash <+/- 數量>
 
 依指定數值增加或減少 Cash Point。
 
 ---------------------------------------
 
-@points <+/- amount>
+@points <+/- 數量>
 
 依指定數值增加或減少卡普拉點數。
 
@@ -1107,8 +1107,8 @@ Oktoberfest
 ---------------------------------------
 
 @duel {<duel participant count>}
-@duel {<player name>}
-@invite <player name>
+@duel {<玩家名稱>}
+@invite <玩家名稱>
 @accept
 @reject
 @leave
@@ -1160,14 +1160,14 @@ Oktoberfest
 
 ---------------------------------------
 
-@npctalk <npc name> <message>
+@npctalk <NPC 名稱> <訊息>
 
 指定其他 NPC 說出訊息。
 訊息會顯示在 NPC 頭上，效果類似腳本指令 'npctalk'。
 
 ---------------------------------------
 
-@vip <+/- time> <player name>
+@vip <+/- time> <玩家名稱>
 
 在指定時間內將玩家帳號設為 VIP。
 可增加或減少 VIP 剩餘時間；若時間調整至目前時間以下，則會取消 VIP 狀態。
@@ -1179,7 +1179,7 @@ Oktoberfest
 
 ---------------------------------------
 
-@fullstrip <player name>
+@fullstrip <玩家名稱>
 
 卸下指定玩家身上的所有裝備。
 
@@ -1227,11 +1227,11 @@ Oktoberfest
 
 ---------------------------------------
 
-@setcard <equip position> <slot> <card_id>
+@setcard <裝備位置> <slot> <card_id>
 
 將卡片或附魔物品加入裝備的指定插槽。
 
-<equip position>：
+<裝備位置>：
 1：下方頭飾
 2：右手
 4：披肩
@@ -1257,7 +1257,7 @@ Oktoberfest
 | 5. 管理指令 |
 ==============================
 
-@langtype <language>
+@langtype <語言>
 
 變更目前角色帳號使用的語言（#langtype）。
 若未提供參數，系統會顯示可用語言清單。
@@ -1265,7 +1265,7 @@ Oktoberfest
 
 ---------------------------------------
 
-@email <current@email.tld> <new@email.tld>
+@email <目前電子郵件地址> <新電子郵件地址>
 
 變更目前角色帳號所綁定的電子郵件地址。
 注意：此指令不會驗證電子郵件地址是否真實存在，只會檢查格式是否符合 xxx@xxx。
@@ -1274,8 +1274,8 @@ Oktoberfest
 @email a@b.com b@b.com
 
 輸出：
-失敗訊息：Invalid email. If you have default e-mail, type a@a.com.
-成功訊息：Information sent to login-server via char-server.
+失敗訊息：電子郵件格式無效。若使用預設電子郵件，請輸入 a@a.com。
+成功訊息：資訊已透過 char-server 傳送至 login-server。
 
 ---------------------------------------
 
@@ -1291,7 +1291,7 @@ Oktoberfest
 
 ---------------------------------------
 
-@marry <player 1> <player 2>
+@marry <玩家 1> <玩家 2>
 @divorce <player>
 
 讓兩名玩家結婚或離婚。
@@ -1320,7 +1320,7 @@ Oktoberfest
 
 ---------------------------------------
 
-@request <message>
+@request <訊息>
 
 透過 GM 密語系統，向所有已連線的 GM 發送訊息。
 
@@ -1332,12 +1332,12 @@ Oktoberfest
 
 ---------------------------------------
 
-@broadcast <message>
-/b <message>
-/nb <message>
-@localbroadcast <message>
-/lb <message>
-/nlb <message>
+@broadcast <訊息>
+/b <訊息>
+/nb <訊息>
+@localbroadcast <訊息>
+/lb <訊息>
+/nlb <訊息>
 
 以黃色文字公告訊息。
 除了 /nb 與 /nlb 之外，訊息前方都會加上目前附加角色的名稱。
@@ -1346,10 +1346,10 @@ Oktoberfest
 
 ---------------------------------------
 
-@kami <message>
-@kamib <message>
-@kamic <color> <message>
-@lkami <message>
+@kami <訊息>
+@kamib <訊息>
+@kamic <顏色> <訊息>
+@lkami <訊息>
 
 公告訊息時不會加上角色名稱前綴。
 @kami：以黃色文字公告。
@@ -1371,7 +1371,7 @@ Oktoberfest
 ---------------------------------------
 
 @kill
-@nuke <player name>
+@nuke <玩家名稱>
 @doommap
 @doom
 
@@ -1383,25 +1383,25 @@ Oktoberfest
 
 ---------------------------------------
 
-@mute <time> <player name>
-@mutearea <time>
-@unmute <player name>
+@mute <時間> <玩家名稱>
+@mutearea <時間>
+@unmute <玩家名稱>
 
 禁言或解除指定玩家的禁言狀態。禁言期間會限制聊天、技能使用及指令使用。
 @mutearea 會在指定時間內，禁言畫面範圍內的所有玩家。
 
 ---------------------------------------
 
-@jail <player name>
-@jailfor <time> <player name>
-@unjail <player name>
+@jail <玩家名稱>
+@jailfor <時間> <玩家名稱>
+@unjail <玩家名稱>
 
 將指定角色送入監獄。
 若使用 @jailfor 時未指定時間，玩家將被無限期監禁。
 
 ---------------------------------------
 
-@kick <player name/ID>
+@kick <玩家名稱／ID>
 
 將指定玩家踢出伺服器。
 
@@ -1417,8 +1417,8 @@ Oktoberfest
 
 ---------------------------------------
 
-@ban <+/- time> <player name>
-@unban <player name>
+@ban <+/- time> <玩家名稱>
+@unban <玩家名稱>
 
 在指定期間封鎖或解除封鎖玩家帳號。
 時間單位：y/a、m、d/j、h、mn、s。
@@ -1429,15 +1429,15 @@ Oktoberfest
 
 ---------------------------------------
 
-@block <player name>
-@unblock <player name>
+@block <玩家名稱>
+@unblock <玩家名稱>
 
 永久封鎖或解除封鎖指定玩家的登入權限。
 
 ---------------------------------------
 
-@charban <+/- time> <player name>
-@charunban <player name>
+@charban <+/- time> <玩家名稱>
+@charunban <玩家名稱>
 
 在指定期間封鎖或解除封鎖玩家。
 （功能與 @ban 類似，但只會影響單一角色。）
@@ -1524,42 +1524,42 @@ Oktoberfest
 
 ---------------------------------------
 
-@setbattleflag <flag> <value> {<reload>}
+@setbattleflag <旗標> <value> {<reload>}
 
 不需重新啟動伺服器，即可變更 battle_config 旗標。
 若有指定 reload 參數，且變更的設定與經驗值或掉落率有關，伺服器會嘗試重新載入怪物資料庫。
 
 ---------------------------------------
 
-@adjgroup <group ID>
+@adjgroup <群組 ID>
 
 暫時變更角色的群組（直到玩家登出為止）。
 群組定義於 '/conf/groups.conf'。
 
 ---------------------------------------
 
-@addperm {<permission name>}
-@rmvperm {<permission name>}
+@addperm {<權限名稱>}
+@rmvperm {<權限名稱>}
 
 暫時變更角色的權限（直到玩家登出為止）。
 若未指定權限名稱，系統會列出所有可用權限。
 
 ---------------------------------------
 
-@npcmove <x> <y> <npc name>
+@npcmove <X 座標> <Y 座標> <NPC 名稱>
 
 將 NPC 移動至其所在地圖上的指定座標。
 
 ---------------------------------------
 
-@hidenpc <npc name>
-@shownpc <npc name>
+@hidenpc <NPC 名稱>
+@shownpc <NPC 名稱>
 
 切換 NPC 外觀的顯示或隱藏狀態。
 
 ---------------------------------------
 
-@loadnpc <path>
+@loadnpc <路徑>
 
 依指定路徑載入 NPC 腳本。
 
@@ -1568,7 +1568,7 @@ Oktoberfest
 
 ---------------------------------------
 
-@unloadnpc <npc name>
+@unloadnpc <NPC 名稱>
 
 卸載指定 NPC。
 
@@ -1577,7 +1577,7 @@ Oktoberfest
 
 ---------------------------------------
 
-@unloadnpcfile <path>
+@unloadnpcfile <路徑>
 
 卸載指定檔案中的所有 NPC。
 
@@ -1586,7 +1586,7 @@ Oktoberfest
 
 ---------------------------------------
 
-@reloadnpcfile <path>
+@reloadnpcfile <路徑>
 
 卸載並重新載入指定 NPC 檔案。
 此指令相當於依序執行 @unloadnpcfile 與 @loadnpc，但會以單一指令完成。
@@ -1600,32 +1600,32 @@ Oktoberfest
 | 6. 隊伍指令 |
 =====================
 
-@party <party_name>
+@party <隊伍名稱>
 
 建立新隊伍，並將目前角色設為隊長。
 
 ---------------------------------------
 
-@partyoption <pickup share: yes/no> <item distribution: yes/no>
+@partyoption <拾取分配：是／否> <道具分配：是／否>
 
 變更隊伍的經驗值共享與物品分配設定。
 
 ---------------------------------------
 
-@changeleader <party_member_name>
+@changeleader <隊伍成員名稱>
 
 將隊伍隊長變更為指定隊員。
 只有目前隊伍隊長可以使用此指令。
 
 ---------------------------------------
 
-@partyrecall <party name>
+@partyrecall <隊伍名稱>
 
 將指定隊伍中所有在線角色傳送至目前位置。
 
 ---------------------------------------
 
-@partyspy <party name>
+@partyspy <隊伍名稱>
 
 監聽指定隊伍的隊伍聊天。
 該隊伍至少必須有一名成員在線。
@@ -1670,7 +1670,7 @@ Oktoberfest
 
 ---------------------------------------
 
-@glvl <+/- amount>
+@glvl <+/- 數量>
 
 依指定數值增加或降低公會等級。
 
@@ -1719,7 +1719,7 @@ Oktoberfest
 
 ---------------------------------------
 
-@pettalk <message>
+@pettalk <訊息>
 
 指定玩家的寵物說出訊息。
 
@@ -1794,13 +1794,13 @@ Luk：14 (13~15)
 
 ---------------------------------------
 
-@homtalk <message>
+@homtalk <訊息>
 
 指定玩家的生命體說出訊息。
 
 ---------------------------------------
 
-@homlevel <+/- amount>
+@homlevel <+/- 數量>
 
 依指定數值增加或降低生命體等級。
 
