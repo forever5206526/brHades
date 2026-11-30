@@ -6362,7 +6362,7 @@ Exemplo:
 	if (permissão_verificação(PC_PERM_TRADE)) {
 		mes "Você tem permissão para negociar!";
 	}
-	outro {
+	else {
 		mes "Você não tem permissão para negociar!";
 	}
 	end;
@@ -8046,83 +8046,79 @@ Exemplo:
 // 讓玩家移動至座標 (150,150)。
 	unitwalk getcharid(3),150.150;
 
-// Executa uma verificação condicional com o comando e relata sucesso ou falha ao jogador.
-	if (unidadecaminhada(getcharid(3),150,150))
-		dispbottom "Te acompanhando até lá...";
-	outro
-		dispbottom "Isso é muito longe, cara.";
+// 使用此指令執行條件檢查，並向玩家回報成功或失敗。
+	if (unitwalk(getcharid(3),150,150))
+		dispbottom "正在帶你前往目的地……";
+	else
+		dispbottom "那裡太遠了。";
 
-// Faz o jogador caminhar até outro personagem chamado "WalkToMe".
-	unidadecaminharparaobtercharid(3),obtercharid(3,"WalkToMe");
+// 讓玩家移動至另一名名為 "WalkToMe" 的角色所在位置。
+	unitwalkto getcharid(3),getcharid(3,"WalkToMe");
 
 ---------------------------------------
 
 *unitattack <GID>,<ID do alvo>{,<tipo de ação>};
 *unitattack <GID>,"<Nome do alvo>"{,<tipo de ação>};
 
-Este comando fará um ataque <GID> no alvo especificado. Ele retorna verdadeiro em
-sucesso e falso para todos os fracassos.
+此指令會讓 <GID> 攻擊指定目標。成功時回傳 true，任何失敗情況都會回傳 false。
 
-Se <GID> for um jogador e um <tipo de ação> diferente de zero for fornecido, a unidade executará uma
-ataque contínuo em vez de um único ataque.
+若 <GID> 是玩家，且提供的 <動作類型> 不為 0，該單位就會持續攻擊，而非只攻擊一次。
 
-Observação:
-Usar unitattack com <GID> 0 significa que ele usará a unidade atualmente anexada.
-Para os jogadores, qualquer solicitação de ataque falhará, porque falar com um NPC impede que ataquem um monstro.
-Portanto, você precisa separar o jogador do NPC antes de usar este comando.
+注意：
+使用 unitattack 並將 <GID> 設為 0，代表使用目前附加的單位。
+若目標是玩家，所有攻擊要求都會失敗，因為與 NPC 對話時玩家無法攻擊怪物。
+因此，使用此指令前必須先讓玩家與 NPC 分離。
 
 ---------------------------------------
 
-*unidadekill <GID>;
+*unitkill <GID>;
 
-Este comando irá matar um <GID>.
+此指令會殺死指定的 <GID>。
 
 ---------------------------------------
 
 *unitwarp <GID>,"<nome do mapa>",<x>,<y>;
 
-Este comando irá warp um <GID> para o mapa e coordenadas especificados.
+此指令會將指定的 <GID> 傳送至指定地圖及座標。
 
-Se <GID> for zero, o comando é executado para a unidade que invocou o script. Isso pode ser
-usado com "OnTouch" para teleportar monstros:
+若 <GID> 為 0，則會對呼叫腳本的單位執行此指令。可搭配 "OnTouch" 將怪物傳送走：
 
-Em toque:
-	unitwarp 0,"este",-1,-1;
+OnTouch:
+	unitwarp 0,"this",-1,-1;
 
 ---------------------------------------
 
 *unitstopattack <GID>;
 
-Este comando fará com que um <GID> pare de atacar.
+此指令會讓指定的 <GID> 停止攻擊。
 
 ---------------------------------------
 
 *unitstopwalk <GID>{,<bandeira>};
 
-Este comando fará com que um <GID> pare de se mover.
+此指令會讓指定的 <GID> 停止移動。
 
-Nota: Se isso for chamado do OnTouch, o walktimer conectado à unidade será
-removido do OnTouch, o que faz com que este comando não impeça a unidade de andar.
-Sugira usar 'unitblockmove' para parar a unidade à força com o OnTouch.
+注意：若從 OnTouch 呼叫此指令，附加於單位的 walktimer 會從 OnTouch 中移除，
+因此此指令無法阻止單位繼續移動。
+建議在 OnTouch 中使用 'unitblockmove'，以強制停止單位。
 
-O valor <flag> afeta como a unidade é parada. Os seguintes flags são bitwise
-valores (podem ser combinados usando o operador pipe):
-	USW_NONE = A unidade continuará caminhando até seu destino original.
-	USW_FIXPOS = Emita um pacote fixpos posteriormente.
-	USW_MOVE_ONCE = Força a unidade a mover uma célula, caso ainda não o tenha feito.
-	USW_MOVE_FULL_CELL = Habilita a movimentação para a próxima célula quando a unidade já estiver na metade do caminho (pode causar efeitos colaterais ao tocar/colocar, como uma alteração de mapa com script).
-	USW_FORCE_STOP = Forçar parada de movimento.
+<flag> 值會影響單位停止移動的方式。以下旗標為位元值（可使用 OR 運算子組合）：
+	USW_NONE = 單位會繼續走向原本的目的地。
+	USW_FIXPOS = 稍後送出 fixpos 封包。
+	USW_MOVE_ONCE = 若單位尚未移動，強制其移動一格。
+	USW_MOVE_FULL_CELL = 若單位已走到路程中點，允許其移動至下一格（可能在觸發或放置時造成副作用，例如腳本觸發地圖切換）。
+	USW_FORCE_STOP = 強制停止移動。
 
-Este comando também removerá o rastreamento de estado usado para 'unitwalk' e 'unitwalkto'.
+此指令也會移除 'unitwalk' 與 'unitwalkto' 使用的狀態追蹤資料。
 
 ---------------------------------------
 
 *unittalk <GID>,"<texto>"{,flag};
 
-Este comando fará um <GID> dizer uma mensagem. O nome de exibição do <GID> não será anexado na frente da mensagem.
-flag: Especificar alvo
-   bc_area - A mensagem é enviada aos jogadores nas proximidades da fonte (padrão).
-   bc_self - A mensagem é enviada somente para o jogador anexado.
+此指令會讓指定的 <GID> 說出一段訊息，訊息前方不會加上 <GID> 的顯示名稱。
+旗標用來指定訊息接收目標：
+   bc_area - 將訊息傳送給來源附近的玩家（預設值）。
+   bc_self - 只將訊息傳送給目前附加的玩家。
 
 ---------------------------------------
 
@@ -8131,29 +8127,26 @@ flag: Especificar alvo
 *unitskillusepos <GID>,<id da habilidade>,<nível da habilidade>,<x>,<y>{,<tempo de transmissão>,<cancelar>,<ID_da_linha>,<intervalo_de_ignorar>};
 *unitskillusepos <GID>,"<nome da habilidade>",<nível da habilidade>,<x>,<y>{,<tempo de transmissão>,<cancelar>,<ID_da_linha>,<intervalo_de_ignorar>};
 
-Esta é a substituição dos comandos mais antigos, estes usam os mesmos valores para
-GID como os outros comandos da unidade* (Veja 'GID').
+這些指令是舊版指令的替代方案，使用的 GID 值與其他 unit* 指令相同（請參閱 'GID'）。
 
-O ID da habilidade é o ID da habilidade, o nível da habilidade é o nível da habilidade.
-O tempo de conjuração é a quantidade de segundos para adicionar ou remover da habilidade. Use um valor positivo para
-adicione um valor negativo para subtrair. Usar 0 ou nenhum valor usará o tempo de conjuração de habilidade padrão.
-Para a posição, x e y são fornecidos em UnitSkillUsePos.
+技能 ID 是技能的識別碼，技能等級則是施放等級。
+詠唱時間是要從技能詠唱時間增加或扣除的秒數；正值代表增加，負值代表扣除。
+若指定 0 或省略此值，則使用技能的預設詠唱時間。
+使用 UnitSkillUsePos 時，需提供位置的 x 與 y 座標。
 
-<cancel> define se o lançamento pode ser interrompido quando atingido (verdadeiro/falso).
-CastCancel de skill_db.yml é o valor padrão de <cancel>.
+<cancel> 用來設定技能施放是否可被攻擊中斷（true／false）。
+skill_db.yml 中的 CastCancel 是 <cancel> 的預設值。
 
-Se <Line_ID> for definido (número positivo, padrão 0), o monstro dirá a mensagem de 'Line_ID'
-em mob_chat_db.yml ao lançar a habilidade.
+若有設定 <Line_ID>（正整數，預設為 0），怪物施放技能時就會顯示 mob_chat_db.yml 中對應 'Line_ID' 的訊息。
 
-Se <ignore_range> for true, a unidade ignorará o intervalo de habilidades definido pelo banco de dados. O valor padrão é false.
-Atenção! esta configuração não funciona para todas as habilidades.
+若 <ignore_range> 為 true，單位就會忽略資料庫所設定的技能距離限制。預設值為 false。
+注意：此設定並非對所有技能都有效。
 
 ---------------------------------------
 
 *unitexists <GID>;
 
-Verifica se o ID do jogo fornecido existe. Retorna falso se o objeto não existe ou verdadeiro se
-sim, faz.
+檢查指定的遊戲 ID 是否存在。若物件不存在則回傳 false，存在則回傳 true。
 
 ---------------------------------------
 
@@ -10000,7 +9993,7 @@ Exemplo:
 	mes "Seu animal de estimação + " getpetinfo(PETINFO_NAME);
 	if (getpetinfo(PETINFO_INTIMATE) < PET_INTIMATE_LOYAL)
 		mes "tem algo para crescer em você!";
-	outro
+	else
 		mes "parece te amar muito!";
 	close;
 
