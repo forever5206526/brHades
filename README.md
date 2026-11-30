@@ -1,93 +1,30 @@
-# brHades
+# HadePanda
 
-#### Status - Compiladores:
+**HadePanda** is a Ragnarok Online emulator project based on the upstream [brHades](https://github.com/AoShinRO/brHades), with selected compatible improvements and feature integrations from [PandasWS/Pandas](https://github.com/PandasWS/Pandas).
 
-![clang](https://img.shields.io/github/actions/workflow/status/AoShinRo/brHades/build_servers_clang.yml?label=clang%20build&logo=llvm) | ![cmake](https://img.shields.io/github/actions/workflow/status/AoShinRo/brHades/build_servers_cmake.yml?label=cmake%20build&logo=cmake) | ![gcc](https://img.shields.io/github/actions/workflow/status/AoShinRo/brHades/build_servers_gcc.yml?label=gcc%20build&logo=gnu) | ![ms](https://img.shields.io/github/actions/workflow/status/AoShinRo/brHades/build_servers_msbuild.yml?label=ms%20build&logo=visualstudio) | ![CodeQL](https://img.shields.io/github/actions/workflow/status/AoShinRo/brHades/analysis_codeql.yml?label=CodeQL&logo=badge) 
---------|--------|--------|--------|--------|
+> This repository is the HadePanda-branded development fork. The upstream project identity and licensing notices are retained for attribution and compatibility.
 
-#### Repo info:
+## Project principles
 
-![GitHub](https://img.shields.io/github/license/AoShinRO/brHades.svg) | ![commit activity](https://img.shields.io/github/commit-activity/w/AoShinRo/brHades) | ![GitHub repo size](https://img.shields.io/github/repo-size/AoShinRo/brHades.svg) | [![Ask DeepWiki](https://deepwiki.com/badge.svg)](https://deepwiki.com/AoShinRO/brHades)
---------|--------|--------|--------
+- Preserve the original brHades architecture, behavior, custom code, and existing data compatibility.
+- Integrate selected Pandas features through explicit architecture and dependency reviews; never replace the codebase wholesale with Pandas.
+- Keep packet formats, SQL schemas, configuration contracts, and externally consumed APIs compatible unless a separately documented migration is designed.
+- Use **HadePanda** for user-facing branding, server console titles, application display names, documentation, Visual Studio solution/project display names, executable names, and internal project-owned identifiers where safe.
+- Retain upstream identifiers only where required for source attribution, license notices, upstream URLs, compatibility symbols, protocol/database contracts, or third-party dependencies.
 
-# 
+## Development
 
-<div style="width: 2%;">
-    <img src="https://github.com/AoShinRO/brHades/blob/main/.github/brHades-Logo.png?raw=true" align="right" width="200" />
-</div>
+- Core fork: https://github.com/forever5206526/brHades
+- Upstream source: https://github.com/AoShinRO/brHades
+- Pandas reference: https://github.com/PandasWS/Pandas/tree/develop
+- Official project progress: https://github.com/forever5206526/HadePanda
 
-### Introdução
-> brHades é um projeto de desenvolvimento colaborativo com objetivo de oferecer um emulador de Ragnarok para a comunidade Brasileira.
-> Nossos agradecimentos especiais a equipe do eAthena e rAthena por desenvolver a base deste emulador e a todos que contribuem e/ou um dia contribuiram ao brHades. 
-> brHades é uma continuação do rAthena.
+The Visual Studio solution and build workflows are being migrated to the HadePanda name in a dedicated branch. Until that migration is complete, use the solution/build filenames that are actually present in the checked-out revision.
 
-Qualquer bug encontrado deve ser postado em: [Reportar Bug](https://github.com/AoShinRO/brHades/issues)
+## Build and compatibility
 
-# 
+Build requirements and supported configurations must be taken from the checked-in Visual Studio projects and CI workflows. Do not assume a build has passed unless the corresponding build job or local build log is available.
 
-[Discord](https://discord.gg/xBtmGS3QQD)|[AzzyAI-RE](https://github.com/AoShinRO/AzzyAI-RE)|[ServerMonitor](https://github.com/AoShinRO/rAthena-ServMonitor-ByAoShinHo)|[Doações](https://github.com/AoShinRO/brHades/wiki/Doaçoes)|[Wiki](https://deepwiki.com/AoShinRO/brHades)
---------|--------|--------|--------|--------|
+## License
 
-### Leia-me
-1. [Requisitos](#1-requisitos)
-2. [Instalação](#2-instalação)
-3. [Problemas e Erros](#3-problemas-e-erros)
-4. [Mais documentação](#4-mais-documentação)
-5. [Como Contribuir](#5-como-contribuir)
-6. [Licença](#6-licença)
-
-## 1. Requisitos
-Antes de instalar o brHades, você precisará de certas ferramentas e aplicativos que
-diferem entre os vários sistemas operacionais disponíveis.
-
-### Requisitos de Hardware
-Tipo | Minimo | Recommendado
-------|------|------
-CPU | 1 Core | 2 Cores
-RAM | 1 GB | 2 GB
-Disk Space | 300 MB | 500 MB
-
-### Sistema Operacional e Compilador
-Sistema Operacional | Compilador | Python para Addons
-------|------|------
-Linux  | [gcc-10+](https://www.gnu.org/software/gcc/) / [Make](https://www.gnu.org/software/make/) | [Python Linux](https://python.org.br/instalacao-linux/)
-Windows | [MS Visual Studio 2020+](https://www.visualstudio.com/downloads/) | [Microsoft Store Python 3.12](https://apps.microsoft.com/detail/9ncvdn91xzqp?hl=pt-br&gl=BR)
-
-### Aplicativos Necessários
-Aplicativo | Nome
-------|------
-Database | [MySQL 5 or newer](https://www.mysql.com/downloads/) / [MariaDB 5 or newer](https://downloads.mariadb.org/)
-Git | [Windows](https://gitforwindows.org/) / [Linux](https://git-scm.com/download/linux)
-
-### Aplicativos Opcionais
-Aplicativo | Nome
-------|------
-Database | [MySQL Workbench 5 or newer](http://www.mysql.com/downloads/workbench/)
-
-## 2. Instalação
-
-### Instruçoes de Instalação
-  * [Windows](https://github.com/AoShinRO/brHades/wiki/Instalando-no-Windows)
-  * [Ubuntu](https://github.com/AoShinRO/brHades/wiki/Instalar-no-Ubuntu)
-  * [Debian](https://github.com/AoShinRO/brHades/wiki/Instalando-no-Debian)
-  * [FreeBSD](https://github.com/AoShinRO/brHades/wiki/Instalando-no-FreeBSD)
-
-## 3. Problemas e Erros
-
-Se você estiver tendo problemas para iniciar seu servidor, a primeira coisa que você deve
-fazer é verificar o que está acontecendo em seus consoles. Na maioria das vezes, todos os problemas de suporte
-pode ser resolvido simplesmente observando as mensagens de erro fornecidas. Confira o [discord](https://discord.gg/xBtmGS3QQD)
-se precisar de mais suporte para solução de problemas.
-
-## 4. Mais documentação
-brHades tem uma grande coleção de arquivos de ajuda e scripts de NPC de amostra localizados no diretório /doc/
-. Eles incluem explicações detalhadas de comandos de script de NPC, atcommands (@),
-permissões de grupo, bônus de itens e estruturas de pacotes, entre muitos outros tópicos.
-Recomendamos que todos os usuários reservem um tempo para dar uma olhada neste diretório antes de pedir
-assistência em outro lugar.
-
-## 5. Como Contribuir
-Detalhes sobre como contribuir para brHades podem ser encontrados em [COMO CONTRIBUIR](https://github.com/AoShinRo/brHades/blob/master/.github/CONTRIBUTING.md)!
-
-## 6. Licença
-Copyright (c) brHades Development Team - Licenciado sob [GNU General Public License v3.0](https://github.com/AoShinRo/brHades/blob/master/LICENSE)
+This project retains the upstream license and copyright notices. See [LICENSE](LICENSE) and the original [brHades project](https://github.com/AoShinRO/brHades).
