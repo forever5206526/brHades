@@ -5581,80 +5581,71 @@ Exemplo:
 GSTORAGE_OPEN - 成功開啟。
 GSTORAGE_STORAGE_ALREADY_OPEN - 玩家倉庫已開啟。
 GSTORAGE_ALREADY_OPEN - 公會倉庫已開啟。
-GSTORAGE_NO_GUILD - O jogador não está em uma guilda.
-GSTORAGE_NO_STORAGE - A guilda não investiu na habilidade Expansão de Armazenamento da Guilda (somente se OFFICIAL_GUILD_STORAGE estiver habilitado).
-GSTORAGE_NO_PERMISSION - O jogador não tem permissão para usar o armazenamento da guilda.
+GSTORAGE_NO_GUILD - 玩家不屬於任何公會。
+GSTORAGE_NO_STORAGE - 公會尚未投資公會倉庫擴充技能（僅在啟用 OFFICIAL_GUILD_STORAGE 時適用）。
+GSTORAGE_NO_PERMISSION - 玩家沒有使用公會倉庫的權限。
 
 ---------------------------------------
 
 *guildopenstorage_log({<id do caractere>})
 
-Abre a janela de registro de armazenamento da guilda para o personagem anexado ou para o ID de personagem fornecido.
+為目前附加的角色或指定角色 ID 開啟公會倉庫紀錄視窗。
 
-Valores de retorno possíveis:
-A janela GUILDSTORAGE_LOG_FINAL_SUCCESS foi aberta com sucesso.
-A janela GUILDSTORAGE_LOG_EMPTY não foi aberta porque não existem entradas.
-GUILDSTORAGE_LOG_FAILED Ocorreu algum erro no banco de dados.
+可能的回傳值：
+GUILDSTORAGE_LOG_FINAL_SUCCESS - 成功開啟紀錄視窗。
+GUILDSTORAGE_LOG_EMPTY - 沒有任何紀錄，因此未開啟視窗。
+GUILDSTORAGE_LOG_FAILED - 資料庫發生錯誤。
 
 ---------------------------------------
 
 *guild_has_permission(<permissão>{,<id do caractere>})
 
-Verifica se o jogador anexado ou o jogador com o ID de personagem fornecido tem a(s) permissão(ões) fornecida(s).
-A permissão pode ser uma máscara de bits e permite usar vários valores ao mesmo tempo.
-Retorna verdadeiro se o jogador tiver todas as permissões fornecidas ou falso se o jogador tiver pelo menos
-não possui uma das permissões fornecidas ou não faz parte de nenhuma guilda.
+檢查目前附加的玩家，或指定角色 ID 的玩家，是否具有指定權限。
+權限可以使用位元遮罩，因此能同時指定多個權限。
+若玩家具備所有指定權限，則回傳 true；若缺少任一指定權限或不屬於任何公會，則回傳 false。
 
-As permissões disponíveis são:
-GUILD_PERM_INVITE Se um jogador tem permissão para convidar outros jogadores.
-GUILD_PERM_EXPEL Se um jogador tem permissão para expulsar outros membros da guilda.
-GUILD_PERM_STORAGE Se um jogador tiver permissão para acessar o armazenamento da guilda.
-GUILD_PERM_ALL Uma combinação de todas as permissões acima.
+可用權限如下：
+GUILD_PERM_INVITE - 玩家是否有權邀請其他玩家。
+GUILD_PERM_EXPEL - 玩家是否有權開除其他公會成員。
+GUILD_PERM_STORAGE - 玩家是否有權使用公會倉庫。
+GUILD_PERM_ALL - 上述所有權限的組合。
 
 ---------------------------------------
 
 *guildchangegm(<id da guilda>,<nome do novo mestre>)
 
-Esta função mudará o Guild Master de uma guilda. O ID é o ID da guilda
-id, e o nome do novo mestre da guilda deve ser passado.
+此函式會變更公會會長。第一個參數為公會 ID，並且必須提供新任公會會長的名稱。
 
-Retorna 1 em caso de sucesso, 0 caso contrário.
+成功時回傳 1，否則回傳 0。
 
 ---------------------------------------
 
 *guildgetexp <quantidade>;
 
-Isso dará a quantidade especificada de pontos de experiência da guilda para a guilda
-invocando o personagem pertence a. Ele falhará silenciosamente se eles não pertencerem a
-qualquer guilda.
+此指令會將指定數量的公會經驗值加到呼叫者角色所屬的公會。
+若角色不屬於任何公會，指令會直接失敗，不顯示訊息。
 
 ---------------------------------------
 
 *guildskill <id da habilidade>,<nível>
 *guildskill "<nome da habilidade>",<nível>
 
-Este comando aumentará a habilidade da guilda especificada pelo número especificado de
-níveis. Isso se refere ao personagem invocador e só funcionará se o personagem invocador
-personagem é membro de uma guilda E seu mestre de guilda, caso contrário, não há falha
-mensagem será dada e nenhum erro ocorrerá, mas nada acontecerá - o mesmo
-sobre a habilidade da guilda tentando exceder o máximo possível. A lista completa de
-as habilidades da guilda estão disponíveis em 'db/(pre-)re/skill_db.yml', essas são todas as habilidades do GD_
-o fim.
+此指令會依指定的等級數提升公會技能。
+此操作以目前附加的角色為對象，只有當該角色是公會成員且同時為公會會長時才會生效。
+若條件不符，或嘗試將公會技能提升至超過允許的最高等級，指令不會顯示失敗訊息，也不會產生錯誤，但不會執行任何操作。
+完整公會技能清單位於 'db/(pre-)re/skill_db.yml'，包含所有以 GD_ 開頭的技能。
 
-// Isso daria à guilda do seu personagem um nível de Aprovação (GD_APPROVAL ID
-// 10000). Observe que se você tentar adicionar dois níveis de aprovação ou adicionar
-// Aprovação quando a guilda já tem, ela só terá um nível de
-// Aprovação posterior.
+// 將角色所屬公會的「批准」技能提升 1 級（GD_APPROVAL ID 10000）。
+// 請注意，即使嘗試增加兩級，或公會原本已擁有此技能，
+// 該技能最終仍只會維持 1 級。
 	habilidade de guilda 10000,1,0;
 
-Você pode querer fazer uma missão para obter uma certa habilidade de guilda, torne-a difícil
-o suficiente para que toda a guilda precise ajudar ou algo assim. Fazendo isso pela Glória
-da habilidade da Guilda, que permite que sua guilda use um emblema, é uma boa ideia para
-uma busca divertida.
+您可以設計任務，讓公會必須完成特定挑戰才能取得某項公會技能，甚至需要全體成員共同協助。
+例如，將「公會榮耀」技能（允許公會使用徽章）設為任務獎勵，就是一個有趣的設計方向。
 
 ---------------------------------------
 //
-4,2 Fim dos comandos relacionados à guilda.
+4.2 公會相關指令結束。
 //
 ---------------------------------------
 
