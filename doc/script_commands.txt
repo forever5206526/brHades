@@ -8935,109 +8935,105 @@ Exemplo:
 回傳指定字串中，包含起始與結束索引位置的子字串。
 若索引超出範圍，或起始索引大於結束索引，則回傳空字串。
 
-Exemplo:
-	substr("foobar", 3, 5); //retorna "bar"
+範例：
+	substr("foobar", 3, 5); // 回傳 "bar"。
 
 ---------------------------------------
 
-*explode(<matriz_destino>,<string>,<delimitador>)
+*explode(<destination_array>,<string>,<delimitador>)
 
-Quebra uma string em substrings com base no delimitador especificado. Substrings
-será armazenado dentro da matriz de strings especificada. Apenas o 1º caractere do
-parâmetro delimitador será usado. Se uma string vazia for passada como delimitador,
-a string será colocada no array em sua forma original.
+依照指定的分隔符號，將字串拆分成多個子字串，並存入指定的字串陣列。
+只會使用分隔符號參數中的第一個字元。若分隔符號為空字串，
+則會將原始字串完整存入陣列。
 
-Exemplo:
-	explodir(.@my_array$, "Explodir:Teste:1965:vermelho:PIE", ":");
-	//.@my_array$ o conteúdo será...
-	//.@my_array$[0]: "Explodir"
-	//.@my_array$[1]: "Teste"
-	//.@my_array$[2]: "1965"
-	//.@my_array$[3]: "vermelho"
-	//.@my_array$[4]: "TORTA"
+範例：
+	explode(.@my_array$, "Explode:Test:1965:red:PIE", ":");
+	// .@my_array$ 的內容如下：
+	// .@my_array$[0]: "Explode"
+	// .@my_array$[1]: "Test"
+	// .@my_array$[2]: "1965"
+	// .@my_array$[3]: "red"
+	// .@my_array$[4]: "PIE"
 
 ---------------------------------------
 
-*implode(<string_array>{,<cola>})
+*implode(<string_array>{,<glue>})
 
-Combina todas as substrings dentro da matriz de strings especificada em uma única string.
-Se o parâmetro glue for especificado, ele será inserido entre cada substring.
+將指定字串陣列中的所有子字串合併為單一字串。
+若有指定 glue 參數，則會在每個子字串之間插入該內容。
 
-Exemplo:
-	setarray .@my_array$[0], "Isto", "é", "um", "teste";
-	implode(.@my_array$, " "); //retorna "Este é um teste"
+範例：
+	setarray .@my_array$[0], "This", "is", "a", "test";
+	implode(.@my_array$, " "); // 回傳 "This is a test"
 
 ---------------------------------------
 
 *sprintf(<formato>[,param[,param[,...]]])
 
-Sprintf estilo C. A string resultante é retornada da mesma forma que em PHP. Todos os formatos C
-especificadores são suportados, exceto %n. Mais informações: sprintf @ www.cplusplus.com.
-O número de parâmetros é limitado apenas pelo mecanismo de script do rA.
+C 語言風格的 sprintf。回傳字串的格式與 PHP 相同。支援所有 C 格式指定符，唯獨不支援 %n。
+更多資訊請參閱 www.cplusplus.com 的 sprintf 說明。
+參數數量只受 rA 腳本引擎限制。
 
-Exemplo:
-	.@format$ = "O %s contém %d macacos";
-	dispbottom(sprintf(.@format$, "zoo", 5)); //imprime "O zoológico contém 5 macacos"
-	dispbottom(sprintf(.@format$, "barrel", 82)); //imprime "O barril contém 82 macacos"
+範例：
+	.@format$ = "The %s contains %d monkeys";
+	dispbottom(sprintf(.@format$, "zoo", 5)); // 輸出 "The zoo contains 5 monkeys"。
+	dispbottom(sprintf(.@format$, "barrel", 82)); // 輸出 "The barrel contains 82 monkeys"
 
 ---------------------------------------
 
 *sscanf(<string>,<formato>[,parâmetro[,parâmetro[,...]]])
 
-Sscanf estilo C. Todos os especificadores de formato C são suportados.
-Mais informações: sscanf @ www.cplusplus.com. O número de parâmetros é limitado apenas
-pelo mecanismo de script do rA.
+C 語言風格的 sscanf。支援所有 C 格式指定符。
+更多資訊請參閱 www.cplusplus.com 的 sscanf 說明。參數數量只受 rA 腳本引擎限制。
 
-Exemplo:
-	sscanf("Este é um teste: 42 foobar", "Este é um teste: %d %s", .@num, .@str$);
-	dispbottom(.@num + " " + .@str$); //imprime "42 foobar"
+範例：
+	sscanf("This is a test: 42 foobar", "This is a test: %d %s", .@num, .@str$);
+	dispbottom(.@num + " " + .@str$); // 輸出 "42 foobar"
 
 ---------------------------------------
 
 *strpos(<palheiro>,<agulha>{,<deslocamento>})
 
-strpos estilo PHP. Encontra uma substring (agulha) dentro de uma string (palheiro).
-O parâmetro offset indica o índice da string para iniciar a pesquisa.
-Retorna o índice da substring em caso de pesquisa bem-sucedida, caso contrário, -1.
-A comparação diferencia maiúsculas de minúsculas.
+PHP 風格的 strpos。用來在字串（主字串）中尋找子字串。
+offset 參數指定開始搜尋的字串索引位置。
+搜尋成功時回傳子字串的索引；找不到時回傳 -1。
+比較時區分大小寫。
 
-Exemplo:
-	strpos("foobar", "bar", 0); //retorna 3
-	strpos("foobarfoo", "foo", 0); //retorna 0
-	strpos("foobarfoo", "foo", 1); //retorna 6
+範例：
+	strpos("foobar", "bar", 0); // 回傳 3。
+	strpos("foobarfoo", "foo", 0); // 回傳 0。
+	strpos("foobarfoo", "foo", 1); // 回傳 6。
 
 ---------------------------------------
 
 *replacestr(<entrada>, <pesquisa>, <substituir>{, <caso de uso>{, <contagem>}})
 
-Substitui todas as instâncias de uma string de pesquisa na entrada com a especificada
-string de substituição. Por padrão, diferencia maiúsculas de minúsculas, a menos que <usecase> esteja definido
-para 0. Se especificado, ele substituirá apenas quantas instâncias forem especificadas
-no parâmetro de contagem.
+將輸入字串中所有符合搜尋字串的部分替換為指定的替代字串。
+預設區分大小寫；若 <usecase> 設為 0，則不區分大小寫。
+若有指定 <count>，則只會替換指定數量的符合項目。
 
-Exemplo:
-	replacestr("testando testador", "teste", "traço"); //retorna "dasher dashing"
-	replacestr("Burro", "don", "mon", 0); //retorna "macaco"
-	replacestr("teste teste teste teste teste", "teste", "yay", 0, 3); //retorna "yay yay yay teste teste"
+範例：
+	replacestr("testing tester", "test", "dash"); // 回傳 "dashing dasher"。
+	replacestr("Donkey", "don", "mon", 0); // 回傳 "Monkey"。
+	replacestr("test test test test test", "test", "yay", 0, 3); // 回傳 "yay yay yay test test"
 
 ---------------------------------------
 
 *countstr(<entrada>, <pesquisa>{, <caso de uso>})
 
-Conta todas as instâncias de uma string de pesquisa na entrada. Por padrão, é case
-sensível, a menos que <usecase> esteja definido como 0.
+計算輸入字串中搜尋字串出現的次數。預設區分大小寫；若 <usecase> 設為 0，則不區分大小寫。
 
-Exemplo:
-	countstr("teste teste teste Teste", "teste"); //retorna 3
-	countstr("bolo Bolo", "Bolo", 0); //retorna 2
+範例：
+	countstr("test test test Test", "test"); // 回傳 3。
+	countstr("cake Cake", "Cake", 0); // 回傳 2。
 
 ---------------------------------------
 
 *preg_match(<padrão de expressão regular>,<string>{,<offset>})
 
-Pesquisa uma string para uma correspondência com a expressão regular fornecida. O
-O parâmetro offset indica o índice da string para iniciar a pesquisa.
-Retorna deslocamentos para substrings capturadas ou 0 se nenhuma correspondência for encontrada.
+在字串中搜尋符合指定正規表示式的內容。
+offset 參數指定開始搜尋的字串索引位置。
+若找到符合項目，則回傳擷取子字串的偏移量；若沒有符合項目，則回傳 0。
 
 Este comando só está disponível se o servidor for compilado com o comando regular
 biblioteca de expressões habilitada.
