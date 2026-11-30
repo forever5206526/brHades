@@ -860,7 +860,435 @@ SC_DEXFOOD	(EFST_FOOD_DEX)
 	val1: DEX 增加值
 
 SC_LUKFOOD	(EFST_FOOD_LUK)
-	desc: 提高 LUK（不可與 SC_FOOD_LUK_CASH	(EFST_FOOD_LUK_CASH)
+	desc: 提高 LUK（不可與 SC_FOOD_LUK_CASH 疊加；若數值較低則忽略）。
+	val1: LUK 增加值
+
+SC_HITFOOD	(EFST_FOOD_BASICHIT)
+	desc: 提高 HIT（食物類效果）。
+	val1: HIT 增加值
+
+SC_FLEEFOOD	(EFST_FOOD_BASICAVOIDANCE)
+	desc: 提高 FLEE（食物類效果）。
+	val1: FLEE 增加值
+
+SC_BATKFOOD	()
+	desc: 提高基本攻擊力（食物類效果）。
+	val1: 基本攻擊力增加值
+
+SC_WATKFOOD	()
+	desc: 提高武器攻擊力（食物類效果）。
+	val1: 武器攻擊力增加值
+
+SC_MATKFOOD	()
+	desc: 提高魔法攻擊力（食物類效果）。
+	val1: 魔法攻擊力增加值
+
+SC_SCRESIST	()
+	desc: 聖歌技能提供的狀態抗性。
+	val1: 玩家目前的狀態抗性增加 n%。
+
+SC_XMAS	()
+	desc:
+	val1:
+
+SC_WARM	()
+	desc:
+	val1:
+
+SC_SUN_COMFORT	()
+	desc:
+	val1:
+
+SC_MOON_COMFORT	()
+	desc:
+	val1:
+
+SC_STAR_COMFORT	()
+	desc:
+	val1:
+
+SC_FUSION	()
+	desc:
+	val1:
+
+SC_SKILLRATE_UP	()
+	desc:
+	val1:
+
+SC_SKE	()
+	desc:
+	val1:
+
+SC_KAITE	()
+	desc:
+	val1:
+
+SC_SWOO	()
+	desc:
+	val1:
+
+SC_SKA	()
+	desc:
+	val1:
+
+SC_EARTHSCROLL	()
+	desc:
+	val1:
+
+SC_MIRACLE	()
+	desc:
+	val1:
+
+SC_MADNESSCANCEL	(EFST_GS_MADNESSCANCEL)
+	desc: 提高部分能力值（基本攻擊力、ASPD）。
+	val1:
+
+SC_ADJUSTMENT	(EFST_GS_ADJUSTMENT)
+	desc: 提高部分能力值（HIT、FLEE）。
+	val1:
+
+SC_INCREASING	(EFST_GS_ACCURACY)
+	desc: 提高部分能力值（HIT、DEX、AGI）；效果與 GS_INCREASING 相同。
+	val1:
+
+SC_MAGICALBULLET	(EFST_GS_MAGICAL_BULLET)
+	desc: 依照施法者的 MATK 增加傷害，並受到目標 MDEF 減免。
+	val1:
+
+SC_GATLINGFEVER	(EFST_GS_GATLINGFEVER)
+	desc: 提高部分能力值（基本攻擊力、FLEE、移動速度、ASPD）。
+	val1: 技能等級
+	val2: ASPD 增加值 (20 * val1)
+	val3: 基本攻擊力 (20 + 10 * val1)（Pre-Renewal）
+	val4: FLEE 降低值 (5 * val1)
+
+SC_TATAMIGAESHI	()
+	desc:
+	val1:
+
+SC_UTSUSEMI	()
+	desc:
+	val1:
+
+SC_BUNSINJYUTSU	()
+	desc:
+	val1:
+
+SC_KAENSIN	()
+	desc:
+	val1:
+
+SC_SUITON	()
+	desc:
+	val1:
+
+SC_NEN	()
+	desc:
+	val1:
+
+SC_KNOWLEDGE	()
+	desc:
+	val1:
+
+SC_SMA	()
+	desc:
+	val1:
+
+SC_FLING	()
+	desc:
+	val1:
+
+SC_AVOID	(EFST_HLIF_AVOID)
+	desc: 提高玩家與突變蜂兵的移動速度。
+	val1: 技能等級
+	val2: 移動速度增加值（玩家為 10 * val1；突變蜂兵為 40 * val1）
+
+SC_CHANGE	(EFST_HLIF_CHANGE)
+	desc: 提高部分突變蜂兵能力值（VIT、INT）；傷害計算使用 MATK；效果結束時，將突變蜂兵的 HP 與 SP 設為 10；Pre-Renewal 模式下，施放時會將突變蜂兵的 HP 與 SP 設為 100%。
+	val1: 技能等級
+	val2: VIT 增加值 (20 * val1)
+	val3: INT 增加值 (30 * val1)
+
+SC_BLOODLUST	(EFST_HAMI_BLOODLUST)
+	desc: 提高突變蜂兵的 ATK，並有機率從目標吸取 HP。
+	val1: 技能等級
+	val2: ATK 增加值 (20 + (10 * val1))
+	val3: HP 吸取機率 (9 * val1)%
+	val4: 吸取的 HP 百分比 20%
+
+SC_FLEET	()
+	desc:
+	val1:
+
+SC_SPEED	()
+	desc:
+	val1:
+
+SC_DEFENCE	(EFST_HAMI_DEFENCE)
+	desc: 提高 VIT，進而提高玩家依 VIT 計算的 DEF；對突變蜂兵則提高其 VIT。
+	val1: 技能等級
+	val2: 玩家 VIT 增加值／突變蜂兵 DEF 增加值（Renewal：(5 + (5 * val1))；Pre-Renewal：(2 * val1)）
+
+SC_INCASPDRATE	()
+	desc: 提高 ASPD。
+	val1: ASPD 增加百分比
+
+SC_INCFLEE2	(EFST_PLUSAVOIDVALUE)
+	desc: 提高完全迴避率。
+	val1: Flee2 增加值
+
+SC_JAILED	()
+	desc:
+	val1:
+
+SC_ENCHANTARMS	(EFST_WEAPONPROPERTY)
+	desc: 變更目標武器的屬性。
+	val1: 取自 skill_db 的屬性值
+
+SC_MAGICALATTACK	()
+	desc:
+	val1:
+
+SC_ARMORCHANGE	()
+	desc:
+	val1:
+
+SC_CRITICALWOUND	()
+	desc:
+	val1:
+
+SC_MAGICMIRROR	()
+	desc:
+	val1:
+
+SC_SLOWCAST	()
+	desc:
+	val1:
+
+SC_SUMMER	()
+	desc:
+	val1:
+
+SC_EXPBOOST	(EFST_CASH_PLUSEXP)
+	desc: 提高經驗值倍率。
+	val1: EXP 增加百分比
+
+SC_ITEMBOOST	(EFST_CASH_RECEIVEITEM)
+	desc: 提高道具掉落率。
+	val1: 掉落率增加百分比
+
+SC_BOSSMAPINFO	(EFST_CASH_BOSS_ALARM)
+	desc: 用於在小地圖顯示 Boss 位置。
+	val1: Boss 怪物 ID
+	val2: 用於避免計時器訊息重複刷滿聊天視窗
+	val3:
+	val4: 剩餘計時
+
+SC_LIFEINSURANCE	(EFST_CASH_DEATHPENALTY)
+	desc: 移除死亡懲罰。
+	val1:
+
+SC_INCCRI	(EFST_FOOD_CRITICALSUCCESSVALUE)
+	desc: 提高暴擊值。
+	val1: 暴擊增加值（100% = 1000）
+
+SC_INCDEF	() /* 尚未提供 */
+	desc:
+	val1:
+
+SC_INCBASEATK	() /* 尚未提供 */
+	desc:
+	val1:
+
+SC_FASTCAST	() /* 尚未提供 */
+	desc:
+	val1:
+
+SC_MDEF_RATE	(EFST_PROTECT_MDEF)
+	desc: 依百分比提高 MDEF。
+	val1: MDEF 增加百分比
+
+SC_HPREGEN	() /* 尚未提供 */
+	desc:
+	val1:
+
+SC_INCHEALRATE	(EFST_HEALPLUS)
+	desc: 提高治療能力。
+	val1: 治療量增加百分比
+
+SC_PNEUMA	()
+	desc:
+	val1:
+
+SC_AUTOTRADE	()
+	desc:
+	val1:
+
+SC_KSPROTECTED	()
+	desc:
+	val1:
+
+SC_ARMOR_RESIST	()
+	desc: 依百分比調整各屬性抗性。
+	val1: 水屬性抗性
+	val2: 地屬性抗性
+	val3: 火屬性抗性
+	val4: 風屬性抗性
+
+SC_SPCOST_RATE	(EFST_ATKER_BLOOD)
+	desc: 降低 SP 消耗量。
+	val1: SP 消耗量降低百分比
+
+SC_COMMONSC_RESIST	(EFST_TARGET_BLOOD)
+	desc: 提高狀態變更抗性；僅適用於 SC_STONE、SC_FREEZE、SC_STUN、SC_SLEEP、SC_POISON、SC_CURSE、SC_SILENCE、SC_CONFUSION、SC_BLIND、SC_BLEEDING 與 SC_DPOISON。
+	val1: 抗性增加百分比
+
+SC_SEVENWIND	()
+	desc:
+	val1:
+
+SC_DEF_RATE	(EFST_PROTECT_DEF)
+	desc: 依百分比提高 DEF。
+	val1: DEF 增加百分比
+
+SC_SPREGEN	() /* 尚未提供 */
+	desc:
+	val1:
+
+SC_WALKSPEED	()
+	desc:
+	val1:
+
+SC_MERC_FLEEUP	()
+	desc:
+	val1:
+
+SC_MERC_ATKUP	()
+	desc:
+	val1:
+
+SC_MERC_HPUP	()
+	desc:
+	val1:
+
+SC_MERC_SPUP	()
+	desc:
+	val1:
+
+SC_MERC_HITUP	()
+	desc:
+	val1:
+
+SC_MERC_QUICKEN	()
+	desc:
+	val1:
+
+SC_REBIRTH	()
+	desc:
+	val1:
+
+SC_SKILLCASTRATE	() /* 尚未提供 */
+	desc:
+	val1:
+
+SC_DEFRATIOATK	() /* 尚未提供 */
+	desc:
+	val1:
+
+SC_HPDRAIN	() /* 尚未提供 */
+	desc:
+	val1:
+
+SC_SKILLATKBONUS	() /* 尚未提供 */
+	desc:
+	val1:
+
+SC_ITEMSCRIPT	()
+	desc: 由其他道具腳本啟動的計時器腳本。
+	val1: 道具 ID
+	val2: 狀態圖示
+
+SC_S_LIFEPOTION	(EFST_S_LIFEPOTION)
+	desc: 每個間隔恢復 HP。
+	val1: 若小於 0，代表以百分比恢復；若大於 0，代表固定 HP 恢復量。
+	val2: 恢復間隔（秒）
+
+SC_L_LIFEPOTION	(EFST_L_LIFEPOTION)
+	desc: 每個間隔恢復 HP。
+	val1: 若小於 0，代表以百分比恢復；若大於 0，代表固定 HP 恢復量。
+	val2: 恢復間隔（秒）
+
+SC_JEXPBOOST	()
+	desc:
+	val1:
+
+SC_IGNOREDEF	() /* 尚未提供 */
+	desc:
+	val1:
+
+SC_HELLPOWER	()
+	desc:
+	val1:
+
+SC_INVINCIBLE	()
+	desc:
+	val1:
+
+SC_INVINCIBLEOFF	()
+	desc:
+	val1:
+
+SC_MANU_ATK	(EFST_MANU_ATK)
+	desc: 提高對 Manuk 怪物造成的武器傷害倍率。
+	val1: 傷害增加百分比
+	val2: 寫死為 1，表示 Manuk 群組加成。
+
+SC_MANU_DEF	(EFST_MANU_DEF)
+	desc: 提高對 Manuk 怪物的防禦倍率。
+	val1: 防禦增加百分比
+	val2: 寫死為 1，表示 Manuk 群組加成。
+
+SC_SPL_ATK	(EFST_SPL_ATK)
+	desc: 提高對 Splendide 怪物造成的武器傷害倍率。
+	val1: 傷害增加百分比
+	val2: 寫死為 1，表示 Splendide 群組加成。
+
+SC_SPL_DEF	(EFST_SPL_DEF)
+	desc: 提高對 Splendide 怪物的防禦倍率。
+	val1: 防禦增加百分比
+	val2: 寫死為 1，表示 Splendide 群組加成。
+
+SC_MANU_MATK	(EFST_MANU_MATK)
+	desc: 提高對 Manuk 怪物造成的魔法傷害倍率。
+	val1: 魔法傷害增加百分比
+	val2: 寫死為 1，表示 Manuk 群組加成。
+
+SC_SPL_MATK	(EFST_SPL_MATK)
+	desc: 提高對 Splendide 怪物造成的魔法傷害。
+	val1: 傷害增加百分比
+	val2: 寫死為 1，表示 Splendide 群組加成。
+
+SC_FOOD_STR_CASH	(EFST_FOOD_STR_CASH)
+	desc: 提高 STR（不可與 SC_STRFOOD 疊加；若數值較低則忽略）。
+	val1: STR 增加值
+
+SC_FOOD_AGI_CASH	(EFST_FOOD_AGI_CASH)
+	desc: 提高 AGI（不可與 SC_AGIFOOD 疊加；若數值較低則忽略）。
+	val1: AGI 增加值
+
+SC_FOOD_VIT_CASH	(EFST_FOOD_VIT_CASH)
+	desc: 提高 VIT（不可與 SC_VITFOOD 疊加；若數值較低則忽略）。
+	val1: VIT 增加值
+
+SC_FOOD_DEX_CASH	(EFST_FOOD_DEX_CASH)
+	desc: 提高 DEX（不可與 SC_DEXFOOD 疊加；若數值較低則忽略）。
+	val1: DEX 增加值
+
+SC_FOOD_INT_CASH	(EFST_FOOD_INT_CASH)
+	desc: 提高 INT（不可與 SC_INTFOOD 疊加；若數值較低則忽略）。
+	val1: INT 增加值
+
+SC_FOOD_LUK_CASH	(EFST_FOOD_LUK_CASH)
 	desc: 提高 LUK（不可與 SC_LUKFOOD 疊加；若數值較低則忽略）。
 	val1: LUK 增加值
 
