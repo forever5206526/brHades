@@ -255,7 +255,7 @@ int32 inter_config_read(const char* cfgName)
 			if (std::filesystem::exists(w2)) {
 				inter_config_read(w2);
 			} else {
-				ShowError("Invalid path in configuration: %s\n", w2);
+				ShowError("設定檔中的路徑無效：%s。\n", w2);
 			}
 		}	
 	}
@@ -304,7 +304,7 @@ int32 web_sql_init(void) {
 	ShowInfo("正在連線至角色資料庫……\n");
 
 	if (SQL_ERROR == Sql_Connect(char_handle, char_server_id.c_str(), char_server_pw.c_str(), char_server_ip.c_str(), char_server_port, char_server_db.c_str())) {
-		ShowError("Nao foi possivel conectar com uname='%s',host='%s',porta='%hu',banco de dados='%s'\n",
+		ShowError("無法連線至資料庫（使用者：'%s'，主機：'%s'，連接埠：'%hu'，資料庫：'%s'）。\n",
 			char_server_id.c_str(), char_server_ip.c_str(), char_server_port, char_server_db.c_str());
 		Sql_ShowDebug(char_handle);
 		Sql_Free(char_handle);
@@ -321,7 +321,7 @@ int32 web_sql_init(void) {
 	ShowInfo("正在連線至地圖資料庫……\n");
 
 	if (SQL_ERROR == Sql_Connect(map_handle, map_server_id.c_str(), map_server_pw.c_str(), map_server_ip.c_str(), map_server_port, map_server_db.c_str())) {
-		ShowError("Nao foi possivel conectar com uname='%s',host='%s',porta='%hu',banco de dados='%s'\n",
+		ShowError("無法連線至資料庫（使用者：'%s'，主機：'%s'，連接埠：'%hu'，資料庫：'%s'）。\n",
 			map_server_id.c_str(), map_server_ip.c_str(), map_server_port, map_server_db.c_str());
 		Sql_ShowDebug(map_handle);
 		Sql_Free(map_handle);
@@ -338,7 +338,7 @@ int32 web_sql_init(void) {
 	ShowInfo("正在連線至網頁伺服器資料庫……\n");
 
 	if (SQL_ERROR == Sql_Connect(web_handle, web_server_id.c_str(), web_server_pw.c_str(), web_server_ip.c_str(), web_server_port, web_server_db.c_str())) {
-		ShowError("Nao foi possivel conectar com uname='%s',host='%s',porta='%hu',banco de dados='%s'\n",
+		ShowError("無法連線至資料庫（使用者：'%s'，主機：'%s'，連接埠：'%hu'，資料庫：'%s'）。\n",
 			web_server_id.c_str(), web_server_ip.c_str(), web_server_port, web_server_db.c_str());
 		Sql_ShowDebug(web_handle);
 		Sql_Free(web_handle);
