@@ -388,136 +388,136 @@
 |380|EF_MAGICCRASHER|魔法破壞者|
 |381|EF_LIGHTSPHERE2|藍色星爆（用途未知）|
 |382|EF_LIGHTBLADE|無效果|
-|383|EF_ENERGYDRAIN3|Health Conversion|
-|384|EF_LINELINK2|Soul Change (Sound Effect)|
-|385|EF_LINKLIGHT|Soul Change (Visual Effect)|
-|386|EF_TRUESIGHT|True Sight|
-|387|EF_FALCONASSAULT|Falcon Assault|
-|388|EF_TRIPLEATTACK2|Focused Arrow Strike (Sound Effect)|
-|389|EF_PORTAL4|Wind Walk|
-|390|EF_MELTDOWN|Shattering Strike|
-|391|EF_CARTBOOST|Cart Boost|
-|392|EF_REJECTSWORD|Reject Sword|
-|393|EF_TRIPLEATTACK3|Arrow Vulcan|
-|394|EF_SPHEREWIND2|Sheltering Bliss|
-|395|EF_LINELINK3|Marionette Control (Sound Effect)|
-|396|EF_PINKBODY|Marionette Control (Visual Effect)|
-|397|EF_LEVEL99_5|Trancended 99 Aura (Middle)|
-|398|EF_LEVEL99_6|Trancended 99 Aura (Bottom)|
-|399|EF_BASH3D3|Head Crush|
-|400|EF_BASH3D4|Joint Beat|
-|401|EF_NAPALMVALCAN|Napalm Vulcan Sound|
-|402|EF_PORTAL5|Dangerous Soul Collect|
-|403|EF_MAGICCRASHER2|Mind Breaker|
-|404|EF_BOTTOM_SPIDER|Fiber Lock|
-|405|EF_BOTTOM_FOGWALL|Wall Of Fog|
-|406|EF_SOULBURN|Soul Burn|
-|407|EF_SOULCHANGE|Soul Change|
-|408|EF_BABY|	Mom, Dad, I love you! (Baby Skill)|
-|409|EF_SOULBREAKER2|Meteor Assault|
-|410|EF_RAINBOW|Rainbow|
-|411|EF_PEONG|Leap|
-|412|EF_TANJI2|Like Throw Spirit Sphere|
-|413|EF_PRESSEDBODY|Axe Kick|
-|414|EF_SPINEDBODY|Round Kick|
-|415|EF_KICKEDBODY|Counter Kick|
-|416|EF_AIRTEXTURE|(Nothing)|
-|417|EF_HITBODY|Flash|
-|418|EF_DOUBLEGUMGANG|Warmth Lightning|
-|419|EF_REFLECTBODY|Kaite (Visual Effect)|
-|420|EF_BABYBODY|Eswoo (Small) (Visual Effect)|
-|421|EF_BABYBODY2|Eswoo (Alt. Small) (Visual Effect)|
-|422|EF_GIANTBODY|Eswoo (Normal) (Visual Effect)|
-|423|EF_GIANTBODY2|Eswoo (Alt. Normal) (Visual Effect)|
-|424|EF_ASURABODY|Spirit Link (Visual Effect)|
-|425|EF_4WAYBODY|Esma Hit (Visual Effect)|
-|426|EF_QUAKEBODY|Sprint Collision (Visual Effect)|
-|427|EF_ASURABODY_MONSTER|(Nothing)|
-|428|EF_HITLINE3|(Nothing)|
-|429|EF_HITLINE4|Taekwon Kick Hit 1|
-|430|EF_HITLINE5|Taekwon Kick Hit 2|
-|431|EF_HITLINE6|Taekwon Kick Hit 3|
-|432|EF_ELECTRIC|Solar, Lunar and Stellar Perception (Visual Effect)|
-|433|EF_ELECTRIC2|Solar, Lunar and Stellar Opposition (Visual Effect)|
-|434|EF_STORMKICK|Taekwon Kick Hit 4|
-|435|EF_HITLINE7|Whirlwind Kick|
-|436|EF_STORMKICK|White Barrier (Unused)|
-|437|EF_HALFSPHERE|White barrier 2 (Unused)|
-|438|EF_ATTACKENERGY|Kaite Reflect Animation|
-|439|EF_ATTACKENERGY2|Flying Side Kick|
-|440|EF_ASSUMPTIO2|Assumptio (Animation)|
-|441|EF_BLUECASTING|Comfort Skills Cast Aura|
-|442|EF_RUN|Foot Prints caused by Sprint.|
-|443|EF_STOPRUN|(Nothing)|
-|444|EF_STOPEFFECT|Sprint Stop Animation|
-|445|EF_JUMPBODY|High Jump (Jump)|
-|446|EF_LANDBODY|High Jump (Return Down)|
-|447|EF_FOOT3|Running Left Foot|
-|448|EF_FOOT4|Running Right Foot|
-|449|EF_TAE_READY|KA-Spell (1st Part)|
-|450|EF_GRANDCROSS2|Darkcross|
-|451|EF_SOULSTRIKE2|Dark Strike|
-|452|EF_YUFITEL2|Something Like Jupitel Thunder|
-|453|EF_NPC_STOP|Paralized|
-|454|EF_DARKCASTING|Like Blind|
-|455|EF_GUMGANGNPC|Another Warmth Lightning|
-|456|EF_AGIUP|Power Up|
-|457|EF_JUMPKICK|Flying Side Kick (2nd Part)|
-|458|EF_QUAKEBODY2|Running/Sprint (running into a wall)|
-|459|EF_STORMKICK1|Brown tornado that spins sprite (unused)|
-|460|EF_STORMKICK2|Green tornado (unused)|
-|461|EF_STORMKICK3|Blue tornado (unused)|
-|462|EF_STORMKICK4|Kaupe Dodge Effect|
-|463|EF_STORMKICK5|Kaupe Dodge Effect|
-|464|EF_STORMKICK6|White tornado (unused)|
-|465|EF_STORMKICK7|Purple tornado (unused)|
-|466|EF_SPINEDBODY2|Another Round Kick|
-|467|EF_BEGINASURA1|Warm/Mild Wind (Earth)|
-|468|EF_BEGINASURA2|Warm/Mild Wind (Wind)|
-|469|EF_BEGINASURA3|Warm/Mild Wind (Water)|
-|470|EF_BEGINASURA4|Warm/Mild Wind (Fire)|
-|471|EF_BEGINASURA5|Warm/Mild Wind (Undead)|
-|472|EF_BEGINASURA6|Warm/Mild Wind (Shadow)|
-|473|EF_BEGINASURA7|Warm/Mild Wind (Holy)|
-|474|EF_AURABLADE2|(Nothing)|
-|475|EF_DEVIL1|Demon of The Sun Moon And Stars (Level 1)|
-|476|EF_DEVIL2|Demon of The Sun Moon And Stars (Level 2)|
-|477|EF_DEVIL3|Demon of The Sun Moon And Stars (Level 3)|
-|478|EF_DEVIL4|Demon of The Sun Moon And Stars (Level 4)|
-|479|EF_DEVIL5|Demon of The Sun Moon And Stars (Level 5)|
-|480|EF_DEVIL6|Demon of The Sun Moon And Stars (Level 6)|
-|481|EF_DEVIL7|Demon of The Sun Moon And Stars (Level 7)|
-|482|EF_DEVIL8|Demon of The Sun Moon And Stars (Level 8)|
-|483|EF_DEVIL9|Demon of The Sun Moon And Stars (Level 9)|
-|484|EF_DEVIL10|Demon of The Sun Moon And Stars (Level 10)|
-|485|EF_DOUBLEGUMGANG2|Mental Strength Lightning but White|
-|486|EF_DOUBLEGUMGANG3|Mental Strength Lightning|
-|487|EF_BLACKDEVIL|Demon of The Sun Moon And Stars Ground Effect|
-|488|EF_FLOWERCAST|Comfort Skills|
-|489|EF_FLOWERCAST2|(Nothing)|
-|490|EF_FLOWERCAST3|(Nothing)|
-|491|EF_MOCHI|Element Potions|
-|492|EF_LAMADAN|Cooking Foods|
-|493|EF_EDP|	Enchant Deadly Poison|
-|494|EF_SHIELDBOOMERANG2|Throwing Tomahawk|
-|495|EF_RG_COIN2|Full Strip Sound|
-|496|EF_GUARD2|Preserve|
-|497|EF_SLIM|	Twilight Alchemy 1|
-|498|EF_SLIM2|Twilight Alchemy 2|
-|499|EF_SLIM3|Twilight Alchemy 3|
-|500|EF_CHEMICALBODY|Player Become Blue with Blue Aura|
-|501|EF_CASTSPIN|Chase Walk Animation|
-|502|EF_PIERCEBODY|Player Become Yellow with Yellow Aura|
-|503|EF_SOULLINK|Soul Link Word|
-|504|EF_CHOOKGI2|(Nothing)|
-|505|EF_MEMORIZE|Memorize|
-|506|EF_SOULLIGHT|(Nothing)|
-|507|EF_MAPAE|Authoritative Badge|
-|508|EF_ITEMPOKJUK|Fire Cracker|
-|509|EF_05VAL|Valentine Day Hearth (Wings)|
-|510|EF_BEGINASURA11|Champion Asura Strike|
-|511|EF_NIGHT|(Nothing)|
-|512|EF_CHEMICAL2DASH|Chain Crush Combo|
+|383|EF_ENERGYDRAIN3|生命轉換|
+|384|EF_LINELINK2|靈魂轉換（音效）|
+|385|EF_LINKLIGHT|靈魂轉換（視覺效果）|
+|386|EF_TRUESIGHT|真實視野|
+|387|EF_FALCONASSAULT|獵鷹突擊|
+|388|EF_TRIPLEATTACK2|專注箭矢攻擊（音效）|
+|389|EF_PORTAL4|風之步|
+|390|EF_MELTDOWN|破碎打擊|
+|391|EF_CARTBOOST|手推車加速|
+|392|EF_REJECTSWORD|拒絕之劍|
+|393|EF_TRIPLEATTACK3|箭矢風暴|
+|394|EF_SPHEREWIND2|庇護之光|
+|395|EF_LINELINK3|傀儡控制（音效）|
+|396|EF_PINKBODY|傀儡控制（視覺效果）|
+|397|EF_LEVEL99_5|轉生 99 級光環（中段）|
+|398|EF_LEVEL99_6|轉生 99 級光環（下段）|
+|399|EF_BASH3D3|頭部粉碎|
+|400|EF_BASH3D4|關節破壞|
+|401|EF_NAPALMVALCAN|火焰之網（音效）|
+|402|EF_PORTAL5|危險靈魂收集|
+|403|EF_MAGICCRASHER2|心靈破壞者|
+|404|EF_BOTTOM_SPIDER|纖維束縛|
+|405|EF_BOTTOM_FOGWALL|迷霧之牆|
+|406|EF_SOULBURN|靈魂燃燒|
+|407|EF_SOULCHANGE|靈魂轉換|
+|408|EF_BABY|爸爸、媽媽，我愛你！（養子技能）|
+|409|EF_SOULBREAKER2|流星突擊|
+|410|EF_RAINBOW|彩虹|
+|411|EF_PEONG|跳躍|
+|412|EF_TANJI2|類似投擲氣彈的效果|
+|413|EF_PRESSEDBODY|斧踢|
+|414|EF_SPINEDBODY|迴旋踢|
+|415|EF_KICKEDBODY|反擊踢|
+|416|EF_AIRTEXTURE|無效果|
+|417|EF_HITBODY|閃光|
+|418|EF_DOUBLEGUMGANG|暖身雷電|
+|419|EF_REFLECTBODY|凱易特（視覺效果）|
+|420|EF_BABYBODY|艾斯伍（小型視覺效果）|
+|421|EF_BABYBODY2|艾斯伍（替代小型視覺效果）|
+|422|EF_GIANTBODY|艾斯伍（一般視覺效果）|
+|423|EF_GIANTBODY2|艾斯伍（替代一般視覺效果）|
+|424|EF_ASURABODY|靈魂連結（視覺效果）|
+|425|EF_4WAYBODY|艾斯瑪命中（視覺效果）|
+|426|EF_QUAKEBODY|衝刺碰撞（視覺效果）|
+|427|EF_ASURABODY_MONSTER|無效果|
+|428|EF_HITLINE3|無效果|
+|429|EF_HITLINE4|跆拳踢擊命中 1|
+|430|EF_HITLINE5|跆拳踢擊命中 2|
+|431|EF_HITLINE6|跆拳踢擊命中 3|
+|432|EF_ELECTRIC|太陽、月亮與星星的感知（視覺效果）|
+|433|EF_ELECTRIC2|太陽、月亮與星星的對立（視覺效果）|
+|434|EF_STORMKICK|跆拳踢擊命中 4|
+|435|EF_HITLINE7|旋風踢|
+|436|EF_STORMKICK|白色屏障（未使用）|
+|437|EF_HALFSPHERE|白色屏障 2（未使用）|
+|438|EF_ATTACKENERGY|凱易特反射動畫|
+|439|EF_ATTACKENERGY2|飛身側踢|
+|440|EF_ASSUMPTIO2|聖母之祈福（動畫）|
+|441|EF_BLUECASTING|舒適系技能詠唱光環|
+|442|EF_RUN|衝刺產生的腳印|
+|443|EF_STOPRUN|無效果|
+|444|EF_STOPEFFECT|衝刺停止動畫|
+|445|EF_JUMPBODY|高跳（跳躍）|
+|446|EF_LANDBODY|高跳（落地）|
+|447|EF_FOOT3|奔跑左腳印|
+|448|EF_FOOT4|奔跑右腳印|
+|449|EF_TAE_READY|KA-Spell（第一階段）|
+|450|EF_GRANDCROSS2|黑暗十字|
+|451|EF_SOULSTRIKE2|暗黑打擊|
+|452|EF_YUFITEL2|類似雷鳴術的效果|
+|453|EF_NPC_STOP|麻痺|
+|454|EF_DARKCASTING|類似盲目效果|
+|455|EF_GUMGANGNPC|另一種暖身雷電|
+|456|EF_AGIUP|力量提升|
+|457|EF_JUMPKICK|飛身側踢（第二階段）|
+|458|EF_QUAKEBODY2|奔跑／衝刺撞上牆壁|
+|459|EF_STORMKICK1|棕色旋轉龍捲風（未使用）|
+|460|EF_STORMKICK2|綠色龍捲風（未使用）|
+|461|EF_STORMKICK3|藍色龍捲風（未使用）|
+|462|EF_STORMKICK4|凱渥閃避效果|
+|463|EF_STORMKICK5|凱渥閃避效果|
+|464|EF_STORMKICK6|白色龍捲風（未使用）|
+|465|EF_STORMKICK7|紫色龍捲風（未使用）|
+|466|EF_SPINEDBODY2|另一種迴旋踢|
+|467|EF_BEGINASURA1|暖身／溫和之風（地）|
+|468|EF_BEGINASURA2|暖身／溫和之風（風）|
+|469|EF_BEGINASURA3|暖身／溫和之風（水）|
+|470|EF_BEGINASURA4|暖身／溫和之風（火）|
+|471|EF_BEGINASURA5|暖身／溫和之風（不死）|
+|472|EF_BEGINASURA6|暖身／溫和之風（暗）|
+|473|EF_BEGINASURA7|暖身／溫和之風（聖）|
+|474|EF_AURABLADE2|無效果|
+|475|EF_DEVIL1|太陽、月亮與星星之惡魔（等級 1）|
+|476|EF_DEVIL2|太陽、月亮與星星之惡魔（等級 2）|
+|477|EF_DEVIL3|太陽、月亮與星星之惡魔（等級 3）|
+|478|EF_DEVIL4|太陽、月亮與星星之惡魔（等級 4）|
+|479|EF_DEVIL5|太陽、月亮與星星之惡魔（等級 5）|
+|480|EF_DEVIL6|太陽、月亮與星星之惡魔（等級 6）|
+|481|EF_DEVIL7|太陽、月亮與星星之惡魔（等級 7）|
+|482|EF_DEVIL8|太陽、月亮與星星之惡魔（等級 8）|
+|483|EF_DEVIL9|太陽、月亮與星星之惡魔（等級 9）|
+|484|EF_DEVIL10|太陽、月亮與星星之惡魔（等級 10）|
+|485|EF_DOUBLEGUMGANG2|白色金剛不壞雷電效果|
+|486|EF_DOUBLEGUMGANG3|金剛不壞雷電效果|
+|487|EF_BLACKDEVIL|太陽、月亮與星星之惡魔地面效果|
+|488|EF_FLOWERCAST|舒適系技能效果|
+|489|EF_FLOWERCAST2|無效果|
+|490|EF_FLOWERCAST3|無效果|
+|491|EF_MOCHI|屬性藥水|
+|492|EF_LAMADAN|料理食物|
+|493|EF_EDP|致命塗毒|
+|494|EF_SHIELDBOOMERANG2|投擲戰斧|
+|495|EF_RG_COIN2|全身卸除音效|
+|496|EF_GUARD2|保留|
+|497|EF_SLIM|黃昏鍊金術 1|
+|498|EF_SLIM2|黃昏鍊金術 2|
+|499|EF_SLIM3|黃昏鍊金術 3|
+|500|EF_CHEMICALBODY|玩家變成藍色並帶有藍色光環|
+|501|EF_CASTSPIN|暗影追蹤動畫|
+|502|EF_PIERCEBODY|玩家變成黃色並帶有黃色光環|
+|503|EF_SOULLINK|靈魂連結文字效果|
+|504|EF_CHOOKGI2|無效果|
+|505|EF_MEMORIZE|記憶|
+|506|EF_SOULLIGHT|無效果|
+|507|EF_MAPAE|權威徽章|
+|508|EF_ITEMPOKJUK|爆竹|
+|509|EF_05VAL|情人節愛心（翅膀）|
+|510|EF_BEGINASURA11|冠軍阿修羅霸凰拳|
+|511|EF_NIGHT|無效果|
+|512|EF_CHEMICAL2DASH|連鎖粉碎連擊|
 |513|EF_GROUNDSAMPLE|Area Cast|
 |514|EF_GI_EXPLOSION|Really Big Circle|
 |515|EF_CLOUD4|Einbroch Fog|
