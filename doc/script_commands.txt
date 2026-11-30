@@ -3167,147 +3167,147 @@ BL_NPC 則會回傳執行此函式之 NPC 的位置。
 
 ---------------------------------------
 
-*gettime(<tipo>)
+*gettime(<類型>)
 
-Esta função retornará informações especificadas sobre a hora atual do sistema.
+此函式會回傳目前系統時間中指定類型的資訊。
 
-DT_SECOND - Segundos (do minuto atual)
-DT_MINUTE - Minutos (da hora atual)
-DT_HOUR - Hora (do dia atual)
-DT_DAYOFWEEK - Dia da semana (constantes para SEGUNDA a DOMINGO estão disponíveis)
-DT_DAYOFMONTH - Dia do mês atual
-DT_MONTH - Mês (constantes de JANEIRO a DEZEMBRO estão disponíveis)
-DT_YEAR - Ano
-DT_DAYOFYEAR - Dia do ano
-DT_AAAAMMDD - data atual no formato AAAAMMDD
+DT_SECOND：秒（目前分鐘中的秒數）。
+DT_MINUTE：分鐘（目前小時中的分鐘數）。
+DT_HOUR：小時（目前日期中的小時）。
+DT_DAYOFWEEK：星期幾（可使用 MONDAY 至 SUNDAY 常數）。
+DT_DAYOFMONTH：目前月份中的日期。
+DT_MONTH：月份（可使用 JANUARY 至 DECEMBER 常數）。
+DT_YEAR：年份。
+DT_DAYOFYEAR：一年中的第幾天。
+DT_YYYYMMDD：目前日期，格式為 YYYYMMDD。
 
-Ele retornará apenas números. Se outro tipo for fornecido, -1 será retornado.
+函式只會回傳數字。
+若提供其他類型，則回傳 -1。
 
-	if (gettime(DT_DAYOFWEEK) == SATURDAY) mes "É sábado. Eu não trabalho aos sábados.";
+	if (gettime(DT_DAYOFWEEK) == SATURDAY)
+		mes "今天是星期六，我星期六不上班。";
 
 ---------------------------------------
 
-*gettimestr(<"formato de hora">,<comprimento máximo>{,<time_tick>})
+*gettimestr("<時間格式>",<最大長度>{,<time_tick>})
 
-Esta função retornará uma string contendo dados de tempo conforme especificado pelo
-formato de hora.
+此函式會依照指定的時間格式，回傳包含時間資料的字串。
 
-Isto usa a função C 'strfmtime', que obedece a caracteres de formato especial. Para
-uma descrição completa veja, por exemplo, a descrição de 'strfmtime' em
+此函式使用 C 語言的 'strftime' 函式，並遵循其特殊格式字元。
+完整說明可參閱 'strftime' 文件，例如：
 http://www.delorie.com/gnu/docs/glibc/libc_437.html
-Todos os caracteres de formato fornecidos ali devem funcionar corretamente.
-Comprimento máximo é o comprimento máximo de uma sequência de tempo a ser gerada.
+該文件列出的格式字元都應能正常運作。
 
-O exemplo dado nos scripts de amostra do brHades funciona assim:
+<最大長度> 是要產生的時間字串最大長度。
 
-  mes gettimestr("%Y-%m/%d %H:%M:%S",21);
+brHades 範例腳本中的用法如下：
 
-O exemplo acima imprimirá a data e hora atuais como 'AAAA-MM/DD HH:MM:SS'.
-O exemplo a seguir imprimirá a data e a hora em que o status VIP do jogador
-expira no <time_tick> fornecido:
+	mes gettimestr("%Y-%m/%d %H:%M:%S",21);
 
-  mes gettimestr("%Y-%m/%d %H:%M:%S",21,vip_status(VIP_STATUS_EXPIRE));
+上述範例會以 'YYYY-MM/DD HH:MM:SS' 格式顯示目前日期及時間。
 
----------------------------------------
+以下範例會顯示玩家 VIP 狀態的到期時間；
+時間來源由 <time_tick> 參數指定：
 
-*getusers(<tipo>)
-
-Esta função retornará um número de usuários em um mapa ou o servidor inteiro. O que
-ele retorna é especificado por Tipo.
-
-O tipo pode ser um dos seguintes valores, que controlam o que será retornado:
-
-    0 - Contagem de todos os caracteres no mapa do personagem invocador.
-    1 - Contagem de todos os personagens em todo o servidor.
-    8 - Contagem de todos os personagens do mapa do NPC que o script está
-        correndo para dentro.
+	mes gettimestr("%Y-%m/%d %H:%M:%S",21,vip_status(VIP_STATUS_EXPIRE));
 
 ---------------------------------------
 
-*getmapusers("<nome do mapa>")
+*getusers(<類型>)
 
-Esta função retornará o número de usuários atualmente localizados no local especificado
-mapa.
+此函式會回傳指定地圖或整個伺服器的玩家數量。
+回傳範圍由 <類型> 決定。
 
-Isso é usado oficialmente em scripts PVP para verificar se uma sala está lotada.
+可使用下列類型：
 
----------------------------------------
-
-*getareausers("<nome do mapa>",<x1>,<y1>,<x2>,<y2>)
-
-Esta função retornará a contagem de caracteres conectados que estão localizados
-dentro da área especificada - um quadrado x1/y1-x2/y2 no mapa especificado.
-
-Isso é útil para mapas que são divididos em muitos edifícios, como todos os
-"*_in" mapas, devido a todas as lojas e casas.
+0：目前附加角色所在地圖的角色數量。
+1：整個伺服器的角色總數。
+8：執行此腳本之 NPC 所在地圖的角色數量。
 
 ---------------------------------------
 
-*getunits(<tipo>{,<variável_matriz>[<primeiro valor>]})
-*getmapunits(<tipo>,<"nome do mapa">{,<variável_de_matriz>[<primeiro valor>]})
-*getareaunits(<tipo>,<"nome do mapa">,<x1>,<y1>,<x2>,<y2>{,<variável_de_matriz>[<primeiro valor>]})
+*getmapusers("<地圖名稱>")
 
-O comando 'getunits' retornará o número de objetos <type> ativos no servidor.
+此函式會回傳目前位於指定地圖上的玩家數量。
 
-O comando 'getmapunits' retornará o número de objetos <tipo> ativos no
-especificou <"nome do mapa">.
+官方 PvP 腳本會使用此函式檢查房間是否已滿。
 
-O comando 'getareaunits' retornará o número de objetos <tipo> localizados ativamente
-dentro da área especificada onde <x1>, <y1>, <x2>, <y2> formam a área.
+---------------------------------------
 
-Tipo é o tipo de objeto a ser pesquisado:
+*getareausers("<地圖名稱>",<x1>,<y1>,<x2>,<y2>)
 
-	BL_PC - Objetos de personagem
-	BL_MOB - Objetos monstro
-	BL_PET - Objetos de estimação
-	BL_HOM - Objetos homúnculos
-	BL_MER - Objetos mercenários
-	BL_NPC - Objetos NPC
-	BL_ELEM - Objetos elementares
+此函式會回傳目前位於指定地圖座標範圍內的連線角色數量。
+範圍由 x1/y1 至 x2/y2 組成一個矩形區域。
 
-Se <variável_de_matriz> for fornecido:
-	- Uma variável int retornará a lista de GID.
-	- Uma variável de string retornará a lista de nomes.
+若地圖包含許多建築物，例如各種 '*_in' 地圖（商店及房屋），
+此函式便相當實用。
 
-Exemplo 1:
-	// obtendo a contagem de jogadores e construindo uma matriz de strings com os nomes.
-	.@num = getunidades(BL_PC,.@array$[0]);
+---------------------------------------
 
-	mes "o número de usuários conectados ao servidor é " + .@num + " .";
-	mes "lista de nomes de jogadores:";
-	freeloop(1); // para caso a lista seja muito grande.
+*getunits(<類型>{,<陣列變數>[<起始索引>]})
+*getmapunits(<類型>,"<地圖名稱>"{,<陣列變數>[<起始索引>]})
+*getareaunits(<類型>,"<地圖名稱>",<x1>,<y1>,<x2>,<y2>{,<陣列變數>[<起始索引>]})
+
+'getunits' 會回傳整個伺服器中指定類型的有效物件數量。
+
+'getmapunits' 會回傳指定地圖中指定類型的有效物件數量。
+
+'getareaunits' 會回傳指定地圖矩形區域內指定類型的有效物件數量；
+區域範圍由 <x1>、<y1>、<x2>、<y2> 決定。
+
+<類型> 用來指定搜尋的物件：
+
+BL_PC：角色物件。
+BL_MOB：怪物物件。
+BL_PET：寵物物件。
+BL_HOM：生命體物件。
+BL_MER：傭兵物件。
+BL_NPC：NPC 物件。
+BL_ELEM：元素精靈物件。
+
+若有提供 <陣列變數>：
+- 整數變數會取得 GID 清單。
+- 字串變數會取得名稱清單。
+
+範例 1：
+	// 取得玩家數量，並建立包含玩家名稱的字串陣列。
+	.@num = getunits(BL_PC,.@array$[0]);
+
+	mes "伺服器目前連線玩家數量：" + .@num;
+	mes "玩家名稱清單：";
+	freeloop(1); // 避免清單過長時觸發無限迴圈保護。
 	for(.@i=0;.@i<getarraysize(.@array$);.@i++)
 		mes (.@i + 1) + " " + .@array$[.@i];
-	loop livre(0);
+	freeloop(0);
 	end;
 
-Exemplo 2:
-	// obtendo a contagem de npc em Prontera e construindo uma matriz de strings dos nomes.
+範例 2：
+	// 取得 Prontera 的 NPC 數量，並建立包含 NPC 名稱的字串陣列。
 	.@num = getmapunits(BL_NPC,"prontera",.@array$[0]);
 
-	mes "o número de NPCs em Prontera é " + .@num + " .";
-	mes "lista de nomes de NPCs :";
-	freeloop(1); // para caso a lista seja muito grande.
+	mes "Prontera 的 NPC 數量：" + .@num;
+	mes "NPC 名稱清單：";
+	freeloop(1); // 避免清單過長時觸發無限迴圈保護。
 	for(.@i=0;.@i<getarraysize(.@array$);.@i++)
 		mes (.@i + 1) + " " + .@array$[.@i];
-	loop livre(0);
+	freeloop(0);
 	end;
 
-Exemplo 3:
-	// obtendo a contagem de monstros em Prontera com coordenadas específicas e construindo uma matriz int dos GIDs.
-	.@num = getareaunits(BL_MOB,"prontera",154.186.159.182,.@array[0]);
+範例 3：
+	// 取得 Prontera 指定座標範圍內的怪物數量，並建立包含 GID 的整數陣列。
+	.@num = getareaunits(BL_MOB,"prontera",154,186,159,182,.@array[0]);
 
-	mes "o número de monstros em Prontera nessas coordenadas é " + .@num + " .";
-	mes "lista de monstros GID :";
-	freeloop(1); // para caso a lista seja muito grande.
+	mes "Prontera 此座標範圍內的怪物數量：" + .@num;
+	mes "怪物 GID 清單：";
+	freeloop(1); // 避免清單過長時觸發無限迴圈保護。
 	for(.@i=0;.@i<getarraysize(.@array);.@i++)
 		mes (.@i + 1) + " " + .@array[.@i];
-	loop livre(0);
+	freeloop(0);
 	end;
 
 ---------------------------------------
 \\
-2,2.- Comandos relacionados à guilda
+2.2 公會相關指令
 \\
 ---------------------------------------
 
