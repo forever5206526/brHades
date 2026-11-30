@@ -6576,7 +6576,7 @@ o modo padrão é agressivo, auxilia, pode se mover, pode atacar.
 
 ---------------------------------------
 
-*invocar "nome do monstro",<id do monstro>{,<Tempo limite>{,"rótulo do evento"}};
+*summon "nome do monstro",<id do monstro>{,<Tempo limite>{,"rótulo do evento"}};
 
 此指令會召喚一隻怪物（另請參閱 'monster'）。與其他指令產生的怪物不同，
 此指令會讓怪物為保護召喚者角色而戰鬥。怪物名稱與怪物 ID 的規則，
@@ -6591,7 +6591,7 @@ o modo padrão é agressivo, auxilia, pode se mover, pode atacar.
 回傳值為所產生怪物的遊戲內 ID。
 
 // 召喚一隻死亡樹枝類型的怪物，讓牠替角色戰鬥。
-invocar "--ja--",-1;
+summon "--ja--",-1;
 
 ---------------------------------------
 
@@ -6607,24 +6607,24 @@ invocar "--ja--",-1;
 
 Se <steal protected> for verdadeiro, o item será protegido contra TF_STEAL (padrão falso).
 <random option group id> vincula o item ao ID do grupo de opções aleatório fornecido (padrão 0).
-O Id deve ser válido, como definido em db/[pre-]re/item_randomopt_group.yml
+ID 必須有效，且須符合 db/[pre-]re/item_randomopt_group.yml 中的定義。
 
 Exemplos:
-	// Faz com que o Barão Coruja drope mel a uma taxa de 80%.
-	adicionarmonsterdrop 1295.518.8000;
+	// 讓貓頭鷹男爵以 80% 的機率掉落蜂蜜。
+	addmonsterdrop 1295,518,8000;
 
-	// Faz com que o Owl Baron largue Knife_ a uma taxa de 80%, protegido de TF_STEAL e com ID de grupo de opção aleatório 5.
-	addmonsterdrop 1295,1202,8000,verdadeiro,5;
+	// 讓貓頭鷹男爵以 80% 的機率掉落 Knife_，並防止 TF_STEAL 偷竊，隨機選項群組 ID 設為 5。
+	addmonsterdrop 1295,1202,8000,true,5;
 
-	// Exclui Luva do Carrasco de Rybio.
+	// 移除瑞比歐的處刑者手套掉落設定。
 	delmonsterdrop 1201,7017;
 
 ---------------------------------------
 
 *mob_setidleevent <GID>,<evento>;
 
-Este comando anexará um rótulo de evento ao monstro com o <GID> fornecido que executará
-quando o <GID> estiver ocioso.
+此指令會將事件標籤附加至指定 <GID> 的怪物；當該怪物進入閒置狀態時，
+就會執行該事件標籤。
 
 Exemplo:
 	monster "prontera",0,0,"Quest Poring",1002,1;
@@ -6640,104 +6640,95 @@ Em inatividade:
 *disablenpc {"<nome do objeto NPC>"};
 *enablenpc {"<nome do objeto NPC>"};
 
-Esses dois comandos desabilitarão e habilitarão, respectivamente, um objeto NPC
-especificado pelo nome. O NPC desabilitado desaparecerá de vista e não mais
-ser acionável da maneira normal. Não está claro se ainda será
-acessível através de 'donpcevent' e outros comandos de disparo, mas provavelmente
-será. Você pode desabilitar até mesmo NPCs de dobra se souber os nomes dos objetos, o que é
-uma maneira fácil de fazer um mapa acessível somente caminhando metade do tempo. Então
-você os 'enablenpc' de volta.
+這兩個指令分別會停用及啟用指定名稱的 NPC 物件。
+停用後，NPC 會從畫面上消失，也無法再透過一般方式與其互動。
+目前不確定停用後是否仍能透過 'donpcevent' 等事件觸發指令存取，但應該仍然可以。
+只要知道 NPC 物件名稱，甚至可以停用傳送 NPC，藉此讓地圖在部分時間只能步行通行；
+之後再使用 'enablenpc' 重新啟用即可。
 
-Você também pode usar esses comandos para criar a ilusão de um NPC trocando
-entre vários locais, o que geralmente é melhor do que realmente mover o NPC -
-crie um objeto NPC com uma parte visível e uma parte oculta em seu nome, faça alguns
-cópias e, em seguida, desabilite todas, exceto uma.
+你也可以利用這些指令，營造 NPC 在多個位置之間移動的效果；這通常比真正移動 NPC 更好。
+建立一個 NPC 物件，並在名稱中區分可見與隱藏的部分，再建立數個副本，
+最後停用除其中一個以外的所有副本即可。
 
 ---------------------------------------
 
 *hideonnpc {"<nome do objeto NPC>"};
 *hideoffnpc {"<nome do objeto NPC>"};
 
-Esses comandos farão com que o objeto NPC especificado seja exibido como oculto/visível,
-mesmo que não esteja realmente desabilitado por si só. Oculto como na habilidade de ladrão Hide, mas
-infelizmente, não detectável por Ruwach ou Visão.
+這些指令會讓指定 NPC 物件呈現隱藏或顯示狀態，即使該 NPC 本身並未停用。
+其隱藏效果類似盜賊技能「隱匿」，但遺憾的是，無法被「光之障壁」或「心眼」等效果偵測。
 
-Do jeito que estão agora, esses comandos são inúteis, é sugerido usar
-'disablenpc'/'enablenpc', porque esses dois comandos realmente descarregam o NPC
-localização do sprite e outros dados que o acompanham da memória quando não são usados.
-No entanto, você pode usá-los para algumas ideias de missões (como camuflar NPCs falando
-enquanto escondido e depois revelado... você pode passear =P
+以目前的實作而言，這些指令用途有限，建議改用 'disablenpc'／'enablenpc'，
+因為這兩個指令會在 NPC 不使用時，將其精靈位置及相關資料從記憶體卸載。
+不過，仍可用於某些任務設計，例如讓 NPC 在隱藏時說話，之後再解除隱藏……
+你可以自行發揮創意。
 
 ---------------------------------------
 
 *unloadnpc "<nome do objeto NPC>";
 
-Este comando descarregará completamente um objeto NPC e todas as suas duplicatas.
+此指令會完全卸載指定 NPC 物件及其所有副本。
 
 ---------------------------------------
  
-*duplicado "<nome do NPC>","<mapa>",<x>,<y>{,"<nome do NPC duplicado>"{,<sprite>{,<dir>{,<xs>{,<xy>}}}}};
+*duplicate "<nome do NPC>","<mapa>",<x>,<y>{,"<nome do NPC duplicado>"{,<sprite>{,<dir>{,<xs>{,<xy>}}}}};
 
-Este comando duplicará o NPC com o <nome do NPC> fornecido no <mapa> em <x>/<y>.
-Se <Nome do NPC duplicado>, <sprite>, <dir>, <xs> ou <ys> não for fornecido, o valor do NPC original será usado.
-O nome Unique do novo NPC duplicado é retornado em caso de sucesso. Uma string vazia é retornada em caso de falha.
+此指令會將指定的 <NPC 名稱> 複製到 <地圖> 的 <x>/<y> 座標。
+若未提供 <複製 NPC 名稱>、<sprite>、<dir>、<xs> 或 <ys>，則會沿用原 NPC 的值。
+成功時會回傳新複製 NPC 的唯一名稱；失敗時則回傳空字串。
 
 OBSERVAÇÃO:
-	Duplicatas sempre terão as mesmas variáveis ​​de NPC que o NPC original.
-	Editar uma variável de NPC em uma duplicata ou no NPC original irá alterá-la para os outros.
+	複製 NPC 會與原始 NPC 共用相同的 NPC 變數。
+	修改複製 NPC 或原始 NPC 的 NPC 變數時，其他副本也會同步變更。
 
 ---------------------------------------
  
 *duplicate_dynamic("<nome do NPC>"{,<ID do personagem>});
 
-Este comando duplicará o NPC com o <nome do NPC> fornecido próximo ao jogador anexado ou o jogador com o <ID do personagem> fornecido.
-O nome Unique do novo NPC duplicado é retornado em caso de sucesso. Uma string vazia é retornada em caso de falha.
+此指令會將指定的 <NPC 名稱> 複製到目前附加玩家附近，或指定 <角色 ID> 的玩家附近。
+成功時會回傳新複製 NPC 的唯一名稱；失敗時則回傳空字串。
 
 OBSERVAÇÃO:
-	Duplicatas sempre terão as mesmas variáveis ​​de NPC que o NPC original.
-	Editar uma variável de NPC em uma duplicata ou no NPC original irá alterá-la para os outros.
+	複製 NPC 會與原始 NPC 共用相同的 NPC 變數。
+	修改複製 NPC 或原始 NPC 的 NPC 變數時，其他副本也會同步變更。
 
 ---------------------------------------
 
 *cloakonnpc {"<nome do objeto NPC>"{,<ID do personagem>}};
 *cloakoffnpc {"<nome do objeto NPC>"{,<ID do personagem>}};
 
-Esses comandos farão com que o objeto NPC especificado seja exibido como camuflado/desmascarado,
-mesmo que não esteja realmente desabilitado.
-O jogador pode interagir com um NPC camuflado (por meio de clique no NPC, evento de monstro...)
-mas a área de ativação do NPC está desabilitada.
+這些指令會讓指定 NPC 物件呈現偽裝或解除偽裝的狀態，即使該 NPC 並未停用。
+玩家仍可與偽裝中的 NPC 互動（例如點擊 NPC，或透過怪物事件觸發），
+但 NPC 的啟動範圍會被停用。
 
-Se <ID do personagem> for fornecido, o NPC será exibido apenas para o especificado
-jogador até que ele/ela saia do mapa, faça logout ou a opção npc seja alterada.
-Se nenhum <ID do personagem> for especificado, ele será exibido na área.
+若有提供 <角色 ID>，NPC 只會對指定玩家顯示，直到該玩家離開地圖、登出，
+或 NPC 選項發生變更為止。
+若未指定 <角色 ID>，則會對該區域內的玩家顯示。
 
 ---------------------------------------
 
 *cloakonnpcself {"<nome do objeto NPC>"};
 *cloakoffnpcself {"<nome do objeto NPC>"};
 
-Mesmo comando acima, mas um jogador anexado é necessário. O NPC só será exibido para o jogador anexado.
+功能與上方指令相同，但必須有附加玩家；NPC 只會對目前附加的玩家顯示。
 
 ---------------------------------------
 
 *isnpccloaked {"<nome do objeto NPC>"{,<ID do personagem>}};
 
-Retorna verdadeiro se o NPC foi camuflado para o jogador anexado ou fornecido
-<ID do personagem>, caso contrário, false. Isso funciona em associação com cloakonnpc
-quando tem como alvo um personagem específico.
+若 NPC 已對目前附加玩家或指定的 <角色 ID> 偽裝，則回傳 true，否則回傳 false。
+此函式可搭配 cloakonnpc 使用，並以特定角色為目標。
 
 ---------------------------------------
 
 *doevent "<nome do objeto NPC>::<rótulo do evento>";
 
-Este comando iniciará um novo thread de execução em um objeto NPC especificado no
-rótulo especificado. A execução do script que executa este comando não será interrompida,
-e o evento chamado pelo comando 'doevent' não será executado até que o invocador
-script foi encerrado. Nenhum parâmetro pode ser passado com uma chamada doevent.
+此指令會在指定 NPC 物件的指定事件標籤中啟動新的執行緒。
+目前執行此指令的腳本不會中斷；由 'doevent' 呼叫的事件，
+必須等到呼叫端腳本結束後才會執行。使用 doevent 呼叫時無法傳遞參數。
 
-O script do objeto NPC invocado dessa maneira será executado como se tivesse sido
-invocado pelo RID que estava ativo no script que emitiu um 'doevent'. Como
-portanto, o comando não funcionará se um RID não estiver anexado.
+以此方式呼叫的 NPC 物件腳本，會以執行 'doevent' 時目前作用中的 RID 執行。
+因此，若沒有附加 RID，此指令將無法運作。
 
 	lugar,100,100,1%TAB%script%TAB%NPC%TAB%53,{
 		mes "Isso é o que você verá quando clicar em mim";
