@@ -5765,7 +5765,7 @@ uma taxa e uma bandeira.
 	// val2：地屬性抗性
 	// val3：火屬性抗性
 	// val4：風屬性抗性
-	// 注意：此處原有的 ELEMENTO_DE_ARMADURA_SC 並非有效常數，需依實際狀態實作確認後再補上可執行範例。
+	// 原範例使用了核心未定義的狀態常數，因此暫不提供此組可執行範例。
 
 	// 移除呼叫者角色的冰凍狀態。
 	sc_end SC_FREEZE;
@@ -6130,21 +6130,21 @@ em 'db/(pre-)re/mob_skill_db.txt'.
 
 ---------------------------------------
 
-*sit {"<nome do personagem>"};
-*stand {"<nome do personagem>"};
+*sit {"<角色名稱>"};
+*stand {"<角色名稱>"};
 
-Esses comandos farão o personagem sentar ou ficar de pé.
-Se nenhum caractere for especificado, o comando será executado para o caractere de chamada.
+這些指令會讓角色坐下或站立。
+若未指定角色，則會對目前呼叫指令的角色執行。
 
-Além disso, a constante Sitting é verdadeira quando o personagem está sentado, falsa caso contrário.
+角色坐下時，常數 Sitting 為 true；否則為 false。
 
 ---------------------------------------
 
 *disguise <怪物 ID>{,<char_id>};
 *undisguise {<char_id>};
 
-Este comando disfarça o jogador atual com um sprite de monstro.
-O disfarce dura até que "desfazer disfarce" seja emitido ou o jogador efetue logout.
+此指令會將目前玩家變身為怪物外觀。
+變身效果會持續至執行 'undisguise' 或玩家登出為止。
 
 範例：
 
@@ -6159,14 +6159,13 @@ undisguise; // Retorna ao sprite do personagem normal.
 *active_transform <怪物 ID>,<持續時間>{,<SC 類型>,<val1>,<val2>,<val3>,<val4>};
 *active_transform "<怪物名稱>",<持續時間>{,<SC 類型>,<val1>,<val2>,<val3>,<val4>};
 
-Este comando transformará um jogador em um monstro por um determinado período e pode conceder
-um efeito de atributo SC enquanto transformado. Note que os jogadores não podem ser transformados
-durante a Guerra do Emperium ou se já estiver disfarçado.
-Só pode ser removido quando você morrer ou a duração terminar.
+此指令會在指定時間內將玩家變身為怪物，並可在變身期間套用 SC 狀態效果。
+玩家在城戰期間或已處於偽裝狀態時，無法再次變身。
+變身效果會在玩家死亡或持續時間結束時移除。
 
 'transform' e 'active_transform' podem ser empilhados um sobre o outro, mas usar 'transform' ou
-'active_transform' duas vezes não acumulará (cancelará o bônus anterior para o novo).
-'active_transform' terá prioridade sobre transform durante sua duração.
+連續使用 'active_transform' 不會堆疊效果，而是以新效果取代舊效果。
+在持續時間內，'active_transform' 的優先權高於 'transform'。
 
 ---------------------------------------
 \\
