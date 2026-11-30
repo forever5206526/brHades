@@ -36,10 +36,10 @@
 	len: 23
 	parameter:
 		- cmd：封包識別碼 (0x2712)
-		- aid : 帳號識別碼
+		- aid：帳號識別碼
 		- login_id1: 未知 @FIXME
 		- login_id2: 未知 @FIXME
-		- sex: 帳號性別
+		- sex：帳號性別
 		- ip: 連線 IP 位址（已廢棄）
 		- request_id: 未知 @FIXME
 	desc:
@@ -52,10 +52,10 @@
 	len: 21
 	parameter:
 		- cmd：封包識別碼 (0x2713)
-		- aid : 帳號識別碼
+		- aid：帳號識別碼
 		- login_id1: 未知 @FIXME
 		- login_id2: 未知 @FIXME
-		- sex: 帳號性別
+		- sex：帳號性別
 		- ok : 1=驗證失敗，1=成功
 		- request_id: 未知 @FIXME
 		- clienttype: 未知 @FIXME
@@ -83,7 +83,7 @@
 	len: 6
 	parameter:
 		- cmd：封包識別碼 (0x2716)
-		- aid: 帳號識別碼
+		- aid：帳號識別碼
 	desc:
 		- 要求取得 aid 的帳號資訊（參閱 0x2717）。
 
@@ -94,7 +94,7 @@
 	len: 75
 	parameter:
 		- cmd：封包識別碼 (0x2717)
-		- aid: 帳號識別碼
+		- aid：帳號識別碼
 		- email: aid 的電子郵件地址
 		- expiration_time: 未知 @FIXME
 		- group_id: aid 所屬的群組
@@ -135,10 +135,10 @@
 	len: 18
 	parameter:
 		- cmd：封包識別碼 (0x2720)
-		- map_fd :
-		- u_fd :
-		- u_aid :
-		- account_id :
+		- map_fd：
+		- u_fd：
+		- u_aid：
+		- account_id：
 	desc:
 		-
 
@@ -153,16 +153,16 @@
 		- u_fd
 		- u_aid
 		- account_id
-		- status: 0 - Failed
-		- password
-		- email
-		- last_ip
-		- last_login
-		- group_id
-		- logincount
-		- state
-		- birthdate
-		- userid
+		- status：0 - 失敗
+		- password（密碼）
+		- email（電子郵件）
+		- last_ip（上次 IP）
+		- last_login（上次登入時間）
+		- group_id（群組 ID）
+		- logincount（登入次數）
+		- state（狀態）
+		- birthdate（出生日期）
+		- userid（使用者 ID）
 	desc:
 		-
 
@@ -173,7 +173,7 @@
 	len: 86
 	parameter:
 		- cmd：封包識別碼 (0x2722)
-		- aid: 帳號識別碼
+		- aid：帳號識別碼
 		- actual_email: 目前的電子郵件地址
 		- new_email: 新的電子郵件地址
 	desc:
@@ -186,8 +186,8 @@
 	len: 7
 	parameter:
 		- cmd：封包識別碼 (0x2723)
-		- aid: 帳號識別碼
-		- sex: 帳號性別
+		- aid：帳號識別碼
+		- sex：帳號性別
 			0 = SEX_FEMALE
 			1= SEX_MALE
 			2=SEX_SERVER
@@ -228,15 +228,15 @@
 	parameter:
 		- cmd：封包識別碼 (0x2726)
 		- ?
-		- aid
-		- cid
-		- type
-		- count
-		- keyLength
-		- key
-		- index
-		- val
-		- valLength
+		- aid（帳號識別碼）
+		- cid（角色識別碼）
+		- type（類型）
+		- count（數量）
+		- keyLength（鍵長度）
+		- key（鍵）
+		- index（索引）
+		- val（數值）
+		- valLength（數值長度）
 	desc:
 		- 傳送全域帳號註冊資料。
 
@@ -247,7 +247,7 @@
 	len: 6
 	parameter:
 		- cmd：封包識別碼 (0x2727)
-		- aid: 帳號識別碼
+		- aid：帳號識別碼
 	desc:
 		- 接收變更性別的請求（性別會反轉）。
 
@@ -258,13 +258,13 @@
 	len: variable (reg size+4)
 	parameter:
 		- cmd：封包識別碼 (0x2728)
-		- len: 封包長度
-		- aid: 帳號識別碼
-		- cid : 角色識別碼
-		- keyLength
-		- key
-		- index
-		- type
+		- len：封包長度
+		- aid：帳號識別碼
+		- cid：角色識別碼
+		- keyLength（鍵長度）
+		- key（鍵）
+		- index（索引）
+		- type（類型）
 		- value
 	desc:
 		- 接收從 char-server 取得 account_reg2 的請求，參閱封包 0x3004（mapif_parse_Registry）。
@@ -277,9 +277,9 @@
 	len: variable (reg2 size+13)
 	parameter:
 		- cmd：封包識別碼 (0x2729)
-		- len: 封包長度
-		- aid: 帳號識別碼
-		- cid : 角色識別碼
+		- len：封包長度
+		- aid：帳號識別碼
+		- cid：角色識別碼
 		-type:
 		-type:
 			1: account2 registry (only one used atm)
@@ -331,9 +331,9 @@
 	len: 8+users*4
 	parameter:
 		- cmd：封包識別碼 (0x272d)
-		- len : 封包長度
-		- users: number of users connected to char-server
-		- aid: 帳號識別碼
+		- len：封包長度
+		- users：連線至 char-server 的使用者數量
+		- aid：帳號識別碼
 	desc:
 		- 接收 char-server 傳來的帳號清單。
 
@@ -344,8 +344,8 @@
 	len: 10
 	parameter:
 		- cmd：封包識別碼 (0x272e)
-		- aid: 帳號識別碼
-		- cid: 角色識別碼
+		- aid：帳號識別碼
+		- cid：角色識別碼
 	desc:
 		- 向 login-server 請求 accreg2。
 
@@ -360,7 +360,7 @@
 	len: 11
 	parameter:
 		- cmd：封包識別碼 (0x2731)
-		- aid: 帳號識別碼
+		- aid：帳號識別碼
 		- state: 0=變更狀態，1=封鎖
 		- status|date: 狀態或封鎖結束日期
 	desc:
@@ -377,7 +377,7 @@
 	len: 6
 	parameter:
 		- cmd：封包識別碼 (0x2734)
-		- aid: 帳號識別碼
+		- aid：帳號識別碼
 	desc:
 		- 帳號已標記為在線上。（login-server 要求將角色踢除。）
 
@@ -420,7 +420,7 @@
 	len: variable: 11+PINCODE_LENGTH+1
 	parameter:
 		- cmd：封包識別碼 (0x2738)
-		- aid : 帳號識別碼
+		- aid：帳號識別碼
 		- pincode : 新的 PIN 碼
 	desc:
 		- 變更帳號 PIN 碼。
@@ -432,7 +432,7 @@
 	len: 6
 	parameter:
 		- cmd：封包識別碼 (0x2739)
-		- aid : 帳號識別碼
+		- aid：帳號識別碼
 	desc:
 		- login-server 通知 char-server：PIN 碼錯誤輸入次數過多（驗證失敗）。
 
@@ -455,7 +455,7 @@
 	len: 15
 	parameter:
 		- cmd：封包識別碼 (0x2742)
-		- aid: 帳號識別碼
+		- aid：帳號識別碼
 		- flag: 0x1：確認 VIP 資料並回覆 char-server；0x2：增加有效時間；0x8：玩家登入時的首次請求
 		- timediff: 要增加至 viptime 的 tick 數
 		- mapfd: map-server 連線識別，用於 type&1 時回覆
@@ -469,7 +469,7 @@
 	len: 19
 	parameter:
 		- cmd：封包識別碼 (0x2743)
-		- aid: 帳號識別碼
+		- aid：帳號識別碼
 		- vip_time: 若帳號為 VIP，則為 vip_time 的時間戳記
 		- flag: 0x1：isvip，帳號目前是否為 VIP；0x2：isgm；0x4：向玩家顯示倍率
 		- groupid: 帳號群組 ID
@@ -488,7 +488,7 @@
 	len: 16+msglen
 	parameter:
 		- cmd：封包識別碼 (0x3000)
-		- len : 封包長度
+		- len：封包長度
 		- fontColor: (standard broadcast color=0xFF000000)
 		- fontType:
 		- fontSize:
