@@ -1,304 +1,304 @@
-//===== rAthena Documentation ================================
-//= Source Documentation
-//===== By: ==================================================
-//= rAthena Dev Team
-//===== Last Updated: ========================================
+//===== rAthena 文件說明 ================================
+//= 原始碼架構說明
+//===== 作者： ==================================================
+//= rAthena 開發團隊
+//===== 最後更新： ========================================
 //= 20140218
-//===== Description: =========================================
-//= Explanation of source behaviours and structures.
+//===== 說明： =========================================
+//= 說明原始碼的運作方式與結構。
 //============================================================
 
-This file provides basic information about rAthena's source code.
-The format of this file is as follows:
-	1. Glossary
-	2. Intro & Emulation
-	3. Interface and Communications
-	4. Databases and Independence
-	5. Package and Module Purposes
-	6. Nomenclature
-	7. Variable Notes
+本文件提供 rAthena 原始碼的基本資訊。
+本文件依照以下章節編排：
+	1. 術語表
+	2. 簡介與模擬架構
+	3. 介面與通訊
+	4. 資料庫與獨立性
+	5. 套件與模組用途
+	6. 命名規範
+	7. 變數說明
 	8. Building
-	9. Atcommands & Script Commands
+	9. Atcommands 與腳本指令
 
 ===============
-| 1. Glossary |
+| 1. 術語表 |
 ===============
-The following terms will be frequently used throughout this file, so it is
-important to have a thorough understanding of what they are to avoid confusion.
+本文件會經常使用下列術語，
+為避免混淆，請先充分理解其意義。
 
-  Term          Description
+  術語          說明
   ----          -----------  
-  serv          a program/daemon that runs indefinitely offering a service
-  host          a machine that has one or more servs running
-  command       a request of an action on the server or client
+  serv          持續執行並提供服務的程式／背景常駐程序
+  host          執行一個或多個伺服器服務的主機
+  command       要求伺服器或客戶端執行某項動作的指令
                 (atcommand, script_command, packet_request)
-  interface     a class/module that offers a list of commands
+  interface     提供一組指令的類別／模組
 
 ========================
-| 2. Intro & Emulation |
+| 2. 簡介與模擬架構 |
 ========================
-rAthena is an emulation of Ragnarok Online, which runs on software known as AEGIS.
-AEGIS is separated into 4 servs:
+rAthena 是 Ragnarok Online 的模擬伺服器，原始遊戲伺服器使用的軟體稱為 AEGIS。
+AEGIS 分為 4 種伺服器服務：
 
-  Serv       Description
+  服務       說明
   ----       -----------
-  account    handles player account information and logins.
-  char       handles character data (persistent information).
-  inter      handles broadcasting across map-serv. [merged into rAthena's char-serv]
-  map        handles all player runtime actions.
+  account    處理玩家帳號資訊及登入作業。
+  char       處理角色資料（持久保存的資訊）。
+  inter      負責 map-serv 之間的資料廣播。[已合併至 rAthena 的 char-serv]
+  map        處理玩家執行期間的所有操作。
 
-These servs are an aggregation of each other:
+這些伺服器服務之間具有以下階層關係：
   login-serv  =>  1 - * char-serv, 1 - * map-serv
 
-In this case, * is 30. This means that 1 login-serv is able to manage up to
-30 char-serv, which itself can manage up to 30 map-serv. Note that due to these
-aggregations, the login-serv and map-serv never directly communicate with each other.
+此處的 * 代表 30。也就是說，一個 login-serv 最多可管理
+30 個 char-serv，而每個 char-serv 又最多可管理 30 個 map-serv。請注意，因為這種
+階層關係，login-serv 與 map-serv 不會直接互相通訊。
 
 ===================================
-| 3. Interface and Communications |
+| 3. 介面與通訊 |
 ===================================
-We have 3 types of communication:
+系統有 3 種通訊類型：
 
   1. serv <=> serv  (AH,HA,HZ,ZH)
-     This type of server-to-server communication is referred to as "inter-serv" communication.
+     這種伺服器彼此之間的通訊稱為「inter-serv」通訊。
 
   2. serv <=> client  (AC,CA,HC,CH,ZC,CZ)
-     This is what our servs send or receive to a player client.
+     這是伺服器服務與玩家客戶端之間的資料傳送與接收。
 	
-  3. serv <=> console/terminal
-     This is the only kind of communication which doesn't use packets (currently).
-     It's only done in localhost from console to servs (a way to input args in servs runtime).
+  3. serv <=> 主控台／終端機
+     目前只有這種通訊方式不使用封包。
+     目前僅透過 localhost，由主控台向伺服器服務傳送資料（可在服務執行期間輸入參數）。
 
-The packet notation and structure are well defined in 'doc/packet_struct_notation.txt'.
+封包表示法與結構已在 'doc/packet_struct_notation.txt' 中完整定義。
 
-Note that scripts and atcommands are another kind of interface, as they allow
-users to input data into the serv.
+請注意，腳本與 atcommands 也是一種介面，因為它們允許使用者
+向伺服器服務輸入資料。
 
 =================================
-| 4. Databases and Independence |
+| 4. 資料庫與獨立性 |
 =================================
-Each server can theoretically be set in a different host with its own databases
-associated (although this is currently broken due to years without documentation).
-In other words, you shouldn't expect to find char-serv data on a map-serv host
-and access it directly, but rather ask the char-serv to fetch it.
+理論上，每個伺服器服務都可以部署在不同主機，並使用各自的資料庫
+（但因多年缺乏文件維護，目前此功能可能無法正常運作）。
+換句話說，不應預期能在 map-serv 主機上找到 char-serv 的資料
+並直接存取；應改由 char-serv 負責取得資料。
 
-The list below details the association of database tables with the servs.
-For real table names, see 'conf/inter_athena.conf'.
+以下列出各資料表所屬的伺服器服務。
+實際資料表名稱請參閱 'conf/inter_athena.conf'。
 
   ==============
   | Login-serv |
   ==============
 
-  Table                 Contents
+  資料表                內容
   -----                 --------
-  login_db              all account-related information
-  reg_db                permanent account variables (ex. #CASHPOINTS)
+  login_db              所有帳號相關資訊
+  reg_db                永久帳號變數（例如 #CASHPOINTS）
 
   =============
   | Char-serv |
   =============
 
-  Table                 Contents
+  資料表                內容
   -----                 --------
-  char_db               all char-related information
-  hotkey_db             hotkeys set for each character
-  scdata_db             character status at disconnection
-  cart_db               list of items in each character's cart
-  inventory_db          list of items in each character's inventory
-  charlog_db            char-serv logs
-  storage_db            list of items in each character's storage (Kafra)
-  reg_db                permanent character variables (ex. ADVJOB)
-  skill_db              character learned skill database
-  interlog_db           inter-serv logs
-  memo_db               character Memo_point database 
-  guild_db              guild record (name, master, lv, exp, emblem, etc.)
-  guild_alliance_db     guild relations database (allies, enemies)
-  guild_castle_db       guild owned castle database
-  guild_expulsion_db    guild expulsion logs
-  guild_member_db       guild current member titles and positions
-  guild_skill_db        guild learned skills database
-  guild_position_db     guild positions configuration (names, taxes, rights)
-  guild_storage_db      guild item storage
-  party_db              party record (name, leader, shared_exp, shared_item)
-  pet_db                saved pet objects database
-  friend_db             character friends database
-  mail_db               mail database
-  auction_db            auction database
-  quest_db              character quest realisation database
-  homunculus_db         saved homunculus objects database
-  skill_homunculus_db   homunculus learned skills database
-  mercenary_db          saved mercenary objects database (HP, SP, level, etc.)
-  mercenary_owner_db    character proprietary link to mercenary object save and use stats
-  elemental_db          saved Elemental objects database (HP, SP, FLEE, etc.)
-  ragsrvinfo_db         map-serv rate record (similar to 'conf/battle/drop.conf', possibly a leftover?)
-  skillcooldown_db      character skill cooldowns at disconnection
-  bonus_script_db       character bonus_script at disconnection
+  char_db               所有角色相關資訊
+  hotkey_db             各角色設定的快捷鍵
+  scdata_db             角色斷線時的狀態資料
+  cart_db               各角色手推車中的道具清單
+  inventory_db          各角色背包中的道具清單
+  charlog_db            char-serv 日誌
+  storage_db            各角色倉庫（卡普拉倉庫）中的道具清單
+  reg_db                永久角色變數（例如 ADVJOB）
+  skill_db              角色已學習技能資料庫
+  interlog_db           inter-serv 日誌
+  memo_db               角色 Memo_point 資料庫 
+  guild_db              公會資料（名稱、會長、等級、經驗值、徽章等）
+  guild_alliance_db     公會關係資料庫（盟友、敵對公會）
+  guild_castle_db       公會持有城堡資料庫
+  guild_expulsion_db    公會除名紀錄
+  guild_member_db       公會成員目前的稱號與職位
+  guild_skill_db        公會已學習技能資料庫
+  guild_position_db     公會職位設定（名稱、稅率、權限）
+  guild_storage_db      公會道具倉庫
+  party_db              隊伍資料（名稱、隊長、共享經驗值、共享道具）
+  pet_db                已儲存的寵物物件資料庫
+  friend_db             角色好友資料庫
+  mail_db               郵件資料庫
+  auction_db            拍賣資料庫
+  quest_db              角色任務進度資料庫
+  homunculus_db         已儲存的生命體物件資料庫
+  skill_homunculus_db   生命體已學習技能資料庫
+  mercenary_db          已儲存的傭兵物件資料庫（HP、SP、等級等）
+  mercenary_owner_db    角色與傭兵物件之間的專屬關聯及狀態資料
+  elemental_db          已儲存的元素精靈物件資料庫（HP、SP、FLEE 等）
+  ragsrvinfo_db         map-serv 伺服器倍率紀錄（類似 'conf/battle/drop.conf'，可能是遺留資料）
+  skillcooldown_db      角色斷線時的技能冷卻資料
+  bonus_script_db       角色斷線時的 bonus_script 資料
 
   ============
   | Map-serv |
   ============
 
-  Table                 Contents
+  資料表                內容
   -----                 --------
-  mapreg_db             permanent map-serv global variables (ex. $agit_result_timer)
-  buyingstore_db        live buyers database (map_pos, aid, shop title, etc.)
-  buyingstore_items_db  items currently being purchased by live buyers
-  vending_db            live vendors database (map_pos, aid, shop title, etc.)
-  vending_items_db      items currently being sold by live vendors
+  mapreg_db             永久 map-serv 全域變數（例如 $agit_result_timer）
+  buyingstore_db        目前在線的收購商店資料（map_pos、aid、商店標題等）
+  buyingstore_items_db  在線收購商店目前收購的道具
+  vending_db            目前在線的販售商店資料（map_pos、aid、商店標題等）
+  vending_items_db      在線販售商店目前販售的道具
 
-  The tables below are optional alternatives to TXT databases located in 'db/*.txt'.
+  以下資料表可作為 'db/*.txt' 文字資料庫的替代選項。
 
-  item_db               item database (Pre-Renewal)
-  item_db_re            item database (Renewal)
-  item_db2              item database import (Pre-Renewal)
-  item_db2_re           item database import (Renewal)
-  item_cash_db          cash shop database
-  item_cash_db2         cash shop database (import)
-  mob_db                monster database (Pre-Renewal)
-  mob_db_re             monster database (Renewal)
-  mob_db2               monster database import (Pre-Renewal)
-  mob_db2_re            monster database import (Renewal)
-  mob_skill_db          monster skill database (Pre-Renewal)
-  mob_skill_db_re       monster skill database (Renewal)
-  mob_skill_db2         monster skill database import (Pre-Renewal)
-  mob_skill_db2_re      monster skill database import (Renewal)
+  item_db               道具資料庫（Pre-Renewal）
+  item_db_re            道具資料庫（Renewal）
+  item_db2              道具資料庫匯入資料（Pre-Renewal）
+  item_db2_re           道具資料庫匯入資料（Renewal）
+  item_cash_db          商城資料庫
+  item_cash_db2         商城資料庫 (import)
+  mob_db                怪物資料庫（Pre-Renewal）
+  mob_db_re             怪物資料庫（Renewal）
+  mob_db2               怪物資料庫匯入資料（Pre-Renewal）
+  mob_db2_re            怪物資料庫匯入資料（Renewal）
+  mob_skill_db          怪物技能資料庫（Pre-Renewal）
+  mob_skill_db_re       怪物技能資料庫（Renewal）
+  mob_skill_db2         怪物技能資料庫匯入資料（Pre-Renewal）
+  mob_skill_db2_re      怪物技能資料庫匯入資料（Renewal）
 
 ==================================
-| 5. Package and Module Purposes |
+| 5. 套件與模組用途 |
 ==================================
-The following list describes each module and its purpose.
+以下列出各模組及其用途。
 
   ============
   | 3rdparty |
   ============
-  The '3rdparty/' folder contains libraries used by the project but are not maintained by us.
+  '3rdparty/' 資料夾包含本專案使用、但並非由本團隊維護的函式庫。
 
   ==========
   | Common |
   ==========
-  The 'src/common' folder contains all the modules which are used by more then 1 serv.
+  'src/common' 資料夾包含兩個以上伺服器服務共用的所有模組。
 
-  Module         Description
+  模組           說明
   ------         -----------
-  cbasetypes     adapter to OS and arch specification (function name, bit representation)
-  cli            console Line Interface handling (get arguments from terminal at beginning and runtime) 
-  conf           facade of libconfig api
-  core           MAIN program entry (initialization of each serv starts here)
-  db             database module (create, parse, and destroy databases)
-  des            Data Encryption Standard algorithm modified for rAthena
-  ers            Entry Reusage System to help memory allocation
-  grfio          handles *.grf files (searches for files in them and decodes them)
-  malloc         handles runtime memory allocation (so that memory manager could check for leaks)
-  mapindex       handles the processing and reading of the mapcache.dat
-  md5calc        offers md5 encryption
-  mmo.hpp        common structures and defines across serv
-  msg_conf       handles msg in src from configuration
-  nullpo         checks and dumps info for debug mode
-  random         generation of random numbers
-  showmsg        display messages in console with a certain color
-  socket         handling of sockets (listening, close, open, etc.)
-  sql.cpp        MySQL database proxy
-  strlib.cpp     string handling
-  timer.cpp      timer-related functions
-  utils.cpp      misc functions
-  winapi.hpp     Windows redefine and include
+  cbasetypes     作業系統與架構規格的介接層（函式名稱、位元表示法）
+  cli            主控台命令列介面處理（啟動時及執行期間從終端機取得參數） 
+  conf           libconfig API 的介面封裝
+  core           主程式進入點（各伺服器服務從此處開始初始化）
+  db             資料庫模組（建立、解析及銷毀資料庫）
+  des            rAthena 修改版資料加密標準（DES）演算法
+  ers            協助記憶體配置的 Entry Reusage System
+  grfio          處理 *.grf 檔案（搜尋其中的檔案並進行解碼）
+  malloc         處理執行期間的記憶體配置（供記憶體管理器檢查記憶體洩漏）
+  mapindex       處理及讀取 mapcache.dat
+  md5calc        提供 MD5 加密功能
+  mmo.hpp        各伺服器服務共用的結構與定義
+  msg_conf       從設定檔載入 src 中使用的訊息
+  nullpo         檢查資料並在偵錯模式輸出資訊
+  random         亂數產生功能
+  showmsg        在主控台以指定顏色顯示訊息
+  socket         處理通訊端（監聽、關閉、開啟等）
+  sql.cpp        MySQL 資料庫代理層
+  strlib.cpp     字串處理
+  timer.cpp      計時器相關功能
+  utils.cpp      雜項工具函式
+  winapi.hpp     Windows API 重新定義與標頭檔引入
 
   ==============
   | Login-serv |
   ==============
 
-  Module         Description
+  模組           說明
   ------         -----------
-  account            persistence for account data
-  ipban              offers IP banishment
-  login              main module of login-serv
-  loginclif          client <=> login-serv connections interface (send and receive packets to/from client)
-  loginchrif         char-serv <=> login-serv connections interface (send and receive packets to char-serv)
-  logincsnlif        console <=> login-serv connections interface (send and receive packets to/from console (internal buffer))
-  loginlog           records all operations into log for login-serv
+  account            帳號資料持久化處理
+  ipban              提供 IP 封鎖功能
+  login              login-serv 的主要模組
+  loginclif          client <=> login-serv 連線介面（向客戶端傳送及接收封包）
+  loginchrif         char-serv <=> login-serv 連線介面（向 char-serv 傳送及接收封包）
+  logincsnlif        console <=> login-serv 連線介面（透過內部緩衝區與主控台傳送及接收資料）
+  loginlog           記錄 login-serv 的所有操作
 
   =============
   | Char-serv |
   =============
-  The char-serv is responsible for persistence (save/load data permanently) and
-  also serves as a controller that handles all associated map-servs. Further, it
-  is responsible for ensuring that there are no duplicate party names among the
-  map-servs (which could create conflicts if a party transfers map-servs).
+  char-serv 負責資料持久化（永久儲存／載入資料），
+  同時也是管理所有相關 map-serv 的控制器。此外，
+  它也負責確保各 map-serv 之間沒有重複的隊伍名稱，
+  避免隊伍轉移 map-serv 時產生衝突。
 
   Module             Description
   ------             -----------
-  char               currently holds all the char-serv (EA) process
-  -- char_clif       client <=> char-serv connections interface (send and receive packets to/from client)
-  -- char_csnlif     console <=> char-serv connections interface (send and receive packets to/from console (internal buffer))
-  -- char_mapif      map-serv <=> char-serv connections interface (send and receive packets to map-serv)
-  -- char_logif      login-serv <=> char-serv connections interface (send and receive packets to login-serv)
-  inter              main entry to inter-serv; delegates packet handling to submodules
-  -- int_auction     handles auction request and saving
-  -- int_elemental   handles elemental data (BL_ELE => Sorcerer mob)
-  -- int_guild       handles guild data (creation, destruction, add member, etc.)
-  -- int_homun       handles homunculus data (BL_HOM => Alchemist mob)
-  -- int_mail        handles mail data
-  -- int_mercenary   handles mercenary data (BL_MER => All class mob)
-  -- int_party       handles party data (creation, destruction, add member, etc.)
-  -- int_pet         handles pet data (BL_PET => All class mob)
-  -- int_quest       handles quest data
-  -- int_storage     handles storage data (save storage, load storage, etc.)
+  char               目前包含所有 char-serv（EA）程序
+  -- char_clif       client <=> char-serv 連線介面（向客戶端傳送及接收封包）
+  -- char_csnlif     console <=> char-serv 連線介面（透過內部緩衝區與主控台傳送及接收資料）
+  -- char_mapif      map-serv <=> char-serv 連線介面（向 map-serv 傳送及接收封包）
+  -- char_logif      login-serv <=> char-serv 連線介面（向 login-serv 傳送及接收封包）
+  inter              inter-serv 的主要進入點；將封包處理工作交由子模組負責
+  -- int_auction     處理拍賣請求與資料儲存
+  -- int_elemental   處理元素精靈資料（BL_ELE => 元素使者怪物）
+  -- int_guild       處理公會資料（建立、解散、加入成員等）
+  -- int_homun       處理生命體資料（BL_HOM => 煉金術師生命體）
+  -- int_mail        處理郵件資料
+  -- int_mercenary   處理傭兵資料（BL_MER => 各職業傭兵怪物）
+  -- int_party       處理隊伍資料（建立、解散、加入成員等）
+  -- int_pet         處理寵物資料（BL_PET => 各類寵物怪物）
+  -- int_quest       處理任務資料
+  -- int_storage     處理倉庫資料（儲存、載入等）
 
   ============
   | Map-serv |
   ============
 
-  Module         Description
+  模組           說明
   ------         -----------
-  atcommand      handles GM commands (ex. @who)
-  battle         handles damage calculation where target is enemy and battle configuration settings
-  battleground   functions for Battleground system (create, destroy, messaging, join, etc.)
-  buyingstore    functions for player Buying Stores (create, search, sell)
-  cashshop       functions to set up the server cashshop (from cashshop_db), and contains function to buy items from cashshop
-  channel        functions for the channel system (create, delete, join/auto-join, leave, broadcast, alter options)
-  chat           functions for the chatroom system (create, delete, trigger chatroom_event, change owner, etc.)
-  chrif          char-serv <=> map-serv connections interface (send and receive packets to char-serv)
-  clif           client <=> map-serv connections interface (send and receive packets to/from client)
-  date           functions for time
-  duel           functions for the duel system
-  elemental      functions for Sorcerer Elementals processing (create, delete, etc.)
-  guild          functions for the guild system
-  homunculus     functions for Alchemist Homunculi processing (create, delete, get stats, death, etc.)
-  instance       functions for instance system
-  intif          map-serv <=> inter-serv interface (meant to communicate with 'char/inter.cpp' or its submodules)
-  itemdb         functions for the item database
-  log            functions for server log system
-  mail           functions for mail system
-  map            map-serv main module, and a representation of a map object
-                   adds or removes other objects into map (blocklist) and provides iterators (ex. map_foreachpc)
-  mapreg         functions to save or read variables in mapreg_db (global variables for all map-serv)
-  mercenary      functions for Mercenary system (create, search, get stats, dead)
-  mob            functions for mob data, structures, and mob routines
-  npc            functions for NPC data (create, delete, calling NPCs)
-  npc_chat       functions for PCRE and NPC interaction
-  party          functions for the party system (create, join, delete, alter options, etc.)
-  path           functions for path finding (check_distance, search path unit will use)
-  pc             functions for player processing (loot/drop/delete items, player bonus handling, player dead, etc.)
-  pc_groups      functions for players groups system (manage player permissions and atcommand access)
-  pet            functions for the pet system (similar to mercenary, homunculus, player, etc.)
-  quest          functions for the quest log system (add, complete, remove, etc.) 
-  script         handles script language logic (used in NPC scripts), script commands, and mapflags
-  searchstore    functions for the Vendor Shop Search feature
-  skill          functions for skills (skill_casttime calculation, skill behaviours, skill_chk_cast, requirement checks, 'db/skill_*.txt' processing)
-  status         functions for statuses on a bl (add, remove, calculation of effects as a temporary bonus)
-                   status is a struct available by most units as common attributes (bl_type only attribute are dealt in bl specific files, like 'pc.cpp' or 'mob.cpp')
-  storage        functions for the storage system: Kafra, cart, guild, inventory (add, transfer, remove items between containers)
-                   also ensures container mutex (e.g. guild_storage) and preparation for save requests
-  trade          functions to perform a trade (request, accept, add items/Zeny, checks, complete trade)
-  unit           functions for controlling player/mob/NPC actions (walk, follow, skill use)
-  vending        functions for Merchant Vending (create, purchase)
+  atcommand      處理 GM 指令（例如 @who）
+  battle         處理目標為敵人時的傷害計算，以及戰鬥設定
+  battleground   戰場系統功能（建立、銷毀、訊息、加入等）
+  buyingstore    玩家收購商店功能（建立、搜尋、收購）
+  cashshop       設定伺服器商城（讀取 cashshop_db），並提供商城購買道具功能
+  channel        頻道系統功能（建立、刪除、加入／自動加入、離開、廣播及修改選項）
+  chat           聊天室系統功能（建立、刪除、觸發 chatroom_event、更換擁有者等）
+  chrif          char-serv <=> map-serv 連線介面（向 char-serv 傳送及接收封包）
+  clif           client <=> map-serv 連線介面（向客戶端傳送及接收封包）
+  date           時間處理功能
+  duel           決鬥系統功能
+  elemental      元素精靈處理功能（建立、刪除等）
+  guild          公會系統功能
+  homunculus     煉金術師生命體處理功能（建立、刪除、取得狀態、死亡等）
+  instance       副本系統功能
+  intif          map-serv <=> inter-serv 介面（用於與 'char/inter.cpp' 或其子模組通訊）
+  itemdb         道具資料庫功能
+  log            伺服器日誌系統功能
+  mail           郵件系統功能
+  map            map-serv 主要模組，同時代表一個地圖物件
+                   將其他物件加入地圖或從地圖移除（blocklist），並提供迭代器（例如 map_foreachpc）
+  mapreg         儲存或讀取 mapreg_db 變數的功能（所有 map-serv 共用的全域變數）
+  mercenary      傭兵系統功能（建立、搜尋、取得狀態、死亡）
+  mob            怪物資料、結構及怪物處理流程
+  npc            NPC 資料功能（建立、刪除、呼叫 NPC）
+  npc_chat       PCRE 與 NPC 互動功能
+  party          隊伍系統功能（建立、加入、刪除、修改選項等）
+  path           路徑搜尋功能（check_distance、搜尋單位將行走的路徑）
+  pc             玩家處理功能（拾取／丟棄／刪除道具、玩家加成處理、玩家死亡等）
+  pc_groups      玩家群組系統功能（管理玩家權限及 atcommand 使用權限）
+  pet            寵物系統功能（與傭兵、生命體、玩家等系統類似）
+  quest          任務紀錄系統功能（新增、完成、移除等） 
+  script         處理腳本語言邏輯（供 NPC 腳本使用）、腳本指令及 mapflags
+  searchstore    商店搜尋功能
+  skill          技能功能（skill_casttime 計算、技能行為、skill_chk_cast、需求檢查及 'db/skill_*.txt' 處理）
+  status         處理 bl 上的狀態（新增、移除，以及作為暫時加成的效果計算）
+                   status 是多數單位都可使用的共用屬性結構（bl_type 專屬屬性則由各單位檔案處理，例如 'pc.cpp' 或 'mob.cpp'）
+  storage        倉庫系統功能：卡普拉倉庫、手推車、公會倉庫及背包（在容器之間新增、轉移與移除道具）
+                   同時確保容器互斥鎖（例如 guild_storage），並準備資料儲存請求
+  trade          執行交易的功能（提出請求、接受、加入道具／Zeny、檢查及完成交易）
+  unit           控制玩家／怪物／NPC 行動的功能（移動、跟隨、使用技能）
+  vending        商人擺攤功能（建立、購買）
 
 ===================
-| 6. Nomenclature |
+| 6. 命名規範 |
 ===================
-The following are standard naming conventions used by rAthena.
+以下是 rAthena 使用的標準命名慣例。
 
-  Type        Prefix         Example
+  類型        前綴           範例
   ----        ------         -------
   function    module_        pc_addspiritball -> located in pc.cpp file
   structure   s_             s_quest_db
@@ -307,79 +307,61 @@ The following are standard naming conventions used by rAthena.
   skill       classmid_      AL_TELEPORT -> AL = Acolyte
   bonus       SP_            SP_ATK_RATE
 
-NOTES:
-  - If a status name conflicts with a skill name, another '_' is added (e.g. SC__WEAKNESS).
-  - All constants should be written in all caps.
-  - battle_config vs. #define macro:
-        battle_config can be changed during runtime (ex. @setbattleflag), but this requires
-        more processing and could render the server less stable than a macro would.
+注意事項：
+  - 若狀態名稱與技能名稱衝突，會再增加一個 '_'（例如 SC__WEAKNESS）。
+  - 所有常數均應使用全大寫。
+  - battle_config 與 #define 巨集的差異：
+        battle_config 可在執行期間修改（例如 @setbattleflag），但這需要
+        更多處理程序，且可能使伺服器穩定性低於使用巨集的情況。
 
 =====================
-| 7. Variable Notes |
+| 7. 變數說明 |
 =====================
-The following variables are commonly used in the source code.
+以下變數常見於原始碼中。
 
-  Variable   Full Name            Description
+  變數       完整名稱             說明
   --------   ---------            -----------
-  sd         session data         represents the session of a client into a serv (login, char, or map)
-  tsd        target sd            same as sd, but for a target
-  pl_sd                           usually in an iteration loop, the current sd of index
-  it_sd                           a variant of pl_sd (for iter_sd)
-  fd         file descriptor      a link to an I/O like a socket or file
-  md         mob data             represents monster information; also used to represent mercenary information
-  hd         homunculus data      represents homunculus information
-  nd         NPC data             represents NPC information
-  ed         elemental data       represents elemental information
-  pd         pet data             represents pet information
-  sc         status change        a structure containing all the possible status applied to a character
-  tsc        target sc            same as sc, but for a target
-  sce        status change entry  represents data of a specific inflicted status
-  bl         blocklist            common data of one object (a skill, pet, player, etc); also represents a 2-way chain-link
-  tbl        target bl            same as bl, but for a target
-  st         script stack         the stack of an NPC
-  aid        account id           a player account ID
-  gid        game id              the general unique ID of a Unit, which is the aid for players
-                                  (since a single character per account can be connected at one time)
-  cid        character id         a player character ID
-  rid        character id         a variant of cid
-  su         skill unit           a skill with a unit that remains on the ground
+  sd         session data         代表客戶端連線至伺服器服務（login、char 或 map）的工作階段資料
+  tsd        target sd            與 sd 相同，但代表目標對象
+  pl_sd                           通常用於迭代迴圈，代表目前索引位置的 sd
+  it_sd                           pl_sd 的變體（供 iter_sd 使用）
+  fd         file descriptor      I/O 資源的連結，例如通訊端或檔案
+  md         mob data             代表怪物資訊，也用於代表傭兵資訊
+  hd         homunculus data      代表生命體資訊
+  nd         NPC data             代表 NPC 資訊
+  ed         elemental data       代表元素精靈資訊
+  pd         pet data             代表寵物資訊
+  sc         status change        包含角色所有可能套用狀態的結構
+  tsc        target sc            與 sc 相同，但代表目標對象
+  sce        status change entry  代表特定已施加狀態的資料
+  bl         blocklist            單一物件（技能、寵物、玩家等）的共用資料；也代表雙向鏈結
+  tbl        target bl            與 bl 相同，但代表目標對象
+  st         script stack         NPC 的堆疊資料
+  aid        account id           玩家帳號 ID
+  gid        game id              單位的通用唯一 ID；對玩家而言即為 aid
+                                  （因為每個帳號同一時間只能有一個角色連線）
+  cid        character id         玩家角色 ID
+  rid        character id         cid 的變體
+  su         skill unit           具有持續留在地面之單位的技能
 
-===============
-| 8. Building |
-===============
-When adding a new src file or library (new.cpp and its header, new.hpp), you'll also
-need to update the following files to fully integrate it into the project so that
-users can compile it.
+=================================
+| 8. 編譯方式 |
+===================
+新增原始碼檔案或函式庫（例如 new.cpp 及其標頭檔 new.hpp）時，也必須更新 Visual Studio 專案檔，才能將新檔案納入建置。
 
-There are 3 ways to compile the project:
+本專案以 Visual Studio 作為支援的建置方式：
 
-> configure + makefile (requires POSIX environment + C compiler)
-  This flow is mainly used by Linux users, but can be done in any POSIX environment (ex. Windows + Cygwin).
-  - Configure.in: Template file to generate the configure script by autoconf.
-  - Makefile.in: Template makefile to generate the real makefile according to configure. Each subfolder needs its own makefile.
-  - Makefile: File filled with rules for gcc to compile folder.
-  The sequence is as follows:
-	1) configure.in => configure by autoconf ('autoconf configure.in > configure')
-	2) configure    => Makefile by Makefile.in
-	3) Makefile     => binary by 'make all' or alternative
+> Visual Studio（需要 Windows 與 Visual Studio）
+  - *.sln：Visual Studio 解決方案檔。
+  - *.vcxproj：Visual C++ 專案檔。
+  - 請使用解決方案檔開啟專案，選擇 x64 平台及 Debug 或 Release 組態後進行建置。
 
-> cmake (requires C compiler + cmake)
-  - CmakeList: Comparable to Makefile, but in a more cross-OS way.
-  The sequence is as follows:
-	1) Define which toolchain to use, acting like a configure ('cmake -G "Unix Makefiles"' or 'cmake -G "Visual Studio 10"')
-	2) Enter the build folder where the Makefiles are generated and launch 'make install' to produce binaries from them
-
-> sln (requires Visual Studio)
-  - *.sln: Solution project for Visual Studio (Windows).
-
-See https://github.com/rathena/rathena/wiki/compiling for more detailed compilation instructions.
-
+=
+| 9. Atcommands 與腳本指令 |
 ===================================
-| 9. Atcommands & Script Commands |
-===================================
-To implement an atcommand or script command, you must define a function and
-add its reference to the appropriate array. See the files in 'src/custom/'
-for examples.
+要實作 atcommand 或腳本指令，必須先定義函式，並
+將函式參照加入對應的陣列。範例請參閱 'src/custom/'
+中的檔案。
 
 Atcommands
 ----------
@@ -392,10 +374,10 @@ Atcommands
 	  - OR -
 	ACMD_DEF2("alias",name)  - OR -  ACMD_DEF2R("alias",name,restriction)
 
-  Restriction    Description
+  限制            說明
   -----------    -----------
-      1          restrict usage in console
-      2          restrict usage in script_command
+      1          限制在主控台中使用
+      2          限制在 script_command 中使用
 
 Script Commands
 ---------------
@@ -408,25 +390,25 @@ Script Commands
 	  - OR -
 	BUILDIN_DEF2(name,"alias","arguments")
 
-  Argument    Description
+  參數        說明
   --------    -----------
-     i        integer
-     s        string
-     v        variable
-     l        label
-     r        reference (of a variable)
-     ?        optional parameter (one)
-     *        optional parameter (unknown count)
-              null (no arguments)
+     i        整數
+     s        字串
+     v        變數
+     l        標籤
+     r        reference (of a 變數)
+     ?        選用參數（一個）
+     *        選用參數（數量不定）
+              null（沒有參數）
 
 Useful functions:
-  script_hasdata(st,i);       // Returns if the stack contains data at the target index
-  script_getdata(st,i);       // Returns the script_data at the target index (data is a glob type)
-  script_getnum(st,val);      // Returns the int at the target index
-  script_getstr(st,val);      // Returns the string at the target index
-  script_getref(st,val);      // Returns the reference of a variable at the target index (useful for arrays, ex. 'checkweight2')
-  script_getfuncname(st);     // Returns the current function name (useful for function variants, ex. 'sc_start')
-  script_pushint(st,val);     // Pushes an int into the stack
-  script_pushstr(st,val);     // Pushes a string into the stack
-  script_isstring(st,i);      // Returns if the data at at the target index is a string
-  script_isint(st,i);         // Returns if the data at at the target index is an int
+  script_hasdata(st,i);       // 傳回堆疊在指定索引位置是否包含資料
+  script_getdata(st,i);       // 傳回指定索引位置的 script_data（資料為 glob 類型）
+  script_getnum(st,val);      // 傳回指定索引位置的整數
+  script_getstr(st,val);      // Returns the 字串 at the target index
+  script_getref(st,val);      // Returns the reference of a 變數 at the target index (useful for arrays, ex. 'checkweight2')
+  script_getfuncname(st);     // 傳回目前函式名稱（適用於函式變體，例如 'sc_start'）
+  script_pushint(st,val);     // 將整數推入堆疊
+  script_pushstr(st,val);     // Pushes a 字串 into the stack
+  script_is字串(st,i);      // Returns if the data at at the target index is a 字串
+  script_isint(st,i);         // 傳回指定索引位置的資料是否為整數
