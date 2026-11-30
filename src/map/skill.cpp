@@ -1161,7 +1161,7 @@ struct s_skill_unit_layout *skill_get_unit_layout(uint16 skill_id, uint16 skill_
 	uint8 dir;
 
 	if (pos < -1 || pos >= MAX_SKILL_UNIT_LAYOUT) {
-		ShowError("skill_get_unit_layout：技能 %d（等級 %d）使用不支援的單位配置類型 %d。\n", pos, skill_id, skill_lv);
+		ShowError("skill_get_unit_layout：單位配置類型 %d 不受支援（技能 ID：%d，等級：%d）。\n", pos, skill_id, skill_lv);
 		pos = cap_value(pos, 0, MAX_SQUARE_LAYOUT); // cap to nearest square layout
 	}
 
@@ -4323,7 +4323,7 @@ static int32 skill_check_unit_range (struct block_list *bl, int32 x, int32 y, ui
 	int32 range = bl->type==BL_PC?skill_get_unit_range(skill_id, skill_lv):0;
 	int32 layout_type = skill_get_unit_layout_type(skill_id,skill_lv);
 	if (layout_type==-1 || layout_type>MAX_SQUARE_LAYOUT) {
-		ShowError("skill_check_unit_range：技能 %d 使用不支援的配置類型 %d。\n",layout_type,skill_id);
+		ShowError("skill_check_unit_range：配置類型 %d 不受支援（技能 ID：%d）。\n",layout_type,skill_id);
 		return 0;
 	}
 
@@ -4402,7 +4402,7 @@ static int32 skill_check_unit_range2 (struct block_list *bl, int32 x, int32 y, u
 					int32 layout_type = skill_get_unit_layout_type(skill_id,skill_lv);
 
 					if (layout_type == -1 || layout_type > MAX_SQUARE_LAYOUT) {
-						ShowError("skill_check_unit_range2：技能 %d 使用不支援的配置類型 %d。\n",layout_type,skill_id);
+						ShowError("skill_check_unit_range2：配置類型 %d 不受支援（技能 ID：%d）。\n",layout_type,skill_id);
 						return 0;
 					}
 					range = skill_get_unit_range(skill_id,skill_lv) + layout_type;
@@ -20587,7 +20587,7 @@ void skill_weaponrefine( map_session_data& sd, int32 idx ){
 			}
 
 			if( cost->nameid != material[ditem->weapon_level - 1] ){
-				ShowDebug( "skill_weaponrefine：武器等級 %d 的程式內精煉需求 %d 與精煉資料庫中的 %d 不一致。\n", material[ditem->weapon_level - 1], ditem->weapon_level, cost->nameid );
+				ShowDebug( "skill_weaponrefine：程式內精煉需求 %d（武器等級 %d）與精煉資料庫中的 %d 不一致。\n", material[ditem->weapon_level - 1], ditem->weapon_level, cost->nameid );
 				clif_skill_fail( sd, sd.menuskill_id );
 				return;
 			}
@@ -26168,7 +26168,7 @@ static bool skill_parse_row_skilldamage( char* split[], size_t columns, size_t c
 		value = strtol(split[1], &result, 10);
 
 		if (*result) {
-			ShowError("skill_parse_row_skilldamage：技能 %d 指定的施法者類型 %s 無效，已略過。\n", result, id);
+			ShowError("skill_parse_row_skilldamage：指定的施法者類型 %s 對技能 %d 無效，已略過。\n", result, id);
 			return false;
 		}
 
@@ -26185,7 +26185,7 @@ static bool skill_parse_row_skilldamage( char* split[], size_t columns, size_t c
 	value = strtol(split[2], &result, 10);
 
 	if (*result) {
-		ShowError("skill_parse_row_skilldamage：技能 %d 指定的地圖 %s 無效，已略過。\n", result, id);
+		ShowError("skill_parse_row_skilldamage：指定的地圖 %s 對技能 %d 無效，已略過。\n", result, id);
 		return false;
 	}
 
@@ -26195,7 +26195,7 @@ static bool skill_parse_row_skilldamage( char* split[], size_t columns, size_t c
 		value = strtol(split[offset], &result, 10);
 
 		if (*result && *result != ' ') {
-			ShowError("skill_parse_row_skilldamage：技能 %d 指定的傷害值 %s 無效，已改用 0。\n", result, id);
+			ShowError("skill_parse_row_skilldamage：指定的傷害值 %s 對技能 %d 無效，已改用 0。\n", result, id);
 			value = 0;
 		}
 		skill->damage.rate[i] = cap_value(value, -100, 100000);
