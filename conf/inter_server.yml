@@ -38,7 +38,7 @@ Header:
 
 Body:
   - ID: 0
-    Name: "Storage"
+    Name: "倉庫"
     Table: storage
 
 Footer:
