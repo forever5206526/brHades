@@ -35,94 +35,86 @@
 
 
 
-Sintaxe
+語法
 ------
 
-Ao longo deste documento, sempre que um comando desejar um argumento, ele será fornecido em
-<colchetes angulares>. Isso não significa que você deve digitar os colchetes angulares. Se um
-argumento de um comando é opcional, é dado entre {colchetes}. Você tem
-sem dúvida já vi essa convenção em algum lugar. Se um comando pode opcionalmente assumir
-um número não especificado de argumentos, você verá uma lista como esta:
+本文件中，凡是指令需要參數時，參數會以 <尖括號> 表示。
+這不代表實際輸入時需要輸入尖括號。
+選用參數會以 {大括號} 標示。
+若指令可選擇接受數量不固定的參數，會以下列形式表示：
 
-comando <argumento>{,<argumento>...<argumento>}
+指令 <參數>{,<參數>...<參數>}
 
-Isso ainda significa que eles precisarão ser separados por vírgulas.
+這表示各參數仍須以逗號分隔。
 
-Quando um comando deseja uma string, ela será fornecida entre "aspas", se for um número,
-será dado sem eles. Normalmente, você pode colocar uma expressão, como um monte
-de funções ou operadores que retornam um valor, em (colchetes) em vez da maioria
-números. Os colchetes nem sempre serão necessários, mas geralmente são uma boa opção
-ideia.
+指令需要字串時，字串會以雙引號括住；若需要數值，則不加引號。
+通常可以使用括號包住運算式，例如由多個函式或運算子組成、
+且會回傳數值的運算式，以取代大多數直接填入數字的位置。
+括號不一定每次都必要，但通常建議使用。
 
-Onde quer que você se refira a um nome de mapa, será sempre 'nome do mapa' (o sufixo .gat está obsoleto).
+凡是需要指定地圖名稱的地方，一律使用「地圖名稱」；
+舊式 .gat 副檔名已淘汰。
 
 
-Estrutura de carregamento do script
-------------------------
+腳本載入結構
+------------
 
-Os scripts são carregados pelo servidor de mapas conforme referenciado em 'conf/map_athena.conf'
-arquivo de configuração, mas na configuração padrão, ele não carrega nenhum script
-arquivos em si. Em vez disso, ele carrega o arquivo 'npc/(pre-)re/scripts_main.conf' que por si só
-contém referências a outros arquivos. Os scripts reais são carregados do txt
-arquivos, que estão vinculados assim:
+地圖伺服器會依照 'conf/map_athena.conf' 設定檔中的參照載入腳本。
+不過，在預設設定中，該檔案本身不會直接載入所有腳本檔案，
+而是載入 'npc/(pre-)re/scripts_main.conf'，由該檔案再參照其他檔案。
+實際腳本會從文字檔載入，並透過下列方式指定：
 
-npc: <caminho para um nome de arquivo>
+npc: <檔案路徑>
 
-Qualquer linha como esta, invocada, em última análise, por 'map_athena.conf' irá carregar o
-script contido neste arquivo, que tornará o script disponível. Nenhum arquivo
-será carregado duas vezes para evitar possíveis erros.
+凡是最終由 'map_athena.conf' 載入的上述設定行，都會載入指定檔案中的腳本，
+使該腳本可以供伺服器使用。為避免可能發生的錯誤，同一檔案不會重複載入。
 
-Outra opção de arquivo de configuração relevante é:
+另一個相關的設定項目為：
 
-delnpc: <caminho para um nome de arquivo>
+delnpc: <檔案路徑>
 
-Isso descarregará um nome de arquivo de script especificado da memória, que, embora
-aparentemente inútil, às vezes pode ser necessário.
+此設定會將指定腳本檔案從記憶體中卸載。雖然看似不常使用，
+但在某些情況下仍可能需要這項功能。
 
-Sempre que '//' for encontrado em uma linha durante a leitura, tudo além disso em
-essa linha é considerada um comentário e é ignorada. Isso funciona onde quer que você
-coloque-o.
+讀取腳本時，只要在某一行遇到 '//'，該符號後面的所有內容都會被視為註解並忽略。
+此規則適用於該行中的任何位置。
 
-// Esta linha será ignorada ao processar o script.
+// 解析腳本時，這一行會被忽略。
 
-Comentários em bloco também podem ser usados, onde você pode colocar /* e */ entre qualquer texto que você
-desejo que brHades ignore.
+也可以使用區塊註解，在需要忽略的文字前後放置 /* 與 */。
 
-Exemplo:
-/* Este texto,
-* não importa qual nova linha você comece
-* é ignorado, até o seguinte
-* símbolo é encontrado: */
+範例：
+/* 這段文字，
+* 無論換行幾次，
+* 都會持續被忽略，
+* 直到遇到下列結束符號： */
 
-Os asteriscos (*) antes de cada linha são uma preferência pessoal e não são obrigatórios.
+每行前方的星號（*）只是個人排版習慣，並非必要語法。
 
-Ao carregar todos os arquivos, o servidor executará todos os comandos de nível superior
-neles. Nenhuma variável existe ainda neste ponto, nenhum comando pode ser chamado além
-do que aqueles fornecidos nesta seção. Esses comandos configuram a estrutura básica - criar
-Objetos NPC, objetos de monstros de geração, sinalizadores de mapa de configuração, etc. Nenhum código é realmente
-executado neste ponto. Os comandos de nível superior são bastante confusos, pois
-eles não são estruturados como você esperaria (primeiro o nome do comando), mas sim,
-normalmente começam com um nome de mapa.
+所有檔案載入後，伺服器會執行其中所有頂層指令。
+此時尚未建立任何變數，除了本節列出的指令外，也不能呼叫其他指令。
+這些指令用來建立基本結構，例如 NPC 物件、怪物固定重生物件及地圖標記等。
+此階段不會真正執行一般腳本程式碼。
+頂層指令的格式與一般預期不同：通常不是先寫指令名稱，
+而是以地圖名稱作為開頭。
 
-O que é mais confuso sobre os comandos de nível superior é que a maioria deles usa um
-símbolo de tabulação para dividir seus argumentos.
+頂層指令另一個較容易混淆的地方，是大多數指令使用定位字元（Tab）分隔參數。
 
-Para evitar problemas e confusões, os símbolos de tabulação são escritos como '%TAB%'
-ao longo deste documento, embora isso torne o texto um pouco menos legível.
-Usar um símbolo invisível para denotar argumentos é uma das coisas ruins sobre
-esta linguagem.
+為避免問題與混淆，本文件會以 '%TAB%' 表示定位字元，
+雖然這樣會稍微降低文字的可讀性。
+使用不可見字元來分隔參數，是這種腳本語言較不理想的設計之一。
 
-Aqui está uma lista de comandos de nível superior válidos:
+以下列出有效的頂層指令：
 
-** Defina uma bandeira de mapa:
+** 設定地圖標記：
 
-<nome do mapa>%TAB%mapflag%TAB%<flag>
+<地圖名稱>%TAB%mapflag%TAB%<標記>
 
-Isso irá, ao carregar, set um sinalizador de mapa especificado em um mapa que você gosta. Estes são
-normalmente em arquivos dentro de 'npc/mapflag' e são carregados primeiro, então quando o
-o servidor está ativo, todos os mapas têm as bandeiras que deveriam ter. As bandeiras do mapa determinam
-o comportamento do mapa em várias situações. Para mais detalhes, veja 'setmapflag'
-e 'doc/mapflags.txt'.
+載入時，這項設定會在指定地圖上設定指定的地圖標記。
+這類設定通常位於 'npc/mapflag' 目錄中的檔案，且會優先載入。
+因此，伺服器啟動後，各地圖便會具有預期的標記。
+地圖標記會決定地圖在各種情況下的行為。
+詳細資訊請參閱 'setmapflag' 及 'doc/mapflags.txt'。
 
 ** Crie um spawn de monstro permanente:
 
