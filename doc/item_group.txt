@@ -1,229 +1,55 @@
-
-//===== Documentação do rAthena ================================
-//= Banco de Dados de Itens
-//===== Por: ==================================================
-//= Equipe de Desenvolvimento do rAthena
-//===== Última Atualização: ===================================
+//===== rAthena 文件說明 =====================================
+//= 道具群組資料庫
+//===== 作者：=================================================
+//= rAthena 開發團隊
+//===== 最後更新：=============================================
 //= 20210624
-//===== Descrição: ============================================
-//= Explicação do arquivo item_group.yml e sua estrutura.
-//==============================================================
+//===== 說明：=================================================
+//= 說明 item_group.yml 檔案及其結構。
+//=============================================================
 
-Os itens dentro de um grupo de itens podem ser obtidos através dos comandos de script 'groupranditem',
-'getrandgroupitem' e 'getgroupitem'.
-A tabela abaixo explica quais campos são acessados em cada um desses comandos.
-
-+===============+=================+====================+================+
-| Campo         | 'groupranditem' | 'getrandgroupitem' | 'getgroupitem' |
-+===============+=================+====================+================+
-| GroupID       |       SIM       |        SIM         |      SIM       |
-+===============+=================+====================+================+
-| Item          |       SIM       |        SIM         |      SIM       |
-+===============+=================+====================+================+
-| Rate          |       SIM       |        SIM         |      SIM       |
-+===============+=================+====================+================+
-| Amount        |       não       |     OPCIONAL       |      SIM       |
-+===============+=================+====================+================+
-| SubGroup      |     OPCIONAL    |     OPCIONAL       |      SIM       |
-+===============+=================+====================+================+
-| Announced     |       não       |        não         |      SIM       |
-+===============+=================+====================+================+
-| Duration      |       não       |        não         |      SIM       |
-+===============+=================+====================+================+
-| UniqueId      |       não       |        não         |      SIM       |
-+===============+=================+====================+================+
-| Bound         |       não       |        não         |      SIM       |
-+===============+=================+====================+================+
-| Named         |       não       |        não         |      SIM       |
-+===============+=================+====================+================+
-
----------------------------------------
-
-GroupID: Consulte a seção "Item Group ID" em 'src/map/itemdb.hpp' e a seção "item groups" em 'src/map/script_constants.hpp'.
-         Suporta as constantes IG_*. 'IG_' é anexado ao nome ao ler o arquivo.
-
----------------------------------------
-
-Item: Item disponível que será obtido deste grupo de itens.
-        Requer o AegisName do item.
-
----------------------------------------
-
-Rate: Probabilidade de obter o item. Não é um valor percentual!
-
-Exemplos:
-  - Group: MeuGrupoDeItens
-    Contém:
-      - SubGroup: 1
-        Lista:
-          - Item: Faca
-            Rate: 5
-          - Item: Adaga
-            Rate: 1
-
-	- Faca tem chance de 5/6 (83,3%) de ser obtida
-	- Adaga tem chance de 1/6 (16,7%) de ser obtida
-
----------------------------------------
-
-Amount: Quantidade do item que será obtida.
-
----------------------------------------
-
-SubGroup: Definir isso como '0' torna o item sempre obtido ("item obrigatório").
-		   O valor de SubGroup irá alocar onde o item será armazenado no grupo aleatório.
-
-	Grupo de Itens:
-      - Group: MeuGrupoDeItens
-        Contém:
-          - SubGroup: 0
-            Lista:
-              - Item: Faca       # item(s) "obrigatórios"
-              - Item: Adaga      # item(s) "obrigatórios"
-          - SubGroup: 1
-            Lista:
-              - Item: Estilete   # aleatório no SubGroup 1
-                Rate: 5
-              - Item: Estilete_  # aleatório no SubGroup 1
-                Rate: 2
-          - SubGroup: 2
-            Lista:
-              - Item: Estilete   # aleatório no SubGroup 2
-                Rate: 5
-              - Item: Adaga_     # aleatório no SubGroup 2
-                Rate: 4
-
-	Usos:
-	getgroupitem(<group_id>)
-	------------
-	-> 'getgroupitem(IG_MeuGrupoDeItens);'
-		- Jogador sempre recebe 1x Faca e 1x Adaga
-		- Jogador tem chance de receber 1x Estilete com chance de 5/7 do SubGroup 1
-		- Jogador tem chance de receber 1x Estilete_ com chance de 2/7 do SubGroup 1
-		- Jogador tem chance de receber 1x Estilete com chance de 5/9 do SubGroup 2
-		- Jogador tem chance de receber 1x Adaga_ com chance de 4/9 do SubGroup 2
-
-	getrandgroupitem(<group_id>{,<quantity>{,<sub_group>}})
-	------------
-	-> 'getrandgroupitem(IG_MeuGrupoDeItens);'
-		- SubGroup aleatório: 1, Quantidade: [Baseado na lista]
-		- Equivale a: getrandgroupitem(IG_MeuGrupoDeItens,0) e getrandgroupitem(IG_MeuGrupoDeItens,0,1)
-		- Jogador tem chance de receber 1x Estilete com chance de 5/7 do SubGroup 1
-		- Jogador tem chance de receber 1x Estilete_ com chance de 2/7 do SubGroup 1
-		- 'obrigatórios' e 'SubGroup 2' são ignorados
-
-	-> 'getrandgroupitem(IG_MeuGrupoDeItens,1);'
-		- SubGroup aleatório: 1, Quantidade: 2, ignorar 'amount' na lista
-		- Equivale a: getrandgroupitem(IG_MeuGrupoDeItens,1,1)
-		- Jogador tem chance de receber 2x Estilete com chance de 5/7 do SubGroup 1
-		- Jogador tem chance de receber 2x Estilete_ com chance de 2/7 do SubGroup 1
-		- 'obrigatórios' e 'SubGroup 2' são ignorados
-
-	-> 'getrandgroupitem(IG_MeuGrupoDeItens,3, 0);'
-		- SubGroup aleatório: 'obrigatório', Quantidade: 2, ignorar 'amount' na lista
-		- Jogador tem chance de receber 3x Faca com chance de 1/2 do SubGroup 'obrigatório'
-		- Jogador tem chance de receber 3x Adaga com chance de 1/2 do SubGroup 'obrigatório'
-		- 'SubGroup 1' e 'SubGroup 2' são ignorados
-
-	groupranditem(<group id>{,<sub_group>})
-	------------
-	Este comando retorna apenas um ID de item do SubGroup aleatório. Combine com 'getitem'
-	para obter os itens.
-	-> 'groupranditem(IG_MeuGrupoDeItens);'
-		- SubGroup aleatório: 1
-		- Retorna o ID do item Estilete com chance de 5/7 do SubGroup 1
-		- Retorna o ID do item Estilete_ com chance de 2/7 do SubGroup 1
-		- 'obrigatórios' e 'SubGroup 2' são ignorados
-	-> 'groupranditem(IG_MeuGrupoDeItens,0);'
-		- SubGroup aleatório: 0
-		- Retorna o ID do item Faca com chance de 5/7 do SubGroup 'obrigatório'
-		- Retorna o ID do item Adaga com chance de 2/7 do SubGroup 'obrigatório'
-		- 'SubGroup 1' e 'SubGroup 2' são ignorados
-
----------------------------------------
-
-Anunciado: Se o jogador obtiver este item, será transmitido para o servidor.
-           "[Jogador] ganhou [Item] de 'Caixa'"
-
----------------------------------------
-
-Duração: Torna o item um item alugado, que expirará após a quantidade fornecida
-          de minutos. Não destinado a ser usado com itens empilháveis.
-
----------------------------------------
-
-UniqueId: Torna o(s) item(s) únicos. O item será empilhado SOMENTE em cada grupo
-      quando obtido. Não pode ser empilhado com o mesmo item, mesmo se for um item empilhável.
-	  Por exemplo, há uma Caixa (chamada de Caixa_de_Maçã) que contém 3x Maçãs com
-	  UniqueId = 1. Quando as Maçãs aparecerem, elas serão empilhadas a cada 3, mesmo se outras 3x Maçãs
-	  aparecerem pela mesma caixa. Então, elas serão preenchidas no inventário da seguinte forma:
-	        3x Maçãs | 3x Maçãs | etc... | nx Maçãs (normal)
-
----------------------------------------
-
-Bound: Vincula o item obtido.
-       Consulte 'getitembound' em 'doc/script_commands.txt' para obter os tipos de vinculação válidos.
-
----------------------------------------
-
-Named: Grava o nome do obtentor no item.
-
----------------------------------------
-
-
-//===== rAthena Documentation ================================
-//= Item Database
-//===== By: ==================================================
-//= rAthena Dev Team
-//===== Last Updated: ========================================
-//= 20210624
-//===== Description: =========================================
-//= Explanation of the item_group.yml file and structure.
-//============================================================
-
-Items within an item group can be retrieved through the 'groupranditem',
-'getrandgroupitem', and 'getgroupitem' script commands.
-The table below explains which fields are accessed in each.
+道具群組中的道具可透過腳本指令 'groupranditem'、'getrandgroupitem' 與 'getgroupitem' 取得。
+下表說明各指令會讀取哪些欄位。
 
 +===============+=================+====================+================+
-| Field         | 'groupranditem' | 'getrandgroupitem' | 'getgroupitem' |
+| 欄位          | 'groupranditem' | 'getrandgroupitem' | 'getgroupitem' |
 +===============+=================+====================+================+
-| GroupID       |       YES       |        YES         |      YES       |
+| GroupID       |       是        |        是          |      是        |
 +===============+=================+====================+================+
-| Item          |       YES       |        YES         |      YES       |
+| Item          |       是        |        是          |      是        |
 +===============+=================+====================+================+
-| Rate          |       YES       |        YES         |      YES       |
+| Rate          |       是        |        是          |      是        |
 +===============+=================+====================+================+
-| Amount        |       no        |     OPTIONAL       |      YES       |
+| Amount        |       否        |       選填         |      是        |
 +===============+=================+====================+================+
-| SubGroup      |    OPTIONAL     |     OPTIONAL       |      YES       |
+| SubGroup      |      選填       |       選填         |      是        |
 +===============+=================+====================+================+
-| Announced     |       no        |        no          |      YES       |
+| Announced     |       否        |        否          |      是        |
 +===============+=================+====================+================+
-| Duration      |       no        |        no          |      YES       |
+| Duration      |       否        |        否          |      是        |
 +===============+=================+====================+================+
-| UniqueId      |       no        |        no          |      YES       |
+| UniqueId      |       否        |        否          |      是        |
 +===============+=================+====================+================+
-| Bound         |       no        |        no          |      YES       |
+| Bound         |       否        |        否          |      是        |
 +===============+=================+====================+================+
-| Named         |       no        |        no          |      YES       |
+| Named         |       否        |        否          |      是        |
 +===============+=================+====================+================+
 
 ---------------------------------------
 
-GroupID: See the "Item Group ID" section in 'src/map/itemdb.hpp' and the "item groups" section in 'src/map/script_constants.hpp'.
-         Supports IG_* constants. 'IG_' is appended to the name when the file is read.
+GroupID：請參閱 'src/map/itemdb.hpp' 中的「Item Group ID」章節，以及 'src/map/script_constants.hpp' 中的「item groups」章節。
+	支援 IG_* 常數。讀取檔案時，系統會在名稱前自動加上 'IG_'。
 
 ---------------------------------------
 
-Item: Available item that will be obtained from this item group.
-        Requires the AegisName of the item.
+Item：此道具群組中可取得的道具。
+	必須使用該道具的 AegisName。
 
 ---------------------------------------
 
-Rate: Probability to get the item. Not a percentage value!
+Rate：取得道具的機率權重，不是百分比數值！
 
-Examples:
+範例：
   - Group: MyItemGroup
     Contain:
       - SubGroup: 1
@@ -233,186 +59,192 @@ Examples:
           - Item: Dagger
             Rate: 1
 
-	- Knife has chance 5/6 (83.3%) to be obtained
-	- Dagger has chance 1/6 (16.7%) to be obtained
+	- Knife 的取得機率為 5/6（83.3%）。
+	- Dagger 的取得機率為 1/6（16.7%）。
 
 ---------------------------------------
 
-Amount: Amount of item that will be obtained.
+Amount：取得道具的數量。
 
 ---------------------------------------
 
-SubGroup: Unique number to create a list of item.
- 
+SubGroup：用來建立道具清單的唯一編號。
+
 ---------------------------------------
 
-Algorithm: Type of algorithm associated with SubGroup.
+Algorithm：指定 SubGroup 使用的抽選演算法。
 
-Random            - A random item is picked from the sub group using rate as chance for an item being picked.
-                    The chance remains the same every time.
-All               - All items in this sub group shall be picked.
-                    If you use a command that is supposed to return only one item with such a sub group, then a random item is returned instead, with each
-                    item having the same chance to be picked.
-                    When using this algorithm, the rate must remain unspecified (0).
-SharedPool        - Rate is the amount of items of this item ID in the sub group. A random item is picked from all the items in the group and then removed
-                    from the sub group. That means each time an item is returned from the sub group, it will have a lower chance to be returned again and if
-                    no more items of this item ID remain in the sub group, it cannot be returned at all anymore. This also means that if the server requests
-                    an item from this sub group as often as there are total items in this sub group, it will get exactly the amounts specified under "rate".
-                    Only when the group is completely empty or the server restarts, the group refills.
+Random
+	從 SubGroup 中依照 Rate 權重隨機抽取一項道具。
+	每次抽選時，各道具的機率都維持不變。
 
-Default: SharedPool
+All
+	取得此 SubGroup 中的所有道具。
+	若使用只應回傳單一道具的指令搭配此演算法，則會改為隨機回傳其中一項道具，且每項道具的機率相同。
+	使用此演算法時，Rate 必須省略或設為 0。
 
-Example:
+SharedPool
+	Rate 代表此 SubGroup 中該道具 ID 的可取得數量。
+	系統會從群組中的所有道具隨機抽取一項，並在抽取後將其從 SubGroup 中移除。
+	因此，每次抽出道具後，該道具再次被抽中的機率都會降低；若該道具已無剩餘數量，就不會再被抽出。
+	若伺服器抽取此 SubGroup 的次數等於群組中的道具總數，最後取得的數量就會恰好等於各道具設定的 Rate。
+	只有在群組完全抽空或伺服器重新啟動時，群組才會重新補滿。
 
-	Item Group:
-      - Group: MyItemGroup
-        Contain:
-          - SubGroup: 0
-            Algorithm: All
-            List:
-              - Item: Knife       # "must" item(s)
-              - Item: Dagger      # "must" item(s)
-          - SubGroup: 1
-            Algorithm: Random
-            List:
-              - Item: Stiletto    # random at SubGroup 1
-                Rate: 5
-              - Item: Stiletto_   # random at SubGroup 1
-                Rate: 2
-          - SubGroup: 2
-            Algorithm: Random
-            List:
-              - Item: Stiletto    # random at SubGroup 2
-                Rate: 5
-              - Item: Dagger_     # random at SubGroup 2
-                Rate: 4
+預設值：SharedPool
 
-	Usages:
-	getgroupitem(<group_id>)
-	------------
-	-> 'getgroupitem(IG_MyItemGroup);'
-		- Player always gets 1x Knife and 1x Dagger
-		- Player has chance to get 1x Stiletto by chance 5/7 from SubGroup 1
-		- Player has chance to get 1x Stiletto_ by chance 2/7 from SubGroup 1
-		- Player has chance to get 1x Stiletto by chance 5/9 from SubGroup 2
-		- Player has chance to get 1x Dagger_ by chance 4/9 from SubGroup 2
+範例：
 
-	getrandgroupitem(<group_id>{,<quantity>{,<sub_group>}})
-	------------
-	-> 'getrandgroupitem(IG_MyItemGroup);'
-		- Random SubGroup: 1, Amount: [Based on list]
-		- Equals to: getrandgroupitem(IG_MyItemGroup,0) and getrandgroupitem(IG_MyItemGroup,0,1)
-		- Player has chance to get 1x Stiletto by chance 5/7 from SubGroup 1
-		- Player has chance to get 1x Stiletto_ by chance 2/7 from SubGroup 1
-		- 'must' and 'SubGroup 2' are ignored
+道具群組：
+  - Group: MyItemGroup
+    Contain:
+      - SubGroup: 0
+        Algorithm: All
+        List:
+          - Item: Knife       # 必定取得的道具
+          - Item: Dagger      # 必定取得的道具
+      - SubGroup: 1
+        Algorithm: Random
+        List:
+          - Item: Stiletto    # SubGroup 1 隨機抽取
+            Rate: 5
+          - Item: Stiletto_   # SubGroup 1 隨機抽取
+            Rate: 2
+      - SubGroup: 2
+        Algorithm: Random
+        List:
+          - Item: Stiletto    # SubGroup 2 隨機抽取
+            Rate: 5
+          - Item: Dagger_     # SubGroup 2 隨機抽取
+            Rate: 4
 
-	-> 'getrandgroupitem(IG_MyItemGroup,1);'
-		- Random SubGroup: 1, Amount: 2, ignore 'amount' on the list
-		- Equals to: getrandgroupitem(IG_MyItemGroup,1,1)
-		- Player has chance to get 2x Stiletto by chance 5/7 from SubGroup 1
-		- Player has chance to get 2x Stiletto_ by chance 2/7 from SubGroup 1
-		- 'must' and 'SubGroup 2' are ignored
+使用方式：
 
-	-> 'getrandgroupitem(IG_MyItemGroup,3, 0);'
-		- Random SubGroup: 'must', Amount: 2, ignore 'amount' on the list
-		- Player has chance to get 3x Knife by chance 1/2 from 'must' SubGroup
-		- Player has chance to get 3x Dagger by chance 1/2 from 'must' SubGroup
-		- 'SubGroup 1' and 'SubGroup 2' are ignored
+getgroupitem(<group_id>)
+------------
+-> 'getgroupitem(IG_MyItemGroup);'
+	- 玩家一定會取得 1 個 Knife 與 1 個 Dagger。
+	- 玩家有 5/7 機率從 SubGroup 1 取得 1 個 Stiletto。
+	- 玩家有 2/7 機率從 SubGroup 1 取得 1 個 Stiletto_。
+	- 玩家有 5/9 機率從 SubGroup 2 取得 1 個 Stiletto。
+	- 玩家有 4/9 機率從 SubGroup 2 取得 1 個 Dagger_。
 
-	groupranditem(<group id>{,<sub_group>})
-	------------
-	This command only returns an Item ID from random SubGroup. Combine with 'getitem'
-	to retrieve the items.
-	-> 'groupranditem(IG_MyItemGroup);'
-		- Random SubGroup: 1
-		- Returns Item ID of Stiletto by chance 5/7 from SubGroup 1
-		- Returns Item ID of Stiletto_ by chance 2/7 from SubGroup 1
-		- 'must' and 'SubGroup 2' are ignored
-	-> 'groupranditem(IG_MyItemGroup,0);'
-		- Random SubGroup: 0
-		- Returns Item ID of Knife by chance 5/7 from 'must' SubGroup
-		- Returns Item ID of Dagger by chance 2/7 from 'must' SubGroup
-		- 'SubGroup 1' and 'SubGroup 2' are ignored
+getrandgroupitem(<group_id>{,<quantity>{,<sub_group>}})
+------------
+-> 'getrandgroupitem(IG_MyItemGroup);'
+	- 隨機 SubGroup：1；數量：[依清單設定]
+	- 等同於：getrandgroupitem(IG_MyItemGroup,0) 與 getrandgroupitem(IG_MyItemGroup,0,1)。
+	- 玩家有 5/7 機率從 SubGroup 1 取得 1 個 Stiletto。
+	- 玩家有 2/7 機率從 SubGroup 1 取得 1 個 Stiletto_。
+	- 忽略「必定取得」項目與 SubGroup 2。
 
-Example #2:
+-> 'getrandgroupitem(IG_MyItemGroup,1);'
+	- 隨機 SubGroup：1；數量：2；忽略清單中的 Amount 設定。
+	- 等同於：getrandgroupitem(IG_MyItemGroup,1,1)。
+	- 玩家有 5/7 機率從 SubGroup 1 取得 2 個 Stiletto。
+	- 玩家有 2/7 機率從 SubGroup 1 取得 2 個 Stiletto_。
+	- 忽略「必定取得」項目與 SubGroup 2。
 
-	Item Group:
-	  - Group: MyItemGroup2
-	    SubGroups:
-	      - SubGroup: 1
-	        Algorithm: SharedPool
-	        List:
-	          - Index: 0
-	            Item: Milk
-	            Rate: 10
-	            Amount: 3
-	          - Index: 1
-	            Item: Well_Baked_Cookie
-	            Rate: 5
-	            Amount: 2
-	          - Index: 2
-	            Item: Gift_Box
-	            Rate: 1
+-> 'getrandgroupitem(IG_MyItemGroup,3, 0);'
+	- 隨機 SubGroup：0（必定取得）；數量：2；忽略清單中的 Amount 設定。
+	- 玩家有 1/2 機率從「必定取得」SubGroup 取得 3 個 Knife。
+	- 玩家有 1/2 機率從「必定取得」SubGroup 取得 3 個 Dagger。
+	- 忽略 SubGroup 1 與 SubGroup 2。
 
-(Note: Specifying the "SharedPool" algorithm is optional, as it defaults to SharedPool if not specified.)
+groupranditem(<group id>{,<sub_group>})
+------------
+此指令只會從隨機 SubGroup 回傳一個道具 ID。請搭配 'getitem' 取得該道具。
 
-You can interpret this as within MyItemGroup2 there are 10 packs of 3x Milk, 5 packs of 2x Well_Baked_Cookie and 1 Gift_Box; 16 packs in total.
+-> 'groupranditem(IG_MyItemGroup);'
+	- 隨機 SubGroup：1。
+	- 有 5/7 機率回傳 SubGroup 1 中 Stiletto 的道具 ID。
+	- 有 2/7 機率回傳 SubGroup 1 中 Stiletto_ 的道具 ID。
+	- 忽略「必定取得」項目與 SubGroup 2。
 
-Usages:
+-> 'groupranditem(IG_MyItemGroup,0);'
+	- 隨機 SubGroup：0。
+	- 有 1/2 機率回傳「必定取得」SubGroup 中 Knife 的道具 ID。
+	- 有 1/2 機率回傳「必定取得」SubGroup 中 Dagger 的道具 ID。
+	- 忽略 SubGroup 1 與 SubGroup 2。
+
+範例 2：
+
+道具群組：
+  - Group: MyItemGroup2
+    SubGroups:
+      - SubGroup: 1
+        Algorithm: SharedPool
+        List:
+          - Index: 0
+            Item: Milk
+            Rate: 10
+            Amount: 3
+          - Index: 1
+            Item: Well_Baked_Cookie
+            Rate: 5
+            Amount: 2
+          - Index: 2
+            Item: Gift_Box
+            Rate: 1
+
+（注意：SharedPool 為預設演算法，因此可以省略 Algorithm 設定。）
+
+可將 MyItemGroup2 理解為：群組中有 10 包、每包 3 個 Milk；5 包、每包 2 個 Well_Baked_Cookie；以及 1 個 Gift_Box，總共 16 包。
+
+使用方式：
 'getgroupitem(IG_MyItemGroup2);'
 'getrandgroupitem(IG_MyItemGroup2);'
 
-The first time one of the two commands above are called:
-	- Player has chance to get 3x Milk by chance 10/16
-	- Player has chance to get 2x Well_Baked_Cookie by chance 5/16
-	- Player has chance to get 1x Gift_Box by chance 1/16
+第一次呼叫上述任一指令時：
+	- 玩家有 10/16 機率取得 3 個 Milk。
+	- 玩家有 5/16 機率取得 2 個 Well_Baked_Cookie。
+	- 玩家有 1/16 機率取得 1 個 Gift_Box。
 
-Let's say a pack of Well_Baked_Cookie was received from the group. That means only 4 packs of Well_Baked_Cookie remain in the group.
+假設這次從群組中抽到一包 Well_Baked_Cookie，群組中就只剩下 4 包 Well_Baked_Cookie。
 
-The second time one of the two commands above are called:
-	- Player has chance to get 3x Milk by chance 10/15
-	- Player has chance to get 2x Well_Baked_Cookie by chance 4/15
-	- Player has chance to get 1x Gift_Box by chance 1/15
+第二次呼叫上述任一指令時：
+	- 玩家有 10/15 機率取得 3 個 Milk。
+	- 玩家有 4/15 機率取得 2 個 Well_Baked_Cookie。
+	- 玩家有 1/15 機率取得 1 個 Gift_Box。
 
-Now a Gift_Box is received from the group. That means no more Gift_Box are remaining in the group.
+接著假設抽到一個 Gift_Box，群組中就不再有 Gift_Box。
 
-The third time one of the two commands above are called:
-	- Player has chance to get 3x Milk by chance 10/14
-	- Player has chance to get 2x Well_Baked_Cookie by chance 4/14
+第三次呼叫上述任一指令時：
+	- 玩家有 10/14 機率取得 3 個 Milk。
+	- 玩家有 4/14 機率取得 2 個 Well_Baked_Cookie。
 
-After the two commands were called 16 times, the server will always have given out exactly:
-	- 30 Milk (10 packs of 3x Milk)
-	- 10 Well_Baked_Cookie (5 packs of 2x Well_Baked_Cookie)
-	- 1 Gift_Box
+當上述兩個指令總共呼叫 16 次後，伺服器將恰好發出：
+	- 30 個 Milk（10 包，每包 3 個）。
+	- 10 個 Well_Baked_Cookie（5 包，每包 2 個）。
+	- 1 個 Gift_Box。
 
-Now the group is refilled and the next time the command is called, it will behave similar to the first time.
-
----------------------------------------
-
-Announced: If player obtained this item, it will be broadcast to the server.
-           "[Player] has won [Item] from 'Box'"
+此時群組會重新補滿；下次呼叫指令時，行為會與第一次相同。
 
 ---------------------------------------
 
-Duration: Makes the item a rental item, which will be expire in the given amount
-          of minutes. Not intended for use with stackable items.
+Announced：玩家取得此道具時，會向伺服器廣播訊息：
+	「[玩家] 從『箱子』中獲得了 [道具]」。
 
 ---------------------------------------
 
-UniqueId: Makes the given item(s) with Unique ID. Item will be stacked ONLY each group
-      when it obtained. Cannot be stacked with same item, even it's stackable item.
-	  Example, there is Box (just call it Apple_Box) that contains 3x Apples with
-	  UniqueId = 1. When Apples appear it will stack for each 3 even another 3x Apples
-	  are appeared by same box. So it will be filled in inventory as:
-	        3x Apples | 3x Apples | so on... | nx Apples (normal)
+Duration：將道具設為租賃道具，並在指定分鐘數後到期。
+	此欄位不適用於可堆疊道具。
 
 ---------------------------------------
 
-Bound: Binds the obtained item.
-       See 'getitembound' in 'doc/script_commands.txt' for valid bound types.
+UniqueId：讓取得的道具帶有指定的唯一 ID。
+	道具只會與同一群組中取得、且具有相同 UniqueId 的道具堆疊；即使是可堆疊道具，也不能與其他 UniqueId 的同類道具堆疊。
+	例如，有一個箱子（假設名稱為 Apple_Box），內含 3 個設定 UniqueId = 1 的 Apples。
+	開出 Apples 後，這 3 個 Apples 會形成一組堆疊；即使同一個箱子再次開出 3 個 Apples，也會形成另一組堆疊。
+	因此背包中的排列會是：
+		3 個 Apples | 3 個 Apples | 依此類推…… | n 個 Apples（一般堆疊）
 
 ---------------------------------------
 
-Named: Inscribes the item with the obtainer's name.
+Bound：將取得的道具設定為綁定道具。
+	有效的綁定類型請參閱 'doc/script_commands.txt' 中的 'getitembound'。
+
+---------------------------------------
+
+Named：將取得者的名稱刻印在道具上。
 
 ---------------------------------------
