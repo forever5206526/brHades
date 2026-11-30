@@ -5364,7 +5364,7 @@ IT_WEAPON、IT_ARMOR、IT_PETARMOR 及 IT_SHADOWGEAR 類型的物品預設會以
 ---------------------------------------
 
 *equip <物品 ID>{,<角色 ID>};
-*autoequip <物品 ID>,<opção>;
+*autoequip <物品 ID>,<option>;
 
 這些指令用於替目前附加的角色裝備物品。
 'equip' 會在玩家物品欄持有指定物品時裝備該物品；
@@ -5437,7 +5437,7 @@ IT_WEAPON、IT_ARMOR、IT_PETARMOR 及 IT_SHADOWGEAR 類型的物品預設會以
 //
 ---------------------------------------
 
-*armazenamento aberto;
+*openstorage;
 
 此指令會在目前附加角色所連線的客戶端開啟 Kafra 倉庫視窗。
 任何類型的 NPC 或物品腳本都可以使用，不限於 Kafra NPC。
@@ -5445,14 +5445,14 @@ IT_WEAPON、IT_ARMOR、IT_PETARMOR 及 IT_SHADOWGEAR 類型的物品預設會以
 無論目前是否開啟 NPC 對話視窗，倉庫視窗都會開啟。
 但建議先關閉對話視窗，再顯示倉庫，以免兩個視窗重疊而造成操作中斷。
 
-    mes "Feche esta janela para abrir seu armazenamento.";
+    mes "關閉此視窗即可開啟倉庫。";
     close2;
-    armazenamento aberto;
+    openstorage;
     end;
 
 ---------------------------------------
 
-*openstorage2 <id_de_armazenamento>{,<modo>{,<帳號 ID>}};
+*openstorage2 <storage_id>{,<mode>{,<account_id>}};
 
 此指令與 'openstorage' 相同，但可透過指定的 <storage_id> 開啟額外倉庫。
 <storage_id> 對應的倉庫群組請參閱 conf/inter_server.yml。
@@ -5465,15 +5465,15 @@ IT_WEAPON、IT_ARMOR、IT_PETARMOR 及 IT_SHADOWGEAR 類型的物品預設會以
 
 範例：
 	if (status_vip(STATUS_VIP_ATIVO)) {
-		mes "Eu abrirei seu armazenamento Premium.";
-		mes "Obrigado por usar nosso serviço.";
+		mes "即將為您開啟 Premium 倉庫。";
+		mes "感謝您使用本服務。";
 		close2;
-		armazenamento aberto2 1;
-	} outro {
-		mes "Desculpe, seu status Premium expirou.";
-		mes "O armazenamento será aberto, mas você não poderá colocar nenhum item nele.";
+		openstorage2 1;
+	} else {
+		mes "很抱歉，您的 Premium 狀態已過期。";
+		mes "倉庫仍會開啟，但您無法存入任何物品。";
 		close2;
-		openstorage2 1,MODO_DE_STOR_GET;
+		openstorage2 1,STOR_MODE_GET;
 	}
 	end;
 
@@ -5485,17 +5485,17 @@ IT_WEAPON、IT_ARMOR、IT_PETARMOR 及 IT_SHADOWGEAR 類型的物品預設會以
 
 此指令不支援 PACKETVER 20150513 或更新版本。
 
-	mes "Feche esta janela para abrir sua caixa de entrada de e-mail.";
+	mes "關閉此視窗即可開啟郵件收件匣。";
 	close2;
-	correio aberto;
+	openmail;
 	end;
 
 ---------------------------------------
 
-*mail <id de destino>,"<nome do remetente>","<título>","<corpo>"{,<zeny>{,<matriz de id do item>,<matriz de valor do item>{,refine{,bound{,<matriz de cartão0 do item>{,<matriz de cartão1 do item>{,<matriz de cartão2 do item>{,<matriz de cartão3 do item>
-		{,<matriz de id0 de opção aleatória>, <matriz de valor0 de opção aleatória>, <matriz de parâmetro0 de opção aleatória>{,<matriz de id1 de opção aleatória>, <matriz de valor1 de opção aleatória>, <matriz de parâmetro1 de opção aleatória>
-		{,<matriz de id2 de opção aleatória>, <matriz de valor2 de opção aleatória>, <matriz de parâmetro2 de opção aleatória>{,<matriz de id3 de opção aleatória>, <matriz de valor3 de opção aleatória>, <matriz de parâmetro3 de opção aleatória>
-		{,<matriz de id4 de opção aleatória>, <matriz de valor4 de opção aleatória>, <matriz de parâmetro4 de opção aleatória>}}}}}}}}};
+*mail <target_id>,"<sender_name>","<title>","<body>"{,<zeny>{,<item_id_array>,<item_amount_array>{,<refine_array>{,<bound_array>{,<item_card0_array>{,<item_card1_array>{,<item_card2_array>{,<item_card3_array>
+		{,<random_option_id0_array>,<random_option_value0_array>,<random_option_param0_array>{,<random_option_id1_array>,<random_option_value1_array>,<random_option_param1_array>
+		{,<random_option_id2_array>,<random_option_value2_array>,<random_option_param2_array>{,<random_option_id3_array>,<random_option_value3_array>,<random_option_param3_array>
+		{,<random_option_id4_array>,<random_option_value4_array>,<random_option_param4_array>}}}}}}}}};
 
 此指令會將郵件寄送至 <目標 ID>，該值為角色 ID。
 可以指定 <寄件者名稱>，但不必與實際建立郵件的角色相同，長度上限為 NAME_LENGTH（24）個字元。
@@ -5513,45 +5513,45 @@ IT_WEAPON、IT_ARMOR、IT_PETARMOR 及 IT_SHADOWGEAR 類型的物品預設會以
 這些陣列也都必須是整數陣列。
 
 附帶 Zeny 的郵件範例：
-	.@charid = obtercharid(0);
+	.@charid = getcharid(0);
 	.@sender$ = "Poring";
-	.@title$ = "Bem-vindo";
-	.@body$ = "Olá! Sou um simples Poring dos campos de Prontera! Bem-vindo ao Ragnarok!";
+	.@title$ = "歡迎";
+	.@body$ = "您好！我是普隆德拉原野上的波利，歡迎來到 Ragnarok！";
 	.@zeny = 5000;
-	e-mail .@charid, .@sender$, .@title$, .@body$, .@zeny;
+	mail .@charid, .@sender$, .@title$, .@body$, .@zeny;
 
 附帶物品的郵件範例：
-	.@charid = obtercharid(0);
+	.@charid = getcharid(0);
 	.@sender$ = "Angeling";
-	.@title$ = "Bem-vindo";
-	.@body$ = "Olá! Sou um simples Angeling dos campos de Prontera! Bem-vindo ao Ragnarok!";
+	.@title$ = "歡迎";
+	.@body$ = "您好！我是普隆德拉原野上的天使波利，歡迎來到 Ragnarok！";
 	.@zeny = 0;
-	setarray .@mailitem[0], 504, 505, 2220, 1214; // Poção Branca, Poção Azul, Chapéu, Adaga
-	setarray .@mailamount[0], 10, 5, 1, 1; // 10 Poções Brancas, 5 Poções Azuis, 1 Chapéu, 1 Adaga
-	setarray .@mailrefine[0], 0, 0, 3, 10; // +3 Chapéu, +10 Adaga
-	setarray .@mailbound[0], 0, 0, Bound_Account, Bound_Char; // Chapéu limitado à conta, Adaga limitada ao caractere
-	setarray .@mailcard0[0], 0, 0, 4198, 4092; // Anexar o Cartão Roxo Maya ao Chapéu, Anexar o Cartão Trabalhador Esqueleto à Adaga
-	setarray .@mailcard1[0], 0, 0, 0, 4092; // Anexar Cartão de Trabalhador Esqueleto à Adaga
-	setarray .@mailcard2[0], 0, 0, 0, 4092; // Anexar cartão de trabalhador esqueleto à adaga
+	setarray .@mailitem[0], 504, 505, 2220, 1214; // 白色藥水、藍色藥水、帽子、短劍
+	setarray .@mailamount[0], 10, 5, 1, 1; // 10 個白色藥水、5 個藍色藥水、1 頂帽子、1 把短劍
+	setarray .@mailrefine[0], 0, 0, 3, 10; // 帽子精煉 +3、短劍精煉 +10
+	setarray .@mailbound[0], 0, 0, Bound_Account, Bound_Char; // 帽子綁定帳號、短劍綁定角色
+	setarray .@mailcard0[0], 0, 0, 4198, 4092; // 帽子插入紫色妖道卡、短劍插入骷髏戰士卡
+	setarray .@mailcard1[0], 0, 0, 0, 4092; // 短劍插入骷髏戰士卡
+	setarray .@mailcard2[0], 0, 0, 0, 4092; // 短劍插入骷髏戰士卡
 	e-mail .@charid, .@sender$, .@title$, .@body$, .@zeny, .@mailitem, .@mailamount, .@mailrefine, .@mailbound, .@mailcard0, .@mailcard1, .@mailcard2;
 	
 附帶物品及隨機選項的郵件範例：
-	.@charid = obtercharid(0);
+	.@charid = getcharid(0);
 	.@sender$ = "Angeling";
-	.@title$ = "Bem-vindo";
-	.@body$ = "Olá! Sou um simples Angeling dos campos de Prontera! Bem-vindo ao Ragnarok!";
+	.@title$ = "歡迎";
+	.@body$ = "您好！我是普隆德拉原野上的天使波利，歡迎來到 Ragnarok！";
 	.@zeny = 0;
-	setarray .@mailitem[0], 504, 505, 2220, 1214; // Poção Branca, Poção Azul, Chapéu, Adaga
-	setarray .@mailamount[0], 10, 5, 1, 1; // 10 Poções Brancas, 5 Poções Azuis, 1 Chapéu, 1 Adaga
-	setarray .@mailrefine[0], 0, 0, 3, 10; // +3 Chapéu, +10 Adaga
-	setarray .@mailbound[0], 0, 0, Bound_Account, Bound_Char; // Chapéu limitado à conta, Adaga limitada ao caractere
-	setarray .@mailcard0[0], 0, 0, 4198, 4092; // Anexar o Cartão Roxo Maya ao Chapéu, Anexar o Cartão Trabalhador Esqueleto à Adaga
-	setarray .@mailcard1[0], 0, 0, 0, 4092; // Anexar Cartão de Trabalhador Esqueleto à Adaga
-	setarray .@mailcard2[0], 0, 0, 0, 4092; // Anexar cartão de trabalhador esqueleto à adaga
-	setarray .@mailcard3[0], 0, 0, 0, 0; // Esvaziar último slot
-	setarray .@mailrndopt_id0[0], 0, 0, 0, RDMOPT_VAR_MAXHPAMOUNT; // Encante a Adaga com a opção de HP aumentada
-	setarray .@mailrndopt_val0[0], 0, 0, 0, 1000; // Encante a Adaga com a opção de HP aumentada em 1000 pontos
-	setarray .@mailrndopt_prm0[0], 0, 0, 0, 0; // Encantar a Adaga com opção de HP aumentado - não precisa de nenhum parâmetro
+	setarray .@mailitem[0], 504, 505, 2220, 1214; // 白色藥水、藍色藥水、帽子、短劍
+	setarray .@mailamount[0], 10, 5, 1, 1; // 10 個白色藥水、5 個藍色藥水、1 頂帽子、1 把短劍
+	setarray .@mailrefine[0], 0, 0, 3, 10; // 帽子精煉 +3、短劍精煉 +10
+	setarray .@mailbound[0], 0, 0, Bound_Account, Bound_Char; // 帽子綁定帳號、短劍綁定角色
+	setarray .@mailcard0[0], 0, 0, 4198, 4092; // 帽子插入紫色妖道卡、短劍插入骷髏戰士卡
+	setarray .@mailcard1[0], 0, 0, 0, 4092; // 短劍插入骷髏戰士卡
+	setarray .@mailcard2[0], 0, 0, 0, 4092; // 短劍插入骷髏戰士卡
+	setarray .@mailcard3[0], 0, 0, 0, 0; // 清空最後一個卡槽
+	setarray .@mailrndopt_id0[0], 0, 0, 0, RDMOPT_VAR_MAXHPAMOUNT; // 為短劍附加 HP 增加隨機選項
+	setarray .@mailrndopt_val0[0], 0, 0, 0, 1000; // 為短劍附加 HP 增加隨機選項 em 1000 pontos
+	setarray .@mailrndopt_prm0[0], 0, 0, 0, 0; // 為短劍附加 HP 增加隨機選項；不需要額外參數
 	e-mail .@charid, .@sender$, .@title$, .@body$, .@zeny, .@mailitem, .@mailamount, .@mailrefine, .@mailbound, .@mailcard0, .@mailcard1, .@mailcard2, .@mailcard3, .@mailrndopt_id0, .@mailrndopt_val0, .@mailrndopt_prm0;
 
 ---------------------------------------
@@ -5560,9 +5560,9 @@ IT_WEAPON、IT_ARMOR、IT_PETARMOR 及 IT_SHADOWGEAR 類型的物品預設會以
 
 此指令會在目前附加角色所連線的客戶端開啟拍賣視窗。
 
-	mes "Feche esta janela para abrir a janela do Leilão.";
+	mes "關閉此視窗即可開啟拍賣視窗。";
 	close2;
-	leilão aberto;
+	openauction;
 	end;
 
 ---------------------------------------
@@ -5597,7 +5597,7 @@ GUILDSTORAGE_LOG_FAILED - 資料庫發生錯誤。
 
 ---------------------------------------
 
-*guild_has_permission(<permissão>{,<角色 ID>})
+*guild_has_permission(<permission>{,<角色 ID>})
 
 檢查目前附加的玩家，或指定角色 ID 的玩家，是否具有指定權限。
 權限可以使用位元遮罩，因此能同時指定多個權限。
@@ -5611,7 +5611,7 @@ GUILD_PERM_ALL - 上述所有權限的組合。
 
 ---------------------------------------
 
-*guildchangegm(<id da guilda>,<nome do novo mestre>)
+*guildchangegm(<guild_id>,<new_guild_master_name>)
 
 此函式會變更公會會長。第一個參數為公會 ID，並且必須提供新任公會會長的名稱。
 
@@ -5626,8 +5626,8 @@ GUILD_PERM_ALL - 上述所有權限的組合。
 
 ---------------------------------------
 
-*guildskill <id da habilidade>,<nível>
-*guildskill "<nome da habilidade>",<nível>
+*guildskill <skill_id>,<level>
+*guildskill "<skill_name>",<level>
 
 此指令會依指定的等級數提升公會技能。
 此操作以目前附加的角色為對象，只有當該角色是公會成員且同時為公會會長時才會生效。
@@ -5637,7 +5637,7 @@ GUILD_PERM_ALL - 上述所有權限的組合。
 // 將角色所屬公會的「批准」技能提升 1 級（GD_APPROVAL ID 10000）。
 // 請注意，即使嘗試增加兩級，或公會原本已擁有此技能，
 // 該技能最終仍只會維持 1 級。
-	habilidade de guilda 10000,1,0;
+	guildskill 10000,1,0;
 
 您可以設計任務，讓公會必須完成特定挑戰才能取得某項公會技能，甚至需要全體成員共同協助。
 例如，將「公會榮耀」技能（允許公會使用徽章）設為任務獎勵，就是一個有趣的設計方向。
