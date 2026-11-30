@@ -4717,16 +4717,14 @@ Card1 至 Card4 也會用來儲存具名物品的名稱資訊，以及武器與�
 *getitembound <id do item>,<quantidade>,<tipo de limite>{,<ID da conta>};
 *getitembound "<nome do item>",<quantidade>,<tipo de limite>{,<ID da conta>};
 
-Este comando se comporta de forma idêntica ao 'getitem', mas os itens criados serão
-vinculado ao caractere de destino conforme especificado pelo tipo vinculado. Todos os itens criados
-desta forma não pode ser descartado, vendido, leiloado ou enviado pelo correio, e em
-alguns casos não podem ser negociados ou armazenados.
+此指令的運作方式與 'getitem' 相同，但建立的物品會依指定的綁定類型綁定至目標角色。
+以此方式建立的物品無法丟棄、販售、拍賣或透過郵件寄送，部分情況下也無法交易或存入倉庫。
 
-Os tipos de limites válidos são:
-Bound_Account: Item vinculado à conta
-Bound_Guild: Item vinculado à guilda
-Bound_Party: Item vinculado à festa
-Bound_Char: Item vinculado ao personagem
+有效的綁定類型如下：
+Bound_Account：綁定至帳號的物品
+Bound_Guild：綁定至公會的物品
+Bound_Party：綁定至隊伍的物品
+Bound_Char：綁定至角色的物品
 
 ---------------------------------------
 
@@ -4737,27 +4735,25 @@ Bound_Char: Item vinculado ao personagem
 *getitembound4 <id do item>,<quantidade>,<identificar>,<refinar>,<atributo>,<cartão1>,<cartão2>,<cartão3>,<cartão4>,<tipo de limite>,<nota>,<RandomIDArray>,<RandomValueArray>,<RandomParamArray>{,<ID da conta>};
 *getitembound4 "<nome do item>",<quantidade>,<identificar>,<refinar>,<atributo>,<cartão1>,<cartão2>,<cartão3>,<cartão4>,<tipo de limite>,<nota>,<RandomIDArray>,<RandomValueArray>,<RandomParamArray>{,<ID da conta>};
 
-Este comando se comporta de forma idêntica ao 'getitem2', mas os itens criados serão
-vinculado ao caractere de destino conforme especificado pelo tipo vinculado. Todos os itens criados
-desta forma não pode ser descartado, vendido, leiloado ou enviado pelo correio, e em
-alguns casos não podem ser negociados ou armazenados.
+此指令的運作方式與 'getitem2' 相同，但建立的物品會依指定的綁定類型綁定至目標角色。
+以此方式建立的物品無法丟棄、販售、拍賣或透過郵件寄送，部分情況下也無法交易或存入倉庫。
 
-Para uma lista de tipos vinculados, consulte 'getitembound'.
+綁定類型清單請參閱 'getitembound'。
 
-'getitembound3' é uma versão avançada de 'getitembound2' que também usa a Opção Aleatória de Item como valores adicionais.
-<RandomIDArray> : Variável de matriz de ID para opção aleatória de item, veja db/[pre-]re/item_randomopt_db.yml
-<RandomValueArray> : Variável de matriz do valor da opção aleatória do item.
-<RandomParamArray> : Variável de matriz do parâmetro da opção aleatória do item.
+'getitembound3' 是 'getitembound2' 的進階版本，另外使用物品隨機選項作為額外參數。
+<RandomIDArray>：物品隨機選項的 ID 陣列變數，請參閱 db/[pre-]re/item_randomopt_db.yml。
+<RandomValueArray>：物品隨機選項的數值陣列變數。
+<RandomParamArray>：物品隨機選項的參數陣列變數。
 
-'getitembound4' é uma versão avançada de 'getitembound3' que também usa a nota como valores adicionais.
-As notas válidas são:
-	ENCHANTGRADE_NONE - Sem nota
-	ENCHANTGRADE_D - Grau D
-	ENCHANTGRADE_C - Grau C
-	ENCHANTGRADE_B - Grau B
-	ENCHANTGRADE_A - Grau A
+'getitembound4' 是 'getitembound3' 的進階版本，另外使用附魔階級作為額外參數。
+有效的階級如下：
+	ENCHANTGRADE_NONE - 無階級
+	ENCHANTGRADE_D - D 級
+	ENCHANTGRADE_C - C 級
+	ENCHANTGRADE_B - B 級
+	ENCHANTGRADE_A - A 級
 
-Exemplo para obter Arma Carmesim com propriedade Fantasma:
+取得幽靈屬性緋紅武器的範例：
 	// +9 Adaga Carmesim [2]
 	setarray .@OptID[0],RDMOPT_WEAPON_ATTR_TELEKINESIS;
 	setarray .@OptVal[0],0;
@@ -4769,20 +4765,20 @@ Exemplo para obter Arma Carmesim com propriedade Fantasma:
 *getnameditem <id do item>,<nome do personagem|ID do personagem>;
 *getnameditem "<nome do item>",<nome do personagem|ID do personagem>;
 
-Crie um item assinado com o nome do personagem fornecido.
+建立一個以指定角色名稱簽名的物品。
 
-O comando retorna 1 quando o item é criado com sucesso, ou 0 se falha.
-A falha ocorre quando:
-- Não há nenhum jogador vinculado.
-- O nome ou ID do item não é válido.
-- O ID/nome do personagem fornecido está offline.
+物品建立成功時，此指令回傳 1；建立失敗時回傳 0。
+下列情況會導致建立失敗：
+- 目前沒有附加任何玩家角色。
+- 物品名稱或 ID 無效。
+- 指定的角色 ID／名稱所屬角色目前不在線上。
 
 Exemplo:
 
-//Isso dará ao jogador atualmente conectado uma Maçã de Aaron (se Aaron estiver online).
+// 若 Aaron 在線上，這會給予目前連線的玩家一個由 Aaron 簽名的蘋果。
 	obter nome do item "Maçã", "Aaron";
 
-//Autoexplicativo (espero).
+// 範例用途如程式碼所示。
 	if (getnameitem("Apple","Aaron")) {
 		mes "Agora você tem uma Maçã de Aaron!";
 	}
