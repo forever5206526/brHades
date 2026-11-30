@@ -168,9 +168,9 @@ Body:
     Help: |
       參數： <城市名稱或編號>
       將你傳送至指定城市。
-      -3: (Memo point 2)  14: louyang         31: mora
-      -2: (Memo point 1)  15: start point     32: dewata
-      -1: (Memo point 0)  16: prison/jail     33: malangdo island
+      -3: （記憶點 2）  14: louyang         31: mora
+      -2: （記憶點 1）  15: 起始位置     32: dewata
+      -1: （記憶點 0）  16: 監獄     33: malangdo island
        0: prontera              17: jawaii             34: malaya port
        1: morocc                18: ayothaya       35: eclage
        2: geffen                  19: einbroch       36: lasagna
