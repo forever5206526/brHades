@@ -339,54 +339,54 @@ Body:
     Aliases:
       - ccolor
     Help: |
-      參數： <clothes palette no.>
-      Changes your characters clothes color.
+      參數： <服裝調色盤編號>
+      變更角色的服裝顏色。
   - Command: hairstyle
     Aliases:
       - hstyle
     Help: |
-      參數： <hairstyle no.>
-      Changes your hair style.
+      參數： <髮型編號>
+      變更角色的髮型。
   - Command: haircolor
     Aliases:
       - hcolor
     Help: |
-      Params <hair palette no.>
-      Changes your hair color.
+      Params <髮色調色盤編號>
+      變更角色的髮色。
   - Command: speed
     Help: |
       參數： <1-1000>
-      Changes you walking speed. 1 being the fastest and 1000 the slowest. Default is 150.
+      變更角色的移動速度。1 為最快，1000 為最慢，預設值為 150。
   - Command: effect
     Help: |
-      參數： <effect id> [<flag>]
-      Give an effect to your character.
+      參數： <效果 ID> [<旗標>]
+      對角色套用指定效果。
   - Command: dropall
     Help: |
-      參數： [<item type>]
-      Throws all your possession on the ground. No type specified will drop all items.
+      參數： [<道具類型>]
+      將持有的道具丟在地上。未指定類型時會丟棄所有道具。
   - Command: stockall
     Help: |
-      參數： [<item type>]
-      Transfer items from cart to your inventory. No type specified will transfer all items.
+      參數： [<道具類型>]
+      將手推車中的道具移至背包。未指定類型時會移動所有道具。
   - Command: storeall
     Help: |
-      Puts all your possessions in storage.
+      將所有持有道具存入倉庫。
   - Command: killable
     Help: |
-      Make your character killable.
+      讓你的角色可以被擊殺。
   - Command: memo
     Help: |
-      參數： [memo position]
-      Set/change a memo location (no position: display memo points).
+      參數： [備忘位置]
+      設定或變更備忘傳送位置（未指定位置時，顯示目前的備忘位置）。
   - Command: spiritball
     Help: |
       參數： <1-100>
-      Gives you "spirit spheres" like from the skill "Call Spirits".
+      給予你如同技能「召喚氣彈」產生的「氣彈」。
   - Command: questskill
     Help: |
       參數： <#>
-      Gives you the specified quest skill
+      賦予你指定的任務技能。
       Novice = 142: First Aid, 143: Act Dead
       Archer = 147: Create Arrow, 148: Charge Arrow
       Swordman = 144: Moving HP Recovery, 145: Attack Weak Point, 146: Auto Berserk
@@ -410,7 +410,7 @@ Body:
   - Command: lostskill
     Help: |
       參數： <#>
-      Takes away the specified quest skill from you
+      移除你指定的任務技能。
       Novice = 142: First Aid, 143: Act Dead
       Archer = 147: Create Arrow, 148: Charge Arrow
       Swordman = 144: Moving HP Recovery, 145: Attack Weak Point, 146: Auto Berserk
@@ -434,25 +434,25 @@ Body:
   - Command: skillid
     Help: |
       參數： <名稱>
-      Look up a skill by name
+      依技能名稱查詢技能資訊。
   - Command: useskill
     Help: |
-      參數： <skillid> <skillv> <target>
-      Use a skill on target
+      參數： <技能 ID> <技能等級> <目標>
+      對指定目標施放技能。
   - Command: skilltree
     Help: |
-      參數： <skillnum> <charname>
-      Prints the skill tree needed to get a skill for the target player.
+      參數： <技能編號> <角色名稱>
+      列出指定玩家為了學習某項技能所需的技能樹。
   - Command: marry
     Help: |
-      參數： <player name>
-      Marry another player.
+      參數： <玩家名稱>
+      與另一名玩家結婚。
   - Command: divorce
     Help: |
-      Divorce player.
+      與玩家離婚。
   - Command: alive
     Help: |
-      Revives yourself from death.
+      讓自己從死亡狀態復活。
   - Command: blvl
     Aliases:
       - lvup
@@ -462,8 +462,8 @@ Body:
       - baselevel
       - baselvlup
     Help: |
-      參數： <number of levels>
-      Raises your base level the desired number of levels.
+      參數： <等級數量>
+      將 Base 等級提高指定級數。
   - Command: jlvl
     Aliases:
       - jlevel
@@ -472,185 +472,185 @@ Body:
       - joblevel
       - joblvlup
     Help: |
-      參數： <number of levels>
-      Raises your job level the desired number of levels.
+      參數： <等級數量>
+      將 Job 等級提高指定級數。
   - Command: allskill
     Aliases:
       - allskills
       - skillall
       - skillsall
     Help: |
-      Give you all skills.
+      賦予你所有技能。
   - Command: stpoint
     Help: |
-      參數： <number of points> - Gives you the desired number of stat points.
+      參數： <點數數量> - 賦予你指定數量的能力點數。
   - Command: trpoint
     Help: |
-      參數： <number of points> - Gives you the desired number of trait stat points.
+      參數： <點數數量> - 賦予你指定數量的特性點數。
   - Command: skpoint
     Help: |
-      參數： <number of points> - Gives you the desired number of skill points.
+      參數： <點數數量> - 賦予你指定數量的技能點數。
   - Command: zeny
     Help: |
-      參數： <amount> - Gives you desired amount of Zeny.
+      參數： <數量> - 賦予你指定數量的 Zeny。
   - Command: cash
     Help: |
-      參數： <amount> - Gives you the specified amount of cash points.
+      參數： <數量> - 賦予你指定數量的商城點數。
   - Command: points
     Help: |
-      參數： <amount> - Gives you the specified amount of Kafra Points.
+      參數： <數量> - 賦予你指定數量的卡普拉點數。
   - Command: str
     Help: |
-      參數： <amount>
-      Raises STR by given amount.
+      參數： <數量>
+      將 STR 提高指定數值。
   - Command: agi
     Help: |
-      參數： <amount>
-      Raises AGI by given amount.
+      參數： <數量>
+      將 AGI 提高指定數值。
   - Command: dex
     Help: |
-      參數： <amount>
-      Raises DEX by given amount.
+      參數： <數量>
+      將 DEX 提高指定數值。
   - Command: vit
     Help: |
-      參數： <amount>
-      Raises VIT by given amount.
+      參數： <數量>
+      將 VIT 提高指定數值。
   - Command: int
     Help: |
-      參數： <amount>
-      Raises INT by given amount.
+      參數： <數量>
+      將 INT 提高指定數值。
   - Command: luk
     Help: |
-      參數： <amount>
-      Raises LUK by given amount.
+      參數： <數量>
+      將 LUK 提高指定數值。
   - Command: pow
     Help: |
-      參數： <amount>
-      Raises POW by given amount.
+      參數： <數量>
+      將 POW 提高指定數值。
   - Command: sta
     Help: |
-      參數： <amount>
-      Raises STA by given amount.
+      參數： <數量>
+      將 STA 提高指定數值。
   - Command: wis
     Help: |
-      參數： <amount>
-      Raises WIS by given amount.
+      參數： <數量>
+      將 WIS 提高指定數值。
   - Command: spl
     Help: |
-      參數： <amount>
-      Raises SPL by given amount.
+      參數： <數量>
+      將 SPL 提高指定數值。
   - Command: con
     Help: |
-      參數： <amount>
-      Raises CON by given amount.
+      參數： <數量>
+      將 CON 提高指定數值。
   - Command: crt
     Help: |
-      參數： <amount>
-      Raises CRT by given amount.
+      參數： <數量>
+      將 CRT 提高指定數值。
   - Command: allstats
     Aliases:
       - allstat
       - statall
       - statsall
     Help: |
-      參數： <value>
-      Adds value in all stats (maximum if no value).
+      參數： <數值>
+      所有基本能力值增加指定數值（未指定數值時設為最大值）。
   - Command: alltraits
     Aliases:
       - alltrait
       - traitall
       - traitsall
     Help: |
-      參數： <value>
-      Adds value in all traits (maximum if no value).
+      參數： <數值>
+      所有特性能力值增加指定數值（未指定數值時設為最大值）。
   - Command: addwarp
     Help: |
-      參數： <map name> <x coord> <y coord> <NPC 名稱>
+      參數： <地圖名稱> <X 座標> <Y 座標> <NPC 名稱>
   - Command: killmonster2
     Help: |
-      Kills all monsters of your map (without drops).
+      擊殺目前地圖上的所有怪物（不會掉落道具）。
   - Command: monster
     Aliases:
       - spawn
     Help: |
-      參數： <怪物名稱或 ID> [<number to spawn> [<desired_monster_name> [<x coord> [<y coord>]]]]
-      @monster2 <desired_monster_name> <怪物名稱或 ID> [<number to spawn> [<x coord> [<y coord>]]]
-      @spawn/@monster/@summon/@monster2 "desired monster name" <怪物名稱或 ID> [<number to spawn> [<x coord> [<y coord>]]]
-      @spawn/@monster/@summon/@monster2 <怪物名稱或 ID> "desired monster name" [<number to spawn> [<x coord> [<y coord>]]]
-      Spawns the desired monster with any desired name.
+      參數： <怪物名稱或 ID> [<生成數量> [<指定怪物名稱> [<X 座標> [<Y 座標>]]]]
+      @monster2 <指定怪物名稱> <怪物名稱或 ID> [<生成數量> [<X 座標> [<Y 座標>]]]
+      @spawn/@monster/@summon/@monster2 "desired monster name" <怪物名稱或 ID> [<生成數量> [<X 座標> [<Y 座標>]]]
+      @spawn/@monster/@summon/@monster2 <怪物名稱或 ID> "desired monster name" [<生成數量> [<X 座標> [<Y 座標>]]]
+      生成指定怪物，並可自訂怪物名稱。
   - Command: monstersmall
     Help: |
       參數： <怪物名稱或 ID>
-      Spawns a smaller version of a monster.
+      生成體型較小的指定怪物。
   - Command: monsterbig
     Help: |
       參數： <怪物名稱或 ID>
-      Spawns a larger version of a monster.
+      生成體型較大的指定怪物。
   - Command: killmonster
     Help: |
-      參數： <map>
-      Kill all monsters of the map (they drop)
+      參數： <地圖名稱>
+      擊殺指定地圖上的所有怪物（會正常掉落道具）。
   - Command: autoloot
     Help: |
-      參數： <on|off|#>
-      Makes items go straight into your inventory.
+      參數： <on|off|數值>
+      讓道具直接進入你的背包。
   - Command: autotrade
     Aliases:
       - at
     Help: |
-      Allows you to vend while you are offline.
+      允許你在離線時繼續擺攤。
   - Command: changegm
     Help: |
-      參數： <charname>
-      Changes the leader of your guild (You must be guild leader)
+      參數： <角色名稱>
+      變更公會會長（你必須是目前的公會會長）。
   - Command: changeleader
     Help: |
-      參數： <charname>
-      Changes the leader of your party (You must be party leader)
+      參數： <角色名稱>
+      變更隊長（你必須是目前的隊長）。
   - Command: request
     Help: |
       參數： <訊息>
-      Sends a message to all connected GMs (via the gm whisper system)
+      透過 GM 密語系統，向所有已連線的 GM 傳送訊息。
   - Command: sound
     Help: |
-      參數： <path to file in data folder or GRF file>
-      Plays a sound from the data folder or GRF file located on the client.
+      參數： <data 資料夾或 GRF 檔案中的檔案路徑>
+      播放客戶端 data 資料夾或 GRF 檔案中的音效。
   - Command: clone
     Help: |
-      參數： <charname>
-      Spawns a supportive clone of the given player.
+      參數： <角色名稱>
+      生成指定玩家的支援型分身。
   - Command: slaveclone
     Help: |
-      參數： <charname>
-      Spawns a supportive clone of the given player that follows the creator around.
+      參數： <角色名稱>
+      生成指定玩家的支援型分身，並跟隨建立者移動。
   - Command: evilclone
     Help: |
-      參數： <charname>
-      Spawns an aggressive clone of the given player.
+      參數： <角色名稱>
+      生成指定玩家的攻擊型分身。
   - Command: changesex
     Help: |
-      Changes your gender.
+      變更你的性別。
   - Command: duel
     Help: |
-      Starts a duel.
+      開始決鬥。
   - Command: invite
     Help: |
-      Invites a player to a duel.
+      邀請玩家進行決鬥。
   - Command: accept
     Help: |
-      Accepts an invitation to a duel.
+      接受決鬥邀請。
   - Command: reject
     Help: |
-      Rejects an invitation to a duel.
+      拒絕決鬥邀請。
   - Command: leave
     Help: |
-      Leaves a duel.
+      退出決鬥。
   - Command: mail
     Help: |
-      Open mail box.
+      開啟郵件信箱。
   - Command: storage
     Help: |
-      Opens storage.
+      開啟倉庫。
   - Command: itemreset
     Aliases:
       - clearinventory
@@ -866,7 +866,7 @@ Body:
       Disable a NPC.
   - Command: npcmove
     Help: |
-      參數： <x coord> <y coord> <NPC 名稱>
+      參數： <X 座標> <Y 座標> <NPC 名稱>
       Move a NPC.
   - Command: loadnpc
     Help: |
@@ -903,7 +903,7 @@ Body:
       For debugging (you inspect around gat)
   - Command: send
     Help: |
-      參數： <Hex Number> [<value>]
+      參數： <Hex Number> [<數值>]
       For debugging (packet variety)
   - Command: nuke
     Help: |
