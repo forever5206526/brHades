@@ -518,136 +518,136 @@
 |510|EF_BEGINASURA11|冠軍阿修羅霸凰拳|
 |511|EF_NIGHT|無效果|
 |512|EF_CHEMICAL2DASH|連鎖粉碎連擊|
-|513|EF_GROUNDSAMPLE|Area Cast|
-|514|EF_GI_EXPLOSION|Really Big Circle|
-|515|EF_CLOUD4|Einbroch Fog|
-|516|EF_CLOUD5|Airship Cloud|
-|517|EF_BOTTOM_HERMODE|(Nothing)|
-|518|EF_CARTTER|Cart Termination|
-|519|EF_ITEMFAST|Speed Down Potion|
-|520|EF_SHIELDBOOMERANG3|Shield Bumerang|
-|521|EF_DOUBLECASTBODY|Player Become Red with Red Aura|
-|522|EF_GRAVITATION|Gravitation Field|
-|523|EF_TAROTCARD1|Tarot Card of Fate (The Fool)|
-|524|EF_TAROTCARD2|Tarot Card of Fate (The Magician)|
-|525|EF_TAROTCARD3|Tarot Card of Fate (The High Priestess)|
-|526|EF_TAROTCARD4|Tarot Card of Fate (The Chariot)|
-|527|EF_TAROTCARD5|Tarot Card of Fate (Strength)|
-|528|EF_TAROTCARD6|Tarot Card of Fate (The Lovers)|
-|529|EF_TAROTCARD7|Tarot Card of Fate (The Wheel of Fortune)|
-|530|EF_TAROTCARD8|Tarot Card of Fate (The Hanged Man)|
-|531|EF_TAROTCARD9|Tarot Card of Fate (Death)|
-|532|EF_TAROTCARD10|Tarot Card of Fate (Temperance)|
-|533|EF_TAROTCARD11|Tarot Card of Fate (The Devil)|
-|534|EF_TAROTCARD12|Tarot Card of Fate (The Tower)|
-|535|EF_TAROTCARD13|Tarot Card of Fate (The Star)|
-|536|EF_TAROTCARD14|Tarot Card of Fate (The Sun)|
-|537|EF_ACIDDEMON|Acid Demonstration|
-|538|EF_GREENBODY|Player Become Green with Green Aura|
-|539|EF_THROWITEM4|Throw Random Bottle|
-|540|EF_BABYBODY_BACK|Instant Small->Normal|
-|541|EF_THROWITEM5|(Nothing)|
-|542|EF_BLUEBODY|KA-Spell (1st Part)|
-|543|EF_HATED|Kahii|
-|544|EF_REDLIGHTBODY|Warmth Red Sprite|
-|545|EF_RO2YEAR|Sound And... PUFF Client Crash :P|
-|546|EF_SMA_READY|Kaupe|
-|547|EF_STIN|	Estin|
-|548|EF_RED_HIT|Instant Red Sprite|
-|549|EF_BLUE_HIT|Instant Blue Sprite|
-|550|EF_QUAKEBODY3|Another Effect like Running Hit|
-|551|EF_SMA	|EFfect Like Estun but with Circle|
-|552|EF_SMA2|	(Nothing)|
-|553|EF_STIN2|Esma|
-|554|EF_HITTEXTURE|Large White Cloud|
-|555|EF_STIN3|Estun|
-|556|EF_SMA3|	(Nothing)|
-|557|EF_BLUEFALL|Juperos Energy Waterfall (Horizontal)|
-|558|EF_BLUEFALL_90|Juperos Energy Waterfall (Vertical)|
-|559|EF_FASTBLUEFALL|Juperos Energy Waterfall Fast (Horizontal)|
-|560|EF_FASTBLUEFALL_90|Juperos Energy Waterfall Fast (Vertical)|
-|561|EF_BIG_PORTAL|Juperos Warp|
-|562|EF_BIG_PORTAL2|Juperos Warp|
-|563|EF_SCREEN_QUAKE|Earthquake Effect (Juperos Elevator)|
-|564|EF_HOMUNCASTING|Wedding Cast|
-|565|EF_HFLIMOON1|Filir Moonlight Lvl 1|
-|566|EF_HFLIMOON2|Filir Moonlight Lvl 2|
-|567|EF_HFLIMOON3|Filir Moonlight Lvl 3|
-|568|EF_HO_UP|Another Job Level Up|
-|569|EF_HAMIDEFENCE|Amistr Bulwark|
-|570|EF_HAMICASTLE|Amistr Castling|
-|571|EF_HAMIBLOOD|Amistr Bloodlust|
-|572|EF_HATED2|Warmth Soul|
-|573|EF_TWILIGHT1|Twilight Alchemy 1|
-|574|EF_TWILIGHT2|Twilight Alchemy 2|
-|575|EF_TWILIGHT3|Twilight Alchemy 3|
-|576|EF_ITEM_THUNDER|Box Effect (Thunder)|
-|577|EF_ITEM_CLOUD|Box Effect (Cloud)|
-|578|EF_ITEM_CURSE|Box Effect (Curse)|
-|579|EF_ITEM_ZZZ|Box Effect (Sleep)|
-|580|EF_ITEM_RAIN|Box Effect (Rain)|
-|581|EF_ITEM_LIGHT|Box Effect (Sunlight)|
-|582|EF_ANGEL3|Another Super Novice/Taekwon Angel|
-|583|EF_M01|	Warmth Hit|
-|584|EF_M02|	Full Buster|
-|585|EF_M03|	5 Medium Size Explosion|
-|586|EF_M04|	Somatology Lab Mobs Aura|
-|587|EF_M05|	Big Purple Flame|
-|588|EF_M06|	Little Red Flame|
-|589|EF_M07|	Eswoo|
-|590|EF_KAIZEL|Running Stop|
-|591|EF_KAAHI|(Nothing)|
-|592|EF_CLOUD6|Thanatos Tower Bloody Clouds|
-|593|EF_FOOD01|Food Effect (STR)|
-|594|EF_FOOD02|Food Effect (INT)|
-|595|EF_FOOD03|Food Effect (VIT)|
-|596|EF_FOOD04|Food Effect (AGI)|
-|597|EF_FOOD05|Food Effect (DEX)|
-|598|EF_FOOD06|Food Effect (LUK)|
-|599|EF_SHRINK|Cast Time Sound and Flashing Animation on Player|
-|600|EF_THROWITEM6|Throw Venom Knife|
-|601|EF_SIGHT2|Sight Blaster|
-|602|EF_QUAKEBODY4|Close Confine (Grab Effect)|
-|603|EF_FIREHIT2|Spinning fire ball (like 50, but smaller)|
-|604|EF_NPC_STOP2|Close Confine (Ground Effect)|
-|605|EF_NPC_STOP2_DEL|(Nothing)|
-|606|EF_FVOICE|Pang Voice (Visual Effect)|
-|607|EF_WINK|Wink of Charm (Visual Effect)|
-|608|EF_COOKING_OK|Cooking Success|
-|609|EF_COOKING_FAIL|Cooking Failed|
-|610|EF_TEMP_OK|Success|
-|611|EF_TEMP_FAIL|Failed|
-|612|EF_HAPGYEOK|Korean Words and /no1 Emoticon|
-|613|EF_THROWITEM7|Throw Shuriken|
-|614|EF_THROWITEM8|Throw Kunai|
-|615|EF_THROWITEM9|Throw Fumma Shuriken|
-|616|EF_THROWITEM10|Throw Money|
-|617|EF_BUNSINJYUTSU|Illusionary Shadow|
-|618|EF_KOUENKA|Crimson Fire Bolossom|
-|619|EF_HYOUSENSOU|Lightning Spear Of Ice|
-|620|EF_BOTTOM_SUITON|Water Escape Technique|
-|621|EF_STIN4|Wind Blade|
-|622|EF_THUNDERSTORM2|Lightning Crash|
-|623|EF_CHEMICAL4|Piercing Shot|
-|624|EF_STIN5|Kamaitachi|
-|625|EF_MADNESS_BLUE|Madness Canceller|
-|626|EF_MADNESS_RED|Adjustment|
-|627|EF_RG_COIN3|Disarm (Sound Effect)|
-|628|EF_BASH3D5|Dust|
-|629|EF_CHOOKGI3|(Nothing)|
-|630|EF_KIRIKAGE|Shadow Slash|
-|631|EF_TATAMI|Reverse Tatami Map Unit|
-|632|EF_KASUMIKIRI|Mist Slash|
-|633|EF_ISSEN|Final Strike|
-|634|EF_KAEN|	Crimson Fire Formation|
-|635|EF_BAKU|	Dragon Fire Formation|
-|636|EF_HYOUSYOURAKU|Falling Ice Pillar|
-|637|EF_DESPERADO|Desperado|
-|638|EF_LIGHTNING_S|Ground Drift Grenade|
-|639|EF_BLIND_S|Ground Drift Grenade|
-|640|EF_POISON_S|Ground Drift Grenade|
-|641|EF_FREEZING_S|Ground Drift Grenade|
-|642|EF_FLARE_S|Ground Drift Grenade|
+|513|EF_GROUNDSAMPLE|範圍詠唱|
+|514|EF_GI_EXPLOSION|大型圓形效果|
+|515|EF_CLOUD4|艾音布羅克霧氣|
+|516|EF_CLOUD5|飛空艇雲霧|
+|517|EF_BOTTOM_HERMODE|無效果|
+|518|EF_CARTTER|手推車終結技|
+|519|EF_ITEMFAST|減速藥水|
+|520|EF_SHIELDBOOMERANG3|盾牌迴旋投擲|
+|521|EF_DOUBLECASTBODY|玩家變成紅色並帶有紅色光環|
+|522|EF_GRAVITATION|重力原野|
+|523|EF_TAROTCARD1|命運塔羅牌（愚者）|
+|524|EF_TAROTCARD2|命運塔羅牌（魔術師）|
+|525|EF_TAROTCARD3|命運塔羅牌（女祭司）|
+|526|EF_TAROTCARD4|命運塔羅牌（戰車）|
+|527|EF_TAROTCARD5|命運塔羅牌（力量）|
+|528|EF_TAROTCARD6|命運塔羅牌（戀人）|
+|529|EF_TAROTCARD7|命運塔羅牌（命運之輪）|
+|530|EF_TAROTCARD8|命運塔羅牌（倒吊人）|
+|531|EF_TAROTCARD9|命運塔羅牌（死神）|
+|532|EF_TAROTCARD10|命運塔羅牌（節制）|
+|533|EF_TAROTCARD11|命運塔羅牌（惡魔）|
+|534|EF_TAROTCARD12|命運塔羅牌（高塔）|
+|535|EF_TAROTCARD13|命運塔羅牌（星星）|
+|536|EF_TAROTCARD14|命運塔羅牌（太陽）|
+|537|EF_ACIDDEMON|強酸火煙瓶|
+|538|EF_GREENBODY|玩家變成綠色並帶有綠色光環|
+|539|EF_THROWITEM4|投擲隨機藥瓶|
+|540|EF_BABYBODY_BACK|立即由小型變回一般體型|
+|541|EF_THROWITEM5|無效果|
+|542|EF_BLUEBODY|KA-Spell（第一階段）|
+|543|EF_HATED|凱易特|
+|544|EF_REDLIGHTBODY|紅色暖身精靈效果|
+|545|EF_RO2YEAR|音效及……PUFF 客戶端當機效果 :P|
+|546|EF_SMA_READY|凱渥|
+|547|EF_STIN|艾斯汀|
+|548|EF_RED_HIT|立即出現紅色精靈效果|
+|549|EF_BLUE_HIT|立即出現藍色精靈效果|
+|550|EF_QUAKEBODY3|類似奔跑命中的另一種效果|
+|551|EF_SMA	|類似 Estun 的圓形效果|
+|552|EF_SMA2|無效果|
+|553|EF_STIN2|艾斯瑪|
+|554|EF_HITTEXTURE|大型白色雲霧|
+|555|EF_STIN3|艾斯敦|
+|556|EF_SMA3|無效果|
+|557|EF_BLUEFALL|朱諾能源瀑布（水平）|
+|558|EF_BLUEFALL_90|朱諾能源瀑布（垂直）|
+|559|EF_FASTBLUEFALL|快速朱諾能源瀑布（水平）|
+|560|EF_FASTBLUEFALL_90|快速朱諾能源瀑布（垂直）|
+|561|EF_BIG_PORTAL|朱諾傳送門|
+|562|EF_BIG_PORTAL2|朱諾傳送門|
+|563|EF_SCREEN_QUAKE|地震效果（朱諾升降梯）|
+|564|EF_HOMUNCASTING|婚禮詠唱效果|
+|565|EF_HFLIMOON1|菲力爾月光 1 級|
+|566|EF_HFLIMOON2|菲力爾月光 2 級|
+|567|EF_HFLIMOON3|菲力爾月光 3 級|
+|568|EF_HO_UP|另一種 Job 等級提升效果|
+|569|EF_HAMIDEFENCE|艾咪斯可防禦|
+|570|EF_HAMICASTLE|艾咪斯可城堡|
+|571|EF_HAMIBLOOD|艾咪斯可血之慾望|
+|572|EF_HATED2|暖身之魂|
+|573|EF_TWILIGHT1|黃昏鍊金術 1|
+|574|EF_TWILIGHT2|黃昏鍊金術 2|
+|575|EF_TWILIGHT3|黃昏鍊金術 3|
+|576|EF_ITEM_THUNDER|箱子效果（雷電）|
+|577|EF_ITEM_CLOUD|箱子效果（雲霧）|
+|578|EF_ITEM_CURSE|箱子效果（詛咒）|
+|579|EF_ITEM_ZZZ|箱子效果（睡眠）|
+|580|EF_ITEM_RAIN|箱子效果（下雨）|
+|581|EF_ITEM_LIGHT|箱子效果（日光）|
+|582|EF_ANGEL3|另一種超級初學者／跆拳天使|
+|583|EF_M01|暖身命中|
+|584|EF_M02|全彈發射|
+|585|EF_M03|五次中型爆炸|
+|586|EF_M04|生化研究所怪物光環|
+|587|EF_M05|大型紫色火焰|
+|588|EF_M06|小型紅色火焰|
+|589|EF_M07|艾斯伍|
+|590|EF_KAIZEL|凱易爾奔跑停止效果|
+|591|EF_KAAHI|無效果|
+|592|EF_CLOUD6|塔納托斯之塔血色雲霧|
+|593|EF_FOOD01|料理效果（STR）|
+|594|EF_FOOD02|料理效果（INT）|
+|595|EF_FOOD03|料理效果（VIT）|
+|596|EF_FOOD04|料理效果（AGI）|
+|597|EF_FOOD05|料理效果（DEX）|
+|598|EF_FOOD06|料理效果（LUK）|
+|599|EF_SHRINK|玩家詠唱時間音效與閃爍動畫|
+|600|EF_THROWITEM6|投擲毒刀|
+|601|EF_SIGHT2|火狩爆破|
+|602|EF_QUAKEBODY4|緊縛（抓取效果）|
+|603|EF_FIREHIT2|旋轉火球（類似效果 50，但尺寸較小）|
+|604|EF_NPC_STOP2|緊縛（地面效果）|
+|605|EF_NPC_STOP2_DEL|無效果|
+|606|EF_FVOICE|潘格之聲（視覺效果）|
+|607|EF_WINK|魅惑之眼（視覺效果）|
+|608|EF_COOKING_OK|料理成功|
+|609|EF_COOKING_FAIL|料理失敗|
+|610|EF_TEMP_OK|成功|
+|611|EF_TEMP_FAIL|失敗|
+|612|EF_HAPGYEOK|韓文字與 /no1 表情符號|
+|613|EF_THROWITEM7|投擲手裏劍|
+|614|EF_THROWITEM8|投擲苦無|
+|615|EF_THROWITEM9|投擲風魔手裏劍|
+|616|EF_THROWITEM10|投擲金錢|
+|617|EF_BUNSINJYUTSU|幻影分身|
+|618|EF_KOUENKA|紅焰花|
+|619|EF_HYOUSENSOU|冰雷槍|
+|620|EF_BOTTOM_SUITON|水遁之術|
+|621|EF_STIN4|風刃|
+|622|EF_THUNDERSTORM2|雷電衝擊|
+|623|EF_CHEMICAL4|穿刺射擊|
+|624|EF_STIN5|鐮鼬|
+|625|EF_MADNESS_BLUE|瘋狂凱歌|
+|626|EF_MADNESS_RED|修正|
+|627|EF_RG_COIN3|卸除武裝（音效）|
+|628|EF_BASH3D5|塵土|
+|629|EF_CHOOKGI3|無效果|
+|630|EF_KIRIKAGE|影斬|
+|631|EF_TATAMI|反轉榻榻米地圖單位|
+|632|EF_KASUMIKIRI|霧斬|
+|633|EF_ISSEN|最終打擊|
+|634|EF_KAEN|紅焰陣|
+|635|EF_BAKU|龍火陣|
+|636|EF_HYOUSYOURAKU|冰柱落|
+|637|EF_DESPERADO|亡命之徒|
+|638|EF_LIGHTNING_S|地面漂移手榴彈|
+|639|EF_BLIND_S|地面漂移手榴彈|
+|640|EF_POISON_S|地面漂移手榴彈|
+|641|EF_FREEZING_S|地面漂移手榴彈|
+|642|EF_FLARE_S|地面漂移手榴彈|
 |643|EF_RAPIDSHOWER|Rapid Shower|
 |644|EF_MAGICALBULLET|Magic Bullet|
 |645|EF_SPREADATTACK|Spread Attack|
