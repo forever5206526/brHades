@@ -1,38 +1,38 @@
 ###########################################################################
-# Mercenary Database
+# 傭兵資料庫
 ###########################################################################
 #
-# Mercenary Settings
+# 傭兵設定
 #
 ###########################################################################
-# - Id                      Mercenary ID.
-#   AegisName               Server name to reference the mercenary in scripts and lookups, should use no spaces.
-#   Name                    Name in English.
-#   Level                   Level. (Default: 1)
-#   Hp                      Total HP. (Default: 1)
-#   Sp                      Total SP. (Default: 1)
-#   Attack                  Minimum attack. (Default: 0)
-#   Attack2                 Maximum attack. (Default: 0)
-#   Defense                 Physical defense of the mercenary, reduces melee and ranged physical attack/skill damage. (Default: 0)
-#   MagicDefense            Magic defense of the mercenary, reduces magical skill damage. (Default: 0)
-#   Str                     Strength which affects attack. (Default: 1)
-#   Agi                     Agility which affects flee. (Default: 1)
-#   Vit                     Vitality which affects defense. (Default: 1)
-#   Int                     Intelligence which affects magic attack. (Default: 1)
-#   Dex                     Dexterity which affects hit rate. (Default: 1)
-#   Luk                     Luck which affects perfect dodge/lucky flee/perfect flee/lucky dodge rate. (Default: 1)
-#   AttackRange             Attack range. (Default: 0)
-#   SkillRange              Skill cast range. (Default: 0)
-#   ChaseRange              Chase range. (Default: 0)
-#   Size                    Size. (Default: Small)
-#   Race                    Race. (Default: Formless)
-#   Element                 Element. (Default: Neutral)
-#   ElementLevel            Level of element. (Default: 1)
-#   WalkSpeed               Walk speed. (Default: DEFAULT_WALK_SPEED)
-#   AttackDelay             Attack speed. (Default: 4000)
-#   AttackMotion            Attack animation speed. (Default: 2000)
-#   DamageMotion            Damage animation speed. (Default: 0)
-#   Skills:                 List of mercenary skills. (Optional)
-#     - Name                Skill name.
-#       MaxLevel            Max skill level.
+# - Id                      傭兵 ID。
+#   AegisName               腳本及查詢中使用的傭兵伺服器端名稱，不應包含空格。
+#   Name                    英文名稱。
+#   Level                   等級。（預設值：1）
+#   Hp                      HP 總量。（預設值：1）
+#   Sp                      SP 總量。（預設值：1）
+#   Attack                  最低攻擊力。（預設值：0）
+#   Attack2                 最高攻擊力。（預設值：0）
+#   Defense                 傭兵的物理防禦力，可降低近距離及遠距離物理攻擊／技能傷害。（預設值：0）
+#   MagicDefense            傭兵的魔法防禦力，可降低魔法技能傷害。（預設值：0）
+#   Str                     影響攻擊力的力量。（預設值：1）
+#   Agi                     影響迴避率的敏捷。（預設值：1）
+#   Vit                     影響防禦力的體質。（預設值：1）
+#   Int                     影響魔法攻擊力的智力。（預設值：1）
+#   Dex                     影響命中率的靈巧。（預設值：1）
+#   Luk                     影響完全迴避及幸運迴避機率的幸運。（預設值：1）
+#   AttackRange             攻擊距離。（預設值：0）
+#   SkillRange              技能施放距離。（預設值：0）
+#   ChaseRange              追擊距離。（預設值：0）
+#   Size                    體型。（預設值：Small）
+#   Race                    種族。（預設值：Formless）
+#   Element                 屬性。（預設值：Neutral）
+#   ElementLevel            屬性等級。（預設值：1）
+#   WalkSpeed               移動速度。（預設值：DEFAULT_WALK_SPEED）
+#   AttackDelay             攻擊延遲。（預設值：4000）
+#   AttackMotion            攻擊動畫速度。（預設值：2000）
+#   DamageMotion            受傷動畫速度。（預設值：0）
+#   Skills:                 傭兵技能清單。（選填）
+#     - Name                技能名稱。
+#       MaxLevel            技能最高等級。
 ###########################################################################
