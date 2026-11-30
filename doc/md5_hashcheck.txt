@@ -1,99 +1,49 @@
-//===== Documentação do rAthena ================================
-//= Verificação de Hash MD5
-//===== Por: ===================================================
-//= Equipe de Desenvolvimento do rAthena
-//===== Última Atualização: ====================================
-//= 08/02/2014
-//===== Descrição: =============================================
-//= Este arquivo descreve a verificação de hash MD5 do servidor de login.
-//==============================================================
-
-O servidor de login é capaz de realizar uma verificação do hash MD5 do cliente.
-Isso garantirá que um usuário não tenha adulterado o cliente e que o cliente seja específico para o seu servidor.
-
-O cliente só pode enviar o hash MD5 correto para o servidor em certos tipos de servidor, portanto, é necessário um diff do cliente para garantir que o hash seja enviado.
-Consulte o manual da ferramenta de diff do seu cliente para obter o patch apropriado, chamado de "Force Send Client Hash Packet" ou um nome semelhante. Um link contendo o plugin WeeDiffGen pode ser encontrado em:
-http://rathena.org/board/topic/70841-r16771-client-md5-hash-check/
-
-As configurações do lado do servidor para a verificação de hash estão localizadas em 'conf\login_athena.conf':
-
-// Verificação de hash MD5 do cliente
-// Se ativado, o servidor de login verificará se o hash do cliente corresponde
-// ao valor abaixo e não conectará clientes adulterados.
-// Observação: consulte 'doc/md5_hashcheck.txt' para obter mais detalhes.
-client_hash_check: off
-
-// Hashes MD5 do cliente
-// O cliente com o hash especificado pode ser usado para fazer login por jogadores com
-// um group_id igual ou maior que o valor fornecido.
-// Se você especificar 'disabled' como hash, jogadores com group_id maior ou igual ao
-// valor fornecido poderão fazer login independentemente do hash (e até mesmo
-// se seu cliente não enviar um hash).
-// Formato: group_id, hash
-// Observação: consulte 'doc/md5_hashcheck.txt' para obter mais detalhes.
-client_hash: 0, 113e195e6c051bb1cfb12a644bb084c5
-client_hash: 10, cb1ea78023d337c38e8ba5124e2338ae
-client_hash: 99, disabled
-
-Para ativar a verificação de hash MD5, defina 'client_hash_check' como 'on' e adicione uma entrada 'client_hash' para cada cliente que você deseja usar.
-O group_id pode ser qualquer um dos grupos em 'conf/groups.conf' e é útil caso você queira permitir que GMs usem um cliente diferente dos jogadores normais; por exemplo, um cliente GM pode ser hexado de forma diferente, talvez com a opção de usar dois clientes simultaneamente habilitada e com o flood de chat desabilitado.
-Você precisará substituir os exemplos de hashes MD5 pelos hashes reais do seu cliente. Você pode usar qualquer ferramenta de hash MD5 para gerá-los, como:
-
-md5sum (linha de comando) no Linux
-WinMD5 no Windows
-md5 (linha de comando) no Mac OS X
-
-//===== rAthena Documentation ================================
-//= MD5 Hash Check
-//===== By: ==================================================
-//= rAthena Dev Team
-//===== Last Updated: ========================================
+//===== rAthena 文件說明 =====================================
+//= MD5 雜湊驗證
+//===== 作者：=================================================
+//= rAthena 開發團隊
+//===== 最後更新：=============================================
 //= 20140208
-//===== Description: =========================================
-//= This file outlines the login server's MD5 hash check.
-//============================================================
+//===== 說明：=================================================
+//= 說明登入伺服器的 MD5 雜湊驗證機制。
+//=============================================================
 
-The login server is able to perform a check of the client's MD5 hash.
-This will ensure that a user has not tampered with the client and that
-the client is the one specific to your server.
+登入伺服器可以驗證客戶端的 MD5 雜湊值。
+此機制可確認使用者沒有竄改客戶端，並確保使用的是專為此伺服器準備的客戶端。
 
-The client can only send the correct MD5 hash to the server on certain
-server types, so a client diff is required to ensure the hash is sent.
-Please refer to your client diff tool manual for the appropriate patch,
-called "Force Send Client Hash Packet" or a similar name. A link
-containing the WeeDiffGen plugin can be found at:
+只有特定類型的伺服器客戶端能向伺服器傳送正確的 MD5 雜湊值，因此必須修改客戶端差異檔（client diff），確保客戶端會傳送此雜湊值。
+請參閱客戶端 diff 工具手冊，尋找名稱為「Force Send Client Hash Packet」或類似名稱的修補項目。
+包含 WeeDiffGen 外掛的連結如下：
 http://rathena.org/board/topic/70841-r16771-client-md5-hash-check/
 
-The server-side settings for the hash check are located in
-'conf\login_athena.conf':
+伺服器端的雜湊驗證設定位於 'conf\\login_athena.conf'：
 
-// Client MD5 hash check
-// If turned on, the login server will check if the client's hash matches
-// the value below, and will not connect tampered clients.
-// Note: see 'doc/md5_hashcheck.txt' for more details.
+```conf
+// 客戶端 MD5 雜湊驗證
+// 啟用後，登入伺服器會檢查客戶端雜湊值是否符合下方設定，
+// 並拒絕連線遭到竄改的客戶端。
+// 注意：詳細資訊請參閱 'doc/md5_hashcheck.txt'。
 client_hash_check: off
 
-// Client MD5 hashes
-// The client with the specified hash can be used to log in by players with
-// a group_id equal to or greater than the given value.
-// If you specify 'disabled' as hash, players with a group_id greater than or
-// equal to the given value will be able to log in regardless of hash (and even
-// if their client does not send a hash at all.)
-// Format: group_id, hash
-// Note: see 'doc/md5_hashcheck.txt' for more details.
+// 客戶端 MD5 雜湊值
+// 雜湊值符合指定設定的客戶端，可供 group_id 大於或等於指定值的玩家登入。
+// 若將雜湊值指定為 'disabled'，則 group_id 大於或等於指定值的玩家，
+// 不論客戶端雜湊值為何，甚至客戶端完全沒有傳送雜湊值，都可以登入。
+// 格式：group_id, hash
+// 注意：詳細資訊請參閱 'doc/md5_hashcheck.txt'。
 client_hash: 0, 113e195e6c051bb1cfb12a644bb084c5
 client_hash: 10, cb1ea78023d337c38e8ba5124e2338ae
 client_hash: 99, disabled
+```
 
-To enable MD5 hash checks, set 'client_hash_check' to 'on' and add one
-'client_hash' entry for each client you want to use.
-The group_id can be any of the groups in 'conf/groups.conf', and it is
-useful in case if you want to allow GMs to use a different client
-than normal players; for example, a GM client could be hexed
-differently, perhaps with dual-clienting enabled and chat flood
-disabled.
-You will need to replace the example MD5 hashes with the actual hash of
-your client. You can use any MD5 hash tools to generate it, e.g.:
-- md5sum (command line) on linux
-- WinMD5 on Windows
-- md5 (command line) on Mac OS X
+若要啟用 MD5 雜湊驗證，請將 'client_hash_check' 設為 'on'，並為每個要使用的客戶端新增一筆 'client_hash' 設定。
+
+group_id 可以使用 'conf/groups.conf' 中的任何群組。
+例如，若要讓 GM 使用與一般玩家不同的客戶端，就可以利用此設定；GM 客戶端可以使用不同的 diff，例如啟用雙開功能並停用聊天洗頻限制。
+
+請將範例中的 MD5 雜湊值替換為實際客戶端的雜湊值。
+可使用任何 MD5 雜湊工具產生，例如：
+
+- Linux：md5sum（命令列工具）
+- Windows：WinMD5
+- macOS：md5（命令列工具）
