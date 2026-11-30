@@ -2980,7 +2980,7 @@ TIMER_FUNC(map_removemobs_timer){
 	count = map_foreachinmap(map_removemobs_sub, m, BL_MOB);
 
 	if (battle_config.etc_log && count > 0)
-		ShowStatus("Mapa %s: Removido '" CL_WHITE "%d" CL_RESET "' mobs.\n",mapdata->name, count);
+		ShowStatus("地圖 %s：已移除 '" CL_WHITE "%d" CL_RESET "' 隻怪物。\n",mapdata->name, count);
 
 	return 1;
 }
@@ -3839,7 +3839,7 @@ int32 map_readallmaps (void)
 			map_cache_buffer.push_back(map_init_mapcache(fp));
 
 			if( !map_cache_buffer.back() ) {
-				ShowFatalError( "Falha ao inicializar dados do mapcache (%s)..\n", mapdat.c_str());
+				ShowFatalError( "初始化地圖快取資料失敗（%s）。\n", mapdat.c_str());
 				exit(EXIT_FAILURE);
 			}
 
@@ -4318,7 +4318,7 @@ int32 map_sql_init(void)
 		Sql_Free(qsmysql_handle);
 		exit(EXIT_FAILURE);
 	}
-	ShowStatus("Conexao bem-sucedida! (Conexao do servidor de mapas)\n");
+	ShowStatus("地圖伺服器資料庫連線成功！\n");
 
 	if( !default_codepage.empty() ) {
 		if ( SQL_ERROR == Sql_SetEncoding(mmysql_handle, default_codepage.c_str()) )
@@ -4331,7 +4331,7 @@ int32 map_sql_init(void)
 
 int32 map_sql_close(void)
 {
-	ShowStatus("Fechar conexao com o banco de dados do mapa....\n");
+	ShowStatus("正在關閉地圖資料庫連線……\n");
 	Sql_Free(mmysql_handle);
 	Sql_Free(qsmysql_handle);
 	mmysql_handle = nullptr;
@@ -4339,7 +4339,7 @@ int32 map_sql_close(void)
 
 	if (log_config.sql_logs)
 	{
-		ShowStatus("Fechar conexao de log do banco de dados....\n");
+		ShowStatus("正在關閉日誌資料庫連線……\n");
 		Sql_Free(logmysql_handle);
 		logmysql_handle = nullptr;
 	}
@@ -4360,7 +4360,7 @@ int32 log_sql_init(void)
 		Sql_Free(logmysql_handle);
 		exit(EXIT_FAILURE);
 	}
-	ShowStatus("" CL_WHITE "[SQL]" CL_RESET ": '" CL_GREEN "conectou" CL_RESET "' com sucesso ao banco de dados '" CL_WHITE "%s" CL_RESET "'.\n", log_db_db.c_str());
+	ShowStatus("" CL_WHITE "[SQL]" CL_RESET ": '" CL_GREEN "已成功連線" CL_RESET "' 至資料庫 '" CL_WHITE "%s" CL_RESET "'.\n", log_db_db.c_str());
 
 	if( !default_codepage.empty() )
 		if ( SQL_ERROR == Sql_SetEncoding(logmysql_handle, default_codepage.c_str()) )
@@ -5027,7 +5027,7 @@ void map_save_translation_db() {
  * map destructor
  *------------------------------------------*/
 void MapServer::finalize(){
-	ShowStatus("Finalizando...\n");
+	ShowStatus("正在結束……\n");
 	channel_config.closing = true;
 
 	//Ladies and babies first.
@@ -5124,7 +5124,7 @@ void MapServer::finalize(){
 
 	map_sql_close();
 
-	ShowStatus("Finalizado.\n");
+	ShowStatus("已結束。\n");
 }
 
 static int32 map_abort_sub(map_session_data* sd, va_list ap)
@@ -5147,7 +5147,7 @@ void MapServer::handle_crash(){
 	static int32 run = 0;
 	//Save all characters and then flush the inter-connection.
 	if (run) {
-		ShowFatalError("Server has crashed while trying to save characters. Character data can't be saved!\n");
+		ShowFatalError("儲存角色資料時伺服器發生崩潰，角色資料無法保存！\n");
 		return;
 	}
 	run = 1;
@@ -5298,7 +5298,7 @@ void map_data::copyFlags(const map_data& other) {
 
 /// Called when a terminate signal is received.
 void MapServer::handle_shutdown(){
-	ShowStatus("Desligando...\n");
+	ShowStatus("正在關閉……\n");
 #ifdef TRANSLATION_API
 	map_save_translation_db();
 #endif
@@ -5454,7 +5454,7 @@ bool MapServer::initialize( int32 argc, char *argv[] ){
 	if (battle_config.pk_mode)
 		ShowNotice("伺服器目前以「" CL_WHITE "PK 模式" CL_RESET "」模式執行。\n");
 
-	ShowStatus("O servidor esta '" CL_GREEN "pronto" CL_RESET "' e escutando na porta '" CL_WHITE "%d" CL_RESET "'.\n\n", map_port);
+	ShowStatus("地圖伺服器目前'" CL_GREEN "已就緒" CL_RESET "'，正在監聽連接埠 '" CL_WHITE "%d" CL_RESET "'.\n\n", map_port);
 
 	if( console ){ //start listening
 		add_timer_func_list(parse_console_timer, "parse_console_timer");
