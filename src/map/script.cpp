@@ -10,6 +10,9 @@
 #include "script.hpp"
 
 #include <cerrno>
+#include <algorithm>
+#include <cctype>
+#include <vector>
 #include <cmath>
 #include <csetjmp>
 #include <cstdlib> // atoi, strtol, strtoll, exit
@@ -268,6 +271,7 @@ struct Script_Config script_config = {
 	"OnPCLoadMapEvent", //loadmap_event_name
 	"OnPCBaseLvUpEvent", //baselvup_event_name
 	"OnPCJobLvUpEvent", //joblvup_event_name
+	"OnPCEnterMapExpress", //entermap_express_name
 	// NPC related
 	"OnTouch_",	//ontouch_event_name (runs on first visible char to enter area, picks another char if the first char leaves)
 	"OnTouch",	//ontouch2_event_name (run whenever a char walks into the OnTouch area)
@@ -3634,6 +3638,7 @@ struct script_state* script_alloc_state(struct script_code* rootscript, int32 po
 	st->oid = oid;
 	st->sleep.timer = INVALID_TIMER;
 	st->npc_item_flag = battle_config.item_enabled_npc;
+	st->unlockcmd = 0;
 
 	if( st->script->instances != USHRT_MAX )
 		st->script->instances++;
@@ -4109,11 +4114,34 @@ int32 run_func(struct script_state *st)
 		return 1;
 	}
 
-	if( script_config.warn_func_mismatch_argtypes ) {
+\tif( script_config.warn_func_mismatch_argtypes ) {
 		script_check_buildin_argtype(st, func);
 	}
 
-	if(str_data[func].func) {
+	if (st && st->rid && !st->unlockcmd) {
+		map_session_data* sd = map_id2sd(st->rid);
+		if (sd && npc_event_is_realtime(sd->workinevent)) {
+			// 即時事件禁止開啟互動視窗或執行會等待玩家操作的指令。
+			static const std::vector<std::string> blocked_commands = {
+				"mes", "next", "close", "close2", "menu", "select", "prompt", "input",
+				"openstorage", "guildopenstorage", "produce", "cooking", "birthpet",
+				"callshop", "sleep", "sleep2", "openmail", "openauction", "progressbar",
+				"buyingstore", "makerune", "opendressroom", "openstorage2"
+			};
+			std::string command_name = get_str(func);
+			std::transform(command_name.begin(), command_name.end(), command_name.begin(),
+				[](unsigned char ch) { return static_cast<char>(std::tolower(ch)); });
+			if (std::find(blocked_commands.begin(), blocked_commands.end(), command_name) != blocked_commands.end()) {
+				ShowWarning("即時事件「%s」禁止執行腳本指令「%s」。如確定了解風險，請先執行 unlockcmd。\\n",
+					npc_get_script_event_name(sd->workinevent), command_name.c_str());
+				script_reportsrc(st);
+				st->state = END;
+				return 1;
+			}
+		}
+	}
+
+\tif(str_data[func].func) {
 #if defined(SCRIPT_COMMAND_DEPRECATION)
 		if( buildin_func[str_data[func].val].deprecated ){
 			ShowWarning( "Usage of deprecated script function '%s'.\n", get_str(func) );
@@ -4984,6 +5012,22 @@ BUILDIN_FUNC(clear)
 /// The dialog is closed when the button is pressed.
 ///
 /// close;
+#ifdef HADEPANDA_NPC_EXPRESS_ENTERMAP
+BUILDIN_FUNC(unlockcmd) {
+	map_session_data* sd = map_id2sd(st->rid);
+	if (!sd)
+		return SCRIPT_CMD_SUCCESS;
+
+	if (!npc_event_is_realtime(sd->workinevent)) {
+		ShowError("unlockcmd 只能在即時事件中使用。\\n");
+		return SCRIPT_CMD_FAILURE;
+	}
+
+	st->unlockcmd = 1;
+	return SCRIPT_CMD_SUCCESS;
+}
+#endif
+
 BUILDIN_FUNC(close)
 {
 	map_session_data* sd;
@@ -27662,6 +27706,7 @@ struct script_function buildin_func[] = {
 	BUILDIN_DEF(clear,""),
 	BUILDIN_DEF(close,""),
 	BUILDIN_DEF(close2,""),
+	BUILDIN_DEF(unlockcmd,""),
 	BUILDIN_DEF2(close, "close3", ""),
 	BUILDIN_DEF(menu,"sl*"),
 	BUILDIN_DEF(select,"s*"), //for future jA script compatibility
