@@ -5284,7 +5284,7 @@ static const char* npc_parse_mob(char* w1, char* w2, char* w3, char* w4, const c
 	}
 
 	if (w4count > 2 && delay != 5000 && delay < battle_config.mob_respawn_time) {
-		ShowWarning("npc_parse_mob：怪物 ID %d 的延遲時間 %u 無效（檔案 '%s' 第 '%d' 行），已改用 5 秒。\n", delay, mob_id, filepath, strline(buffer, start - buffer));
+		ShowWarning("npc_parse_mob：延遲時間 %u（怪物 ID：%d）無效（檔案 '%s' 第 '%d' 行），已改用 5 秒。\n", delay, mob_id, filepath, strline(buffer, start - buffer));
 		mob.delay1 = 5000;
 	}
 	else
@@ -5292,19 +5292,19 @@ static const char* npc_parse_mob(char* w1, char* w2, char* w3, char* w4, const c
 
 	if (mob.state.size > SZ_BIG && size != -1)
 	{
-		ShowError("npc_parse_mob：怪物 ID %d 的體型數值 %d 無效（檔案 '%s' 第 '%d' 行）。\n", mob.state.size, mob_id, filepath, strline(buffer, start - buffer));
+		ShowError("npc_parse_mob：體型數值 %d（怪物 ID：%d）無效（檔案 '%s' 第 '%d' 行）。\n", mob.state.size, mob_id, filepath, strline(buffer, start - buffer));
 		return strchr(start, '\n');
 	}
 
 	if ((mob.state.ai < AI_NONE || mob.state.ai >= AI_MAX) && ai != -1)
 	{
-		ShowError("npc_parse_mob：怪物 ID %d 的 AI 類型 %d 無效（檔案 '%s' 第 '%d' 行）。\n", mob.state.ai, mob_id, filepath, strline(buffer, start - buffer));
+		ShowError("npc_parse_mob：AI 類型 %d（怪物 ID：%d）無效（檔案 '%s' 第 '%d' 行）。\n", mob.state.ai, mob_id, filepath, strline(buffer, start - buffer));
 		return strchr(start, '\n');
 	}
 
 	if ((mob_lv == 0 || mob_lv > MAX_LEVEL) && mob_lv != -1)
 	{
-		ShowError("npc_parse_mob：怪物 ID %d 的等級 %d 無效（檔案 '%s' 第 '%d' 行）。\n", mob_lv, mob_id, filepath, strline(buffer, start - buffer));
+		ShowError("npc_parse_mob：等級 %d（怪物 ID：%d）無效（檔案 '%s' 第 '%d' 行）。\n", mob_lv, mob_id, filepath, strline(buffer, start - buffer));
 		return strchr(start, '\n');
 	}
 
@@ -5323,7 +5323,7 @@ static const char* npc_parse_mob(char* w1, char* w2, char* w3, char* w4, const c
 		mob.state.ai = static_cast<enum mob_ai>(ai);
 
 	if (mob.xs < 0) {
-		ShowWarning("npc_parse_mob：怪物 ID %d 的 X 軸生成範圍 %hd 為負數（檔案 '%s' 第 '%d' 行），已改用整張地圖範圍。\n", mob.xs, mob_id, filepath, strline(buffer, start - buffer));
+		ShowWarning("npc_parse_mob：X 軸生成範圍 %hd（怪物 ID：%d）為負數（檔案 '%s' 第 '%d' 行），已改用整張地圖範圍。\n", mob.xs, mob_id, filepath, strline(buffer, start - buffer));
 		mob.xs = 0;
 	}
 	else if (mob.xs == 0 && mob.x > 0) {
@@ -5333,7 +5333,7 @@ static const char* npc_parse_mob(char* w1, char* w2, char* w3, char* w4, const c
 	}
 
 	if (mob.ys < 0) {
-		ShowWarning("npc_parse_mob：怪物 ID %d 的 Y 軸生成範圍 %hd 為負數（檔案 '%s' 第 '%d' 行），已改用整張地圖範圍。\n", mob.ys, mob_id, filepath, strline(buffer, start - buffer));
+		ShowWarning("npc_parse_mob：Y 軸生成範圍 %hd（怪物 ID：%d）為負數（檔案 '%s' 第 '%d' 行），已改用整張地圖範圍。\n", mob.ys, mob_id, filepath, strline(buffer, start - buffer));
 		mob.ys = 0;
 	}
 	else if (mob.ys == 0 && mob.y > 0) {
