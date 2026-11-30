@@ -282,9 +282,9 @@
 		- cid：角色識別碼
 		-type:
 		-type:
-			1: account2 registry (only one used atm)
-			2: account registry
-			3: char registry
+			1：第二組帳號註冊資料（目前僅使用此類型）
+			2：帳號註冊資料
+			3：角色註冊資料
 		- str : 註冊資料中的變數名稱
 		- value : 註冊資料中的變數值
 	desc:
@@ -549,11 +549,11 @@
 		- aid: 帳號識別碼
 		- cid: 角色識別碼
 		-type:
-			1: account2 registry
-			2: account registry
-			3: char registry
-		-str: register variable identity, (variable name)
-		-value: variable value
+			1：第二組帳號註冊資料
+			2：帳號註冊資料
+			3：角色註冊資料
+		-str：註冊變數識別資料（變數名稱）
+		-value：變數值
 	desc:
 		- map-server 要求 char-server 儲存註冊資料。（type=1 時會將資料轉送至 login-server。）
 
@@ -566,9 +566,9 @@
 		- cmd：封包識別碼 (0x3005)
 		- aid:
 		- cid:
-		-acc_reg2 : request  account registry (permanent variable of account, save on login-server)
-		-acc_reg : request account registry (permanent variable of account , save on char-server)
-		-ch_reg :  request char registry (permanent variable of char)
+		-acc_reg2：要求取得帳號註冊資料（帳號永久變數，儲存於 login-server）
+		-acc_reg：要求取得帳號註冊資料（帳號永久變數，儲存於 char-server）
+		-ch_reg：要求取得角色註冊資料（角色永久變數）
 	desc:
 		- 要求取得此玩家的註冊資料。
 
