@@ -4059,167 +4059,170 @@ GrandPeco（十字軍系列職業）或 Gryphon（皇家禁衛隊）。
 //
 ---------------------------------------
 
-*attachrid(<ID da conta>{,force})
-*desanexar;
+*attachrid(<帳號 ID>{,force})
+*detachrid;
 
-Esses comandos permitem a manipulação do player atualmente anexado ao script.
-Enquanto 'attachrid' permite anexar um jogador diferente usando seu ID de conta
-para o parâmetro RID, 'detachrid' faz com que os seguintes comandos sejam executados como se o
-o script nunca foi invocado por um jogador.
+這些指令可管理目前附加至腳本的玩家。
+'attachrid' 可透過帳號 ID 將另一名玩家附加至 RID；
+'detachrid' 則會讓後續指令在沒有玩家附加的狀態下執行，
+就像腳本最初並非由玩家觸發一樣。
 
-O comando retorna falso se o jogador não puder ser anexado (se a conta estiver offline
-ou não existe) e verdadeiro em caso de sucesso.
+若無法附加玩家（例如帳號離線或不存在），指令會回傳 false；
+成功時則回傳 true。
 
-Por padrão o comando é executado com força, o que faz com que o jogador seja anexado
-mesmo que ele esteja atualmente vinculado a outro script. Como nem sempre é esse o caso
-comportamento desejado você também pode especificar falso para o comando e ele retornará apenas
-verdadeiro se o player estiver online e não estiver anexado a outro script.
+預設情況下，指令會強制附加玩家，即使該玩家目前已附加至另一個腳本。
+若不希望強制附加，可將 force 設為 false；
+此時只有玩家在線，且尚未附加至其他腳本時，才會回傳 true。
 
 ---------------------------------------
 
-*addrid(<tipo>{,<sinalizador>{,<parâmetros>}});
+*addrid(<類型>{,<旗標>{,<參數>}};
 
-Este comando anexará outros RIDs ao script atual sem desanexar o
-invocando RID. Ele retorna 1 se bem-sucedido e 0 em caso de falha.
+此指令會在不解除目前觸發腳本玩家 RID 的情況下，
+將其他 RID 附加至目前腳本。
+成功時回傳 1，失敗時回傳 0。
 
-<type> determina quais RIDs são anexados:
-0: Todos os jogadores no servidor.
-1: Todos os jogadores no mapa do jogador invocador, ou do NPC invocador, se nenhum jogador estiver anexado.
-2: Membros do grupo com uma ID de grupo específica.
-    [ Parâmetros: <id da parte> ]
-3: Membros da guilda com uma ID de guilda específica.
-    [ Parâmetros: <id da guilda> ]
-4: Todos os jogadores em uma área específica do mapa do jogador invocador (ou NPC).
-    [ Parâmetros: <x0>,<y0>,<x1>,<y1> ]
-5: Todos os jogadores no mapa.
-    [ Parâmetros: "<nome do mapa>" ]
-6: Membros do campo de batalha de uma ID de campo de batalha especificada.
-    [ Parâmetros: <id do campo de batalha> ]
-7: Membros de clã de um ID de clã especificado.
-    [ Parâmetros: <id do clã> ]
-ID da conta: se o tipo for ID da conta, anexe o ID da conta especificado.
+<類型> 決定要附加哪些 RID：
 
-<flag> pode impedir que certos jogadores sejam anexados:
-0: Os jogadores estão sempre anexados. (padrão)
-1: Jogadores que estejam executando outro script não serão anexados.
+0：伺服器中的所有玩家。
+1：觸發腳本玩家所在地圖的所有玩家；若沒有附加玩家，則使用觸發腳本 NPC 所在地圖。
+2：指定隊伍 ID 的所有成員。
+   [參數：<隊伍 ID>]
+3：指定公會 ID 的所有成員。
+   [參數：<公會 ID>]
+4：觸發腳本玩家（或 NPC）所在地圖之指定區域內的所有玩家。
+   [參數：<x0>,<y0>,<x1>,<y1>]
+5：指定地圖上的所有玩家。
+   [參數："<地圖名稱>"]
+6：指定戰場 ID 的所有成員。
+   [參數：<戰場 ID>]
+7：指定氏族 ID 的所有成員。
+   [參數：<氏族 ID>]
+
+若 <類型> 為帳號 ID，則會直接附加指定的帳號 ID。
+
+<旗標> 可用來排除部分玩家：
+
+0：一律附加玩家（預設）。
+1：若玩家目前正在執行其他腳本，則不附加該玩家。
 
 ---------------------------------------
 
 *rid2name(<rid>)
 
-Converte rid para nome. Nota: O jogador/monstro/NPC deve estar online/habilitado.
-Bom para PCKillEvent, onde você pode converter 'killedrid' para o nome do jogador.
+將 RID 轉換為名稱。
+注意：玩家、怪物或 NPC 必須在線或處於啟用狀態。
 
-Observação: rid2name pode não produzir nomes de personagens corretos, pois rid = id da conta.
-      Ele retornará apenas o caractere online atual da conta.
+此函式適合用於 PCKillEvent 等事件，
+可將 'killedrid' 轉換為玩家名稱。
 
----------------------------------------
-
-*mensagem "<nome do personagem>","<mensagem>";
-
-Esse comando enviará uma mensagem para a janela de bate-papo do personagem especificado
-pelo nome. O texto também aparecerá acima da cabeça desse personagem. Não será
-ser visto por mais ninguém.
+注意：RID 實際上是帳號 ID，因此 rid2name 不一定會回傳正確的角色名稱；
+它只會回傳該帳號目前在線的角色名稱。
 
 ---------------------------------------
 
-*dispbottom "<mensagem>"{,<cor>{,<id_caractere>}};
+*message "<角色名稱>","<訊息>";
 
-Este comando enviará a mensagem fornecida com cor para o chat do personagem que a invoca.
-janela. O formato da cor é RGB (0xRRGGBB). A cor é
-por padrão verde
-
----------------------------------------
-
-*showscript "<mensagem>"{,<GID>, <sinalizador>};
-
-Faz com que o jogador ou GID anexado diga uma mensagem como se estivesse gritando o nome de uma habilidade, a mensagem
-será visto por todos ao redor, mas não na janela de bate-papo.
-flag: Especificar alvo
-   ÁREA - A mensagem é enviada aos jogadores nas proximidades da fonte (padrão).
-   SELF - A mensagem é enviada somente para o jogador anexado.
+將訊息傳送至指定角色的聊天視窗。
+訊息也會顯示在該角色頭上，其他玩家無法看見。
 
 ---------------------------------------
 
-*warp "<nome do mapa>",<x>,<y>{,<id do caractere>};
+*dispbottom "<訊息>"{,<顏色>{,<char_id>}};
 
-Este comando levará o caractere de invocação ou <char id>, se especificado, para o mapa especificado e, se
-desejado, coordenadas especificadas também, mas estas podem ser aleatórias.
-
-	warp "lugar",50,55;
-
-Isso os levaria para X 50 Y 55 no mapa chamado "lugar". Se seu X e Y
-coordenadas pousam em um quadrado do mapa intransponível, ele enviará o personagem distorcido
-para um lugar aleatório. O mesmo acontecerá se ambos forem zero:
-
-	warp "lugar",0,0;
-
-Observe que, embora teletransportar as pessoas para as coordenadas 0,0 normalmente as levará para
-um lugar aleatório, não é certo que sempre será assim. Droga se eu sei onde é isso
-na verdade codificado, pode ser que isso aconteça porque o quadrado 0,0 é intransitável
-em todos os mapas oficiais. Se você estiver usando mapas personalizados, cuidado.
-
-Há também três 'nomes de mapas' especiais que você pode usar.
-
-"Aleatório" teletransportará o jogador aleatoriamente no mapa atual.
-"Salvar" e "Ponto de salvamento" levarão o jogador de volta ao seu ponto de salvamento.
+將指定顏色的訊息傳送至觸發腳本角色的聊天視窗。
+顏色格式為 RGB（0xRRGGBB），預設為綠色。
 
 ---------------------------------------
 
-*areawarp "<do nome do mapa>",<x1>,<y1>,<x2>,<y2>,"<para o nome do mapa>",<x3>,<y3>{,<x4>,<y4>};
+*showscript "<訊息>"{,<GID>,<旗標>};
 
-Este comando é semelhante ao 'warp', no entanto, não fará referência à invocação
-personagem, mas sim todos os personagens dentro de uma área específica, definida pelo
-quadrado x1/y1-x2/y2, será distorcido. Ninguém fora da área será afetado,
-incluindo o personagem ativador, se estiverem fora da área.
+讓附加玩家或指定 GID 顯示訊息，效果類似喊出技能名稱。
+訊息會顯示給附近所有玩家，但不會出現在聊天視窗。
 
-	areawarp "lugar",10,10,120,120,"lugar2",150,150;
-
-Todos que estão na área entre X 10 Y 10 e X 120 Y 120, em um quadrado
-a forma, no mapa chamada "lugar", será afetada e distorcida para "lugar2" X 150
-E 150
-
-	areawarp "lugar",10,10,120,120,"lugar2",0,0;
-
-Ao usar ,0,0; como coordenadas de destino, ele pegará todos os caracteres em
-a área afetada para um conjunto aleatório de coordenadas em "place2".
-
-	areawarp "lugar",10,10,120,120,"lugar2",150,150,200,200;
-
-Ao utilizar os parâmetros opcionais x4 e y4, as coordenadas de destino serão um
-lugar aleatório dentro do quadrado x3/y3-x4/y4 definido.
-
-Assim como 'warp', areawarp também irá warp explicitamente os personagens aleatoriamente para o
-mapa atual se você der o 'nome do mapa' como "Aleatório".
-
-Veja também 'warp'.
+<旗標> 用來指定訊息接收對象：
+AREA：傳送給訊息來源附近的玩家（預設）。
+SELF：只傳送給目前附加的玩家。
 
 ---------------------------------------
 
-*warpparty "<para_nome_do_mapa>",<x>,<y>,<id_da_parte>,{"<de_nome_do_mapa>",<intervalo x>,<intervalo y>};
+*warp "<地圖名稱>",<x>,<y>{,<char_id>};
 
-Teleporta um grupo para um mapa e coordenada específicos, dado o ID do grupo, que você pode obter com
-getcharid(1). Você também pode solicitar outro ID de grupo dado o nome de um membro com getcharid(1,<player_name>).
+將觸發腳本角色，或指定的 <char_id>，傳送至指定地圖及座標。
+座標可以指定，也可以使用隨機位置。
 
-Você pode usar os seguintes "nomes de mapa" para comportamento de distorção especial:
-Aleatório: Todos os membros do grupo são aleatoriamente distorcidos em seu mapa atual (como se eles
-              todos usaram uma asa de mosca)
-SavePointAll: Todos os membros do grupo são teletransportados para seus respectivos pontos de salvamento.
-SavePoint: Todos os membros do grupo são teletransportados para o ponto de salvamento do grupo atual.
-              jogador anexado (falhará se não houver nenhum jogador anexado).
-Líder: Todos os membros do grupo são teletransportados para a posição do líder. O líder deve
-              esteja online e no servidor de mapas atual para que isso funcione.
-RandomAll: Todos os membros do grupo são teletransportados para a mesma posição aleatória em seu mapa atual
+	warp "place",50,55;
 
-Se você especificar um from_mapname, 'warpparty' afetará apenas aqueles naquele mapa.
+上述指令會將角色傳送至地圖 "place" 的 X 50、Y 55。
+若指定座標位於無法通行的地圖格，角色便會被傳送至隨機位置。
+若 X 與 Y 都是 0，也會發生相同情況：
 
-Os valores opcionais <range x> e <range y> permitem uma randomização com o
-ponto de dobra do jogador. Os valores serão adicionados ou subtraídos aleatoriamente do <x> fornecido
-e coordenadas <y>.
+	warp "place",0,0;
 
-Exemplo:
-	mes "[Party Warper]";
-	mes "Aqui está!";
+請注意，傳送至座標 0,0 通常會讓角色出現在隨機位置，
+但並不保證每次都如此。
+這個行為的實際程式碼位置並不明確；
+可能是因為所有官方地圖的 0,0 格都無法通行。
+若使用自訂地圖，請特別留意。
+
+此外，也有三個特殊的「地圖名稱」可供使用：
+
+"Random"：將玩家隨機傳送至目前地圖。
+"Save" 與 "SavePoint"：將玩家傳送回自己的儲存點。
+
+---------------------------------------
+
+*areawarp "<來源地圖>",<x1>,<y1>,<x2>,<y2>,"<目的地地圖>",<x3>,<y3>{,<x4>,<y4>};
+
+此指令與 'warp' 類似，但不會只處理觸發腳本的角色，
+而是會傳送指定矩形區域（x1/y1 至 x2/y2）內的所有角色。
+區域以外的角色不會受到影響，
+即使觸發腳本的角色位於區域外，也不會被傳送。
+
+	areawarp "place",10,10,120,120,"place2",150,150;
+
+上述指令會將地圖 "place" 中，X 10、Y 10 至 X 120、Y 120 的矩形區域內所有角色，
+傳送至 "place2" 的 X 150、Y 150。
+
+	areawarp "place",10,10,120,120,"place2",0,0;
+
+目的地座標使用 ,0,0 時，區域內所有角色會被隨機傳送至 "place2"。
+
+	areawarp "place",10,10,120,120,"place2",150,150,200,200;
+
+使用選用參數 x4 與 y4 時，目的地會隨機選擇 x3/y3 至 x4/y4 矩形區域內的位置。
+
+與 'warp' 相同，若目的地地圖名稱指定為 "Random"，
+也會將角色隨機傳送至目前地圖。
+
+另請參閱 'warp'。
+
+---------------------------------------
+
+*warpparty "<目的地地圖>",<x>,<y>,<party_id>,{"<來源地圖>",<range x>,<range y>};
+
+依照指定隊伍 ID，將整個隊伍傳送至指定地圖與座標。
+隊伍 ID 可透過 getcharid(1) 取得；
+也可以透過 getcharid(1,<player_name>)，使用隊員名稱查詢其他隊伍 ID。
+
+可使用下列特殊地圖名稱：
+
+Random：所有隊員會在各自目前所在的地圖隨機傳送（如同使用蒼蠅翅膀）。
+SavePointAll：所有隊員會傳送至各自的儲存點。
+SavePoint：所有隊員會傳送至目前附加玩家的儲存點；
+           若沒有附加玩家，則傳送失敗。
+Leader：所有隊員會傳送至隊長所在位置；
+        隊長必須在線，且位於目前的地圖伺服器。
+RandomAll：所有隊員會傳送至目前地圖上的同一個隨機位置。
+
+若有指定 <來源地圖>，則只會傳送位於該地圖的隊員。
+
+選用參數 <range x> 與 <range y> 可讓傳送位置隨機偏移。
+系統會在指定的 <x> 與 <y> 座標上，隨機加上或減去這兩個範圍值。
+
+範例：
+	mes "[隊伍傳送師]";
+	mes "請出發吧！";
 	close2;
 	.@party_id = getcharid(1);
 	warpparty "prontera",150,100,.@party_id;
@@ -4227,30 +4230,31 @@ Exemplo:
 
 ---------------------------------------
 
-*warpguild "<nome do mapa>",<x>,<y>,<id_da_guild>;
+*warpguild "<地圖名稱>",<x>,<y>,<guild_id>;
 
-Teleporta uma guilda para um mapa e coordenada específicos, dado o ID da guilda, que você pode obter com
-getcharid(2). Você também pode solicitar outro id de guilda dado o nome do membro com getcharid(2,<player_name>).
+依照指定公會 ID，將整個公會傳送至指定地圖與座標。
+公會 ID 可透過 getcharid(2) 取得；
+也可以透過 getcharid(2,<player_name>)，使用公會成員名稱查詢其他公會 ID。
 
-Você pode usar os seguintes "nomes de mapa" para comportamento de distorção especial:
-Aleatório: Todos os membros da guilda são aleatoriamente distorcidos em seu mapa atual (como se eles
-              todos usaram uma asa de mosca)
-SavePointAll: Todos os membros da guilda são teletransportados para seus respectivos pontos de salvamento.
-SavePoint: Todos os membros da guilda são teletransportados para o ponto de salvamento do jogador atual.
-              jogador anexado (falhará se não houver nenhum jogador anexado).
+可使用下列特殊地圖名稱：
 
-Exemplo:
+Random：所有公會成員會在各自目前所在的地圖隨機傳送（如同使用蒼蠅翅膀）。
+SavePointAll：所有公會成員會傳送至各自的儲存點。
+SavePoint：所有公會成員會傳送至目前附加玩家的儲存點；
+           若沒有附加玩家，則傳送失敗。
+
+範例：
 
 warpguild "prontera",x,y,Guild_ID;
 
 ---------------------------------------
 
-*warppartner("<nome do mapa>",<x>,<y>);
+*warppartner("<地圖名稱>",<x>,<y>);
 
-Esta função encontrará o parceiro de casamento do personagem que faz a invocação, se houver, e
-teletransportá-los para o mapa e as coordenadas fornecidas. Ele retornará 1 em caso de sucesso e
-0 se o parceiro não estiver online, o personagem não for casado ou se não houver
-invocando caractere (sem RID). 0,0, como de costume, normalmente será traduzido em coordenadas aleatórias.
+此函式會尋找觸發腳本角色的結婚伴侶（若有），
+並將伴侶傳送至指定地圖與座標。
+成功時回傳 1；若伴侶不在線、角色未婚，或沒有觸發腳本的角色（沒有 RID），則回傳 0。
+與一般傳送相同，0,0 通常會轉換為隨機座標。
 
 ---------------------------------------
 
