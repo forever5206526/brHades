@@ -1,57 +1,57 @@
-//===== rAthena Script =======================================
-//= Sample: Bank Test
+//===== rAthena 腳本範例 =======================================
+//= 範例：銀行測試
 //===== By: ==================================================
 //= rAthena Dev Team
-//===== Last Updated: ========================================
+//===== 最後更新： ========================================
 //= 20140208
-//===== Description: ========================================= 
-//= Contains commands needed for a basic bank.
+//===== 說明： ========================================= 
+//= 包含基本銀行 NPC 所需的腳本指令。
 //============================================================
 
 prontera,162,188,1	script	Bank Test	112,{
 	cutin "kafra_06",2;
 
 	mes "[Bank Test]";
-	mes "Welcome to Prontera's Bank Test.";
-	mes "You can only deposit a minimal of";
-	mes "1000z. What do you want to do?";
+	mes "歡迎來到普隆德拉銀行測試。";
+	mes "最低存款金額為";
+	mes "1000z。您想進行什麼操作？";
 	next;
 	switch (select("Deposit","Withdraw","Exit")) {
 	case 1:
 		mes "[Bank Test]";
-		mes "How much do you want to deposit?";
+		mes "您要存入多少 Zeny？";
 		next;
 		input .@kafrabank;
 
 		if (.@kafrabank < 1000) {
 			mes "[Bank Test]";
-			mes "The minimum deposit is 1000z";
+			mes "最低存款金額為 1000z。";
 			next;
 			break;
 		}
 		if (.@kafrabank > Zeny) {
 			mes "[Bank Test]";
-			mes "You don't have enough money.";
+			mes "您的 Zeny 不足。";
 			next;
 			break;
 		}
 		Zeny -= .@kafrabank;
 		#kafrabank += .@kafrabank;
 		mes "[Bank Test]";
-		mes "You now have ^135445" + Zeny + "z^000000";
-		mes "and your bank account ^135445" + #kafrabank + "z^000000";
+		mes "您目前持有 ^135445" + Zeny + "z^000000";
+		mes "銀行帳戶餘額為 ^135445" + #kafrabank + "z^000000";
 		next;
 		break;
 	case 2:
 		if (#kafrabank == 0) {
 			mes "[Bank Test]";
-			mes "Your bank account is currently empty, you can't withdraw.";
+			mes "您的銀行帳戶目前沒有存款，無法提款。";
 			next;
 			break;
 		}
 		mes "[Bank Test]";
 		mes "Current balance: ^135445" + #kafrabank + "^000000z";
-		mes "How much do you want to withdraw?";
+		mes "您要提領多少 Zeny？";
 		next;
 		input .@kafrabank;
 
@@ -59,15 +59,15 @@ prontera,162,188,1	script	Bank Test	112,{
 			break;
 		if (.@kafrabank > #kafrabank) {
 			mes "[Bank Test]";
-			mes "You can't withdraw more than ^135445"+ #kafrabank + "^000000z.";
+			mes "提領金額不可超過 ^135445"+ #kafrabank + "^000000z.";
 			next;
 			break;
 		}
 		#kafrabank -= .@kafrabank;
 		Zeny += .@kafrabank;
 		mes "[Bank Test]";
-		mes "You now have ^135445" + Zeny + "z^000000";
-		mes "and your bank account ^135445" + #kafrabank + "z^000000";
+		mes "您目前持有 ^135445" + Zeny + "z^000000";
+		mes "銀行帳戶餘額為 ^135445" + #kafrabank + "z^000000";
 		next;
 		break;
 	case 3:
