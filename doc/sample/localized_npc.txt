@@ -1,58 +1,58 @@
-//===== rAthena Script ======================================= 
-//= Sample: Localized NPC
-//===== By: ================================================== 
-//= rAthena Dev Team
-//===== Last Updated: ========================================
+//===== rAthena 腳本範例 ======================================= 
+//= 範例：多語系 NPC（繁體中文示範）
+//===== 作者： ================================================== 
+//= rAthena 開發團隊
+//===== 最後更新： ========================================
 //= 20140208
-//===== Description: ========================================= 
-//= Example of a localized NPC.
+//===== 說明： ========================================= 
+//= 多語系 NPC 範例。
 //= 
-//= There are many ways to do it, this is just one option.
-//= The player has a global account variable ##_langid_ that 
-//= identifies the it's language.
+//= 實作方式有很多種，這裡僅示範其中一種。
+//= 玩家具有全域帳號變數 ##_langid_，用來
+//= 識別目前使用的語言。
 //= 
-//= The default language should always have langid 0.
-//= When a message isn't found for the player's langid 
-//= (strlen = 0), the message from langid 0 is used instead.
+//= 預設語言的 langid 應固定使用 0。
+//= 若找不到玩家 langid 對應的訊息
+//=（strlen = 0），則改用 langid 0 的訊息。
 //= 
-//= Each message is identified by a string that must only 
-//= contain valid variable name characters.
+//= 每則訊息都以字串識別，字串只能
+//= 包含合法的變數名稱字元。
 //= 
 //= void setlang(int langid)
-//= - sets the player's language
+//= - 設定玩家的語言
 //= int getlang(void)
-//= - returns the player's language
+//= - 取得玩家的語言
 //= void setmes2(string name,int langid,string text)
-//= - sets the localized text for name
+//= - 設定指定名稱的在地化文字
 //= string getmes2(string name,int langid)
-//= - returns the localized text of name
+//= - 取得指定名稱的在地化文字
 //= void mes2(string name)
-//= - displays the localized text of name
+//= - 顯示指定名稱的在地化文字
 //= 
 //===== Additional Comments: ================================= 
-//= To use this globally, just put the functions in Global_Functions.txt
+//= 若要全域使用，只需將這些函式放入 Global_Functions.txt。
 //============================================================ 
 
 //////////////////////////////////////////////////////////////
-/// Sets the language of the player account.
-/// @param langid	Languange identifier (0 for default)
+/// 設定玩家帳號的語言。
+/// @param langid	語言識別碼（0 為預設語言）
 function	script	setlang	{
 	##_langid_ = getarg(0);
 	return;
 }
 
 //////////////////////////////////////////////////////////////
-/// Returns the language identifier of the player
+/// 取得玩家的語言識別碼。
 function	script	getlang	{
 	return ##_langid_;
 }
 
 //////////////////////////////////////////////////////////////
-/// Sets a localized text entry.
-/// Does not need a RID attached.
-/// @param name	Message identifier
-/// @param langid	Language identifier (0 for default)
-/// @param text	Text message
+/// 設定一筆在地化文字。
+/// 不需要附加 RID。
+/// @param name	訊息識別名稱
+/// @param langid	語言識別碼（0 為預設語言）
+/// @param text	訊息文字
 function	script	setmes2	{
 	.@mes2_name$  = getarg(0);
 	.@mes2_langid = getarg(1);
@@ -67,11 +67,11 @@ function	script	setmes2	{
 }
 
 //////////////////////////////////////////////////////////////
-/// Sets a localized text entry.
-/// Does not need a RID attached.
-/// @param name	Message identifier
-/// @param langid	Language identifier (0 for default)
-/// @return	Text message
+/// 設定一筆在地化文字。
+/// 不需要附加 RID。
+/// @param name	訊息識別名稱
+/// @param langid	語言識別碼（0 為預設語言）
+/// @return	訊息文字
 function	script	getmes2	{
 	.@mes2_name$  = getarg(0);
 	.@mes2_langid = getarg(1);
@@ -84,49 +84,49 @@ function	script	getmes2	{
 }
 
 //////////////////////////////////////////////////////////////
-/// mes for localized text.
-/// index should be a unique string, made up only of characters 
-/// that are valis as a variable name
-/// @param index	Message identifier
+/// 顯示在地化文字的 mes 函式。
+/// index 必須是唯一字串，且只能由
+/// 合法的變數名稱字元組成。
+/// @param index	訊息識別名稱
 function	script	mes2	{
 	.@mes2_index$ = getarg(0);
 
 	if( getstrlen(.@mes2_index$) == 0 )
-		return; // invalid index
+		return; // 無效的索引
 
-	// print localized text
+	// 顯示在地化文字
 	.@mes2_text$ = callfunc("getmes2",.@mes2_index$,##_langid_);
 	if( getstrlen(.@mes2_text$) == 0 ) {
 		if( ##_langid_ != 0 ) {
-			// revert to default language
+			// 回復為預設語言
 			.@mes2_text$ = callfunc("getmes2",.@mes2_index$,0);
 			if( getstrlen(.@mes2_text$) != 0 )
-				mes .@mes2_text$; // default text
+				mes .@mes2_text$; // 預設文字
 		}
 	} else
-		mes .@mes2_text$; // localized text
+		mes .@mes2_text$; // 在地化文字
 	return;
 }
 
 //////////////////////////////////////////////////////////////
-/// Sample localized NPC
+/// 在地化 NPC 範例
 prontera,155,183,4	script	LocalizedNPC	705,{
-	// Get text for specific languages
+	// 取得指定語言的文字。
 	.@menu1$ = callfunc("getmes2","LNPC_lang",0);
 	.@menu2$ = callfunc("getmes2","LNPC_lang",1);
 	do {
-		// get text that fallbacks to language 0
+		// 取得文字；若無對應內容則回退至語言 0。
 		callfunc "mes2", "LNPC_name";
-		// localized mes
+		// 顯示在地化訊息。
 		callfunc "mes2", "LNPC_lang";
 		callfunc "mes2", "LNPC_text";
 		next;
 
-		switch(select(.@menu1$,.@menu2$,"Cancel"))
+		switch(select(.@menu1$,.@menu2$,"取消"))
 		{
 			case 1:
 			case 2:
-				// Set player language
+				// 設定玩家語言。
 				callfunc "setlang",@menu-1;
 				break;
 		}
@@ -135,14 +135,14 @@ prontera,155,183,4	script	LocalizedNPC	705,{
 	end;
 
 OnInterIfInitOnce:
-	// Load the localized text.
-	// This can be anywhere, as long as it's executed before the coresponding getmes2/mes2 calls
-	//  0 - English (default)
-	//  1 - Portuguese
+	// 載入在地化文字。
+	// 可放在任何位置，但必須在對應的 getmes2／mes2 呼叫之前執行。
+	//  0 - 繁體中文（預設）
+	//  1 - 繁體中文（替代範例）
 	callfunc "setmes2", "LNPC_name", 0, "[LocalizedNPC]";
-	callfunc "setmes2", "LNPC_lang", 0, "EN";
-	callfunc "setmes2", "LNPC_lang", 1, "PT";
-	callfunc "setmes2", "LNPC_text", 0, "Something in english";
-	callfunc "setmes2", "LNPC_text", 1, "Algo em português";
+	callfunc "setmes2", "LNPC_lang", 0, "繁中";
+	callfunc "setmes2", "LNPC_lang", 1, "繁中（備用）";
+	callfunc "setmes2", "LNPC_text", 0, "這是一段繁體中文示範文字";
+	callfunc "setmes2", "LNPC_text", 1, "這是另一段繁體中文示範文字";
 	end;
 }
