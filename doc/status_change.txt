@@ -999,22 +999,22 @@ SC_FLING	()
 	val1:
 
 SC_AVOID	(EFST_HLIF_AVOID)
-	desc: Increase walkspeed for Players and Homunculus
-	val1: Skill Level
-	val2: Walkspeed increase (10 * val1 for Players, 40 * val1 for Homunculus)
+	desc: 提高玩家與突變蜂兵的移動速度。
+	val1: 技能等級
+	val2: 移動速度增加值（玩家為 10 * val1；突變蜂兵為 40 * val1）
 
 SC_CHANGE	(EFST_HLIF_CHANGE)
-	desc: Increase some Homunculus' statuses (VIT, INT); Uses MATK for damage calculation; Sets Homunculus' HP and SP to 10 on expiration; On Pre-Renewal, sets Homunculus' HP and SP to 100% on cast
-	val1: Skill Level
-	val2: VIT increase (20 * val1)
-	val3: INT increase (30 * val1)
+	desc: 提高部分突變蜂兵能力值（VIT、INT）；傷害計算使用 MATK；效果結束時，將突變蜂兵的 HP 與 SP 設為 10；Pre-Renewal 模式下，施放時會將突變蜂兵的 HP 與 SP 設為 100%。
+	val1: 技能等級
+	val2: VIT 增加值 (20 * val1)
+	val3: INT 增加值 (30 * val1)
 
 SC_BLOODLUST	(EFST_HAMI_BLOODLUST)
-	desc: Increase the homunculus ATK and has a chance to leech HP from the target
-	val1: Skill Level
-	val2: ATK increase (20 + (10 * val1))
-	val3: Chance to leech HP (9 * val1)%
-	val4: Leeched HP percentage 20%
+	desc: 提高突變蜂兵的 ATK，並有機率從目標吸取 HP。
+	val1: 技能等級
+	val2: ATK 增加值 (20 + (10 * val1))
+	val3: HP 吸取機率 (9 * val1)%
+	val4: 吸取的 HP 百分比 20%
 
 SC_FLEET	()
 	desc:
@@ -1025,25 +1025,25 @@ SC_SPEED	()
 	val1:
 
 SC_DEFENCE	(EFST_HAMI_DEFENCE)
-	desc: Increase VIT and as result VIT-based DEF of the Player and plain VIT of the Homunculus
-	val1: Skill Level
-	val2: VIT increase for players, DEF increase for homunculus (5 + (5 * val1)) [Renewal], (2 * val1) [Pre-Renewal]
+	desc: 提高 VIT，進而提高玩家依 VIT 計算的 DEF；對突變蜂兵則提高其 VIT。
+	val1: 技能等級
+	val2: 玩家 VIT 增加值／突變蜂兵 DEF 增加值（Renewal：(5 + (5 * val1))；Pre-Renewal：(2 * val1)）
 
 SC_INCASPDRATE	()
-	desc: Increase ASPD
-	val1: +% ASPD
+	desc: 提高 ASPD。
+	val1: ASPD 增加百分比
 
 SC_INCFLEE2	(EFST_PLUSAVOIDVALUE)
-	desc: Increase perfect flee
-	val1: + Flee2
+	desc: 提高完全迴避率。
+	val1: Flee2 增加值
 
 SC_JAILED	()
 	desc:
 	val1:
 
 SC_ENCHANTARMS	(EFST_WEAPONPROPERTY)
-	desc: Changes the element of a target's weapon.
-	val1: Element value from skill_db
+	desc: 變更目標武器的屬性。
+	val1: 取自 skill_db 的屬性值
 
 SC_MAGICALATTACK	()
 	desc:
@@ -1070,51 +1070,51 @@ SC_SUMMER	()
 	val1:
 
 SC_EXPBOOST	(EFST_CASH_PLUSEXP)
-	desc: Increase EXP rate
-	val1: +% EXP
+	desc: 提高經驗值倍率。
+	val1: EXP 增加百分比
 
 SC_ITEMBOOST	(EFST_CASH_RECEIVEITEM)
-	desc: Increase Drop rate
-	val1: +% Drop
+	desc: 提高道具掉落率。
+	val1: 掉落率增加百分比
 
 SC_BOSSMAPINFO	(EFST_CASH_BOSS_ALARM)
-	desc: Used to display Boss location on minimap
-	val1: Boss game ID
-	val2: Used to keep timer message from spamming chat window
+	desc: 用於在小地圖顯示 Boss 位置。
+	val1: Boss 怪物 ID
+	val2: 用於避免計時器訊息重複刷滿聊天視窗
 	val3:
-	val4: Remaining tick
+	val4: 剩餘計時
 
 SC_LIFEINSURANCE	(EFST_CASH_DEATHPENALTY)
-	desc: Remove death pleanlties
+	desc: 移除死亡懲罰。
 	val1:
 
 SC_INCCRI	(EFST_FOOD_CRITICALSUCCESSVALUE)
-	desc: Increase critical value
-	val1: + Critical (100% = 1000)
+	desc: 提高暴擊值。
+	val1: 暴擊增加值（100% = 1000）
 
-SC_INCDEF	()	/* NOT AVAILABLE YET */
+SC_INCDEF	() /* 尚未提供 */
 	desc:
 	val1:
 
-SC_INCBASEATK	()	/* NOT AVAILABLE YET */
+SC_INCBASEATK	() /* 尚未提供 */
 	desc:
 	val1:
 
-SC_FASTCAST	()	/* NOT AVAILABLE YET */
+SC_FASTCAST	() /* 尚未提供 */
 	desc:
 	val1:
 
 SC_MDEF_RATE	(EFST_PROTECT_MDEF)
-	desc: Increase MDef by %
-	val1: +% Mdef
+	desc: 依百分比提高 MDEF。
+	val1: MDEF 增加百分比
 
-SC_HPREGEN	()	/* NOT AVAILABLE YET */
+SC_HPREGEN	() /* 尚未提供 */
 	desc:
 	val1:
 
 SC_INCHEALRATE	(EFST_HEALPLUS)
-	desc: Increase Heal power
-	val1: +% Heal
+	desc: 提高治療能力。
+	val1: 治療量增加百分比
 
 SC_PNEUMA	()
 	desc:
