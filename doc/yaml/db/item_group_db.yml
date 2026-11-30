@@ -1,28 +1,28 @@
 ###########################################################################
-# Item Group Database
+# 道具群組資料庫
 ###########################################################################
 #
-# Item Group Settings
+# 道具群組設定
 #
 ###########################################################################
-# - Group                      Group name of the item.
+# - Group                      道具群組名稱。
 #   SubGroups:
 #     - SubGroup:              SubGroup number associated with the list of item. See doc/item_group.txt for more information.
-#       Algorithm:             Type of algorithm associated with SubGroup. (Default: SharedPool)
-#       List:                  List of item(s) for the SubGroup.
-#        - Index               Unique number that can be used to add the same Item with different data in the list.
-#          Item                AegisName of item that will be obtained from this item group.
-#          Rate                Probability to get the item. (Default: 0)
-#          Amount              Amount of item that will be obtained. (Default: 1)
-#          Duration            Makes the item a rental item which will expire within the given amount in minutes. Not intended for use with stackable items. (Default: 0)
-#          Announced           If player obtains this item it will be broadcasted to the server. (Default: false)
-#          UniqueId            Makes the given item(s) have a Unique ID. (Default: UniqueId from item_db)
-#          Stacked             Whether stackable items are given stacked or not. (Default: true)
-#          Named               Inscribes the item with the obtainer's name. (Default: false)
-#          Bound               Binds the obtained item. (Default: None)
-#          RandomOptionGroup   Applies random options of this group to all equipable items (Default: None)
-#          RefineMinimum       Applies at least this refine level to all equipable items (Default: 0)
-#          RefineMaximum       Applies at most this refine level to all equipable items (Default: 0)
-#          Clear               Whether the current datas should be removed. (Optional)
-#       Clear                  Remove the given SubGroup. (Optional)
+#       Algorithm:             子群組使用的演算法類型。（預設值：SharedPool）
+#       List:                  子群組的道具清單。
+#        - Index               唯一編號，可用來在清單中加入具有不同資料的相同道具。
+#          Item                從此道具群組取得的道具 AegisName。
+#          Rate                取得道具的機率。（預設值：0）
+#          Amount              取得的道具數量。（預設值：1）
+#          Duration            將道具設為租賃道具，並於指定分鐘數後到期。不建議用於可堆疊道具。（預設值：0）
+#          Announced           玩家取得此道具時，是否向全伺服器公告。（預設值：false）
+#          UniqueId            是否為取得的道具建立唯一 ID。（預設值：沿用 item_db 的 UniqueId 設定）
+#          Stacked             可堆疊道具是否以堆疊形式給予。（預設值：true）
+#          Named               是否在道具上刻印取得者的名稱。（預設值：false）
+#          Bound               取得道具的綁定類型。（預設值：None）
+#          RandomOptionGroup   將此群組的隨機選項套用至所有可裝備道具。（預設值：None）
+#          RefineMinimum       所有可裝備道具至少套用的精煉等級。（預設值：0）
+#          RefineMaximum       所有可裝備道具最多套用的精煉等級。（預設值：0）
+#          Clear               是否移除目前資料。（選填）
+#       Clear                  移除指定子群組。（選填）
 ###########################################################################
