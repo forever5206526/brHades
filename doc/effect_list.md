@@ -253,141 +253,141 @@
 |245|EF_HOLYCROSS|神聖十字攻擊|
 |246|EF_SHIELDCHARGE|盾擊|
 |247|EF_MAPPILLAR2|地圖光柱動畫 2|
-|248|EF_PROVIDENCE|Resistant Souls|
-|249|EF_SHIELDBOOMERANG|Shield Boomerang|
-|250|EF_SPEARQUICKEN|Spear Quicken|
-|251|EF_DEVOTION|Devotion|
-|252|EF_REFLECTSHIELD|Reflect Shield|
-|253|EF_ABSORBSPIRITS|Absorb Spirit Spheres|
-|254|EF_STEELBODY|Mental Strength (Visual Effect)|
-|255|EF_FLAMELAUNCHER|Elemental Endow (Fire)|
-|256|EF_FROSTWEAPON|Elemental Endow (Water)|
-|257|EF_LIGHTNINGLOADER|Elemental Endow (Wind)|
-|258|EF_SEISMICWEAPON|Elemental Endow (Earth)|
-|259|EF_MAPPILLAR3|Map Light Pillar Animation 3|
-|260|EF_MAPPILLAR4|Map Light Pillar Animation 4|
-|261|EF_GUMGANG2|Fury Cast Animation|
-|262|EF_TEIHIT1|Raging Quadruple Blow|
-|263|EF_GUMGANG3|Raging Quadruple Blow 2|
-|264|EF_TEIHIT2|(Nothing)|
-|265|EF_TANJI|Throw Spirit Sphere|
-|266|EF_TEIHIT1X|Raging Quadruple Blow 3|
-|267|EF_CHIMTO|Occult Impaction|
-|268|EF_STEALCOIN|Steal Coin|
-|269|EF_STRIPWEAPON|Divest Weapon|
-|270|EF_STRIPSHIELD|Divest Shield|
-|271|EF_STRIPARMOR|Divest Armor|
-|272|EF_STRIPHELM|Divest Helm|
-|273|EF_CHAINCOMBO|Raging Quadruple Blow 4|
-|274|EF_RG_COIN|Steal Coin Animation|
-|275|EF_BACKSTAP|Back Stab Animation|
-|276|EF_TEIHIT3|Raging Thrust|
-|277|EF_BOTTOM_DISSONANCE|Dissoance Map Unit|
-|278|EF_BOTTOM_LULLABY|Lullaby Map Unit|
-|279|EF_BOTTOM_RICHMANKIM|Mr Kim a Rich Man Map Unit|
-|280|EF_BOTTOM_ETERNALCHAOS|Eternal Chaos Map Unit|
-|281|EF_BOTTOM_DRUMBATTLEFIELD|A Drum on the Battlefield Map Unit|
-|282|EF_BOTTOM_RINGNIBELUNGEN|The Ring Of Nibelungen Map Unit|
-|283|EF_BOTTOM_ROKISWEIL|Loki's Veil Map Unit|
-|284|EF_BOTTOM_INTOABYSS|Into the Abyss Map Unit|
-|285|EF_BOTTOM_SIEGFRIED|Invunerable Siegfriend Map Unit|
-|286|EF_BOTTOM_WHISTLE|A Wistle Map Unit|
-|287|EF_BOTTOM_ASSASSINCROSS|Assassin Cross of Sunset Map Unit|
-|288|EF_BOTTOM_POEMBRAGI|A Poem of Bragi Map Unit|
-|289|EF_BOTTOM_APPLEIDUN|The Apple Of Idun Map Unit|
-|290|EF_BOTTOM_UGLYDANCE|Ugly Dance Map Unit|
-|291|EF_BOTTOM_HUMMING|Humming Map Unit|
-|292|EF_BOTTOM_DONTFORGETME|Please don't Forget Me Map Unit|
-|293|EF_BOTTOM_FORTUNEKISS|Fortune's Kiss Map Unit|
-|294|EF_BOTTOM_SERVICEFORYOU|Service For You Map Unit|
-|295|EF_TALK_FROSTJOKE|Frost Joke|
-|296|EF_TALK_SCREAM|Scream|
-|297|EF_POKJUK|Fire Works (Visual Effect)|
-|298|EF_THROWITEM|Acid Terror Animnation|
-|299|EF_THROWITEM2|(Nothing)|
-|300|EF_CHEMICALPROTECTION|Chemical Protection|
-|301|EF_POKJUK_SOUND|Fire Works (Sound Effect)|
-|302|EF_DEMONSTRATION|Bomb|
-|303|EF_CHEMICAL2|(Unused)|
-|304|EF_TELEPORTATION2|Teleportation Animation|
-|305|EF_PHARMACY_OK|Pharmacy Success|
-|306|EF_PHARMACY_FAIL|Pharmacy Failed|
-|307|EF_FORESTLIGHT|Forest Light 1|
-|308|EF_THROWITEM3|Throw Stone|
-|309|EF_FIRSTAID|First Aid|
-|310|EF_SPRINKLESAND|Sprinkle Sand|
-|311|EF_LOUD|	Crazy Uproar|
-|312|EF_HEAL|	Heal Effect|
-|313|EF_HEAL2|Heal Effect 2|
-|314|EF_EXIT2|Old Map Exit effect (Unused)|
-|315|EF_GLASSWALL2|Safety Wall|
-|316|EF_READYPORTAL2|Warp Portal Animation 1|
-|317|EF_PORTAL2|Warp Portal Animation 2|
-|318|EF_BOTTOM_MAG|Magnus Exorcisimus Map Unit|
-|319|EF_BOTTOM_SANC|Sanctuary Map Unit|
-|320|EF_HEAL3|Offensive Heal|
-|321|EF_WARPZONE2|Warp NPC|
-|322|EF_FORESTLIGHT2|Forest Light 2|
-|323|EF_FORESTLIGHT3|Forest Light 3|
-|324|EF_FORESTLIGHT4|Forest Light 4|
-|325|EF_HEAL4|Heal Effect 4|
-|326|EF_FOOT|	Chase Walk Left Foot|
-|327|EF_FOOT2|Chse Walk Right Foot|
-|328|EF_BEGINASURA|Monk Asura Strike|
-|329|EF_TRIPLEATTACK|Triple Strike|
-|330|EF_HITLINE|Combo Finish|
-|331|EF_HPTIME|Natural HP Regeneration|
-|332|EF_SPTIME|Natural SP Regeneration|
-|333|EF_MAPLE|Autumn Leaves|
-|334|EF_BLIND|Blind|
-|335|EF_POISON|Poison|
-|336|EF_GUARD|Kyrie Eleison/Parrying Shield|
-|337|EF_JOBLVUP50|Class Change|
-|338|EF_ANGEL2|Super Novice/Taekwon Level Up Angel|
-|339|EF_MAGNUM2|Spiral Pierce|
-|340|EF_CALLZONE|(Nothing)|
-|341|EF_PORTAL3|Wedding Warp Portal|
-|342|EF_COUPLECASTING|Wedding Skill|
-|343|EF_HEARTCASTING|Another Merry Skill|
-|344|EF_ENTRY2|Character map entry effect|
-|345|EF_SAINTWING|Wings (Animated)|
-|346|EF_SPHEREWIND|Like Moonlight But Blue|
-|347|EF_COLORPAPER|Wedding Ceremony|
-|348|EF_LIGHTSPHERE|Like 1000 Blade trepassing|
-|349|EF_WATERFALL|Waterfall (Horizonatal)|
-|350|EF_WATERFALL_90|Waterfall (Vertical)|
-|351|EF_WATERFALL_SMALL|Small Waterfall (Horizonatal)|
-|352|EF_WATERFALL_SMALL_90|Small Waterfall (Vertical)|
-|353|EF_WATERFALL_T2|Dark Waterfall (Horizonatal)|
-|354|EF_WATERFALL_T2_90|Dark Waterfall (Vertical)|
-|355|EF_WATERFALL_SMALL_T2|Dark Small Waterfall (Horizonatal)|
-|356|EF_WATERFALL_SMALL_T2_90|Dark Small Waterfall (Vertical)|
-|357|EF_MINI_TETRIS|(Nothing)|
-|358|EF_GHOST|Niflheim Ghost|
-|359|EF_BAT|	Niflheim Bat Slow|
-|360|EF_BAT2|	Niflheim Bat Fast|
-|361|EF_SOULBREAKER|Soul Destroyer|
-|362|EF_LEVEL99_4|Trancendant Level 99 Aura 1|
-|363|EF_VALLENTINE|Valentine Day Heart With Wings|
-|364|EF_VALLENTINE2|Valentine Day Heart|
-|365|EF_PRESSURE|Gloria Domini|
-|366|EF_BASH3D|Martyr's Reckoning|
-|367|EF_AURABLADE|Aura Blade|
-|368|EF_REDBODY|Berserk|
-|369|EF_LKCONCENTRATION|Concentration|
-|370|EF_BOTTOM_GOSPEL|Gospel Map Unit|
-|371|EF_ANGEL|Level Up|
-|372|EF_DEVIL|Death|
-|373|EF_DRAGONSMOKE|House Smoke|
-|374|EF_BOTTOM_BASILICA|Basilica|
-|375|EF_ASSUMPTIO|Assumptio (Visual Effect)|
-|376|EF_HITLINE2|Palm Strike|
-|377|EF_BASH3D2|Matyr's Reckoning 2|
-|378|EF_ENERGYDRAIN2|Soul Drain (1st Part)|
-|379|EF_TRANSBLUEBODY|Soul Drain (2nd Part)|
-|380|EF_MAGICCRASHER|Magic Crasher|
-|381|EF_LIGHTSPHERE2|Blue Starburst (Unknown use)|
-|382|EF_LIGHTBLADE|(Nothing)|
+|248|EF_PROVIDENCE|靈魂庇護|
+|249|EF_SHIELDBOOMERANG|盾牌迴旋投擲|
+|250|EF_SPEARQUICKEN|長矛加速|
+|251|EF_DEVOTION|犧牲|
+|252|EF_REFLECTSHIELD|反射盾|
+|253|EF_ABSORBSPIRITS|吸收氣彈|
+|254|EF_STEELBODY|金剛不壞（視覺效果）|
+|255|EF_FLAMELAUNCHER|火屬性武器附加|
+|256|EF_FROSTWEAPON|水屬性武器附加|
+|257|EF_LIGHTNINGLOADER|風屬性武器附加|
+|258|EF_SEISMICWEAPON|地屬性武器附加|
+|259|EF_MAPPILLAR3|地圖光柱動畫 3|
+|260|EF_MAPPILLAR4|地圖光柱動畫 4|
+|261|EF_GUMGANG2|狂暴詠唱動畫|
+|262|EF_TEIHIT1|猛龍誇強擊|
+|263|EF_GUMGANG3|猛龍誇強擊 2|
+|264|EF_TEIHIT2|無效果|
+|265|EF_TANJI|投擲氣彈|
+|266|EF_TEIHIT1X|猛龍誇強擊 3|
+|267|EF_CHIMTO|阿修羅霸凰拳衝擊|
+|268|EF_STEALCOIN|偷取金幣|
+|269|EF_STRIPWEAPON|卸除武器|
+|270|EF_STRIPSHIELD|卸除盾牌|
+|271|EF_STRIPARMOR|卸除鎧甲|
+|272|EF_STRIPHELM|卸除頭盔|
+|273|EF_CHAINCOMBO|連續技|
+|274|EF_RG_COIN|偷取金幣動畫|
+|275|EF_BACKSTAP|背刺動畫|
+|276|EF_TEIHIT3|猛龍誇強擊|
+|277|EF_BOTTOM_DISSONANCE|不協和音地圖單位|
+|278|EF_BOTTOM_LULLABY|搖籃曲地圖單位|
+|279|EF_BOTTOM_RICHMANKIM|富翁之歌地圖單位|
+|280|EF_BOTTOM_ETERNALCHAOS|永恆混沌地圖單位|
+|281|EF_BOTTOM_DRUMBATTLEFIELD|戰場上的鼓聲地圖單位|
+|282|EF_BOTTOM_RINGNIBELUNGEN|尼伯龍根之戒地圖單位|
+|283|EF_BOTTOM_ROKISWEIL|洛奇的面紗地圖單位|
+|284|EF_BOTTOM_INTOABYSS|深淵之湖地圖單位|
+|285|EF_BOTTOM_SIEGFRIED|齊格菲之歌地圖單位|
+|286|EF_BOTTOM_WHISTLE|口哨地圖單位|
+|287|EF_BOTTOM_ASSASSINCROSS|刺客十字軍的黃昏地圖單位|
+|288|EF_BOTTOM_POEMBRAGI|布萊奇之詩地圖單位|
+|289|EF_BOTTOM_APPLEIDUN|伊登的蘋果地圖單位|
+|290|EF_BOTTOM_UGLYDANCE|醜陋之舞地圖單位|
+|291|EF_BOTTOM_HUMMING|哼唱地圖單位|
+|292|EF_BOTTOM_DONTFORGETME|請不要忘記我地圖單位|
+|293|EF_BOTTOM_FORTUNEKISS|幸運之吻地圖單位|
+|294|EF_BOTTOM_SERVICEFORYOU|為你服務地圖單位|
+|295|EF_TALK_FROSTJOKE|冷笑話|
+|296|EF_TALK_SCREAM|尖叫|
+|297|EF_POKJUK|煙火（視覺效果）|
+|298|EF_THROWITEM|強酸攻擊動畫|
+|299|EF_THROWITEM2|無效果|
+|300|EF_CHEMICALPROTECTION|化學保護|
+|301|EF_POKJUK_SOUND|煙火（音效）|
+|302|EF_DEMONSTRATION|炸彈|
+|303|EF_CHEMICAL2|未使用|
+|304|EF_TELEPORTATION2|傳送動畫|
+|305|EF_PHARMACY_OK|藥水製作成功|
+|306|EF_PHARMACY_FAIL|藥水製作失敗|
+|307|EF_FORESTLIGHT|森林光影 1|
+|308|EF_THROWITEM3|投擲石頭|
+|309|EF_FIRSTAID|急救|
+|310|EF_SPRINKLESAND|撒沙|
+|311|EF_LOUD|瘋狂吶喊|
+|312|EF_HEAL|治癒效果|
+|313|EF_HEAL2|治癒效果 2|
+|314|EF_EXIT2|舊版地圖離開效果（未使用）|
+|315|EF_GLASSWALL2|安全之壁|
+|316|EF_READYPORTAL2|傳送門動畫 1|
+|317|EF_PORTAL2|傳送門動畫 2|
+|318|EF_BOTTOM_MAG|驅魔聖典地圖單位|
+|319|EF_BOTTOM_SANC|治癒之地地圖單位|
+|320|EF_HEAL3|攻擊型治癒效果|
+|321|EF_WARPZONE2|NPC 傳送門|
+|322|EF_FORESTLIGHT2|森林光影 2|
+|323|EF_FORESTLIGHT3|森林光影 3|
+|324|EF_FORESTLIGHT4|森林光影 4|
+|325|EF_HEAL4|治癒效果 4|
+|326|EF_FOOT|暗影追蹤左腳印|
+|327|EF_FOOT2|暗影追蹤右腳印|
+|328|EF_BEGINASURA|阿修羅霸凰拳|
+|329|EF_TRIPLEATTACK|三連擊|
+|330|EF_HITLINE|連續技終結|
+|331|EF_HPTIME|HP 自然恢復|
+|332|EF_SPTIME|SP 自然恢復|
+|333|EF_MAPLE|秋葉飄落|
+|334|EF_BLIND|盲目|
+|335|EF_POISON|中毒|
+|336|EF_GUARD|聖母之祈福／劍術格擋盾|
+|337|EF_JOBLVUP50|轉職|
+|338|EF_ANGEL2|超級初學者／跆拳少年升級天使|
+|339|EF_MAGNUM2|螺旋刺擊|
+|340|EF_CALLZONE|無效果|
+|341|EF_PORTAL3|婚禮傳送門|
+|342|EF_COUPLECASTING|婚禮技能|
+|343|EF_HEARTCASTING|另一種婚禮技能|
+|344|EF_ENTRY2|角色進入地圖效果|
+|345|EF_SAINTWING|動畫翅膀|
+|346|EF_SPHEREWIND|藍色月光效果|
+|347|EF_COLORPAPER|婚禮儀式|
+|348|EF_LIGHTSPHERE|千刀斬穿越效果|
+|349|EF_WATERFALL|瀑布（水平）|
+|350|EF_WATERFALL_90|瀑布（垂直）|
+|351|EF_WATERFALL_SMALL|小型瀑布（水平）|
+|352|EF_WATERFALL_SMALL_90|小型瀑布（垂直）|
+|353|EF_WATERFALL_T2|黑暗瀑布（水平）|
+|354|EF_WATERFALL_T2_90|黑暗瀑布（垂直）|
+|355|EF_WATERFALL_SMALL_T2|黑暗小型瀑布（水平）|
+|356|EF_WATERFALL_SMALL_T2_90|黑暗小型瀑布（垂直）|
+|357|EF_MINI_TETRIS|無效果|
+|358|EF_GHOST|尼夫海姆幽靈|
+|359|EF_BAT|尼夫海姆蝙蝠（慢速）|
+|360|EF_BAT2|尼夫海姆蝙蝠（快速）|
+|361|EF_SOULBREAKER|靈魂破壞|
+|362|EF_LEVEL99_4|轉生 99 級光環 1|
+|363|EF_VALLENTINE|情人節愛心翅膀|
+|364|EF_VALLENTINE2|情人節愛心|
+|365|EF_PRESSURE|榮耀主宰|
+|366|EF_BASH3D|犧牲之擊|
+|367|EF_AURABLADE|靈氣劍|
+|368|EF_REDBODY|狂暴|
+|369|EF_LKCONCENTRATION|集中精神|
+|370|EF_BOTTOM_GOSPEL|福音地圖單位|
+|371|EF_ANGEL|升級|
+|372|EF_DEVIL|死亡|
+|373|EF_DRAGONSMOKE|房屋煙霧|
+|374|EF_BOTTOM_BASILICA|巴西利卡|
+|375|EF_ASSUMPTIO|聖母之祈福（視覺效果）|
+|376|EF_HITLINE2|掌擊|
+|377|EF_BASH3D2|犧牲之擊 2|
+|378|EF_ENERGYDRAIN2|靈魂吸取（第一階段）|
+|379|EF_TRANSBLUEBODY|靈魂吸取（第二階段）|
+|380|EF_MAGICCRASHER|魔法破壞者|
+|381|EF_LIGHTSPHERE2|藍色星爆（用途未知）|
+|382|EF_LIGHTBLADE|無效果|
 |383|EF_ENERGYDRAIN3|Health Conversion|
 |384|EF_LINELINK2|Soul Change (Sound Effect)|
 |385|EF_LINKLIGHT|Soul Change (Visual Effect)|
