@@ -7154,120 +7154,104 @@ Exemplo 1:
 
 商店更新成功時回傳 1，失敗時回傳 0。
 
-NOTAS:
-- Que você não pode usar -1 para especificar o preço de venda padrão para cashshops, pointshops ou itemsshops.
-- Se o tipo de loja anexada for uma loja de mercado, observe que há um parâmetro extra após o preço, <stock>. Certifique-se de não adicionar itens duplicados! Para estoque ilimitado, use -1.
+注意：
+- cashshop、pointshop 或 itemshop 不可使用 -1 來指定預設販售價格。
+- 若附加的商店類型為 marketshop，請注意價格後方還有一個額外參數 <stock>。請勿重複新增物品！若要設定無限庫存，請使用 -1。
 
 ---------------------------------------
 
 *npcshopadditem "<nome>",<id do item>,<preço>{,<id do item>,<preço>{,<id do item>,<preço>{,...}}};
 *npcshopadditem "<nome>",<id do item>,<preço>,<estoque>{,<id do item>,<preço>,<estoque>{,<id do item>,<preço>,<estoque>{,...}}};
 
-Este comando adicionará mais itens no final da lista de vendas para o
-loja NPC ou cashshop especificada. Se você especificar um item já para venda, esse item será
-aparecem duas vezes na lista de vendas.
+此指令會將更多物品新增至指定 NPC 商店或 cashshop 的販售清單末端。
+若指定的物品原本已在販售清單中，該物品就會在清單中出現兩次。
 
 商店更新成功時回傳 1，失敗時回傳 0。
 
-NOTAS:
-- Que você não pode usar -1 para especificar o preço de venda padrão para cashshops, pointshops ou itemsshops.
-- Se o tipo de loja anexada for loja de mercado, será necessário um parâmetro extra após o preço, que é <estoque>
-   e certifique-se de não adicionar item duplicado! Para estoque ilimitado use -1.
+注意：
+- cashshop、pointshop 或 itemshop 不可使用 -1 來指定預設販售價格。
+- 若附加的商店類型為 marketshop，價格後方必須提供額外參數 <stock>。
+  請勿重複新增物品！若要設定無限庫存，請使用 -1。
 
 ---------------------------------------
 
 *npcshopdelitem "<nome>",<id do item>{,<id do item>{,<id do item>{,...}}};
 
-Este comando removerá itens da loja ou cashshop do NPC especificado.
-Se o item a ser removido existir mais de uma vez na loja, todas as instâncias serão
-removido.
+此指令會從指定 NPC 商店或 cashshop 中移除物品。
+若要移除的物品在商店中出現多次，所有相同物品都會一併移除。
 
-Observe que a função retorna 1 mesmo que nenhum item tenha sido removido. O retorno
-o valor serve apenas para confirmar que a loja foi realmente encontrada.
+請注意，即使沒有任何物品被移除，函式仍會回傳 1。此回傳值只用來確認商店確實存在。
 
 ---------------------------------------
 
 *npcshopattach "<nome>"{,<sinalizador>};
 
-Este comando anexará o script atual à loja NPC fornecida.
-Quando um script é anexado a uma loja, os eventos "OnBuyItem" e "OnSellItem"
-do seu script será executado sempre que um jogador comprar/vender na loja.
-Além disso, as matrizes @bought_nameid[], @bought_quantity[] ou @sold_nameid[]
-e @sold_quantity[] será preenchido com os itens e quantidades
-comprado/vendido.
+此指令會將目前腳本附加至指定的 NPC 商店。
+腳本附加至商店後，只要玩家在商店中購買或販售物品，就會執行腳本的 "OnBuyItem" 與 "OnSellItem" 事件。
+此外，@bought_nameid[]、@bought_quantity[]、@sold_nameid[] 及 @sold_quantity[] 陣列
+會填入購買或販售的物品及其數量。
 
-O parâmetro opcional especifica se deve anexar ("1") ou desanexar ("0") de
-a loja (o padrão é anexar). Observe que destacar irá destacar qualquer NPC
-anexado à loja, mesmo que seja de outro script, enquanto anexar irá
-substituir qualquer outro script que já esteja anexado.
+選用參數用來指定要附加（"1"）或解除附加（"0"）商店腳本（預設為附加）。
+請注意，解除附加時會移除商店目前附加的任何 NPC 腳本，即使該腳本來自其他腳本檔案；
+而附加時則會取代原本已附加的其他腳本。
 
-A função retorna 0 se a loja não foi encontrada, 1 caso contrário.
+若找不到商店，函式會回傳 0；否則回傳 1。
 
-NOTAS:
-- Se o tipo de loja anexada for uma loja de mercado, o padrão será chamar a janela "comprar".
+注意：
+- 若附加的商店類型為 marketshop，預設會開啟「購買」視窗。
 
 ---------------------------------------
 
 *npcshopupdate "<nome>",<item_id>,<preço>{,<estoque>}
 
-Atualizar uma entrada de uma loja. Se o preço for 0, ele não será alterado. Também pode ser usado para
-marketshop para atualizar a quantidade de estoque. Para estoque ilimitado, use -1.
-Para outros tipos de loja, o valor do estoque não tem efeito.
+更新商店中的一筆商品資料。若價格設為 0，則不會變更價格。此指令也可用於 marketshop，
+以更新庫存數量。若要設定無限庫存，請使用 -1。
+對其他類型的商店而言，庫存數值不會產生作用。
 
-Se o preço for -1, ele será definido como o preço de compra padrão.
+若價格設為 -1，則會改用預設購買價格。
 
 商店更新成功時回傳 1，失敗時回傳 0。
 
-NOTAS:
-- Que você não pode usar -1 para especificar o preço de venda padrão para cashshops, pointshops ou itemsshops.
+注意：
+- cashshop、pointshop 或 itemshop 不可使用 -1 來指定預設販售價格。
 
 ---------------------------------------
 
 *waitingroom "<nome da sala de bate-papo>",<limite>{,"<rótulo do evento>"{,<gatilho>{,<zeny obrigatório>{,<nível mínimo>{,<nível máximo>}}}}};
 
-Este comando criará uma sala de bate-papo, de propriedade do objeto NPC que está executando este
-script e exibido acima do sprite do NPC.
-O comprimento máximo do nome de uma sala de bate-papo é de 60 letras.
+此指令會建立聊天室，聊天室由正在執行此腳本的 NPC 物件擁有，並顯示在 NPC 精靈上方。
+聊天室名稱最長為 60 個字元。
 
-O limite é o número máximo de pessoas autorizadas a entrar na sala de bate-papo.
-O NPC anexado está incluído nesta contagem. Se o evento opcional e o gatilho
-parâmetros são fornecidos, o rótulo do evento ("<nome do objeto NPC>::<nome do rótulo>")
-será invocado como se fosse um 'doevent' sobre o número de pessoas no chat
-sala atingindo o valor de ativação fornecido.
+<limit> 是允許進入聊天室的人數上限，並且包含目前附加的 NPC。
+若有提供選用的事件及觸發人數參數，當聊天室人數達到指定觸發值時，
+就會以類似 'doevent' 的方式呼叫事件標籤（"<NPC 物件名稱>::<標籤名稱>"）。
 
-// O NPC apenas mostrará uma caixa acima de sua cabeça que diz "Olá Mundo", clicando
-// não fará nada, pois o limite é zero.
-    sala de espera "Olá Mundo",0;
+// NPC 頭上只會顯示寫著「Hello World」的對話框；由於人數上限為 0，點擊不會有任何作用。
+    waitingroom "Hello World",0;
 
-// O NPC terá uma caixa acima de sua cabeça, que dirá "Disco - Sala de Espera"
-// e terá 8 slots de espera. Clicar aqui entrará na sala de bate-papo, onde
-// o jogador poderá esperar até que 7 jogadores se acumulem. Quando isso acontecer,
-// fará com que o NPC "Bouncer" execute o rótulo "OnStart".
+// NPC 頭上會顯示「Disco - 等候室」對話框，並提供 8 個等候名額。
+// 點擊後即可進入聊天室；玩家可以在其中等候，直到累積 7 名玩家。
+// 達到人數後，NPC "Bouncer" 就會執行 "OnStart" 標籤。
 
-    sala de espera "Discoteca - Sala de espera",8,"Bouncer::OnStart",7;
+    waitingroom "Disco - 等候室",8,"Bouncer::OnStart",7;
 
-// O NPC terá uma caixa acima de sua cabeça, que dirá "Grupo - Sala de Espera"
-// e terá 8 slots de espera. Clicar aqui permitirá que um jogador que tenha
-// 5000 zeny e lvl 50~99 para entrar na sala de chat, onde o jogador estará
-// capaz de esperar até que 7 jogadores se acumulem. Quando isso acontecer, causará
-// o NPC "Bouncer" executa o rótulo "OnStart".
+// NPC 頭上會顯示「隊伍 - 等候室」對話框，並提供 8 個等候名額。
+// 只有持有 5000 Zeny 且等級介於 50～99 的玩家才能進入聊天室。
+// 玩家可在其中等候，直到累積 7 名玩家；達到人數後，NPC "Bouncer" 就會執行 "OnStart" 標籤。
 
-	sala de espera "Festa - Sala de espera",8,"Bouncer::OnStart",7,5000,50,99;
+	waitingroom "隊伍 - 等候室",8,"Bouncer::OnStart",7,5000,50,99;
 
-A criação de uma sala de espera não interrompe a execução do script e irá
-continue para a próxima linha.
+建立等候室不會中斷腳本執行，腳本會繼續執行下一行。
 
-Para mais exemplos, veja os scripts de busca de emprego 2-1 e 2-2 que fazem uso extensivo
-de salas de espera.
+更多範例可參閱大量使用等候室的二轉職業任務腳本。
 
 ---------------------------------------
 
 *delwaitingroom {"<nome do objeto NPC"};
 
-Este comando irá apagar uma sala de espera. Se nenhum parâmetro for fornecido, ele irá
-exclua uma sala de espera anexada ao objeto NPC que executa este comando, se for o caso,
-ele irá deletar uma sala de espera de propriedade de outro objeto NPC. Esta é a única maneira
-para se livrar de uma sala de espera, nada mais fará com que ela desapareça.
+此指令會刪除等候室。若未提供參數，則會刪除執行此指令之 NPC 物件所擁有的等候室；
+若有提供參數，則會刪除其他 NPC 物件所擁有的等候室。
+這是移除等候室的唯一方式，其他操作都不會讓等候室消失。
 
 Não está claro o que acontece com uma sala de espera se o NPC for desabilitado com
 'disablenpc', a propósito.
