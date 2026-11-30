@@ -7309,26 +7309,26 @@ $@warpwaitingpcnum 則包含剛才被傳送的角色數量。
 
 ---------------------------------------
 
-*waitingroomkick "<nome do objeto NPC>" , "<nome do personagem>";
+*waitingroomkick "<NPC 物件名稱>","<角色名稱>";
 
 此指令會將指定角色從指定 NPC 所附加的等候室中踢出。
 
 ---------------------------------------
 
-*getwaitingroomusers "<nome do objeto NPC>";
+*getwaitingroomusers "<NPC 物件名稱>";
 
 此指令會取得指定 NPC 等候室中的所有角色，並將其 GID 儲存在 .@waitingroom_users[] 陣列中。
 此外，也會將角色數量儲存在 .@waitingroom_usercount 變數中。
 
 ---------------------------------------
 
-*kickwaitingroomall {"<nome do objeto NPC>"};
+*kickwaitingroomall {"<NPC 物件名稱>"};
 
 此指令會將指定等候室中的所有角色踢出。
 
 ---------------------------------------
 
-*setmapflagnosave "<nome do mapa>","<nome do mapa alternativo>",<x>,<y>;
+*setmapflagnosave "<地圖名稱>","<替代地圖名稱>",<x>,<y>;
 
 此指令會為指定地圖設定 'nosave' mapflag，並指定玩家重新登入後的替代重生地點。
 
@@ -7337,7 +7337,7 @@ $@warpwaitingpcnum 則包含剛才被傳送的角色數量。
 
 ---------------------------------------
 
-*setmapflag "<nome do mapa>",<sinalizador>{,<zona>{,<tipo>}};
+*setmapflag "<地圖名稱>",<地圖旗標>{,<區域>{,<類型>}};
 
 此指令會將指定的 mapflag 套用至地圖，藉此改變地圖行為。
 完整的 mapflag 清單位於 'src/map/script_constants.hpp'，常數名稱以 'mf_' 為前綴；
@@ -7364,7 +7364,7 @@ $@warpwaitingpcnum 則包含剛才被傳送的角色數量。
 
 ---------------------------------------
 
-*removemapflag "<nome do mapa>",<sinalizador>{,<zona>};
+*removemapflag "<地圖名稱>",<地圖旗標>{,<區域>};
 
 此指令會移除指定地圖上的 mapflag。
 mapflag 清單請參閱 'setmapflag'。
@@ -7373,7 +7373,7 @@ mapflag 清單請參閱 'setmapflag'。
 
 ---------------------------------------
 
-*getmapflag("<nome do mapa>",<sinalizador>{,<tipo>})
+*getmapflag("<地圖名稱>",<地圖旗標>{,<類型>})
 
 此函式會檢查指定 mapflag 的狀態並回傳結果。
 0 代表 OFF，1 代表 ON。mapflag 清單請參閱 'setmapflag'。
@@ -7390,8 +7390,8 @@ SKILLDMG_CASTER：施法者類型。
 
 ---------------------------------------
 
-*setbattleflag "<bandeira de batalha>",<valor>{,<recarregar>};
-*getbattleflag("<bandeira de batalha>")
+*setbattleflag "<戰鬥設定旗標>",<數值>{,<重新載入>};
+*getbattleflag("<戰鬥設定旗標>")
 
 設定或取得指定 battle flag 的值。
 Battle flag 定義於 battle/*.conf 檔案中，也用於 Lupus 的動態倍率腳本。
@@ -7411,7 +7411,7 @@ Battle flag 定義於 battle/*.conf 檔案中，也用於 Lupus 的動態倍率�
 
 ---------------------------------------
 
-*warpportal <fonte x>,<fonte y>,"<nome do mapa>",<alvo x>,<alvo y>;
+*warpportal <來源 X>,<來源 Y>,"<目的地地圖>",<目的地 X>,<目的地 Y>;
 
 建立一個與服事技能「瞬間移動」相同的傳送門。
 來源座標指定傳送門在呼叫 NPC 所在地圖中的位置；目的地地圖及座標則決定傳送門的出口。
@@ -7423,7 +7423,7 @@ Battle flag 定義於 battle/*.conf 檔案中，也用於 Lupus 的動態倍率�
 
 ---------------------------------------
 
-*mapwarp "<do mapa>","<para o mapa>",<x>,<y>{,<tipo>,<ID>};
+*mapwarp "<來源地圖>","<目的地地圖>",<x>,<y>{,<類型>,<ID>};
 
 此指令會收集位於來源地圖上的所有角色，並將他們傳送至目的地地圖的指定座標。
 若座標為 0，則會在目的地地圖中隨機分散傳送。
@@ -7441,12 +7441,11 @@ Battle flag 定義於 battle/*.conf 檔案中，也用於 Lupus 的動態倍率�
 	mapwarp "prontera","alberta",150,150,1,63;
 
 ---------------------------------------
-\\
-5.2－公會相關指令
-\\
+5.2. 公會相關指令
+
 ---------------------------------------
 
-*maprespawnguildid "<nome do mapa>",<id da guilda>,<bandeira>;
+*maprespawnguildid "<地圖名稱>",<公會 ID>,<旗標>;
 
 此指令會巡覽指定地圖，並對地圖上的每位玩家及怪物執行指定處理。
 
