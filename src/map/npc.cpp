@@ -744,7 +744,7 @@ void BarterDatabase::loadingFinished(){
 	for( const auto& pair : *this ){
 		if( !battle_config.feature_barter && !battle_config.feature_barter_extended ){
 #ifndef BUILDBOT
-			ShowError( "Barter system is not enabled.\n" );
+			ShowError( "尚未啟用以物易物系統。\n" );
 #endif
 			return;
 		}
@@ -789,7 +789,7 @@ void BarterDatabase::loadingFinished(){
 
 		if( extended && !battle_config.feature_barter_extended ){
 #ifndef BUILDBOT
-			ShowError( "Barter %s uses extended mechanics but this is not enabled.\n", barter->name.c_str() );
+			ShowError( "以物易物商店 %s 使用擴充機制，但伺服器尚未啟用此功能。\n", barter->name.c_str() );
 #endif
 			continue;
 		}
@@ -1031,7 +1031,7 @@ bool npc_enable_target(npc_data& nd, uint32 char_id, e_npcv_status flag)
 		map_session_data *sd = map_charid2sd(char_id);
 	
 		if (!sd) {
-			ShowError("npc_enable: Attempted to %s a NPC '%s' on an invalid target %d.\n", (flag & NPCVIEW_VISIBLE) ? "show" : "hide", nd.name, char_id);
+			ShowError("npc_enable：嘗試對無效目標 %d 執行 NPC '%s' 的%s操作。\n", (flag & NPCVIEW_VISIBLE) ? "show" : "hide", nd.name, char_id);
 			return false;
 		}
 
@@ -1187,7 +1187,7 @@ int32 npc_event_dequeue(map_session_data* sd,bool free_script_stack)
 
 	if (!pc_addeventtimer(sd,100,sd->eventqueue[0]))
 	{	//Failed to dequeue, couldn't set a timer.
-		ShowWarning("npc_event_dequeue: event timer is full !\n");
+		ShowWarning("npc_event_dequeue：事件計時器佇列已滿！\n");
 		return 0;
 	}
 	//Event dequeued successfully, shift other elements.
@@ -1213,7 +1213,7 @@ static int32 npc_event_export(struct npc_data *nd, int32 i)
 
 			for (j = 0; j < NPCE_MAX; j++) {
 				if (strcmpi(npc_get_script_event_name(j), lname) == 0) {
-					ShowWarning("npc_event_export: attempting to duplicate a script event in an instance (%s::%s), ignoring\n", nd->name, lname);
+					ShowWarning("npc_event_export：嘗試在副本中重複註冊腳本事件（%s::%s），已忽略。\n", nd->name, lname);
 					return 0;
 				}
 			}
@@ -1222,7 +1222,7 @@ static int32 npc_event_export(struct npc_data *nd, int32 i)
 		// NPC:<name> the prefix uses 4 characters
 		if( !strncasecmp( lname, script_config.onwhisper_event_name, NAME_LENGTH ) && strlen(nd->exname) > ( NAME_LENGTH - 4 ) ){
 			// The client only allows that many character so that NPC could not be whispered by unmodified clients
-			ShowWarning( "Whisper event in npc '" CL_WHITE "%s" CL_RESET "' was ignored, because it's name is too long.\n", nd->exname );
+			ShowWarning( "NPC '" CL_WHITE "%s" CL_RESET "' 的密語事件名稱過長，已忽略。\n", nd->exname );
 			return 0;
 		}
 
@@ -1470,13 +1470,13 @@ TIMER_FUNC(npc_timerevent){
 
 	if( nd == nullptr )
 	{
-		ShowError("npc_timerevent: NPC not found??\n");
+		ShowError("npc_timerevent：找不到 NPC。\n");
 		return 0;
 	}
 
 	if( ted->rid && !(sd = map_id2sd(ted->rid)) )
 	{
-		ShowError("npc_timerevent: Attached player not found.\n");
+		ShowError("npc_timerevent：找不到目前附加的玩家。\n");
 		ers_free(timer_event_ers, ted);
 		return 0;
 	}
@@ -1544,7 +1544,7 @@ int32 npc_timerevent_start(struct npc_data* nd, int32 rid)
 
 	if( nd->u.scr.rid > 0 && !(sd = map_id2sd(nd->u.scr.rid)) )
 	{ // Failed to attach timer to this player.
-		ShowError("npc_timerevent_start: Attached player not found!\n");
+		ShowError("npc_timerevent_start：找不到目前附加的玩家！\n");
 		return 1;
 	}
 
@@ -1597,7 +1597,7 @@ int32 npc_timerevent_stop(struct npc_data* nd)
 
 	if( nd->u.scr.rid && !(sd = map_id2sd(nd->u.scr.rid)) )
 	{
-		ShowError("npc_timerevent_stop: Attached player not found!\n");
+		ShowError("npc_timerevent_stop：找不到目前附加的玩家！\n");
 		return 1;
 	}
 
@@ -1659,7 +1659,7 @@ void npc_timerevent_quit(map_session_data* sd)
 		ev = (struct event_data*)strdb_get(ev_db, buf);
 		if( ev && ev->nd != nd )
 		{
-			ShowWarning("npc_timerevent_quit: Unable to execute \"%s\", two NPCs have the same event name [%s]!\n",script_config.timer_quit_event_name,buf);
+			ShowWarning("npc_timerevent_quit：無法執行「%s」，有兩個 NPC 使用相同的事件名稱 [%s]！\n",script_config.timer_quit_event_name,buf);
 			ev = nullptr;
 		}
 		if( ev )
@@ -1747,7 +1747,7 @@ int32 npc_event_sub(map_session_data* sd, struct event_data* ev, const char* eve
 			return 0;
 		}
 
-		ShowWarning("npc_event: player's event queue is full, can't add event '%s' !\n", eventname);
+		ShowWarning("npc_event：玩家事件佇列已滿，無法新增事件 '%s'！\n", eventname);
 		return 1;
 	}
 	if( ev->nd->is_invisible )
@@ -1793,7 +1793,7 @@ int32 npc_event(map_session_data* sd, const char* eventname, int32 ontouch)
 	if( ev == nullptr || (nd = ev->nd) == nullptr )
 	{
 		if( !ontouch )
-			ShowError("npc_event: event not found [%s]\n", eventname);
+			ShowError("npc_event：找不到事件 [%s]。\n", eventname);
 		return ontouch;
 	}
 
@@ -1924,7 +1924,7 @@ int32 npc_touch_areanpc(map_session_data* sd, int16 m, int16 x, int16 y, struct 
 		if (!pc_job_can_entermap((enum e_job)sd->status.class_, map_mapindex2mapid(nd->u.warp.mapindex), pc_get_group_level(sd)))
 			break;
 		if (sd->count_rewarp > 10) {
-			ShowWarning("Prevented infinite warp loop for player (%d:%d). Please fix NPC: '%s', path: '%s'\n", sd->status.account_id, sd->status.char_id, nd->exname, nd->path);
+			ShowWarning("已阻止玩家（帳號 ID：%d，角色 ID：%d）進入無限傳送迴圈。請修正 NPC：'%s'，檔案路徑：'%s'。\n", sd->status.account_id, sd->status.char_id, nd->exname, nd->path);
 			sd->count_rewarp = 0;
 			break;
 		}
@@ -1978,7 +1978,7 @@ int32 npc_touch_area_allnpc(map_session_data* sd, int16 m, int16 x, int16 y)
 	}
 
 	if (f == 1) {
-		ShowError("npc_touch_area_allnpc : stray NPC cell/NPC not found in the block on coordinates '%s',%d,%d\n", mapdata->name, x, y);
+		ShowError("npc_touch_area_allnpc：座標 '%s'（%d，%d）的區塊中存在無效 NPC 儲存格，或找不到 NPC。\n", mapdata->name, x, y);
 		return 1;
 	}
 	return 0;
@@ -2206,7 +2206,7 @@ int32 npc_click(map_session_data* sd, struct npc_data* nd)
 	nullpo_retr(1, sd);
 
 	if (sd->npc_id != 0) {
-		ShowError("npc_click: npc_id != 0\n");
+		ShowError("npc_click：npc_id 不等於 0。\n");
 		return 1;
 	}
 
@@ -2303,7 +2303,7 @@ bool npc_scriptcont(map_session_data* sd, int32 id, bool closing){
 
 	if(id != fake_nd->bl.id) { // Not item script
 		if ((npc_checknear(sd, target)) == nullptr) {
-			ShowWarning("npc_scriptcont: failed npc_checknear test.\n");
+			ShowWarning("npc_scriptcont：未通過 npc_checknear 距離檢查。\n");
 			return true;
 		}
 	}
@@ -2340,7 +2340,7 @@ bool npc_scriptcont(map_session_data* sd, int32 id, bool closing){
 				break;
 			default:
 				sd->st->state = END;
-				ShowError( "npc_scriptcont: unexpected state '%d' for closing call. (AID: %u CID: %u)\n", sd->st->state, sd->status.account_id, sd->status.char_id );
+				ShowError( "npc_scriptcont：關閉呼叫時出現非預期狀態 '%d'（帳號 ID：%u，角色 ID：%u）。\n", sd->st->state, sd->status.account_id, sd->status.char_id );
 				break;
 		}
 	}else{
@@ -2358,7 +2358,7 @@ bool npc_scriptcont(map_session_data* sd, int32 id, bool closing){
 				break;
 			default:
 				sd->st->state = END;
-				ShowError( "npc_scriptcont: unexpected state '%d' for continue call. (AID: %u CID: %u)\n", sd->st->state, sd->status.account_id, sd->status.char_id );
+				ShowError( "npc_scriptcont：繼續呼叫時出現非預期狀態 '%d'（帳號 ID：%u，角色 ID：%u）。\n", sd->st->state, sd->status.account_id, sd->status.char_id );
 				break;
 		}
 	}
@@ -2386,7 +2386,7 @@ int32 npc_buysellsel(map_session_data* sd, int32 id, int32 type)
 		return 1;
 
 	if (nd->subtype != NPCTYPE_SHOP) {
-		ShowError("no such shop npc : %d\n",id);
+		ShowError("找不到商店 NPC：%d。\n",id);
 		if (sd->npc_id == id)
 			sd->npc_id=0;
 		return 1;
@@ -2435,7 +2435,7 @@ static enum e_CASHSHOP_ACK npc_cashshop_process_payment(struct npc_data *nd, int
 				int32 delete_amount = price, i;
 
 				if (!id) { // Item Data is checked at script parsing but in case of item_db reload, check again.
-					ShowWarning("Failed to find sellitem %u for itemshop NPC '%s' (%s, %d, %d)!\n", nd->u.shop.itemshop_nameid, nd->exname, map_mapid2mapname(nd->bl.m), nd->bl.x, nd->bl.y);
+					ShowWarning("找不到物品商店 NPC '%s' 的販售物品 %u（地圖：%s，座標：%d，%d）！\n", nd->u.shop.itemshop_nameid, nd->exname, map_mapid2mapname(nd->bl.m), nd->bl.x, nd->bl.y);
 					return ERROR_TYPE_PURCHASE_FAIL;
 				}
 				if (cost[1] < points || cost[0] < (price - points)) {
@@ -2462,13 +2462,13 @@ static enum e_CASHSHOP_ACK npc_cashshop_process_payment(struct npc_data *nd, int
 						amount = delete_amount;
 
 					if (pc_delitem(sd, i, amount, 0, 0, LOG_TYPE_NPC)) {
-						ShowWarning("Failed to delete item %u from '%s' at itemshop NPC '%s' (%s, %d, %d)!\n", nd->u.shop.itemshop_nameid, sd->status.name, nd->exname, map_mapid2mapname(nd->bl.m), nd->bl.x, nd->bl.y);
+						ShowWarning("無法從角色 '%s' 刪除物品 %u（物品商店 NPC：'%s'，地圖：%s，座標：%d，%d）！\n", nd->u.shop.itemshop_nameid, sd->status.name, nd->exname, map_mapid2mapname(nd->bl.m), nd->bl.x, nd->bl.y);
 						return ERROR_TYPE_PURCHASE_FAIL;
 					}
 					delete_amount -= amount;
 				}
 				if (delete_amount > 0) {
-					ShowError("Item %u is not enough as payment at itemshop NPC '%s' (%s, %d, %d, AID=%d, CID=%d)!\n", nd->u.shop.itemshop_nameid, nd->exname, map_mapid2mapname(nd->bl.m), nd->bl.x, nd->bl.y, sd->status.account_id, sd->status.char_id);
+					ShowError("物品商店 NPC '%s' 的付款物品數量不足：物品 %u（地圖：%s，座標：%d，%d，帳號 ID：%d，角色 ID：%d）！\n", nd->u.shop.itemshop_nameid, nd->exname, map_mapid2mapname(nd->bl.m), nd->bl.x, nd->bl.y, sd->status.account_id, sd->status.char_id);
 					return ERROR_TYPE_PURCHASE_FAIL;
 				}
 			}
@@ -2539,7 +2539,7 @@ int32 npc_cashshop_buylist( map_session_data *sd, int32 points, std::vector<s_np
 
 		if( !itemdb_isstackable2(id.get()) && amount > 1 )
 		{
-			ShowWarning("Player %s (%d:%d) sent a hexed packet trying to buy %d of nonstackable item %u!\n", sd->status.name, sd->status.account_id, sd->status.char_id, amount, nameid);
+			ShowWarning("玩家 %s（帳號 ID：%d，角色 ID：%d）傳送偽造封包，試圖購買 %d 個不可堆疊物品 %u！\n", sd->status.name, sd->status.account_id, sd->status.char_id, amount, nameid);
 			amount = item_list[i].qty = 1;
 		}
 
@@ -2698,7 +2698,7 @@ int32 npc_cashshop_buy(map_session_data *sd, t_itemid nameid, int32 amount, int3
 
 	if(!itemdb_isstackable2(id.get()) && amount > 1)
 	{
-		ShowWarning("Player %s (%d:%d) sent a hexed packet trying to buy %d of nonstackable item %u!\n",
+		ShowWarning("玩家 %s（帳號 ID：%d，角色 ID：%d）傳送偽造封包，試圖購買 %d 個不可堆疊物品 %u！\n",
 			sd->status.name, sd->status.account_id, sd->status.char_id, amount, nameid);
 		amount = 1;
 	}
@@ -2719,7 +2719,7 @@ int32 npc_cashshop_buy(map_session_data *sd, t_itemid nameid, int32 amount, int3
 
 	if( (double)nd->u.shop.shop_item[i].value * amount > INT_MAX )
 	{
-		ShowWarning("npc_cashshop_buy: Item '%s' (%u) price overflow attempt!\n", id->name.c_str(), nameid);
+		ShowWarning("npc_cashshop_buy：物品 '%s'（%u）發生價格溢位嘗試！\n", id->name.c_str(), nameid);
 		ShowDebug("(NPC:'%s' (%s,%d,%d), player:'%s' (%d/%d), value:%d, amount:%d)\n",
 					nd->exname, map_mapid2mapname(nd->bl.m), nd->bl.x, nd->bl.y, sd->status.name, sd->status.account_id, sd->status.char_id, nd->u.shop.shop_item[i].value, amount);
 		return ERROR_TYPE_ITEM_ID;
@@ -2843,7 +2843,7 @@ e_purchase_result npc_buylist( map_session_data* sd, std::vector<s_npc_buy_list>
 			return e_purchase_result::PURCHASE_FAIL_COUNT; // item no longer in itemdb
 
 		if( !itemdb_isstackable2(id.get()) && amount > 1 ) { //Exploit? You can't buy more than 1 of equipment types o.O
-			ShowWarning("Player %s (%d:%d) sent a hexed packet trying to buy %d of nonstackable item %u!\n",
+			ShowWarning("玩家 %s（帳號 ID：%d，角色 ID：%d）傳送偽造封包，試圖購買 %d 個不可堆疊物品 %u！\n",
 				sd->status.name, sd->status.account_id, sd->status.char_id, amount, nameid);
 			amount = item_list[i].qty = 1;
 		}
@@ -3603,7 +3603,7 @@ int32 npc_addsrcfile(const char* name, bool loadscript)
 
 	//Check if this is not a file
 	if (check_filepath(name) != 2) {
-		ShowError("npc_addsrcfile: Can't find source file \"%s\"\n", name);
+		ShowError("npc_addsrcfile：找不到來源檔案「%s」。\n", name);
 		return 0;
 	}
 
@@ -3648,7 +3648,7 @@ void npc_loadsrcfiles() {
 	
 	int32 npc_total = npc_warp + npc_shop + npc_script;
 
-	ShowInfo ("Carregamento concluido '" CL_WHITE "%d" CL_RESET "' NPCs:" CL_CLL "\n"
+	ShowInfo ("NPC 載入完成：'" CL_WHITE "%d" CL_RESET "' 個 NPC：" CL_CLL "\n"
 		"\t-'" CL_WHITE "%d" CL_RESET "' Warps\n"
 		"\t-'" CL_WHITE "%d" CL_RESET "' Lojas\n"
 		"\t-'" CL_WHITE "%d" CL_RESET "' Scripts\n"
@@ -3664,7 +3664,7 @@ void npc_loadsrcfiles() {
 	long long minutes = total_milliseconds / 60000; 
 	long long seconds = (total_milliseconds % 60000) / 1000; 
 	
-	ShowInfo("Tempo de carregamento dos NPCs: %lld m, %lld s\n", minutes, seconds);
+	ShowInfo("NPC 載入時間：%lld 分 %lld 秒。\n", minutes, seconds);
 }
 
 /// Parses and sets the name and exname of a npc.
@@ -3680,7 +3680,7 @@ static void npc_parsename(struct npc_data* nd, const char* name, const char* sta
 	if( p ) { // <Display name>::<Unique name>
 		size_t len = p-name;
 		if( len > NPC_NAME_LENGTH ) {
-			ShowWarning("npc_parsename: O nome de exibicao de '%s' e muito longo (len=%u) no arquivo '%s', linha '%d'. Truncando para %u caracteres.\n", name, (uint32)len, filepath, strline(buffer,start-buffer), NPC_NAME_LENGTH);
+			ShowWarning("npc_parsename：NPC '%s' 的顯示名稱過長（長度=%u），位於檔案 '%s' 第 '%d' 行；已截斷為 %u 個字元。\n", name, (uint32)len, filepath, strline(buffer,start-buffer), NPC_NAME_LENGTH);
 			safestrncpy(nd->name, name, sizeof(nd->name));
 		} else {
 			memcpy(nd->name, name, len);
@@ -3688,19 +3688,19 @@ static void npc_parsename(struct npc_data* nd, const char* name, const char* sta
 		}
 		len = strlen(p+2);
 		if( len > NPC_NAME_LENGTH )
-			ShowWarning("npc_parsename: O nome exclusivo de '%s' e muito longo (len=%u) no arquivo '%s', linha '%d'. Truncando para %u caracteres.\n", name, (uint32)len, filepath, strline(buffer,start-buffer), NPC_NAME_LENGTH);
+			ShowWarning("npc_parsename：NPC '%s' 的唯一名稱過長（長度=%u），位於檔案 '%s' 第 '%d' 行；已截斷為 %u 個字元。\n", name, (uint32)len, filepath, strline(buffer,start-buffer), NPC_NAME_LENGTH);
 		safestrncpy(nd->exname, p+2, sizeof(nd->exname));
 	} else {// <Display name>
 		size_t len = strlen(name);
 		if( len > NPC_NAME_LENGTH )
-			ShowWarning("npc_parsename: O nome '%s' e muito longo (len=%u) no arquivo '%s', linha '%d'. Truncando para %u caracteres.\n", name, (uint32)len, filepath, strline(buffer,start-buffer), NPC_NAME_LENGTH);
+			ShowWarning("npc_parsename：名稱 '%s' 過長（長度=%u），位於檔案 '%s' 第 '%d' 行；已截斷為 %u 個字元。\n", name, (uint32)len, filepath, strline(buffer,start-buffer), NPC_NAME_LENGTH);
 		safestrncpy(nd->name, name, sizeof(nd->name));
 		safestrncpy(nd->exname, name, sizeof(nd->exname));
 	}
 
 	if( *nd->exname == '\0' || strstr(nd->exname,"::") != nullptr ) {// invalid
 		snprintf(newname, ARRAYLENGTH(newname), "0_%d_%d_%d", nd->bl.m, nd->bl.x, nd->bl.y);
-		ShowWarning("npc_parsename: Nome exclusivo invalido no arquivo '%s', linha '%d'. Renomeando '%s' para '%s'.\n", filepath, strline(buffer,start-buffer), nd->exname, newname);
+		ShowWarning("npc_parsename：檔案 '%s' 第 '%d' 行的唯一名稱無效，已將 '%s' 重新命名為 '%s'。\n", filepath, strline(buffer,start-buffer), nd->exname, newname);
 		safestrncpy(nd->exname, newname, sizeof(nd->exname));
 	}
 
@@ -3717,7 +3717,7 @@ static void npc_parsename(struct npc_data* nd, const char* name, const char* sta
 		strcpy(this_mapname, (nd->bl.m==-1?"(not on a map)":mapindex_id2name(map_getmapdata(nd->bl.m)->index)));
 		strcpy(other_mapname, (dnd->bl.m==-1?"(not on a map)":mapindex_id2name(map_getmapdata(dnd->bl.m)->index)));
 
-		ShowWarning("npc_parsename: Nome exclusivo duplicado no arquivo '%s', linha '%d'. Renomeando '%s' para '%s'.\n", filepath, strline(buffer,start-buffer), nd->exname, newname);
+		ShowWarning("npc_parsename：檔案 '%s' 第 '%d' 行的唯一名稱重複，已將 '%s' 重新命名為 '%s'。\n", filepath, strline(buffer,start-buffer), nd->exname, newname);
 		ShowDebug("este npc:\n nome de exibicao '%s'\n nome exclusivo '%s'\n mapa=%s, x=%d, y=%d\n", nd->name, nd->exname, this_mapname, nd->bl.x, nd->bl.y);
 		ShowDebug("outro npc em '%s' :\n nome de exibicao '%s'\n nome exclusivo '%s'\n mapa=%s, x=%d, y=%d\n",dnd->path, dnd->name, dnd->exname, other_mapname, dnd->bl.x, dnd->bl.y);
 		safestrncpy(nd->exname, newname, sizeof(nd->exname));
@@ -3779,7 +3779,7 @@ int32 npc_parseview(const char* w4, const char* start, const char* buffer, const
 			if (mob != nullptr)
 				val = static_cast<int>(mob->id);
 			else {
-				ShowWarning("npc_parseview: Invalid NPC constant '%s' specified in file '%s', line'%d'. Defaulting to INVISIBLE. \n", viewid, filepath, strline(buffer,start-buffer));
+				ShowWarning("npc_parseview：檔案 '%s' 第 '%d' 行指定了無效的 NPC 常數 '%s'，已改用 INVISIBLE。\n", viewid, filepath, strline(buffer,start-buffer));
 				val = JT_INVISIBLE;
 			}
 		} else
@@ -3898,7 +3898,7 @@ static const char* npc_parse_warp(char* w1, char* w2, char* w3, char* w4, const 
 	// w1=<from map name>,<fromX>,<fromY>,<facing>
 	// w4=<spanx>,<spany>,<to map name>,<toX>,<toY>
 	if (sscanf(w1, "%15[^,],%6hd,%6hd", mapname, &x, &y) != 3 || sscanf(w4, "%6hd,%6hd,%15[^,],%6hd,%6hd", &xs, &ys, to_mapname, &to_x, &to_y) != 5) {
-		ShowError("npc_parse_warp: Invalid warp definition in file '%s', line '%d'.\n * w1=%s\n * w2=%s\n * w3=%s\n * w4=%s\n", filepath, strline(buffer, start - buffer), w1, w2, w3, w4);
+		ShowError("npc_parse_warp：檔案 '%s' 第 '%d' 行的傳送點定義無效。\n * w1=%s\n * w2=%s\n * w3=%s\n * w4=%s\n", filepath, strline(buffer, start - buffer), w1, w2, w3, w4);
 		return strchr(start, '\n');// skip and continue
 	}
 
@@ -3906,14 +3906,14 @@ static const char* npc_parse_warp(char* w1, char* w2, char* w3, char* w4, const 
 	uint16 i = mapindex_name2id(to_mapname);
 
 	if (i == 0) {
-		ShowError("npc_parse_warp: Unknown destination map in file '%s', line '%d' : %s\n * w1=%s\n * w2=%s\n * w3=%s\n * w4=%s\n", filepath, strline(buffer, start - buffer), to_mapname, w1, w2, w3, w4);
+		ShowError("npc_parse_warp：檔案 '%s' 第 '%d' 行指定了未知的目的地地圖：%s。\n * w1=%s\n * w2=%s\n * w3=%s\n * w4=%s\n", filepath, strline(buffer, start - buffer), to_mapname, w1, w2, w3, w4);
 		return strchr(start, '\n');// skip and continue
 	}
 
 	struct map_data* mapdata = map_getmapdata(m);
 
 	if (m != -1 && (x < 0 || x >= mapdata->xs || y < 0 || y >= mapdata->ys)) {
-		ShowWarning("npc_parse_warp: coordinates %d/%d are out of bounds in map %s(%dx%d), in file '%s', line '%d'\n", x, y, mapdata->name, mapdata->xs, mapdata->ys, filepath, strline(buffer, start - buffer));
+		ShowWarning("npc_parse_warp：檔案 '%s' 第 '%d' 行的座標（%d，%d）超出地圖 %s（%d × %d）範圍。\n", x, y, mapdata->name, mapdata->xs, mapdata->ys, filepath, strline(buffer, start - buffer));
 	}
 
 	npc_data* nd = npc_create_npc(m, x, y);
@@ -3958,7 +3958,7 @@ static const char* npc_parse_warp(char* w1, char* w2, char* w3, char* w4, const 
 
 		// state name
 		if (w2[shift - 1] != '(' || w2[length - 1] != ')' || length <= shift || length - shift >= sizeof(state_name))
-			ShowWarning("npc_parse_warp: Invalid npc state in file '%s', line '%d', defaulting to visible. w2=%s\n", filepath, strline(buffer, start - buffer), w2);
+			ShowWarning("npc_parse_warp：檔案 '%s' 第 '%d' 行的 NPC 狀態無效，已改為顯示。w2=%s\n", filepath, strline(buffer, start - buffer), w2);
 		else {
 			safestrncpy(state_name, w2 + shift, length - shift);
 			if (strcasecmp("CLOAKED", state_name) == 0)
@@ -3968,7 +3968,7 @@ static const char* npc_parse_warp(char* w1, char* w2, char* w3, char* w4, const 
 			else if (strcasecmp("DISABLED", state_name) == 0)
 				nd->state = NPCVIEW_DISABLE;
 			else
-				ShowWarning("npc_parse_warp: Invalid npc state in file '%s', line '%d', defaulting to visible. w2=%s\n", filepath, strline(buffer, start - buffer), w2);
+				ShowWarning("npc_parse_warp：檔案 '%s' 第 '%d' 行的 NPC 狀態無效，已改為顯示。w2=%s\n", filepath, strline(buffer, start - buffer), w2);
 			if (nd->state != NPCVIEW_ENABLE)
 				npc_enable_target(*nd, 0, nd->state);
 		}
@@ -4014,7 +4014,7 @@ static const char* npc_parse_shop(char* w1, char* w2, char* w3, char* w4, const 
 		if (sscanf(w1, "%15[^,],%6hd,%6hd,%4hd", mapname, &x, &y, &dir) != 4
 			|| strchr(w4, ',') == nullptr)
 		{
-			ShowError("npc_parse_shop: Invalid shop definition in file '%s', line '%d'.\n * w1=%s\n * w2=%s\n * w3=%s\n * w4=%s\n", filepath, strline(buffer, start - buffer), w1, w2, w3, w4);
+			ShowError("npc_parse_shop：檔案 '%s' 第 '%d' 行的商店定義無效。\n * w1=%s\n * w2=%s\n * w3=%s\n * w4=%s\n", filepath, strline(buffer, start - buffer), w1, w2, w3, w4);
 			return strchr(start, '\n');// skip and continue
 		}
 
@@ -4024,7 +4024,7 @@ static const char* npc_parse_shop(char* w1, char* w2, char* w3, char* w4, const 
 	struct map_data* mapdata = map_getmapdata(m);
 
 	if (m != -1 && (x < 0 || x >= mapdata->xs || y < 0 || y >= mapdata->ys)) {
-		ShowWarning("npc_parse_shop: coordinates %d/%d are out of bounds in map %s(%dx%d), in file '%s', line '%d'\n", x, y, mapdata->name, mapdata->xs, mapdata->ys, filepath, strline(buffer, start - buffer));
+		ShowWarning("npc_parse_shop：檔案 '%s' 第 '%d' 行的座標（%d，%d）超出地圖 %s（%d × %d）範圍。\n", x, y, mapdata->name, mapdata->xs, mapdata->ys, filepath, strline(buffer, start - buffer));
 	}
 
 	if (!strcasecmp(w2, "cashshop"))
@@ -4044,11 +4044,11 @@ static const char* npc_parse_shop(char* w1, char* w2, char* w3, char* w4, const 
 	switch (type) {
 	case NPCTYPE_ITEMSHOP: {
 		if (sscanf(p, ",%u:%11d,", &nameid, &is_discount) < 1) {
-			ShowError("npc_parse_shop: Invalid item cost definition in file '%s', line '%d'. Ignoring the rest of the line...\n * w1=%s\n * w2=%s\n * w3=%s\n * w4=%s\n", filepath, strline(buffer, start - buffer), w1, w2, w3, w4);
+			ShowError("npc_parse_shop：檔案 '%s' 第 '%d' 行的物品價格定義無效，已忽略該行其餘內容……\n * w1=%s\n * w2=%s\n * w3=%s\n * w4=%s\n", filepath, strline(buffer, start - buffer), w1, w2, w3, w4);
 			return strchr(start, '\n'); // skip and continue
 		}
 		if (!item_db.exists(nameid)) {
-			ShowWarning("npc_parse_shop: Invalid item ID cost in file '%s', line '%d' (id '%u').\n", filepath, strline(buffer, start - buffer), nameid);
+			ShowWarning("npc_parse_shop：檔案 '%s' 第 '%d' 行的價格物品 ID 無效（ID：'%u'）。\n", filepath, strline(buffer, start - buffer), nameid);
 			return strchr(start, '\n'); // skip and continue
 		}
 		p = strchr(p + 1, ',');
@@ -4056,19 +4056,19 @@ static const char* npc_parse_shop(char* w1, char* w2, char* w3, char* w4, const 
 	}
 	case NPCTYPE_POINTSHOP: {
 		if (sscanf(p, ",%31[^,:]:%11d,", point_str, &is_discount) < 1) {
-			ShowError("npc_parse_shop: Invalid item cost definition in file '%s', line '%d'. Ignoring the rest of the line...\n * w1=%s\n * w2=%s\n * w3=%s\n * w4=%s\n", filepath, strline(buffer, start - buffer), w1, w2, w3, w4);
+			ShowError("npc_parse_shop：檔案 '%s' 第 '%d' 行的物品價格定義無效，已忽略該行其餘內容……\n * w1=%s\n * w2=%s\n * w3=%s\n * w4=%s\n", filepath, strline(buffer, start - buffer), w1, w2, w3, w4);
 			return strchr(start, '\n'); // skip and continue
 		}
 		switch (point_str[0]) {
 		case '$':
 		case '.':
 		case '\'':
-			ShowWarning("npc_parse_shop: Invalid item cost variable type (must be permanent character or account based) in file '%s', line '%d'. Ignoring the rest of the line...\n * w1=%s\n * w2=%s\n * w3=%s\n * w4=%s\n", filepath, strline(buffer, start - buffer), w1, w2, w3, w4);
+			ShowWarning("npc_parse_shop：檔案 '%s' 第 '%d' 行的物品價格變數類型無效（必須是角色永久變數或帳號變數），已忽略該行其餘內容……\n * w1=%s\n * w2=%s\n * w3=%s\n * w4=%s\n", filepath, strline(buffer, start - buffer), w1, w2, w3, w4);
 			return strchr(start, '\n'); // skip and continue
 			break;
 		}
 		if (point_str[strlen(point_str) - 1] == '$') {
-			ShowWarning("npc_parse_shop: Invalid item cost variable type (must be integer) in file '%s', line '%d'. Ignoring the rest of the line...\n * w1=%s\n * w2=%s\n * w3=%s\n * w4=%s\n", filepath, strline(buffer, start - buffer), w1, w2, w3, w4);
+			ShowWarning("npc_parse_shop：檔案 '%s' 第 '%d' 行的物品價格變數類型無效（必須是整數），已忽略該行其餘內容……\n * w1=%s\n * w2=%s\n * w3=%s\n * w4=%s\n", filepath, strline(buffer, start - buffer), w1, w2, w3, w4);
 			return strchr(start, '\n'); // skip and continue
 		}
 		p = strchr(p + 1, ',');
@@ -4076,7 +4076,7 @@ static const char* npc_parse_shop(char* w1, char* w2, char* w3, char* w4, const 
 	}
 	case NPCTYPE_MARKETSHOP:
 #if PACKETVER < 20131223
-		ShowError("npc_parse_shop: (MARKETSHOP) Feature is disabled, need client 20131223 or newer. Ignoring file '%s', line '%d\n * w1=%s\n * w2=%s\n * w3=%s\n * w4=%s\n", filepath, strline(buffer, start - buffer), w1, w2, w3, w4);
+		ShowError("npc_parse_shop：（MARKETSHOP）此功能未啟用，需要 2013-12-23 或更新版本的客戶端。已忽略檔案 '%s' 第 '%d' 行。\n * w1=%s\n * w2=%s\n * w3=%s\n * w4=%s\n", filepath, strline(buffer, start - buffer), w1, w2, w3, w4);
 		return strchr(start, '\n'); // skip and continue
 #else
 		is_discount = 0;
@@ -4094,7 +4094,7 @@ static const char* npc_parse_shop(char* w1, char* w2, char* w3, char* w4, const 
 				is_discount = 0;
 			}
 			else {
-				ShowError("npc_parse_shop: unknown discount setting %s\n", point_str);
+				ShowError("npc_parse_shop：未知的折扣設定 %s。\n", point_str);
 				return strchr(start, '\n'); // skip and continue
 			}
 
@@ -4117,14 +4117,14 @@ static const char* npc_parse_shop(char* w1, char* w2, char* w3, char* w4, const 
 		case NPCTYPE_MARKETSHOP:
 #if PACKETVER >= 20131223
 			if (sscanf(p, ",%u:%11d:%11d", &nameid2, &value, &qty) != 3) {
-				ShowError("npc_parse_shop: (MARKETSHOP) Invalid item definition in file '%s', line '%d'. Ignoring the rest of the line...\n * w1=%s\n * w2=%s\n * w3=%s\n * w4=%s\n", filepath, strline(buffer, start - buffer), w1, w2, w3, w4);
+				ShowError("npc_parse_shop：（MARKETSHOP）檔案 '%s' 第 '%d' 行的物品定義無效，已忽略該行其餘內容……\n * w1=%s\n * w2=%s\n * w3=%s\n * w4=%s\n", filepath, strline(buffer, start - buffer), w1, w2, w3, w4);
 				skip = true;
 			}
 #endif
 			break;
 		default:
 			if (sscanf(p, ",%u:%11d", &nameid2, &value) != 2) {
-				ShowError("npc_parse_shop: Invalid item definition in file '%s', line '%d'. Ignoring the rest of the line...\n * w1=%s\n * w2=%s\n * w3=%s\n * w4=%s\n", filepath, strline(buffer, start - buffer), w1, w2, w3, w4);
+				ShowError("npc_parse_shop：檔案 '%s' 第 '%d' 行的物品定義無效，已忽略該行其餘內容……\n * w1=%s\n * w2=%s\n * w3=%s\n * w4=%s\n", filepath, strline(buffer, start - buffer), w1, w2, w3, w4);
 				skip = true;
 			}
 			break;
@@ -4136,7 +4136,7 @@ static const char* npc_parse_shop(char* w1, char* w2, char* w3, char* w4, const 
 		std::shared_ptr<item_data> id = item_db.find(nameid2);
 
 		if (id == nullptr) {
-			ShowWarning("npc_parse_shop: Invalid sell item in file '%s', line '%d' (id '%u').\n", filepath, strline(buffer, start - buffer), nameid2);
+			ShowWarning("npc_parse_shop：檔案 '%s' 第 '%d' 行的販售物品無效（ID：'%u'）。\n", filepath, strline(buffer, start - buffer), nameid2);
 			p = strchr(p + 1, ',');
 			continue;
 		}
@@ -4188,7 +4188,7 @@ static const char* npc_parse_shop(char* w1, char* w2, char* w3, char* w4, const 
 		p = strchr(p + 1, ',');
 	}
 	if (nd->u.shop.count == 0) {
-		ShowWarning("npc_parse_shop: Ignoring empty shop in file '%s', line '%d'.\n", filepath, strline(buffer, start - buffer));
+		ShowWarning("npc_parse_shop：檔案 '%s' 第 '%d' 行的商店沒有商品，已忽略。\n", filepath, strline(buffer, start - buffer));
 		nd->~npc_data();
 		aFree(nd);
 		return strchr(start, '\n');// continue
@@ -4287,7 +4287,7 @@ int32 npc_convertlabel_db(DBKey key, DBData *data, va_list ap)
 	// here we check if the label fit into the buffer
 	if( len > NAME_LENGTH )
 	{
-		ShowError("npc_parse_script: label name longer than %d chars! '%s'\n (%s)", NAME_LENGTH, lname, filepath);
+		ShowError("npc_parse_script：標籤名稱 '%s' 超過 %d 個字元！（來源：%s）", NAME_LENGTH, lname, filepath);
 		return 0;
 	}
 
@@ -4319,7 +4319,7 @@ static const char* npc_skip_script(const char* start, const char* buffer, const 
 	p = strchr(start,'{');
 	if( p == nullptr )
 	{
-		ShowError("npc_skip_script: Missing left curly in file '%s', line'%d'.", filepath, strline(buffer,start-buffer));
+		ShowError("npc_skip_script：檔案 '%s' 第 '%d' 行缺少左大括號。", filepath, strline(buffer,start-buffer));
 		return nullptr;// can't continue
 	}
 
@@ -4355,7 +4355,7 @@ static const char* npc_skip_script(const char* start, const char* buffer, const 
 		}
 		else if( *p == '\0' )
 		{// end of buffer
-			ShowError("Missing %d right curlys at file '%s', line '%d'.\n", curly_count, filepath, strline(buffer,p-buffer));
+			ShowError("檔案 '%s' 第 '%d' 行缺少 %d 個右大括號。\n", curly_count, filepath, strline(buffer,p-buffer));
 			return nullptr;// can't continue
 		}
 	}
@@ -4401,7 +4401,7 @@ static const char* npc_parse_script(char* w1, char* w2, char* w3, char* w4, cons
 
 		if (sscanf(w1, "%15[^,],%6hd,%6hd,%4hd", mapname, &x, &y, &dir) != 4)
 		{
-			ShowError("npc_parse_script: Invalid placement format for a script in file '%s', line '%d'. Skipping the rest of file...\n * w1=%s\n * w2=%s\n * w3=%s\n * w4=%s\n", filepath, strline(buffer, start - buffer), w1, w2, w3, w4);
+			ShowError("npc_parse_script：檔案 '%s' 第 '%d' 行的腳本位置格式無效，已略過檔案其餘內容……\n * w1=%s\n * w2=%s\n * w3=%s\n * w4=%s\n", filepath, strline(buffer, start - buffer), w1, w2, w3, w4);
 			return nullptr;// unknown format, don't continue
 		}
 		m = map_mapname2mapid(mapname);
@@ -4411,7 +4411,7 @@ static const char* npc_parse_script(char* w1, char* w2, char* w3, char* w4, cons
 	end = strchr(start, '\n');
 	if (strstr(w4, ",{") == nullptr || script_start == nullptr || (end != nullptr && script_start > end))
 	{
-		ShowError("npc_parse_script: Missing left curly ',{' in file '%s', line '%d'. Skipping the rest of the file.\n * w1=%s\n * w2=%s\n * w3=%s\n * w4=%s\n", filepath, strline(buffer, start - buffer), w1, w2, w3, w4);
+		ShowError("npc_parse_script：檔案 '%s' 第 '%d' 行缺少左大括號 ',{'，已略過檔案其餘內容。\n * w1=%s\n * w2=%s\n * w3=%s\n * w4=%s\n", filepath, strline(buffer, start - buffer), w1, w2, w3, w4);
 		return nullptr;// can't continue
 	}
 	++script_start;
@@ -4484,7 +4484,7 @@ static const char* npc_parse_script(char* w1, char* w2, char* w3, char* w4, cons
 
 		// state name
 		if (w2[shift - 1] != '(' || w2[length - 1] != ')' || length <= shift || length - shift >= sizeof(state_name))
-			ShowWarning("npc_parse_script: Invalid npc state in file '%s', line '%d', defaulting to visible. w2=%s\n", filepath, strline(buffer, start - buffer), w2);
+			ShowWarning("npc_parse_script：檔案 '%s' 第 '%d' 行的 NPC 狀態無效，已改為顯示。w2=%s\n", filepath, strline(buffer, start - buffer), w2);
 		else {
 			safestrncpy(state_name, w2 + shift, length - shift);
 			if (strcasecmp("CLOAKED", state_name) == 0)
@@ -4494,7 +4494,7 @@ static const char* npc_parse_script(char* w1, char* w2, char* w3, char* w4, cons
 			else if (strcasecmp("DISABLED", state_name) == 0)
 				nd->state = NPCVIEW_DISABLE;
 			else
-				ShowWarning("npc_parse_script: Invalid npc state in file '%s', line '%d', defaulting to visible. w2=%s\n", filepath, strline(buffer, start - buffer), w2);
+				ShowWarning("npc_parse_script：檔案 '%s' 第 '%d' 行的 NPC 狀態無效，已改為顯示。w2=%s\n", filepath, strline(buffer, start - buffer), w2);
 			if (nd->state != NPCVIEW_ENABLE)
 				npc_enable_target(*nd, 0, nd->state);
 		}
@@ -4504,7 +4504,7 @@ static const char* npc_parse_script(char* w1, char* w2, char* w3, char* w4, cons
 	// Loop through labels to export them as necessary
 	for (i = 0; i < nd->u.scr.label_list_num; i++) {
 		if (npc_event_export(nd, i)) {
-			ShowWarning("npc_parse_script : duplicate event %s::%s (%s)\n",
+			ShowWarning("npc_parse_script：事件重複 %s::%s（%s）。\n",
 				nd->exname, nd->u.scr.label_list[i].name, filepath);
 		}
 		npc_timerevent_export(nd, i);
@@ -4540,14 +4540,14 @@ const char* npc_parse_duplicate(char* w1, char* w2, char* w3, char* w4, const ch
 	// get the npc being duplicated
 	if (w2[length - 1] != ')' || length <= 11 || length - 11 >= sizeof(srcname))
 	{// does not match 'duplicate(%127s)', name is empty or too long
-		ShowError("npc_parse_script: bad duplicate name in file '%s', line '%d' : %s\n", filepath, strline(buffer, start - buffer), w2);
+		ShowError("npc_parse_script：檔案 '%s' 第 '%d' 行的重複 NPC 名稱無效：%s。\n", filepath, strline(buffer, start - buffer), w2);
 		return end;// next line, try to continue
 	}
 	safestrncpy(srcname, w2 + 10, length - 10);
 
 	dnd = npc_name2id(srcname);
 	if (dnd == nullptr) {
-		ShowError("npc_parse_script: original npc not found for duplicate in file '%s', line '%d' : %s\n", filepath, strline(buffer, start - buffer), srcname);
+		ShowError("npc_parse_script：檔案 '%s' 第 '%d' 行找不到要複製的原始 NPC：%s。\n", filepath, strline(buffer, start - buffer), srcname);
 		return end;// next line, try to continue
 	}
 	src_id = dnd->src_id ? dnd->src_id : dnd->bl.id;
@@ -4562,7 +4562,7 @@ const char* npc_parse_duplicate(char* w1, char* w2, char* w3, char* w4, const ch
 		char mapname[MAP_NAME_LENGTH_EXT];
 
 		if (sscanf(w1, "%15[^,],%6hd,%6hd,%4hd", mapname, &x, &y, &dir) != 4) { // <map name>,<x>,<y>,<facing>
-			ShowError("npc_parse_duplicate: Invalid placement format for duplicate in file '%s', line '%d'. Skipping line...\n * w1=%s\n * w2=%s\n * w3=%s\n * w4=%s\n", filepath, strline(buffer, start - buffer), w1, w2, w3, w4);
+			ShowError("npc_parse_duplicate：檔案 '%s' 第 '%d' 行的複製 NPC 位置格式無效，已略過該行……\n * w1=%s\n * w2=%s\n * w3=%s\n * w4=%s\n", filepath, strline(buffer, start - buffer), w1, w2, w3, w4);
 			return end;// next line, try to continue
 		}
 		m = map_mapname2mapid(mapname);
@@ -4571,13 +4571,13 @@ const char* npc_parse_duplicate(char* w1, char* w2, char* w3, char* w4, const ch
 	struct map_data* mapdata = map_getmapdata(m);
 
 	if (m != -1 && (x < 0 || x >= mapdata->xs || y < 0 || y >= mapdata->ys)) {
-		ShowError("npc_parse_duplicate: coordinates %d/%d are out of bounds in map %s(%dx%d), in file '%s', line '%d'\n", x, y, mapdata->name, mapdata->xs, mapdata->ys, filepath, strline(buffer, start - buffer));
+		ShowError("npc_parse_duplicate：檔案 '%s' 第 '%d' 行的座標（%d，%d）超出地圖 %s（%d × %d）範圍。\n", x, y, mapdata->name, mapdata->xs, mapdata->ys, filepath, strline(buffer, start - buffer));
 	}
 
 	if (type == NPCTYPE_WARP && sscanf(w4, "%6hd,%6hd", &xs, &ys) == 2);// <spanx>,<spany>
 	else if (type == NPCTYPE_SCRIPT && sscanf(w4, "%*[^,],%6hd,%6hd", &xs, &ys) == 2);// <sprite id>,<triggerX>,<triggerY>
 	else if (type == NPCTYPE_WARP) {
-		ShowError("npc_parse_duplicate: Invalid span format for duplicate warp in file '%s', line '%d'. Skipping line...\n * w1=%s\n * w2=%s\n * w3=%s\n * w4=%s\n", filepath, strline(buffer, start - buffer), w1, w2, w3, w4);
+		ShowError("npc_parse_duplicate：檔案 '%s' 第 '%d' 行的複製傳送點範圍格式無效，已略過該行……\n * w1=%s\n * w2=%s\n * w3=%s\n * w4=%s\n", filepath, strline(buffer, start - buffer), w1, w2, w3, w4);
 		return end;// next line, try to continue
 	}
 
@@ -4687,7 +4687,7 @@ int32 npc_duplicate4instance(npc_data* snd, int16 m) {
 
 	snprintf(newname, ARRAYLENGTH(newname), "dup_%d_%d", mapdata->instance_id, snd->bl.id);
 	if (npc_name2id(newname) != nullptr) { // Name already in use
-		ShowError("npc_duplicate4instance: the npcname (%s) is already in use while trying to duplicate npc %s in instance %d.\n", newname, snd->exname, mapdata->instance_id);
+		ShowError("npc_duplicate4instance：在副本 %d 中複製 NPC %s 時，NPC 名稱（%s）已被使用。\n", newname, snd->exname, mapdata->instance_id);
 		return 1;
 	}
 
@@ -4709,7 +4709,7 @@ int32 npc_duplicate4instance(npc_data* snd, int16 m) {
 			imap = map_mapname2mapid(map_getmapdata(dm)->name);
 
 		if (imap == -1) {
-			ShowError("npc_duplicate4instance: warp (%s) leading to instanced map (%s), but instance map is not attached to current instance.\n", map_mapid2mapname(dm), snd->exname);
+			ShowError("npc_duplicate4instance：傳送點（%s）指向副本地圖（%s），但該地圖未附加至目前副本。\n", map_mapid2mapname(dm), snd->exname);
 			return 1;
 		}
 
@@ -4835,12 +4835,12 @@ static int32 npc_market_checkall_sub(DBKey key, DBData *data, va_list ap) {
 
 	nd = npc_name2id(market->exname);
 	if (!nd) {
-		ShowInfo("npc_market_checkall_sub: NPC '%s' not found, removing...\n", market->exname);
+		ShowInfo("npc_market_checkall_sub：找不到 NPC '%s'，正在移除……\n", market->exname);
 		npc_market_clearfromsql(market->exname);
 		return 1;
 	}
 	else if (nd->subtype != NPCTYPE_MARKETSHOP || !nd->u.shop.shop_item || !nd->u.shop.count ) {
-		ShowError("npc_market_checkall_sub: NPC '%s' is not proper for market, removing...\n", nd->exname);
+		ShowError("npc_market_checkall_sub：NPC '%s' 不符合市集條件，正在移除……\n", nd->exname);
 		npc_market_clearfromsql(nd->exname);
 		return 1;
 	}
@@ -4853,7 +4853,7 @@ static int32 npc_market_checkall_sub(DBKey key, DBData *data, va_list ap) {
 		uint16 j;
 
 		if (!item_db.exists(list->nameid)) {
-			ShowError("npc_market_checkall_sub: NPC '%s' sells invalid item '%u', deleting...\n", nd->exname, list->nameid);
+			ShowError("npc_market_checkall_sub：NPC '%s' 販售無效物品 '%u'，正在刪除……\n", nd->exname, list->nameid);
 			npc_market_delfromsql(nd->exname, list->nameid);
 			continue;
 		}
@@ -4880,7 +4880,7 @@ static int32 npc_market_checkall_sub(DBKey key, DBData *data, va_list ap) {
 			npc_market_tosql(nd->exname, &nd->u.shop.shop_item[j]);
 		}
 		else { // Removing "out-of-date" entry
-			ShowError("npc_market_checkall_sub: NPC '%s' does not sell item %u (qty %d), deleting...\n", nd->exname, list->nameid, list->qty);
+			ShowError("npc_market_checkall_sub：NPC '%s' 未販售物品 %u（數量：%d），正在刪除……\n", nd->exname, list->nameid, list->qty);
 			npc_market_delfromsql(nd->exname, list->nameid);
 		}
 	}
@@ -5104,7 +5104,7 @@ int32 npc_do_atcmd_event(map_session_data* sd, const char* command, const char* 
 	nullpo_ret(sd);
 
 	if( ev == nullptr || (nd = ev->nd) == nullptr ) {
-		ShowError("npc_event: event not found [%s]\n", eventname);
+		ShowError("npc_event：找不到事件 [%s]。\n", eventname);
 		return 0;
 	}
 
@@ -5116,7 +5116,7 @@ int32 npc_do_atcmd_event(map_session_data* sd, const char* command, const char* 
 			return 0;
 		}
 
-		ShowWarning("npc_event: player's event queue is full, can't add event '%s' !\n", eventname);
+		ShowWarning("npc_event：玩家事件佇列已滿，無法新增事件 '%s'！\n", eventname);
 		return 1;
 	}
 
