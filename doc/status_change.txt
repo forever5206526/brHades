@@ -328,47 +328,47 @@ SC_MAGICROD	(EFST_MAGICROD)
 	val1:
 
 SC_SPELLBREAKER	()
-	desc: Gain SP used by enemy to cast the spell, and interrupt the magic cast. At lv 5, gain 1% from enemy max hp.
+	desc: 取得敵人施放技能所消耗的 SP，並中斷其詠唱。技能等級 5 時，額外取得敵人最大 HP 的 1%。
 	val1:
 
 SC_AUTOSPELL	(EFST_AUTOSPELL)
-	desc: Auto cast several learned magic spells by using 2/3 of SP cost of the skill, but only when attacking with physical attacks.
+	desc: 攻擊時自動施放已學習的部分魔法技能；消耗的 SP 為該技能原本 SP 消耗量的 2/3。僅在使用物理攻擊時觸發。
 	val1:
 
 SC_SIGHTTRASHER	()
-	desc: (not exist)
+	desc: （不存在）
 	val1:
 
 SC_AUTOBERSERK	(EFST_AUTOBERSERK)
-	desc: If HP<25%, set SC_PROVOKE lv 10 on self
+	desc: HP 低於 25% 時，對自身施加 10 級 SC_PROVOKE。
 	val1:
 
 SC_SPEARQUICKEN	(EFST_SPEARQUICKEN)
-	desc: When using spear, +ASPD (20+(1*Skill Lv))%, +CRIT (3+(10*Skill Lv)), +FLEE (2*Skill Lv)
+	desc: 使用長矛時，ASPD +(20+(1*技能等級))%；CRIT +(3+(10*技能等級))；FLEE +(2*技能等級)。
 	val1:
 
 SC_AUTOCOUNTER	(EFST_AUTOCOUNTER)
-	desc: Hitrate +20%; If attacked by close range, automatically retaliate with crit*2
+	desc: 命中率 +20%；受到近距離攻擊時，自動以暴擊反擊，暴擊傷害倍率為 2。
 	val1:
 
 SC_SIGHT	()
-	desc: Reveal hidden enemy on 3*3 range; Set OPTION_SIGHT
+	desc: 顯示 3×3 範圍內的隱藏敵人；設定 OPTION_SIGHT。
 	val1:
 
 SC_SAFETYWALL	()
-	desc: Block short ranged attack; Set OPTION_RUWACH
+	desc: 格擋近距離攻擊；設定 OPTION_RUWACH。
 	val1:
 
 SC_RUWACH	()
-	desc: Reveal hidden target and deal little damages if enemy is under SC_HIDING/SC_CLOAKING/SC_CAMOUFLAGE/SC_CLOAKINGEXCEED; Set OPTION_RUWACH
+	desc: 顯示隱藏目標；若敵人處於 SC_HIDING、SC_CLOAKING、SC_CAMOUFLAGE 或 SC_CLOAKINGEXCEED 狀態，則造成少量傷害；設定 OPTION_RUWACH。
 	val1:
 
 SC_EXTREMITYFIST	(EFST_EXTREMITYFIST)
-	desc: Stop SP Regeneration by setting RGN_SP
+	desc: 設定 RGN_SP，停止 SP 自然恢復。
 	val1:
 
 SC_EXPLOSIONSPIRITS	(EFST_EXPLOSIONSPIRITS)
-	desc: Stop SP Regeneration by setting RGN_SP; +Crit
+	desc: 設定 RGN_SP，停止 SP 自然恢復；增加暴擊率。
 	val1:
 
 SC_COMBO	()
@@ -380,54 +380,54 @@ SC_BLADESTOP_WAIT	()
 	val1:
 
 SC_BLADESTOP	(EFST_BLADESTOP)
-	desc: Stops player and target; Set OPT3_BLADESTOP
+	desc: 使玩家與目標都停止行動；設定 OPT3_BLADESTOP。
 	val1:
 
 SC_FIREWEAPON	(EFST_PROPERTYFIRE)
-	desc: Change weapon element to Fire element
+	desc: 將武器屬性變更為火屬性。
 	val1:
 
 SC_WATERWEAPON	(EFST_PROPERTYWATER)
-	desc: Change weapon element to Water element
+	desc: 將武器屬性變更為水屬性。
 	val1:
 
 SC_WINDWEAPON	(EFST_PROPERTYWIND)
-	desc: Change weapon element to Wind element
+	desc: 將武器屬性變更為風屬性。
 	val1:
 
 SC_EARTHWEAPON	(EFST_PROPERTYGROUND)
-	desc: Change weapon element to Earth element
+	desc: 將武器屬性變更為地屬性。
 	val1:
 
 SC_VOLCANO	(EFST_GROUNDMAGIC)
-	desc: +watk of ELE_FIRE user
+	desc: 提高火屬性（ELE_FIRE）使用者的武器 ATK。
 	val1:
 
 SC_DELUGE	(EFST_GROUNDMAGIC)
-	desc: +Max HP of ELE_WATER user
+	desc: 提高水屬性（ELE_WATER）使用者的最大 HP。
 	val1:
 
 SC_VIOLENTGALE	(EFST_GROUNDMAGIC)
-	desc: +FLEE of ELE_WIND user
+	desc: 提高風屬性（ELE_WIND）使用者的 FLEE。
 	val1:
 
 SC_WATK_ELEMENT	()
-	desc: Adds a percent of damage as an element
+	desc: 將指定百分比的傷害轉換為某種屬性。
 	val1:
 
 SC_ARMOR	()
-	desc: Reduce damage received by 80 from long ranged weapon/misc attacks
+	desc: 受到遠距離武器／其他類型攻擊時，傷害減少 80。
 	val1:
 
 SC_ARMOR_ELEMENT	()
-	desc: Adjust element resistance by percentage
-	val1: Water resistance
-	val2: Earth resistance
-	val3: Fire resistance
-	val4: Wind resistance
+	desc: 依百分比調整各屬性抗性。
+	val1: 水屬性抗性
+	val2: 地屬性抗性
+	val3: 火屬性抗性
+	val4: 風屬性抗性
 
 SC_NOCHAT	()
-	desc: Can't chat, pick item, drop item
+	desc: 無法聊天、拾取道具或丟棄道具。
 	val1:
 
 SC_BABY	(EFST_PROTECTEXP)
@@ -435,48 +435,48 @@ SC_BABY	(EFST_PROTECTEXP)
 	val1:
 
 SC_AURABLADE	(EFST_AURABLADE)
-	desc: Set OPT3_AURABLADE; Add damage by (20*Skill Lv) which ignore caster's accuracy rate/target's DEF
+	desc: 設定 OPT3_AURABLADE；傷害增加 (20*技能等級)，且此額外傷害會忽略施法者的命中率及目標的 DEF。
 	val1:
 
 SC_PARRYING	(EFST_PARRYING)
-	desc: Block using a 2H-Sword with chance (20+(3*Skill Lv))%
+	desc: 使用雙手劍時，有 (20+(3*技能等級))% 機率格擋攻擊。
 	val1:
 
 SC_CONCENTRATION	(EFST_LKCONCENTRATION)
-	desc: Lv 1 Endurace effect; +WATK; +HIT; -DEF
+	desc: 套用 1 級霸體效果；增加 WATK 與 HIT；降低 DEF。
 	val1:
-	val2: 5*val1;		// Batk/Watk Increase
-	val3: 10*val1;	// Hit Increase
-	val4: 5*val1;		// Def reduction
+	val2: 5*val1；攻擊力（Batk／Watk）增加值
+	val3: 10*val1；命中率增加值
+	val4: 5*val1；防禦力降低值
 
 SC_TENSIONRELAX	(EFST_TENSIONRELAX)
-	desc: Increase HP regeneration rate while sitting
+	desc: 坐下時提高 HP 自然恢復速度。
 	val1:
-	val2: 12;		// SP cost
-	val3: tick/val4;
-	val4: 10000;	// Decrease at 10secs intervals.
+	val2: 12；SP 消耗量
+	val3: tick/val4
+	val4: 10000；每 10 秒減少一次。
 
 SC_BERSERK	(EFST_BERSERK)
-	desc: Stop HP+SP Regen; Can't use skill; Can't chat; -FLEE; +Max HP; +Movement Speed; +ATK; Set OPT3_BERSERK; -5%HP per 10 second; Set DEF+MDEF to 0
+	desc: 停止 HP 與 SP 自然恢復；無法使用技能或聊天；FLEE 降低；最大 HP、移動速度及 ATK 增加；設定 OPT3_BERSERK；每 10 秒損失 5% HP；DEF 與 MDEF 設為 0。
 	val1:
-	val2: HP Penalty (5% of Max HP)
-	val3: Skill duration
-	val4: Interval of HP Penalty
+	val2: HP 懲罰（最大 HP 的 5%）
+	val3: 技能持續時間
+	val4: HP 懲罰間隔
 
 SC_FURY	()
 	desc:
 	val1:
 
 SC_GOSPEL	(EFST_GOSPEL)
-	desc: Can't move; Gives a random status to party member and also enemy.
+	desc: 無法移動；隨機對隊伍成員及敵人施加狀態。
 	val1:
 
-SC_ASSUMPTIO	(RE: EFST_ASSUMPTIO2. Pre-RE: EFST_ASSUMPTIO)
-	desc: HP_ASSUMPTIO's effect
-	val1: Level // * 2 Bonus heal % (in RENEWAL)
+SC_ASSUMPTIO	(RE：EFST_ASSUMPTIO2；Pre-RE：EFST_ASSUMPTIO)
+	desc: HP_ASSUMPTIO 的效果。
+	val1: 等級；在 RENEWAL 模式下，治療加成為等級 × 2%。
 
 SC_BASILICA	()
-	desc: Can't move; Can't use skill except the Basilica caster to cancel the basilica itself; Clear the skill area; Knockback enemy except Boss
+	desc: 無法移動；除施放巴西利卡的施法者可使用技能取消效果外，其他角色無法使用技能；清除技能作用區域；擊退非 Boss 敵人。
 	val1:
 
 SC_GUILDAURA	()
@@ -484,14 +484,14 @@ SC_GUILDAURA	()
 	val1:
 
 SC_MAGICPOWER	(EFST_MAGICPOWER)
-	desc: +MATK by (Skill Lv*5)% for the next magic skill that is cast
+	desc: 下一個施放的魔法技能 MATK 增加 (技能等級*5)%。
 	val1:
 
 SC_EDP	(EFST_EDP)
-	desc: +WATK by (100+(Skill Lv*80))
-	val1: Skill Lv
-	val2: Chance to Poison enemy (val1+2)%
-	val3: Damage increased by (50*(val1+1))
+	desc: WATK 增加 (100+(技能等級*80))。
+	val1: 技能等級
+	val2: 使敵人中毒的機率為 (val1+2)%。
+	val3: 傷害增加 (50*(val1+1))。
 
 SC_TRUESIGHT	(EFST_TRUESIGHT)
 	desc: All stat +5; Damage +(2*Skill Lv)%; Crit +(Skill Lv); Hit +(3*Skill Lv)%
