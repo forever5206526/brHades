@@ -3311,170 +3311,160 @@ BL_ELEM：元素精靈物件。
 \\
 ---------------------------------------
 
-*getguildname(<id da guilda>)
+*getguildname(<公會 ID>)
 
-Esta função retorna o nome de uma guilda dado um número de ID. Se não houver tal
-guild, "null" será retornado.
+依照指定公會 ID 回傳公會名稱。
+若公會不存在，則回傳 "null"。
 
-Exemplo:
-	mes "A guilda " + getguildname(10007) + " são todas pessoas legais.";
-
----------------------------------------
-
-*getguildmember <id da guilda>{,<tipo>{,<variável_de_matriz>}};
-
-Este comando encontrará todos os membros de uma guilda especificada e retornará seus nomes
-(ou id do personagem ou id da conta dependendo do valor de "tipo") em uma matriz
-de variáveis ​​globais temporárias.
-
-Ao executar isso,
-
-$@guildmembername$[] é uma matriz de strings temporária global que contém todos os
-                     nomes dos membros da guilda.
-                     (definido somente quando o tipo é 0 ou não especificado)
-
-$@guildmembercid[] é uma matriz numérica temporária global que contém o
-                     ID do personagem desses membros da guilda.
-                     (definido somente quando o tipo é 1)
-
-$@guildmemberaid[] é uma matriz numérica temporária global que contém o
-                     ID da conta desses membros da guilda.
-                     (definido somente quando o tipo é 2)
-
-$@guildmembercount é o número de membros da guilda que foram encontrados.
-
-Os membros da guilda serão encontrados independentemente de estarem online ou offline.
-Observe que os nomes não aparecem em nenhuma ordem específica.
-
-Certifique-se de usar $@guildmembercount para percorrer esta matriz, e não
-'getarraysize', porque não é limpo entre execuções de 'getguildmember'.
-
-Se 'array_variable' for definido, o resultado será armazenado nessa variável
-usando variável global.
-
-Para exemplos de uso, consulte 'getpartymember'.
+範例：
+	mes "公會 " + getguildname(10007) + " 的成員都是好人。";
 
 ---------------------------------------
 
-*getguildmaster(<id da guilda>)
+*getguildmember <公會 ID>{,<類型>{,<陣列變數>}};
 
-Esta função retorna o nome do mestre da guilda que possui o especificado
-Número de ID. Se não houver tal guilda, "null" será retornado.
+此指令會搜尋指定公會的所有成員，並將成員名稱、
+角色 ID 或帳號 ID（依照 <類型> 決定）儲存在全域暫時變數陣列中。
 
-Exemplo 1:
-	// Imprime o mestre da guilda 10007, seja quem for.
-	mes getguildmaster(10007) + " runs " + getguildname(10007);
+執行後會設定下列變數：
 
-Exemplo 2:
-	// Verifica se o personagem é o mestre da guilda especificada.
+$@guildmembername$[]：包含公會所有成員名稱的全域暫時字串陣列。
+                      （僅在 <類型> 為 0 或未指定時設定。）
+
+$@guildmembercid[]：包含公會成員角色 ID 的全域暫時數值陣列。
+                    （僅在 <類型> 為 1 時設定。）
+
+$@guildmemberaid[]：包含公會成員帳號 ID 的全域暫時數值陣列。
+                    （僅在 <類型> 為 2 時設定。）
+
+$@guildmembercount：找到的公會成員數量。
+
+搜尋時不會區分成員是否在線。
+請注意，成員名稱不保證依照特定順序排列。
+
+請使用 $@guildmembercount 迴圈處理此陣列，不要使用 'getarraysize'，
+因為每次執行 'getguildmember' 時，陣列不會自動清空。
+
+若有指定 'array_variable'，結果會透過全域變數儲存至該變數。
+
+使用範例請參閱 'getpartymember'。
+
+---------------------------------------
+
+*getguildmaster(<公會 ID>)
+
+回傳指定公會 ID 所屬公會會長的名稱。
+若公會不存在，則回傳 "null"。
+
+範例 1：
+	// 顯示公會 10007 的會長名稱。
+	mes getguildmaster(10007) + " 是 " + getguildname(10007) + " 的會長。";
+
+範例 2：
+	// 檢查目前角色是否為指定公會的會長。
 	.@GID = getcharid(2);
 	if (.@GID == 0) {
-		mes "Desculpe, você não está em uma guilda.";
+		mes "抱歉，你目前沒有加入公會。";
 		close;
 	}
 	if (strcharinfo(0) != getguildmaster(.@GID)) {
-		mes "Desculpe, você não é dono da guilda em que está.";
+		mes "抱歉，你不是目前公會的會長。";
 		close;
 	}
-	mes "Bem-vindo, mestre da guilda de " + getguildname(.@GID);
+	mes "歡迎，" + getguildname(.@GID) + " 的公會會長。";
 	close;
 
 ---------------------------------------
 
-*getguildmasterid(<id da guilda>)
+*getguildmasterid(<公會 ID>)
 
-Esta função retornará o número de identificação do personagem do mestre da guilda
-guilda especificada pelo ID. 0 se o personagem não for um mestre de guilda de nenhuma guilda.
-
----------------------------------------
-
-*is_guild_leader({<ID da guilda>})
-
-Este comando retornará verdadeiro se o jogador anexado ao script for o líder
-da sua guilda, ou, se um ID de guilda for especificado, daquela guilda.
+回傳指定公會會長的角色 ID。
+若指定公會不存在或找不到會長，則回傳 0。
 
 ---------------------------------------
 
-*getcastlename("<nome do mapa>")
+*is_guild_leader({<公會 ID>})
 
-Esta função retorna o nome do castelo quando é fornecido o nome do mapa para esse castelo.
-castelo. Os dados são lidos de 'db/castle_db.yml'.
-
----------------------------------------
-
-*getcastledata("<nome do mapa>",<tipo de dado>)
-*setcastledata "<nome do mapa>",<tipo de dado>,<valor>;
-
-Esta função retorna as informações de propriedade do castelo para o castelo referenciado
-para pelo nome do mapa. As informações do castelo são armazenadas na tabela SQL `guild_castle`.
-
-Os tipos de dados correspondem às colunas da tabela `guild_castle`:
-
-CD_GUILD_ID - ID da guilda.
-CD_CURRENT_ECONOMY - Pontuação da Economia do Castelo.
-CD_CURRENT_DEFENSE - Pontuação de Defesa do Castelo.
-CD_INVESTED_ECONOMY - Número de vezes que a economia foi investida hoje.
-CD_INVESTED_DEFENSE - Número de vezes que a defesa foi investida hoje.
-CD_NEXT_TIME - não utilizado
-CD_PAY_TIME - não utilizado
-CD_CREATE_TIME - não utilizado
-CD_ENABLED_KAFRA - É 1 se um Kafra foi contratado para este castelo, 0 caso contrário.
-CD_ENABLED_GUARDIAN0 - É 1 se o 1º guardião estiver presente (Soldado Guardião)
-CD_ENABLED_GUARDIAN1 - É 1 se o 2º guardião estiver presente (Soldado Guardião)
-CD_ENABLED_GUARDIAN2 - É 1 se o 3º guardião estiver presente (Soldado Guardião)
-CD_ENABLED_GUARDIAN3 - É 1 se o 4º guardião estiver presente (Archer Guardian)
-CD_ENABLED_GUARDIAN4 - É 1 se o 5º guardião estiver presente (Archer Guardian)
-CD_ENABLED_GUARDIAN5 - É 1 se o 6º guardião estiver presente (Cavaleiro Guardião)
-CD_ENABLED_GUARDIAN6 - É 1 se o 7º guardião estiver presente (Cavaleiro Guardião)
-CD_ENABLED_GUARDIAN7 - É 1 se o 8º guardião estiver presente (Cavaleiro Guardião)
-
-Todos os tipos de dados têm seu significado determinado pelos scripts da Guerra do Emperium,
-com exceção de:
-- CD_GUILD_ID que é sempre considerado o ID da guilda dona do castelo,
-- CD_CURRENT_DEFENSE que é usado nos cálculos de HP dos Guardiões e do Emperium,
-- CD_ENABLED_GUARDIANX que é sempre considerado como detentor de bits de presença do guardião.
-
-O comando 'setcastledata' se comportará de forma idêntica, mas em vez de retornar
-valores para os tipos especificados de dados acessíveis, ele os alterará e causará
-para que sejam enviados ao servidor char para armazenamento.
-
-Alterar o ID da guilda ou a defesa do castelo desencadeará ações adicionais, como
-recalculando o HP dos guardiões.
+若附加至腳本的玩家是其所屬公會的會長，則回傳 true。
+若有指定公會 ID，則會檢查該公會的會長是否為附加玩家。
 
 ---------------------------------------
 
-*getgdskilllv(<id da guilda>,<id da habilidade>)
-*getgdskilllv(<id da guilda>,"<nome da habilidade>")
+*getcastlename("<地圖名稱>")
 
-Esta função retorna o nível da habilidade <id da habilidade> da guilda <id da guilda>.
-Se a guilda não tiver essa habilidade, 0 será retornado.
-Se a guilda não existir, -1 será retornado.
-Consulte 'db/(pre-)re/skill_db.yml' para obter a lista completa de habilidades. (GD_* são habilidades de guilda)
+依照指定城堡地圖名稱，回傳該城堡的名稱。
+資料讀取自 'db/castle_db.yml'。
 
 ---------------------------------------
 
-*requestguildinfo <id da guilda>{,"<rótulo do evento>"};
+*getcastledata("<地圖名稱>",<資料類型>)
+*setcastledata "<地圖名稱>",<資料類型>,<值>;
 
-Este comando solicita os dados da guilda do servidor char e continua alegremente
-com a execução. Sempre que as informações da guilda estiverem disponíveis (o que
-acontece instantaneamente se as informações da guilda já estiverem na memória, ou mais tarde, se
-não é e o servidor de mapas tem que esperar a resposta do servidor de char) ele será executado
-o evento especificado como em uma chamada 'donpcevent'.
+這些指令會依照指定城堡地圖名稱，讀取或變更城堡所有權資料。
+城堡資訊儲存在 SQL 資料表 `guild_castle` 中。
+
+資料類型對應 `guild_castle` 資料表的欄位：
+
+CD_GUILD_ID：公會 ID。
+CD_CURRENT_ECONOMY：城堡目前的經濟分數。
+CD_CURRENT_DEFENSE：城堡目前的防禦分數。
+CD_INVESTED_ECONOMY：今天經濟投資的次數。
+CD_INVESTED_DEFENSE：今天防禦投資的次數。
+CD_NEXT_TIME：未使用。
+CD_PAY_TIME：未使用。
+CD_CREATE_TIME：未使用。
+CD_ENABLED_KAFRA：若城堡已雇用卡普拉，則為 1；否則為 0。
+CD_ENABLED_GUARDIAN0：若第 1 名守護者（守護士兵）存在，則為 1。
+CD_ENABLED_GUARDIAN1：若第 2 名守護者（守護士兵）存在，則為 1。
+CD_ENABLED_GUARDIAN2：若第 3 名守護者（守護士兵）存在，則為 1。
+CD_ENABLED_GUARDIAN3：若第 4 名守護者（弓箭守護者）存在，則為 1。
+CD_ENABLED_GUARDIAN4：若第 5 名守護者（弓箭守護者）存在，則為 1。
+CD_ENABLED_GUARDIAN5：若第 6 名守護者（騎士守護者）存在，則為 1。
+CD_ENABLED_GUARDIAN6：若第 7 名守護者（騎士守護者）存在，則為 1。
+CD_ENABLED_GUARDIAN7：若第 8 名守護者（騎士守護者）存在，則為 1。
+
+除了以下例外，所有資料類型的實際用途都由 WoE 腳本決定：
+- CD_GUILD_ID 一律視為擁有城堡的公會 ID。
+- CD_CURRENT_DEFENSE 用於計算守護者及 Emperium 的 HP。
+- CD_ENABLED_GUARDIANX 一律視為儲存守護者存在狀態的位元欄位。
+
+'setcastledata' 的行為與 'getcastledata' 類似，
+但它不會回傳指定資料，而是會修改資料，並將變更傳送至角色伺服器儲存。
+
+變更公會 ID 或城堡防禦值時，會觸發額外處理，例如重新計算守護者 HP。
 
 ---------------------------------------
 
-*getmapguildusers("<nome do mapa>",<id da guilda>)
+*getgdskilllv(<公會 ID>,<技能 ID>)
+*getgdskilllv(<公會 ID>,"<技能名稱>")
 
-Retorna a quantidade de personagens da guilda especificada no mapa fornecido.
+回傳指定公會技能的等級。
+若公會沒有該技能，則回傳 0；若公會不存在，則回傳 -1。
+完整技能清單請參閱 'db/(pre-)re/skill_db.yml'（GD_* 為公會技能）。
 
-Exemplo:
+---------------------------------------
 
-mes "Você tem " + getMapGuildUsers("prontera",getcharid(2)) + " membros da guilda em Prontera.";
+*requestguildinfo <公會 ID>{,"<事件標籤>"};
+
+此指令會向角色伺服器要求指定公會資料，並繼續執行腳本。
+當公會資訊可用時，便會觸發指定事件，效果類似呼叫 'donpcevent'。
+若公會資料已在記憶體中，事件會立即執行；
+若尚未載入，地圖伺服器便會等待角色伺服器回覆後再執行。
+
+---------------------------------------
+
+*getmapguildusers("<地圖名稱>",<公會 ID>)
+
+回傳指定地圖上，屬於指定公會的角色數量。
+
+範例：
+
+	mes "你的公會目前有 " + getmapguildusers("prontera",getcharid(2)) + " 名成員位於 Prontera。";
 
 ---------------------------------------
 //
-2,2.- Fim dos comandos relacionados à guilda
-//
+2.2. 公會相關指令結束。
+// 
 ---------------------------------------
 
 *getskilllv(<id da habilidade>)
