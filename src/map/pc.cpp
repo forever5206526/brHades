@@ -4383,7 +4383,7 @@ void pc_bonus2(map_session_data *sd,int32 type,int32 type2,int32 val)
 		if (sd->state.lr_flag == LR_FLAG_ARROW)
 			break;
 		if (sd->reseff.size() == MAX_PC_BONUS) {
-			ShowWarning("pc_bonus2: SP_RESEFF: Reached max (%d) number of resistance bonuses per character!\n", MAX_PC_BONUS);
+			ShowWarning("pc_bonus2：SP_RESEFF：角色可設定的抗性加成已達上限（%d）！\n", MAX_PC_BONUS);
 			break;
 		}
 
@@ -4418,7 +4418,7 @@ void pc_bonus2(map_session_data *sd,int32 type,int32 type2,int32 val)
 			struct weapon_data *wd = (sd->state.lr_flag != LR_FLAG_NONE ? &sd->left_weapon : &sd->right_weapon);
 
 			if (wd->add_dmg.size() == MAX_PC_BONUS) {
-				ShowWarning("pc_bonus2: SP_ADD_DAMAGE_CLASS: Reached max (%d) number of add class damage bonuses per character!\n", MAX_PC_BONUS);
+				ShowWarning("pc_bonus2：SP_ADD_DAMAGE_CLASS：角色可設定的職業傷害加成已達上限（%d）！\n", MAX_PC_BONUS);
 				break;
 			}
 
@@ -4429,7 +4429,7 @@ void pc_bonus2(map_session_data *sd,int32 type,int32 type2,int32 val)
 		if (sd->state.lr_flag == LR_FLAG_ARROW)
 			break;
 		if (sd->add_mdmg.size() == MAX_PC_BONUS) {
-			ShowWarning("pc_bonus2: SP_ADD_MAGIC_DAMAGE_CLASS: Reached max (%d) number of add class magic dmg bonuses per character!\n", MAX_PC_BONUS);
+			ShowWarning("pc_bonus2：SP_ADD_MAGIC_DAMAGE_CLASS：角色可設定的職業魔法傷害加成已達上限（%d）！\n", MAX_PC_BONUS);
 			break;
 		}
 
@@ -4439,7 +4439,7 @@ void pc_bonus2(map_session_data *sd,int32 type,int32 type2,int32 val)
 		if (sd->state.lr_flag == LR_FLAG_ARROW)
 			break;
 		if (sd->add_def.size() == MAX_PC_BONUS) {
-			ShowWarning("pc_bonus2: SP_ADD_DEF_MONSTER: Reached max (%d) number of add class def bonuses per character!\n", MAX_PC_BONUS);
+			ShowWarning("pc_bonus2：SP_ADD_DEF_MONSTER：角色可設定的職業防禦加成已達上限（%d）！\n", MAX_PC_BONUS);
 			break;
 		}
 
@@ -4449,7 +4449,7 @@ void pc_bonus2(map_session_data *sd,int32 type,int32 type2,int32 val)
 		if (sd->state.lr_flag == LR_FLAG_ARROW)
 			break;
 		if (sd->add_mdef.size() == MAX_PC_BONUS) {
-			ShowWarning("pc_bonus2: SP_ADD_MDEF_MONSTER: Reached max (%d) number of add class mdef bonuses per character!\n", MAX_PC_BONUS);
+			ShowWarning("pc_bonus2：SP_ADD_MDEF_MONSTER：角色可設定的職業魔法防禦加成已達上限（%d）！\n", MAX_PC_BONUS);
 			break;
 		}
 
@@ -4540,7 +4540,7 @@ void pc_bonus2(map_session_data *sd,int32 type,int32 type2,int32 val)
 		if (sd->state.lr_flag == LR_FLAG_ARROW)
 			break;
 		if (sd->skillatk.size() == MAX_PC_BONUS) {
-			ShowWarning("pc_bonus2: SP_SKILL_ATK: Reached max (%d) number of skills per character, bonus skill %d (+%d%%) lost.\n", MAX_PC_BONUS, type2, val);
+			ShowWarning("pc_bonus2：SP_SKILL_ATK：角色可設定的技能數量已達上限（%d），技能 %d 的攻擊加成（+%d%%）已捨棄。\n", MAX_PC_BONUS, type2, val);
 			break;
 		}
 
@@ -4550,7 +4550,7 @@ void pc_bonus2(map_session_data *sd,int32 type,int32 type2,int32 val)
 		if (sd->state.lr_flag == LR_FLAG_ARROW)
 			break;
 		if (sd->skillheal.size() == MAX_PC_BONUS) { // Better mention this so the array length can be updated. [Skotlex]
-			ShowWarning("pc_bonus2: SP_SKILL_HEAL: Reached max (%d) number of skills per character, bonus skill %d (+%d%%) lost.\n", MAX_PC_BONUS, type2, val);
+			ShowWarning("pc_bonus2：SP_SKILL_HEAL：角色可設定的技能數量已達上限（%d），技能 %d 的治療加成（+%d%%）已捨棄。\n", MAX_PC_BONUS, type2, val);
 			break;
 		}
 		
@@ -4560,7 +4560,7 @@ void pc_bonus2(map_session_data *sd,int32 type,int32 type2,int32 val)
 		if (sd->state.lr_flag == LR_FLAG_ARROW)
 			break;
 		if (sd->skillheal2.size() == MAX_PC_BONUS) { // Better mention this so the array length can be updated. [Skotlex]
-			ShowWarning("pc_bonus2: SP_SKILL_HEAL2: Reached max (%d) number of skills per character, bonus skill %d (+%d%%) lost.\n", MAX_PC_BONUS, type2, val);
+			ShowWarning("pc_bonus2：SP_SKILL_HEAL2：角色可設定的技能數量已達上限（%d），技能 %d 的第二類治療加成（+%d%%）已捨棄。\n", MAX_PC_BONUS, type2, val);
 			break;
 		}
 		
@@ -4570,7 +4570,7 @@ void pc_bonus2(map_session_data *sd,int32 type,int32 type2,int32 val)
 		if (sd->state.lr_flag == LR_FLAG_ARROW)
 			break;
 		if (sd->skillblown.size() == MAX_PC_BONUS) { //Better mention this so the array length can be updated. [Skotlex]
-			ShowWarning("pc_bonus2: SP_ADD_SKILL_BLOW: Reached max (%d) number of skills per character, bonus skill %d (%d) lost.\n", MAX_PC_BONUS, type2, val);
+			ShowWarning("pc_bonus2：SP_ADD_SKILL_BLOW：角色可設定的技能數量已達上限（%d），技能 %d 的擊退加成（%d）已捨棄。\n", MAX_PC_BONUS, type2, val);
 			break;
 		}
 		
@@ -4631,11 +4631,11 @@ void pc_bonus2(map_session_data *sd,int32 type,int32 type2,int32 val)
 		if (sd->state.lr_flag == LR_FLAG_ARROW)
 			break;
 		if( !item_db.exists( type2 ) ){
-			ShowWarning("pc_bonus2: SP_ADD_ITEM_HEAL_RATE Invalid item with id %d\n", type2);
+			ShowWarning("pc_bonus2：SP_ADD_ITEM_HEAL_RATE：物品 ID %d 無效。\n", type2);
 			break;
 		}
 		if (sd->itemhealrate.size() == MAX_PC_BONUS) {
-			ShowWarning("pc_bonus2: SP_ADD_ITEM_HEAL_RATE: Reached max (%d) number of item heal bonuses per character!\n", MAX_PC_BONUS);
+			ShowWarning("pc_bonus2：SP_ADD_ITEM_HEAL_RATE：角色可設定的物品治療加成已達上限（%d）！\n", MAX_PC_BONUS);
 			break;
 		}
 
@@ -4645,11 +4645,11 @@ void pc_bonus2(map_session_data *sd,int32 type,int32 type2,int32 val)
 		if (sd->state.lr_flag == LR_FLAG_ARROW)
 			break;
 		if (!type2 || !itemdb_group.exists(type2)) {
-			ShowWarning("pc_bonus2: SP_ADD_ITEMGROUP_HEAL_RATE: Invalid item group with id %d\n", type2);
+			ShowWarning("pc_bonus2：SP_ADD_ITEMGROUP_HEAL_RATE：物品群組 ID %d 無效。\n", type2);
 			break;
 		}
 		if (sd->itemgrouphealrate.size() == MAX_PC_BONUS) {
-			ShowWarning("pc_bonus2: SP_ADD_ITEMGROUP_HEAL_RATE: Reached max (%d) number of item heal bonuses per character!\n", MAX_PC_BONUS);
+			ShowWarning("pc_bonus2：SP_ADD_ITEMGROUP_HEAL_RATE：角色可設定的物品群組治療加成已達上限（%d）！\n", MAX_PC_BONUS);
 			break;
 		}
 
@@ -4760,7 +4760,7 @@ void pc_bonus2(map_session_data *sd,int32 type,int32 type2,int32 val)
 		if (sd->state.lr_flag == LR_FLAG_ARROW)
 			break;
 		if (sd->skillusesprate.size() == MAX_PC_BONUS) {
-			ShowWarning("pc_bonus2: SP_SKILL_USE_SP_RATE: Reached max (%d) number of skills per character, bonus skill %d (+%d%%) lost.\n", MAX_PC_BONUS, type2, val);
+			ShowWarning("pc_bonus2：SP_SKILL_USE_SP_RATE：角色可設定的技能數量已達上限（%d），技能 %d 的 SP 消耗加成（+%d%%）已捨棄。\n", MAX_PC_BONUS, type2, val);
 			break;
 		}
 		
@@ -4770,7 +4770,7 @@ void pc_bonus2(map_session_data *sd,int32 type,int32 type2,int32 val)
 		if (sd->state.lr_flag == LR_FLAG_ARROW)
 			break;
 		if (sd->skilldelay.size() == MAX_PC_BONUS) {
-			ShowWarning("pc_bonus2: SP_SKILL_DELAY: Reached max (%d) number of skills per character, bonus skill %d (%d) lost.\n", MAX_PC_BONUS, type2, val);
+			ShowWarning("pc_bonus2：SP_SKILL_DELAY：角色可設定的技能數量已達上限（%d），技能 %d 的延遲加成（%d）已捨棄。\n", MAX_PC_BONUS, type2, val);
 			break;
 		}
 
@@ -4780,7 +4780,7 @@ void pc_bonus2(map_session_data *sd,int32 type,int32 type2,int32 val)
 		if (sd->state.lr_flag == LR_FLAG_ARROW)
 			break;
 		if (sd->skillcooldown.size() == MAX_PC_BONUS) {
-			ShowWarning("pc_bonus2: SP_SKILL_COOLDOWN: Reached max (%d) number of skills per character, bonus skill %d (%d) lost.\n", MAX_PC_BONUS, type2, val);
+			ShowWarning("pc_bonus2：SP_SKILL_COOLDOWN：角色可設定的技能數量已達上限（%d），技能 %d 的冷卻時間加成（%d）已捨棄。\n", MAX_PC_BONUS, type2, val);
 			break;
 		}
 
@@ -4790,7 +4790,7 @@ void pc_bonus2(map_session_data *sd,int32 type,int32 type2,int32 val)
 		if (sd->state.lr_flag == LR_FLAG_ARROW)
 			break;
 		if (sd->skillvarcast.size() == MAX_PC_BONUS) {
-			ShowWarning("pc_bonus2: SP_SKILL_VARIABLECAST: Reached max (%d) number of skills per character, bonus skill %d (%d) lost.\n", MAX_PC_BONUS, type2, val);
+			ShowWarning("pc_bonus2：SP_SKILL_VARIABLECAST：角色可設定的技能數量已達上限（%d），技能 %d 的變動詠唱加成（%d）已捨棄。\n", MAX_PC_BONUS, type2, val);
 			break;
 		}
 
@@ -4801,7 +4801,7 @@ void pc_bonus2(map_session_data *sd,int32 type,int32 type2,int32 val)
 		if (sd->state.lr_flag == LR_FLAG_ARROW)
 			break;
 		if (sd->skillfixcast.size() == MAX_PC_BONUS) {
-			ShowWarning("pc_bonus2: SP_SKILL_FIXEDCAST: Reached max (%d) number of skills per character, bonus skill %d (%d) lost.\n", MAX_PC_BONUS, type2, val);
+			ShowWarning("pc_bonus2：SP_SKILL_FIXEDCAST：角色可設定的技能數量已達上限（%d），技能 %d 的固定詠唱加成（%d）已捨棄。\n", MAX_PC_BONUS, type2, val);
 			break;
 		}
 
@@ -4812,7 +4812,7 @@ void pc_bonus2(map_session_data *sd,int32 type,int32 type2,int32 val)
 		if (sd->state.lr_flag == LR_FLAG_ARROW)
 			break;
 		if (sd->skillcastrate.size() == MAX_PC_BONUS) {
-			ShowWarning("pc_bonus2: SP_VARCASTRATE: Reached max (%d) number of skills per character, bonus skill %d (%d%%) lost.\n", MAX_PC_BONUS, type2, val);
+			ShowWarning("pc_bonus2：SP_VARCASTRATE：角色可設定的技能數量已達上限（%d），技能 %d 的變動詠唱速度加成（%d%%）已捨棄。\n", MAX_PC_BONUS, type2, val);
 			break;
 		}
 
@@ -4822,7 +4822,7 @@ void pc_bonus2(map_session_data *sd,int32 type,int32 type2,int32 val)
 		if (sd->state.lr_flag == LR_FLAG_ARROW)
 			break;
 		if (sd->skillfixcastrate.size() == MAX_PC_BONUS) {
-			ShowWarning("pc_bonus2: SP_FIXCASTRATE: Reached max (%d) number of skills per character, bonus skill %d (%d%%) lost.\n", MAX_PC_BONUS, type2, val);
+			ShowWarning("pc_bonus2：SP_FIXCASTRATE：角色可設定的技能數量已達上限（%d），技能 %d 的固定詠唱速度加成（%d%%）已捨棄。\n", MAX_PC_BONUS, type2, val);
 			break;
 		}
 
