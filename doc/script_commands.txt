@@ -8697,7 +8697,7 @@ Exemplo:
 	// 將數值限制在 0～100 之間。
 	 .@value = cap_value(10, 0, 100); // .@value 的結果為 10。
 	 .@value = cap_value(1000, 0, 100); // .@value 的結果為 100。
-	.@value = cap_value(-10, 3, 100); // .@value será igual a 3
+	 .@value = cap_value(-10, 3, 100); // .@value 的結果為 3。
 
 ---------------------------------------
 
@@ -8705,38 +8705,36 @@ Exemplo:
 *ceil(<número>,<precisão>);
 *floor(<número>,<precisão>);
 
-Retorna <número> arredondado para múltiplo de <precisão>.
+將 <數值> 四捨五入至 <精度> 的倍數。
 
-A função `round` arredondará o <número> para cima se sua divisão com <precisão> resultar em um resto
-com um valor igual ou maior que a metade de <precisão>. Caso contrário, ele arredonda o <número> para baixo.
-`ceil` sempre arredonda o <número> para cima.
-`floor` sempre arredonda o <número> para baixo.
+若 <數值> 除以 <精度> 後的餘數大於或等於 <精度> 的一半，`round` 就會向上取整；否則向下取整。
+`ceil` 一律向上取整。
+`floor` 一律向下取整。
 
 ---------------------------------------
 
 *md5("<sequência de caracteres>")
 
-Retorna a soma de verificação md5 de um número ou string.
+回傳數值或字串的 MD5 雜湊值。
 
-Exemplo:
+範例：
 	mes md5(12345);
-	mes md5("12345"); // Ambos exibirão 827ccb0eea8a706c4c34a16891f84e7b
-	mes md5("qwerty"); // Irá exibir d8578edf8458ce06fbc5bb76a58c5ca4
+	mes md5("12345"); // 兩者都會輸出 827ccb0eea8a706c4c34a16891f84e7b。
+	mes md5("qwerty"); // 輸出 d8578edf8458ce06fbc5bb76a58c5ca4。
 
 ---------------------------------------
 
 *query_sql("sua consulta MySQL"{, <variável de matriz>{, <variável de matriz>{, ...}}});
 *query_logsql("sua consulta MySQL"{, <variável de matriz>{, <variável de matriz>{, ...}}});
 
-Executa uma consulta SQL. Uma consulta 'select' pode preencher variáveis ​​de array com até 2 bilhões de linhas de
-valores e retornará o número de linhas (ou seja, tamanho da matriz) ou -1 em caso de falha.
+執行 SQL 查詢。'select' 查詢最多可用 20 億筆資料填入陣列變數，並回傳資料列數（也就是陣列大小）；若失敗則回傳 -1。
 
-Observe que 'query_sql' é executado no banco de dados principal, enquanto 'query_logsql' é executado no banco de dados de log.
+請注意，'query_sql' 會在主要資料庫執行，而 'query_logsql' 則會在記錄資料庫執行。
 
-Exemplo:
-	.@nb = query_sql("selecione nome,fama de `char` ORDEM POR fama DESC LIMITE 5", .@nome$, .@fama);
-	mes "Hall da Fama: TOP5";
-	mes "1." + .@name$[0] + "(" + .@fame[0] + ")"; // maior valor de fama.
+範例：
+	.@nb = query_sql("SELECT name,fame FROM `char` ORDER BY fame DESC LIMIT 5", .@name$, .@fame);
+	mes "名人堂：前 5 名";
+	mes "1." + .@name$[0] + "(" + .@fame[0] + ")"; // 最高名望值。
 	mes "2." + .@name$[1] + "(" + .@fame[1] + ")";
 	mes "3." + .@name$[2] + "(" + .@fame[2] + ")";
 	mes "4." + .@name$[3] + "(" + .@fame[3] + ")";
@@ -8746,60 +8744,60 @@ Exemplo:
 
 *escape_sql(<valor>)
 
-Converte o valor em uma string e escapa caracteres especiais para que seja seguro
-use em query_sql(). Retorna a forma escapada do valor fornecido.
+將指定值轉換為字串，並跳脫特殊字元，使其可安全用於 query_sql()。
+回傳跳脫後的字串。
 
-Exemplo:
-	.@name$ = "Laptop do John";
-	.@esc_str$ = escape_sql(.@name$); // String de escape: Laptop de John
+範例：
+	.@name$ = "John 的筆記型電腦";
+	.@esc_str$ = escape_sql(.@name$); // 跳脫後的字串。
 
 ---------------------------------------
 
 *setiteminfo(<id do item>,<tipo>,<valor>)
 *setiteminfo(<nome do item aegis>,<tipo>,<valor>)
 
-Esta função setá algum valor de um item.
-Retorna o novo valor em caso de sucesso, ou -1 em caso de falha (item_id não encontrado ou tipo inválido).
+此函式會設定物品的指定數值。
+成功時回傳新數值；若失敗（找不到 item_id 或類型無效），則回傳 -1。
 
-Os tipos válidos são:
-	ITEMINFO_BUY (0) - Preço de compra
-	ITEMINFO_SELL (1) - Preço de venda
-	ITEMINFO_TYPE (2) - Tipo
-	ITEMINFO_MAXCHANCE (3) - maxchance (chance máxima de queda deste item, por exemplo, 1 = 0,01%)
-	                                  se = 0, então os monstros não o deixam cair (raro ou um item de missão)
-	                                  se = 10000, então este item é vendido apenas em lojas de NPC
-	ITEMINFO_GENDER (4) - Gênero
-	ITEMINFO_LOCATIONS (5) - Localização(ões)
-	ITEMINFO_WEIGHT (6) - Peso
-	ITEMINFO_ATAQUE (7) - ATAQUE
-	ITEMINFO_DEFESA (8) - DEF
-	ITEMINFO_RANGE (9) - Intervalo
-	ITEMINFO_SLOT (10) - Slot
-	ITEMINFO_VIEW (11) - Ver
-	ITEMINFO_EQUIPLEVELMIN (12) - equipamento LV
-	ITEMINFO_WEAPONLEVEL (13) - arma LV
-	ITEMINFO_ALIASNAME (14) - Nome do Alias
-	ITEMINFO_EQUIPLEVELMAX (15) - equipamento LV Max
-	ITEMINFO_MAGICATTACK (16) - matk se RENEWAL for definido
-	ITEMINFO_ARMORLEVEL (19) - armadura LV
+有效類型如下：
+	ITEMINFO_BUY (0) - 購買價格。
+	ITEMINFO_SELL (1) - 販售價格。
+	ITEMINFO_TYPE (2) - 類型。
+	ITEMINFO_MAXCHANCE (3) - 最大掉落機率（例如 1 = 0.01%）。
+	                                  若設為 0，怪物就不會掉落此物品（稀有物品或任務物品）。
+	                                  若設為 10000，則此物品只會在 NPC 商店販售。
+	ITEMINFO_GENDER (4) - 性別。
+	ITEMINFO_LOCATIONS (5) - 裝備位置。
+	ITEMINFO_WEIGHT (6) - 重量。
+	ITEMINFO_ATTACK (7) - 攻擊力。
+	ITEMINFO_DEFENSE (8) - 防禦力。
+	ITEMINFO_RANGE (9) - 射程。
+	ITEMINFO_SLOT (10) - 插槽數。
+	ITEMINFO_VIEW (11) - 外觀 ID。
+	ITEMINFO_EQUIPLEVELMIN (12) - 最低裝備等級。
+	ITEMINFO_WEAPONLEVEL (13) - 武器等級。
+	ITEMINFO_ALIASNAME (14) - 別名。
+	ITEMINFO_EQUIPLEVELMAX (15) - 最高裝備等級。
+	ITEMINFO_MAGICATTACK (16) - 若啟用 RENEWAL，則為 MATK。
+	ITEMINFO_ARMORLEVEL (19) - 防具等級。
 
-Exemplo:
-	setiteminfo 7049,ITEMINFO_WEIGHT,9990; // A pedra agora pesa 999,0
+範例：
+	setiteminfo 7049,ITEMINFO_WEIGHT,9990; // 該石頭現在重量為 999.0。
 
 ---------------------------------------
 
 *setitemscript(<id do item>,<"{ novo script do item }">{,<tipo>});
 
-Defina um novo bônus de script para o Item. Muito útil para eventos de jogo.
-Você pode remover o itemscript de um item deixando o argumento itemscript vazio.
-Retorna 1 em caso de sucesso ou 0 em caso de falha (item_id não encontrado ou o novo script de item é inválido).
-O tipo pode ser usado opcionalmente para indicar qual script set (o padrão é 0):
-0 - Roteiro
+為物品設定新的腳本加成，對遊戲活動非常有用。
+若將 itemscript 參數留空，即可移除物品的 itemscript。
+成功時回傳 1；失敗時回傳 0（找不到 item_id 或新的物品腳本無效）。
+可選擇使用類型參數指定要設定哪一種腳本（預設為 0）：
+0 - Script
 1 - EquipScript
-2 - DesequiparScript
+2 - UnEquipScript
 
-Exemplo:
-	setitemscript 2637,"{ if (isequipado(2236) == 0)end; if (getskilllv(26)){habilidade 40,1;}else{habilidade 26,1+isequipado(2636);} }";
+範例：
+	setitemscript 2637,"{ if (isequipped(2236) == 0) end; if (getskilllv(26)) { skill 40,1; } else { skill 26,1+isequipped(2636); } }";
 	setitemscript 2637,"";
 
 ---------------------------------------
@@ -8808,14 +8806,12 @@ Exemplo:
 *axtoi("<string>")
 *strtol("<string>", base)
 
-Esses comandos são usados ​​para converter strings em números. 'atoi' interpretará
-dada string como um número decimal (base 10), enquanto 'axtoi' interpreta strings como
-números hexadecimais (base 16). 'strtol' permite que o usuário especifique uma baif (intervalo válido
-está entre 2 e 36 inclusive, ou o valor especial 0, que significa autodetecção).
+這些函式用來將字串轉換為數字。'atoi' 會將字串解讀為十進位數字（基底 10），
+'axtoi' 會將字串解讀為十六進位數字（基底 16）。'strtol' 允許使用者指定基底
+（有效範圍為 2 至 36；特殊值 0 代表自動偵測）。
 
-As funções 'atoi' e 'strtol' estão em conformidade com as funções C com os mesmos nomes,
-e 'axtoi' é o mesmo que strtol, com uma base de 16. Os resultados são fixados em assinados
-Intervalo int de 32 bits (INT_MIN ~ INT_MAX).
+'atoi' 與 'strtol' 遵循同名的 C 函式行為；'axtoi' 則等同於基底為 16 的 strtol。
+結果會限制在 32 位元有號整數範圍（INT_MIN～INT_MAX）。
 
 範例：
 
