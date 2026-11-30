@@ -3467,77 +3467,77 @@ CD_ENABLED_GUARDIAN7：若第 8 名守護者（騎士守護者）存在，則為
 // 
 ---------------------------------------
 
-*getskilllv(<id da habilidade>)
-*getskilllv("<nome da habilidade>")
+*getskilllv(<技能 ID>)
+*getskilllv("<技能名稱>")
 
-Esta função retorna o nível da habilidade especificada que a invocadora
-personagem tem. Se eles não tiverem a habilidade, 0 será retornado. A lista completa
-de habilidades de personagens está disponível em 'db/(pre-)re/skill_db.yml'.
+此函式會回傳觸發腳本角色指定技能的等級。
+若角色沒有該技能，則回傳 0。
+完整角色技能清單請參閱 'db/(pre-)re/skill_db.yml'。
 
-Existem dois usos principais para esta função: ela pode verificar se o caractere
-tem uma habilidade ou não, e pode dizer se o nível é alto o suficiente.
+此函式主要有兩種用途：檢查角色是否擁有指定技能，
+以及確認技能等級是否達到要求。
 
-Exemplo 1:
+範例 1：
 	if (getskilllv(152))
-		mes "Você tem a habilidade de Atirar Pedra";
-	outro
-		mes "Você não tem Throw Stone";
+		mes "你已學會投擲石頭技能。";
+	else
+		mes "你尚未學會投擲石頭技能。";
 	close;
 
-Exemplo 2:
+範例 2：
 	if (getskilllv(28) >= 5)
-		mes "Seu nível de cura é 5 ou mais";
+		mes "你的治癒術等級至少為 5。";
 	else if (getskilllv(28) == 10)
-		mes "Seu nível de cura foi maximizado";
-	outro
-		mes "Sua habilidade de cura está abaixo do nível 5";
+		mes "你的治癒術已達最高等級。";
+	else
+		mes "你的治癒術等級低於 5。";
 	close;
 
 ---------------------------------------
 
-*getskilllist({<id_char>});
+*getskilllist({<char_id>});
 
-Este comando define um conjunto de matrizes com uma lista completa de habilidades
-invocando o personagem tem. Aqui está o que você obtém:
+此指令會建立多個陣列，完整列出觸發腳本角色擁有的技能。
 
-@skilllist_id[] - IDs de habilidades.
-@skilllist_lv[] - níveis de habilidade.
-@skilllist_flag[] - veja 'skill' para o significado dos sinalizadores de habilidade.
-@skilllist_count - número de habilidades nas matrizes acima.
+@skilllist_id[]：技能 ID。
+@skilllist_lv[]：技能等級。
+@skilllist_flag[]：技能旗標的意義請參閱 'skill'。
+@skilllist_count：上述陣列中的技能數量。
 
-Embora 'getskillv' seja provavelmente mais útil para a maioria das situações, esta é a
-maneira mais fácil de armazenar todas as habilidades e fazer do personagem algo diferente para um
-enquanto. Trabalho avançado por um dia? Isso também pode ser útil para ver quantos
-habilidades que um personagem possui.
+大多數情況下，'getskillv' 可能更實用；
+但若要暫時儲存角色的所有技能，並讓角色在一段時間內變更技能配置，
+此指令是最簡單的方式。
+例如，暫時讓角色使用進階職業技能；
+也可以用來統計角色擁有多少技能。
 
-Este comando não conta habilidades definidas como sinalizador 4 (permanentemente concedida) (ALL_BUYING_STORE/ALL_INCCARRY)
+此指令不會計入旗標為 4（永久授予）的技能（ALL_BUYING_STORE／ALL_INCCARRY）。
 
 ---------------------------------------
 
-*getrandmobid(<tipo>{,<flag>{,<nível>}})
+*getrandmobid(<類型>{,<旗標>{,<等級>}})
 
-Este comando retorna um ID de monstro aleatório do grupo de monstros aleatório.
-Com <flag> você pode aplicar certas restrições sobre quais monstros do grupo podem ser retornados.
-Retorna 0 se um dos parâmetros for inválido ou nenhum monstro puder ser encontrado com os parâmetros fornecidos.
+此指令會從隨機怪物群組中回傳一個隨機怪物 ID。
+可透過 <旗標> 限制群組中哪些怪物可以被選取。
+若參數無效，或找不到符合條件的怪物，則回傳 0。
 
-<tipo> válidos são:
-	MOBG_RAMO_DE_ÁRVORE_MORTA
-	CAIXA_DE_PORAGEM_MOBG
-	MOBG_GALHO_MORTO_SANGRENTO
-	MOBG_BOLSA_VERMELHA_DE_SURPRESA
+有效 <類型>：
+	MOBG_BRANCH_OF_DEAD_TREE
+	MOBG_PORING_BOX
+	MOBG_BLOODY_DEAD_BRANCH
+	MOBG_RED_POUCH_OF_SURPRISE
 	MOBG_CLASSCHANGE
-	MOBG_TAEKWON_MISSÃO
-	
-<flag> válidos são:
-	RMF_NONE = 0x00 - Não aplicar sinalizadores
-	RMF_DB_RATE = 0x01 - Aplique a chance de sucesso de invocação encontrada na lista (caso contrário, pegue qualquer monstro do banco de dados)
-	RMF_CHECK_MOB_LV = 0x02 - Aplicar uma verificação de nível de monstro
-	RMF_MOB_NOT_BOSS = 0x04 - O monstro selecionado não deve ser do tipo Boss (padrão)
-	                           - (exceto aqueles de MOBG_BLOODY_DEAD_BRANCH)
-	RMF_MOB_NOT_SPAWN = 0x08 - O monstro selecionado deve ter spawn normal
-	RMF_MOB_NOT_PLANT = 0x10 - O monstro selecionado não deve ser do tipo Planta
-	RMF_ALL = 0xFF - Aplicar todos os sinalizadores
-	
+	MOBG_TAEKWON_MISSION
+
+有效 <旗標>：
+	RMF_NONE            = 0x00：不套用任何旗標。
+	RMF_DB_RATE         = 0x01：套用清單中設定的召喚成功機率；否則可從資料庫選取任意怪物。
+	RMF_CHECK_MOB_LV    = 0x02：檢查怪物等級。
+	RMF_MOB_NOT_BOSS    = 0x04：選取的怪物不得為 Boss 類型（預設）。
+                           （MOBG_BLOODY_DEAD_BRANCH 中的怪物除外。）
+	RMF_MOB_NOT_SPAWN   = 0x08：選取的怪物必須具有一般重生設定。
+	RMF_MOB_NOT_PLANT   = 0x10：選取的怪物不得為植物類型。
+	RMF_ALL             = 0xFF：套用所有旗標。
+
 ---------------------------------------
 
 *getmonsterinfo(<ID do mob>,<tipo>)
