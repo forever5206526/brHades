@@ -6575,13 +6575,13 @@ Exemplo:
 
 ---------------------------------------
 
-*summon "nome do monstro",<id do monstro>{,<Tempo limite>{,"rótulo do evento"}};
+*summon "<怪物名稱>",<怪物 ID>{,<逾時時間>{,"<事件標籤>"}};
 
 此指令會召喚一隻怪物（另請參閱 'monster'）。與其他指令產生的怪物不同，
 此指令會讓怪物為保護召喚者角色而戰鬥。怪物名稱與怪物 ID 的規則，
 與本文件開頭所述的永久怪物重生規則相同，但 'monster' 指令說明中提及的例外情況除外。
 
-技能 '召喚生命體' 的效果會顯示在召喚者角色的中央位置。
+技能「召喚生命體」的效果會顯示在召喚者角色的中央位置。
 
 逾時值代表召喚持續時間，單位為毫秒，預設為 60000（1 分鐘）。
 請注意，指定 0 也會將計時器設為預設值，因此無法建立永久存在的召喚怪物。
@@ -6594,18 +6594,18 @@ summon "--ja--",-1;
 
 ---------------------------------------
 
-*addmonsterdrop <id do monstro>,<id do item>,<taxa>,{<roubo protegido>,{<id do grupo de opções aleatórias>}};
-*addmonsterdrop "<nome do monstro>",<id do item>,<taxa>,{<roubo protegido>,{<id do grupo de opções aleatórias>}};
-*delmonsterdrop <id do monstro>,<id do item>;
-*delmonsterdrop "<nome do monstro>",<id do item>;
+*addmonsterdrop <怪物 ID>,<物品 ID>,<掉落率>{,<防止偷竊>{,<隨機選項群組 ID>}};
+*addmonsterdrop "<怪物名稱>",<物品 ID>,<掉落率>{,<防止偷竊>{,<隨機選項群組 ID>}};
+*delmonsterdrop <怪物 ID>,<物品 ID>;
+*delmonsterdrop "<怪物名稱>",<物品 ID>;
 
 這些指令會暫時新增或刪除怪物掉落物品；重新載入怪物資料庫或關閉伺服器時，
 這些變更就會重設。成功時回傳 true，否則回傳 false。
 
 如果該怪物原本就會掉落指定物品，則會將其掉落率更新為指定數值（100 = 1%）。
 
-Se <steal protected> for verdadeiro, o item será protegido contra TF_STEAL (padrão falso).
-<random option group id> vincula o item ao ID do grupo de opções aleatório fornecido (padrão 0).
+若 <防止偷竊> 設為 true，該物品就不會被 TF_STEAL 偷走（預設為 false）。
+<隨機選項群組 ID> 可將物品連結至指定的隨機選項群組 ID（預設為 0）。
 ID 必須有效，且須符合 db/[pre-]re/item_randomopt_group.yml 中的定義。
 
 範例：
@@ -6620,24 +6620,24 @@ ID 必須有效，且須符合 db/[pre-]re/item_randomopt_group.yml 中的定義
 
 ---------------------------------------
 
-*mob_setidleevent <GID>,<evento>;
+*mob_setidleevent <GID>,<事件標籤>;
 
 此指令會將事件標籤附加至指定 <GID> 的怪物；當該怪物進入閒置狀態時，
 就會執行該事件標籤。
 
-Exemplo:
+範例：
 	monster "prontera",0,0,"Quest Poring",1002,1;
-	mob_setidleevent $@mobid[0], "NOME DO NPC::OnIdle";
+	mob_setidleevent $@mobid[0], "NPC名稱::OnIdle";
 	end;
 
-Em inatividade:
-	mobchat getattachedrid(),0,0x00FF00,"Estou OCIOSO!";
+閒置事件標籤：
+	mobchat getattachedrid(),0,0x00FF00,"我目前處於閒置狀態！";
 	end;
 
 ---------------------------------------
 
-*disablenpc {"<nome do objeto NPC>"};
-*enablenpc {"<nome do objeto NPC>"};
+*disablenpc {"<NPC 物件名稱>"};
+*enablenpc {"<NPC 物件名稱>"};
 
 這兩個指令分別會停用及啟用指定名稱的 NPC 物件。
 停用後，NPC 會從畫面上消失，也無法再透過一般方式與其互動。
@@ -6651,8 +6651,8 @@ Em inatividade:
 
 ---------------------------------------
 
-*hideonnpc {"<nome do objeto NPC>"};
-*hideoffnpc {"<nome do objeto NPC>"};
+*hideonnpc {"<NPC 物件名稱>"};
+*hideoffnpc {"<NPC 物件名稱>"};
 
 這些指令會讓指定 NPC 物件呈現隱藏或顯示狀態，即使該 NPC 本身並未停用。
 其隱藏效果類似盜賊技能「隱匿」，但遺憾的是，無法被「光之障壁」或「心眼」等效果偵測。
@@ -6664,37 +6664,37 @@ Em inatividade:
 
 ---------------------------------------
 
-*unloadnpc "<nome do objeto NPC>";
+*unloadnpc "<NPC 物件名稱>";
 
 此指令會完全卸載指定 NPC 物件及其所有副本。
 
 ---------------------------------------
  
-*duplicate "<nome do NPC>","<mapa>",<x>,<y>{,"<nome do NPC duplicado>"{,<sprite>{,<dir>{,<xs>{,<xy>}}}}};
+*duplicate "<NPC 名稱>","<地圖名稱>",<x>,<y>{,"<複製 NPC 名稱>"{,<sprite>{,<dir>{,<xs>{,<ys>}}}}};
 
-此指令會將指定的 <NPC 名稱> 複製到 <地圖> 的 <x>/<y> 座標。
+此指令會將指定的 <NPC 名稱> 複製到 <地圖名稱> 的 <x>/<y> 座標。
 若未提供 <複製 NPC 名稱>、<sprite>、<dir>、<xs> 或 <ys>，則會沿用原 NPC 的值。
 成功時會回傳新複製 NPC 的唯一名稱；失敗時則回傳空字串。
 
-OBSERVAÇÃO:
+注意：
 	複製 NPC 會與原始 NPC 共用相同的 NPC 變數。
 	修改複製 NPC 或原始 NPC 的 NPC 變數時，其他副本也會同步變更。
 
 ---------------------------------------
  
-*duplicate_dynamic("<nome do NPC>"{,<ID do personagem>});
+*duplicate_dynamic("<NPC 名稱>"{,<角色 ID>});
 
 此指令會將指定的 <NPC 名稱> 複製到目前附加玩家附近，或指定 <角色 ID> 的玩家附近。
 成功時會回傳新複製 NPC 的唯一名稱；失敗時則回傳空字串。
 
-OBSERVAÇÃO:
+注意：
 	複製 NPC 會與原始 NPC 共用相同的 NPC 變數。
 	修改複製 NPC 或原始 NPC 的 NPC 變數時，其他副本也會同步變更。
 
 ---------------------------------------
 
-*cloakonnpc {"<nome do objeto NPC>"{,<ID do personagem>}};
-*cloakoffnpc {"<nome do objeto NPC>"{,<ID do personagem>}};
+*cloakonnpc {"<NPC 物件名稱>"{,<角色 ID>}};
+*cloakoffnpc {"<NPC 物件名稱>"{,<角色 ID>}};
 
 這些指令會讓指定 NPC 物件呈現偽裝或解除偽裝的狀態，即使該 NPC 並未停用。
 玩家仍可與偽裝中的 NPC 互動（例如點擊 NPC，或透過怪物事件觸發），
@@ -6706,21 +6706,21 @@ OBSERVAÇÃO:
 
 ---------------------------------------
 
-*cloakonnpcself {"<nome do objeto NPC>"};
-*cloakoffnpcself {"<nome do objeto NPC>"};
+*cloakonnpcself {"<NPC 物件名稱>"};
+*cloakoffnpcself {"<NPC 物件名稱>"};
 
 功能與上方指令相同，但必須有附加玩家；NPC 只會對目前附加的玩家顯示。
 
 ---------------------------------------
 
-*isnpccloaked {"<nome do objeto NPC>"{,<ID do personagem>}};
+*isnpccloaked {"<NPC 物件名稱>"{,<角色 ID>}};
 
 若 NPC 已對目前附加玩家或指定的 <角色 ID> 偽裝，則回傳 true，否則回傳 false。
 此函式可搭配 cloakonnpc 使用，並以特定角色為目標。
 
 ---------------------------------------
 
-*doevent "<nome do objeto NPC>::<rótulo do evento>";
+*doevent "<NPC 物件名稱>::<事件標籤>";
 
 此指令會在指定 NPC 物件的指定事件標籤中啟動新的執行緒。
 目前執行此指令的腳本不會中斷；由 'doevent' 呼叫的事件，
@@ -6729,11 +6729,11 @@ OBSERVAÇÃO:
 以此方式呼叫的 NPC 物件腳本，會以執行 'doevent' 時目前作用中的 RID 執行。
 因此，若沒有附加 RID，此指令將無法運作。
 
-	lugar,100,100,1%TAB%script%TAB%NPC%TAB%53,{
-		mes "Isso é o que você verá quando clicar em mim";
+	prontera,100,100,1%TAB%script%TAB%NPC%TAB%53,{
+		mes "點擊我時，你會看到這段訊息。";
 		close;
-	No rótulo:
-		mes "Isto é o que você verá se o doevent for ativado";
+	OnLabel:
+		mes "透過 doevent 觸發時，你會看到這段訊息。";
 		close;
 	}
 
