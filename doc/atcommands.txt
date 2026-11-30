@@ -1656,255 +1656,254 @@ Example:
 ---------------------------------------
 
 =====================
-| 6. Party Commands |
+| 6. 隊伍指令 |
 =====================
 
 @party <party_name>
 
-Organizes a new party, with the attached character as leader.
- 
+建立新隊伍，並將目前角色設為隊長。
+
 ---------------------------------------
 
 @partyoption <pickup share: yes/no> <item distribution: yes/no>
 
-Changes party options for experience sharing and item sharing.
+變更隊伍的經驗值共享與物品分配設定。
 
 ---------------------------------------
 
 @changeleader <party_member_name>
 
-Changes the leader of your party to another member.
-You must be the party leader to use this command.
+將隊伍隊長變更為指定隊員。
+只有目前隊伍隊長可以使用此指令。
 
 ---------------------------------------
 
 @partyrecall <party name>
 
-Warps all online characters of a party to your location.
+將指定隊伍中所有在線角色傳送至目前位置。
 
 ---------------------------------------
 
 @partyspy <party name>
 
-Allows you to spy on any party's Party Chat.
-At least one member of that party must be online.
-NOTE: map server needs to be configured to enable spying to use this command (enable_spy: yes)
+監聽指定隊伍的隊伍聊天。
+該隊伍至少必須有一名成員在線。
+注意：必須在地圖伺服器設定中啟用監聽功能（enable_spy: yes），才能使用此指令。
 
 ---------------------------------------
 
 @partysharelvl <value>
 
-Temporarily adjusts the party share level range (lasts until character server restarts).
-The permanent value is defined by 'party_share_level' in '/conf/inter_athena.conf'.
+暫時調整隊伍經驗值共享等級差距；此設定會在角色伺服器重新啟動後失效。
+永久設定值位於 '/conf/inter_athena.conf' 的 'party_share_level'。
 
 ---------------------------------------
 
 =====================
-| 7. Guild Commands |
+| 7. 公會指令 |
 =====================
 
 @guild <guild name>
 
-Creates a new guild, with the attached character as guildmaster.
+建立新公會，並將目前角色設為公會會長。
 
 ---------------------------------------
 
 @breakguild
 
-Breaks the guild of the attached character.
-You must be the guildmaster to use this command.
+解散目前角色所屬的公會。
+只有公會會長可以使用此指令。
 
 ---------------------------------------
 
 @changegm <guild_member_name>
 
-Changes the guildmaster of your guild to another member.
-You must be the guildmaster to use this command.
+將公會會長變更為指定公會成員。
+只有目前公會會長可以使用此指令。
 
 ---------------------------------------
 
 @guildstorage
 
-Opens your guild storage.
+開啟公會倉庫。
 
 ---------------------------------------
 
 @glvl <+/- amount>
 
-Changes guild level by the specified amount.
+依指定數值增加或降低公會等級。
 
 ---------------------------------------
 
 @disguiseguild <monster/npc name/ID> <guild name/ID>
 @undisguiseguild
 
-Disguises or undisguises all online characters of a guild.
- 
+將指定公會所有在線角色變更為指定怪物或 NPC 外觀，或取消變身。
+
 ---------------------------------------
 
 @sizeguild <size> <guild name>
 
-Changes the size of all online characters of a guild.
+變更指定公會所有在線角色的體型。
 
 ---------------------------------------
 
 @guildrecall <guild name>
 
-Warps all online characters of a guild to your location.
+將指定公會所有在線角色傳送至目前位置。
 
 ---------------------------------------
 
 @guildspy <guild name>
 
-Allows you to spy on any guild's Guild Chat. 
-At least one member of that guild must be online.
-NOTE: map server needs to be configured to enable spying to use this command (enable_spy: yes)
+監聽指定公會的公會聊天。
+該公會至少必須有一名成員在線。
+注意：必須在地圖伺服器設定中啟用監聽功能（enable_spy: yes），才能使用此指令。
 
 ---------------------------------------
 
 ===================
-| 8. Pet Commands |
+| 8. 寵物指令 |
 ===================
 
 @makeegg <egg ID>
 
-Creates a Pet Egg based on the given ID.
+依指定 ID 建立寵物蛋。
 
 ---------------------------------------
 
 @hatch
 
-Opens the Hatch window (like using a Pet Incubator).
+開啟寵物孵化視窗，效果與使用寵物孵化器相同。
 
 ---------------------------------------
 
 @pettalk <message>
 
-Command what the player's pet will say.
+指定玩家的寵物說出訊息。
 
 ---------------------------------------
 
 @petrename
 
-If you have not already renamed your pet, you can do this on the Pet window.
-If you have renamed your pet, this command will allow you to use the
-the rename option on the window again.
+若尚未替寵物命名，可直接在寵物視窗中進行命名。
+若寵物已經命名，此指令可再次啟用視窗中的重新命名選項。
 
 ---------------------------------------
 
 @petfriendly <0-1000>
 
-Sets the intimacy level of your pet, with 1000 being "Loyal".
+設定寵物親密度；數值 1000 代表「忠誠」。
 
 ---------------------------------------
 
 @pethungry <0-100>
 
-Sets the hunger level of your pet, with 100 being "Stuffed".
+設定寵物飢餓度；數值 100 代表「飽足」。
 
 ---------------------------------------
 
 ==========================
-| 9. Homunculus Commands |
+| 9. 生命體指令 |
 ==========================
 
 @makehomun <Homunculus ID>
 
-Creates the specified homunculus.
+建立指定的生命體。
 
 ---------------------------------------
 
 @homevolution
 @hommutate {<Homunculus ID>}
 
-Evolves or mutates your homunculus, if possible.
-If no Homunculus ID is specified for @hommutate, a random ID is chosen.
-If it doesn't work, the /swt emotion is shown.
+在條件允許時進化或變異生命體。
+若 @hommutate 未指定生命體 ID，系統會隨機選擇一個 ID。
+若操作失敗，會顯示 /swt 表情。
 
 ---------------------------------------
 
 @hominfo
 @homstats
 
-Displays homunculus stats in different formats.
+以不同格式顯示生命體能力資訊。
 
-Output Example [@hominfo]:
-Homunculus Stats:
+輸出範例 [@hominfo]：
+生命體能力資訊：
 HP: 153/153 - SP: 54/54
 ATK: 59 - MATK: 69~69
-Hungry: 29 - Intimacy: 5
-Stats: Str 24 / Agi 25 / Vit 18 / Int 40 / Dex 31 / Luk 14
+飢餓度：29 - 親密度：5
+能力值：Str 24 / Agi 25 / Vit 18 / Int 40 / Dex 31 / Luk 14
 
-Output Example [@homstats]:
-Homunculus growth stats (Lv 1 Lif):
-Max HP: 153 (151~160)
-Max SP: 54 (50~60)
-Str: 20 (18~22)
-Agi: 22 (21~24)
-Vit: 16 (16~20)
-Int: 40 (39~45)
-Dex: 29 (25~34)
-Luk: 14 (13~15)
+輸出範例 [@homstats]：
+生命體成長能力值（等級 1 的 Lif）：
+最大 HP：153 (151~160)
+最大 SP：54 (50~60)
+Str：20 (18~22)
+Agi：22 (21~24)
+Vit：16 (16~20)
+Int：40 (39~45)
+Dex：29 (25~34)
+Luk：14 (13~15)
 
 ---------------------------------------
 
 @homshuffle
 
-Re-calculates homunculus stats, as if the homunculus was re-leveled from level 1.
+重新計算生命體能力值，效果等同於讓生命體從等級 1 重新升級。
 
 ---------------------------------------
 
 @homtalk <message>
 
-Command what the player's homunculus will say.
+指定玩家的生命體說出訊息。
 
 ---------------------------------------
 
 @homlevel <+/- amount>
 
-Changes homunculus level by the specified amount.
+依指定數值增加或降低生命體等級。
 
 ---------------------------------------
 
 @homfriendly <0-1000>
 
-Sets the intimacy level of your homunculus, with 1000 being "Loyal".
+設定生命體親密度；數值 1000 代表「忠誠」。
 
 ---------------------------------------
 
 @homhungry <0-100>
 
-Sets the hunger level of your homunculus, with 100 being "Stuffed".
+設定生命體飢餓度；數值 100 代表「飽足」。
 
 ---------------------------------------
 
 ========================
-| 10. Channel Commands |
+| 10. 頻道指令 |
 ========================
 
 @join <#channel_name> {<password>}
 @channel join <#channel_name> {<password>}
 
-Joins the specified channel.
+加入指定頻道。
 
 ---------------------------------------
 
 @channel leave <#channel_name>
 
-Leaves the specified channel.
+離開指定頻道。
 
 ---------------------------------------
 
 @channel create <#channel_name> <channel_password>
 
-Creates a new channel.
-'allow_user_channel_creation' must be enabled in '/conf/channels.conf'.
+建立新頻道。
+必須在 '/conf/channels.conf' 中啟用 'allow_user_channel_creation'。
 
 ---------------------------------------
 
 @channel delete <#channel_name>
 
-Destroys the specified channel.
+刪除指定頻道。
 
 ---------------------------------------
 
@@ -1912,38 +1911,38 @@ Destroys the specified channel.
 @channel list mine
 @channel list colors
 
-'list' displays a list of all public channels.
-'list mine' displays a list of channels you have joined.
-'list colors' displays a list of all available colors for custom channels.
+'list'：顯示所有公開頻道清單。
+'list mine'：顯示目前已加入的頻道清單。
+'list colors'：顯示自訂頻道可使用的所有顏色。
 
 ---------------------------------------
 
 @fontcolor <color_name>
 
-Sets channel chat font color for the invoking character only.
-Typing "Normal" returns text to the normal channel color.
-If no parameter is given, a list of available colors is displayed.
-Option 'ColorOverride' must be enabled for this to take effect.
+只變更執行此指令角色的頻道聊天文字顏色。
+輸入 "Normal" 可將文字顏色恢復為頻道預設顏色。
+若未提供參數，則會顯示可用顏色清單。
+必須啟用 'ColorOverride' 選項，此設定才會生效。
 
 ---------------------------------------
 
 @channel setcolor <#channel_name> <color_name>
 
-Changes the text color of the specified channel.
-You must either be the channel's owner or have the channel_admin permission.
-All colors are defined in '/conf/channels.conf'.
+變更指定頻道的文字顏色。
+必須是該頻道擁有者，或具有 channel_admin 權限，才能使用此指令。
+所有可用顏色均定義於 '/conf/channels.conf'。
 
 ---------------------------------------
 
 @channel setopt <#channel_name> <option> <value>
 
-Sets an option and value for the specified channel.
-You must either be the channel's owner or have the channel_admin permission.
+設定指定頻道的選項及其數值。
+必須是該頻道擁有者，或具有 channel_admin 權限，才能使用此指令。
 
-Available options:
--- 'JoinAnnounce <1|0>' : Toggles channel announcement when a new player enters.
--- 'MessageDelay <0-10>' : Sets the delay (in seconds) for messages sent to the channel.
--- 'ColorOverride <1|0>' : Toggles the permission for players to change their color through @fontcolor.
+可用選項：
+-- 'JoinAnnounce <1|0>'：啟用或停用新玩家加入頻道時的公告。
+-- 'MessageDelay <0-10>'：設定頻道訊息的發送間隔（秒）。
+-- 'ColorOverride <1|0>'：允許或禁止玩家透過 @fontcolor 變更文字顏色。
 
 ---------------------------------------
 
@@ -1952,16 +1951,17 @@ Available options:
 @channel unbanall <#channel_name>
 @channel banlist <#channel_name>
 
-Bans or unbans a player from the specified channel.
-'unbanall' clears all bans from the channel.
-'banlist' displays a list of all players banned from the channel.
+封鎖或解除封鎖指定頻道中的玩家。
+'unbanall'：清除該頻道的所有封鎖紀錄。
+'banlist'：顯示該頻道所有遭封鎖的玩家。
 
 ---------------------------------------
 
 @channel bindto <#channel_name>
 @channel unbind
 
-Binds or unbinds your global chat with the specified channel, which sends all global messages to the specified channel.
+將全域聊天綁定至指定頻道，或解除綁定。
+綁定後，所有全域訊息都會傳送至指定頻道。
 
 ---------------------------------------
 
@@ -1970,18 +1970,18 @@ Binds or unbinds your global chat with the specified channel, which sends all gl
 @completequest <quest ID>
 @checkquest <quest ID>
 
-Changes/checks the status of the specified quest ID.
+變更或查詢指定任務 ID 的狀態。
 
 ---------------------------------------
 
 =====================
-| 11. Clan Commands |
+| 11. 氏族指令 |
 =====================
 
 @clanspy <clan name>
 
-Allows you to spy on any clan's Clan Chat.
-At least one member of that clan must be online.
-NOTE: map server needs to be configured to enable spying to use this command (enable_spy: yes)
+監聽指定氏族的氏族聊天。
+該氏族至少必須有一名成員在線。
+注意：必須在地圖伺服器設定中啟用監聽功能（enable_spy: yes），才能使用此指令。
 
 ---------------------------------------
