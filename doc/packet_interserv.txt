@@ -2205,7 +2205,7 @@
 		- char_id
 		- success
 	desc:
-		- Send quest log saving status
+		- 傳送任務紀錄儲存狀態。
 
 0x3880
 	Type: IZ
@@ -2218,7 +2218,7 @@
 		- class
 		- pet_id
 	desc:
-		- Send pet egg creation status
+		- 傳送寵物蛋建立狀態。
 
 0x3881
 	Type: IZ
@@ -2229,10 +2229,10 @@
 		- cmd：封包識別碼 (0x3881)
 		- size
 		- account_id
-		- status: 1 means no info available
+		- status：1 表示沒有可用資料。
 		- s_pet: Pet data
 	desc:
-		- Send packet data to a player
+		- 將封包資料傳送給玩家。
 
 0x3882
 	Type: IZ
@@ -2242,9 +2242,9 @@
 	parameter:
 		- cmd：封包識別碼 (0x3882)
 		- account_id
-		- flag: 1 failed to save
+		- flag：1 表示儲存失敗。
 	desc:
-		- Send pet save status
+		- 傳送寵物儲存狀態。
 
 0x3883
 	Type: IZ
@@ -2255,7 +2255,7 @@
 		- cmd：封包識別碼 (0x3883)
 		- flag
 	desc:
-		- Send pet deletion status
+		- 傳送寵物刪除狀態。
 
 0x388a
 	Type: IZ
@@ -2265,12 +2265,12 @@
 	parameter:
 		- cmd：封包識別碼 (0x388a)
 		- size
-		- type : Storage type, 0 - TABLE_INVENTORY, 1 - TABLE_CART, 2 - TABLE_STORAGE
+		- type：倉庫類型，0 - TABLE_INVENTORY，1 - TABLE_CART，2 - TABLE_STORAGE。
 		- account_id
-		- result : True if data loaded, false if failed
-		- entries : Inventory/cart/storage entries
+		- result：資料載入成功時為 true，失敗時為 false。
+		- entries：背包／手推車／倉庫項目。
 	desc:
-		- Process inventory/cart/storage entries for player from inter-server
+		- 處理 inter-server 傳來的玩家背包／手推車／倉庫項目。
 
 0x388b
 	Type: IZ
@@ -2280,10 +2280,10 @@
 	parameter:
 		- cmd：封包識別碼 (0x388b)
 		- account_id
-		- result : 1 - success, 0 - failed
-		- type : Storage type, 0 - TABLE_INVENTORY, 1 - TABLE_CART, 2 - TABLE_STORAGE
+		- result：1 - 成功，0 - 失敗。
+		- type：倉庫類型，0 - TABLE_INVENTORY，1 - TABLE_CART，2 - TABLE_STORAGE。
 	desc:
-		- Info about inventory/cart/storage data is saved
+		- 回報背包／手推車／倉庫資料的儲存結果。
 
 0x388c
 	Type: IZ
@@ -2292,10 +2292,10 @@
 	len: 6+variable
 	parameter:
 		- cmd：封包識別碼 (0x388c)
-		- len : packet length
-		- storage_table : Storage table information
+		- len：封包長度。
+		- storage_table：倉庫資料表資訊。
 	desc:
-		- Receive storage information
+		- 接收倉庫資訊。
 
 0x3890
 	Type: IZ
@@ -2306,10 +2306,10 @@
 		- cmd：封包識別碼 (0x3890)
 		- size
 		- account_id
-		- flag: 0 means homunculus creation is failed
-		- s_homunculus: Homunculus data
+		- flag：0 表示生命體建立失敗。
+		- s_homunculus：生命體資料。
 	desc:
-		- Send homunculus creation status
+		- 傳送生命體建立狀態。
 
 0x3891
 	Type: IZ
@@ -2320,10 +2320,10 @@
 		- cmd：封包識別碼 (0x3891)
 		- size
 		- account_id
-		- flag: 0 means failed to retrieve homunculus data
-		- s_homunculus: Homunculus data
+		- flag：0 表示取得生命體資料失敗。
+		- s_homunculus：生命體資料。
 	desc:
-		- Send homunculus data to a player
+		- 將生命體資料傳送給玩家。
 
 0x3892
 	Type: IZ
@@ -2333,9 +2333,9 @@
 	parameter:
 		- cmd：封包識別碼 (0x3892)
 		- account_id
-		- flag: 1 if success
+		- flag：1 表示成功。
 	desc:
-		- Send homunculus saving status to a player
+		- 將生命體儲存狀態傳送給玩家。
 
 0x3893
 	Type: IZ
@@ -2344,9 +2344,9 @@
 	len: 3
 	parameter:
 		- cmd：封包識別碼 (0x3893)
-		- flag: 1 Homunculus deleted
+		- flag：1 表示生命體已刪除。
 	desc:
-		- Send homunculus deletion status
+		- 傳送生命體刪除狀態。
 
 0x38A0
 	Type: IZ
@@ -2356,9 +2356,9 @@
 	parameter:
 		- cmd：封包識別碼 (0x38A0)
 		- size
-		- clan structure
+		- 氏族結構。
 	desc:
-		- Send all loaded clans to the map-server
+		- 將所有已載入的氏族資料傳送至 map-server。
 
 0x38A1
 	Type: IZ
@@ -2368,9 +2368,9 @@
 	parameter:
 		- cmd：封包識別碼 (0x38A1)
 		- size
-		- message : the data of the clan chat message packet
+		- message：氏族聊天訊息封包的資料。
 	desc:
-		- Sends a clan chat message to other map-servers
+		- 將氏族聊天訊息傳送至其他 map-server。
 
 0x38A2
 	Type: IZ
@@ -2379,10 +2379,10 @@
 	len: 8
 	parameter:
 		- cmd：封包識別碼 (0x38A2)
-		- clan id : the clan id of the clan that needs an update
-		- online count : the amount of currently connected players in the clan
+		- clan id：需要更新的氏族 ID。
+		- online count：目前連線中的氏族玩家人數。
 	desc:
-		- Updates the online clan member count for all other map-servers
+		- 更新其他所有 map-server 上的氏族在線成員人數。
 
 ========================
 | 3.2 Char-Map 封包 |
@@ -2396,7 +2396,7 @@
 		- cmd：封包識別碼 (0x2af9)
 		- ?
 	desc:
-		- chrif_connectack
+		- chrif_connectack：連線確認。
 
 0x2afb
 	Type: HZ
@@ -2405,13 +2405,13 @@
 	len: variable: 9+NAME_LENGTH+MAP_NAME_LENGTH
 	parameter:
 		- cmd：封包識別碼 (0x2afb)
-		- status : 0 Success, 1 : Fail
+		- status：0 成功，1 失敗。
 		- servername :
 		- defaultmap :
 		- mapx :
 		- mapy :
 	desc:
-		- Map received from map-server, then send reply with server name and default map
+		- 接收 map-server 傳來的地圖資料，再回覆伺服器名稱與預設地圖。
 
 0x2afd
 	Type: AZ
@@ -2429,7 +2429,7 @@
 		- ?
 		- cd
 	desc:
-		- auth request from map-server
+		- 來自 map-server 的驗證請求。
 
 0x2b00
 	Type: AZ
@@ -2439,7 +2439,7 @@
 	parameter:
 		- cmd：封包識別碼 (0x2b00)
 	desc:
-		- Send to map-servers the users count on this char-server, (meaning the total of all map-server)
+		- 將此 char-server 的使用者總數傳送至 map-server（即所有 map-server 的總人數）。
 
 0x2b03
 	Type: AZ
@@ -2451,7 +2451,7 @@
 		- account_id
 		- ?
 	desc:
-		- Player Requesting char-select from map-server
+		- 玩家透過 map-server 要求進入角色選擇畫面。
 
 0x2b04
 	Type: AZ
@@ -2464,7 +2464,7 @@
 		- ip
 		- port
 	desc:
-		- Receive maps from some other map-server (relayed via char-server)
+		- 接收其他 map-server 傳來的地圖資料（由 char-server 轉送）。
 
 0x2b06
 	Type: AZ
@@ -2483,7 +2483,7 @@
 		- ip
 		- port
 	desc:
-		- Map-server change request acknowledgment (positive or negative)
+		- map-server 地圖切換請求的確認回覆（成功或失敗）。
 
 0x2b09
 	Type: AZ
@@ -2495,7 +2495,7 @@
 		- ?
 		- ?
 	desc:
-		- Lookup to search if that char_id correspond to a name.
+		- 查詢指定 char_id 對應的角色名稱。
 
 0x2b0b
 	Type: AZ
@@ -2510,7 +2510,7 @@
 		- count
 		- skill_cooldown_data
 	desc:
-		- Retrieve and load skillcooldown for a player
+		- 取得並載入玩家的技能冷卻資料。
 
 0x2b0d
 	Type: AZ
@@ -2522,7 +2522,7 @@
 		- acc
 		- sex
 	desc:
-		- Request char-server to change sex of char
+		- 要求 char-server 變更角色性別。
 
 0x2b0f
 	Type: AZ
@@ -2536,7 +2536,7 @@
 		- operation
 		- result
 	desc:
-		- Processing a reply to chrif_req_login_operation() (request to modify an account).
+		- 處理 chrif_req_login_operation() 的回覆（修改帳號的請求）。
 
 0x2b12
 	Type: AZ
@@ -2549,7 +2549,7 @@
 		- partner_id2
 		- ?
 	desc:
-		- Divorce players (only used if 'partner_id' is offline)
+		- 解除玩家婚姻關係（僅在 'partner_id' 離線時使用）。
 
 0x2b14
 	Type: AZ
@@ -2562,7 +2562,7 @@
 		- res
 		- ret_status
 	desc:
-		- Disconnection of a player (account has been banned of has a status, from login/char-server)
+		- 中斷玩家連線（帳號遭 login／char-server 封鎖或具有特定狀態）。
 
 0x2b1b
 	Type: AZ
@@ -2578,7 +2578,7 @@
 		-
 		-
 	desc:
-		- Send map-servers fames ranking lists
+		- 將名聲排行榜清單傳送至 map-server。
 
 0x2b1d
 	Type: AZ
@@ -2591,7 +2591,7 @@
 		- aid
 		- cid
 	desc:
-		- Map-server requesting to send the list of sc_data the player has saved
+		- map-server 要求傳送玩家已儲存的 sc_data 清單。
 
 0x2b1e
 	Type: AZ
@@ -2602,7 +2602,7 @@
 		- cmd：封包識別碼 (0x2b1e)
 		- new_ip
 	desc:
-		- Request forwarded from char-server for inter-server IP sync
+		- 由 char-server 轉送的 inter-server IP 同步請求。
 
 0x2b1f
 	Type: AZ
@@ -2614,7 +2614,7 @@
 		- account_id
 		- reason
 	desc:
-		- Request to kick char from a certain map-server
+		- 要求將角色從指定 map-server 踢除。
 
 0x2b20
 	Type: AZ
@@ -2627,7 +2627,7 @@
 		- ip
 		- port
 	desc:
-		- Remove specified maps (used when some other map-server disconnects)
+		- 移除指定地圖（其他 map-server 中斷連線時使用）。
 
 0x2b21
 	Type: AZ
@@ -2637,7 +2637,7 @@
 	parameter:
 		- cmd：封包識別碼 (0x2b21)
 	desc:
-		- chrif_save_ack (Received after a character has been "final saved" on the char-server)
+		- chrif_save_ack（角色在 char-server 完成最終儲存後收到）。
 
 0x2b22
 	Type: AZ
@@ -2650,7 +2650,7 @@
 		- index
 		- fame
 	desc:
-		- Send to map-servers the updated fame ranking lists
+		- 將更新後的名聲排行榜清單傳送至 map-server。
 
 0x2b24
 	Type: AZ
@@ -2660,7 +2660,7 @@
 	parameter:
 		- cmd：封包識別碼 (0x2b24)
 	desc:
-		- Map-server keep alive packet, answer back map that we alive as well
+		- map-server 的連線保活封包；回覆 map-server，確認本端仍在線上。
 
 0x2b25
 	Type: AZ
@@ -2673,7 +2673,7 @@
 		- mother_id
 		- char_id
 	desc:
-		- Removes baby from Father ID and Mother ID
+		- 從父親 ID 與母親 ID 中移除嬰兒角色。
 
 0x2b27
 	Type: AZ
@@ -2687,7 +2687,7 @@
 		- login_id1
 		- sex
 	desc:
-		- Client authentication failed
+		- 客戶端驗證失敗。
 
 0x2b29
 	free
@@ -2704,7 +2704,7 @@
 		- groupid
 		- flag : 0x1：isvip，帳號目前是否為 VIP；0x2：isgm；0x4：向玩家顯示倍率
 	desc:
-		- Received vip-data from char-server, fill map-server data
+		- 收到 char-server 傳來的 VIP 資料，並填入 map-server 資料。
 
 0x2b2f
 	Type: AZ
@@ -2714,7 +2714,7 @@
 	parameter:
 		- cmd：封包識別碼 (0x2b2f)
 	desc:
-		- Get bonus_script data(s) from table to load
+		- 從資料表取得 bonus_script 資料並載入。
 
 0x2736
 	Type: ZA
@@ -2724,7 +2724,7 @@
 	parameter:
 		- cmd：封包識別碼 (0x2736)
 	desc:
-		- ip address update
+		- IP 位址更新。
 
 0x2afa
 	Type: ZA
@@ -2736,7 +2736,7 @@
 		- size
 		- map_index*instance_start
 	desc:
-		- Send available normal maps. chrif_sendmap
+		- 傳送可用的一般地圖。chrif_sendmap
 
 0x2afc
 	Type: ZA
@@ -2748,7 +2748,7 @@
 		- account_id
 		- char_id
 	desc:
-		- Request sc_data from char-server
+		- 向 char-server 要求取得 sc_data。
 
 0x2afe
 	Type: ZA
@@ -2758,7 +2758,7 @@
 	parameter:
 		- cmd：封包識別碼 (0x2afe)
 	desc:
-		- send_usercount_tochar (unused)
+		- send_usercount_tochar（未使用）。
 
 0x2aff
 	Type: ZA
@@ -2772,7 +2772,7 @@
 		- account_id
 		- char_id
 	desc:
-		- Map-server sent us all his users info, (aid and cid) so we can update online_char_db
+		- map-server 傳送所有使用者資訊（aid 與 cid），以便更新 online_char_db。
 
 0x2b01
 	Type: ZA
@@ -2782,7 +2782,7 @@
 	parameter:
 		- cmd：封包識別碼 (0x2b01)
 	desc:
-		- charsave of char XY account XY
+		- 儲存角色 XY（帳號 XY）。
 
 0x2b02
 	Type: ZA
@@ -2796,7 +2796,7 @@
 		- login_id2
 		- s_ip
 	desc:
-		- chrif_charselectreq
+		- chrif_charselectreq：角色選擇請求。
 
 0x2b05
 	Type: ZA
@@ -2818,7 +2818,7 @@
 		- client_addr
 		- group_id
 	desc:
-		- Tell the char-server the map change / quest for ok
+		- 通知 char-server 地圖切換／任務已完成。
 
 0x2b07
 	Type: ZA
@@ -2830,7 +2830,7 @@
 		- char_id
 		- friend_id
 	desc:
-		- Asks char-server to remove friend_id from the friend list of char_id
+		- 要求 char-server 從 char_id 的好友清單中移除 friend_id。
 
 0x2b08
 	Type: ZA
@@ -2840,7 +2840,7 @@
 	parameter:
 		- cmd：封包識別碼 (0x2b08)
 	desc:
-		- Search char through id on char-server
+		- 透過 ID 在 char-server 搜尋角色。
 
 0x2b0a
 	Type: ZA
@@ -2852,7 +2852,7 @@
 		- account_id
 		- char_id
 	desc:
-		- Request skillcooldown from char-server
+		- 向 char-server 要求取得技能冷卻資料。
 
 0x2b0c
 	Type: ZA
@@ -2865,7 +2865,7 @@
 		- actual_email
 		- new_email
 	desc:
-		- Change Email
+		- 變更電子郵件地址。
 
 0x2b0e
 	Type: ZA
@@ -2881,7 +2881,7 @@
 		- val1
 		- val2
 	desc:
-		- Send an account modification request to the login-server (via char-server).
+		- 透過 char-server 向 login-server 傳送帳號修改請求。
 
 0x2b10
 	Type: ZA
@@ -2894,7 +2894,7 @@
 		- fame
 		- type
 	desc:
-		- Request/Receive top 10 Fame character list
+		- 要求／接收名聲排行榜前 10 名角色清單。
 
 0x2b11
 	Type: ZA
@@ -2906,7 +2906,7 @@
 		- partner_id1
 		- partner_id2
 	desc:
-		- Request char-server to Divorce Players
+		- 要求 char-server 解除玩家婚姻關係。
 
 0x2b15
 	Type: ZA
@@ -2920,7 +2920,7 @@
 		- char_id
 		- count
 	desc:
-		- Request to save skill cooldown data
+		- 要求儲存技能冷卻資料。
 
 0x2b16
 	Type: ZA
@@ -2933,7 +2933,7 @@
 		- job_rate
 		- drop_rate
 	desc:
-		- Send rates and motd to char-server
+		- 將伺服器倍率與 MOTD 傳送至 char-server。
 
 0x2b17
 	Type: ZA
@@ -2945,7 +2945,7 @@
 		- char_id
 		- account_id
 	desc:
-		- Tell char-server character disconnected
+		- 通知 char-server 角色已中斷連線。
 
 0x2b18
 	Type: ZA
@@ -2955,7 +2955,7 @@
 	parameter:
 		- cmd：封包識別碼 (0x2b18)
 	desc:
-		- Tell char-server to reset all chars offline
+		- 通知 char-server 將所有角色重設為離線。
 
 0x2b19
 	Type: ZA
@@ -2967,7 +2967,7 @@
 		- char_id
 		- account_id
 	desc:
-		- Tell char-server character is online
+		- 通知 char-server 角色已上線。
 
 0x2b1a
 	Type: ZA
@@ -2977,7 +2977,7 @@
 	parameter:
 		- cmd：封包識別碼 (0x2b1a)
 	desc:
-		- Build the fame ranking lists and send them
+		- 建立名聲排行榜清單並傳送。
 
 0x2b1c
 	Type: ZA
@@ -2991,7 +2991,7 @@
 		- char_id
 		- count
 	desc:
-		- parses the sc_data of the player and sends it to the char-server for saving
+		- 解析玩家的 sc_data，並傳送至 char-server 儲存。
 
 0x2b23
 	Type: ZA
@@ -3001,7 +3001,7 @@
 	parameter:
 		- cmd：封包識別碼 (0x2b23)
 	desc:
-		- pings the char-server (chrif_keepalive)
+		- 向 char-server 傳送 Ping（chrif_keepalive）。
 
 0x2b26
 	Type: ZA
@@ -3017,7 +3017,7 @@
 		- client_addr
 		- autotrade
 	desc:
-		- client authentication request
+		- 客戶端驗證請求。
 
 0x2b28
 	Type: ZA
@@ -3030,7 +3030,7 @@
 		- timediff
 		- character_name
 	desc:
-		- chrif_req_charban
+		- chrif_req_charban：封鎖角色請求。
 
 0x2b2a
 	Type: ZA
@@ -3042,7 +3042,7 @@
 		- aid
 		- character_name
 	desc:
-		- chrif_req_charunban
+		- chrif_req_charunban：解除角色封鎖請求。
 
 0x2b2d
 	Type: ZA
@@ -3052,7 +3052,7 @@
 	parameter:
 		- cmd：封包識別碼 (0x2b2d)
 	desc:
-		- Requests bonus_script data
+		- 要求取得 bonus_script 資料。
 
 0x2b2e
 	Type: ZA
@@ -3065,4 +3065,4 @@
 		- char_id
 		- count
 	desc:
-		- Stores bonus_script data(s) to the table
+		- 將 bonus_script 資料儲存至資料表。
