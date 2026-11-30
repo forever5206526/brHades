@@ -3666,78 +3666,75 @@ $@MobDrop_count：找到的掉落物品數量。
 ========================
 ---------------------------------------
 
-*jogadoranexado()
+*playerattached()
 
-Retorna o ID do jogador atualmente anexado ao script. Ele retornará
-0 se ninguém estiver anexado ou se o jogador anexado não existir mais no mapa
-servidor. É aconselhável verificar o player anexado nas funções de script que
-lidar com temporizadores, pois não há garantia de que o jogador ainda estará conectado
-quando o cronômetro dispara. Observe que o ID de um jogador é, na verdade, seu
-ID da conta.
+回傳目前附加至腳本的玩家 ID。
+若沒有附加玩家，或附加玩家已不存在於地圖伺服器中，則回傳 0。
+
+對於使用計時器的腳本函式，建議先檢查目前附加的玩家，
+因為無法保證計時器觸發時，玩家仍然保持在線。
+請注意，玩家 ID 實際上是帳號 ID。
 
 ---------------------------------------
 
 *getattachedrid();
 
-Retorna RID do script em execução. O script não pode ser anexado a nenhum RID como
-um script ou função flutuante e retornará 0.
+回傳目前執行腳本的 RID。
+若腳本沒有附加任何 RID，例如浮動腳本或函式物件，則回傳 0。
 
 ---------------------------------------
 
-*isloggedin(<id da conta>{,<id do caractere>})
+*isloggedin(<帳號 ID>{,<角色 ID>})
 
-Esta função retorna 1 se a conta especificada estiver logada e 0 se eles
-não são. Você também pode passar o char id para verificar tanto a conta quanto o char id.
+若指定帳號已登入，則回傳 1；否則回傳 0。
+也可以傳入角色 ID，同時檢查帳號及角色是否在線。
 
 ---------------------------------------
 
-*checkweight(<id do item>,<quantidade>{,<id do item>,<quantidade>,<id do item>,<quantidade>,...});
-*checkweight("<nome do item>",<quantidade>{,"<nome do item>",<quantidade>,"<nome do item>",<quantidade>,...});
-*checkweight2(<matriz_id>,<matriz_quantidade>);
+*checkweight(<物品 ID>,<數量>{,<物品 ID>,<數量>,<物品 ID>,<數量>,...});
+*checkweight("<物品名稱>",<數量>{,"<物品名稱>",<數量>,"<物品名稱>",<數量>,...});
+*checkweight2(<物品 ID 陣列>,<數量陣列>);
 
-Essas funções calcularão e retornarão 1 se o peso total do especificado
-número de itens específicos não excede o personagem que os invoca
-capacidade e 0 caso contrário. É importante ver se um jogador pode carregar o
-itens que você espera dar a eles, deixar de fazer isso pode abrir seu script para
-abusar ou criar alguns erros muito injustos.
+這些函式會計算指定數量物品的總重量。
+若總重量不超過觸發腳本角色的負重上限，便回傳 1；否則回傳 0。
+在給予玩家物品之前，務必先確認玩家能否承受這些物品的重量，
+否則腳本可能遭到利用，或造成不公平的錯誤。
 
-A segunda função verificará uma série de itens e quantidades, e também
-retorna 1 em caso de sucesso e 0 em caso de falha.
+第二種函式會檢查物品及數量陣列，成功時回傳 1，失敗時回傳 0。
 
-As funções, além de verificar se o jogador é capaz de
-segurando uma quantidade definida de itens, também garanta que o jogador tenha espaço em seu
-inventário dos itens que receberão.
+除了確認玩家是否有足夠負重外，這些函式也會確認玩家物品欄
+是否有足夠空間容納即將取得的物品。
 
-Assim como 'getitem', esta função também aceitará um 'nome em inglês' do
-banco de dados como argumento.
+與 'getitem' 相同，此函式也接受資料庫中的英文物品名稱作為參數。
 
-Exemplo 1:
+範例 1：
 
 	if (checkweight(512,10)) {
-		obter item 512,10;
-	} outro {
-		mes "Desculpe, você não pode segurar essa quantidade de maçãs!";
+		getitem 512,10;
+	} else {
+		mes "抱歉，你無法攜帶這麼多蘋果！";
 	}
 
-Exemplo 2:
+範例 2：
 
 	setarray .@item[0],512,513,514;
 	setarray .@amount[0],10,5,5;
 	if (!checkweight2(.@item,.@amount)) {
-		mes "Desculpe, você não pode segurar essa quantidade de frutas!";
+		mes "抱歉，你無法攜帶這麼多水果！";
 	}
 
 ---------------------------------------
 
-*verificação de habilidades básicas()
+*basicskillcheck()
 
-Esta função retornará o estado da opção de configuração
-'basic_skill_check' em 'battle_athena.conf'. Ele retorna 1 se a opção for
-habilitado e 0 se não estiver. Se a opção 'basic_skill_check' estiver habilitada, qual
-é por padrão, os personagens devem ter um certo número de níveis de habilidade básicos para
-sente-se, solicite uma troca, use emoções, etc. Fazendo seu script se comportar de forma diferente
-dependendo se os personagens realmente precisam ter habilidade para fazer tudo isso
-coisas podem ser necessárias em alguns casos.
+此函式會回傳 'battle_athena.conf' 中設定選項 'basic_skill_check' 的狀態。
+若該選項已啟用，回傳 1；若未啟用，則回傳 0。
+
+'basic_skill_check' 預設為啟用。
+啟用時，角色必須具備一定等級的基本技能，才能坐下、申請交易、
+使用表情等功能。
+若腳本需要依照角色是否必須具備對應技能才能執行這些操作，
+而採取不同處理方式，便可使用此函式。
 
 ---------------------------------------
 
