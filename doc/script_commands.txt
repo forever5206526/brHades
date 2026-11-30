@@ -10649,135 +10649,128 @@ NPC 訊息會顯示可點擊的物品名稱；玩家點擊後，客戶端就會�
 
 *channel_getopt "<chname>",<opção>;
 
-Obter valor de opção para o canal. Os valores <option> são os mesmos que os
-Opções 'channel_create'. Retorna verdadeiro ou falso, exceto para CHAN_OPT_MSG_DELAY
-que retorna um inteiro.
+取得指定頻道的選項值。<option> 可用值與 'channel_create' 相同。
+除了 CHAN_OPT_MSG_DELAY 會回傳整數外，其他選項都回傳 true 或 false。
 
-	// Exemplo para obter o atraso
+	// 取得頻道延遲的範例。
 	.delay = channel_getopt("#global",CHAN_OPT_MSG_DELAY);
 
-Somente para canais públicos e privados.
+僅適用於公開及私人頻道。
 
 ---------------------------------------
 
 *channel_setcolor "<nome do canal>",<cor>;
 
-Para alterar a cor do canal.
-<color> usa valores RGB hexadecimais.
+變更頻道顏色。
+<color> 使用 RGB 十六進位數值。
 
-Retorna 1 em caso de sucesso.
+成功時回傳 1。
 
 ---------------------------------------
 
 *channel_setpass "<chname>","<senha>";
 
-Para set, remover ou alterar a senha de um canal.
-Use "null" para remover a senha.
+設定、移除或變更頻道密碼。
+使用 "null" 可移除密碼。
 
-Retorna 1 em caso de sucesso.
-Somente para canais públicos e privados.
+成功時回傳 1。
+僅適用於公開及私人頻道。
 
 ---------------------------------------
 
 *channel_setgroup "<nome_do_canal>",<id_do_grupo>{,...,<id_do_grupo>};
 *channel_setgroup2 "<chname>",<matriz_de_grupos>;
 
-Defina a restrição de grupo para um canal. Somente player com <group_id> correspondente
-estão autorizados a entrar no canal.
+設定頻道的群組限制。只有符合 <group_id> 的玩家才能加入該頻道。
 
-Ao utilizar 0 no primeiro canal de grupo, a restrição de grupo será
-removido da configuração do canal.
+若第一個群組 ID 設為 0，就會從頻道設定中移除群組限制。
 
-'channel_setgroup2' recebe entrada para lista de grupos como uma matriz.
+'channel_setgroup2' 會以陣列形式接收群組清單。
 
-Retorna 0 em caso de falha e 1 (ou n grupos contam) em caso de sucesso.
+失敗時回傳 0；成功時回傳 1（或符合條件的群組數量）。
 
-	// Exemplo 1: Remover grupos
-	channel_setgroup("#evento",0);
+	// 範例 1：移除群組限制。
+	channel_setgroup("#event",0);
 
-	// 範例 2： Vários valores
+	// 範例 2：指定多個數值。
 	channel_setgroup("#vip",2,5);
 
-	// 範例 3： Usando array
+	// 範例 3：使用陣列。
 	setarray .@staffs[0],2,3,4,10,99;
-	channel_setgroup("#equipe",.@equipes);
+	channel_setgroup("#team",.@staffs);
 
-Somente para canais públicos e privados.
+僅適用於公開及私人頻道。
 
 ---------------------------------------
 
 *channel_chat "<chname>","<mensagem>"{,<cor>};
 
-Envia mensagem para o canal.
-Retorna 1 em caso de sucesso.
+傳送訊息至指定頻道。
+成功時回傳 1。
 
-	// Exemplo se o canal não tiver alias
-	channel_chat(#brHades,"Olá, mundo!"); // #brHades Olá, mundo!
+	// 頻道沒有別名時的範例。
+	channel_chat("#brHades","Hello, world!"); // #brHades Hello, world!
 
-	// Exemplo se o canal tiver alias
-	channel_chat(#brHades,"Olá Mundo!"); // [brHades] Olá Mundo!
+	// 頻道有別名時的範例。
+	channel_chat("#brHades","Hello, world!"); // [brHades] Hello, world!
 
 ---------------------------------------
 
 *channel_ban "<nome_do_canal>",<id_do_caractere>;
 
-Banir jogador de um canal público ou privado.
-O proprietário do canal ou grupo com PC_PERM_CHANNEL_ADMIN não pode ser banido.
-Retorna 1 em caso de sucesso.
+將玩家封鎖於公開或私人頻道之外。
+頻道擁有者或具有 PC_PERM_CHANNEL_ADMIN 權限的群組成員無法被封鎖。
+成功時回傳 1。
 
 ---------------------------------------
 
 *channel_unban "<chname>",<char_id>;
 
-Desbanir um jogador de um canal público ou privado.
-Retorna 1 em caso de sucesso.
+解除玩家在公開或私人頻道中的封鎖。
+成功時回傳 1。
 
 ---------------------------------------
 
 *channel_kick "<nome_do_canal>",<id_do_caractere>;
 *channel_kick "<nome_do_canal>","<nome_do_caractere>";
 
-Expulsar jogador de um canal público ou privado.
-O proprietário do canal ou grupo com PC_PERM_CHANNEL_ADMIN não pode ser expulso.
-Retorna 1 em caso de sucesso.
+將玩家從公開或私人頻道中踢出。
+頻道擁有者或具有 PC_PERM_CHANNEL_ADMIN 權限的群組成員無法被踢出。
+成功時回傳 1。
 
 ---------------------------------------
 
 *channel_delete "<nome do canal>";
 
-Exclua um canal público ou privado existente. Não é possível excluir aliado ou
-canal de mapa local.
-Retorna 0 em caso de sucesso.
+刪除現有的公開或私人頻道。無法刪除盟友頻道或地圖區域頻道。
+成功時回傳 0。
 
 ---------------------------------------
 
 ============================
-|15.- Comandos de realização.|
+|15. 成就指令|
 ============================
 ---------------------------------------
 
 *achievementadd(<id da conquista>{,<id do caractere>})
 
-Esta função adicionará uma conquista ao registro do jogador para o anexo
-player ou o <char id> fornecido. Os requisitos objetivos não são ignorados
-ao usar esta função.
-Retorna verdadeiro em caso de sucesso e falso em caso de falha.
+此函式會將成就加入目前附加玩家或指定 <char id> 的成就紀錄。
+使用此函式時，不會略過成就目標條件。
+成功時回傳 true；失敗時回傳 false。
 
 ---------------------------------------
 
 *achievementremove(<id da conquista>{,<id do caractere>})
 
-Esta função removerá uma conquista do registro do jogador para o anexo
-player ou o <char id> fornecido.
-Retorna verdadeiro em caso de sucesso e falso em caso de falha.
+此函式會從目前附加玩家或指定 <char id> 的成就紀錄中移除成就。
+成功時回傳 true；失敗時回傳 false。
 
 ---------------------------------------
 
 *achievementinfo(<id da conquista>,<tipo>{,<id do caractere>})
 
-Esta função retornará o valor <tipo> especificado para uma conquista do
-player anexado ou o <char id> fornecido. Se o player não tiver o
-conquista ativa (nenhum progresso foi feito): se a conquista não
+此函式會回傳目前附加玩家或指定 <char id> 的成就之 <type> 數值。
+若玩家尚未啟用該成就（尚未取得任何進度），則該成就尚未
 exist -1 será retornado, ou -2 será retornado em qualquer outro erro, como
 um <tipo> inválido.
 
