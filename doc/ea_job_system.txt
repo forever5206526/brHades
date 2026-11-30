@@ -1,346 +1,214 @@
 ====================
-//= Documentação rAthena ================================
-//= Sistema de Classes eAthena
-//===== By: ==================================================
+//= rAthena 文件說明 =========================================
+//= eAthena 職業系統
+//===== 作者：=================================================
 //= Skotlex
-//===== Última Atualização: ========================================
+//===== 最後更新：=============================================
 //= 20130209
-//===== Descrição: =========================================
-//= Uma descrição de referência do sistema de classes interno do eA (para uso
-//= em scripts através dos comandos de script eaclass e roclass).
+//===== 說明：=================================================
+//= eAthena 內部職業系統參考說明（供腳本中的 eaclass 與 roclass 指令使用）。
 //============================================================
 
-Prefácio:
+前言：
 -------------------------------------------------------------------------------
 
-	A maioria dos scripters está ciente dos valores de classe usados no RO e de suas constantes
-	especificadas em src/map/script_constants.hpp. Cada classe possui um número associado
-	a ela para referência, então quando alguém possui a classe 9, isso significa que eles são
-	um Mago. No entanto, essa lista de números de classe não possui uma ordem real por trás dela
-	e não há lógica por trás de sua atribuição.
+	大多數腳本開發者都知道 RO 使用的職業數值，以及定義於 src/map/script_constants.hpp 的相關常數。
+	每個職業都有一個對應的編號，因此職業編號為 9 的角色代表魔法師。
+	然而，這份職業編號清單並沒有固定順序，編號分配也沒有一致的邏輯。
 
-	Você pode adicionar 3999 a uma classe para obter seu ID de renascimento, mas se você tentar fazer o
-	mesmo para obter o ID da classe Baby, isso falhará na super classe Baby. Além disso,
-	não há como calcular, a partir de uma primeira classe fornecida, quais classes seriam
-	suas "evoluções". Ou seja, dado o ID do Arqueiro, você não pode simplesmente adicionar
-	um valor que retornará "Caçador" e ainda funcionará se aplicado às outras classes. Não ajudou muito quando eles adicionaram o Taekwon Boy, uma primeira
-	classe, com um ID de 4046, e muito tempo depois eles adicionaram o Ninja/Gunslinger com
-	os IDs 25/24. Como você identifica uma primeira classe nessa confusão toda sem
-	recorrer a verificações de intervalo muito feias?
+	將職業編號加上 3999，可以取得該職業的轉生編號；但若以相同方式取得 Baby 職業編號，
+	在 Baby 超級職業上就會失敗。此外，也無法只根據一轉職業編號，推算出該職業後續的「進階」職業。
+	例如，已知弓箭手的編號時，無法單純加上一個固定數值就取得獵人編號，並且讓同一規則也適用於其他職業。
+	後來新增了初階職業跆拳少年，其編號為 4046；更晚才新增忍者／槍手，編號分別為 25／24，
+	讓職業編號更加缺乏規則。面對這種混亂情況，要如何辨識一轉職業，而不必使用非常繁瑣的編號範圍判斷？
 
-O Sistema de Classes do eA:
+eAthena 職業系統：
 -------------------------------------------------------------------------------
 
-	Uma vez que o código também exigia fazer esse tipo de verificação para várias habilidades
-	(os buffs do Spirit Linker, especificamente, vêm à mente), um sistema de ID de classe
-	alternativo foi desenvolvido, que tenta fazer mais sentido e tornar mais fácil verificar onde
-	uma determinada classe se encaixa em relação às demais.
+	由於程式碼也需要針對多種技能執行這類判斷（例如靈魂連結者的靈魂連結效果），
+	因此開發了一套替代職業 ID 系統，讓職業分類更有規則，也更容易判斷某個職業在整個職業樹中的位置。
 
-	O esquema consiste em que cada classe pode ser dividida em 3 critérios:
+	此系統將每個職業拆分為三種條件：
 
-- Classe Base: Isso determina a qual árvore de classes uma classe pertence. Todas as classes podem ser
-  rastreadas até sua raiz. A classe base de todas as classes deve ser uma das seguintes:
+- 基礎職業：決定職業所屬的職業樹。所有職業都可以追溯至其根職業。
+  所有職業的基礎職業必須是下列其中之一：
 
 	EAJ_NOVICE		0x0
 	EAJ_SWORDMAN	0x1
 	EAJ_MAGE		0x2
 	EAJ_ARCHER		0x3
-	EAJ_ACOLYTE		0x4
+	EAJ_ACOLYTE	0x4
 	EAJ_MERCHANT	0x5
 	EAJ_THIEF		0x6
-	EAJ_TAEKWON		0x7
+	EAJ_TAEKWON	0x7
 	EAJ_GUNSLINGER	0x9
 	EAJ_NINJA		0x0A
 	EAJ_GANGSI		0x0D
 	EAJ_SUMMONER	0x10
 
-- Ramificação: Todas as classes podem ser classificadas como "Primeira Classe", "Classe 2-1" ou
-  "Classe 2-2":
-
-	EAJL_2_1	0x100
-	EAJL
-
-_2_2	0x200
-	EAJL_2		0x300
-
-- A terceira categoria é o tipo. As classes podem ser normais, renascimento/avançadas,
-  adotadas ou de terceira classe.
-
-	EAJL_UPPER	0x1000
-	EAJL_BABY	0x2000
-	EAJL_THIRD	0x4000
-
-Portanto, usando essas três categorias, qualquer classe de trabalho pode ser construída a partir das
-outras. Vamos pegar um Espadachim, por exemplo.
-
-O primeiro passo é o espadachim básico, sem mais nada:
-
-	EAJ_SWORDMAN
-
-Se um espadachim for adotado...
-
-	EAJ_SWORDMAN|EAJL_BABY -> EAJ_BABY_SWORDMAN
-
-O próximo passo é se tornar uma classe 2-1 ou uma classe 2-2:
-
-	EAJ_SWORDMAN|EAJL_2_1 -> EAJ_KNIGHT
-	EAJ_SWORDMAN|EAJL_2_2 -> EAJ_CRUSADER
-
-Obtendo as versões de renascimento de um espadachim:
-
-	EAJ_SWORDMAN|EAJL_UPPER 			-> EAJ_SWORDMAN_HIGH
-	EAJ_SWORDMAN|EAJL_2_1|EAJL_UPPER	-> EAJ_LORD_KNIGHT
-	EAJ_SWORDMAN|EAJL_2_2|EAJL_UPPER	-> EAJ_PALADIN
-
-Ou obtendo as versões de terceira classe:
-
-	EAJ_SWORDMAN|EAJL_2_1|EAJL_THIRD	-> EAJ_RUNE_KNIGHT
-	EAJ_SWORDMAN|EAJL_2_2|EAJL_THIRD	-> EAJ_ROYAL_GUARD
-
-Por que estamos usando o operador lógico OR bit a bit ('|') em vez de simplesmente adicionar? Porque
-o OR é à prova de erros:
-
-	EAJ_SWORDMAN_HIGH|EAJL_UPPER -> EAJ_SWORDMAN_HIGH
-
-Se tivéssemos usado a adição, teríamos obtido um resultado completamente diferente.
-
-
-//===== rAthena Documentation ================================
-//= eAthena Job System
-//===== By: ==================================================
-//= Skotlex
-//===== Last Updated: ========================================
-//= 20130209
-//===== Description: =========================================
-//= A reference description of eA's inner job system (for use
-//= in scripts through the eaclass and roclass script commands).
-//============================================================
-
-Preface:
--------------------------------------------------------------------------------
-
-	Most scripters are aware of the class values used in RO and their constants
-	specified in src/map/script_constants.hpp. Each class has a number associated
-	to it for referencing, so when someone's class is 9 that means they are a
-	wizard. However, this list of job numbers has no real order behind it, and
-	no logic behind it's assignation.
-
-	You can add 3999 to a job to get their rebirth ID, but if you try to do the
-	same to get the Baby class ID, that fails on the super Baby class. Also,
-	there's no way to calculate, from a given first class, which classes would
-	be their "evolution". That is, given the Archer's ID, you cannot just add
-	a value that will return you "Hunter", and will still work if applied to
-	the other classes. It didn't help much when they added Taekwon Boy, a first
-	class, with an ID of 4046, and much later they added Ninja/Gunslinger with
-	the IDs 25/24. How do you identify a first class on all this mess without
-	recurring to very ugly range checks?
-
-The eA Job System:
--------------------------------------------------------------------------------
-
-	Since the code also required to do this kind of checks for various skills
-	(the Soul Linker Spirit buffs specifically come to mind), an alternate job
-	ID system was developed, which attempts to make more sense and make it
-	easier to check where a particular job stands in relation to the rest.
-
-	The scheme consists in that every job can be broken down by 3 criteria:
-
-- Base Job: This determines to which class-tree a job belongs. All jobs can be
-  traced back to their root. The base job of all classes has to be one of the
-  following:
-
-	EAJ_NOVICE		0x0
-	EAJ_SWORDMAN	0x1
-	EAJ_MAGE		0x2
-	EAJ_ARCHER		0x3
-	EAJ_ACOLYTE		0x4
-	EAJ_MERCHANT	0x5
-	EAJ_THIEF		0x6
-	EAJ_TAEKWON		0x7
-	EAJ_GUNSLINGER	0x9
-	EAJ_NINJA		0x0A
-	EAJ_GANGSI		0x0D
-	EAJ_SUMMONER	0x10
-
-- Branch: All classes can be classified as "1st Class", "2-1 Class" or
-  "2-2 Class":
+- 分支：所有職業都可分類為「一轉」、「二轉 2-1」或「二轉 2-2」：
 
 	EAJL_2_1	0x100
 	EAJL_2_2	0x200
 	EAJL_2		0x300
 
-- The third category is type. Classes can either be normal, rebirth/advanced,
-  adopted, or third class.
+- 第三種條件是職業類型。職業可以是一般職業、轉生／進階職業、養子職業或三轉職業：
 
 	EAJL_UPPER	0x1000
 	EAJL_BABY	0x2000
 	EAJL_THIRD	0x4000
 
-So using these three categories, any job class can be constructed from the
-others. Let's take a swordman, for example.
+透過這三種條件，就能由其他條件組合出任何職業。以下以劍士為例。
 
-The first step is basic swordman, with nothing else:
+首先是沒有其他附加條件的基本劍士：
 
 	EAJ_SWORDMAN
 
-If a swordman is adopted...
+若劍士是養子職業：
 
 	EAJ_SWORDMAN|EAJL_BABY -> EAJ_BABY_SWORDMAN
 
-The next step is to either become a 2-1 or a 2-2 job:
+接著可以轉職為二轉 2-1 或二轉 2-2：
 
 	EAJ_SWORDMAN|EAJL_2_1 -> EAJ_KNIGHT
 	EAJ_SWORDMAN|EAJL_2_2 -> EAJ_CRUSADER
 
-Getting out the rebirth versions of a swordman:
+取得劍士的轉生版本：
 
 	EAJ_SWORDMAN|EAJL_UPPER 			-> EAJ_SWORDMAN_HIGH
 	EAJ_SWORDMAN|EAJL_2_1|EAJL_UPPER	-> EAJ_LORD_KNIGHT
 	EAJ_SWORDMAN|EAJL_2_2|EAJL_UPPER	-> EAJ_PALADIN
 
-Or getting the third job versions:
+或取得三轉版本：
 
 	EAJ_SWORDMAN|EAJL_2_1|EAJL_THIRD	-> EAJ_RUNE_KNIGHT
 	EAJ_SWORDMAN|EAJL_2_2|EAJL_THIRD	-> EAJ_ROYAL_GUARD
 
-Why are we using the bitwise OR operand ('|') rather than just adding? Because
-the OR is wreck-proof:
+為什麼使用位元 OR 運算子（「|」），而不是直接相加？因為 OR 運算具有防錯效果：
 
 	EAJ_SWORDMAN_HIGH|EAJL_UPPER -> EAJ_SWORDMAN_HIGH
 
-If we had used addition, we would have gotten a completely different result.
+如果使用加法，結果就會完全不同。
 
-The EAJL (eA Job Level) constants
+EAJL（eA 職業等級）常數
 -------------------------------------------------------------------------------
 
-	There are a few constants which can be used to filter out and make job
-	comparisons easier. The comparisons involve eA job IDs, not classic job
-	IDs, using the eaclass() command explained in the next section.
+	以下常數可用來篩選職業類型，讓職業比較更容易進行。
+	比較時使用的是 eA 職業 ID，而不是傳統職業 ID；eA 職業 ID 可透過下一節說明的 eaclass() 指令取得。
 
 	set @eac, eaclass();
 
-EAJL_2_1:
-	Checks if the class is a 2-1 class:
+EAJL_2_1：
+	檢查職業是否為二轉 2-1：
 	if (@eac&EAJL_2_1)
-		mes "Using the classic 2-1 job, huh?";
+		mes "使用的是傳統 2-1 職業呢？";
 
-EAJL_2_2:
-	Checks if the class is a 2-2 class:
+EAJL_2_2：
+	檢查職業是否為二轉 2-2：
 	if (@eac&EAJL_2_2)
-		mes "Oh, a 2-2 job!";
+		mes "哦，是 2-2 職業！";
 
-EAJL_2:
-	Checks if the class is a 2nd Class. If the check fails, you can be sure
-	the character is a first class.
+EAJL_2：
+	檢查職業是否為二轉職業。若檢查失敗，就可以確定角色是一轉職業：
 	if (!(@eac&EAJL_2))
-		mes "Will you wait until Job 50 to change?";
+		mes "要等到 Job 50 才轉職嗎？";
 
-EAJL_UPPER:
-	Check if a class is Rebirth/Advanced:
+EAJL_UPPER：
+	檢查職業是否為轉生／進階職業：
 	if(@eac&EAJL_UPPER)
-		mes "It must have taken you a LONG time...";
+		mes "你一定花了非常長的時間……";
 
-EAJL_BABY:
-	Check if a class is an adopted class.
+EAJL_BABY：
+	檢查職業是否為養子職業：
 	if (@eac&EAJL_BABY)
-		mes "Don't you hate being weak?";
+		mes "你不覺得自己很弱嗎？";
 
-EAJL_THIRD:
-	Checks if a class is a third job.
+EAJL_THIRD：
+	檢查職業是否為三轉職業：
 	if(@eac&EAJL_THIRD)
-		mes "Wow, you've really grown!";
+		mes "哇，你真的成長了不少！";
 
-EAJ_UPPERMASK:
-	The upper mask can be used to "strip" the upper/baby characteristics of a
-	class, used when you want to know if someone is a certain class regardless
-	of rebirth/adopted status. For example, the following code would go through
-	for Monks, Champions and Baby Monks:
+EAJ_UPPERMASK：
+	此遮罩可移除職業的轉生／養子特徵，讓你在不考慮是否轉生或領養的情況下，
+	仍能判斷角色是否屬於特定職業。例如，下列程式碼會同時符合武僧、武術宗師及養子武僧：
+
 	if ((@eac&EAJ_UPPERMASK) == EAJ_MONK)
-		mes "Aren't knuckles such a cool weapon?";
+		mes "拳套真的是很酷的武器，不是嗎？";
 
-	Note that if instead of EAJ_MONK you used EAJ_CHAMPION or EAJ_BABY_MONK,
-	the check would had never passed, since the upper/baby state has been
-	removed from the original job when checking.
+	請注意：若改用 EAJ_CHAMPION 或 EAJ_BABY_MONK，而不是 EAJ_MONK，
+	檢查就永遠不會成立，因為比較時已先移除原職業的轉生／養子狀態。
 
-EAJ_BASEMASK:
-	This mask strips also the 2nd class attributes. It can be used to check
-	against the basic job of a character. For example, the following code would
-	go through for Merchants (+Baby Merchant and High Merchant), Blacksmiths
-	(+Baby blacksmiths and Whitesmith) and Alchemist (+Baby Alchemist and
-	+Creator):
+EAJ_BASEMASK：
+	此遮罩也會移除二轉職業屬性，可用來檢查角色的基礎職業。
+	例如，下列程式碼會符合商人（包含養子商人及進階商人）、鐵匠
+	（包含養子鐵匠及神工匠），以及煉金術師（包含養子煉金術師及創造者）：
+
 	if ((@eac&EAJ_BASEMASK) == EAJ_MERCHANT)
-		mes "Why I can't have discount like you guys do?";
+		mes "為什麼我不能像你們一樣享有折扣？";
 
-	Note that, like before, if you try to check versus any of the other
-	classes  (High merchant, blacksmith, etc) instead of basic merchant, the
-	check will  always fail for the same reasons previously explained.
+	如同前一個範例，若使用高級商人、鐵匠等其他職業，而不是基礎職業商人，
+	檢查就會因為前述相同原因而永遠失敗。
 
-EAJ_THIRDMASK:
-	This mask strips 3rd class attributes.  It will give the "normal" class of
-	a third job, regardless of rebirth/adopted status.  When used on non-third
-	class characters, it will return the second job, or, if that also doesn't
-	exist, the first.
-	if ((@eac&EAJ_THIRDMASK) == EAJ_WARLOCK_T)
-		mes "You've gone through rebirth, I see.";
+EAJ_THIRDMASK：
+	此遮罩會移除三轉職業屬性。套用於三轉職業時，會取得該職業的「一般」版本，
+	不受轉生／養子狀態影響。若套用於非三轉角色，則會回傳二轉職業；
+	若該職業沒有二轉版本，則回傳一轉職業。
 
-The script commands eaclass, roclass:
+	if ((eaclass()&EAJ_THIRDMASK) == EAJ_WARLOCK_T)
+		mes "看來你已經完成轉生了。";
+
+腳本指令 eaclass、roclass：
 -------------------------------------------------------------------------------
 
-	These script commands are what you can use in scripts to convert between
-	the RO classic job id, and eA's job system. The following script code
-	demonstrates how to use these script commands to guess what your next job
-	will be:
+	這兩個腳本指令可用來在 RO 傳統職業 ID 與 eA 職業系統之間轉換。
+	以下範例示範如何使用這些指令，推算角色下一個可能的職業：
 
 	set @eac, eaclass();
 	if (@eac&EAJL_2)
-	{	//2nd class
-		//If upper or baby, you can't rebirth
+	{ 	// 二轉職業
+		// 若已轉生或為養子職業，就無法再次轉生。
 		if (@eac&(EAJL_UPPER|EAJL_BABY)) {
-			mes "You can't go anywhere, can you?";
+			mes "你已經沒有其他轉職方向了。";
 			close;
 		}
-		//Note that if we remove the EAJL_BABY check up there, the following
-		//check will also fail, because there's no such thing as Rebirth-Baby
-		//classes.
+		// 請注意：若移除上方的 EAJL_BABY 檢查，下一個檢查也會失敗，
+		// 因為不存在「轉生養子」職業。
 		set @newclass, roclass(@eac|EAJL_UPPER);
 		if (@newclass == -1) {
-			//Don't you hate this of SG and SL?
-			mes "Haha, your class doesn't has a rebirth version yet!";
+			// 例如星帝與靈魂連結者目前就沒有轉生版本。
+			mes "哈哈，你的職業還沒有轉生版本！";
 			close;
 		}
-		mes "Still dreaming of the day you become a "+jobname(@newclass)+"?";
+		mes "還在期待成為 "+jobname(@newclass)+" 的那一天嗎？";
 		close;
 	}
 	set @class1, roclass(@eac|EAJL_2_1);
 	set @class2, roclass(@eac|EAJL_2_2);
 	if (@class1 == -1) {
-		mes "Looks like you are stuck forever on that class.";
+		mes "看來你將永遠停留在目前的職業了。";
 		close;
 	}
 	if (@class2 == -1) {
-		//Not quite true, currently the only 1st class that doesn't has two
-		//choices is Novice -> Supernovice (see s.novice section below)
-		mes "Looks like you have no choice but to be a "+jobname(@class1)+".";
+		// 這並不完全正確；目前唯一沒有兩種轉職選擇的一轉職業是
+		// 初學者 -> 超級初學者（請參閱下方超級初學者章節）。
+		mes "看來你只能轉職成為 "+jobname(@class1)+"。";
 		close;
 	}
-	mes "Have you decided yet if you want to be a "+jobname(@class1)+" or a "+jobname(@class2)+"?";
+	mes "你決定好要成為 "+jobname(@class1)+" 還是 "+jobname(@class2)+" 了嗎？";
 	close;
 
-
-Oddities of the System:
+系統特殊情況：
 -------------------------------------------------------------------------------
-About Bards and Dancers:
-	These two classes are considered the same in eA's job system, since they
-	both are the 2-2 job of archers. The only way to tell them apart is by
-	using the gender of the character we are referring to. The script command
-	roclass() will automatically use the gender of the attached player (or
-	'male' if there's no such player), but you can also explicitly pass the
-	gender to the script command when there's no player attached.
 
-About Novices and Super Novices:
-	These are treated a bit differently from you'd expect. Because.. for
-	instance, a novice is not supposed to be a 1st class, but it is considered
-	as one on this tree system:
+關於詩人與舞孃：
+	在 eA 職業系統中，這兩個職業會被視為相同，因為兩者都是弓箭手的二轉 2-2 職業。
+	若要區分兩者，只能依據角色性別判斷。
+	roclass() 會自動使用目前附加玩家的性別；若沒有附加玩家，則預設使用 male。
+	若目前沒有附加玩家，也可以將性別明確傳入此腳本指令。
+
+關於初學者與超級初學者：
+	這些職業的處理方式與一般預期不同。
+	例如，初學者理論上不應被視為一轉職業，但在此職業樹系統中卻會被當作一轉職業：
 
 	EAJ_NOVICE                    -> Novice
 	EAJ_NOVICE|EAJL_2_1           -> EAJ_SUPER_NOVICE
@@ -348,10 +216,9 @@ About Novices and Super Novices:
 	EAJ_NOVICE|EAJL_BABY          -> EAJ_BABY
 	EAJ_NOVICE|EAJL_BABY|EAJL_2_1 -> EAJ_SUPER_BABY
 
-	So as you can see, on this job system, the Super Novice is treated as the
-	2-1 job of a Novice, and the Novice job it's at the same level of the other
-	1st jobs. Even though that may seem like a hindrance, it makes it very easy
-	to add a check to discard Novice types from a quest:
+	因此，在此職業系統中，超級初學者會被視為初學者的二轉 2-1 職業，
+	而初學者則與其他一轉職業處於相同層級。
+	這種設計乍看之下似乎不太方便，但能輕易檢查並排除任務中的初學者職業：
 
 	if ((eaclass()&EAJ_BASEMASK) == EAJ_NOVICE)
-		//Novice class detected.
+		// 已偵測到初學者職業。
