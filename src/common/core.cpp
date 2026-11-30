@@ -339,8 +339,9 @@ int32 Core::start( int32 argc, char **argv ){
 	this->set_status( e_core_status::CORE_INITIALIZING );
 #ifdef _WIN32
 	// 使用 UTF-8 主控台字碼頁，確保繁體中文訊息正確顯示。
-	SetConsoleOutputCP(CP_UTF8);
-	SetConsoleCP(CP_UTF8);
+	constexpr unsigned int utf8_code_page = 65001; // Windows UTF-8 code page
+	SetConsoleOutputCP(utf8_code_page);
+	SetConsoleCP(utf8_code_page);
 #endif
 
 	{// initialize program arguments
