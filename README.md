@@ -1,30 +1,32 @@
-# HadePanda
+# HadePanda｜仙境傳說伺服器核心
 
-**HadePanda** is a Ragnarok Online emulator project based on the upstream [brHades](https://github.com/AoShinRO/brHades), with selected compatible improvements and feature integrations from [PandasWS/Pandas](https://github.com/PandasWS/Pandas).
+**HadePanda** 以 [brHades](https://github.com/AoShinRO/brHades) 為唯一核心基底，並選擇性整合 [PandasWS/Pandas](https://github.com/PandasWS/Pandas) develop 的相容功能。
 
-> This repository is the HadePanda-branded development fork. The upstream project identity and licensing notices are retained for attribution and compatibility.
+> 本儲存庫是 HadePanda 品牌的開發分支。為遵守授權及維持相容性，保留必要的上游來源、作者與版權資訊。
 
-## Project principles
+## 專案原則
 
-- Preserve the original brHades architecture, behavior, custom code, and existing data compatibility.
-- Integrate selected Pandas features through explicit architecture and dependency reviews; never replace the codebase wholesale with Pandas.
-- Keep packet formats, SQL schemas, configuration contracts, and externally consumed APIs compatible unless a separately documented migration is designed.
-- Use **HadePanda** for user-facing branding, server console titles, application display names, documentation, Visual Studio solution/project display names, executable names, and internal project-owned identifiers where safe.
-- Retain upstream identifiers only where required for source attribution, license notices, upstream URLs, compatibility symbols, protocol/database contracts, or third-party dependencies.
+- 保留 brHades 原有架構、行為、自訂程式碼及既有資料相容性。
+- 移植 Pandas 功能前，必須先完成架構、相依性及相容性分析；禁止以 Pandas 整套覆蓋 brHades。
+- 除非另有完整遷移方案，否則不得破壞封包格式、SQL 資料表結構、設定檔契約及外部 API。
+- 使用者可見名稱、文件、Visual Studio 方案／專案顯示名稱、執行檔及專案自有識別名稱統一使用 **HadePanda**。
+- 僅在上游來源註記、授權、相容 API、通訊協定、資料庫契約及第三方依賴等必要情況保留原識別名稱。
 
-## Development
+## 儲存庫
 
-- Core fork: https://github.com/forever5206526/brHades
-- Upstream source: https://github.com/AoShinRO/brHades
-- Pandas reference: https://github.com/PandasWS/Pandas/tree/develop
-- Official project progress: https://github.com/forever5206526/HadePanda
+- 核心開發 Fork：[forever5206526/brHades](https://github.com/forever5206526/brHades)
+- 上游來源：[AoShinRO/brHades](https://github.com/AoShinRO/brHades)
+- Pandas 功能參考：[PandasWS/Pandas develop](https://github.com/PandasWS/Pandas/tree/develop)
+- 正式專案進度：[forever5206526/HadePanda](https://github.com/forever5206526/HadePanda)
 
-The Visual Studio solution and build workflows are being migrated to the HadePanda name in a dedicated branch. Until that migration is complete, use the solution/build filenames that are actually present in the checked-out revision.
+## 建置與驗證
 
-## Build and compatibility
+正式建置環境以 Visual Studio 為準。支援版本及組態矩陣以專案正式建置規範為準；未實際執行並取得建置紀錄的項目，不得標示為通過。
 
-Build requirements and supported configurations must be taken from the checked-in Visual Studio projects and CI workflows. Do not assume a build has passed unless the corresponding build job or local build log is available.
+## 文件語言規範
 
-## License
+專案自行維護的說明文件、操作指引、設定說明及使用者介面文字，以**繁體中文（臺灣用語）**為唯一自然語言。程式碼、指令、設定鍵、資料庫欄位、封包欄位、API 符號、第三方授權原文及必要上游識別名稱維持原樣，不得翻譯或刪除而造成相容性問題。
 
-This project retains the upstream license and copyright notices. See [LICENSE](LICENSE) and the original [brHades project](https://github.com/AoShinRO/brHades).
+## 授權
+
+本專案保留上游授權及著作權聲明。請參閱儲存庫中的 `LICENSE` 與 [brHades 上游專案](https://github.com/AoShinRO/brHades)。
