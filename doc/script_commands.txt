@@ -2161,148 +2161,145 @@ switch 會依照程式碼順序逐行（實際上是逐個敘述）執行。
 
 ---------------------------------------
 
-*setarray <nome do array>[<primeiro valor>],<valor>{,<valor>...<valor>};
+*setarray <陣列名稱>[<起始索引>],<值>{,<值>...<值>};
 
-Este comando permitirá que você preencha rapidamente um array de uma só vez. Verifique o
-Scripts Kafra na distribuição para ver isso é muito usado.
+此指令可一次快速填入陣列中的多個值。
+標準版本中的 Kafra 腳本大量使用此指令。
 
-    setray .@array[0], 100, 200, 300, 400, 500, 600;
+	setarray .@array[0], 100, 200, 300, 400, 500, 600;
 
-O primeiro valor é o índice do primeiro elemento da matriz a ser alterado. Para
-exemplo:
+第一個參數是要開始修改的陣列元素索引。
+例如：
 
-    setarray .@array[0],200,200,200;
-    setarray .@array[1],300,150;
+	setarray .@array[0],200,200,200;
+	setarray .@array[1],300,150;
 
-produzirá:
+結果如下：
 
-.@matriz[0]=200
-.@matriz[1]=300
-.@matriz[2]=150
-
----------------------------------------
-
-*cleararray <nome do array>[<primeiro valor a ser alterado>],<valor>,<número de valores a serem definidos>;
-
-Este comando alterará muitos valores de matriz ao mesmo tempo para o mesmo valor.
-
-    setray .@array[0], 100, 200, 300, 400, 500, 600;
-    // Isso fará com que todos os 6 valores sejam 0
-    limparmatriz .@matriz[0],0,6;
-    // Isso fará com que o elemento 0 do array mude para 245
-    limparmatriz .@matriz[0],245,1;
-    // Isso fará com que os elementos 1 e 2 mudem para 345
-    limparmatriz .@matriz[1],345,2;
-
-Veja 'setarray'.
+.@array[0]=200
+.@array[1]=300
+.@array[2]=150
 
 ---------------------------------------
 
-*copyarray <matriz de destino>[<primeiro valor>],<matriz de origem>[<primeiro valor>],<quantidade de dados a serem copiados>;
+*cleararray <陣列名稱>[<起始索引>],<設定值>,<設定數量>;
 
-Este comando permite que você embaralhe rapidamente uma grande quantidade de dados entre matrizes, o que está em
-alguns casos inestimáveis.
+此指令可一次將陣列中的多個元素改為相同數值。
 
-    setray .@array[0], 100, 200, 300, 400, 500, 600;
-    // Então fizemos .@array[]
-    copiarmatriz .@matriz2[0],@matriz[2],2;
+	setarray .@array[0], 100, 200, 300, 400, 500, 600;
+	// 將全部 6 個元素設為 0。
+	cleararray .@array[0],0,6;
+	// 將陣列索引 0 的元素設為 245。
+	cleararray .@array[0],245,1;
+	// 將陣列索引 1 與 2 的元素設為 345。
+	cleararray .@array[1],345,2;
 
-    // Agora, .@array2[0] será igual a .@array[2] (300) e
-    // .@array2[1] será igual a .@array[3].
-
-Então, usando os exemplos acima:
-.@matriz[0] = 100
-.@matriz[1] = 200
-.@matriz[2] = 300
-.@matriz[3] = 400
-.@matriz[4] = 500
-.@matriz[5] = 600
-
-Nova Matriz:
-.@matriz2[0] = 300
-.@matriz2[1] = 400
-.@matriz2[2] = 0
-.@matriz2[3] = 0
-
-Observe que .@array[4] e .@array[5] não serão copiados para o segundo array e retornarão um
-0.
+請參閱 'setarray'。
 
 ---------------------------------------
 
-*deletearray <nome do array>[<primeiro valor>]{,<quanto excluir>};
+*copyarray <目標陣列>[<起始索引>],<來源陣列>[<起始索引>],<複製數量>;
 
-Este comando excluirá totalmente um número especificado de elementos de uma matriz
-matriz, deslocando todos os elementos além disso para o início.
+此指令可快速在陣列之間複製大量資料，
+在某些情況下非常實用。
 
-    // Isso excluirá o elemento 0 da matriz e moverá todos os outros elementos da matriz
-    // uma posição acima.
-    excluirmatriz .@matriz[0],1
+	setarray .@array[0], 100, 200, 300, 400, 500, 600;
+	// 建立 .@array[] 後，將索引 2 開始的兩個元素複製到另一個陣列。
+	copyarray .@array2[0],.@array[2],2;
 
-// Isso excluiria os elementos da matriz numerados 1, 2 e 3, deixando o elemento 0 em seu
-// coloque e mova os outros elementos para cima, para que não haja espaços.
+	// 現在 .@array2[0] 會等於 .@array[2]（300），
+	// .@array2[1] 會等於 .@array[3]（400）。
 
-    excluirmatriz .@matriz[1],3
+依照上述範例，原始陣列為：
+.@array[0] = 100
+.@array[1] = 200
+.@array[2] = 300
+.@array[3] = 400
+.@array[4] = 500
+.@array[5] = 600
+
+新陣列：
+.@array2[0] = 300
+.@array2[1] = 400
+.@array2[2] = 0
+.@array2[3] = 0
+
+請注意，.@array[4] 與 .@array[5] 不會被複製到第二個陣列，
+因此第二個陣列對應位置會回傳 0。
 
 ---------------------------------------
 
-*inarray <nome do array>,<valor>;
+*deletearray <陣列名稱>[<起始索引>]{,<刪除數量>};
 
-Este comando retorna o índice do primeiro valor correspondente encontrado na matriz.
-Retornará -1 se o valor não for encontrado.
+此指令會從陣列中刪除指定數量的元素，
+並將後續所有元素向前移動，以填補刪除後的空位。
 
-	setray .@array[0], 100, 200, 300, 400, 500, 600, 100;
-	
+	// 刪除陣列索引 0 的元素，並將其他元素向前移動一格。
+	deletearray .@array[0],1;
+
+// 刪除陣列索引 1、2、3 的元素，保留索引 0，
+// 並將後續元素向前移動，不留下空位。
+
+	deletearray .@array[1],3;
+
+---------------------------------------
+
+*inarray <陣列名稱>,<值>;
+
+此指令會回傳陣列中第一個符合指定值的索引。
+若找不到該值，則回傳 -1。
+
+	setarray .@array[0], 100, 200, 300, 400, 500, 600, 100;
+
 	inarray(.@array[0], 200);
-	//retorna 1 porque 200 está no índice 1
-	//outra maneira de dizer isso é .@array[1] == 200
-	
+	// 回傳 1，因為 200 位於索引 1。
+	// 也就是 .@array[1] == 200。
+
 	.@index = inarray(.@array[0], 600);
-	//.@index agora é 5 porque .@array[5] == 600
-	
+	// .@index 現在是 5，因為 .@array[5] == 600。
+
 	inarray(.@array[0], 100);
-	//enquanto o índice 6 também é 100, o comando retornará a primeira instância que encontrar
-	//retorna 0 porque .@array[0] == 100
+	// 索引 6 也有 100，但指令只會回傳第一個找到的位置。
+	// 因為 .@array[0] == 100，所以回傳 0。
 
 	inarray(.@array[0], 800);
-	//retorna -1 porque 800 não é um elemento do array .@array
+	// 回傳 -1，因為 .@array 中沒有 800。
 
-Para mais detalhes, veja o exemplo em 'doc/sample/inarray.txt'.
+詳細資訊請參閱 'doc/sample/inarray.txt' 範例。
 
 ---------------------------------------
 
-*countinarray <nome do array>{[<índice inicial>]},<nome do array>{[<índice inicial>]};
+*countinarray <陣列名稱>{[<起始索引>]},<陣列名稱>{[<起始索引>]};
 
-Este comando verificará se há correspondências entre os valores da matriz e retornará o número de correspondências.
-Embora seja opcional, se [<índice inicial>] for fornecido, a pesquisa começará a partir do valor de índice fornecido.
+此指令會比較兩個陣列中的元素，並回傳相符值的數量。
+<起始索引> 為選用參數；若有指定，搜尋便會從該索引開始。
 
-	setray .@array[0], 100, 200, 300, 400, 500, 600;
-	
-	.@variável = 100;
-	se(contarmatriz(.@matriz[0], .@variável))
-		mes "O número 100 foi encontrado no array .@array";
-	
-	countinarray(.@array[0], .@variável);
-	//retorna 1 porque o número 100 é um elemento do array .@array
-	
+	setarray .@array[0], 100, 200, 300, 400, 500, 600;
+
+	.@variable = 100;
+	if (countinarray(.@array[0], .@variable))
+		mes "在 .@array 陣列中找到數字 100。";
+
+	countinarray(.@array[0], .@variable);
+	// 回傳 1，因為 .@array 陣列中有數字 100。
+
 	setarray .@array2[0],100,500;
 	countinarray(.@array[0], .@array2[0]);
-	//retorna 2 porque os números 100 e 500 são elementos do array .@array
-	
-	set matriz .@array3[0],100,700;
+	// 回傳 2，因為 .@array 陣列中同時包含 100 與 500。
+
+	setarray .@array3[0],100,700;
 	countinarray(.@array[0], .@array3[0]);
-	//retorna 1 porque o número 100 é um elemento do array .@array
-	//mas o número 700 não é um elemento do array .@array
+	// 回傳 1，因為 .@array 陣列中有 100，但沒有 700。
 
-	//você também pode alterar a posição entre as matrizes no comando
-	se(contarray(.@array[0], .@array3[0]) == contarray(.@array3[0], .@array[0]))
-		//Isto é verdade
+	// 也可以交換兩個陣列在指令中的位置。
+	if (countinarray(.@array[0], .@array3[0]) == countinarray(.@array3[0], .@array[0]))
+		// 此條件成立。
 
-Para mais detalhes, veja o exemplo em 'doc/sample/inarray.txt'.
+詳細資訊請參閱 'doc/sample/inarray.txt' 範例。
 
 ---------------------------------------
 
-======================================
-|2.- Comandos de recuperação de informações.|
+| 2. 資訊查詢指令 |
 ======================================
 ---------------------------------------
 
