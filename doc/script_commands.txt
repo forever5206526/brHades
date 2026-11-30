@@ -578,19 +578,19 @@ MaxAp：最大活動點數。
 	Option_Wugrider, Option_Madogear, Option_Dragon2, Option_Dragon3, Option_Dragon4,
 	Option_Dragon5, Option_Hanbok, Option_Oktoberfest, Option_Dragon, Option_Costume
 
-Atribuindo variáveis
---------- ---------
+變數指派
+--------
 
-Variáveis ​​podem ser acessadas e modificadas como em outras linguagens de programação.
+變數可以像其他程式語言一樣讀取及修改。
 
 	.@x = 100;
 	.@x = .@y = 100;
 
-O suporte para modificar valores de variáveis ​​usando 'set' ainda é suportado (e necessário
-existir para que esse novo método funcione), então os scripts anteriores continuarão funcionando.
+仍然支援使用 'set' 指令修改變數值（新式指派方式也依賴此支援），
+因此舊有腳本仍可正常運作。
 
-Ao atribuir valores, todos os métodos de operador são suportados, os quais existem abaixo
-Seção 'Operadores'. Por exemplo:
+指派數值時，支援下方「運算子」章節所列的所有運算子。
+例如：
 
 	.@x += 100;
 	.@x -= 100;
@@ -600,61 +600,54 @@ Seção 'Operadores'. Por exemplo:
 	.@x >>= 2;
 	.@x <<= 2;
 
-Todos funcionarão. Para mais informações sobre os operadores disponíveis, consulte a seção Operadores
-descrito abaixo. Todos os operadores listados ali podem ser colocados na frente do sinal '='
-ao modificar variáveis ​​para executar a ação conforme necessário.
+以上寫法都可以使用。
+可用運算子的詳細資訊請參閱下方「運算子」章節。
+其中列出的運算子都可以放在 '=' 前方，
+在修改變數時執行對應運算。
 
-Observação:
+注意：
 
-!! Atualmente, o mecanismo de script não suporta cópia direta de variáveis ​​de array.
-!! Para copiar arrays entre variáveis ​​o uso da função 'copyarray' ainda é
-!! obrigatório.
+!! 目前腳本引擎不支援直接複製陣列變數。
+!! 若要在變數之間複製陣列，仍必須使用 'copyarray' 函式。
 
-Cordas
--------
+字串
+----
 
-Para incluir o símbolo '"' em uma string você deve usar o prefixo '\"'
+若要在字串中包含 '"' 符號，必須使用 '\\"' 作為跳脫前綴。
 
+陣列
+----
 
-Matrizes
-------
+在 brHades 中，陣列本質上是一組使用相同名稱的變數。
+可以透過「陣列索引」區分陣列中的個別變數，也就是該陣列中的元素編號：
 
-Arrays (pelo menos no brHades) são essencialmente um conjunto de variáveis ​​que vão sob o
-mesmo nome. Você pode diferenciar as variáveis ​​específicas de uma matriz com um
-'índice de array', um número de uma variável naquele array:
+<變數名稱>[<陣列索引>]
 
-<nome da variável>[<índice da matriz>]
+所有類型的變數都可以作為陣列使用。
 
-Todos os tipos de variáveis ​​podem ser usados ​​como matrizes.
-
-Variáveis ​​armazenadas dessa forma, dentro de um array, também são chamadas de 'elementos do array'.
-Os arrays são especialmente úteis para armazenar um conjunto de dados semelhantes (como vários
-IDs de itens, por exemplo) e, em seguida, fazer um loop por ele. Você pode endereçar qualquer array
-variável como se fosse uma variável normal:
+以這種方式儲存在陣列中的變數，也稱為「陣列元素」。
+陣列特別適合儲存一組相似資料（例如多個物品 ID），之後再逐一處理。
+任何陣列變數都可以像一般變數一樣指定：
 
 	set .@arrayofnumbers[0],1;
 
-Você também pode fazer coisas como usar uma variável (ou uma expressão, ou mesmo uma
-valor de outra matriz) para obter um valor de matriz:
+也可以使用變數、運算式，甚至另一個陣列中的值，作為陣列索引：
 
 	set .@x,100;
 	set .@arrayofnumbers[.@x],10;
 
-Isso fará com que .@arrayofnumbers[100] seja igual a 10.
+上述範例會讓 .@arrayofnumbers[100] 的值變成 10。
 
-A numeração do índice sempre começa com 0 e as matrizes podem conter mais de 2 bilhões
-variáveis. Como tal, os valores permitidos (garantidos) para índices estão no
-intervalo 0 ~ 2147483647.
+陣列索引一律從 0 開始，陣列可包含超過 20 億個變數。
+因此，保證有效的索引範圍為 0 至 2147483647。
 
-E índices de array provavelmente não podem ser negativos. Ninguém testou o que acontece quando
-você tenta obter uma variável numerada negativamente de uma matriz, mas não está indo
-para ser bonita.
+陣列索引可能不能使用負數。
+目前沒有人測試以負數索引讀取陣列變數會發生什麼情況，但結果可能不正常。
 
-Os arrays podem armazenar strings naturalmente:
+陣列也可以自然地儲存字串：
 
-.@menulines$[0] é o 0º elemento do array .@menulines$ de strings. Observe
-o '$', normalmente denotando uma variável de string, antes dos colchetes que
-denota um índice de matriz.
+.@menulines$[0] 是字串陣列 .@menulines$ 的第 0 個元素。
+請注意，'$' 代表字串變數，必須放在表示陣列索引的方括號之前。
 
 Referências Variáveis
 -------------------
