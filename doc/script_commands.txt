@@ -10476,7 +10476,7 @@ ROA_PARAM - 目前選項的參數欄位。
 
 有效裝備欄位清單請參閱 'getequipid'。
 
-index 參數的範圍為 0 至 MAX_ITEM_RDM_OPT-1（預設為 0～4）。
+<選項索引> 的範圍為 0 至 MAX_ITEM_RDM_OPT-1（預設為 0～4）。
 
 有效屬性類型請參閱 `getrandomoptinfo` 指令說明。
 
@@ -10484,15 +10484,15 @@ index 參數的範圍為 0 至 MAX_ITEM_RDM_OPT-1（預設為 0～4）。
 
 *setrandomoption(<裝備欄位>,<選項索引>,<選項 ID>,<數值>,<參數>{,<角色 ID>});
 
-將已裝備物品 <equipment slot> 的第 <index+1> 個隨機選項設定為指定的 <id>、<value> 及 <param>。
+將已裝備物品 <裝備欄位> 的第 <選項索引+1> 個隨機選項設定為指定的 <選項 ID>、<數值> 及 <參數>。
 
 有效裝備欄位清單請參閱 'getequipid'。
 
 index 參數的範圍為 0 至 MAX_ITEM_RDM_OPT-1（預設為 0～4）。
 
-ID - 隨機選項 ID。常數請參閱 db/item_randomopt_db.yml。
-Value - 隨機選項數值。
-Param - 隨機選項參數。
+選項 ID - 隨機選項 ID。常數請參閱 db/item_randomopt_db.yml。
+數值 - 隨機選項數值。
+參數 - 隨機選項參數。
 
 ---------------------------------------
 
@@ -10522,14 +10522,14 @@ Param - 隨機選項參數。
 
 ---------------------------------------
 
-*clan_leave({<id do caractere>});
+*clan_leave({<角色 ID>});
 
 讓目前附加的玩家離開其氏族。成功時回傳 true，失敗時回傳 false。
 若有指定 <char id>，則會使用該角色，而非目前附加的玩家。
 
 ---------------------------------------
 
-*itemlink(<item_id>{,<refinar>{,<cartão0>{,<cartão1>{,<cartão2>{,<cartão3>,{<enchantgrade>{,<RandomIDArray>,<RandomValueArray>,<RandomParamArray>}}}}}}});
+*itemlink(<物品 ID>{,<精煉等級>{,<卡片欄位 0>{,<卡片欄位 1>{,<卡片欄位 2>{,<卡片欄位 3>,{<附魔階級>{,<隨機選項 ID 陣列>,<隨機選項數值陣列>,<隨機選項參數陣列>}}}}}}});
 
 產生物品連結字串，可用於 npctalk、message、dispbottom 及廣播指令。
 產生的物品名稱可點擊，其效果類似玩家在道具欄／手推車／裝備視窗中按住 SHIFT 並點擊物品。
@@ -10553,12 +10553,12 @@ RandomIDArray、RandomValueArray 與 RandomParamArray 才能使用。
 
 ---------------------------------------
 
-*mesitemlink(<item_id>{,<usar_colchetes>{,<nome_de_exibição>});
+*mesitemlink(<物品 ID>{,<使用方括號>{,<顯示名稱>});
 
 產生物品連結字串，可搭配 NPC 的 mes 指令使用。
 NPC 訊息會顯示可點擊的物品名稱；玩家點擊後，客戶端就會開啟該物品的說明。
-<use_brackets> 預設為 true，會在連結名稱外加上方括號；設為 false 即可停用。
-預設會使用物品資料庫中的名稱建立連結，但某些情況下可能需要以其他內容取代 <display_name>。
+<使用方括號> 預設為 true，會在連結名稱外加上方括號；設為 false 即可停用。
+預設會使用物品資料庫中的名稱建立連結，但某些情況下可能需要以其他內容取代 <顯示名稱>。
 
 範例：
 
@@ -10572,15 +10572,15 @@ NPC 訊息會顯示可點擊的物品名稱；玩家點擊後，客戶端就會�
 ========================
 ---------------------------------------
 
-*channel_create "<chname>","<alias>"{,"<senha>"{<opção>{,<atraso>{,<cor>{,<char_id>}}}}};
+*channel_create "<頻道名稱>","<別名>"{,"<密碼>"{,<選項>{,<延遲>{,<顏色>{,<角色 ID>}}}}};
 
-以 <chname> 作為頻道名稱建立公開頻道。
-若要保護頻道，請提供 <password>；若要建立無密碼頻道，請使用 "null"。
+以 <頻道名稱> 作為頻道名稱建立公開頻道。
+若要保護頻道，請提供 <密碼>；若要建立無密碼頻道，請使用 "null"。
 頻道名稱必須以 '#' 開頭，且不能與地圖名稱或盟友頻道名稱相同。
 
-<alias> 用來替換頻道訊息中顯示的頻道名稱。
+<別名> 用來替換頻道訊息中顯示的頻道名稱。
 
-<option> 可使用以下數值：
+<選項> 可使用以下數值：
 	CHAN_OPT_BASE - 預設選項，包含 CHAN_OPT_ANNOUNCE_SELF|CHAN_OPT_MSG_DELAY|CHAN_OPT_CAN_CHAT|CHAN_OPT_CAN_LEAVE。
 	CHAN_OPT_ANNOUNCE_SELF - 玩家加入／離開頻道時顯示自己的相關資訊。
 	CHAN_OPT_ANNOUNCE_JOIN - 玩家加入頻道時顯示訊息。
@@ -10591,11 +10591,11 @@ NPC 訊息會顯示可點擊的物品名稱；玩家點擊後，客戶端就會�
 	CHAN_OPT_CAN_LEAVE - 允許玩家離開頻道。
 	CHAN_OPT_AUTOJOIN - 玩家登入時自動加入頻道。
 
-<delay> 是單一玩家在同一頻道再次發言前必須等待的最短時間，單位為毫秒。
+<延遲> 是單一玩家在同一頻道再次發言前必須等待的最短時間，單位為毫秒。
 
-使用十六進位 <color> 設定頻道顏色；若未指定，則使用頻道預設顏色。
+使用十六進位 <顏色> 設定頻道顏色；若未指定，則使用頻道預設顏色。
 
-若有指定 <char_id>，此頻道就會成為私人頻道，並由該玩家擁有。
+若有指定 <角色 ID>，此頻道就會成為私人頻道，並由該玩家擁有。
 
 成功時回傳 1。
 
@@ -10610,7 +10610,7 @@ NPC 訊息會顯示可點擊的物品名稱；玩家點擊後，客戶端就會�
 
 ---------------------------------------
 
-*channel_join "<nome_do_canal>"{, <id_do_caractere>};
+*channel_join "<頻道名稱>"{,<角色 ID>};
 
 加入現有頻道。
 成功時回傳 0；失敗時回傳以下數值：
@@ -10621,10 +10621,10 @@ NPC 訊息會顯示可點擊的物品名稱；玩家點擊後，客戶端就會�
 
 ---------------------------------------
 
-*channel_setopt "<chname>",<opção>,<valor>;
+*channel_setopt "<頻道名稱>",<選項>,<數值>;
 
-設定頻道選項。<value> 設為 1 代表啟用，設為 0 代表停用。
-<option> 可用值與 'channel_create' 相同。
+設定頻道選項。<數值> 設為 1 代表啟用，設為 0 代表停用。
+<選項> 可用值與 'channel_create' 相同。
 
 若要設定 CHAN_OPT_MSG_DELAY，請在 <value> 中提供毫秒延遲；若要移除延遲，請設為 0。
 
@@ -10637,7 +10637,7 @@ NPC 訊息會顯示可點擊的物品名稱；玩家點擊後，客戶端就會�
 
 ---------------------------------------
 
-*channel_getopt "<chname>",<opção>;
+*channel_getopt "<頻道名稱>",<選項>;
 
 取得指定頻道的選項值。<option> 可用值與 'channel_create' 相同。
 除了 CHAN_OPT_MSG_DELAY 會回傳整數外，其他選項都回傳 true 或 false。
@@ -10649,10 +10649,10 @@ NPC 訊息會顯示可點擊的物品名稱；玩家點擊後，客戶端就會�
 
 ---------------------------------------
 
-*channel_setcolor "<nome do canal>",<cor>;
+*channel_setcolor "<頻道名稱>",<顏色>;
 
 變更頻道顏色。
-<color> 使用 RGB 十六進位數值。
+<顏色> 使用 RGB 十六進位數值。
 
 成功時回傳 1。
 
