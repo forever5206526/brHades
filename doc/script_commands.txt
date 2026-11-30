@@ -4903,8 +4903,8 @@ Bound_Char：綁定至角色的物品
 基於效能考量，結果陣列最多只會包含 10 個物品。
 
 	mes "你要搜尋哪一件物品？";
-	input .@nome$;
-	.@qty = searchitem(.@matches[0],.@nome$);
+	input .@item_name$;
+	.@qty = searchitem(.@matches[0],.@item_name$);
 	mes "找到 " + .@qty + " 件物品：";
 	for (.@i = 0; .@i < .@qty; .@i++)
 		// 顯示名稱（例如：「Apple[0]」）
@@ -5282,7 +5282,7 @@ IT_WEAPON、IT_ARMOR、IT_PETARMOR 及 IT_SHADOWGEAR 類型的物品預設會以
 *failedremovecards <裝備欄位>,<類型>;
 
 此指令會移除呼叫者角色指定裝備欄位物品中的所有卡片。
-'tipo' 用來決定物品及卡片的處理方式：
+<類型> 用來決定物品及卡片的處理方式：
 
 0 - 同時摧毀物品與卡片。
 1 - 保留物品，但摧毀卡片。
@@ -5364,7 +5364,7 @@ IT_WEAPON、IT_ARMOR、IT_PETARMOR 及 IT_SHADOWGEAR 類型的物品預設會以
 ---------------------------------------
 
 *equip <物品 ID>{,<角色 ID>};
-*autoequip <物品 ID>,<option>;
+*autoequip <物品 ID>,<選項>;
 
 這些指令用於替目前附加的角色裝備物品。
 'equip' 會在玩家物品欄持有指定物品時裝備該物品；
@@ -5396,13 +5396,13 @@ IT_WEAPON、IT_ARMOR、IT_PETARMOR 及 IT_SHADOWGEAR 類型的物品預設會以
 
 ---------------------------------------
 
-*searchstores <usos>,<efeito>{,"<地圖名稱>"};
+*searchstores <使用次數>,<效果>{,"<地圖名稱>"};
 
 開啟商店搜尋視窗，可搜尋販售商店及購買商店。
 
-<uses> 參數表示視窗關閉前可以執行的搜尋次數。
+<使用次數> 參數表示視窗關閉前可以執行的搜尋次數。
 
-<effect> 參數會決定使用者連按兩下搜尋結果物品時的動作，可使用下列其中一種值：
+<效果> 參數會決定使用者連按兩下搜尋結果物品時的動作，可使用下列其中一種值：
 
 	SEARCHSTORE_EFFECT_NORMAL：在小地圖上顯示商店位置；若商店與呼叫者位於同一張地圖，
 								也會以黃色標示商店招牌。
@@ -5417,10 +5417,10 @@ IT_WEAPON、IT_ARMOR、IT_PETARMOR 及 IT_SHADOWGEAR 類型的物品預設會以
 
 範例：
 	// 販售搜尋卷軸（10 次使用，效果：在小地圖標示商店，搜尋目前地圖）
-	lojas de pesquisa 10, SEARCHSTORE_EFFECT_NORMAL;
+	searchstores 10, SEARCHSTORE_EFFECT_NORMAL;
 	
 	// 搜尋商店（1 次使用，效果：直接開啟商店，搜尋伺服器中的所有地圖）
-	searchstores 1, SEARCHSTORE_EFFECT_REMOTE, "todos";
+	searchstores 1, SEARCHSTORE_EFFECT_REMOTE, "all";
 
 ---------------------------------------
 
@@ -5657,7 +5657,7 @@ GUILD_PERM_ALL - 上述所有權限的組合。
 1 - 基礎等級 1、職業等級 1、技能點數 0、基礎經驗值 0、職業經驗值 0，
     清除可由 'setoption' 設定的狀態效果，並將所有能力值設為 1。
     若新職業為 'Novice High'，則給予 100 點能力值點數、急救及裝死技能。
-     Habilidades de fingir de morto.
+     裝死技能。
 2 - 基礎等級 1、職業等級 1、技能點數 0、基礎經驗值 0、職業經驗值 0。
     不變更技能及能力值。
 3 - 基礎等級 1、基礎經驗值 0；其他資料不變。
@@ -5740,7 +5740,7 @@ SCSTART_NOICON：不向客戶端傳送狀態圖示。
 
 若有提供 <GID>，狀態效果會套用至指定單位，而非目前附加至腳本的角色。
 只有在已指定機率及旗標後，才能提供此參數。
-uma taxa e uma bandeira.
+已指定機率及旗標。
 
 'sc_start2' 與 'sc_start4' 可額外傳入狀態所需的參數，
 僅適用於需要額外參數的狀態。額外數值的意義會依狀態類型而異。
@@ -5816,8 +5816,7 @@ uma taxa e uma bandeira.
 數值參數用於技能效果中需要顯示數字的情況，例如治療量或傷害值。
 請注意，此指令不會實際施放技能；它適用於 NPC 模擬技能施放的腳本，
 例如套用增益狀態後，再顯示相應的技能效果。
-uso de habilidades pelo NPC, como buffs, definindo status apropriado e
-exibindo o efeito da habilidade.
+例如 NPC 先套用相應的增益狀態，再顯示技能效果。
 
 	mes "祝福你！";
 	// 恢復 2000 HP。
@@ -5858,7 +5857,7 @@ exibindo o efeito da habilidade.
 
 	// 讓 NPC「John Doe#1」顯示由 Jane Doe 指定的 EF_HIT1 效果。
 	// 想知道 John 做了什麼……
-	// Jane Doe. Eu me pergunto o que John fez...
+	// Jane Doe。真想知道 John 到底做了什麼……
 	mes "[Jane Doe]";
 	mes "真是令人意外！";
 	specialeffect EF_HIT1,AREA,"John Doe#1";
@@ -5869,7 +5868,7 @@ exibindo o efeito da habilidade.
 *specialeffect2 <效果 ID>{,<傳送目標>{,"<玩家名稱>"}};
 
 此指令與 'specialeffect' 相同，但效果會以目前附加角色的精靈圖為中心。
-centrado no sprite do personagem invocador.
+效果會以目前附加角色的精靈圖為中心。
 
 參數 <玩家名稱> 可指定要在哪位玩家身上顯示 <效果 ID>，而非目前附加的角色。
 指定玩家時也必須提供 <傳送目標>；使用 AREA 可維持預設行為。
@@ -5881,7 +5880,7 @@ centrado no sprite do personagem invocador.
 
 適用於 2018-10-02 及更新版本。
 此指令的參數與 'specialeffect' 相同，但用途是移除指定 NPC 身上的效果。
-de invocar NPC.
+目前附加的 NPC。
 
 ---------------------------------------
 
@@ -5889,7 +5888,7 @@ de invocar NPC.
 
 適用於 2018-10-02 及更新版本。
 此指令的參數與 'specialeffect2' 相同，但用途是移除目前附加角色身上的效果。
-de invocar o personagem.
+目前附加的角色。
 
 ---------------------------------------
 
@@ -5950,10 +5949,10 @@ bCrt - CRT（創造）
 
 這些指令應用於物品腳本。雖然也可能在其他腳本中執行，
 但 bonus 效果不一定能長時間保存；效果只會套用至目前附加的角色。
-esperado, refere-se apenas a um caractere invocador.
+如預期般，效果只會套用至目前附加的角色。
 
 完整 bonus 清單及各類型適用的指令，請參閱 'doc/item_bonus.txt'。
-tipo em 'doc/item_bonus.txt'.
+各類型的完整清單請參閱 'doc/item_bonus.txt'。
 
 ---------------------------------------
 
@@ -5965,7 +5964,7 @@ tipo em 'doc/item_bonus.txt'.
 這些指令只能用於物品腳本。寵物用途請參閱 'petautobonus'。
 
 這些指令會將腳本附加至玩家，並在攻擊時執行；autobonus2 則會在玩家受到攻擊時執行。
-executado no ataque (ou quando atacado no caso de autobonus2).
+並在攻擊時執行；autobonus2 則會在玩家受到攻擊時執行。
 
 機率代表腳本的觸發機率（1000 = 100%）。
 
@@ -5995,7 +5994,7 @@ executado no ataque (ou quando atacado no caso de autobonus2).
 後者也會在狀態計算時執行，因此在有效期間內，狀態重新計算時會重新套用 bonus。
 因此，「bonus 腳本」理論上只應使用 'bonus' 指令；
 「其他腳本」通常用於顯示視覺效果。
-comando "bonus" somente. E normalmente usamos 'other script' para mostrar efeitos visuais.
+因此「bonus 腳本」理論上只應使用 'bonus' 指令；「其他腳本」通常用於顯示視覺效果。
 
 腳本觸發時，目前附加的角色就是持有 bonus 的玩家。
 目前無法在此腳本中得知另一名角色的資料（例如 autobonus2 的攻擊者，
@@ -6056,7 +6055,7 @@ efetua logout.
 *bonus_script_clear {<旗標>,{<char_id>}};
 
 移除玩家身上附加的 bonus_script。若未提供 'char_id'，則移除呼叫者角色身上的腳本。
-do invocador.
+目前附加的角色。
 
 若 'flag' 設為 1，代表清除所有腳本，包括永久腳本；預設只會移除非永久腳本。
 預設只會移除非永久腳本。
@@ -6091,17 +6090,17 @@ do invocador.
 *addtoskill "<技能名稱>",<等級>{,<旗標>};
 
 這些指令會將指定技能授予呼叫者角色，也可用於物品腳本。
-usado para scripts de itens.
+供物品腳本使用。
 
 技能等級由 <等級> 指定。技能 ID 是該技能在 'db/(pre-)re/skill_db.yml' 中的編號。
 目前尚不確定是否能以怪物技能 ID 授予角色技能；可參考
 'db/(pre-)re/mob_skill_db.txt' 中的編號自行測試。
-em 'db/(pre-)re/mob_skill_db.txt'.
+'db/(pre-)re/mob_skill_db.txt'。
 
 旗標為 0 時，技能會永久授予並寫入角色資料；為 1 時，技能為暫時授予，
 之後可能失效（例如物品卡片腳本）。
 'skill' 的旗標預設為 1；'addtoskill' 的旗標預設為 2。
-'skill' e para 2 em 'addtoskill'.
+'skill' 的預設值為 1，'addtoskill' 的預設值為 2。
 
 旗標 2 代表將技能等級參數視為可疊加的額外技能等級。
 若角色原本沒有該技能，則會以 0 加上指定等級作為技能等級。
@@ -6260,7 +6259,7 @@ ADOPT_MARRIED - 不能收養已婚角色（客戶端訊息）。
 若指定的 GID 為 0，則此指令會對目前附加的單位執行。
 
 範例：
-	// Impede que o personagem atual conjure habilidades.
+	// 禁止目前角色施放技能。
 	pcblockskill getcharid(3),1;
 
 	// 允許目前角色再次使用技能。
