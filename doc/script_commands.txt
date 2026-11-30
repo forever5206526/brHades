@@ -10518,7 +10518,7 @@ index 參數的範圍為 0 至 MAX_ITEM_RDM_OPT-1（預設為 0～4）。
 *clan_join(<氏族 ID>{,<角色 ID>});
 
 將目前附加的玩家加入指定 <clan id> 的氏族。成功時回傳 true，失敗時回傳 false。
-若有指定 <char id>，則會使用該角色，而非目前附加的玩家。
+若有指定 <角色 ID>，則會使用該角色，而非目前附加的玩家。
 
 ---------------------------------------
 
@@ -10639,7 +10639,7 @@ NPC 訊息會顯示可點擊的物品名稱；玩家點擊後，客戶端就會�
 
 *channel_getopt "<頻道名稱>",<選項>;
 
-取得指定頻道的選項值。<option> 可用值與 'channel_create' 相同。
+取得指定頻道的選項值。<選項> 可用值與 'channel_create' 相同。
 除了 CHAN_OPT_MSG_DELAY 會回傳整數外，其他選項都回傳 true 或 false。
 
 	// 取得頻道延遲的範例。
@@ -10658,7 +10658,7 @@ NPC 訊息會顯示可點擊的物品名稱；玩家點擊後，客戶端就會�
 
 ---------------------------------------
 
-*channel_setpass "<chname>","<senha>";
+*channel_setpass "<頻道名稱>","<密碼>";
 
 設定、移除或變更頻道密碼。
 使用 "null" 可移除密碼。
@@ -10668,10 +10668,10 @@ NPC 訊息會顯示可點擊的物品名稱；玩家點擊後，客戶端就會�
 
 ---------------------------------------
 
-*channel_setgroup "<nome_do_canal>",<id_do_grupo>{,...,<id_do_grupo>};
-*channel_setgroup2 "<chname>",<matriz_de_grupos>;
+*channel_setgroup "<頻道名稱>",<群組 ID>{,...,<群組 ID>};
+*channel_setgroup2 "<頻道名稱>",<群組 ID 陣列>;
 
-設定頻道的群組限制。只有符合 <group_id> 的玩家才能加入該頻道。
+設定頻道的群組限制。只有符合 <群組 ID> 的玩家才能加入該頻道。
 
 若第一個群組 ID 設為 0，就會從頻道設定中移除群組限制。
 
@@ -10693,7 +10693,7 @@ NPC 訊息會顯示可點擊的物品名稱；玩家點擊後，客戶端就會�
 
 ---------------------------------------
 
-*channel_chat "<chname>","<mensagem>"{,<cor>};
+*channel_chat "<頻道名稱>","<訊息>"{,<顏色>};
 
 傳送訊息至指定頻道。
 成功時回傳 1。
@@ -10706,7 +10706,7 @@ NPC 訊息會顯示可點擊的物品名稱；玩家點擊後，客戶端就會�
 
 ---------------------------------------
 
-*channel_ban "<nome_do_canal>",<id_do_caractere>;
+*channel_ban "<頻道名稱>",<角色 ID>;
 
 將玩家封鎖於公開或私人頻道之外。
 頻道擁有者或具有 PC_PERM_CHANNEL_ADMIN 權限的群組成員無法被封鎖。
@@ -10714,15 +10714,15 @@ NPC 訊息會顯示可點擊的物品名稱；玩家點擊後，客戶端就會�
 
 ---------------------------------------
 
-*channel_unban "<chname>",<char_id>;
+*channel_unban "<頻道名稱>",<角色 ID>;
 
 解除玩家在公開或私人頻道中的封鎖。
 成功時回傳 1。
 
 ---------------------------------------
 
-*channel_kick "<nome_do_canal>",<id_do_caractere>;
-*channel_kick "<nome_do_canal>","<nome_do_caractere>";
+*channel_kick "<頻道名稱>",<角色 ID>;
+*channel_kick "<頻道名稱>","<角色名稱>";
 
 將玩家從公開或私人頻道中踢出。
 頻道擁有者或具有 PC_PERM_CHANNEL_ADMIN 權限的群組成員無法被踢出。
@@ -10730,7 +10730,7 @@ NPC 訊息會顯示可點擊的物品名稱；玩家點擊後，客戶端就會�
 
 ---------------------------------------
 
-*channel_delete "<nome do canal>";
+*channel_delete "<頻道名稱>";
 
 刪除現有的公開或私人頻道。無法刪除盟友頻道或地圖區域頻道。
 成功時回傳 0。
@@ -10742,7 +10742,7 @@ NPC 訊息會顯示可點擊的物品名稱；玩家點擊後，客戶端就會�
 ============================
 ---------------------------------------
 
-*achievementadd(<id da conquista>{,<id do caractere>})
+*achievementadd(<成就 ID>{,<角色 ID>})
 
 此函式會將成就加入目前附加玩家或指定 <char id> 的成就紀錄。
 使用此函式時，不會略過成就目標條件。
@@ -10750,18 +10750,18 @@ NPC 訊息會顯示可點擊的物品名稱；玩家點擊後，客戶端就會�
 
 ---------------------------------------
 
-*achievementremove(<id da conquista>{,<id do caractere>})
+*achievementremove(<成就 ID>{,<角色 ID>})
 
 此函式會從目前附加玩家或指定 <char id> 的成就紀錄中移除成就。
 成功時回傳 true；失敗時回傳 false。
 
 ---------------------------------------
 
-*achievementinfo(<id da conquista>,<tipo>{,<id do caractere>})
+*achievementinfo(<成就 ID>,<類型>{,<角色 ID>})
 
 此函式會回傳目前附加玩家或指定 <char id> 的成就之 <type> 數值。
-若玩家尚未啟用該成就（尚未取得任何進度），則該成就尚未
-若成就不存在，則回傳 -1；其他錯誤（例如 <type> 無效）則回傳 -2。
+若玩家尚未啟用該成就（尚未取得任何進度），則回傳 -1。
+若成就資料庫中不存在指定成就，則回傳 0；其他錯誤（例如 <類型> 無效）則回傳 -2。
 
 有效類型：
 - ACHIEVEINFO_COUNT1
@@ -10782,7 +10782,7 @@ NPC 訊息會顯示可點擊的物品名稱；玩家點擊後，客戶端就會�
 
 ---------------------------------------
 
-*achievementcomplete(<id da conquista>{,<id do caractere>})
+*achievementcomplete(<成就 ID>{,<角色 ID>})
 
 此函式會替目前附加玩家或指定 <char id> 完成成就。
 使用此函式時會忽略成就目標條件。
@@ -10790,33 +10790,33 @@ NPC 訊息會顯示可點擊的物品名稱；玩家點擊後，客戶端就會�
 
 ---------------------------------------
 
-*achievementexists(<id da conquista>{,<id do caractere>});
+*achievementexists(<成就 ID>{,<角色 ID>});
 
 此函式會檢查目前附加玩家或指定 <char id> 是否擁有該成就，且成就是否已完成。
 成功時回傳 true；失敗時回傳 false。
 
 ---------------------------------------
 
-*achievementupdate(<id da conquista>,<tipo>,<valor>{,<id do caractere>})
+*achievementupdate(<成就 ID>,<類型>,<數值>{,<角色 ID>})
 
 此函式會更新目前附加玩家或指定 <char id> 的成就數值。
-若玩家尚未啟用該成就（尚未取得任何進度），則會先將成就加入玩家紀錄，再更新指定 <type> 的數值。
+若玩家尚未啟用該成就（尚未取得任何進度），則會先將成就加入玩家紀錄，再更新指定 <類型> 的數值。
 成功時回傳 true；失敗時回傳 false。
 
-有效的 <type> 數值請參閱 'achievementinfo'。
+有效的 <類型> 數值請參閱 'achievementinfo'。
 - ACHIEVEINFO_COMPLETE、ACHIEVEINFO_COMPLETEDATE 及 ACHIEVEINFO_GOTREWARD 必須使用 'gettimetick(2)' 回傳的特定數值。
 - 不支援 ACHIEVEINFO_LEVEL 與 ACHIEVEINFO_SCORE。
 
 ---------------------------------------
 
-*addfame(<quantidade>,{,<id do caractere>})
+*addfame(<數量>{,<角色 ID>})
 
 將目前附加玩家或指定 <char id> 的名望增加指定 <amount>。
 注意：此功能只適用於使用排名系統的職業。
 
 ---------------------------------------
 
-*getfame({<id do caractere>})
+*getfame({<角色 ID>})
 
 取得目前附加玩家或指定 <char id> 的名望點數。
 注意：此功能只適用於使用排名系統的職業。
