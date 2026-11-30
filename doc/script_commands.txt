@@ -116,81 +116,74 @@ delnpc: <檔案路徑>
 地圖標記會決定地圖在各種情況下的行為。
 詳細資訊請參閱 'setmapflag' 及 'doc/mapflags.txt'。
 
-** Crie um spawn de monstro permanente:
+** 建立永久怪物重生點：
 
-<nome do mapa>{,<x>{,<y>{,<xs>{,<ys>}}}}%TAB%monstro%TAB%<nome do monstro>{,<nível do monstro>}%TAB%<id do mob>,<quantidade>{,<atraso1>{,<atraso2>{,<evento>{,<tamanho do mob>{,<ia do mob>}}}}}
+<地圖名稱>{,<x>{,<y>{,<xs>{,<ys>}}}}%TAB%monster%TAB%<怪物顯示名稱>{,<怪物等級>}%TAB%<怪物 ID>,<數量>{,<延遲 1>{,<延遲 2>{,<事件>{,<怪物體型>{,<怪物 AI>}}}}}
 
-O nome do mapa é o nome do mapa em que os monstros irão aparecer. x,y são os
-coordenadas onde o mob deve aparecer. Colocando zeros em vez destes
-as coordenadas gerarão os monstros aleatoriamente.
+地圖名稱是怪物將要出現的地圖。x、y 是怪物重生的位置座標。
+若座標填入 0，怪物就會在地圖上隨機位置重生。
 
-Se as coordenadas forem diferentes de zero e xs e ys forem maiores que 1, cada monstro irá
-desovam em um raio ao redor de x,y. No início do servidor, cada monstro será atribuído
-sua própria célula central adicionando ou subtraindo até (xs-1),(ys-1) do dado
-coordenadas x,y. Cada vez que um monstro reaparece, ele irá aparecer em um raio ao redor
-sua célula central pessoal adicionando ou subtraindo até (xs-1),(ys-1) novamente.
-Isso resulta em uma área total possível de spawn sobre todos os monstros da linha de spawn
-de (xs,ys)*4-3, mas com um forte viés em direção ao centro dessa área:
+若座標不為 0，且 xs 與 ys 大於 1，則每隻怪物都會在 x、y 周圍的範圍內重生。
+伺服器啟動時，每隻怪物都會取得自己的中心格；中心格會以指定的 x、y 座標為基準，
+分別隨機加上或減去最多 (xs-1)、(ys-1)。
+每次怪物重新重生時，都會以自己的中心格為基準，再次於相同範圍內隨機選擇位置。
+因此，同一行重生設定所涵蓋的整體可能重生範圍為 (xs,ys)*4-3，
+但重生位置會明顯偏向該範圍的中央：
 2,2 - 5x5
 3,3 - 9x9
 4,4 - 13x13
 5,5 - 17x17
-etc.
+依此類推。
 
-Observe que esta é apenas a zona de spawn inicial, pois os mobs andam aleatoriamente, eles são livres
-para se afastar de sua região de desova especificada.
-Você pode desabilitar a escolha de uma célula central aleatória para cada monstro no
-configuração de batalha. (Veja /conf/battle/monster.conf::randomize_center_cell.)
+請注意，這只是怪物最初的重生範圍。怪物會隨機移動，因此可以離開指定的重生區域。
+可以透過戰鬥設定停用每隻怪物隨機選擇中心格的功能。
+（請參閱 /conf/battle/monster.conf::randomize_center_cell。）
 
-O nome do monstro é o nome que os monstros terão na tela e não tem relação
-qualquer que seja o nome deles em qualquer outro lugar. É o ID da máfia que conta, que
-identifica o registro do monstro no banco de dados de monstros 'mob_db.yml'. Se o nome do mob
-é dado como "--ja--", o campo 'nome japonês' do banco de dados do monstro é
-usado, (que, em brHades, na verdade contém um nome em inglês) se for "--en--",
-é o 'nome em inglês' do banco de dados de monstros (que contém uma letra maiúscula
-nome usado para invocar o monstro com um comando do Mestre).
+怪物顯示名稱是怪物在畫面上顯示的名稱，與其他地方使用的名稱沒有關係。
+真正用來識別怪物資料的是怪物 ID；該 ID 對應怪物資料庫 'mob_db.yml' 中的紀錄。
+若怪物名稱指定為 "--ja--"，會使用怪物資料庫中的「日文名稱」欄位
+（在 brHades 中，該欄位實際上存放英文名稱）。
+若指定為 "--en--"，則會使用怪物資料庫中的「英文名稱」欄位
+（該欄位存放用於 GM 指令召喚怪物的大寫名稱）。
 
-Você pode especificar um nível personalizado para usar para o mob diferente daquele de
-o banco de dados juntando o nível após o nome com uma vírgula. por exemplo:
-O nome "Poring,50" gerará um monstro chamado Poring e nível 50.
+可以在怪物名稱後方以逗號加上等級，指定不同於資料庫預設值的自訂等級。
+例如："Poring,50" 會建立名稱為 Poring、等級為 50 的怪物。
 
-Quantidade é a quantidade de monstros que serão gerados quando este comando for executado.
-executado, ele é afetado pelas taxas de spawn em 'battle_athena.conf'.
+數量是此指令執行時要建立的怪物數量，並會受到 'battle_athena.conf' 中重生倍率設定影響。
 
-Delay1 e delay2 controlam atrasos no respawn de monstros - o primeiro é fixo
-tempo de respawn base, e o segundo é a variação aleatória sobre o tempo base.
-Ambos os valores são dados em milissegundos (1000 = 1 segundo).
-Observe que o servidor também impõe um atraso mínimo de respawn de 1 segundo (consulte
-/conf/battle/monster.conf::mob_respawn_time).
+delay1 與 delay2 用來控制怪物重新重生的延遲時間：
+前者是固定的基礎重生時間，後者是基礎時間上額外加入的隨機變動值。
+兩個數值的單位都是毫秒（1000 = 1 秒）。
+請注意，伺服器也會強制套用至少 1 秒的重生延遲
+（請參閱 /conf/battle/monster.conf::mob_respawn_time）。
 
-Evento é um evento de script a ser executado quando o mob é morto. O evento deve
-estar no formato "NPCName::OnEventName" para executar, e o rótulo do nome do evento
-deve começar com "On". Como em todos os eventos, se o NPC for um NPC on-touch, o
-o jogador que aciona o script deve estar dentro do alcance do 'gatilho' para que o evento ocorra
-trabalhar.
+事件是怪物死亡時要執行的腳本事件，格式必須為 "NPCName::OnEventName"，
+且事件標籤名稱必須以 "On" 開頭。
+與所有事件相同，若 NPC 是觸碰型 NPC，觸發腳本的玩家必須位於 'trigger' 觸發範圍內，
+事件才會執行。
 
-Há dois campos opcionais para tamanho do monstro e IA.
-Os inimigos naturais dos monstros de IA são monstros normais.
+另外還有兩個選用欄位，分別用來設定怪物體型及 AI。
+AI 怪物的自然敵對對象為一般怪物。
 
-<tamanho do grupo> pode ser:
+<怪物體型> 可使用：
 	Size_Small	(0)
 	Size_Medium	(1)
 	Size_Large	(2)
 
-<mob ai> pode ser:
-	AI_NONE (0) (padrão)
-	AI_ATTACK (1) (ataque/amigável)
-	AI_SPHERE (2) (habilidade de alquimista)
-	AI_FLORA (3) (habilidade de alquimista)
-	AI_ZANZOU (4) (habilidade Kagerou/Oboro)
-	AI_LEGION (5) (habilidade Sera)
-	AI_FAW (6) (Habilidade mecânica)
-	AI_WAVEMODE (7) Monstros normais ignorarão ataques de monstros AI_WAVEMODE
+<怪物 AI> 可使用：
+	AI_NONE (0)（預設）
+	AI_ATTACK (1)（攻擊型／友善型）
+	AI_SPHERE (2)（鍊金術士技能）
+	AI_FLORA (3)（鍊金術士技能）
+	AI_ZANZOU (4)（影狼／朧技能）
+	AI_LEGION (5)（Sera 技能）
+	AI_FAW (6)（機械工匠技能）
+	AI_WAVEMODE (7)：一般怪物會忽略 AI_WAVEMODE 怪物的攻擊。
 
-Alternativamente, um monstro gerado usando 'boss_monster' em vez de 'monster' é capaz
-para ser detectado no mapa com o status SC_BOSSMAPINFO (usado pelo Convex Mirror).
-Um spawn de monstro chefe com coordenadas fixas sempre irá aparecer no local fornecido
-coordenadas, mesmo que estejam bloqueadas (por exemplo, por Icewall).
+此外，若使用 'boss_monster' 取代 'monster' 建立怪物，
+該怪物可透過 SC_BOSSMAPINFO 狀態在地圖上被偵測（例如使用 Convex Mirror 時）。
+使用固定座標建立的 Boss 怪物，即使指定座標受到阻擋（例如被 Icewall 阻擋），
+仍會在指定座標重生。
 
 ** Nomes de NPCs
 
