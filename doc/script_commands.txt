@@ -2303,118 +2303,116 @@ switch 會依照程式碼順序逐行（實際上是逐個敘述）執行。
 ======================================
 ---------------------------------------
 
-*strcharinfo(<tipo>{,<id_char>})
+*strcharinfo(<類型>{,<char_id>})
 
-Esta função retornará o nome, o nome do grupo ou o nome da guilda para o
-invocando o caractere. O que ele retorna é determinado pelo tipo.
+此函式會回傳觸發腳本角色的角色名稱、隊伍名稱或公會名稱。
+實際回傳內容由 <類型> 決定。
 
-0 - Nome do personagem.
-1 - O nome do partido em que estão, se houver.
-2 - O nome da guilda em que estão, se houver.
-3 - O nome do mapa em que o personagem está.
+0：角色名稱。
+1：角色所屬隊伍名稱；若未加入隊伍則為空字串。
+2：角色所屬公會名稱；若未加入公會則為空字串。
+3：角色目前所在的地圖名稱。
 
-Se um personagem não for membro de nenhum grupo ou guilda, uma string vazia será exibida.
-retornado ao solicitar essas informações.
-
----------------------------------------
-
-*convertpcinfo(<id_char>,<tipo>)
-*convertpcinfo(<id_da_conta>,<tipo>)
-*convertpcinfo(<nome_do_jogador>,<tipo>)
-
-Esta função retornará a informação <tipo> para o
-caractere especificado. O que quer que ele retorne é determinado pelo tipo.
-
-CPC_NAME - Nome do personagem.
-CPC_CHAR - ID do personagem.
-CPC_ACCOUNT - ID da conta.
-
-Se um personagem não for encontrado (ou não estiver online) ao solicitar essa informação,
-uma string vazia será retornada para CPC_NAME, 0 para outros <tipo>.
+若角色未加入隊伍或公會，查詢對應資訊時會回傳空字串。
 
 ---------------------------------------
 
-*strnpcinfo(<tipo>)
+*convertpcinfo(<char_id>,<類型>)
+*convertpcinfo(<account_id>,<類型>)
+*convertpcinfo(<player_name>,<類型>)
 
-Esta função retornará as várias partes do nome do NPC que fez a chamada.
-O que ele retorna é determinado pelo tipo.
+此函式會回傳指定角色的 <類型> 資訊。
+實際回傳內容由 <類型> 決定。
 
-0 - Nome de exibição do NPC (visível#oculto)
-1 - A parte visível do nome de exibição do NPC
-2 - A parte oculta do nome de exibição do NPC
-3 - Nome único do NPC (::nome)
-4 - O nome do mapa em que o NPC está.
+CPC_NAME：角色名稱。
+CPC_CHAR：角色 ID。
+CPC_ACCOUNT：帳號 ID。
 
----------------------------------------
-
-*getarraysize(<nome do array>)
-
-Esta função retorna o maior índice do array que está preenchido.
-Observe que zeros e strings vazias no final desta matriz não são
-contados para esse número.
-
-Por exemplo:
-
-    setray .@array[0], 100, 200, 300, 400, 500, 600;
-    set .@arraysize,getarraysize(.@array);
-
-Isso fará com que .@arraysize == 6. Mas se você tentar isto:
-
-    setarray .@array[0], 100, 200, 300, 400, 500, 600, 0;
-    set .@arraysize,getarraysize(.@array);
-
-.@arraysize ainda será igual a 6, mesmo que você tenha definido 7 valores.
+若查詢時找不到指定角色（或角色不在線），
+CPC_NAME 會回傳空字串，其他類型則回傳 0。
 
 ---------------------------------------
 
-*getelementofarray(<nome do array>,<índice>)
+*strnpcinfo(<類型>)
 
-Este comando recupera o valor do elemento de uma determinada matriz no índice fornecido.
-Isso é equivalente a usar:
+此函式會回傳呼叫此函式之 NPC 名稱的不同部分。
+實際回傳內容由 <類型> 決定。
 
-    <nome da matriz>[<índice>]
-
-A razão para isso é que esta forma curta é internamente convertida em uma chamada
-para getelementofarray, quando o script é carregado.
-
-Também é útil ao passar matrizes para funções ou acessar matrizes de outro NPC:
-    getelementofarray(getarg(0),<índice>)
-    getelementofarray(getvariableofnpc(.var, "testNPC"),<índice>)
+0：NPC 顯示名稱（visible#hidden）。
+1：NPC 顯示名稱中可見的部分。
+2：NPC 顯示名稱中隱藏的部分。
+3：NPC 唯一名稱（::name）。
+4：NPC 所在的地圖名稱。
 
 ---------------------------------------
 
-*readparam(<número do parâmetro>{,"<nome do personagem>"})
-*readparam(<número do parâmetro>{,<char_id>})
+*getarraysize(<陣列名稱>)
 
-Esta função retornará a estatística especificada do caractere invocador ou, se um
-nome do personagem ou id do personagem é especificado, daquele jogador. A estatística pode
-seja um número ou nome de parâmetro, definido em 'src/map/script_constants.hpp'.
+此函式會回傳陣列中已填入資料的範圍大小。
+陣列尾端的 0 或空字串不會計入結果。
 
-Alguns parâmetros de exemplo:
+範例：
 
-StatusPoint, BaseLevel, SkillPoint, Classe, Superior, Zeny, Sexo, Peso, MaxWeight,
-JobLevel, BaseExp, JobExp, Próxima BaseExp, Próxima JobExp, Hp, MaxHp, Sp, MaxSp,
-BaseJob, Karma, Maneira, bVit, bDex, bAgi, bStr, bInt, bLuk, Ap, MaxAp
+	setarray .@array[0], 100, 200, 300, 400, 500, 600;
+	set .@arraysize,getarraysize(.@array);
 
-Todas elas também se comportam como variáveis, mas não espere poder simplesmente 'set'
-eles - alguns não funcionarão por vários motivos internos.
+此時 .@arraysize == 6。
+若改成：
 
-Exemplo 1:
+	setarray .@array[0], 100, 200, 300, 400, 500, 600, 0;
+	set .@arraysize,getarraysize(.@array);
 
-    // Retorna quantos pontos de status você ainda não gastou.
-    mes "Pontos de status não utilizados: " + readparam(9);
+即使設定了 7 個值，.@arraysize 仍會是 6。
 
-Não é necessário usar essas informações específicas como uma chamada de função. Digitando isso
-retornará o mesmo resultado:
+---------------------------------------
 
-    mes "Pontos de status não utilizados: " + StatusPoint;
+*getelementofarray(<陣列名稱>,<索引>)
 
-Exemplo 2:
+此函式會取得指定陣列中指定索引位置的元素值。
+效果等同於直接使用：
 
-Você também pode usar este comando para obter valores estatísticos.
+	<陣列名稱>[<索引>]
 
-    if (readparam(bVit) > 77)
-        mes "Somente pessoas com mais de 77 Vit estão lendo isso!";
+原因是腳本載入時，這種簡寫形式會在內部轉換為 getelementofarray 呼叫。
+
+在將陣列傳遞給函式，或存取其他 NPC 的陣列時，也很有用：
+
+	getelementofarray(getarg(0),<索引>)
+	getelementofarray(getvariableofnpc(.var, "testNPC"),<索引>)
+
+---------------------------------------
+
+*readparam(<參數編號>{,"<角色名稱>"})
+*readparam(<參數編號>{,<char_id>})
+
+此函式會回傳觸發腳本角色的指定能力值；
+若有提供角色名稱或角色 ID，則會查詢該玩家的能力值。
+參數可以是數字，也可以是定義於 'src/map/script_constants.hpp' 的參數名稱。
+
+部分可用參數如下：
+
+StatusPoint、BaseLevel、SkillPoint、Class、Upper、Zeny、Sex、Weight、MaxWeight、
+JobLevel、BaseExp、JobExp、NextBaseExp、NextJobExp、Hp、MaxHp、Sp、MaxSp、
+BaseJob、Karma、Manner、bVit、bDex、bAgi、bStr、bInt、bLuk、Ap、MaxAp
+
+這些參數也都具有類似變數的行為，但不代表都可以直接使用 'set' 修改；
+部分參數基於內部設計原因，無法透過這種方式設定。
+
+範例 1：
+
+	// 回傳尚未使用的素質點數。
+	mes "尚未使用的素質點數：" + readparam(9);
+
+不一定要透過函式呼叫取得這項資訊，直接讀取變數也會得到相同結果：
+
+	mes "尚未使用的素質點數：" + StatusPoint;
+
+範例 2：
+
+也可以使用此指令取得能力值。
+
+	if (readparam(bVit) > 77)
+		mes "只有 Vit 超過 77 的玩家才會看到這段訊息！";
 
 ---------------------------------------
 
