@@ -128,8 +128,7 @@ Dependents:
 
 ```yml
 Item: 道具名稱
-Amount:
-  道具數量（預設值：1）
+Amount: 1 # 道具數量（預設值：1）
 Script: 加成腳本
 TitleId: 稱號 ID
 ```
