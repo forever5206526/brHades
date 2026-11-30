@@ -8152,67 +8152,64 @@ skill_db.yml 中的 CastCancel 是 <cancel> 的預設值。
 
 *getunittype <GID>;
 
-Retorna o tipo de objeto do ID do jogo fornecido. Retorna -1 se o GID fornecido não
-existem.
+回傳指定遊戲 ID 的物件類型。若指定的 GID 不存在，則回傳 -1。
 
-Valores de retorno:
-	BL_PC - Objeto de personagem
-	BL_MOB - Objeto monstro
-	BL_PET - Objeto de estimação
-	BL_HOM - Objeto homúnculo
-	BL_MER - Objeto mercenário
-	BL_NPC - Objeto NPC
-	BL_ELEM - Objeto elementar
+回傳值：
+	BL_PC - 玩家角色物件
+	BL_MOB - 怪物物件
+	BL_PET - 寵物物件
+	BL_HOM - 生命體物件
+	BL_MER - 傭兵物件
+	BL_NPC - NPC 物件
+	BL_ELEM - 元素精靈物件
 
 ---------------------------------------
 
 *getunitname <GID>;
 
-Obtém o nome da unidade fornecida. Os tipos suportados são monstro, homúnculo, pet e NPC.
-Mercenário e Elemental não suportam nomes personalizados.
+取得指定單位的名稱。支援的類型包括怪物、生命體、寵物及 NPC。
+傭兵與元素精靈不支援自訂名稱。
 
-Retorna "Desconhecido" se a unidade não for encontrada.
+若找不到該單位，則回傳 "Unknown"。
 
 ---------------------------------------
 
 *setunitname <GID>,"<novo nome>";
 
-Altera o nome da unidade dada para o novo nome dado. Os tipos suportados são monstro,
-homúnculo e animal de estimação. Para mudar o nome de um NPC, veja 'setnpcdisplay'. Mercenário e
-O Elemental não suporta nomes personalizados.
+將指定單位的名稱變更為新名稱。支援的類型包括怪物、生命體及寵物。
+若要變更 NPC 名稱，請參閱 'setnpcdisplay'。傭兵與元素精靈不支援自訂名稱。
 
-Mudar um homúnculo ou nome de animal de estimação será permanente.
+變更生命體或寵物名稱後，該變更會永久保留。
 
-Retorna "Desconhecido" se a unidade não for encontrada.
+若找不到該單位，則回傳 "Unknown"。
 
 ---------------------------------------
 
 *setunittitle <GID>,<título>;
 
-Aplique um <title> ao <GID> fornecido.
+為指定的 <GID> 設定 <title>。
 
-Nota: Isso só funciona em tipos não-jogadores. Também só funcionará em mobs se battle_config.show_mob_info não estiver habilitado.
+注意：此功能只適用於非玩家類型的單位。若 battle_config.show_mob_info 已啟用，也無法對怪物使用。
 
 ---------------------------------------
 
 *getunittitle <GID>;
 
-Retorna o título do <GID> fornecido.
+回傳指定 <GID> 的標題。
 
 ---------------------------------------
 
 *getunitdata <GID>,<nome da matriz>;
 *setunitdata <GID>,<parâmetro>,<novo valor>;
 
-Isso é usado para obter e set dados especiais relacionados à unidade.
-Com getunitdata, o array fornecido será preenchido com os dados atuais. Em setunitdata
-os índices na matriz seriam usados ​​para set esses dados na unidade.
+這些指令用來取得或設定單位的特殊資料。
+使用 getunitdata 時，指定陣列會填入目前資料；使用 setunitdata 時，
+陣列索引會用來指定要套用至單位的資料。
 
-Tanto getunitdata quanto setunitdata retornarão -1 se o GID fornecido não existir.
+若指定的 GID 不存在，getunitdata 與 setunitdata 都會回傳 -1。
 
-Nota: Ao ajustar o status de uma unidade (STR, AGI, etc.), os respectivos status da unidade são
-      recalculado (HIT, FLEE, etc) automaticamente. Tenha em mente que algumas estatísticas não
-	  afetam o status de uma unidade e terão que ser modificados diretamente.
+注意：調整單位能力值（STR、AGI 等）時，相關衍生能力值（HIT、FLEE 等）會自動重新計算。
+      請注意，部分能力值不會影響單位的衍生能力值，必須直接修改。
 
 怪物的參數（索引）如下：
 	UMOB_SIZE
@@ -8500,41 +8497,41 @@ NPC 的參數（索引）如下：
 	UNPC_BODYSIZE
 
 *Observações:
-		- *_TAMANHO: pequeno (0); médio (1); grande (2)
-	    - *_MAPID: refere-se ao índice map_data (de src/map/map.cpp), não ao índice mapindex_db (de src/common/mapindex.cpp)
-			-- Para 'setunitdata', o nome do mapa também pode ser passado como um valor válido em vez do ID do mapa
-		- *_VELOCIDADE: 20 - 1000
-		- *_MODE: veja doc/mob_db_mode_list.txt
-		- *_LOOKDIR: norte (0), noroeste (1), oeste (2), etc.
-		- *_CANMOVETICK: segundos * 1000 a unidade não poderá se mover
-		- *_DMGIMMUNE: a unidade será imune a danos (1) ou receberá danos (0)
-		- *_FOME: 0 - 100
-		- *_INTIMIDADE: 0 - 1000
-		- *_LIFETIME: segundos * 1000 a unidade estará 'viva' por
-		- *_AMOTION: veja doc/mob_db.txt
-		- *_ADELAY: veja doc/mob_db.txt
-		- *_DMOTION: veja doc/mob_db.txt
-		- *_BODY2: habilitar (1) a exibição alternativa ou desabilitar (0)
-		- *_TARGETID: quando definido como 0, a unidade liberará o alvo e parará de atacar
+		- *_SIZE：小型（0）；中型（1）；大型（2）
+	    - *_MAPID：指的是 map_data 索引（位於 src/map/map.cpp），而不是 mapindex_db 索引（位於 src/common/mapindex.cpp）
+			-- 使用 'setunitdata' 時，也可以直接提供有效的地圖名稱，而非地圖 ID
+		- *_SPEED：20 - 1000
+		- *_MODE：請參閱 doc/mob_db_mode_list.txt
+		- *_LOOKDIR：北（0）、西北（1）、西（2）等方向。
+		- *_CANMOVETICK：單位無法移動的時間，單位為秒 × 1000。
+		- *_DMGIMMUNE：單位是否免疫傷害（1 = 免疫；0 = 可受傷害）。
+		- *_HUNGER：0 - 100
+		- *_INTIMACY：0 - 1000
+		- *_LIFETIME：單位存活時間，單位為秒 × 1000。
+		- *_AMOTION：請參閱 doc/mob_db.txt。
+		- *_ADELAY：請參閱 doc/mob_db.txt。
+		- *_DMOTION：請參閱 doc/mob_db.txt。
+		- *_BODY2：啟用（1）或停用（0）替代外觀顯示。
+		- *_TARGETID：設為 0 時，單位會解除目標並停止攻擊。
 
-		- UMOB_AI: nenhum (0); ataque (1); esfera marinha (2); flora (3); zanzou (4); legião (5); faw (6)
-		- UMOB_SCOPTION: veja a seção 'Variáveis' no topo deste documento
-		- UMOB_SLAVECPYMSTRMD: fazer o escravo copiar o modo do mestre (1), ou não (0)
+		- UMOB_AI：無（0）；攻擊（1）；海洋球（2）；植物（3）；殘影（4）；軍團（5）；FAW（6）。
+		- UMOB_SCOPTION：請參閱本文件前段的「變數」章節。
+		- UMOB_SLAVECPYMSTRMD：是否讓從屬怪物複製主人的模式（1 = 是；0 = 否）。
 
-		- UNPC_PLUSALLSTAT: o mesmo que 'bAllStats'; aumenta/diminui todas as estatísticas em uma determinada quantidade
-		- UNPC_DEADSIT: em pé (0), morto (1), sentado (2)
+		- UNPC_PLUSALLSTAT：與 'bAllStats' 相同，可依指定數值增加或減少所有能力值。
+		- UNPC_DEADSIT：站立（0）、死亡（1）、坐下（2）。
 
 Exemplo:
-	// Crie alguns Porings e salve o ID do jogo.
-	// - Tenha em mente que quando o comando de script 'monster' é usado,
-	// - todos os GIDs dos monstros gerados são armazenados em uma matriz
-	// - chamado $@mobid[].
+	// 建立幾隻波利，並儲存其遊戲 ID。
+	// - 請注意，使用 'monster' 腳本指令時，
+	// - 所有產生怪物的 GID 都會儲存在一個陣列中，
+	// - 該陣列名稱為 $@mobid[]。
 	monster "prontera",149,190,"Poring",1002,10;
-	.GID = $@mobid[9]; // Armazene e modifique o 10º Poring gerado para torná-lo mais forte!
+	.GID = $@mobid[9]; // 取得第 10 隻產生的波利，並修改其資料以強化牠！
 
-	// Salve os dados do grupo forte de Poring na variável .@por_arr[]. (.@por_arr[1] sendo nível, .@por_arr[13] sendo classe, etc.)
-	// Com esses dados, podemos ter o NPC exibido ou manipulá-lo como quisermos. Isso não precisa ser executado antes de 'setunitdata'.
-	obter dados da unidade .GID,.@por_arr;
+	// 將強化波利的資料存入 .@por_arr[]（例如 .@por_arr[1] 是等級，.@por_arr[13] 是職業等）。
+	// 取得這些資料後，就能依需求顯示或操作該 NPC；不必在 'setunitdata' 之前執行此步驟。
+	getunitdata .GID,.@por_arr;
 
 	// Defina o HP máximo do Poring para 1000 (o HP atual também será atualizado para 1000).
 	setunitdata .GID,UMOB_MAXHP,1000;
@@ -8543,13 +8540,13 @@ Exemplo:
 
 *geteleminfo <tipo>{,<id_char>};
 
-Obtenha informações do elemental do jogador anexado ou do jogador por char_id.
-Outras informações podem ser obtidas pelo comando 'getunitdata'.
+取得目前附加玩家或指定 char_id 玩家的元素精靈資訊。
+其他資訊可透過 'getunitdata' 指令取得。
 
-Os tipos válidos são:
-   ELEMINFO_ID ID elementar (ID exclusivo para o tipo de unidade elemental)
-   ELEMINFO_GAMEID ID elementar do jogo
-   ELEMINFO_CLASS Classe Elemental (ID definido em elemental_db.yml)
+有效類型如下：
+   ELEMINFO_ID 元素精靈 ID（該元素精靈單位類型的唯一 ID）。
+   ELEMINFO_GAMEID 元素精靈的遊戲 ID。
+   ELEMINFO_CLASS 元素精靈職業（定義於 elemental_db.yml 的 ID）。
 
 ---------------------------------------
 \\
