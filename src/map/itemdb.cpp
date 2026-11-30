@@ -1195,7 +1195,7 @@ void ItemDatabase::loadingFinished(){
 			item->value_sell = item->value_buy / 2;
 
 		if (item->value_buy / 124. < item->value_sell / 75.) {
-			ShowWarning("物品 %s（%u）的購買／販售價格 [%d/%d] 可能讓玩家利用折扣價或超收價格套利，已將販售價格預設為 1 Zeny。\n", item->value_buy, item->value_sell, item->name.c_str(), item->nameid);
+			ShowWarning("購買／販售價格 [%d/%d] 的物品 %s（%u）可能讓玩家利用折扣價或超收價格套利，已將販售價格預設為 1 Zeny。\n", item->value_buy, item->value_sell, item->name.c_str(), item->nameid);
 			item->value_sell = 1;
 		}
 
@@ -3876,15 +3876,15 @@ bool itemdb_parse_roulette_db(void)
 			Sql_GetData(mmysql_handle, 4, &data, nullptr); flag = atoi(data);
 
 			if (!item_db.exists(item_id)) {
-				ShowWarning("itemdb_parse_roulette_db：等級 '%d' 中包含未知物品 ID '%u'。\n", item_id, level);
+				ShowWarning("itemdb_parse_roulette_db：未知物品 ID '%u'，所在等級為 '%d'。\n", item_id, level);
 				continue;
 			}
 			if (amount < 1 || amount > MAX_AMOUNT){
-				ShowWarning("itemdb_parse_roulette_db：等級 '%d' 的物品 ID '%u' 使用不支援的數量 '%hu'。\n", amount, item_id, level);
+				ShowWarning("itemdb_parse_roulette_db：物品 ID '%u' 在等級 '%d' 使用不支援的數量 '%hu'。\n", amount, item_id, level);
 				continue;
 			}
 			if (flag < 0 || flag > 1) {
-				ShowWarning("itemdb_parse_roulette_db：等級 '%d' 的物品 ID '%u' 使用不支援的旗標 '%d'。\n", flag, item_id, level);
+				ShowWarning("itemdb_parse_roulette_db：物品 ID '%u' 在等級 '%d' 使用不支援的旗標 '%d'。\n", flag, item_id, level);
 				continue;
 			}
 
