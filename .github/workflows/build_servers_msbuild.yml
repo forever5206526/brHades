@@ -1,4 +1,4 @@
-name: Compilação em VisualStudio
+name: Visual Studio 編譯驗證
 # build_servers_msbuild.yml
 
 concurrency:
@@ -39,10 +39,10 @@ jobs:
       - name: Add msbuild to PATH
         uses: microsoft/setup-msbuild@v2
 
-      - name: Build solution in Debug (PRE-Renewal)
+      - name: 重建解決方案（Debug／預先重生）
         if: ${{ matrix.mode == 'PRE' }}
         run: msbuild HadePanda.sln -t:rebuild -property:Configuration=Debug /p:DefineConstants="BUILDBOT%3BPRERE" /p:CppLanguageStandard="stdcpp20" /warnaserror
 
-      - name: Build solution in Debug (Renewal)
+      - name: 重建解決方案（Debug／重生）
         if: ${{ matrix.mode == 'RE' }}
         run: msbuild HadePanda.sln -t:rebuild -property:Configuration=Debug /p:DefineConstants="BUILDBOT" /p:CppLanguageStandard="stdcpp20" /warnaserror
