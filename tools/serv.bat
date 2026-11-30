@@ -1,64 +1,62 @@
 @ECHO OFF
+chcp 65001 >nul
 IF "%1"=="" GOTO DIRECT
 IF "%2"=="" GOTO DIRECT
 IF NOT EXIST "%1" GOTO NOTFOUND
 
 IF "%3"=="" ( set "restart_mode=on"
 ) else set "restart_mode=%~3"
-echo "restart_mode=%restart_mode%"
+ECHO 重新啟動模式：%restart_mode%
 GOTO START_RA
 
-REM == How RESTART_9X and RESTART_NT works =========================
-REM On Windows 9x only the first 8 characters are significant for
-REM labels, and the first matching one is called (RESTART_(9X)).
-REM Windows NT calls the exact named label (RESTART_NT).
-REM Separation between 9X and NT is required, because CHOICE has
-REM different syntax on these platforms or does not exist as all.
+REM == RESTART_9X 與 RESTART_NT 的運作方式 =========================
+REM Windows 9x 的標籤名稱只有前 8 個字元有效，並會呼叫第一個符合的
+REM RESTART_(9X) 標籤。Windows NT 則會呼叫名稱完全相符的 RESTART_NT。
+REM 必須區分 9X 與 NT，因為這些系統的 CHOICE 語法不同，部分系統也沒有此指令。
 REM ================================================================
 
-REM Windows 95, 98, ME
+REM Windows 95、98、ME
 :RESTART_9X
-REM Old Ctrl+C in PING does not work, because that only stops ping,
-REM not the batch file.
-CHOICE /C:rc /N /T:R,15 Restarting in 15 seconds, press 'C' to cancel.
+REM 在 PING 中使用舊式 Ctrl+C 無法停止批次檔，只會停止 PING。
+CHOICE /C:rc /N /T:R,15 正在 15 秒後重新啟動，按 C 取消。
 IF NOT ERRORLEVEL 2 GOTO START_RA
 GOTO END
 
-REM Windows 2000, XP, Vista, 7
+REM Windows 2000、XP、Vista、7
 :RESTART_NT
-REM There is no CHOICE in 2000 and XP, but you get asked whether to
-REM abort the batch file, when pressing Ctrl+C in PING.
+REM Windows 2000 與 XP 沒有 CHOICE；在 PING 執行期間按 Ctrl+C 時，
+REM 系統會詢問是否要中止批次檔。
 IF "%1"=="mapcache.exe" GOTO END
 if "%restart_mode%" == "off" GOTO END
-ECHO Restarting in 15 seconds, press Ctrl+C to cancel.
+ECHO 正在 15 秒後重新啟動，按 Ctrl+C 取消。
 PING -n 15 127.0.0.1 > NUL
 
 :START_RA
 %1
 ECHO.
-REM Return value 1 is EXIT_FAILURE
+REM 傳回值 1 代表 EXIT_FAILURE
 IF ERRORLEVEL 1 GOTO EXIT1
-REM Return value is not 0 the process has crashed
+REM 傳回值不是 0，代表程序發生異常
 IF NOT ERRORLEVEL 0 GOTO CRASHED
-REM Return value 0 is EXIT_SUCCESS
-ECHO %2 has shutdown successfully.
+REM 傳回值 0 代表 EXIT_SUCCESS
+ECHO %2 已正常結束。
 GOTO RESTART_NT
 
 :EXIT1
-ECHO %2 has terminated abnormally.
+ECHO %2 已異常終止。
 GOTO RESTART_NT
 
 :CRASHED
-ECHO %2 has crashed!
+ECHO %2 發生錯誤並已停止！
 GOTO RESTART_NT
 
 :DIRECT
-ECHO Do not run this file directly. It is used by logserv.bat, charserv.bat,
-ECHO mapserv.bat and their '-server' counterparts.
+ECHO 請勿直接執行此檔案。本檔案由 logserv.bat、charserv.bat、mapserv.bat、
+ECHO webserv.bat 及其對應的伺服器啟動器呼叫。
 GOTO END
 
 :NOTFOUND
-ECHO %1 was not found. Make sure, that you have compiled the %2.
+ECHO 找不到執行檔：%1。請確認已成功編譯 %2。
 GOTO END
 
 :END
