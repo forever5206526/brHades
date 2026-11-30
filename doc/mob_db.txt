@@ -235,5 +235,5 @@ Drops：怪物掉落道具清單，最多 10 件（MAX_MOB_DROP）。
 	- Item                道具名稱。
       Rate                道具掉落率，格式為 n/10000。
       StealProtected      設定道具是否受到 TF_STEAL 保護（預設：false）。
-      RandomOptionGroup   Random Option Group applied to item on drop. (Optional)
+      RandomOptionGroup   道具掉落時套用的隨機選項群組。（選填）
       Index               用於覆寫道具的索引。（選填）
