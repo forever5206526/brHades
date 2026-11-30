@@ -4331,41 +4331,41 @@ warpguild "prontera",x,y,Guild_ID;
 
 ---------------------------------------
 
-*recovery <tipo>{,<opção>,<sinalizador_de_recuperação>{,<nome do mapa>}};
+*recovery <目標類型>{,<目標選項>,<復活旗標>{,<地圖名稱>}};
 
-Este comando irá reviver e restaurar completamente o HP/SP dos personagens selecionados.
-Retorna 1 após uso bem-sucedido.
+此指令會復活指定角色，並完全恢復其 HP／SP。
+成功執行時回傳 1。
 
-<type> é o alvo e determina o parâmetro <option>:
-0: Jogador -> Número de ID do personagem
-1: Parte -> Número de identificação da parte
-2: Guilda -> Número de ID da guilda
-3: Mapa -> Nome do mapa (uma string)
-4: Todos -> Nenhum (aceita <revive_flag> como opção)
+<目標類型> 用來指定操作對象，並決定 <目標選項> 的意義：
+0：玩家 -> 角色 ID。
+1：隊伍 -> 隊伍 ID。
+2：公會 -> 公會 ID。
+3：地圖 -> 地圖名稱（字串）。
+4：全部 -> 不需要目標選項（可將 <復活旗標> 作為第二個參數）。
 
-Se nenhuma opção for especificada, o ID do personagem do jogador que invoca, o ID do grupo, o ID da guilda,
-ou mapa será usado.
+若未指定目標選項，則會使用執行指令之玩家的角色 ID、隊伍 ID、公會 ID
+或目前所在的地圖。
 
-<revive_flag> determina a ação:
-1: Reviva e cure todos os jogadores (padrão)
-2: Cure apenas jogadores vivos
-4: Reviva apenas jogadores mortos
+<復活旗標> 用來決定執行方式：
+1：復活並治療所有玩家（預設值）。
+2：只治療存活中的玩家。
+4：只復活死亡的玩家。
 
-<nome do mapa> pode ser usado opcionalmente para set um único mapa para executar o comando
-para os tipos 1 (partido) e 2 (guilda).
+<地圖名稱> 為選用參數，可搭配目標類型 1（隊伍）及 2（公會），
+將操作範圍限制在指定地圖。
 
-Exemplos:
-	// Apenas reviva personagens no grupo de invocação no mapa "morocc"
-	recuperação 1,getcharid(1),4,"morocc";
+範例：
+	// 只復活位於 "morocc" 地圖中的執行者隊伍成員
+	recovery 1,getcharid(1),4,"morocc";
 
-	// Cura completamente (não revive) todos os membros da guilda do personagem invocador
-	recuperação 2,getcharid(2),2;
+	// 完全治療執行者公會的所有成員，但不復活死亡玩家
+	recovery 2,getcharid(2),2;
 
-	// Reviva e cure completamente todos no mapa "prontera"
-	recuperação 3,"prontera";
+	// 復活並完全治療 "prontera" 地圖中的所有玩家
+	recovery 3,"prontera";
 
-	// Apenas reviva todos os personagens mortos no servidor
-	recuperação 4,4;
+	// 只復活伺服器中所有死亡的玩家
+	recovery 4,4;
 
 ---------------------------------------
 
