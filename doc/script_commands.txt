@@ -6148,9 +6148,9 @@ em 'db/(pre-)re/mob_skill_db.txt'.
 
 範例：
 
-disguise 1002; // Disfarce o personagem como um Poring.
+disguise 1002; // 將角色變身為波利。
 next;
-undisguise; // Retorna ao sprite do personagem normal.
+undisguise; // 還原為角色原本的外觀。
 
 ---------------------------------------
 
@@ -6163,14 +6163,13 @@ undisguise; // Retorna ao sprite do personagem normal.
 玩家在城戰期間或已處於偽裝狀態時，無法再次變身。
 變身效果會在玩家死亡或持續時間結束時移除。
 
-'transform' e 'active_transform' podem ser empilhados um sobre o outro, mas usar 'transform' ou
-連續使用 'active_transform' 不會堆疊效果，而是以新效果取代舊效果。
+'transform' 與 'active_transform' 可以同時存在；但重複使用相同指令不會堆疊效果，
 在持續時間內，'active_transform' 的優先權高於 'transform'。
 
 ---------------------------------------
-\\
-4.3 Comandos relacionados ao casamento
-\\
+\\\
+4.3 婚姻相關指令
+\\\
 ---------------------------------------
 
 *marriage("<配偶名稱>");
@@ -6224,8 +6223,8 @@ ADOPT_MARRIED - 不能收養已婚角色（客戶端訊息）。
 //
 ---------------------------------------
 
-*pcfollow <id>,<id de destino>;
-*pcstopfollow <id>;
+*pcfollow <GID>,<目標 GID>;
+*pcstopfollow <GID>;
 
 讓指定角色開始跟隨某人，或停止跟隨目前目標。此指令的效果與 @follow 相同。
 主要差異在於 @follow 可以使用角色名稱，而此指令必須提供目標的帳號 ID。
@@ -6246,10 +6245,10 @@ ADOPT_MARRIED - 不能收養已婚角色（客戶端訊息）。
 若指定的 GID 為 0，則此指令會對目前附加的單位執行。
 
 範例：
-	// Evita que o caractere atual se afaste.
+	// 禁止目前角色移動。
 	pcblockmove getcharid(3),1;
 
-	// Habilita o caractere atual a se mover novamente.
+	// 允許目前角色再次移動。
 	pcblockmove getcharid(3),0;
 
 ---------------------------------------
@@ -6269,7 +6268,7 @@ ADOPT_MARRIED - 不能收養已婚角色（客戶端訊息）。
 
 ---------------------------------------
 
-*setpcblock <tipo>,<estado>{,<帳號 ID>};
+*setpcblock <類型>,<狀態>{,<帳號 ID>};
 *getpcblock {<帳號 ID>};
 
 'setpcblock' 指令會依照 <狀態>，在玩家目前連線期間禁止或允許指定的 <類型> 動作。
@@ -6286,9 +6285,9 @@ ADOPT_MARRIED - 不能收養已婚角色（客戶端訊息）。
 	PCBLOCK_SKILL - 禁止玩家使用技能／物品。
 	PCBLOCK_USEITEM - 禁止玩家使用可使用物品。
 	PCBLOCK_CHAT - 禁止玩家傳送全域／公會／隊伍訊息及密語。
-	PCBLOCK_IMMUNE Evita que o jogador seja atingido por monstros.
+	PCBLOCK_IMMUNE - 讓玩家免受怪物攻擊。
 	PCBLOCK_SITSTAND - 禁止玩家坐下或站立。
-	PCBLOCK_COMMANDS Impede que o jogador use atcommands/charcommands.
+	PCBLOCK_COMMANDS - 禁止玩家使用 atcommand／charcommand。
 	PCBLOCK_NPCCLICK - 禁止玩家點擊或觸碰 NPC、商店及傳送裝置。
 	PCBLOCK_EMOTION - 禁止玩家使用表情。
 	PCBLOCK_EQUIP - 禁止玩家更換裝備。
@@ -6322,7 +6321,7 @@ ADOPT_MARRIED - 不能收養已婚角色（客戶端訊息）。
 ---------------------------------------
 
 *macro_detector({<帳號 ID>});
-*macro_detector({"<nome do personagem>"});
+*macro_detector({"<角色名稱>"});
 
 此指令會在呼叫者角色，或指定的 <帳號 ID>/<角色名稱> 上顯示 CAPTCHA 驗證挑戰視窗。
 
