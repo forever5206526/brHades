@@ -1138,187 +1138,186 @@ URL 連結
 
 *next;
 
-Este comando exibirá um botão 'próximo' na janela de mensagem para o
-invocando o personagem. Clicar nele fará com que a janela seja limpa e exibida
-um novo. Usado para segmentar a conversa de NPCs, next é frequentemente usado em combinação com
-'mes' e 'close'.
+此指令會在訊息視窗中為觸發腳本的角色顯示「下一步」按鈕。
+玩家點擊後，視窗中的文字會清空並顯示下一頁內容。
+此指令常用於分頁呈現 NPC 對話，通常會與 'mes' 及 'close' 搭配使用。
 
-Se nenhuma janela estiver na tela no momento, uma será criada, mas assim que a invocação
-o personagem clica nele, um aviso é lançado no console do servidor e o script
-será encerrado.
+若畫面上目前沒有訊息視窗，系統會先建立視窗；
+但觸發腳本的角色點擊後，伺服器主控台會顯示警告，且腳本會結束。
 
-	mes "[Mulher]";
-	mes "Isso apareceria na página";
+	mes "[女性]";
+	mes "這段文字會顯示在第一頁";
 	next;
-	// Isso é necessário porque é uma nova página e o topo agora estará em branco
-	mes "[Mulher]";
-	mes "Isso apareceria na 2ª página";
+	// 因為已經切換至新頁面，頁面頂端會清空，因此需要重新顯示名稱。
+	mes "[女性]";
+	mes "這段文字會顯示在第二頁";
 
 ---------------------------------------
 
 *clear;
 
-Este comando limpará o texto do diálogo e continuará o script sem interação do jogador.
+此指令會清除目前對話視窗中的文字，並在不需要玩家互動的情況下繼續執行腳本。
 
-Exemplo:
-	mes "É assim que o comando de script 'clear' funciona.";
+範例：
+	mes "這就是腳本指令 'clear' 的運作方式。";
 	sleep2 3000;
-	clear; // Isso limpará o diálogo e continuará para o próximo.
-	mes "Eu vou te mostrar novamente.";
+	clear; // 清除對話內容，並繼續執行下一個指令。
+	mes "我再示範一次。";
 	sleep2 3000;
 	clear;
-	mes "Tchau!";
+	mes "再見！";
 	close;
 
 ---------------------------------------
 
 *close;
 
-Este comando criará um botão 'fechar' na janela de mensagem para a invocação
-personagem. Se nenhuma janela estiver na tela no momento, a execução do script será encerrada. Este é um
-das maneiras de terminar um discurso de um NPC. Uma vez que o botão é clicado, o NPC
-a execução do script será encerrada e a caixa de mensagem desaparecerá.
+此指令會在訊息視窗中為觸發腳本的角色建立「關閉」按鈕。
+若畫面上目前沒有訊息視窗，腳本會直接結束。
+這是結束 NPC 對話的其中一種方式。
+玩家點擊按鈕後，NPC 腳本會停止執行，訊息視窗也會消失。
 
-	mes "[Mulher]";
-	mes "Terminei de falar com você. Clique no botão fechar.";
+	mes "[女性]";
+	mes "我要說的話已經說完，請點擊關閉按鈕。";
 	close;
-	mes "Este comando não será executado, pois o script foi encerrado.";
+	mes "腳本已經結束，因此這個指令不會執行。";
 
 ---------------------------------------
 
 *close2;
 
-Este comando criará um botão 'fechar' na janela de mensagem para a invocação
-personagem. AVISO: Se nenhuma janela estiver na tela no momento, a execução do script será interrompida
-indefinidamente! Veja 'fechar'. Há uma diferença importante, no entanto - embora
-a caixa de mensagem será fechada, a execução do script não será interrompida e os comandos posteriores
-'close2' ainda será executado, o que significa que um 'end' deve ser usado para parar o script, a menos que você
-faça-o parar de alguma outra maneira.
+此指令也會在訊息視窗中為觸發腳本的角色建立「關閉」按鈕。
+警告：若畫面上目前沒有訊息視窗，腳本執行可能會無限期停住！
+請參閱 'close'。
+兩者的重要差異在於：訊息視窗雖然會關閉，但腳本不會停止，
+因此 'close2' 後面的指令仍會繼續執行。
+除非透過其他方式停止腳本，否則必須使用 'end' 結束執行。
 
-	mes "[Mulher]";
-	mes "Eu vou te teletransportar agora.";
+	mes "[女性]";
+	mes "現在要將你傳送走了。";
 	close2;
-	warp "lugar",50,50;
+	warp "place",50,50;
 	end;
 
-Não espere que as coisas corram bem se você não fizer seus scripts "terminarem".
+若沒有正確結束腳本，請勿預期程式會依照想要的方式運作。
 
 ---------------------------------------
 
 *close3;
 
-O comando é semelhante ao "close", mas o cutin (se houver) é limpo após o fechamento.
+此指令與 'close' 類似，但關閉視窗後也會清除 cutin（若有設定）。
 
 ---------------------------------------
 
 *end;
 
-Este comando interromperá a execução deste script em particular. Os dois
-versões são perfeitamente equivalentes. É a maneira normal de terminar um script que
-não usa 'mes'.
+此指令會停止目前腳本的執行。
+兩種形式的效果完全相同。
+若腳本沒有使用 'mes'，通常會使用此指令結束。
 
 	if (BaseLevel <= 10)
-		npctalk "Olha só, você ainda é um n00b";
+		npctalk "看看你，還是個新手呢！";
 	else if (BaseLevel <= 20)
-		npctalk "Olha só, você está melhorando, mas ainda é um novato";
+		npctalk "你有進步了，但還是個新手。";
 	else if (BaseLevel <= 30)
-		npctalk "Olha só, você está chegando lá, você está quase na segunda profissão agora, certo???";
+		npctalk "你已經快要達到第二職業了，對吧？";
 	else if (BaseLevel <= 40)
-		npctalk "Olha só que você é quase uma segunda profissão";
+		npctalk "你幾乎已經是第二職業了。";
 	end;
 
-Sem o uso de 'end' ele viajaria pelos rótulos até o final do
-script. Se você fosse lvl 10 ou menos, você veria todas as falas, o uso
-de 'end' interrompe isso e finaliza o script.
+若不使用 'end'，腳本會繼續往下執行，直到遇到其他結束條件或腳本結尾。
+例如，若角色等級為 10 或以下，便可能看到所有對話；
+使用 'end' 就能在適當位置停止腳本。
 
 ---------------------------------------
 
-*set <variável>,<expressão>{,<char_id>};
-*set(<variável>,<expressão>{,<id do caractere>})
+*set <變數>,<運算式>{,<char_id>};
+*set(<變數>,<運算式>{,<角色 ID>})
 
-Este comando setá uma variável para o valor que a expressão resulta.
-As variáveis ​​podem ser definidas por meio deste comando ou diretamente, como qualquer outro
-outra linguagem de programação (consulte a seção "Atribuição de variáveis").
+此指令會將變數設定為運算式的計算結果。
+可以透過此指令設定變數，也可以像其他程式語言一樣直接指派
+（請參閱「變數指派」章節）。
 
-Este é o comando de script mais básico e é muito usado sempre que você tenta fazer
-qualquer coisa mais avançada do que apenas imprimir texto em uma caixa de mensagem.
+這是最基本且最常使用的腳本指令之一。
+只要要執行超過單純在訊息視窗顯示文字的進階操作，通常都會用到它。
 
 	set .@x,100;
 
-fará com que .@x seja igual a 100.
+上述指令會將 .@x 設定為 100。
 
-	conjunto .@x,1+5/8+9;
+	set .@x,1+5/8+9;
 
-calculará 1+5/8+9 (que é, surpreendentemente, 10 - lembre-se, todos os números são
-inteiro nesta linguagem) e faça .@x igual a ele.
+會先計算 1+5/8+9，再將結果指定給 .@x。
+由於此腳本語言中的數字都是整數，計算結果為 10。
 
-Retorna a referência da variável (desde o tronco r12870).
+自 trunk r12870 起，此指令會回傳變數參照。
 
 ---------------------------------------
 
-*setd "<nome da variável>",<valor>{,<char_id>};
+*setd "<變數名稱>",<值>{,<char_id>};
 
-Funciona quase de forma idêntica ao conjunto, exceto que o nome da variável é identificado como uma string
-e pode, portanto, ser construído dinamicamente.
+此指令的功能幾乎與 'set' 相同，差異在於變數名稱會以字串指定，
+因此可以動態組合變數名稱。
 
-Este comando é equivalente a:
-	set getd("nome da variável"),<valor>;
+此指令等同於：
+	set getd("變數名稱"),<值>;
 
-Exemplos:
+範例：
 
 	setd ".@var$", "Poporing";
-	mes .@var$; // Exibe "Poporing".
+	mes .@var$; // 顯示 "Poporing"。
 
-	setd ".@" + .@var$ + "123$", "Poporar é legal";
-	mes .@Poporing123$; // Exibe "Poporing é legal".
+	setd ".@" + .@var$ + "123$", "Poporing 很酷";
+	mes .@Poporing123$; // 顯示 "Poporing 很酷"。
 
-OBSERVAÇÃO:
-	'char_id' só funciona para variáveis ​​que não sejam de servidor.
-	O jogador com ID de personagem 'char_id' deve estar online.
+注意：
+	'char_id' 只適用於非伺服器變數。
+	指定 'char_id' 的玩家角色必須在線。
 
 ---------------------------------------
 
-*getd("<nome da variável>")
+*getd("<變數名稱>")
 
-Retorna uma referência a uma variável, o nome pode ser construído dinamicamente.
-Consulte 'setd' para uso.
+回傳變數參照；變數名稱可以動態組合。
+使用方式請參閱 'setd'。
 
-Isso também pode ser usado para set uma matriz dinamicamente:
+也可以使用此函式動態指定陣列：
 	setarray getd(".array[0]"), 1, 2, 3, 4, 5;
 
-Exemplos:
+範例：
 
 	set getd("$varRefence"), 1;
 	set .@i, getd("$" + "pikachu");
 
 ---------------------------------------
 
-*getvariableofnpc(<variável>,"<nome do npc>")
+*getvariableofnpc(<變數>,"<NPC 名稱>")
 
-Retorna uma referência a uma variável NPC (prefixo .) do NPC alvo.
-Isso só pode ser usado para obter variáveis.
+回傳目標 NPC 的 NPC 變數參照（前綴為 .）。
+此函式只能用來取得變數。
 
-Exemplos:
+範例：
 
-//Isso retornará o valor de .var, observe que isso não pode ser usado, pois o valor não é capturado.
+// 取得 .var 的參照；請注意，單獨呼叫不會擷取或顯示其值。
 	getvariableofnpc(.var,"TargetNPC");
 
-//Isso setá a variável .v para o valor da variável .var do TargetNPC.
-	set .v, obtervariáveldenpc(.var,"TargetNPC");
+// 將 TargetNPC 的 .var 值指定給目前 NPC 的 .v。
+	set .v, getvariableofnpc(.var,"TargetNPC");
 
-//Isso setá a variável .var do TargetNPC como 1.
+// 將 TargetNPC 的 .var 設定為 1。
 	set getvariableofnpc(.var,"TargetNPC"), 1;
 
-Nota: embora os objetos de função possam ter .variables,
-getvariableofnpc não funcionará neles.
+注意：函式物件也可以有 .變數，
+但 getvariableofnpc 無法用於函式物件。
 
 ---------------------------------------
 
-*getvar <variável>,<char_id>;
+*getvar <變數>,<char_id>;
 
-Obter valor variável do jogador especificado. Apenas variáveis ​​de jogador/conta
-podem ser usados ​​(variável de caractere temporária "@", permanente
-caractere "", conta local permanente "#" e conta global permanente "##").
+取得指定玩家的變數值。
+僅能使用玩家／帳號變數，包括角色暫時變數（"@"）、
+角色永久變數（無前綴）、永久本地帳號變數（"#"）
+及永久全域帳號變數（"##"）。
 
 ---------------------------------------
 
