@@ -134,7 +134,7 @@ Body:
   - Id: 4
     Name: 活動管理員
     Inherit:
-      Support: true
+      支援人員: true
     Level: 1
     Commands:
       monster: true
@@ -177,7 +177,7 @@ Body:
     Name: VIP
     # 可執行一般玩家能執行的所有操作。
     Inherit:
-      Player: true
+      玩家: true
     Level: 0
     Commands:
       rates: true
@@ -185,7 +185,7 @@ Body:
   - Id: 10
     Name: 執法人員
     Inherit:
-      Support: true
+      支援人員: true
     Level: 2
     Commands:
       hide: true
@@ -221,7 +221,7 @@ Body:
     Name: 管理員
     Level: 99
     Inherit:
-      Support: true
+      支援人員: true
       執法人員: true
     LogCommands: true
     Permissions:
