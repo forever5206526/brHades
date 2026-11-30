@@ -623,7 +623,7 @@ int32 instance_create(int32 owner_id, const char *name, e_instance_mode mode) {
 			break;
 		case IM_CHAR:
 			if (!(sd = map_charid2sd(owner_id))) {
-				ShowError("instance_create：找不到副本 '%s' 所需的角色 ID %d。\n", owner_id, name);
+				ShowError("instance_create：找不到角色 ID %d，無法建立副本 '%s'。\n", owner_id, name);
 				return -2;
 			}
 			if (sd->instance_id > 0)
@@ -631,7 +631,7 @@ int32 instance_create(int32 owner_id, const char *name, e_instance_mode mode) {
 			break;
 		case IM_PARTY:
 			if (!(pd = party_search(owner_id))) {
-				ShowError("instance_create：找不到副本 '%s' 所需的隊伍 ID %d。\n", owner_id, name);
+				ShowError("instance_create：找不到隊伍 ID %d，無法建立副本 '%s'。\n", owner_id, name);
 				return -2;
 			}
 			if (pd->instance_id > 0)
@@ -639,7 +639,7 @@ int32 instance_create(int32 owner_id, const char *name, e_instance_mode mode) {
 			break;
 		case IM_GUILD:
 			if (!(gd = guild_search(owner_id))) {
-				ShowError("instance_create：找不到副本 '%s' 所需的公會 ID %d。\n", owner_id, name);
+				ShowError("instance_create：找不到公會 ID %d，無法建立副本 '%s'。\n", owner_id, name);
 				return -2;
 			}
 			if (gd->instance_id > 0)
@@ -647,14 +647,14 @@ int32 instance_create(int32 owner_id, const char *name, e_instance_mode mode) {
 			break;
 		case IM_CLAN:
 			if (!(cd = clan_search(owner_id))) {
-				ShowError("instance_create：找不到副本 '%s' 所需的氏族 ID %d。\n", owner_id, name);
+				ShowError("instance_create：找不到氏族 ID %d，無法建立副本 '%s'。\n", owner_id, name);
 				return -2;
 			}
 			if (cd->instance_id > 0)
 				return -3; // Clan already instancing
 			break;
 		default:
-			ShowError("instance_create：副本名稱 %s 的擁有者 ID %d 指定了未知模式 %u。\n", mode, owner_id, name);
+			ShowError("instance_create：未知的副本模式 %u（擁有者 ID：%d，副本名稱：%s）。\n", mode, owner_id, name);
 			return -2;
 	}
 
