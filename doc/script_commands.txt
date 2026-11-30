@@ -8815,128 +8815,125 @@ Exemplo:
 
 範例：
 
-	.@var = atoi("11"); // Define .@var como 11
-	.@var = axtoi("FF"); // Define .@var como 255
-	mes axtoi("11"); // Exibe 17 (1 = 1, 10 = 16)
-	.@var = strtol("11", 10); // Define .@var como 11 (11 base 10)
-	.@var = strtol("11", 16); // Define .@var como 17 (11 base 16)
-	.@var = strtol("11", 0); // Define .@var como 11 (11 base 10, detectado automaticamente)
-	.@var = strtol("0x11", 0); // Define .@var como 17 (11 base 16, detectado automaticamente devido ao prefixo "0x")
-	.@var = strtol("011", 0); // Define .@var como 9 (11 base 8, detectado automaticamente devido ao prefixo "0")
-	.@var = strtol("11", 2); // Define .@var como 3 (binário 11)
+	.@var = atoi("11"); // .@var 的結果為 11。
+	.@var = axtoi("FF"); // .@var 的結果為 255。
+	mes axtoi("11"); // 輸出 17（1 = 1，10 = 16）。
+	.@var = strtol("11", 10); // .@var 的結果為 11（十進位 11）。
+	.@var = strtol("11", 16); // .@var 的結果為 17（十六進位 11）。
+	.@var = strtol("11", 0); // .@var 的結果為 11（自動偵測為十進位 11）。
+	.@var = strtol("0x11", 0); // .@var 的結果為 17（因為前綴 "0x" 而自動偵測為十六進位 11）。
+	.@var = strtol("011", 0); // .@var 的結果為 9（因為前綴 "0" 而自動偵測為八進位 11）。
+	.@var = strtol("11", 2); // .@var 的結果為 3（二進位 11）。
 
 ---------------------------------------
 
-*comparar("<string>","<substring>")
+*compare("<string>","<substring>")
 
-Este comando retorna 1 ou 0 quando a substring está na string principal (1) ou não (0).
-Este comando não diferencia maiúsculas de minúsculas.
+若子字串存在於主字串中，則回傳 1；否則回傳 0。
+此指令不區分大小寫。
 
 範例：
-	//dothis; será executado ('Bloody Murderer' contém 'Blood').
-	if (compare("Assassino Sangrento","Sangue"))
-		faça isso;
+	// dothis; 會執行（'Bloody Murderer' 包含 'Blood'）。
+	if (compare("Bloody Murderer","Blood"))
+		dothis;
 
-	//dothat; não será executado ('Blood butterfly' não contém 'Bloody').
-	if (compare("Borboleta de Sangue","Sangrento"))
-		faça isso;
+	// dothat; 不會執行（'Blood butterfly' 不包含 'Bloody'）。
+	if (compare("Blood butterfly","Bloody"))
+		dothat;
 
 ---------------------------------------
 
 *strcmp("<sequência de caracteres>","<sequência de caracteres>")
 
-Este comando compara duas strings e retorna um valor:
-   1: sequência 1 > sequência 2
-   0: as strings são iguais
-  -1: sequência 1 < sequência 2
+此指令會比較兩個字串並回傳以下數值：
+   1：字串 1 > 字串 2
+   0：兩個字串相同
+  -1：字串 1 < 字串 2
 
 ---------------------------------------
 
 *getstrlen("<string>")
 
-Esta função retornará o comprimento da string fornecida como argumento. É
-útil para verificar se alguma coisa inserida pelo jogador excede os limites de comprimento do nome e
-outros limites de comprimento e pedindo que eles tentem inserir outra coisa.
+此函式會回傳指定字串的長度。
+可用來檢查玩家輸入的內容是否超過角色名稱或其他欄位的長度限制，並要求玩家重新輸入。
 
 ---------------------------------------
 
 *charisalpha("<string>",<posição>)
 
-Esta função retornará 1 se o número do caractere Posição na string fornecida
-é uma letra, 0 se não for uma letra, mas um dígito ou um espaço.
-A primeira letra é a posição 0.
+若指定字串中 <位置> 的字元是字母，則回傳 1；若不是字母（例如數字或空格），則回傳 0。
+第一個字元的位置為 0。
 
 ---------------------------------------
 
 *charat(<string>,<índice>)
 
-Retorna char no índice especificado. Se o índice estiver fora do intervalo, retorna string vazia.
-A primeira letra de uma string é o índice 0.
+回傳指定索引位置的字元。若索引超出範圍，則回傳空字串。
+字串的第一個字元索引為 0。
 
-Exemplo:
-	charat("Esta é uma string", 10); //retorna "s"
+範例：
+	charat("This is a string", 10); // 回傳 "s"。
 
 ---------------------------------------
 
 *setchar(<string>,<caractere>,<índice>)
 
-Retorna a string original com o char no índice especificado definido como
-char especificado. Se o índice estiver fora do intervalo, a string original será retornada.
-Somente o 1º caractere no parâmetro <char> será usado.
+回傳原始字串，並將指定索引位置的字元替換為 <char>。
+若索引超出範圍，則回傳原始字串。
+只會使用 <char> 參數中的第一個字元。
 
-Exemplo:
-	setchar("Gato", "B", 0); //retorna "Morcego"
+範例：
+	setchar("Cat", "B", 0); // 回傳 "Bat"。
 
 ---------------------------------------
 
 *insertchar(<string>,<caractere>,<índice>)
 
-Retorna a string original com o caractere especificado inserido no local especificado
-índice. Se o índice estiver fora do intervalo, o char será inserido no final do
-string que é mais próximo. Somente o 1º char no parâmetro <char> será usado.
+回傳原始字串，並在指定索引位置插入指定字元。
+若索引超出範圍，則會將字元插入最接近的字串端點。
+只會使用 <char> 參數中的第一個字元。
 
-Exemplo:
-	insertchar("riso", "s", 0); //retorna "massacre"
+範例：
+	insertchar("laugh", "s", 0); // 回傳 "slaugh"。
 
 ---------------------------------------
 
 *delchar(<string>,<índice>)
 
-Retorna a string original com o caractere no índice especificado removido.
-Se o índice estiver fora do intervalo, a string original será retornada.
+回傳原始字串，並移除指定索引位置的字元。
+若索引超出範圍，則回傳原始字串。
 
-Exemplo:
-	delchar("Dieta", 3); //retorna "Morrer"
+範例：
+	delchar("Diet", 3); // 回傳 "Die"。
 
 ---------------------------------------
 
 *strtoupper(<string>)
 *strtolower(<string>)
 
-Retorna a string especificada em sua forma maiúscula/minúscula.
-Todos os caracteres não alfa serão preservados.
+回傳指定字串的大寫或小寫形式。
+所有非字母字元都會保留。
 
-Exemplo:
-	strtoupper("O pato é azul!!"); //retorna "O PATO É AZUL!!"
+範例：
+	strtoupper("The duck is blue!!"); // 回傳 "THE DUCK IS BLUE!!"。
 
 ---------------------------------------
 
 *charisupper(<string>,<índice>)
 *charislower(<string>,<índice>)
 
-Retorna 1 se o caractere no índice especificado da string especificada for
-maiúsculas/minúsculas. Caso contrário, 0. Caracteres que não sejam do alfabeto retornarão 0.
+若指定字串中索引位置的字元為大寫或小寫字母，則回傳 1；否則回傳 0。
+非字母字元一律回傳 0。
 
-Exemplo:
-	charisupper("brHades", 1); //retorna 1
+範例：
+	charisupper("brHades", 1); // 回傳 1。
 
 ---------------------------------------
 
 *substr(<string>,<índice_inicial>,<índice_final>)
 
-Retorna a substring da string especificada, inclusive entre o conjunto
-índices. Se os índices estiverem fora do intervalo, ou o índice inicial estiver após o final
-índice, uma string vazia será retornada.
+回傳指定字串中，包含起始與結束索引位置的子字串。
+若索引超出範圍，或起始索引大於結束索引，則回傳空字串。
 
 Exemplo:
 	substr("foobar", 3, 5); //retorna "bar"
