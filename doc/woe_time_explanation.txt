@@ -1,102 +1,88 @@
-//===== rAthena Documentation ================================
-//= WoE Time Explanation
-//===== By: ==================================================
+//===== HadePanda 文件 =======================================
+//= 城戰時間設定說明
+//===== 作者： ===============================================
 //= erKURITA
-//===== Last Updated: ========================================
+//===== 最後更新： ===========================================
 //= 20161206
-//===== Description: =========================================
-//= Details on the behavior of the default WoE controller.
+//===== 說明： ===============================================
+//= 預設城戰控制器的運作方式。
 //============================================================
 
-There are 2 main commands that determine WoE times:
-OnClock<time>: and gettime(<type>).
+決定城戰時間的主要指令有兩種：
+OnClock<時間>：以及 gettime(<類型>)。
 
-OnClock<time> triggers when <time> is reached.
-The format is HHMM, where H = hour, M = minute.
-OnClock2350: would run at 23:50, server time.
+OnClock<時間> 會在指定時間到達時觸發。
+時間格式為 HHMM，其中 H 代表小時，M 代表分鐘。
+例如 OnClock2350: 會在伺服器時間 23:50 執行。
 
-gettime(<type>) is a function that checks for certain
-information regarding time. The types are:
+gettime(<類型>) 是用來取得特定時間資訊的函式。可使用的類型如下：
 
-	DT_SECOND - Seconds (of the current minute)
-	DT_MINUTE - Minutes (of the current hour)
-	DT_HOUR - Hour (of the current day)
-	DT_DAYOFWEEK - Week day (constants for MONDAY to SUNDAY are available)
-	DT_DAYOFMONTH - Day of the current month
-	DT_MONTH - Month (constants for JANUARY to DECEMBER are available)
-	DT_YEAR - Year
-	DT_DAYOFYEAR - Day of the year
+	DT_SECOND - 目前分鐘中的秒數
+	DT_MINUTE - 目前小時中的分鐘數
+	DT_HOUR - 當天的小時
+	DT_DAYOFWEEK - 星期（可使用 MONDAY 至 SUNDAY 常數）
+	DT_DAYOFMONTH - 當月日期
+	DT_MONTH - 月份（可使用 JANUARY 至 DECEMBER 常數）
+	DT_YEAR - 年份
+	DT_DAYOFYEAR - 當年度第幾天
 
-This way, we can check for a desired minute, hour, day, month, etc.
+透過這些資訊，可以判斷指定的分鐘、小時、星期、月份等條件。
 
 -------------------------------------------------------------------------------
 
-Now the structure:
+以下為城戰時間控制範例：
 
-	OnClock2100:	// Start time for Tuesday and Thursday
-	OnClock2300:	// End time for Tuesday and Thursday
-	OnClock1600:	// Start time for Saturday
-	OnClock1800:	// End time for Saturday
+	OnClock2100:	// 星期二與星期四開始時間
+	OnClock2300:	// 星期二與星期四結束時間
+	OnClock1600:	// 星期六開始時間
+	OnClock1800:	// 星期六結束時間
 
-These 4 labels will run one after the other, reaching the next check:
+上述四個標籤會依序執行，並進入下一個條件檢查：
 
 	if((gettime(DT_DAYOFWEEK)==TUESDAY) && (gettime(DT_HOUR)>=21 && gettime(DT_HOUR)<23)) goto L_Start;
 	if((gettime(DT_DAYOFWEEK)==THURSDAY) && (gettime(DT_HOUR)>=21 && gettime(DT_HOUR)<23)) goto L_Start;
 	if((gettime(DT_DAYOFWEEK)==SATURDAY) && (gettime(DT_HOUR)>=16 && gettime(DT_HOUR)<18)) goto L_Start;
 
-This part will check for the times. Since both Start and End times run
-through the same chain of commands, these are important checks to ensure
-it's the right time. Let's take the following example:
+這些條件用來檢查目前是否處於城戰時段。由於開始與結束標籤會經過相同的指令流程，因此必須確認星期與小時是否符合條件。
+
+例如：
 
 	if((gettime(DT_DAYOFWEEK)==TUESDAY) && (gettime(DT_HOUR)>=21 && gettime(DT_HOUR)<23))
 
-The first gettime() is checking for a type DT_DAYOFWEEK, the day of the week, and it's
-comparing it to the one desired, which is TUESDAY. The function will
-return either true or false.
+第一個 gettime() 取得星期，並與 TUESDAY 比較，結果為真或假。
+第二個 gettime() 取得小時，檢查是否大於或等於 21。
+第三個 gettime() 再次取得小時，檢查是否小於 23。
 
-The second gettime is checking type DT_HOUR, the hour, and it's comparing
-it to 21. If the first part is greater than or equal to (>=) the second part,
-the comparison will return 1.
-
-The third and last gettime is checking again for the hour, but the time has to be less
-than the specified time (in this case, 23).
-
-Now, look at the parentheses. Parentheses are very important when making comparisons
-and conditions. Check the order of these. I'll place dummy characters for this example:
+括號在條件判斷中非常重要，必須確認邏輯運算的優先順序。例如：
 
 	if ((X && (Y && Z)) goto L_Start;
 
-It's saying, if Y and Z are true, the condition is met. Now let's use another set
-of dummy characters. We're checking if (Y && Z) = G:
+代表 Y 與 Z 都成立時，內層條件才成立。若將 (Y && Z) 視為 G，則可寫成：
 
 	if (X && G) goto L_Start;
 
-It's saying that if X and G are true, the condition is met, thus proceeding to L_Start.
+表示 X 與 G 都成立時，才會跳轉至 L_Start。
 
-Now, the last part of the script, regarding the end of WoE time:
+以下為城戰結束時間的判斷：
 
 	if((gettime(DT_DAYOFWEEK)==TUESDAY) && (gettime(DT_HOUR)==23)) goto L_End;
 	if((gettime(DT_DAYOFWEEK)==THURSDAY) && (gettime(DT_HOUR)==23)) goto L_End;
 	if((gettime(DT_DAYOFWEEK)==SATURDAY) && (gettime(DT_HOUR)==18)) goto L_End;
 	end;
 
-This is the same as before, but it's checking for the day in the first gettime() and
-the hour on the second. If both conditions are true, WoE will end. We're checking 
-here for the end time, not the start.
+此處同樣先檢查星期，再檢查小時；兩項條件都成立時，城戰才會結束。
 
-Another important thing is "OnAgitInit:". This special label will be run as soon as the
-castle data is loaded from the char data. It will check for the above start and end times
-to see if it's in WoE time, hence why the hours have to be checked.
+另一個重要標籤是「OnAgitInit:」。城堡資料從角色伺服器載入後，此特殊標籤便會執行。它會依上述開始與結束時間檢查目前是否處於城戰時段，因此必須正確設定小時條件。
 
 -------------------------------------------------------------------------------
 
-An example of how to set the WoE so it starts on Monday, at 4 pm and ends up at 10 pm:
+以下範例設定城戰於星期一下午 4 點開始，晚上 10 點結束：
 
-	OnClock1600: // 16:00 = 4 pm
-	OnClock2200: // 22:00 = 10 pm
+	OnClock1600: // 16:00，即下午 4 點
+	OnClock2200: // 22:00，即晚上 10 點
 
-	OnAgitInit: // This can only be written once: put OnClock above and the checks below.
+	OnAgitInit: // 此標籤只能設定一次；請將 OnClock 標籤放在前面，再加入以下條件。
 
 	if ((gettime(DT_DAYOFWEEK)==MONDAY) && (gettime(DT_HOUR)>=16 && gettime(DT_HOUR)<22)) goto L_Start;
-	if ((gettime(DT_DAYOFWEEK)==MONDAY) && (gettime(DT_HOUR)==22) goto L_End;
-	end; // Don't forget this!
+	if ((gettime(DT_DAYOFWEEK)==MONDAY) && (gettime(DT_HOUR)==22)) goto L_End;
+	end; // 請勿省略此行
