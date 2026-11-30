@@ -1,12 +1,12 @@
 ###########################################################################
-# Guild Castles Database
+# 公會城堡資料庫
 ###########################################################################
 #
-# Guild Castles Settings
+# 公會城堡設定
 #
 ###########################################################################
-# - Id                Unique ID of the castle.
-#   Map               Map name to be considered as the castle map.
-#   Name              Name of the castle (used by scripts and guardian name tags).
-#   Npc               NPC unique name to invoke ::OnGuildBreak on, when a occupied castle is abandoned during guild break.
+# - Id                城堡的唯一 ID。
+#   Map               作為城堡地圖的地圖名稱。
+#   Name              城堡名稱（供腳本及守護者名稱標籤使用）。
+#   Npc               公會戰期間放棄已占領城堡時，用來呼叫 ::OnGuildBreak 的 NPC 唯一名稱。
 ###########################################################################
