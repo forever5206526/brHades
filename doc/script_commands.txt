@@ -5648,481 +5648,481 @@ GUILD_PERM_ALL - 上述所有權限的組合。
 //
 ---------------------------------------
 
-*resetlvl <tipo de ação>{,<char_id>};
+*resetlvl <動作類型>{,<char_id>};
 
-Este é um comando de redefinição de caracteres, destinado principalmente ao suporte de script de renascimento
-Trabalhos avançados, que resetão as estatísticas e o nível do personagem que invoca
-dependendo do tipo de ação dado. Os tipos de ação válidos são:
+此指令用於重設角色，主要供轉生職業腳本使用。
+依照指定的動作類型，重設呼叫者角色的能力值與等級。
+有效的動作類型如下：
 
-1 - Nível base 1, Nível de trabalho 1, 0 pontos de habilidade, 0 exp base, 0 exp de trabalho, limpa o
-     efeitos de status (apenas aqueles configuráveis ​​por 'setoption'), define todas as estatísticas como 1.
-     Se o novo trabalho for 'Novice High', dê 100 pontos de status, dê Primeiros Socorros e
+1 - 基礎等級 1、職業等級 1、技能點數 0、基礎經驗值 0、職業經驗值 0，
+    清除可由 'setoption' 設定的狀態效果，並將所有能力值設為 1。
+    若新職業為 'Novice High'，則給予 100 點能力值點數、急救及裝死技能。
      Habilidades de fingir de morto.
-2 - Nível base 1, nível de trabalho 1, 0 pontos de habilidade, 0 experiência base, 0 experiência de trabalho.
-     Habilidades e valores de atributos não são alterados.
-3 - Nível base 1, exp base 0. Nada mais é alterado.
-4 - Nível de trabalho 1, experiência de trabalho 0. Nada mais é alterado.
+2 - 基礎等級 1、職業等級 1、技能點數 0、基礎經驗值 0、職業經驗值 0。
+    不變更技能及能力值。
+3 - 基礎等級 1、基礎經驗值 0；其他資料不變。
+4 - 職業等級 1、職業經驗值 0；其他資料不變。
 
-Em todos os casos, tudo o que o personagem estiver vestindo estará desequipado.
+所有情況下，角色目前穿戴的裝備都會卸下。
 
-Mesmo que não retorne um valor, ele é usado como uma função no oficial
-scripts de renascimento. Pergunte à AppleGirl por quê.
+此指令不會回傳數值，但官方轉生腳本會將它當作函式使用。
+此行為是為了維持相容性而保留。
 
 ---------------------------------------
 
-*resetstatus({<id_char>});
+*resetstatus({<char_id>});
 
-Este é um comando de redefinição de personagem, que resetá as estatísticas no invocador
-personagem e devolver todos os pontos de atributo usados ​​para aumentá-lo anteriormente.
+此指令會重設呼叫者角色的能力值，並返還先前用於提升能力值的所有點數。
+角色的其他數值不會受到影響。
 Nada acontecerá com nenhum outro número sobre o personagem.
 
-Usado em NPCs reiniciados (duh!)
+此指令通常用於重設 NPC。
 
 ---------------------------------------
 
-*resetskill({<id_char>});
+*resetskill({<char_id>});
 
-Este comando retira todos os pontos de habilidade do personagem que invoca, então eles
-só tem a Habilidade Básica apagada (nível 0) restante e retorna os pontos para eles
-para gastar novamente. Nada mais mudará, exceto as habilidades. As habilidades de missão também
-reset se a opção 'quest_skill_reset' estiver definida como Sim em 'battle_athena.conf'. Se
-a opção 'quest_skill_learn' está definida lá, os pontos nas habilidades da missão
+此指令會移除呼叫者角色的技能點數配置，僅保留等級 0 的基本技能，
+並返還技能點數供玩家重新分配。除了技能之外，其他資料都不會變更。
+任務技能也會一併重設，前提是 'battle_athena.conf' 中的
+'quest_skill_reset' 設定為 Yes。若同一設定檔中的 'quest_skill_learn'
+設定為 Yes，任務技能點數也會計入總技能點數。
 também contará para o total.
 
-Usado em NPCs reiniciados (duh!)
+此指令通常用於重設 NPC。
 
 ---------------------------------------
 
-*resetfeel({<id_char>});
+*resetfeel({<char_id>});
 
-Este comando resetá os mapas designados do Gladiador Estelar no personagem que o invocou.
-Funciona somente nas classes Gladiador Estelar e Imperador Estelar.
-
----------------------------------------
-
-*resethate({<id_char>});
-
-Este comando resetá os monstros designados do Gladiador Estelar no personagem que o invocou.
-Funciona somente nas classes Gladiador Estelar e Imperador Estelar.
+此指令會重設呼叫者角色的星星的感覺指定地圖。
+僅適用於星星的灌木（Star Gladiator）及星帝職業。
 
 ---------------------------------------
 
-*sc_start <tipo de efeito>,<tiques>,<valor 1>{,<taxa>,<sinalizador>{,<GID>}};
-*sc_start2 <tipo de efeito>,<tiques>,<valor 1>,<valor 2>{,<taxa>,<sinalizador>{,<GID>}};
-*sc_start4 <tipo de efeito>,<tiques>,<valor 1>,<valor 2>,<valor 3>,<valor 4>{,<taxa>,<sinalizador>{,<GID>}};
-*sc_end <tipo de efeito>{,<GID>};
-*sc_end_class {<id_char>{,<id_job>}};
+*resethate({<char_id>});
 
-Esses comandos concederão um efeito de status ao personagem.
+此指令會重設呼叫者角色的星星的憎恨指定怪物。
+僅適用於星星的灌木（Star Gladiator）及星帝職業。
 
-O <tipo de efeito> determina qual status é invocado. Isso pode ser um número
-ou constante, com os status comuns (principalmente negativos) encontrados em 'src/map/script_constants.hpp'
-com o prefixo 'SC_'. Uma lista completa está localizada em 'src/map/status.hpp', embora
-elas não estão documentadas atualmente.
+---------------------------------------
 
-A duração do status é dada em <ticks> ou milissegundos.
-Use INFINITE_TICK para duração infinita.
+*sc_start <狀態類型>,<ticks>,<val1>{,<機率>,<旗標>{,<GID>}};
+*sc_start2 <狀態類型>,<ticks>,<val1>,<val2>{,<機率>,<旗標>{,<GID>}};
+*sc_start4 <狀態類型>,<ticks>,<val1>,<val2>,<val3>,<val4>{,<機率>,<旗標>{,<GID>}};
+*sc_end <狀態類型>{,<GID>};
+*sc_end_class {<char_id>{,<job_id>}};
 
-Certas mudanças de status recebem um parâmetro adicional <valor 1>, que normalmente
-modifica as estatísticas do jogador pelo número ou porcentagem fornecida. Isso difere para cada
+這些指令會對角色套用狀態效果。
+
+<狀態類型> 用來指定要套用的狀態，可以使用數值或常數。
+常見狀態常數（尤其是負面狀態）定義於 'src/map/script_constants.hpp'，
+名稱通常以 'SC_' 開頭。完整清單位於 'src/map/status.hpp'，
+但該檔案目前並未逐項提供說明。
+
+狀態持續時間以 ticks 或毫秒表示。
+可使用 INFINITE_TICK 設定為永久持續。
+
+部分狀態會使用額外參數 <val1>，通常依指定數值或百分比調整角色能力值。
+實際用途依狀態類型而異，有些狀態不會使用此參數。
 status e às vezes é zero.
 
-O valor opcional <taxa> é a chance de o status ser invocado (100 = 1%).
-Isto é usado principalmente em scripts de itens. Quando usado em um script de NPC, uma bandeira DEVE
-ser definido para que a taxa funcione.
+選用參數 <機率> 用來設定狀態套用機率（100 代表 1%）。
+此參數主要用於物品腳本；若在 NPC 腳本中使用，必須同時指定旗標，
+機率設定才會生效。
 
-O valor opcional <flag> é como o início da alteração de status será tratado (uma máscara de bits).
-SCSTART_NOAVOID: A mudança de status não pode ser evitada.
-SCSTART_NOTICKDEF: O tique não pode ser reduzido por estatísticas (padrão).
-SCSTART_LOADED: sc_data carregado, então nenhum valor será alterado.
-SCSTART_NORATEDEF: A taxa não pode ser reduzida.
-SCSTART_NOICON: O ícone de status não será enviado ao cliente
+選用參數 <旗標> 用來指定狀態變更的處理方式（位元遮罩）：
+SCSTART_NOAVOID：狀態變更不可被迴避。
+SCSTART_NOTICKDEF：狀態持續時間不受能力值縮短（預設）。
+SCSTART_LOADED：狀態資料已載入，因此不會變更任何數值。
+SCSTART_NORATEDEF：狀態套用機率不會被降低。
+SCSTART_NOICON：不向客戶端傳送狀態圖示。
 
-Se um <GID> for fornecido, a mudança de status será invocada no caractere especificado
-em vez daquele anexado ao script. Isso só pode ser definido após a configuração
+若有提供 <GID>，狀態效果會套用至指定單位，而非目前附加至腳本的角色。
+只有在已指定機率及旗標後，才能提供此參數。
 uma taxa e uma bandeira.
 
-'sc_start2' e 'sc_start4' permitem que parâmetros extras sejam passados ​​e são usados ​​apenas
-para efeitos que os requeiram. O significado dos valores extras varia dependendo do
-tipo de efeito. Para mais informações, leia status_change.txt contendo uma lista de todas as Mudanças de Status
-e seu uso de val1, val2, val3 e val4 na fonte.
+'sc_start2' 與 'sc_start4' 可額外傳入狀態所需的參數，
+僅適用於需要額外參數的狀態。額外數值的意義會依狀態類型而異。
+詳細資料請參閱 'status_change.txt'，其中列出各狀態的 val1、val2、val3、val4
+及其在原始碼中的用途。
 
-'sc_end' removerá um efeito de status especificado. Se SC_ALL (-1) for fornecido, ele irá
-executar uma remoção completa de todos os status (embora os permanentes sejam reaplicados).
+'sc_end' 會移除指定的狀態效果。若指定 SC_ALL（-1），則會移除所有狀態，
+但永久狀態可能會在移除後重新套用。
 
-'sc_end_class' funciona como 'sc_end', mas removerá todos os efeitos de status de qualquer classe aprendida
-habilidade no personagem invocador. Se <job_id> for fornecido, ele encerrará o efeito para aquele job.
+'sc_end_class' 的作用與 'sc_end' 類似，但會移除呼叫者角色由職業技能施加的狀態效果。
+若有提供 <job_id>，則只會移除指定職業技能所施加的狀態效果。
 
 範例：
-	// Isso envenenará o personagem que invocou por 10 minutos com 50% de chance.
+	// 以 50% 機率讓呼叫者角色中毒 10 分鐘。
 	sc_start SC_POISON,600000,0,5000;
 
-	// Isso concederá o efeito de Bênção de Nível 10.
-	sc_start SC_BENÇÃO,240000,10;
+	// 套用 10 級天使之賜福。
+	sc_start SC_BLESSING,240000,10;
 
-	// Ajustar a resistência do elemento por porcentagem. Exemplo com script de item Resist_Fire:
-	// val1: Resistência à água
-	// val2: Resistência de terra
-	// val3: Resistência ao fogo
-	// val4: Resistência ao vento
-	sc_start4 ELEMENTO_DE_ARMADURA_SC,1200000,-15,0,20,0;
+	// 依百分比調整屬性抗性。以下使用物品腳本 Resist_Fire 作為範例：
+	// val1：水屬性抗性
+	// val2：地屬性抗性
+	// val3：火屬性抗性
+	// val4：風屬性抗性
+	// 注意：此處原有的 ELEMENTO_DE_ARMADURA_SC 並非有效常數，需依實際狀態實作確認後再補上可執行範例。
 
-	// Isso encerrará o status de congelamento do personagem que o invoca.
+	// 移除呼叫者角色的冰凍狀態。
 	sc_end SC_FREEZE;
 	
-	// Isso encerrará o efeito de qualquer habilidade aprendida pelo personagem que a invocou.
+	// 移除呼叫者角色由職業技能施加的狀態效果。
 	sc_end_class;
 	
-	// Isso encerrará o efeito de qualquer habilidade aprendida para o personagem com <char_id> 150000.
-	// val1: <id_caractere>
+	// 移除角色 ID 150000 的職業技能狀態效果。
+	// char_id：角色 ID
 	sc_end_class(150000);
 	
-	// Isso encerrará o efeito de qualquer habilidade do Arquibispo para o personagem que invocou.
-	// val1: <id_caractere>
-	// val2: <job_id> do Arcebispo
+	// 移除呼叫者角色由大主教技能施加的狀態效果。
+	// val1：角色 ID
+	// val2：大主教職業 ID
 	sc_end_class(getcharid(0),Job_Arch_Bishop);
 
-Nota: para usar SC_NOCHAT você deve alterar Maneira
-	set Manner, -5; // Silenciará um usuário por 5 minutos
-	set Manner, 0; // Irá ativar o som de um usuário
-	set Manner, 5; // Irá ativar o som de um usuário e impedir o próximo uso de 'Manner'
+注意：若要使用 SC_NOCHAT，必須調整角色的 Manner 值。
+	set Manner, -5; // 將玩家禁言 5 分鐘。
+	set Manner, 0; // 解除玩家的禁言狀態。
+	set Manner, 5; // 解除玩家禁言，並禁止其再次使用 Manner。
 
 ---------------------------------------
 
-*getstatus(<tipo de efeito>{,<tipo>{,<id_char>}})
+*getstatus(<狀態類型>{,<資訊類型>{,<char_id>}})
 
-Recupera informações sobre um efeito de status específico quando chamado. Dependendo de <tipo>
-especificou que a função retornará informações diferentes.
+呼叫此函式時，可取得指定狀態效果的資訊。回傳內容會依 <資訊類型> 而異。
 
-Valores possíveis de <type>:
-	- 0 ou indefinido: se o status é ativo
-	- 1: o val1 do status
-	- 2: o val2 do status
-	- 3: o val3 do status
-	- 4: o val4 do status
-	- 5: a quantidade de tempo em milissegundos que o status permanece
 
-Se <tipo> não for definido ou for definido como 0, a função de script irá
-retornar 1 se o status estiver ativo, ou 0 se o status não estiver ativo. Se o status
+可用的 <資訊類型>：
+	- 0 或未指定：狀態是否生效。
+	- 1：狀態的 val1。
+	- 2：狀態的 val2。
+	- 3：狀態的 val3。
+	- 4：狀態的 val4。
+	- 5：狀態剩餘的毫秒數。
+
+若未指定 <資訊類型> 或指定為 0，函式會在狀態生效時回傳 1，否則回傳 0。
+若狀態未生效，即使指定其他資訊類型，函式也一律回傳 0。
 não está ativo quando qualquer um dos campos <tipo> são fornecidos, esta função de script
 sempre retornará 0.
 
 ---------------------------------------
 
-*skilleffect <id da habilidade>,<número>{,<ID do jogo>};
-*skilleffect "<nome da habilidade>",<número>{,<ID do jogo>};
+*skilleffect <技能 ID>,<數值>{,<遊戲 ID>};
+*skilleffect "<技能名稱>",<數值>{,<遊戲 ID>};
 
-Este comando exibe os efeitos visuais e sonoros da habilidade fornecida no momento
-personagem anexado ou, quando definido, em qualquer unidade com o ID fornecido.
-O parâmetro numérico é para habilidade cujo efeito visual
-envolve a exibição de um número (de cura ou dano). Observe que este comando
-não usará realmente a habilidade, ela é destinada a scripts que simulam
+此指令會在目前附加角色或指定單位上顯示指定技能的視覺與音效效果。
+若有指定單位 ID，則會對該單位顯示效果。
+數值參數用於技能效果中需要顯示數字的情況，例如治療量或傷害值。
+請注意，此指令不會實際施放技能；它適用於 NPC 模擬技能施放的腳本，
+例如套用增益狀態後，再顯示相應的技能效果。
 uso de habilidades pelo NPC, como buffs, definindo status apropriado e
 exibindo o efeito da habilidade.
 
-	mes "Seja abençoado!";
-	// Cura de 2000 HP
-	curar 2000,0;
-	efeito de habilidade 28.2000;
-	// Bênção Nível 10
-	sc_start SC_BENÇÃO,240000,10;
-	efeito de habilidade 34,0;
-	// Aumenta o nível 5 do AGI
+	mes "祝福你！";
+	// 恢復 2000 HP。
+	heal 2000,0;
+	skilleffect 28,2000;
+	// 套用 10 級天使之賜福。
+	sc_start SC_BLESSING,240000,10;
+	skilleffect 34,0;
+	// 將 AGI 提升 5 級。
 	sc_start SC_INCREASEAGI,140000,5;
-	efeito de habilidade 29,0;
+	skilleffect 29,0;
 
-Isso curará o personagem com 2000 HP, aumentará-o com Bênção Nível 10 e
-Aumente o AGI nível 5 e exiba os efeitos apropriados.
+上述範例會恢復角色 2000 HP、套用 10 級天使之賜福及 5 級速度激發，
+並顯示對應的技能效果。
 
 ---------------------------------------
 
-*npcskilleffect <id da habilidade>,<número>,<x>,<y>;
-*npcskilleffect "<nome da habilidade>",<número>,<x>,<y>;
+*npcskilleffect <技能 ID>,<數值>,<x>,<y>;
+*npcskilleffect "<技能名稱>",<數值>,<x>,<y>;
 
-Este comando se comporta de forma idêntica ao 'skilleffect', no entanto, a habilidade do tipo solo
-os efeitos serão centralizados nas coordenadas do mapa fornecidas no mesmo mapa que o
+此指令的行為與 'skilleffect' 相同，但地面指定型技能效果會以指定地圖座標為中心，
+座標必須位於目前附加角色所在的地圖；其他技能效果則以目前附加角色為中心。
 o personagem anexado e todos os outros tipos de habilidade serão centralizados no anexado
 personagem.
 
 ---------------------------------------
 
-*efeito especial <número do efeito>{,<alvo_de_envio>{,"<Nome do NPC>"}};
+*specialeffect <效果 ID>{,<傳送目標>{,"<NPC 名稱>"}};
 
-Este comando exibirá um efeito especial com o número fornecido, centralizado no
-coordenadas de NPCs especificados, se houver. Para uma lista completa de números de efeitos especiais
-conhecido veja 'doc/effect_list.txt'. Alguns números de efeito são conhecidos por não funcionar em
+此指令會顯示指定的特殊效果；若有指定 NPC，則以該 NPC 的座標為中心。
+完整效果 ID 清單請參閱 'doc/effect_list.txt'。部分效果可能不支援某些客戶端版本。
+（例如 2005 年 4 月之後發布的客戶端執行檔已不再包含下雨效果。）
 algumas versões do cliente. (Notavelmente, a chuva está ausente de qualquer executável do cliente
 lançado depois de abril de 2005.)
 
-O parâmetro <NPC 名稱> exibirá <número do efeito> em outro NPC. Se o NPC
-especificado não existe, o comando não fará nada. Ao especificar um NPC,
-<send_target> deve ser especificado ao especificar um <Nome NPC>, especificando ÁREA
+參數 <NPC 名稱> 可指定要在哪個 NPC 上顯示 <效果 ID>。若指定的 NPC 不存在，
+指令不會執行任何動作。指定 NPC 時必須同時提供 <傳送目標>；使用 AREA
+即可維持此指令的預設行為。
 manterá o comportamento padrão do comando.
 
-	// isso fará com que o NPC "John Doe#1"
-	// mostra o efeito "EF_HIT1" especificado por
+	// 讓 NPC「John Doe#1」顯示由 Jane Doe 指定的 EF_HIT1 效果。
+	// 想知道 John 做了什麼……
 	// Jane Doe. Eu me pergunto o que John fez...
 	mes "[Jane Doe]";
-	mes "Bem, eu nunca!";
-	efeito especial EF_HIT1,AREA,"John Doe#1";
+	mes "真是令人意外！";
+	specialeffect EF_HIT1,AREA,"John Doe#1";
 	close;
 
 ---------------------------------------
 
-*specialeffect2 <número do efeito>{,<send_target>{,"<Nome do jogador>"}};
+*specialeffect2 <效果 ID>{,<傳送目標>{,"<玩家名稱>"}};
 
-Este comando se comporta de forma idêntica ao 'efeito especial', mas o efeito será
+此指令與 'specialeffect' 相同，但效果會以目前附加角色的精靈圖為中心。
 centrado no sprite do personagem invocador.
 
-O parâmetro <nome do jogador> exibirá <número do efeito> em outro jogador diferente do
-um atualmente anexado ao script. Assim como com specialeffect, ao especificar
+參數 <玩家名稱> 可指定要在哪位玩家身上顯示 <效果 ID>，而非目前附加的角色。
+指定玩家時也必須提供 <傳送目標>；使用 AREA 可維持預設行為。
 um jogador, <send_target> deve ser fornecido, especificando AREA manterá o padrão
 comportamento do comando.
 
 ---------------------------------------
 
-*removespecialeffect <número do efeito>{,<send_target>{,"<Nome do NPC>"}};
+*removespecialeffect <效果 ID>{,<傳送目標>{,"<NPC 名稱>"}};
 
-Trabalho para 2018-10-02+
-Este comando se comporta como parâmetro como 'specialeffect', mas é usado para remover o efeito com <número do efeito>
+適用於 2018-10-02 及更新版本。
+此指令的參數與 'specialeffect' 相同，但用途是移除指定 NPC 身上的效果。
 de invocar NPC.
 
 ---------------------------------------
 
-*removespecialeffect2 <número do efeito>{,<send_target>{,"<Nome do jogador>"}};
+*removespecialeffect2 <效果 ID>{,<傳送目標>{,"<玩家名稱>"}};
 
-Trabalho para 2018-10-02+
-Este comando se comporta como parâmetro do 'specialeffect2', mas é usado para remover o efeito com <número do efeito>
+適用於 2018-10-02 及更新版本。
+此指令的參數與 'specialeffect2' 相同，但用途是移除目前附加角色身上的效果。
 de invocar o personagem.
 
 ---------------------------------------
 
-*statusup <estatística>{,<id_char>};
+*statusup <能力值>{,<char_id>};
 
-Este comando mudará uma estatística específica do personagem invocador em um
-permanentemente. As estatísticas devem ser fornecidas como números, mas você pode usar essas constantes para
-substitua-os:
+此指令會永久調整呼叫者角色的指定能力值。
+能力值可使用數值指定，也可以使用下列常數：
 
-bStr - Força
-bVit - Vitalidade
-bInt - Inteligência
-bAgi - Agilidade
-bDex - Destreza
-bLuk - Sorte
+
+bStr - 力量
+bVit - 體質
+bInt - 智力
+bAgi - 敏捷
+bDex - 靈巧
+bLuk - 幸運
 
 ---------------------------------------
 
-*statusup2 <estatística>,<數量>{,<id_caractere>};
+*statusup2 <能力值>,<數量>{,<char_id>};
 
-Este comando alterará uma estatística específica do personagem invocador pelo
-valor especificado permanentemente. O valor pode ser negativo. Veja 'statusup'.
+此指令會永久調整呼叫者角色的指定能力值，調整量由 <數量> 決定。
+數量可以是負數。能力值類型請參閱 'statusup'。
 
-	// Isso diminuirá a Vit de um personagem para sempre.
+	// 永久降低角色 1 點 VIT。
 	statusup2 bVit,-1;
 ---------------------------------------
 
-*traitstatusup <stat>{,<id_char>};
+*traitstatusup <特性>{,<char_id>};
 
-Este comando mudará uma característica específica do personagem invocador em um
-permanentemente. As estatísticas de características devem ser fornecidas como números, mas você pode usar essas constantes para
+此指令會永久調整呼叫者角色的指定特性。
+特性可使用數值指定，也可以使用下列常數：
 substitua-os:
 
-bPow - Poder
-bSta - Resistência
-bWis - Sabedoria
-bSpl - Feitiço
-bCon - Concentração
-bCrt - Criativo
+bPow - POW（力量）
+bSta - STA（耐力）
+bWis - WIS（智慧）
+bSpl - SPL（咒力）
+bCon - CON（集中）
+bCrt - CRT（創造）
 
 ---------------------------------------
 
-*traitstatusup2 <estatística>,<數量>{,<id_caractere>};
+*traitstatusup2 <特性>,<數量>{,<char_id>};
 
-Este comando mudará uma característica específica do personagem que invoca pelo
-valor especificado permanentemente. O valor pode ser negativo. Veja 'statusup'.
+此指令會永久調整呼叫者角色的指定特性，調整量由 <數量> 決定。
+數量可以是負數。特性類型請參閱 'traitstatusup'。
 
-	// Isso diminuirá a Sta de um personagem para sempre.
-	traçostatusup2 bSta,-1;
+	// 永久降低角色 1 點 STA。
+	traitstatusup2 bSta,-1;
 
 ---------------------------------------
 
-*bônus <tipo de bônus>,<val1>;
-*bonus2 <tipo de bônus>,<val1>,<val2>;
-*bonus3 <tipo de bônus>,<val1>,<val2>,<val3>;
-*bonus4 <tipo de bônus>,<val1>,<val2>,<val3>,<val4>;
-*bonus5 <tipo de bônus>,<val1>,<val2>,<val3>,<val4>,<val5>;
+*bonus <bonus 類型>,<val1>;
+*bonus2 <bonus 類型>,<val1>,<val2>;
+*bonus3 <bonus 類型>,<val1>,<val2>,<val3>;
+*bonus4 <bonus 類型>,<val1>,<val2>,<val3>,<val4>;
+*bonus5 <bonus 類型>,<val1>,<val2>,<val3>,<val4>,<val5>;
 
-Esses comandos devem ser usados ​​em scripts de itens. Eles provavelmente funcionarão
-scripts de itens externos, mas o bônus não persistirá por muito tempo. Eles, como
+這些指令應用於物品腳本。雖然也可能在其他腳本中執行，
+但 bonus 效果不一定能長時間保存；效果只會套用至目前附加的角色。
 esperado, refere-se apenas a um caractere invocador.
 
-Você pode encontrar a lista completa de bônus possíveis e qual comando usar para cada um
+完整 bonus 清單及各類型適用的指令，請參閱 'doc/item_bonus.txt'。
 tipo em 'doc/item_bonus.txt'.
 
 ---------------------------------------
 
-*autobonus <script de bônus>,<taxa>,<duração>{,<sinalizador>,{<outro script>}};
-*autobonus2 <script de bônus>,<taxa>,<duração>{,<sinalizador>,{<outro script>}};
-*autobonus3 <script de bônus>,<taxa>,<duração>,<id da habilidade>,{<outro script>};
-*autobonus3 <script de bônus>,<taxa>,<duração>,"<nome da habilidade>",{<outro script>};
+*autobonus <bonus 腳本>,<機率>,<持續時間>{,<旗標>{,<其他腳本>}};
+*autobonus2 <bonus 腳本>,<機率>,<持續時間>{,<旗標>{,<其他腳本>}};
+*autobonus3 <bonus 腳本>,<機率>,<持續時間>,<技能 ID>{,<其他腳本>};
+*autobonus3 <bonus 腳本>,<機率>,<持續時間>,"<技能名稱>"{,<其他腳本>};
 
-Esses comandos devem ser usados ​​somente em scripts de itens! Veja 'petautobonus' para uso de pet.
+這些指令只能用於物品腳本。寵物用途請參閱 'petautobonus'。
 
-O que esses comandos fazem é 'anexar' um script ao player que obterá
+這些指令會將腳本附加至玩家，並在攻擊時執行；autobonus2 則會在玩家受到攻擊時執行。
 executado no ataque (ou quando atacado no caso de autobonus2).
 
-Taxa é a taxa de ativação do script (1000 = 100%).
+機率代表腳本的觸發機率（1000 = 100%）。
 
-Duração é o tempo em milissegundos que o bônus durará desde que o script foi acionado.
+持續時間代表 bonus 觸發後的有效時間，單位為毫秒。
 
-ID da habilidade/nome da habilidade: a habilidade que será usada como gatilho para iniciar o bônus. (autobonus3)
+技能 ID／技能名稱：用來觸發 bonus 的技能（autobonus3）。
 
-O argumento opcional 'flag' é usado para classificar o tipo de ataque em que o script
+選用參數 'flag' 用來分類可觸發腳本的攻擊類型，旗標與 bonus bAutoSpell 使用的旗標相同：
 pode disparar (compartilha os mesmos sinalizadores do script de bônus bAutoSpell):
 
-Critérios de alcance:
-	BF_SHORT: Ativado em ataque corpo a corpo
-	BF_LONG: Ativado em ataque à distância
-	Padrão: BF_SHORT+BF_LONG
-Critérios de tipo de ataque:
-	BF_WEAPON: Ativado por habilidades de armas
-	BF_MAGIC: Gatilho em habilidades mágicas
-	BF_MISC: Acionador em habilidades diversas
-	Padrão: BF_WEAPON
-Critérios de habilidade:
-	BF_NORMAL: Dispara em ataques normais
-	BF_SKILL: Gatilho em habilidades
-	padrão: Se o tipo de ataque for BF_WEAPON (somente), BF_NORMAL será usado,
-		   caso contrário, BF_SKILL+BF_NORMAL é usado.
+攻擊距離條件：
+	BF_SHORT：近距離攻擊時觸發。
+	BF_LONG：遠距離攻擊時觸發。
+	預設：BF_SHORT|BF_LONG。
+攻擊類型條件：
+	BF_WEAPON：武器攻擊技能觸發。
+	BF_MAGIC：魔法技能觸發。
+	BF_MISC：其他類型技能觸發。
+	預設：BF_WEAPON。
+技能類型條件：
+	BF_NORMAL：一般攻擊時觸發。
+	BF_SKILL：技能攻擊時觸發。
+	預設：若攻擊類型只有 BF_WEAPON，則使用 BF_NORMAL；
+	       否則使用 BF_SKILL|BF_NORMAL。
 
-A diferença entre o argumento opcional 'outro script' e o 'script bônus' é que,
-o primeiro dispara somente quando ataca (ou atacado) e o último é executado em
-cálculo de status também, que garante, dentro da duração, o "bônus" que obtém
-perdido no cálculo de status é restaurado. Então, o 'script bônus' é tecnicamente suposto aceitar
+選用的「其他腳本」與「bonus 腳本」不同：前者只會在攻擊或受到攻擊時觸發，
+後者也會在狀態計算時執行，因此在有效期間內，狀態重新計算時會重新套用 bonus。
+因此，「bonus 腳本」理論上只應使用 'bonus' 指令；
+「其他腳本」通常用於顯示視覺效果。
 comando "bonus" somente. E normalmente usamos 'other script' para mostrar efeitos visuais.
 
-Em todos os casos, quando o script for acionado, o jogador anexado será aquele
-quem detém o bônus. Atualmente não há como saber dentro deste script
-quem era o outro personagem (o atacante em autobonus2, ou o alvo em
+腳本觸發時，目前附加的角色就是持有 bonus 的玩家。
+目前無法在此腳本中得知另一名角色的資料（例如 autobonus2 的攻擊者，
+或 autobonus／autobonus3 的目標）。
 bônus automático e bônus automático3).
 
-//Concede 1% de chance de iniciar o estado "todas as estatísticas +10" por 10 segundos quando
-//usando armas ou ataques diversos (habilidades corpo a corpo e à distância) e mostra um especial
+// 使用武器或其他類型攻擊時，以 1% 機率觸發「全能力值 +10」，持續 10 秒，
+// 並在 bonus 生效期間顯示特殊效果。
 //efeito quando o bônus está ativo.
-	bônus automático "{ bônus bAllStats,10; }",10,10000,BF_WEAPON|BF_MISC,"{ efeito especial2 EF_FIRESPLASHHIT; }";
+	autobonus "{ bonus bAllStats,10; }",10,10000,BF_WEAPON|BF_MISC,"{ specialeffect2 EF_FIRESPLASHHIT; }";
 
 ---------------------------------------
 
-*bonus_script "<código do script>",<duração>{,<sinalizador>{,<tipo>{,<ícone_de_status>{,<id_do_caractere>}}}};
+*bonus_script "<腳本程式碼>",<持續時間>{,<旗標>{,<類型>{,<狀態圖示>{,<char_id>}}}};
 
-Este comando anexará um script a um player por um determinado período, em segundos.
-Após esse tempo, o script irá expirar automaticamente. O mesmo bônus não pode ser
-empilhado. Por padrão, este bônus será armazenado na tabela `bonus_script` quando o jogador
+此指令會將腳本附加至玩家指定秒數。
+時間到期後，腳本會自動失效。同一 bonus 無法重複堆疊。
+預設情況下，玩家登出時，此 bonus 會儲存在 `bonus_script` 資料表。
 efetua logout.
 
-Bandeiras (bitmask):
-	1: Remova quando estiver morto.
-	2: Removível por Dispell.
-	4: Removível por folga.
-	8: Remover quando o jogador faz logout.
-	16: Removível ao Banir Buster.
-	32: Removível por atualização.
-	64 : Removível por Lux Anima.
-	128: Remover quando Madogear estiver ativado ou desativado.
-	256: Remova quando receber dano.
-	512: O script é permanente e não pode ser limpo por bonus_script_clear.
-	1024: Forçar a substituição do script duplicado expandindo a duração.
-	2048: Forçar a adição de script duplicado. Este sinalizador não pode ser empilhado com 1024,
-	      se ambos estiverem definidos, 1024 será verificado primeiro e ignorará este sinalizador.
+旗標（位元遮罩）：
+	1：死亡時移除。
+	2：可被 Dispell 移除。
+	4：可被 Clearance 移除。
+	8：玩家登出時移除。
+	16：可被 Banishing Buster 移除。
+	32：可被更新效果移除。
+	64：可被 Lux Anima 移除。
+	128：Madogear 啟用或停用時移除。
+	256：受到傷害時移除。
+	512：永久腳本，不可由 bonus_script_clear 清除。
+	1024：強制取代重複腳本，並延長持續時間。
+	2048：強制新增重複腳本。此旗標不可與 1024 同時使用；
+	      若兩者同時設定，會優先檢查 1024，並忽略此旗標。
 
-Tipos:
-	Isso será usado para decidir o buff negativo ou positivo para 'debuff_on_logout'.
-	0: Ignora o tipo de buff e não será removido se o sinalizador não for &8 (padrão)
-	1: Lustre
-	2: Debuff
+類型：
+	此值用於決定登出時應將效果視為正面或負面增益，以供 'debuff_on_logout' 使用。
+	0：忽略增益類型；若旗標未包含 &8，登出時不會移除（預設）。
+	1：正面增益。
+	2：負面效果。
 
-Status_icon: Veja a seção "Ícone de status" em 'src/map/script_constants.hpp'. O padrão é SI_BLANK (-1).
+狀態圖示：請參閱 'src/map/script_constants.hpp' 的「狀態圖示」章節。預設為 SI_BLANK（-1）。
 
 範例：
-  - Identidade: 512
-    Nome Aegis: Apple
-    Nome: Apple
-    Tipo: Cura
-    Comprar: 15
-    Peso: 20
-    Bandeiras:
-      BuyingStore: verdadeiro
-    Roteiro: |
-      bonus_script "{ bônus bStr,5; }",60;
+  - Id: 512
+    AegisName: Apple
+    Name: Apple
+    Type: Healing
+    Buy: 15
+    Weight: 20
+    Flags:
+      BuyingStore: true
+    Script: |
+      bonus_script "{ bonus bStr,5; }",60;
 
 ---------------------------------------
 
-*bonus_script_clear {<sinalizador>,{<id_do_caractere>}};
+*bonus_script_clear {<旗標>,{<char_id>}};
 
-Remove o bonus_script anexado do player. Se nenhum 'char_id' for fornecido, ele removerá
+移除玩家身上附加的 bonus_script。若未提供 'char_id'，則移除呼叫者角色身上的腳本。
 do invocador.
 
-Se 'flag' for 1, significa que limpará todos os scripts, mesmo seu efeito Permanente. Por padrão,
+若 'flag' 設為 1，代表清除所有腳本，包括永久腳本；預設只會移除非永久腳本。
 ele apenas remove scripts não permanentes.
 
 ---------------------------------------
 
-*plagiarizeskill <id_da_habilidade>,<nível>;
+*plagiarizeskill <技能 ID>,<等級>;
 
-Permita que o jogador plagie habilidades específicas que podem ser copiadas.
-Retorna 1 em caso de sucesso, 0 caso contrário.
+允許玩家複製指定且可被抄襲的技能。
+成功時回傳 1，否則回傳 0。
 
-Observação:
-- Plágio só é capaz de copiar habilidade enquanto SC_PRESERVE não estiver ativo e habilidade for copiável por Plágio.
-- O Reproduce pode copiar a habilidade se SC__REPRODUCE estiver ativo e a habilidade for copiável pelo Reproduce.
-
----------------------------------------
-
-*plagiarizeskillreset <sinalizador>;
-
-Remova uma habilidade plagiada do jogador.
-Retorna 1 em caso de sucesso, 0 caso contrário.
-
-Constantes de sinalizadores:
-	1 - Use para habilidade de plágio
-	2 - Use para reproduzir habilidade
+注意事項：
+- 只有在 SC_PRESERVE 未生效，且技能可被抄襲時，抄襲技能才會成功。
+- SC__REPRODUCE 生效時，Reproduce 可複製允許複製的技能。
 
 ---------------------------------------
 
-*habilidade <id da habilidade>,<nível>{,<sinalizador>};
-*skill "<nome da habilidade>",<nível>{,<sinalizador>};
-*addtoskill <id da habilidade>,<nível>{,<sinalizador>};
-*addtoskill "<nome da habilidade>",<nível>{,<sinalizador>};
+*plagiarizeskillreset <旗標>;
 
-Esses comandos darão ao personagem invocador uma habilidade específica. Isso também é
+移除玩家已抄襲的技能。
+成功時回傳 1，否則回傳 0。
+
+旗標常數：
+	1 - 套用於 Plagiarism 技能。
+	2 - 套用於 Reproduce 技能。
+
+---------------------------------------
+
+*skill <技能 ID>,<等級>{,<旗標>};
+*skill "<技能名稱>",<等級>{,<旗標>};
+*addtoskill <技能 ID>,<等級>{,<旗標>};
+*addtoskill "<技能名稱>",<等級>{,<旗標>};
+
+這些指令會將指定技能授予呼叫者角色，也可用於物品腳本。
 usado para scripts de itens.
 
-O nível é óbvio. O ID da habilidade é o número de ID da habilidade em questão, conforme
-'db/(pre-)re/skill_db.yml'. Não se sabe ao certo se isso pode ser usado para fornecer
-a habilidade de um personagem, um monstro, mas você pode tentar com os números fornecidos
+技能等級由 <等級> 指定。技能 ID 是該技能在 'db/(pre-)re/skill_db.yml' 中的編號。
+目前尚不確定是否能以怪物技能 ID 授予角色技能；可參考
+'db/(pre-)re/mob_skill_db.txt' 中的編號自行測試。
 em 'db/(pre-)re/mob_skill_db.txt'.
 
-A bandeira é 0 se a habilidade for dada permanentemente (será escrita com o personagem
-dados) ou 1 se for temporário (será perdido eventualmente, isso é para cartão
-uso de scripts de itens.). O parâmetro flag é opcional e o padrão é 1 em
+旗標為 0 時，技能會永久授予並寫入角色資料；為 1 時，技能為暫時授予，
+之後可能失效（例如物品卡片腳本）。
+'skill' 的旗標預設為 1；'addtoskill' 的旗標預設為 2。
 'skill' e para 2 em 'addtoskill'.
 
-O sinalizador 2 significa que o parâmetro de nível deve ser interpretado como um empilhável
-bônus adicional ao nível de habilidade. Se o personagem não tivesse essa habilidade
+旗標 2 代表將技能等級參數視為可疊加的額外技能等級。
+若角色原本沒有該技能，則會以 0 加上指定等級作為技能等級。
 anteriormente, agora eles estarão em 0+o nível fornecido.
 
-O sinalizador 3 é o mesmo que o sinalizador 1, pois ele salva no banco de dados. No entanto, essas habilidades
-são ignorados quando qualquer ação é tomada para ajustar a árvore de habilidades (redefinição/mudança de trabalho).
+旗標 3 與旗標 1 相同，會將技能資料寫入資料庫；但進行技能樹調整時，
+（例如重設技能或轉職）不會移除此類技能。
 
-Constantes de sinalizadores:
-	0 - HABILIDADE_PERM
-	1 - HABILIDADE_TEMP
-	2 - NÍVEL_DE_TEMPLO_DE_HABILIDADE
-	3 - CONCESSÃO_DE_HABILIDADE_PERM
+旗標常數：
+	0 - SKILL_PERM
+	1 - SKILL_TEMP
+	2 - SKILL_PERM_GRANT
+	3 - SKILL_PERM_GRANTED
 
-// Isso dará permanentemente ao personagem Stone Throw (TF_THROWSTONE,152), em
+// 永久授予角色 1 級投擲石頭（TF_THROWSTONE，技能 ID 152）。
 // nível 1.
-    habilidade 152,1,0;
+	skill 152,1,0;
 
 ---------------------------------------
 
@@ -6333,18 +6333,18 @@ ADOPT_MARRIED - 不能收養已婚角色（客戶端訊息）。
 此指令會在呼叫者角色，或指定的 <帳號 ID>/<角色名稱> 上顯示 CAPTCHA 驗證挑戰視窗。
 
 範例：
-	// Use 'getareaunits' para reunir uma área de jogadores para testar.
-	// Cria um array int dos IDs das contas.
+	// 使用 'getareaunits' 取得區域內玩家清單，以便進行驗證。
+	// 建立儲存帳號 ID 的整數陣列。
 	.@num = getareaunits(BL_PC, "prontera", 150, 150, 160, 160, .@array[0]);
 
-	mes "O número de jogadores em Prontera entre 150x150 e 160x160 é " + .@num + " .";
-	mes "Jogadores para desafiar:";
-	freeloop(1); // Se a lista for muito grande
+	mes "Prontera 150x150 至 160x160 區域內的玩家數量為 " + .@num + "。";
+	mes "要接受驗證的玩家：";
+	freeloop(1); // 玩家清單很長時使用。
 	for(.@i = 0; .@i < getarraysize(.@array); .@i++) {
 		mes (.@i + 1) + " " + convertpcinfo(.@array[.@i], CPC_NAME);
-		detector_de_macro .@array[.@i];
+		macro_detector .@array[.@i];
 	}
-	loop livre(0);
+	freeloop(0);
 	end;
 
 ---------------------------------------
@@ -10600,11 +10600,11 @@ NPC 訊息會顯示可點擊的物品名稱；玩家點擊後，客戶端就會�
 
 	/**
 	 * 此範例會讓頻道訊息顯示為：
-	 * [brHades] Admin: Hello, world!
+	 * [HadePanda] Admin: Hello, world!
 	 * 而不是：
-	 * #brHades Admin: Hello, world!
+	 * #HadePanda Admin: Hello, world!
 	 **/
-	channel_create("#brHades","[brHades]");
+	channel_create("#HadePanda","[HadePanda]");
 	channel_create("#vip","[VIP]","VIP members only");
 
 ---------------------------------------
@@ -10698,10 +10698,10 @@ NPC 訊息會顯示可點擊的物品名稱；玩家點擊後，客戶端就會�
 成功時回傳 1。
 
 	// 頻道沒有別名時的範例。
-	channel_chat("#brHades","Hello, world!"); // #brHades Hello, world!
+	channel_chat("#HadePanda","Hello, world!"); // #HadePanda Hello, world!
 
 	// 頻道有別名時的範例。
-	channel_chat("#brHades","Hello, world!"); // [brHades] Hello, world!
+	channel_chat("#HadePanda","Hello, world!"); // [HadePanda] Hello, world!
 
 ---------------------------------------
 
