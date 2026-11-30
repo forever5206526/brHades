@@ -1835,148 +1835,145 @@ prontera,150,150,0 script TestNPC 123,{
 
 ---------------------------------------
 
-*if (<condição>) <declaração>;
+*if (<條件>) <敘述>;
 
-Este é o comando básico de declaração condicional e praticamente o único
-disponível nesta linguagem de script.
+這是最基本的條件判斷指令，也是此腳本語言中最主要的條件判斷方式。
 
-A condição pode ser qualquer expressão. Todas as expressões que resultam em um valor diferente de zero
-valor será considerado Verdadeiro, incluindo valores negativos. Todas as expressões
-resultando em zero são falsas.
+條件可以是任何運算式。
+結果不為 0 的運算式都會被視為真，包括負數；
+結果為 0 的運算式則會被視為假。
 
-Se a expressão resultar em True, a instrução será executada. Se não for
-verdade, nada acontece e passamos para a próxima linha do script.
+若運算式結果為真，就會執行指定敘述。
+若結果為假，則不會執行該敘述，並繼續處理腳本中的下一行。
 
-    if (1) mes "Isso sempre será impresso.";
-    if (0) mes "E isso nunca será impresso.";
-    if (5) mes "Isso também sempre será impresso.";
-    if (-1) mes "Por mais engraçado que seja, isso também será impresso perfeitamente.";
+    if (1)  mes "這段文字一定會顯示。";
+    if (0)  mes "這段文字永遠不會顯示。";
+    if (5)  mes "這段文字也一定會顯示。";
+    if (-1) mes "即使是負數，這段文字仍然會顯示。";
 
-Para mais informações sobre operadores condicionais, consulte a seção de operadores acima.
-Qualquer coisa que seja retornada por uma função pode ser usada em uma verificação de condição sem
-incomodando-se em armazená-lo em uma variável específica:
+條件運算子的詳細資訊請參閱上方「運算子」章節。
+函式回傳的值也可以直接用於條件判斷，不必先儲存到變數：
 
-    if (strcharinfo(0) == "Daniel Jackson") mes "É verdade, você é Daniel!";
+    if (strcharinfo(0) == "Daniel Jackson") mes "沒錯，你就是 Daniel！";
 
-Mais exemplos de uso do comando 'if' no mundo real:
+以下是 'if' 指令在實際腳本中的使用範例：
 
-Exemplo 1:
+範例 1：
 
-	.@resposta = 1;
-	entrada .@entrada;
+	.@answer = 1;
+	input .@input;
 	if (.@input == .@answer)
 		close;
-	mes "Desculpe, sua resposta está incorreta.";
+	mes "抱歉，你的答案不正確。";
 	close;
 
-Exemplo 2:
+範例 2：
 
-	.@resposta = 1;
-	entrada .@entrada;
-	if (.@entrada != .@resposta)
-		mes "Desculpe, sua resposta está incorreta.";
+	.@answer = 1;
+	input .@input;
+	if (.@input != .@answer)
+		mes "抱歉，你的答案不正確。";
 	close;
 
-Observe que os exemplos 1 e 2 têm o mesmo efeito.
+請注意，範例 1 與範例 2 的執行效果相同。
 
-Exemplo 3:
+範例 3：
 
-	.@contagem++;
-	mes "[Homem Esquecido]";
-	if (.@count == 1) mes "Esta é a primeira vez que você fala comigo.";
-	if (.@count == 2) mes "Esta é a segunda vez que você fala comigo.";
-	if (.@count == 3) mes "Esta é a terceira vez que você fala comigo.";
-	if (.@contagem == 4) {
-		mes "Esta é a quarta vez que você fala comigo.";
-		mes "Acho que estou tendo amnésia, esqueci de você...";
-		.@contagem = 0;
+	.@count++;
+	mes "[健忘的男子]";
+	if (.@count == 1) mes "這是你第一次和我說話。";
+	if (.@count == 2) mes "這是你第二次和我說話。";
+	if (.@count == 3) mes "這是你第三次和我說話。";
+	if (.@count == 4) {
+		mes "這是你第四次和我說話。";
+		mes "我好像失憶了，已經忘記你是誰……";
+		.@count = 0;
 	}
 	close;
 
-Exemplo 4:
+範例 4：
 
-	mes "[Pessoa da Missão]";
-	if (countitem(512) < 1) { // 512 é o ID do item para Apple, encontrado em db/item_db.yml
-		mes "Você pode me trazer uma maçã, por favor?";
+	mes "[任務 NPC]";
+	if (countitem(512) < 1) { // 512 是 Apple 的物品 ID，定義於 db/item_db.yml。
+		mes "可以請你帶一顆蘋果給我嗎？";
 		close;
 	}
-	mes "Oh, você trouxe uma maçã!";
-	mes "Eu não queria isso, eu só queria ver um.";
+	mes "喔，你真的帶了蘋果來！";
+	mes "其實我不需要它，只是想看看而已。";
 	close;
 
-Exemplo 5:
+範例 5：
 
-	mes "[Verificador de Pessoas]";
-	if ($@name$ == "") { // variável global ainda não definida
-		mes "Por favor me diga o nome de alguém";
+	mes "[人物確認員]";
+	if ($@name$ == "") { // 全域變數尚未設定。
+		mes "請告訴我某個人的名字。";
 		next;
-		entrada $@nome$;
-		$@nome2$ = strcharinfo(0);
-		mes "[Verificador de Pessoas]";
-		mes "Obrigado.";
+		input $@name$;
+		$@name2$ = strcharinfo(0);
+		mes "[人物確認員]";
+		mes "謝謝你。";
 		close;
 	}
-	if ($@name$ == strcharinfo(0)) { // o nome do jogador corresponde a $@name$
-		mes "Você é a pessoa que " + $@name2$ + " acabou de mencionar.";
-		mes "Prazer em conhecê-lo!";
+	if ($@name$ == strcharinfo(0)) { // 玩家名稱與 $@name$ 相同。
+		mes "你就是 " + $@name2$ + " 剛才提到的人。";
+		mes "很高興認識你！";
 
-		// redefine as variáveis ​​globais
-		$@nome$ = "";
-		$@nome2$ = "";
+		// 重設全域變數。
+		$@name$ = "";
+		$@name2$ = "";
 
 		close;
 	}
-	mes "Você não é a pessoa que " + $name2$ + " mencionou.";
+	mes "你不是 " + $@name2$ + " 提到的那個人。";
 	close;
 
-Veja 'strcharinfo' para uma explicação do que esta função faz.
+請參閱 'strcharinfo'，了解此函式的用途。
 
-Exemplo 6: Usando condições complexas.
+範例 6：使用複合條件。
 
-	mes "[Verificações múltiplas]";
+	mes "[多重條件檢查]";
 	if (@queststarted == 1 && countitem(512) >= 5) {
-		mes "Muito bem, você começou a missão e me trouxe 5 maçãs.";
+		mes "很好，你已經開始任務，並帶來 5 顆蘋果。";
 		@queststarted = 0;
-		delimitação 512,5;
+		delitem 512,5;
 		close;
 	}
-	mes "Por favor, traga-me 5 maçãs.";
+	mes "請帶 5 顆蘋果給我。";
 	@queststarted = 1;
 	close;
 
-O mecanismo de script também suporta instruções 'if' aninhadas:
+腳本引擎也支援巢狀 'if' 敘述：
 
-	if (<condição>)
-		faça isso;
-	outro
-		faça isso;
+	if (<條件>)
+		執行此動作;
+	else
+		執行另一個動作;
 
-Se a condição não for atendida, ele executará a ação seguinte ao 'else'.
-Também podemos agrupar diversas ações dependendo de uma condição:
+若條件不成立，就會執行 'else' 後面的敘述。
+也可以依照條件將多個動作組成區塊：
 
-	if (<condição>) {
-		faça isso1;
-		faça isso2;
-	} outro {
-		faça isso1;
-		faça isso2;
-		faça isso3;
+	if (<條件>) {
+		執行動作 1;
+		執行動作 2;
+	} else {
+		執行動作 1;
+		執行動作 2;
+		執行動作 3;
 	}
 
-Lembre-se de que se você planeja fazer várias ações sob a condição ser falsa, e
-você esqueceu de usar as chaves (o { } ), a segunda ação será executada independentemente
-a saída da condição, a menos que, é claro, você pare a execução do script se o
-condição é verdadeira (ou seja, no primeiro agrupamento usando um return; e end; ou um close; )
+請記得，若條件不成立時要執行多個動作，必須使用大括號 { } 將它們包成區塊。
+若忘記使用大括號，第二個動作可能不受條件控制而直接執行；
+除非條件成立時已透過 return、end 或 close 等指令停止腳本。
 
-Além disso, você pode ter várias condições aninhadas ou encadeadas.
+此外，也可以建立多層巢狀或串接條件：
 
-	if (<condição 1>)
-		faça isso;
-	else if (<condição 2>) {
-		faça isso;
+	if (<條件 1>)
+		執行動作;
+	else if (<條件 2>) {
+		執行動作;
 		end;
-	} outro
-		faça isso;
+	} else
+		執行動作;
 
 ---------------------------------------
 
