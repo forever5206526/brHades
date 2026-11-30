@@ -1538,69 +1538,69 @@ menu 指令可以處理空白項目，但只有在空白項目位於清單尾端
 
 ---------------------------------------
 
-*callfunc "<função>"{,<argumento>,...<argumento>};
-*callfunc("<função>"{,<argumento>,...<argumento>})
+*callfunc "<函式>"{,<參數>,...<參數>};
+*callfunc("<函式>"{,<參數>,...<參數>})
 
-Este comando permite que você chame um NPC de função. Um NPC de função pode ser chamado de
-qualquer script em qualquer servidor de mapas. Usando o comando 'return' ele retornará para
-o lugar que o chamou.
+此指令可呼叫函式 NPC。
+函式 NPC 可由任何地圖伺服器上的任何腳本呼叫。
+函式執行 'return' 時，會返回呼叫該函式的位置。
 
-	lugar,50,50,6%TAB%script%TAB%Mulher%TAB%115,{
-		mes "[Mulher]"
-		mes "Vamos ver se você ganha...";
-		callfunc "funcNPC";
-		mes "Muito bem, você venceu!";
-		close;
-	}
-	function%TAB%script%TAB%funcNPC%TAB%{
-		.@win = rand(2);
-		if (.@win == 0)
-			retornar;
-		mes "Desculpe, você perdeu.";
-		close;
-	}
+prontera,50,50,6%TAB%script%TAB%女性%TAB%115,{
+	mes "[女性]";
+	mes "來看看你能不能獲勝……";
+	callfunc "funcNPC";
+	mes "做得好，你贏了！";
+	close;
+}
+function%TAB%script%TAB%funcNPC%TAB%{
+	.@win = rand(2);
+	if (.@win == 0)
+		return;
+	mes "很可惜，你輸了。";
+	close;
+}
 
-Você pode passar argumentos para sua função - valores que dizem exatamente o que fazer -
-que estará disponível lá com getarg() (veja 'getarg')
-Observe que retornar não é obrigatório, você pode encerrar a execução ali mesmo.
+可以將參數傳遞給函式，讓函式依照不同值執行不同操作。
+這些參數可在函式中透過 getarg() 取得（請參閱 'getarg'）。
+注意：不一定要使用 return；也可以在函式內直接結束腳本執行。
 
-Se você quiser retornar um valor real de dentro da sua função NPC, é melhor
-para escrevê-lo na forma de função, o que também funcionará e tornará o script
-geralmente mais limpo:
+若希望函式 NPC 回傳實際數值，建議將其寫成可回傳值的函式形式。
+這樣同樣可以運作，而且通常能讓腳本更簡潔：
 
-	lugar,50,50,6%TAB%script%TAB%Homem%TAB%115,{
-		mes "[Homem]"
-		mes "Me dê um número!";
-		next;
-		input .@número;
-		if (callfunc("OddFunc",.@number)) mes "É estranho!";
-		close;
-	}
-	function%TAB%script%TAB%OddFunc%TAB%{
-		if (getarg(0)%2 == 0)
-			retornar 0;// é par
-		return 1;// é estranho
-	}
+prontera,50,50,6%TAB%script%TAB%男性%TAB%115,{
+	mes "[男性]";
+	mes "給我一個數字！";
+	next;
+	input .@number;
+	if (callfunc("OddFunc",.@number))
+		mes "這是奇數！";
+	close;
+}
+function%TAB%script%TAB%OddFunc%TAB%{
+	if (getarg(0)%2 == 0)
+		return 0; // 偶數
+	return 1; // 奇數
+}
 
-Alternativamente, a partir da revisão 15979 e 15981 do brHades, funções definidas pelo usuário
-pode ser chamado diretamente sem o uso do comando de script 'callfunc'.
+此外，自 brHades 修訂版 15979 與 15981 起，
+也可以不使用腳本指令 'callfunc'，直接呼叫使用者定義的函式。
 
-	function<tab>script<tab>DigaOla<tab>{
-		mes "Olá " + getarg(0);
-		retornar 0;
-	}
+function%TAB%script%TAB%SayHello%TAB%{
+	mes "你好，" + getarg(0);
+	return 0;
+}
 
-	lugar,50,50,6<tab>script<tab>Homem<tab>115,{
-		mes "[Homem]";
-		DigaOla strcharinfo(0);
-		close;
-	}
+prontera,50,50,6%TAB%script%TAB%男性%TAB%115,{
+	mes "[男性]";
+	SayHello strcharinfo(0);
+	close;
+}
 
-Observação:
+注意：
 
-!! Uma função definida pelo usuário deve ser declarada /antes/ de um script tentar
-!! chame-o. Ou seja, qualquer função deve ser colocada acima de scripts ou NPCs
-!! (ou carregados em um arquivo separado primeiro) antes de tentar chamá-los diretamente.
+!! 使用者定義的函式必須在腳本嘗試呼叫之前宣告。
+!! 也就是說，函式必須放在腳本或 NPC 定義之前，
+!! 或先載入包含該函式的獨立檔案，之後才能直接呼叫。
 
 ---------------------------------------
 
