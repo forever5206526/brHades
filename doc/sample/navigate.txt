@@ -1,55 +1,55 @@
-//===== rAthena Script =======================================
-//= Sample: Navigation
+//===== rAthena 腳本範例 =======================================
+//= 範例：導航
 //===== By: ==================================================
 //= rAthena Dev Team
-//===== Last Updated: ========================================
+//===== 最後更新： ========================================
 //= 20160306
-//===== Description: ========================================= 
-//= Shows how to use the navigateto command.
+//===== 說明： ========================================= 
+//= 示範 navigateto 指令的使用方式。
 //=
-//= NOTE:
-//= Please note that we do not have any influence on how
-//= stupid the client calculates the route to your target.
+//= 注意：
+//= 請注意，我們無法控制
+//= 客戶端如何計算前往目標的路徑。
 //============================================================
 
 prontera,162,188,4	script	Navigation Test	112,{
 	cutin "kafra_06",2;
 
-	mes "[Navigation Test]";
-	mes "Welcome to Prontera's Navigation Test.";
+	mes "[導航測試]";
+	mes "歡迎來到普隆德拉導航測試。";
 	mes "Where do you want to go?";
 	next;
 	switch( select( "Izlude", "Poring War Recruiter", "Izlude without Kafra", "Poring War Recruiter with Window", "Show me Porings" ) ){
 		case 1:
-			mes "[Navigation Test]";
+			mes "[導航測試]";
 			mes "I will now start your navigation system.";
 			close2;
 			cutin "kafra_06",255;
 			navigateto "izlude";
 			end;
 		case 2:
-			mes "[Navigation Test]";
+			mes "[導航測試]";
 			mes "I will now start your navigation system.";
 			close2;
 			cutin "kafra_06",255;
 			navigateto "prt_fild08", 157, 371;
 			end;
 		case 3:
-			mes "[Navigation Test]";
+			mes "[導航測試]";
 			mes "I will now start your navigation system.";
 			close2;
 			cutin "kafra_06",255;
 			navigateto "izlude", 0, 0, NAV_NONE;
 			end;
 		case 4:
-			mes "[Navigation Test]";
+			mes "[導航測試]";
 			mes "I will now start your navigation system.";
 			close2;
 			cutin "kafra_06",255;
 			navigateto "prt_fild08", 157, 371, NAV_NONE, 0;
 			end;
 		case 5:
-			mes "[Navigation Test]";
+			mes "[導航測試]";
 			mes "I will now start your navigation system.";
 			close2;
 			cutin "kafra_06",255;
