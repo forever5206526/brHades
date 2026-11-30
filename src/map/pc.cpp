@@ -6860,7 +6860,7 @@ enum e_setpos pc_setpos(map_session_data* sd, unsigned short mapindex, int32 x, 
 
 	if( x < 0 || x >= mapdata->xs || y < 0 || y >= mapdata->ys )
 	{
-		ShowError("pc_setpos: attempt to place player '%s' (%d:%d) on invalid coordinates (%s-%d,%d)\n", sd->status.name, sd->status.account_id, sd->status.char_id, mapindex_id2name(mapindex),x,y);
+		ShowError("pc_setpos：嘗試將玩家「%s」（帳號 ID：%d，角色 ID：%d）放置於無效座標（地圖：%s，X：%d，Y：%d）。\n", sd->status.name, sd->status.account_id, sd->status.char_id, mapindex_id2name(mapindex),x,y);
 		x = y = 0; // make it random
 	}
 
@@ -6872,7 +6872,7 @@ enum e_setpos pc_setpos(map_session_data* sd, unsigned short mapindex, int32 x, 
 			c++;
 			
 			if(c > (mapdata->xs * mapdata->ys)*3){ //force out
-				ShowError("pc_setpos: couldn't found a valid coordinates for player '%s' (%d:%d) on (%s), preventing warp\n", sd->status.name, sd->status.account_id, sd->status.char_id, mapindex_id2name(mapindex));
+				ShowError("pc_setpos：找不到玩家「%s」（帳號 ID：%d，角色 ID：%d）在地圖「%s」上的有效座標，已取消傳送。\n", sd->status.name, sd->status.account_id, sd->status.char_id, mapindex_id2name(mapindex));
 				return SETPOS_OK; //preventing warp
 				//break; //allow warp anyway
 			}
@@ -7119,7 +7119,7 @@ uint8 pc_checkskill(map_session_data *sd, uint16 skill_id)
 			return 0;
 		}
 #endif
-		ShowError("pc_checkskill: Invalid skill id %d (char_id=%d).\n", skill_id, sd->status.char_id);
+		ShowError("pc_checkskill：技能 ID %d 無效（角色 ID：%d）。\n", skill_id, sd->status.char_id);
 		return 0;
 	}
 	if (SKILL_CHK_GUILD(skill_id) ) {
@@ -7148,7 +7148,7 @@ e_skill_flag pc_checkskill_flag(map_session_data &sd, uint16 skill_id) {
 			return SKILL_FLAG_NONE;
 		}
 #endif
-		ShowError("pc_checkskill_flag: Invalid skill id %d (char_id=%d).\n", skill_id, sd.status.char_id);
+		ShowError("pc_checkskill_flag：技能 ID %d 無效（角色 ID：%d）。\n", skill_id, sd.status.char_id);
 		return SKILL_FLAG_NONE;
 	}
 
@@ -8915,7 +8915,7 @@ void pc_skillup(map_session_data *sd,uint16 skill_id)
 
 	if (!idx) {
 		if (skill_id)
-			ShowError("pc_skillup: Player attempts to level up invalid skill '%d'\n", skill_id);
+			ShowError("pc_skillup：玩家嘗試提升無效技能 ID「%d」的等級。\n", skill_id);
 		return;
 	}
 
@@ -10170,7 +10170,7 @@ int64 pc_readparam(map_session_data* sd,int64 type)
 		case SP_CRIT_DEF_RATE: val = sd->bonus.crit_def_rate; break;
 		case SP_ADD_ITEM_SPHEAL_RATE: val = sd->bonus.itemsphealrate2; break;
 		default:
-			ShowError("pc_readparam: Attempt to read unknown parameter '%lld'.\n", type);
+			ShowError("pc_readparam：嘗試讀取未知參數「%lld」。\n", type);
 			return -1;
 	}
 
@@ -10421,7 +10421,7 @@ bool pc_setparam(map_session_data *sd,int64 type,int64 val_tmp)
 		pc_setglobalreg(sd, add_str(COOKMASTERY_VAR), sd->cook_mastery);
 		return true;
 	default:
-		ShowError("pc_setparam: Attempted to set unknown parameter '%lld'.\n", type);
+		ShowError("pc_setparam：嘗試設定未知參數「%lld」。\n", type);
 		return false;
 	}
 	clif_updatestatus(*sd,static_cast<_sp>(type));
@@ -11224,7 +11224,7 @@ int64 pc_readregistry(map_session_data *sd, int64 reg)
 	struct script_reg_num *p = nullptr;
 
 	if (!sd->vars_ok) {
-		ShowError("pc_readregistry: Trying to read reg %s before it's been loaded!\n", get_str(script_getvarid(reg)));
+		ShowError("pc_readregistry：變數「%s」尚未載入便遭到讀取！\n", get_str(script_getvarid(reg)));
 		//This really shouldn't happen, so it's possible the data was lost somewhere, we should request it again.
 		//intif->request_registry(sd,type==3?4:type);
 		set_eof(sd->fd);
@@ -11247,7 +11247,7 @@ char* pc_readregistry_str(map_session_data *sd, int64 reg)
 	struct script_reg_str *p = nullptr;
 
 	if (!sd->vars_ok) {
-		ShowError("pc_readregistry_str: Trying to read reg %s before it's been loaded!\n", get_str(script_getvarid(reg)));
+		ShowError("pc_readregistry_str：字串變數「%s」尚未載入便遭到讀取！\n", get_str(script_getvarid(reg)));
 		//This really shouldn't happen, so it's possible the data was lost somewhere, we should request it again.
 		//intif->request_registry(sd,type==3?4:type);
 		set_eof(sd->fd);
@@ -11272,7 +11272,7 @@ bool pc_setregistry(map_session_data *sd, int64 reg, int64 val)
 	uint32 index = script_getvaridx(reg);
 
 	if ( !reg_load && !sd->vars_ok ) {
-		ShowError("pc_setregistry : refusing to set %s until vars are received.\n", regname);
+		ShowError("pc_setregistry：尚未收到變數資料，拒絕設定「%s」。\n", regname);
 		return false;
 	}
 
@@ -11326,13 +11326,13 @@ bool pc_setregistry_str(map_session_data *sd, int64 reg, const char *val)
 	size_t vlen = 0;
 
 	if (!reg_load && !sd->vars_ok) {
-		ShowError("pc_setregistry_str : refusing to set %s until vars are received.\n", regname);
+		ShowError("pc_setregistry_str：尚未收到變數資料，拒絕設定「%s」。\n", regname);
 		return false;
 	}
 
 	if ( !script_check_RegistryVariableLength(1, val, &vlen ) )
 	{
-		ShowError("pc_check_RegistryVariableLength: Variable value length is too long (aid: %d, cid: %d): '%s' sz=%zu\n", sd->status.account_id, sd->status.char_id, val, vlen);
+		ShowError("pc_check_RegistryVariableLength：變數值長度超過限制（帳號 ID：%d，角色 ID：%d，變數值：「%s」，長度：%zu）。\n", sd->status.account_id, sd->status.char_id, val, vlen);
 		return false;
 	}
 
@@ -11392,7 +11392,7 @@ bool pc_setreg2(map_session_data *sd, const char *reg, int64 val) {
 	nullpo_retr(false, sd);
 
 	if (reg[strlen(reg)-1] == '$') {
-		ShowError("pc_setreg2: Invalid variable scope '%s'\n", reg);
+		ShowError("pc_setreg2：變數「%s」的作用範圍無效。\n", reg);
 		return false;
 	}
 
@@ -11402,7 +11402,7 @@ bool pc_setreg2(map_session_data *sd, const char *reg, int64 val) {
 		case '.':
 		case '\'':
 		case '$':
-			ShowError("pc_setreg2: Invalid variable scope '%s'\n", reg);
+			ShowError("pc_setreg2：變數「%s」的作用範圍無效。\n", reg);
 			return false;
 		case '@':
 			return pc_setreg(sd, add_str(reg), val);
@@ -11427,7 +11427,7 @@ int64 pc_readreg2(map_session_data *sd, const char *reg) {
 	nullpo_ret(sd);
 
 	if (reg[strlen(reg)-1] == '$') {
-		ShowError("pc_readreg2: Invalid variable scope '%s'\n", reg);
+		ShowError("pc_readreg2：變數「%s」的作用範圍無效。\n", reg);
 		return 0;
 	}
 
@@ -11435,7 +11435,7 @@ int64 pc_readreg2(map_session_data *sd, const char *reg) {
 		case '.':
 		case '\'':
 		case '$':
-			ShowError("pc_readreg2: Invalid variable scope '%s'\n", reg);
+			ShowError("pc_readreg2：變數「%s」的作用範圍無效。\n", reg);
 			return 0;
 		case '@':
 			return pc_readreg(sd, add_str(reg));
@@ -11466,7 +11466,7 @@ static TIMER_FUNC(pc_eventtimer){
 		npc_event(sd,p,0);
 	}
 	else
-		ShowError("pc_eventtimer: no such event timer\n");
+		ShowError("pc_eventtimer：找不到指定的事件計時器。\n");
 
 	if (p) aFree(p);
 	return 0;
