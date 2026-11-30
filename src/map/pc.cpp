@@ -4907,12 +4907,12 @@ void pc_bonus2(map_session_data *sd,int32 type,int32 type2,int32 val)
 		}
 
 		if( !item_db.exists( type2 ) ){
-			ShowWarning( "pc_bonus2: SP_ADD_ITEM_SPHEAL_RATE Invalid item with id %d\n", type2 );
+			ShowWarning( "pc_bonus2：SP_ADD_ITEM_SPHEAL_RATE：物品 ID %d 無效。\n", type2 );
 			break;
 		}
 
 		if( sd->itemsphealrate.size() == MAX_PC_BONUS ){
-			ShowWarning( "pc_bonus2: SP_ADD_ITEM_SPHEAL_RATE: Reached max (%d) number of item SP heal bonuses per character!\n", MAX_PC_BONUS );
+			ShowWarning( "pc_bonus2：SP_ADD_ITEM_SPHEAL_RATE：角色可設定的物品 SP 治療加成已達上限（%d）！\n", MAX_PC_BONUS );
 			break;
 		}
 
@@ -4924,12 +4924,12 @@ void pc_bonus2(map_session_data *sd,int32 type,int32 type2,int32 val)
 		}
 
 		if( !type2 || !itemdb_group.exists( type2 ) ){
-			ShowWarning( "pc_bonus2: SP_ADD_ITEMGROUP_SPHEAL_RATE: Invalid item group with id %d\n", type2 );
+			ShowWarning( "pc_bonus2：SP_ADD_ITEMGROUP_SPHEAL_RATE：物品群組 ID %d 無效。\n", type2 );
 			break;
 		}
 
 		if( sd->itemgroupsphealrate.size() == MAX_PC_BONUS ){
-			ShowWarning( "pc_bonus2: SP_ADD_ITEMGROUP_SPHEAL_RATE: Reached max (%d) number of item SP heal bonuses per character!\n", MAX_PC_BONUS );
+			ShowWarning( "pc_bonus2：SP_ADD_ITEMGROUP_SPHEAL_RATE：角色可設定的物品群組 SP 治療加成已達上限（%d）！\n", MAX_PC_BONUS );
 			break;
 		}
 
@@ -4937,13 +4937,13 @@ void pc_bonus2(map_session_data *sd,int32 type,int32 type2,int32 val)
 		break;
 	default:
 		if (current_equip_combo_pos > 0) {
-			ShowWarning("pc_bonus2: unknown bonus type %d %d %d in a combo with item #%u\n", type, type2, val, sd->inventory_data[pc_checkequip( sd, current_equip_combo_pos )]->nameid);
+			ShowWarning("pc_bonus2：物品組合中的效果類型（%d，%d，%d）未知，物品 ID：%u。\n", type, type2, val, sd->inventory_data[pc_checkequip( sd, current_equip_combo_pos )]->nameid);
 		} 
 		else if (current_equip_card_id > 0 || current_equip_item_index > 0) {
-			ShowWarning("pc_bonus2: unknown bonus type %d %d %d in item #%u\n", type, type2, val, current_equip_card_id ? current_equip_card_id : sd->inventory_data[current_equip_item_index]->nameid);
+			ShowWarning("pc_bonus2：物品中的效果類型（%d，%d，%d）未知，物品 ID：%u。\n", type, type2, val, current_equip_card_id ? current_equip_card_id : sd->inventory_data[current_equip_item_index]->nameid);
 		}
 		else {
-			ShowWarning("pc_bonus2: unknown bonus type %d %d %d in unknown usage. Report this!\n", type, type2, val);
+			ShowWarning("pc_bonus2：未知使用情境中的效果類型（%d，%d，%d），請回報此問題！\n", type, type2, val);
 		}
 		break;
 	}
@@ -5077,13 +5077,13 @@ void pc_bonus3(map_session_data *sd,int32 type,int32 type2,int32 type3,int32 val
 		break;
 	default:
 		if (current_equip_combo_pos > 0) {
-			ShowWarning("pc_bonus3: unknown bonus type %d %d %d %d in a combo with item #%u\n", type, type2, type3, val, sd->inventory_data[pc_checkequip( sd, current_equip_combo_pos )]->nameid);
+			ShowWarning("pc_bonus3：物品組合中的效果類型（%d，%d，%d，%d）未知，物品 ID：%u。\n", type, type2, type3, val, sd->inventory_data[pc_checkequip( sd, current_equip_combo_pos )]->nameid);
 		}
 		else if (current_equip_card_id > 0 || current_equip_item_index > 0) {
-			ShowWarning("pc_bonus3: unknown bonus type %d %d %d %d in item #%u\n", type, type2, type3, val, current_equip_card_id ? current_equip_card_id : sd->inventory_data[current_equip_item_index]->nameid);
+			ShowWarning("pc_bonus3：物品中的效果類型（%d，%d，%d，%d）未知，物品 ID：%u。\n", type, type2, type3, val, current_equip_card_id ? current_equip_card_id : sd->inventory_data[current_equip_item_index]->nameid);
 		}
 		else {
-			ShowWarning("pc_bonus3: unknown bonus type %d %d %d %d in unknown usage. Report this!\n", type, type2, type3, val);
+			ShowWarning("pc_bonus3：未知使用情境中的效果類型（%d，%d，%d，%d），請回報此問題！\n", type, type2, type3, val);
 		}
 		break;
 	}
@@ -5160,13 +5160,13 @@ void pc_bonus4(map_session_data *sd,int32 type,int32 type2,int32 type3,int32 typ
 
 	default:
 		if (current_equip_combo_pos > 0) {
-			ShowWarning("pc_bonus4: unknown bonus type %d %d %d %d %d in a combo with item #%u\n", type, type2, type3, type4, val, sd->inventory_data[pc_checkequip( sd, current_equip_combo_pos )]->nameid);
+			ShowWarning("pc_bonus4：物品組合中的效果類型（%d，%d，%d，%d，%d）未知，物品 ID：%u。\n", type, type2, type3, type4, val, sd->inventory_data[pc_checkequip( sd, current_equip_combo_pos )]->nameid);
 		}
 		else if (current_equip_card_id > 0 || current_equip_item_index > 0) {
-			ShowWarning("pc_bonus4: unknown bonus type %d %d %d %d %d in item #%u\n", type, type2, type3, type4, val, current_equip_card_id ? current_equip_card_id : sd->inventory_data[current_equip_item_index]->nameid);
+			ShowWarning("pc_bonus4：物品中的效果類型（%d，%d，%d，%d，%d）未知，物品 ID：%u。\n", type, type2, type3, type4, val, current_equip_card_id ? current_equip_card_id : sd->inventory_data[current_equip_item_index]->nameid);
 		}
 		else {
-			ShowWarning("pc_bonus4: unknown bonus type %d %d %d %d %d in unknown usage. Report this!\n", type, type2, type3, type4, val);
+			ShowWarning("pc_bonus4：未知使用情境中的效果類型（%d，%d，%d，%d，%d），請回報此問題！\n", type, type2, type3, type4, val);
 		}
 		break;
 	}
@@ -5209,13 +5209,13 @@ void pc_bonus5(map_session_data *sd,int32 type,int32 type2,int32 type3,int32 typ
 
 	default:
 		if (current_equip_combo_pos > 0) {
-			ShowWarning("pc_bonus5: unknown bonus type %d %d %d %d %d %d in a combo with item #%u\n", type, type2, type3, type4, type5, val, sd->inventory_data[pc_checkequip( sd, current_equip_combo_pos )]->nameid);
+			ShowWarning("pc_bonus5：物品組合中的效果類型（%d，%d，%d，%d，%d，%d）未知，物品 ID：%u。\n", type, type2, type3, type4, type5, val, sd->inventory_data[pc_checkequip( sd, current_equip_combo_pos )]->nameid);
 		}
 		else if (current_equip_card_id > 0 || current_equip_item_index > 0) {
-			ShowWarning("pc_bonus5: unknown bonus type %d %d %d %d %d %d in item #%u\n", type, type2, type3, type4, type5, val, current_equip_card_id ? current_equip_card_id : sd->inventory_data[current_equip_item_index]->nameid);
+			ShowWarning("pc_bonus5：物品中的效果類型（%d，%d，%d，%d，%d，%d）未知，物品 ID：%u。\n", type, type2, type3, type4, type5, val, current_equip_card_id ? current_equip_card_id : sd->inventory_data[current_equip_item_index]->nameid);
 		}
 		else {
-			ShowWarning("pc_bonus5: unknown bonus type %d %d %d %d %d %d in unknown usage. Report this!\n", type, type2, type3, type4, type5, val);
+			ShowWarning("pc_bonus5：未知使用情境中的效果類型（%d，%d，%d，%d，%d，%d），請回報此問題！\n", type, type2, type3, type4, type5, val);
 		}
 		break;
 	}
