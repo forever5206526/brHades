@@ -1,11 +1,11 @@
 ###########################################################################
-# Reading Spellbook Database
+# 讀書技能資料庫
 ###########################################################################
 #
-# Reading Spellbook Settings
+# 讀書技能設定
 #
 ###########################################################################
-# - Skill             Skill that is usable through a Spellbook.
-#   Book              Book item required to cast skill.
-#   PreservePoints    Amount of points required to preserve the skill into the book.
+# - Skill             可透過讀書技能使用的技能。
+#   Book              施放技能所需的書籍道具。
+#   PreservePoints    將技能保存至書籍中所需的點數。
 ###########################################################################
