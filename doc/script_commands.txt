@@ -1321,238 +1321,220 @@ URL 連結
 
 ---------------------------------------
 
-*goto <rótulo>;
+*goto <標籤>;
 
-Este comando fará o script pular para um rótulo, geralmente usado em conjunto
-com outro comando, como "if", mas frequentemente usado sozinho.
+此指令會讓腳本跳至指定標籤，通常會與 'if' 等指令搭配使用，
+但也可以單獨使用。
 
 	...
-	goto Rótulo;
+	goto Label;
 
-	mes "Isso não será visto";
+	mes "這段文字不會顯示";
 	end;
-Rótulo:
-	mes "Isso será visto";
+Label:
+	mes "這段文字會顯示";
 	end;
 
-Este comando deve ser evitado e usado somente se não houver outra opção.
+應避免使用此指令，只有在沒有其他替代方式時才使用。
 
 ---------------------------------------
 
-*menu "<texto_opção>",<rótulo_alvo>{,"<texto_opção>",<rótulo_alvo>,...};
+*menu "<選項文字>",<目標標籤>{,"<選項文字>",<目標標籤>,...};
 
-Este comando criará um menu selecionável para o personagem invocador. Apenas um
-o menu pode estar na tela ao mesmo tempo.
+此指令會為觸發腳本的角色建立可選擇的選單。
+畫面上同一時間只能顯示一個選單。
 
-Dependendo do que o jogador escolher no menu, a execução do script será
-continuar a partir do rótulo correspondente. (são pares string-rótulo, não rótulo-
-corda)
+玩家選擇選單項目後，腳本會從對應的標籤繼續執行。
+參數順序為「字串、標籤」成對排列，而不是「標籤、字串」。
 
-As opções podem ser agrupadas, separadas pelo caractere ':'.
+選項文字可以使用 ':' 字元分組。
 
-	menu "A:B",L_Errado,"C",L_Direito;
+	menu "A:B",L_Wrong,"C",L_Right;
 
-Ele também define uma variável de caractere temporária especial @menu, que contém o
-número de opções que o jogador escolheu. (A numeração das opções começa em 1.)
-Este número é consistente com opções vazias e opções agrupadas.
+此指令也會設定一個特殊的角色暫時變數 @menu，
+其中存放玩家選擇的選項編號，編號從 1 開始。
+即使選項為空或使用分組，選項編號仍會依照原始位置計算。
 
-	menu "A::B",L_Errado,"",L_Impossível,"C",L_Certo;
+	menu "A::B",L_Wrong,"",L_Impossible,"C",L_Right;
 
-	L_Errado:
-		// Se clicarem em "A" ou "B" eles acabarão aqui
-		// @menu == 1 se "A"
-		// @menu == 2 nunca acontecerá porque a opção está vazia
-		// @menu == 3 se "B"
-	L_Impossível:
-		// As opções vazias não são exibidas e, portanto, não podem ser selecionadas
-		// este rótulo nunca será alcançado pelo comando de menu
-	L_Certo:
-		// Se clicarem em "C" eles vão parar aqui
-		// @menu == 5
+	L_Wrong:
+		// 選擇 "A" 或 "B" 時會跳到這裡。
+		// 選擇 "A" 時 @menu == 1。
+		// @menu == 2 不會發生，因為該選項是空的。
+		// 選擇 "B" 時 @menu == 3。
+	L_Impossible:
+		// 空白選項不會顯示，因此無法被選取。
+		// menu 指令不會跳到這個標籤。
+	L_Right:
+		// 選擇 "C" 時會跳到這裡。
+		// @menu == 5。
 
-Se um rótulo for '-', a execução do script continuará logo após o menu
-comando se essa opção for selecionada, isso pode ser usado para economizar seu tempo e
-otimizar scripts grandes.
+若標籤指定為 '-'，選取該選項後，腳本會從 menu 指令後方繼續執行。
+這可用來縮短程式碼，並讓大型腳本更容易維護。
 
-	menu "A::B:",-,"C",L_Direita;
-		// Se clicarem em "A" ou "B" eles acabarão aqui
-		// @menu == 1 se "A"
-		// @menu == 3 se "B"
-	L_Direita:
-		// Se clicarem em "C" eles vão parar aqui
-		// @menu == 5
+	menu "A::B:",-,"C",L_Right;
+		// 選擇 "A" 或 "B" 時會直接從 menu 後方繼續執行。
+		// 選擇 "A" 時 @menu == 1。
+		// 選擇 "B" 時 @menu == 3。
+	L_Right:
+		// 選擇 "C" 時會跳到這裡。
+		// @menu == 5。
 
-Ambos os exemplos executarão exatamente a mesma tarefa.
+以上兩個範例執行的工作完全相同。
 
-Se você fornecer uma string vazia como um item de menu, o item não será exibido. Isto
-pode ser usado efetivamente para criar scripts de menus dinâmicos usando uma string vazia para
-entradas que não deveriam estar disponíveis naquele momento.
+若選單項目的字串為空，該項目便不會顯示。
+這可用來建立動態選單，讓目前不符合條件的項目暫時不提供選擇。
 
-Você pode fazer isso usando matrizes, mas observe com cuidado - esse truque não é alto
-magia, mas magia menor pelo menos. Você não pode esperar duplicá-la facilmente
-até você entender como funciona.
+也可以透過陣列達成這個效果，但請仔細閱讀以下方法。
+這不是什麼高深技巧，但需要理解其運作方式，才能正確使用。
 
-Crie uma matriz temporária de strings para conter os itens do seu menu e preencha-a
-com as strings que devem entrar no menu nesta execução, certificando-se de não
-para deixar quaisquer lacunas. Normalmente, você faz isso com um loop e um contador extra, como
-esse:
+先建立一個暫時字串陣列，用來儲存可能顯示的選單項目，
+再依照本次執行的條件，將實際可用的項目填入陣列。
+填入時不可留下索引空缺。
+通常會使用迴圈及額外計數器完成，例如：
 
-	setarray .@possiblemenuitems$[0],<lista de itens de menu potenciais>;
-	.@j = 0; // Esse é o contador de linhas do menu.
+	setarray .@possiblemenuitems$[0],<可能的選單項目清單>;
+	.@j = 0; // 選單項目計數器。
 
-	// Percorremos a lista de possíveis itens de menu.
-	// .@i é nosso contador de loop.
+	// 逐一檢查所有可能的選單項目。
+	// .@i 是迴圈計數器。
 	for( .@i = 0; .@i < getarraysize(.@possiblemenuitems$); .@i++ )
 	{
-		// Essa 'condição' é qualquer condição que determina se
-		// um número de item de menu .@i realmente entra no menu ou não.
+		// <條件> 用來判斷第 .@i 個候選項目是否要加入選單。
 
-		if (<condição>)
+		if (<條件>)
 		{
-			// Registramos a opção na lista de opções realmente disponíveis.
+			// 將項目文字加入實際可用的選單清單。
+			.@menulist$[.@j] = .@possiblemenuitems$[.@i];
 
-			.@menulist$[@j] = .@possiblemenuitems$[@i];
+			// 同時記錄該項目在原始候選清單中的索引，
+			// 以便稍後得知玩家選擇了哪個項目。
+			.@menureference[.@j] = .@i;
 
-			// Acabamos de copiar a string, precisamos do seu número para mais tarde
-			// então gravamos também.
-
-			.@menureference[@j] = .@i;
-
-			// Como acabamos de adicionar um item de menu à lista, incrementamos
-			// o contador de linhas do menu.
-
+			// 已新增一個選單項目，增加計數器。
 			.@j++;
 		}
 
-		// Vamos para o próximo item de menu possível.
+		// 繼續檢查下一個候選項目。
 	}
 
-Isso criará um array .@menulist$ que contém o texto de todos os itens
-que deveria realmente entrar no menu com base na sua condição e uma matriz
-.@menureference, que contém seus números na lista de possíveis itens de menu.
-(Lembre-se, os arrays começam com 0.) Há menos deles do que o menu possível
-itens que você definiu, mas o comando de menu pode manipular as linhas vazias - somente se
-eles são os últimos da lista, e se for feito dessa forma, eles são. Agora vem um
-truque sujo:
+這樣會建立 .@menulist$ 陣列，其中只包含依照條件實際加入選單的項目文字；
+另一個 .@menureference 陣列則會記錄這些項目在原始候選清單中的索引。
+原始候選項目數量可能多於實際選單項目數量。
+menu 指令可以處理空白項目，但只有在空白項目位於清單尾端時才有效；
+上述方法正好符合這個條件。接著使用以下技巧：
 
-	// X é qualquer item de menu que você espera manipular.
+	// X 代表要處理的最大選單項目索引。
 	menu .@menulist$[0],-,.@menulist$[1],-,...,.@menulist$[<X>],-;
 
-Isso chama um menu de todos os seus itens. Como você não copiou alguns dos
-possíveis itens de menu na lista, seu final está vazio e, portanto, nenhum item de menu será
-aparecer depois do fim. Mas essa chamada de menu não pula para lugar nenhum, ela apenas
-continua a execução logo após o comando do menu. (E é uma coisa boa que
-não, porque você só pode set explicitamente rótulos para pular, e como você faz isso?
-saiba quais set se você não sabe de antemão quais opções acabarão
-onde no seu menu?)
-Mas como você descobre qual opção o usuário escolheu? Digite o @menu.
+這會顯示所有實際加入清單的選單項目。
+由於部分候選項目沒有被複製到清單中，陣列尾端會是空值，
+因此超出實際項目數量的選項不會顯示。
+這次 menu 呼叫不會跳到任何標籤，而是直接從 menu 指令後方繼續執行。
+這是必要的，因為此時尚不知道每個項目在選單中的實際位置，
+也就無法事先決定要跳到哪個標籤。
 
-@menu contém o número de opções que o usuário selecionou na lista,
-começando com 1 para a primeira opção. Agora você sabe qual opção o usuário escolheu
-e qual número na sua lista real de possíveis itens de menu ele traduziu para:
+那麼要如何知道使用者選擇了哪個項目？使用 @menu。
 
-    mes "Você selecionou " + .@possiblemenuitems$[.@menureference[@menu-1]] + "!";
+@menu 會儲存使用者選擇的選項編號，第一個選項從 1 開始。
+透過此編號，就能得知玩家選擇了哪個項目，以及該項目在原始候選清單中的索引：
 
-@menu é o número de opções que o usuário escolheu.
-@menu-1 é o índice da matriz para a lista de itens de menu realmente usados ​​que nós
-feito.
-.@menureference[@menu-1] é o número do item na matriz de menus possíveis
-itens que guardamos apenas para esse propósito.
+	mes "你選擇了 " + .@possiblemenuitems$[.@menureference[@menu-1]] + "！";
 
-E .@possiblemenuitems$[.@menureference[@menu-1]] é a string que usamos para
-exibir a linha de menu que o usuário escolheu. (Sim, é um pouco trabalhoso, mas funciona.)
+@menu 是使用者選擇的選項編號。
+@menu-1 是實際選單清單的陣列索引，因為陣列從 0 開始。
+.@menureference[@menu-1] 是先前儲存的原始候選清單索引。
+.@possiblemenuitems$[.@menureference[@menu-1]] 則是對應的原始選單文字。
 
-Você pode configurar um monte de instruções 'if (.@menureference[@menu-1] == X) goto Y' para
-roteie sua execução com base na linha selecionada e ainda gere um diferente
-menu todas as vezes, o que é útil quando você deseja, por exemplo, fazer com que os usuários selecionem
-itens em qualquer ordem específica antes de prosseguir, ou crie um menu embaralhado aleatoriamente.
+雖然步驟較多，但這種方法確實可行。
 
-O código Kafra incluído na distribuição padrão usa uma matriz semelhante
-técnica de menu para listas de teletransporte, mas é muito mais simples e não usa @menu,
-provavelmente porque isso não foi documentado em lugar nenhum.
+也可以建立多個 'if (.@menureference[@menu-1] == X) goto Y' 判斷，
+依照玩家選擇的項目決定腳本流程。
+如此一來，每次都能產生不同的動態選單。
+例如，可用於要求使用者依任意順序選擇多個項目後才繼續，
+或建立隨機排序的選單。
 
-Veja também 'select', que provavelmente é melhor neste caso em particular. Em vez de
-menu, você pode usar 'select' assim:
+標準版本附帶的 Kafra 腳本也使用類似的陣列技巧建立傳送選單，
+但做法較簡單，沒有使用 @menu，可能是因為這項技巧過去沒有文件說明。
 
-    .@dummy = select(.@menulist$[0],.@menulist$[1],...,.@menulist$[<X>]);
+另請參閱 'select'；在這種情況下，它可能是更好的選擇。
+可以使用下列方式取代 menu：
 
-Para os propósitos da técnica descrita acima, essas duas afirmações são
-perfeitamente equivalente.
+	.@dummy = select(.@menulist$[0],.@menulist$[1],...,.@menulist$[<X>]);
+
+就上述技巧而言，這兩種寫法的效果完全相同。
 
 ---------------------------------------
 
-*select("<opção>"{,"<opção>",...})
-*prompt("<opção>"{,"<opção>",...})
+*select("<選項>"{,"<選項>",...})
+*prompt("<選項>"{,"<選項>",...})
 
-Esta função é uma substituição útil para 'menu' para alguns casos específicos onde
-você não quer uma estrutura de rótulo complexa - como, por exemplo, pedir um simples sim-
-sem perguntas. Ele retornará o número de opções de menu selecionadas, começando com 1.
-Assim como 'menu', ele também setá a variável @menu para conter a opção que o usuário
-escolhido.
+在不需要複雜標籤結構的特定情況下，此函式可作為 'menu' 的簡便替代方式，
+例如簡單的是／否問題。
+函式會回傳使用者選擇的選項編號，從 1 開始。
+與 'menu' 相同，也會將使用者選擇的選項編號設定到 @menu。
 
-    if (select("Sim:Não" ) == 1)
-		mes "Você disse sim, eu sei.";
+	if (select("是:否") == 1)
+		mes "你回答了是，我知道了。";
 
-E como no 'menu', a opção selecionada é consistente com as opções agrupadas
-e opções vazias.
+與 'menu' 相同，選項編號也會將分組選項及空白選項納入計算。
 
-'prompt' funciona quase da mesma forma que selecionar, exceto que quando um personagem clica
-o botão Cancelar, esta função retornará 255.
+'prompt' 的運作方式幾乎與 'select' 相同，
+但角色點擊「取消」按鈕時，此函式會回傳 255。
 
 ---------------------------------------
 
-*input(<variável>{,<min>{,<max>}})
+*input(<變數>{,<min>{,<max>}})
 
-Este comando fará com que uma caixa de entrada apareça no cliente conectado ao
-invocando caractere, para permitir a entrada de um número ou uma string. Isso tem muitos
-usos, um exemplo seria um jogo de adivinhação, também fazendo uso do 'rand'
-função:
+此指令會在觸發腳本的角色所連線的客戶端顯示輸入視窗，
+讓玩家輸入數字或字串。
+用途很多，例如可以搭配 'rand' 函式製作猜數字遊戲：
 
-	mes "[Mulher]";
-	mes "Tente adivinhar o número que estou pensando.";
-	mes "O número estará entre 1 e 10.";
+	mes "[女性]";
+	mes "猜猜我正在想哪個數字。";
+	mes "數字範圍是 1 到 10。";
 	next;
-	.@número = rand(1,10);
-	input .@palpite;
-	if (.@palpite == .@número) {
-		mes "[Mulher]";
-		mes "Muito bem, esse era o número que eu estava pensando!";
+	.@number = rand(1,10);
+	input .@guess;
+	if (.@guess == .@number) {
+		mes "[女性]";
+		mes "答對了，就是我想的那個數字！";
 		close;
-	} outro {
-		mes "[Mulher]";
-		mes "Desculpe, esse não era o número que eu estava pensando.";
+	} else {
+		mes "[女性]";
+		mes "很可惜，你猜錯了。";
 		close;
 	}
 
-Se você der ao comando de entrada uma variável de string para colocar a entrada, ele irá
-permite que o jogador insira texto. Caso contrário, somente números serão permitidos.
+若指定字串變數作為輸入目標，玩家便可以輸入文字；
+否則只允許輸入數字。
 
-	mes "[Mulher]";
-	mes "Por favor diga OLÁ";
+	mes "[女性]";
+	mes "請輸入 HELLO";
 	next;
 	input .@var$;
-	if (.@var$ == "OLÁ") {
-		mes "[Mulher]";
-		mes "Muito bem, você digitou corretamente.";
+	if (.@var$ == "HELLO") {
+		mes "[女性]";
+		mes "很好，你輸入正確。";
 		close;
-	} outro {
-		mes "[Mulher]";
-		mes "Desculpe, você entendeu errado.";
+	} else {
+		mes "[女性]";
+		mes "抱歉，你輸入錯誤。";
 		close;
 	}
 
-Normalmente você não pode inserir um número negativo com este comando.
-Isso é feito para evitar explorações em scripts mal escritos, o que
-deixe as pessoas, por exemplo, colocar quantias negativas de Zeny em um script bancário e
-receba Zeny grátis como resultado.
+一般情況下，此指令不允許輸入負數。
+這是為了避免設計不完善的腳本遭到利用，
+例如玩家在銀行腳本中輸入負數 Zeny，反而取得免費 Zeny。
 
-Desde o tronco r12192, o comando tem dois argumentos opcionais e um valor de retorno.
-O valor padrão de 'min' e 'max' pode ser definido com 'input_min_value' e
-'input_max_value' em script_athena.conf.
-Para entradas numéricas, o valor é limitado ao intervalo [min,max]. Retorna 1 se
-o valor era maior que 'max', -1 se menor que 'min' e 0 caso contrário.
-Para entradas de string, ele retorna 1 se a string for maior que 'max', -1 é
-menor que 'min' e 0 caso contrário.
+自 trunk r12192 起，此指令支援兩個選用參數及回傳值。
+預設的 'min' 與 'max' 可透過 script_athena.conf 中的
+'input_min_value' 與 'input_max_value' 設定。
+
+數字輸入會限制在 [min,max] 範圍內。
+若輸入值大於 'max'，回傳 1；小於 'min'，回傳 -1；在範圍內則回傳 0。
+字串輸入也會依照長度檢查：
+字串長度大於 'max' 時回傳 1，小於 'min' 時回傳 -1，符合範圍則回傳 0。
 
 ---------------------------------------
 
