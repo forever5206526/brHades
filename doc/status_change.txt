@@ -816,76 +816,76 @@ SC_INCFLEE	()
 	val1: FLEE 增加值
 
 SC_INCFLEERATE	()
-	desc: Incrase Flee
-	val1: +% Flee
+	desc: 提高 FLEE 百分比。
+	val1: FLEE 增加百分比
 
 SC_INCMHPRATE	()
-	desc: Increase MaxHP
-	val1: +% MaxHP
+	desc: 提高最大 HP 百分比。
+	val1: 最大 HP 增加百分比
 
 SC_INCMSPRATE	()
-	desc: Incrase Max SP
-	val1: +% MaxSP
+	desc: 提高最大 SP 百分比。
+	val1: 最大 SP 增加百分比
 
 SC_INCATKRATE	()
-	desc: Increase Base Attack
-	val1: +% Atk
+	desc: 提高基本攻擊力百分比。
+	val1: ATK 增加百分比
 
 SC_INCMATKRATE	()
-	desc: Increase MATK
-	val1: +% Matk
+	desc: 提高 MATK 百分比。
+	val1: MATK 增加百分比
 
 SC_INCDEFRATE	()
-	desc: Increase Defense
-	val1: +% Def
+	desc: 提高 DEF 百分比。
+	val1: DEF 增加百分比
 
 SC_STRFOOD	(EFST_FOOD_STR)
-	desc: Increase STR (cannot be stacked with SC_FOOD_STR_CASH, ignored if value is lower)
-	val1: +STR
+	desc: 提高 STR（不可與 SC_FOOD_STR_CASH 疊加；若數值較低則忽略）。
+	val1: STR 增加值
 
 SC_AGIFOOD	(EFST_FOOD_AGI)
-	desc: Increase AGI (cannot be stacked with SC_FOOD_AGI_CASH, ignored if value is lower)
-	val1: +AGI
+	desc: 提高 AGI（不可與 SC_FOOD_AGI_CASH 疊加；若數值較低則忽略）。
+	val1: AGI 增加值
 
 SC_VITFOOD	(EFST_FOOD_VIT)
-	desc: Increase VIT (cannot be stacked with SC_FOOD_VIT_CASH, ignored if value is lower)
-	val1: +VIT
+	desc: 提高 VIT（不可與 SC_FOOD_VIT_CASH 疊加；若數值較低則忽略）。
+	val1: VIT 增加值
 
 SC_INTFOOD	(EFST_FOOD_INT)
-	desc: Increase INT (cannot be stacked with SC_FOOD_INT_CASH, ignored if value is lower)
-	val1: +INT
+	desc: 提高 INT（不可與 SC_FOOD_INT_CASH 疊加；若數值較低則忽略）。
+	val1: INT 增加值
 
 SC_DEXFOOD	(EFST_FOOD_DEX)
-	desc: Increase DEX (cannot be stacked with SC_FOOD_DEX_CASH, ignored if value is lower)
-	val1: +DEX
+	desc: 提高 DEX（不可與 SC_FOOD_DEX_CASH 疊加；若數值較低則忽略）。
+	val1: DEX 增加值
 
 SC_LUKFOOD	(EFST_FOOD_LUK)
-	desc: Increase LUK (cannot be stacked with SC_FOOD_LUK_CASH, ignored if value is lower)
-	val1: +LUK
+	desc: 提高 LUK（不可與 SC_FOOD_LUK_CASH 疊加；若數值較低則忽略）。
+	val1: LUK 增加值
 
 SC_HITFOOD	(EFST_FOOD_BASICHIT)
-	desc: Increase HIT (food-type effect)
-	val1: +Hit
+	desc: 提高 HIT（食物類效果）。
+	val1: HIT 增加值
 
 SC_FLEEFOOD	(EFST_FOOD_BASICAVOIDANCE)
-	desc: Increase FLEE (food-type effect)
-	val1: +Flee
+	desc: 提高 FLEE（食物類效果）。
+	val1: FLEE 增加值
 
 SC_BATKFOOD	()
-	desc: Increase Base Attack (food-type effect)
-	val1: +BaseAttack
+	desc: 提高基本攻擊力（食物類效果）。
+	val1: 基本攻擊力增加值
 
 SC_WATKFOOD	()
-	desc: Increase Weapon Attack (food-type effect)
-	val1: +WeaponAttack
+	desc: 提高武器攻擊力（食物類效果）。
+	val1: 武器攻擊力增加值
 
 SC_MATKFOOD	()
-	desc: Increase Magic Attack (food-type effect)
-	val1: +MagicAttack
+	desc: 提高魔法攻擊力（食物類效果）。
+	val1: 魔法攻擊力增加值
 
 SC_SCRESIST	()
-	desc: Status resistance from Gospel skill
-	val1: Increase status resistance value by n% of player's current resistance.
+	desc: 聖歌技能提供的狀態抗性。
+	val1: 玩家目前的狀態抗性增加 n%。
 
 SC_XMAS	()
 	desc:
@@ -940,27 +940,27 @@ SC_MIRACLE	()
 	val1:
 
 SC_MADNESSCANCEL	(EFST_GS_MADNESSCANCEL)
-	desc: Increases some statuses (Base ATK, ASPD)
+	desc: 提高部分能力值（基本攻擊力、ASPD）。
 	val1:
 
 SC_ADJUSTMENT	(EFST_GS_ADJUSTMENT)
-	desc: Increases some statuses (Hit, Flee)
+	desc: 提高部分能力值（HIT、FLEE）。
 	val1:
 
 SC_INCREASING	(EFST_GS_ACCURACY)
-	desc: Increase some statuses (Hit, Dex, Agi), GS_INCREASING effect
+	desc: 提高部分能力值（HIT、DEX、AGI）；效果與 GS_INCREASING 相同。
 	val1:
 
 SC_MAGICALBULLET	(EFST_GS_MAGICAL_BULLET)
-	desc: Increases damage based on source's MATK and is reduced by target's MDEF
+	desc: 依照施法者的 MATK 增加傷害，並受到目標 MDEF 減免。
 	val1:
 
 SC_GATLINGFEVER	(EFST_GS_GATLINGFEVER)
-	desc: Increases some statuses (Base ATK, Flee, Movement Speed, ASPD)
-	val1: SkillLv
-	val2: ASPD increase (20 * val1)
-	val3: Base ATK (20 + 10 * val1) [pre-renewal]
-	val4: Flee decrease (5 * val1)
+	desc: 提高部分能力值（基本攻擊力、FLEE、移動速度、ASPD）。
+	val1: 技能等級
+	val2: ASPD 增加值 (20 * val1)
+	val3: 基本攻擊力 (20 + 10 * val1)（Pre-Renewal）
+	val4: FLEE 降低值 (5 * val1)
 
 SC_TATAMIGAESHI	()
 	desc:
