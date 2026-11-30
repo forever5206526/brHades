@@ -268,92 +268,91 @@ bonus2 bIgnoreDefEle2,e,n;     	忽略屬性 e 敵人 n% 的物理防禦
 傷害修正
 ----------------
 ----------------
-bonus2 bAddEle,e,x;       	+x% de dano físico contra o elemento e
-bonus3 bAddEle,e,x,bf;    	+x% de dano físico contra o elemento e com critérios de ativação bf
-bonus2 bMagicAddEle,e,x;  	+x% de dano mágico contra o elemento e
-bonus2 bSubEle,e,x;       	+x% de redução de dano contra o elemento de ataque e
-bonus3 bSubEle,e,x,bf;    	+x% de redução de dano contra o elemento de ataque e com critérios de ativação bf
-bonus2 bSubDefEle,e,x;    	+x% de redução de dano físico do inimigo com elemento de defesa e
-bonus2 bMagicSubDefEle,e,x;	+x% de redução de dano mágico do inimigo com elemento de defesa e
+傷害修正
+----------------
+bonus2 bAddEle,e,x;          	對屬性 e 的敵人造成的物理傷害 +x%
+bonus3 bAddEle,e,x,bf;       	符合觸發條件 bf 時，對屬性 e 的敵人造成的物理傷害 +x%
+bonus2 bMagicAddEle,e,x;     	對屬性 e 的敵人造成的魔法傷害 +x%
+bonus2 bSubEle,e,x;          	受到屬性 e 攻擊時，傷害減少 x%
+bonus3 bSubEle,e,x,bf;       	符合觸發條件 bf 時，受到屬性 e 攻擊的傷害減少 x%
+bonus2 bSubDefEle,e,x;       	受到防禦屬性為 e 的敵人造成的物理傷害減少 x%
+bonus2 bMagicSubDefEle,e,x;  	受到防禦屬性為 e 的敵人造成的魔法傷害減少 x%
 
-bonus2 bAddRace,r,x;      	+x% de dano físico contra a raça r
-bonus2 bMagicAddRace,r,x; 	+x% de dano mágico contra a raça r
-bonus2 bSubRace,r,x;      	+x% de redução de dano contra a raça r
-bonus3 bSubRace,r,x,bf;   	+x% de redução de dano contra a raça r com critérios de ativação bf
+bonus2 bAddRace,r,x;         	對種族 r 的敵人造成的物理傷害 +x%
+bonus2 bMagicAddRace,r,x;    	對種族 r 的敵人造成的魔法傷害 +x%
+bonus2 bSubRace,r,x;         	受到種族 r 的敵人攻擊時，傷害減少 x%
+bonus3 bSubRace,r,x,bf;      	符合觸發條件 bf 時，受到種族 r 的敵人攻擊時傷害減少 x%
 
-bonus2 bAddClass,c,x;     	+x% de dano físico contra a classe c
-bonus2 bMagicAddClass,c,x;	+x% de dano mágico contra a classe c
-bonus2 bSubClass,c,x;     	+x% de redução de dano contra a classe c
+bonus2 bAddClass,c,x;        	對類別 c 的敵人造成的物理傷害 +x%
+bonus2 bMagicAddClass,c,x;   	對類別 c 的敵人造成的魔法傷害 +x%
+bonus2 bSubClass,c,x;        	受到類別 c 的敵人攻擊時，傷害減少 x%
 
-bonus2 bAddSize,s,x;      	+x% de dano físico contra o tamanho s
-bonus2 bMagicAddSize,s,x; 	+x% de dano mágico contra o tamanho s
-bonus2 bSubSize,s,x;      	+x% de redução de dano contra o tamanho s
-bonus2 bWeaponSubSize,s,x;	+x% de redução de dano físico contra o tamanho s
-bonus2 bMagicSubSize,s,x;	+x% de redução de dano mágico contra o tamanho s
-bonus bNoSizeFix;       		Ignore o modificador de tamanho ao calcular o dano
+bonus2 bAddSize,s,x;         	對體型 s 的敵人造成的物理傷害 +x%
+bonus2 bMagicAddSize,s,x;    	對體型 s 的敵人造成的魔法傷害 +x%
+bonus2 bSubSize,s,x;         	受到體型 s 的敵人攻擊時，傷害減少 x%
+bonus2 bWeaponSubSize,s,x;   	受到體型 s 的敵人物理攻擊時，傷害減少 x%
+bonus2 bMagicSubSize,s,x;    	受到體型 s 的敵人魔法攻擊時，傷害減少 x%
+bonus bNoSizeFix;            	計算傷害時忽略體型修正。
 
-bonus2 bAddDamageClass,mid,x;     	+x% de dano físico contra o monstro mid
-bonus2 bAddMagicDamageClass,mid,x;	+x% de dano mágico contra o monstro mid
-                                  	OBSERVAÇÃO: Contra jogadores, mid é o ID do trabalho do jogador.
-									LIMITE: Apenas 10 desses bônus podem ser definidos. Os que excedem 10 são ignorados.
+bonus2 bAddDamageClass,mid,x;	對怪物 mid 造成的物理傷害 +x%
+bonus2 bAddMagicDamageClass,mid,x;	對怪物 mid 造成的魔法傷害 +x%
+								注意：若目標是玩家，mid 代表玩家的職業 ID。
+								限制：最多只能設定 10 個此類加成；超過 10 個的設定將被忽略。
 
-bonus2 bAddDefMonster,mid,x;     	+x% de redução de dano físico contra o monstro mid
-bonus2 bAddMDefMonster,mid,x;     +x% de redução de dano mágico contra o monstro mid
-                                  	OBSERVAÇÃO: Contra jogadores, mid é o ID do trabalho do jogador.
+bonus2 bAddDefMonster,mid,x; 	受到怪物 mid 造成的物理傷害減少 x%
+bonus2 bAddMDefMonster,mid,x;	受到怪物 mid 造成的魔法傷害減少 x%
+								注意：若目標是玩家，mid 代表玩家的職業 ID。
 
-bonus2 bSubRace2,mr,x;      	+x% de redução de dano contra a raça de monstros mr
-bonus3 bSubRace2,mr,x,bf;   	+x% de redução de dano contra a raça de monstros mr com critérios de ativação bf
+bonus2 bSubRace2,mr,x;       	受到怪物種族 mr 攻擊時，傷害減少 x%
+bonus3 bSubRace2,mr,x,bf;    	符合觸發條件 bf 時，受到怪物種族 mr 攻擊時傷害減少 x%
 
-bonus2 bAddMonsterDropItem,itemId,rate;            	+x% de chance de dropar o item de ID itemId do monstro
-bonus2 bAddMonsterDropItemGroup,groupId,rate;      	+x% de chance de dropar um item de um grupo groupId do monstro
-bonus2 bAddMonsterDropItemById,itemId,rate,monsterId;	+x% de chance de dropar o item de ID itemId do monstro com ID monsterId
-bonus2 bAddMonsterDropItemById2,itemId,rate,monsterId;	+x% de chance de dropar o item de ID itemId do monstro com ID monsterId
-                                                    	(o mesmo que bAddMonsterDropItemById, mas não leva em consideração
-                                                     	o drop rate de itens adicionais do monstro)
+bonus2 bAddMonsterDropItem,itemId,rate;	怪物掉落道具 ID itemId 的機率增加 x%
+bonus2 bAddMonsterDropItemGroup,groupId,rate;	怪物掉落道具群組 groupId 中道具的機率增加 x%
+bonus2 bAddMonsterDropItemById,itemId,rate,monsterId;	指定怪物 ID monsterId 掉落道具 ID itemId 的機率增加 x%
+bonus2 bAddMonsterDropItemById2,itemId,rate,monsterId;	指定怪物 ID monsterId 掉落道具 ID itemId 的機率增加 x%
+								（與 bAddMonsterDropItemById 相同，但不會考慮怪物的額外道具掉落率）
 
-bonus2 bNoReflect;         	Ignora a habilidade de refletir dano
+bonus2 bNoReflect;           	忽略傷害反射能力。
 
-bonus2 bNoMagicDamage;     	Ignora a habilidade de causar dano mágico
+bonus2 bNoMagicDamage;       	忽略造成魔法傷害的能力。
 
-bonus2 bSplashRange,x;     	+x células de alcance em habilidades de dano em área
+bonus2 bSplashRange,x;       	範圍攻擊技能的作用距離增加 x 格。
 
-bonus2 bSplashArea,x;      	Aumenta o raio de habilidades de dano em área em x células
+bonus2 bSplashArea,x;        	範圍攻擊技能的作用半徑增加 x 格。
 
-bonus2 bHealPower,x;       	+x% de poder de cura em habilidades de cura
+bonus2 bHealPower,x;         	治療技能的治療能力 +x%。
 
-bonus2 bIgnoreMdef;        	Ignora a defesa mágica do alvo
+bonus2 bIgnoreMdef;          	忽略目標的魔法防禦。
 
-bonus2 bIgnoreDefRace,r,x; 	Ignora x% da defesa física do alvo com a raça r
+bonus2 bIgnoreDefRace,r,x;   	忽略種族 r 目標 x% 的物理防禦。
 
-bonus2 bIgnoreDefClass,c,x; 	Ignora x% da defesa física do alvo com a classe c
+bonus2 bIgnoreDefClass,c,x;  	忽略類別 c 目標 x% 的物理防禦。
 
-bonus2 bIgnoreDefEle,e,x;   	Ignora x% da defesa física do alvo contra o elemento e
+bonus2 bIgnoreDefEle,e,x;    	忽略屬性 e 目標 x% 的物理防禦。
 
-bonus2 bIgnoreDefSize,s,x;  	Ignora x% da defesa física do alvo com o tamanho s
+bonus2 bIgnoreDefSize,s,x;   	忽略體型 s 目標 x% 的物理防禦。
 
-bonus2 bIgnoreMagicDefRace,r,x; 	Ignora x% da defesa mágica do alvo com a raça r
+bonus2 bIgnoreMagicDefRace,r,x;	忽略種族 r 目標 x% 的魔法防禦。
 
-bonus2 bIgnoreMagicDefClass,c,x;	Ignora x% da defesa mágica do alvo com a classe c
+bonus2 bIgnoreMagicDefClass,c,x;	忽略類別 c 目標 x% 的魔法防禦。
 
-bonus2 bIgnoreMagicDefEle,e,x;  	Ignora x% da defesa mágica do alvo contra o elemento e
+bonus2 bIgnoreMagicDefEle,e,x;	忽略屬性 e 目標 x% 的魔法防禦。
 
-bonus2 bIgnoreMagicDefSize,s,x; 	Ignora x% da defesa mágica do alvo com o tamanho s
+bonus2 bIgnoreMagicDefSize,s,x;	忽略體型 s 目標 x% 的魔法防禦。
 
-bonus2 bIgnoreDefMonster,mid,x;  	Ignora x% da defesa física do alvo contra o monstro mid
-                               	OBSERVAÇÃO: Contra jogadores, mid é o ID do trabalho do jogador.
+bonus2 bIgnoreDefMonster,mid,x;	忽略怪物 mid 目標 x% 的物理防禦。
+								注意：若目標是玩家，mid 代表玩家的職業 ID。
 
-bonus2 bIgnoreMdefRace,r,x;   	Ignora x% da defesa mágica do alvo com a raça r
+bonus2 bIgnoreMdefRace,r,x; 	忽略種族 r 目標 x% 的魔法防禦。
 
-bonus2 bIgnoreMdefClass,c,x;  	Ignora x% da defesa mágica do alvo com a classe c
+bonus2 bIgnoreMdefClass,c,x;	忽略類別 c 目標 x% 的魔法防禦。
 
-bonus2 bIgnoreMdefEle,e,x;    	Ignora x% da defesa mágica do alvo contra o elemento e
+bonus2 bIgnoreMdefEle,e,x;  	忽略屬性 e 目標 x% 的魔法防禦。
 
-bonus2 bIgnoreMdefSize,s,x;   	Ignora x% da defesa mágica do alvo com o tamanho s
+bonus2 bIgnoreMdefSize,s,x; 	忽略體型 s 目標 x% 的魔法防禦。
 
-bonus2 bIgnoreMdefMonster,mid,x;  	Ignora x% da defesa mágica do alvo contra o monstro mid
-                               	OBSERVAÇÃO: Contra jogadores, mid é o ID do trabalho do jogador.
-
-
+bonus2 bIgnoreMdefMonster,mid,x;	忽略怪物 mid 目標 x% 的魔法防禦。
+								注意：若目標是玩家，mid 代表玩家的職業 ID。
 
 //===== rAthena Documentation ================================
 //= rAthena Item Bonuses List
