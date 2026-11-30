@@ -1,12 +1,12 @@
 ###########################################################################
-# Arrow Crafting Database
+# 製作箭矢資料庫
 ###########################################################################
 #
-# Arrow Crafting Settings
+# 製作箭矢設定
 #
 ###########################################################################
-# - Source              AegisName of the item that is consumed.
-#   Make:               List of item(s) received by the player.
-#     - Item            AegisName of the item received.
-#       Amount          Amount of Item received. (Use 0 to remove the Item on import)
+# - Source              會被消耗的道具 AegisName。
+#   Make:               玩家可取得的道具清單。
+#     - Item            取得道具的 AegisName。
+#       Amount          取得的道具數量。（匯入時設為 0 可移除此道具）
 ###########################################################################
