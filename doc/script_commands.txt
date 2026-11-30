@@ -7943,7 +7943,7 @@ BGM 檔名是 /BGM/ 資料夾中的檔案名稱，檔案必須使用 .mp3 格式
 
 ---------------------------------------
 
-*openbank({<id do caractere>})
+*openbank({<角色 ID>})
 
 為目前附加的玩家或指定角色 ID 開啟銀行介面。
 
@@ -7951,7 +7951,7 @@ BGM 檔名是 /BGM/ 資料夾中的檔案名稱，檔案必須使用 .mp3 格式
 
 ---------------------------------------
 
-*enchantgradeui {<id do caractere>};
+*enchantgradeui {<角色 ID>};
 
 為目前附加的角色或透過角色 ID 參數指定的玩家開啟 enchantgrade 介面。
 
@@ -7959,29 +7959,29 @@ BGM 檔名是 /BGM/ 資料夾中的檔案名稱，檔案必須使用 .mp3 格式
 
 ---------------------------------------
 
-*set_reputation_points(<tipo>,<pontos>{,<id do caractere>})
+*set_reputation_points(<類型>,<點數>{,<角色 ID>})
 
 將目前附加玩家或指定角色 ID 的 <類型> 聲望群組點數設定為 <點數>。
 <type> 是客戶端使用的索引，儲存於 reputation.yml 資料庫檔案的 Id 欄位。
 
 ---------------------------------------
 
-*get_reputation_points(<tipo>{,<id do caractere>})
+*get_reputation_points(<類型>{,<角色 ID>})
 
 取得目前附加玩家或指定角色 ID 的 <類型> 聲望群組點數。
 <type> 是客戶端使用的索引，儲存於 reputation.yml 資料庫檔案的 Id 欄位。
 
 ---------------------------------------
 
-*add_reputation_points(<tipo>,<pontos>{,<id do caractere>})
+*add_reputation_points(<類型>,<點數>{,<角色 ID>})
 
 將 <點數> 加入目前附加玩家或指定角色 ID 的 <類型> 聲望群組。
 <type> 是客戶端使用的索引，儲存於 reputation.yml 資料庫檔案的 Id 欄位。
 
 ---------------------------------------
 
-*item_reform({<id do item>{,<id do caractere>}})
-*item_reform({<"nome do item">{,<id do caractere>}})
+*item_reform({<物品 ID>{,<角色 ID>}})
+*item_reform({<"物品名稱">{,<角色 ID>}})
 
 為目前附加的玩家或指定角色 ID 開啟物品改造介面，並指定 <物品 ID> 或 <物品名稱>。
 若在物品腳本中執行，則 <物品 ID> 或 <物品名稱> 為選用參數。
@@ -7990,7 +7990,7 @@ BGM 檔名是 /BGM/ 資料夾中的檔案名稱，檔案必須使用 .mp3 格式
 
 ---------------------------------------
 
-*item_enchant(<índice LUA do lado do cliente>{,<ID do caractere>});
+*item_enchant(<客戶端 Lua 索引>{,<角色 ID>});
 
 為目前附加的角色或透過 <角色 ID> 參數指定的玩家開啟附魔介面。
 若玩家負重超過 70%，客戶端將不會開啟附魔介面，而是顯示錯誤訊息。
@@ -7999,7 +7999,7 @@ BGM 檔名是 /BGM/ 資料夾中的檔案名稱，檔案必須使用 .mp3 格式
 
 ---------------------------------------
 
-*opentips({<ID da dica>,{<ID do caractere>}});
+*opentips({<提示 ID>,{<角色 ID>}});
 
 為目前附加的玩家或指定角色 ID 開啟提示方塊介面。
 
@@ -8007,7 +8007,7 @@ BGM 檔名是 /BGM/ 資料夾中的檔案名稱，檔案必須使用 .mp3 格式
 
 ---------------------------------------
 
-*specialpopup(<ID do pop-up>);
+*specialpopup(<彈出視窗 ID>);
 
 依照客戶端 spopup.lub 檔案中定義的清單 ID，開啟彈出視窗及／或顯示文字。
 只有當玩家從一張地圖傳送至另一張地圖時，彈出視窗及文字才會顯示。
@@ -8020,8 +8020,8 @@ BGM 檔名是 /BGM/ 資料夾中的檔案名稱，檔案必須使用 .mp3 格式
 \\
 ---------------------------------------
 
-*unitwalk <GID>,<x>,<y>{,"<rótulo do evento>"};
-*unitwalkto <GID>,<GID de destino>{,"<rótulo do evento>"};
+*unitwalk <GID>,<x>,<y>{,"<事件標籤>"};
+*unitwalkto <GID>,<目標 GID>{,"<事件標籤>"};
 
 此指令會讓指定的 <GID> 移動至某個位置；位置可由座標或另一個物件指定。
 成功時回傳 1，失敗時回傳 0。
@@ -8038,7 +8038,7 @@ BGM 檔名是 /BGM/ 資料夾中的檔案名稱，檔案必須使用 .mp3 格式
 範例：
 
 // 讓玩家移動至座標 (150,150)。
-	unitwalk getcharid(3),150.150;
+	unitwalk getcharid(3),150,150;
 
 // 使用此指令執行條件檢查，並向玩家回報成功或失敗。
 	if (unitwalk(getcharid(3),150,150))
@@ -8051,8 +8051,8 @@ BGM 檔名是 /BGM/ 資料夾中的檔案名稱，檔案必須使用 .mp3 格式
 
 ---------------------------------------
 
-*unitattack <GID>,<ID do alvo>{,<tipo de ação>};
-*unitattack <GID>,"<Nome do alvo>"{,<tipo de ação>};
+*unitattack <GID>,<目標 ID>{,<動作類型>};
+*unitattack <GID>,"<目標名稱>"{,<動作類型>};
 
 此指令會讓 <GID> 攻擊指定目標。成功時回傳 true，任何失敗情況都會回傳 false。
 
@@ -8071,7 +8071,7 @@ BGM 檔名是 /BGM/ 資料夾中的檔案名稱，檔案必須使用 .mp3 格式
 
 ---------------------------------------
 
-*unitwarp <GID>,"<nome do mapa>",<x>,<y>;
+*unitwarp <GID>,"<地圖名稱>",<x>,<y>;
 
 此指令會將指定的 <GID> 傳送至指定地圖及座標。
 
@@ -8088,7 +8088,7 @@ OnTouch:
 
 ---------------------------------------
 
-*unitstopwalk <GID>{,<bandeira>};
+*unitstopwalk <GID>{,<旗標>};
 
 此指令會讓指定的 <GID> 停止移動。
 
