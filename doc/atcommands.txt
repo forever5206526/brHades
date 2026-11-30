@@ -1,195 +1,192 @@
-//===== rAthena Documentation ================================
-//= Atcommand List
-//===== By: ==================================================
-//= rAthena Dev Team
-//===== Last Updated: ========================================
+//===== HadePanda 文件 =======================================
+//= 管理指令清單
+//===== 作者： ===============================================
+//= rAthena 開發團隊
+//===== 最後更新： ===========================================
 //= 20171011
-//===== Description: =========================================
-//= List of available atcommands and their functions.
+//===== 說明： ===============================================
+//= 可用管理指令及其功能清單。
 //============================================================
 
-This file describes the usage of in-game commands and assumes that
-'/conf/atcommand_athena.conf' has the following:
+本文件說明遊戲內指令的使用方式，並假設
+`/conf/atcommand_athena.conf` 中設定如下：
 	atcommand_symbol : "@"
 	charcommand_symbol: "#"
 
-Some commands cannot be used from console or script command to prevent map-server crashed.
-See atcommand.cpp::atcommand_basecommands for restricted commands. Please tell us if any
-other atcommand that causes map-server crashed executed by console or script commands.
+部分指令不可從主控台或腳本指令執行，以避免地圖伺服器當機。
+受限制的指令請參閱 atcommand.cpp::atcommand_basecommands。
+若發現其他會因主控台或腳本執行而導致地圖伺服器當機的管理指令，請回報。
 
-To search for a command, write "@" before the command name (ex. @commands).
-The format of this file is as follows:
-	1. System Commands
-	2. Database Commands
-	3. Player Information Commands
-	4. Action Commands
-	5. Administrative Commands
-	6. Party Commands
-	7. Guild Commands
-	8. Pet Commands
-	9. Homunculus Commands
-	10. Channel Commands
-	11. Clan Commands
+搜尋指令時，請在指令名稱前加上「@」（例如 @commands）。
+本文件的分類如下：
+	1. 系統指令
+	2. 資料庫指令
+	3. 玩家資訊指令
+	4. 動作指令
+	5. 管理指令
+	6. 隊伍指令
+	7. 公會指令
+	8. 寵物指令
+	9. 生命體指令
+	10. 頻道指令
+	11. 氏族指令
 
 ======================
-| 1. System Commands |
+| 1. 系統指令 |
 ======================
 
 @version
 
-Displays SVN version of the server.
+顯示伺服器的 SVN 版本。
 
 ---------------------------------------
 
 @rates
 
-Displays the server rates.
+顯示伺服器倍率。
 
-Output Example:
-Experience rates: Base 1.00x / Job 1.00x
-Normal Drop Rates: Common 1.00x / Healing 1.00x / Usable 1.00x Equipment 1.00x / Card 1.00x
-Boss Drop Rates:  Common 1.00x / Healing 1.00x / Usable 1.00x Equipment 1.00x / Card 1.00x
-Other Drop Rates: MvP 1.00x / Card-Based 1.00x / Treasure 1.00x
+輸出範例：
+經驗倍率：Base 1.00x / Job 1.00x
+一般掉落倍率：一般 1.00x / 恢復用品 1.00x / 消耗品 1.00x 裝備 1.00x / 卡片 1.00x
+Boss 掉落倍率：一般 1.00x / 恢復用品 1.00x / 消耗品 1.00x 裝備 1.00x / 卡片 1.00x
+其他掉落倍率：MVP 1.00x / 卡片類 1.00x / 寶物 1.00x
 
 ---------------------------------------
 
 @time
 
-Displays the local server time, along with day/night information.
- 
+顯示伺服器當地時間，以及日夜狀態資訊。
+
 ---------------------------------------
 
 @uptime
 
-Show server uptime since last map server restart.
+顯示上次重新啟動地圖伺服器後經過的時間。
 
-Output Example:
-Server Uptime: 3 days, 8 hours, 6 minutes, 4 seconds.
+輸出範例：
+伺服器運行時間：3 天、8 小時、6 分鐘、4 秒。
 
 ---------------------------------------
 
 @refresh
 @refreshall
 
-Synchronizes the player's position on the client with the one stored on the server.
-Additionally, @refreshall will refresh all online players.
+同步客戶端上的玩家位置，使其與伺服器記錄的位置一致。
+此外，@refreshall 會重新整理所有在線玩家。
 
 ---------------------------------------
 
 @showexp
 
-Toggles the display of experience gain messages.
+切換是否顯示經驗值取得訊息。
 
 ---------------------------------------
 
 @showzeny
 
-Toggles the display of Zeny gain messages.
-Configuration for zeny being dropped by mobs is in '/conf/battle/monster.conf':
+切換是否顯示 Zeny 取得訊息。
+怪物掉落 Zeny 的設定位於 `/conf/battle/monster.conf`：
 zeny_from_mobs: yes
 
 ---------------------------------------
 
 @showdelay
 
-Shows or hides the red "Cannot use the skills" message.
+顯示或隱藏紅色的「無法使用技能」訊息。
 
-Output Example:
-[Storm Gust] Cannot use the skills.
+輸出範例：
+[Storm Gust] 無法使用技能。
 
 ---------------------------------------
 
 @noask
 
-Toggles automatic rejection of deals and invites.
+切換是否自動拒絕交易及邀請。
 
 ---------------------------------------
 
 @noks
 
-Toggles Kill Steal Protection.
+切換防止搶怪保護功能。
 
 ---------------------------------------
 
 @font <type 0-9>
 
-Sets the client font.
+設定客戶端字型。
 
-Available types:
--- 0: Default
--- 1: RixLoveangel
--- 2: RixSquirrel
--- 3: NHCgogo
--- 4: RixDiary
--- 5: RixMiniHeart
--- 6: RixFreshman
--- 7: RixKid
--- 8: RixMagic
--- 9: RixJJangu
+可用類型：
+-- 0：預設
+-- 1：RixLoveangel
+-- 2：RixSquirrel
+-- 3：NHCgogo
+-- 4：RixDiary
+-- 5：RixMiniHeart
+-- 6：RixFreshman
+-- 7：RixKid
+-- 8：RixMagic
+-- 9：RixJJangu
 
 ---------------------------------------
 
 @agitstart
 @agitend
 
-Starts or ends War of Emperium [FE] by invoking scripts with the
-OnAgitStart/OnAgitEnd labels.
+透過執行具有 OnAgitStart／OnAgitEnd 標籤的腳本，開始或結束城戰 [FE]。
 
 ---------------------------------------
 
 @agitstart2
 @agitend2
 
-Starts or ends War of Emperium [SE] by invoking scripts with the
-OnAgitStart2/OnAgitEnd2 labels.
+透過執行具有 OnAgitStart2／OnAgitEnd2 標籤的腳本，開始或結束城戰 [SE]。
 
 ---------------------------------------
 
 @agitstart3
 @agitend3
 
-Starts or ends War of Emperium [TE] by invoking scripts with the
-OnAgitStart3/OnAgitEnd3 labels.
+透過執行具有 OnAgitStart3／OnAgitEnd3 標籤的腳本，開始或結束城戰 [TE]。
 
 ---------------------------------------
 
 @pvpon
 @pvpoff
 
-Enables or disables PvP (Player vs. Player) mode on a map.
+啟用或停用目前地圖的 PvP（玩家對玩家）模式。
 
 ---------------------------------------
 
 @gvgon
 @gvgoff
 
-Enables or disables GvG (Guild vs. Guild) mode on a map.
+啟用或停用目前地圖的 GvG（公會對公會）模式。
 
 ---------------------------------------
 
 @skillon
 @skilloff
 
-Enables or disables skill usage on a map.
+啟用或停用目前地圖的技能使用功能。
 
 ---------------------------------------
 
 @allowks
 
-Toggles Kill Steal Protection on a map.
+切換目前地圖的防止搶怪保護功能。
 
 ---------------------------------------
 
 @day
 @night
 
-Sets the server to day or night mode.
+將伺服器切換為白天或夜晚模式。
 
 ---------------------------------------
 
 @sound <filename>
 
-Plays the specified sound.
+播放指定的音效。
 
 ---------------------------------------
 
@@ -201,53 +198,60 @@ Plays the specified sound.
 @sakura
 @leaves
 
-Toggles weather effects on your map.
+切換目前地圖的天氣效果。
 
 ---------------------------------------
 
 @clearweather
 
-Stops all weather effects. May require a map change or @refresh
-for the effect to stop client-side.
+停止所有天氣效果。若要讓客戶端同步停止效果，可能需要切換地圖或執行 @refresh。
 
 ---------------------------------------
 
 @mapflag <flag> <value 0-1>
 
-Sets a mapflag for the current map (1 = On, 0 = Off).
+設定目前地圖的 mapflag（1 = 開啟，0 = 關閉）。
 
 ---------------------------------------
 
 @addwarp <map> <x> <y> <npc name>
 
-Creates a warp portal on the character's current coordinates that lasts until the next reboot.
-The name parameter is mandatory and if it already exists, the server will automagically assign a name,
-and it will be displayed only once in the chat window.
+在角色目前座標建立傳送點，該傳送點會持續存在，直到伺服器下次重新啟動。
+名稱參數為必填；若指定名稱已存在，伺服器會自動產生新名稱，並只在聊天視窗顯示一次。
 
-Example:
+範例：
 @addwarp prontera 50 50 my_warp_sample
 
-Output:
-New warp NPC 'my_warp_sample' created.
+輸出：
+已建立新的傳送 NPC「my_warp_sample」。
 
 ---------------------------------------
 
 @effect <effect ID>
 
-Creates a visual effect on or around the character.
-A list of IDs and descriptions of the effects can be found in '/doc/effect_list.txt'.
+在角色身上或周圍產生視覺效果。
+效果 ID 與說明清單請參閱 `/doc/effect_list.txt`。
 
 ---------------------------------------
 
 @misceffect <effect ID>
 
-Does some visual effect on the character.
-Possible effect IDs:
-	0 = base level up
-	1 = job level up
-	2 = refine failure
-	3 = refine success
-	4 = game over
+在角色身上播放指定的特殊視覺效果。
+
+可用效果 ID：
+	0 = Base 等級提升
+	1 = Job 等級提升
+	2 = 精煉失敗
+	3 = 精煉成功
+	4 = 遊戲結束
+	5 = 製藥成功
+	6 = 製藥失敗
+	7 = 超級初心者 Base 等級提升
+	8 = 超級初心者 Job 等級提升
+	9 = 跆拳道 Base 等級提升
+
+---------------------------------------
+
 	5 = pharmacy success
 	6 = pharmacy failure
 	7 = base level up (super novice)
