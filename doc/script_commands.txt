@@ -5206,28 +5206,24 @@ Por padrão, os requisitos para habilidades de itens não são verificados e, po
 *consumoitem <id do item>{,<char_id>};
 *consumeitem "<nome do item>"{,<char_id>};
 
-Este comando executará o script do item especificado na chamada
-personagem. O personagem não precisa possuir o item, e o item irá
-não pode ser excluído. Embora este comando seja destinado a itens utilizáveis, ele será executado
-para qualquer tipo de item.
+此指令會在目前附加的角色上執行指定物品的腳本。
+角色不需要持有該物品，而且該物品不會被消耗。
+雖然此指令原本是為可使用物品設計，但任何類型的物品都可以執行。
 
-Este comando não funciona atualmente com o comando de script 'itemskill'.
+目前此指令無法與腳本指令 'itemskill' 搭配使用。
 
 ---------------------------------------
 
 *produzir <nível do item>;
 
-Este comando abrirá uma janela de criação no cliente conectado ao invocador
-personagem. O 'nível do item' é um número que determina que tipo de criação
-uma janela aparecerá.
+此指令會在目前附加角色所連線的客戶端開啟製作視窗。
+'物品等級' 是用來決定要開啟哪一種製作視窗的數值。
 
-Você pode ver a lista completa desses níveis de itens em 'db/produce_db.txt' que determina
-o que pode realmente ser produzido. A janela não estará vazia somente se a invocação
-personagem pode realmente produzir itens desse tipo e tem a matéria-prima apropriada
-materiais em seu inventário.
+可製作項目及其等級完整清單定義於 'db/produce_db.txt'。
+只有當目前角色具備該類物品的製作能力，且物品欄中持有適當材料時，視窗才會顯示可製作項目。
 
-A taxa de sucesso para produzir o item é a mesma que a taxa de sucesso da habilidade
-associado ao nível do item. Se não houver id de habilidade, a taxa de sucesso será de 50%.
+製作成功率與該物品等級所對應技能的成功率相同。
+若未指定技能 ID，成功率則為 50%。
 
 Os níveis de itens válidos são:
 
@@ -5242,13 +5238,11 @@ Os níveis de itens válidos são:
 
 *cozinhar <nível do prato>;
 
-Este comando abrirá uma janela de produção no cliente conectado ao invocador
-personagem. O 'nível do prato' é o número que determina que tipo de prato
-nível que você pode produzir. Você pode ver a lista completa de pratos que podem ser produzidos em
-'db/produce_db.txt'.
+此指令會在目前附加角色所連線的客戶端開啟料理製作視窗。
+'料理等級' 是用來決定可以製作哪個等級料理的數值。
+可製作料理的完整清單請參閱 'db/produce_db.txt'。
 
-A janela será mostrada vazia se o caractere de invocação não tiver o suficiente
-os ingredientes necessários para cozinhar um prato.
+若目前角色沒有足夠的料理材料，視窗將不會顯示可製作項目。
 
 Os níveis de pratos válidos são:
 
@@ -5263,106 +5257,92 @@ Os níveis de pratos válidos são:
 19 - Prato Nível 9
 20 - Prato Nível 10
 
-Embora seja necessário set um nível de prato, não importa se você o define como 1
-e você quer cozinhar um prato de nível 10, desde que tenha os ingredientes necessários
-para cozinhar o prato o comando funciona.
+雖然必須指定料理等級，但即使指定為 1，實際上想製作的是 10 級料理也沒有關係；
+只要持有製作該料理所需的材料，此指令仍可正常運作。
 
 ---------------------------------------
 
 *makerune <% bônus de sucesso>{,<char_id>};
 
-Este comando abrirá uma janela de criação de runas no cliente conectado ao
-invocando personagem. Como esse comando é usado oficialmente em minérios rúnicos, um bônus
-a taxa de sucesso deve ser especificada (o que é adicionado à fórmula base).
+此指令會在目前附加角色所連線的客戶端開啟符文製作視窗。
+由於此指令在官方設定中用於製作符文原石，因此必須指定成功率加成（會加到基礎公式中）。
 
-Você pode ver a lista completa de runas que podem ser produzidas em 'db/produce_db.txt'.
-A janela não estará vazia somente se o caractere de invocação puder realmente produzir
-uma runa e tem as matérias-primas apropriadas em seu inventário.
+可製作符文的完整清單請參閱 'db/produce_db.txt'。
+只有當目前角色確實能夠製作符文，且物品欄中持有適當材料時，視窗才會顯示可製作項目。
 
 ---------------------------------------
 
 *successremovecards <slot de equipamento>;
 
-Este comando removerá todos os cartões dos slots de cartões definidos em db/item_db.yml
-do item encontrado no slot de equipamento especificado do personagem invocador,
-crie novos itens de carta e dê-os ao personagem.
-Se alguma carta for removida dessa maneira, também será mostrado um efeito de sucesso.
+此指令會從呼叫者角色指定裝備欄位中的物品，移除 db/item_db.yml 所定義卡槽內的所有卡片，
+並將移除的卡片建立為新物品交給該角色。
+若成功移除任何卡片，畫面也會顯示成功特效。
 
 ---------------------------------------
 
 *failedremovecards <slot de equipamento>,<tipo>;
 
-Este comando removerá todas as cartas do item encontrado no local especificado
-slot de equipamento do personagem invocador. 'tipo' determina o que acontece com o
-item e as cartas:
+此指令會移除呼叫者角色指定裝備欄位物品中的所有卡片。
+'tipo' 用來決定物品及卡片的處理方式：
 
-0 - destruirá tanto o item quanto as cartas.
-1 - manterá o item, mas destruirá as cartas.
-2 - manterá as cartas, mas destruirá o item.
+0 - 同時摧毀物品與卡片。
+1 - 保留物品，但摧毀卡片。
+2 - 保留卡片，但摧毀物品。
 
-Seja qual for o tipo, ele também mostrará um efeito de falha na tela.
+無論指定哪一種類型，畫面都會顯示失敗特效。
 
 ---------------------------------------
 
 *reparar <número do item quebrado>{,<char_id>};
 
-Este comando repara um equipamento quebrado, usando a mesma lista de peças quebradas
-itens disponíveis através de 'getbrokenid'.
+此指令會修復一件損壞的裝備，使用的損壞物品清單與 'getbrokenid' 所提供的清單相同。
 
 ---------------------------------------
 
 *reparar todos {<char_id>};
 
-Este comando repara todos os equipamentos quebrados no inventário do jogador anexado.
-Um efeito de reparo será mostrado se algum item for reparado, caso contrário, o comando irá
-terminar silenciosamente.
+此指令會修復目前附加玩家物品欄中的所有損壞裝備。
+若有任何物品成功修復，畫面會顯示修復特效；否則指令會直接結束，不顯示訊息。
 
 ---------------------------------------
 
 *successrefitem <slot de equipamento>{,<contagem>{,<id_char>}};
 
-Este comando refinará um item no slot de equipamento especificado do invocador
-personagem por +1, ou uma contagem se fornecida. Para uma lista de slots de equipamento, veja 'getequipid'.
-Este comando também exibirá um efeito de 'refinamento de sucesso' no personagem e colocará
-mensagens apropriadas em sua janela de bate-papo. Isso também dará fama ao personagem
-pontos se uma arma atingir +10 dessa forma, mesmo que estes só tenham efeito por
-ferreiro que mais tarde forjará uma arma.
+此指令會將呼叫者角色指定裝備欄位中的物品精煉 +1；若有指定次數，則依指定次數精煉。
+裝備欄位清單請參閱 'getequipid'。
+此指令也會在角色身上顯示「精煉成功」特效，並在聊天視窗顯示相應訊息。
+若武器透過此方式精煉至 +10，角色也會獲得名聲點數；但這些點數只會對日後鍛造武器的鐵匠生效。
 
 ---------------------------------------
 
 *failedrefitem <slot de equipamento>{,<char_id>};
 
-Este comando falhará ao refinar um item no slot de equipamento especificado do
-invocando o personagem. O item será destruído. Isso também exibirá um 'refine
-efeito de falha no personagem e colocar mensagens apropriadas em seu bate-papo
-janela.
+此指令會讓呼叫者角色指定裝備欄位中的物品精煉失敗，並摧毀該物品。
+角色身上也會顯示「精煉失敗」特效，聊天視窗則會顯示相應訊息。
 
 ---------------------------------------
 
 *downrefitem <slot de equipamento>{,<contagem>{,<id_char>}};
 
-Este comando irá rebaixar um item no slot de equipamento especificado do invocador
-caractere por -1, ou uma contagem se fornecido. Para uma lista de slots de equipamento, veja 'getequipid'.
-Este comando também exibirá um efeito de 'falha de refino' no personagem e colocará
-mensagens apropriadas na janela de bate-papo.
+此指令會將呼叫者角色指定裝備欄位中的物品精煉等級降低 1；若有指定次數，則依指定次數降低。
+裝備欄位清單請參閱 'getequipid'。
+角色身上也會顯示「精煉失敗」特效，聊天視窗則會顯示相應訊息。
 
 ---------------------------------------
 
 *unequip <slot de equipamento>{,<char_id>};
 
-Este comando desequipará o que estiver equipado no momento na invocação
-slot de equipamento especificado do personagem. Para uma lista completa de equipamentos possíveis
-slots veja 'getequipid'.
+此指令會卸下呼叫者角色指定裝備欄位目前穿戴的裝備。
+可用裝備欄位的完整清單請參閱 'getequipid'。
 
-Se um item ocupar vários espaços de equipamento, ele será desequipado de todos eles.
-eles.
+若某件物品占用多個裝備欄位，則會一併從所有相關欄位卸下。
 
 ---------------------------------------
 
 *delequip <slot de equipamento>{,<char_id>};
 
-Este comando destruirá tudo o que estiver equipado no invocador
-slot de equipamento especificado do personagem. Para uma lista completa de equipamentos possíveis
+此指令會摧毀呼叫者角色指定裝備欄位中目前穿戴的物品。
+可用裝備欄位的完整清單請參閱
 slots veja 'getequipid'.
 
 Este comando retornará 1 se um item foi excluído e 0 caso contrário.
