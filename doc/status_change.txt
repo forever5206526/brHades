@@ -1671,15 +1671,15 @@ SC_SYMPHONYOFLOVER	()
 
 SC_MOONLITSERENADE	(EFST_MOONLIT_SERENADE)
 	desc:
-	val1: WA_MOONLIT_SERENADE Skill Level
-	val2: WM_LESSON Level
-	val3: Increased MATK
+	val1: WA_MOONLIT_SERENADE 技能等級
+	val2: WM_LESSON 等級
+	val3: MATK 增加值
 
 SC_RUSHWINDMILL	(EFST_RUSH_WINDMILL)
 	desc:
-	val1: MI_RUSH_WINDMILL Skill Level
-	val2: WM_LESSON Level
-	val3: Increased ATK
+	val1: MI_RUSH_WINDMILL 技能等級
+	val2: WM_LESSON 等級
+	val3: ATK 增加值
 
 SC_ECHOSONG	()
 	desc:
@@ -1767,22 +1767,22 @@ SC_RAISINGDRAGON	()
 
 SC_GT_ENERGYGAIN	(EFST_GENTLETOUCH_ENERGYGAIN)
 	desc:
-	val1: SR_GENTLETOUCH_ENERGYGAIN Skill Level
-	val2: Sphere Gain Chance
+	val1: SR_GENTLETOUCH_ENERGYGAIN 技能等級
+	val2: 氣彈獲得機率
 
 SC_GT_CHANGE	(EFST_GENTLETOUCH_CHANGE)
-	desc: ATK increase: ATK [{(Caster DEX / 4) + (Caster STR / 2)} x Skill Level / 5]; ASPD increase: [(Target AGI x Skill Level) / 60] %; MDEF decrease: MDEF [(200 / Caster INT) x Skill Level]; Max HP decrease: [Skill Level x 4] %
-	val1: SR_GENTLETOUCH_CHANGE Skill Level
-	val2: Increased ATK
-	val3: Increased ASPD Rate
-	val4: Decreased MDEF
+	desc: ATK 增加：ATK [(施法者 DEX / 4 + 施法者 STR / 2) * 技能等級 / 5]；ASPD 增加：[(目標 AGI * 技能等級) / 60]%；MDEF 降低：MDEF [(200 / 施法者 INT) * 技能等級]；最大 HP 降低：[技能等級 * 4]%。
+	val1: SR_GENTLETOUCH_CHANGE 技能等級
+	val2: ATK 增加值
+	val3: ASPD 增加倍率
+	val4: MDEF 降低值
 
 SC_GT_REVITALIZE	(EFST_GENTLETOUCH_REVITALIZE)
-	desc: MaxHP: [(Skill Level * 2)]%; Natural HP recovery increase: [(Skill Level x 30) + 50] %; STAT DEF increase: [(Caster VIT / 4) x Skill Level] (The stat def is not shown in the status window and it is processed differently)
-	val1: SR_GENTLETOUCH_REVITALIZE Skill Level
-	val2: Max HP Rate bonus
-	val3: HP Regen Rage Value
-	val4: Increased DEF
+	desc: 最大 HP：[技能等級 * 2]%；自然 HP 恢復量增加：[(技能等級 * 30) + 50]%；能力值 DEF 增加：[(施法者 VIT / 4) * 技能等級]（此能力值 DEF 不會顯示於狀態視窗，且計算方式不同）。
+	val1: SR_GENTLETOUCH_REVITALIZE 技能等級
+	val2: 最大 HP 增加倍率
+	val3: HP 恢復倍率
+	val4: DEF 增加值
 
 SC_GN_CARTBOOST	()
 	desc:
@@ -1809,81 +1809,82 @@ SC_MANDRAGORA	()
 	val1:
 
 SC_STOMACHACHE	(EFST_STOMACHACHE)
-	desc: Reduce all stats
-	val1: -AllStats
+	desc: 降低所有能力值。
+	val1: 所有能力值降低值（-AllStats）
 
 SC_MYSTERIOUS_POWDER	(EFST_MYSTERIOUS_POWDER)
-	desc: Reduce Max HP rate
-	val1: ReduceValue (don't use - sign to reduce)
+	desc: 降低最大 HP 倍率。
+	val1: 減少數值（不要使用負號表示減少）
 
 SC_MELON_BOMB	(EFST_MELON_BOMB)
-	desc: Reduce ASPD and move speed
-	val1: ReduceValue (don't use - sign to reduce)
+	desc: 降低 ASPD 與移動速度。
+	val1: 減少數值（不要使用負號表示減少）
 
 SC_BANANA_BOMB	(EFST_BANANA_BOMB)
-	desc: Reduce LUK rate
-	val1: ReduceValue (don't use - sign to reduce)
+	desc: 降低 LUK 倍率。
+	val1: 減少數值（不要使用負號表示減少）
 
 SC_BANANA_BOMB_SITDOWN	(EFST_BANANA_BOMB_SITDOWN_POSTDELAY)
-	desc: Force player to sit
+	desc: 強制玩家坐下。
 	val1:
 
 SC_SAVAGE_STEAK	(EFST_SAVAGE_STEAK)
-	desc: Increase STR
-	val1: +STR
+	desc: 提高 STR。
+	val1: STR 增加值
 
 SC_COCKTAIL_WARG_BLOOD	(EFST_COCKTAIL_WARG_BLOOD)
-	desc: Increase INT
-	val1: +INT
+	desc: 提高 INT。
+	val1: INT 增加值
 
 SC_MINOR_BBQ	(EFST_MINOR_BBQ)
-	desc: Increase VIT
-	val1: +VIT
+	desc: 提高 VIT。
+	val1: VIT 增加值
 
 SC_SIROMA_ICE_TEA	(EFST_SIROMA_ICE_TEA)
-	desc: Increase DEX
-	val1: +DEX
+	desc: 提高 DEX。
+	val1: DEX 增加值
 
 SC_DROCERA_HERB_STEAMED	(EFST_DROCERA_HERB_STEAMED)
-	desc: Increase AGI
-	val1: +AGI
+	desc: 提高 AGI。
+	val1: AGI 增加值
 
 SC_PUTTI_TAILS_NOODLES	(EFST_PUTTI_TAILS_NOODLES)
-	desc: Increase LUK
-	val1: +LUK
+	desc: 提高 LUK。
+	val1: LUK 增加值
 
 SC_BOOST500	(EFST_BOOST500)
-	desc: Increase ASPD rate
-	val1: +% Aspd
+	desc: 提高 ASPD 倍率。
+	val1: ASPD 增加百分比
 
 SC_FULL_SWING_K	(EFST_FULL_SWING_K)
-	desc: Increase Base Atk
-	val1: +BaseAtk
+	desc: 提高基本 ATK。
+	val1: 基本 ATK 增加值
 
 SC_MANA_PLUS	(EFST_MANA_PLUS)
-	desc: Increase MAtk
-	val1: +Matk
+	desc: 提高 MATK。
+	val1: MATK 增加值
 
 SC_MUSTLE_M	(EFST_MUSTLE_M)
-	desc: Increase Max HP rate
-	val1: +% MaxHP
+	desc: 提高最大 HP 倍率。
+	val1: 最大 HP 增加百分比
 
 SC_LIFE_FORCE_F	(EFST_LIFE_FORCE_F)
-	desc: Increase Max SP rate
-	val1: +% MaxSP
+	desc: 提高最大 SP 倍率。
+	val1: 最大 SP 增加百分比
 
 SC_EXTRACT_WHITE_POTION_Z	(EFST_EXTRACT_WHITE_POTION_Z)
-	desc: Increase HP regen rate
-	val1: +% HP regen
+	desc: 提高 HP 自然恢復倍率。
+	val1: HP 恢復增加百分比
 
 SC_VITATA_500	(EFST_VITATA_500)
-	desc: Increase SP Regen rate & Max SP rate
-	val1: +% SP regen
-	val2: +% MaxSP
+	desc: 提高 SP 自然恢復倍率及最大 SP 倍率。
+	val1: SP 恢復增加百分比
+	val2: 最大 SP 增加百分比
 
 SC_EXTRACT_SALAMINE_JUICE	(EFST_EXTRACT_SALAMINE_JUICE)
-	desc: Increase ASP rate
-	val1: +% ASPD
+	desc: 提高 ASPD 倍率。
+	val1: ASPD 增加百分比
+
 
 SC__REPRODUCE	()
 	desc:
