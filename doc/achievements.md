@@ -1,116 +1,113 @@
-# Achievement Database Structure
+# 成就資料庫結構
 
-# Table of contents
-1. [Id](#id)
-2. [Group](#group)
-    1. [Valid Groups](#valid-groups)
-4. [Name](#name)
-5. [Targets](#targets)
-6. [Condition](#condition)
-7. [Map](#map)
-8. [Dependents](#dependents)
-9. [Rewards](#rewards)
-10. [Score](#score)
-11. [Example](#example)
+## 目錄
 
-### Id <a name="id"></a>
+1. [ID](#id)
+2. [群組](#group)
+   1. [有效群組](#valid-groups)
+3. [名稱](#name)
+4. [目標](#targets)
+5. [條件](#condition)
+6. [地圖](#map)
+7. [相依成就](#dependents)
+8. [獎勵](#rewards)
+9. [成就點數](#score)
+10. [範例](#example)
 
-Unique achievement ID.
+### ID <a name="id"></a>
 
-### Group <a name="group"></a>
+成就的唯一識別碼。
 
-Achievement group type.
-Each achievement type calls a specific objective check.
+### 群組 <a name="group"></a>
 
-#### Valid groups <a name="valid-groups"></a>
+成就群組類型。每種類型都會呼叫特定的目標條件檢查。
+
+#### 有效群組 <a name="valid-groups"></a>
 
 <ul>
-  <li><code>None</code> - Can be used for custom achievements that are given through a script with no trigger events.</li>
-  <li><code>Add_Friend</code> - Triggered when a player adds a friend.</li>
-  <li><code>Adventure</code> - Does not trigger automatically. These are triggered by the achievementcomplete script command.</li>
-  <li><code>Baby</code> - Triggered when a player becomes a baby job.</li>
-  <li><code>Battle</code> - Triggered when a player kills a monster.</li>
-  <li><code>Chatting</code> - Aegis uses this when talking to a NPC. These are triggered by the achievementupdate script command.</li>
-  <li><code>Chatting_Count</code> - Triggered when a player has a chatroom open and others join.</li>
-  <li><code>Chatting_Create</code> - Triggered when a player creates a chatroom.</li>
-  <li><code>Chatting_Dying</code> - Triggered when a player creates a chatroom and dies with it open.</li>
-  <li><code>Eat</code> - Unknown.</li>
-  <li><code>Get_Item</code> - Triggered when a player gets an item that has a specific sell value.</li>
-  <li><code>Get_Zeny</code> - Triggered when a player gets a specific amount of zeny at once.</li>
-  <li><code>Goal_Achieve</code> - Triggered when a player's achievement rank levels up.</li>
-  <li><code>Goal_Level</code> - Triggered when a player's base level or job level changes.</li>
-  <li><code>Goal_Status</code> - Triggered when a player's base stats changes.</li>
-  <li><code>Job_Change</code> - Triggered when a player's job changes.</li>
-  <li><code>Marry</code> - Triggered when two players get married.</li>
-  <li><code>Party</code> - Triggered when a player creates a party.</li>
-  <li><code>Enchant_Fail</code> - Triggered when a player fails to refine an equipment.</li>
-  <li><code>Enchant_Success</code> - Triggered when a player successfully refines an equipment.</li>
-  <li><code>Spend_Zeny</code> - Triggered when a player spends any amount of zeny on vendors.</li>
-  <li><code>Taming</code> - Triggered when a player tames a monster.</li>
+  <li><code>None</code> - 可用於透過腳本授予、且沒有觸發事件的自訂成就。</li>
+  <li><code>Add_Friend</code> - 玩家新增好友時觸發。</li>
+  <li><code>Adventure</code> - 不會自動觸發，必須透過腳本指令 achievementcomplete 觸發。</li>
+  <li><code>Baby</code> - 玩家轉職為養子職業時觸發。</li>
+  <li><code>Battle</code> - 玩家擊殺怪物時觸發。</li>
+  <li><code>Chatting</code> - Aegis 在玩家與 NPC 對話時使用；透過腳本指令 achievementupdate 觸發。</li>
+  <li><code>Chatting_Count</code> - 玩家開啟聊天室且有其他玩家加入時觸發。</li>
+  <li><code>Chatting_Create</code> - 玩家建立聊天室時觸發。</li>
+  <li><code>Chatting_Dying</code> - 玩家開啟聊天室期間死亡時觸發。</li>
+  <li><code>Eat</code> - 未知。</li>
+  <li><code>Get_Item</code> - 玩家取得指定販售價值的道具時觸發。</li>
+  <li><code>Get_Zeny</code> - 玩家一次取得指定數量的 Zeny 時觸發。</li>
+  <li><code>Goal_Achieve</code> - 玩家的成就等級提升時觸發。</li>
+  <li><code>Goal_Level</code> - 玩家的 Base 等級或 Job 等級變更時觸發。</li>
+  <li><code>Goal_Status</code> - 玩家的基本能力值變更時觸發。</li>
+  <li><code>Job_Change</code> - 玩家的職業變更時觸發。</li>
+  <li><code>Marry</code> - 兩名玩家結婚時觸發。</li>
+  <li><code>Party</code> - 玩家建立隊伍時觸發。</li>
+  <li><code>Enchant_Fail</code> - 玩家精煉裝備失敗時觸發。</li>
+  <li><code>Enchant_Success</code> - 玩家成功精煉裝備時觸發。</li>
+  <li><code>Spend_Zeny</code> - 玩家在商店消費任意數量的 Zeny 時觸發。</li>
+  <li><code>Taming</code> - 玩家成功捕捉怪物時觸發。</li>
 </ul>
 
-### Name <a name="name"></a>
+### 名稱 <a name="name"></a>
 
-Achievement name. Used when sending rewards through RODEX.
+成就名稱。透過 RODEX 傳送獎勵時會使用此名稱。
 
-### Targets <a name="targets"></a>
+### 目標 <a name="targets"></a>
 
-A list of monster names and count values that the achievement requires. The target count can also be used for
-achievements that keep a counter while not being related to monster kills. Capped at `MAX_ACHIEVEMENT_OBJECTIVES`. See
-examples below:
+成就要求的怪物名稱及目標數量清單。目標數量也可用於非怪物擊殺類成就，作為持續累計的計數器。
+數量上限為 `MAX_ACHIEVEMENT_OBJECTIVES`。請參閱以下範例：
 
-Player must kill 5 Scorpions and 10 Porings
+玩家必須擊殺 5 隻蠍子及 10 隻波利。
 
 ```yml
-  Targets:
-    - Id: 0
-      Mob: SCORPION
-      Count: 5
-    - Id: 1
-      Mob: PORING
-      Count: 10
+Targets:
+  - Id: 0
+    Mob: SCORPION
+    Count: 5
+  - Id: 1
+    Mob: PORING
+    Count: 10
 ```
 
-Player must have 100 or more of ARG0 value. Using the count target value is useful for achievements that are increased
-in increments and not checked for a total (UI_Type = 1). IE: In the achievement_list.lub file, UI_Type 0 is displayed as
-non-incremental while 1 shows a progress bar of completion for the achievement.
+玩家必須累計達到 100 或以上的 ARG0 數值。對於逐次增加、而非以總量判定的成就，使用 Count 目標數值會很有用（UI_Type = 1）。
+例如 achievement_list.lub 中，UI_Type 0 會顯示為非累進式；UI_Type 1 則會顯示成就完成進度條。
 
 ```yml
 Condition: " ARG0 >= 100 "
-  Targets:
-    - Id: 0 // Array index value
-      Count: 100
+Targets:
+  - Id: 0 // 陣列索引值
+    Count: 100
 ```
 
-### Condition <a name="condition"></a>
+### 條件 <a name="condition"></a>
 
-A conditional statement that must be met for the achievement to be considered complete. Accepts script constants, player
-variables, and ARGX (where X is the argument vector value). The ARGX values are sent from the server to the achievement
-script engine on special events. See examples below:
+成就完成前必須成立的條件式。可使用腳本常數、玩家變數及 ARGX（X 代表參數陣列索引）。
+ARGX 數值會在特殊事件發生時，由伺服器傳送至成就腳本引擎。請參閱以下範例：
 
-This function will send 1 argument (ARG0) with a value of i + 1 when a friend is added.
+新增好友時，此函式會傳送 1 個參數（ARG0），其數值為 i + 1。
 
 ```yml
 achievement_update_objective(f_sd, AG_ADD_FRIEND, 1, i + 1);
 ```
 
-This function will send 2 arguments (ARG0 and ARG1) with values of weapon level and refine level, respectively, when an
-equipment is successfully refined.
+裝備成功精煉時，此函式會傳送 2 個參數（ARG0 與 ARG1），分別代表武器等級及精煉等級。
 
 ```yml
 achievement_update_objective(sd, AG_REFINE_SUCCESS, 2, sd->inventory_data[i]->wlv, sd->inventory.u.items_inventory[i].refine);
 ```
 
-### Map <a name="map"></a>
+### 地圖 <a name="map"></a>
 
-A map name that is used for the Chatting group which increments the counter based on the player's map.
-> NOTICE: This option is currently disabled until the official behavior is confirmed.
+供 Chatting 群組使用的地圖名稱；玩家位於該地圖時，計數器會增加。
 
-### Dependents <a name="dependents"></a>
+> 注意：此選項目前停用，直到官方行為獲得確認為止。
 
-A list of achievement IDs that need to be completed before this achievement is considered complete. See examples below:
+### 相依成就 <a name="dependents"></a>
 
-Player must complete achievements 10001 and 10002 first.
+必須先完成的成就 ID 清單；完成清單中的成就後，才能完成目前成就。請參閱以下範例：
+
+玩家必須先完成成就 10001 與 10002。
 
 ```yml
 Dependents:
@@ -118,36 +115,35 @@ Dependents:
   10002: true
 ```
 
-Used with the import, dependent achievements can be disabled. The player now only requires completion of achievement
-10001.
+使用 import 設定時，可以停用相依成就；此時玩家只需要完成成就 10001。
 
 ```
 Dependents:
   10002: false
 ```
 
-### Rewards <a name="rewards"></a>
+### 獎勵 <a name="rewards"></a>
 
-A list of rewards that are given on completion. All fields are optional.
+完成成就時發放的獎勵清單。所有欄位皆為選填。
 
 ```yml
-Item: Item Name
+Item: 道具名稱
 Amount:
-  Amount of Item (Default: 1)
-Script: Bonus Script
-TitleId: Title ID
+  道具數量（預設值：1）
+Script: 加成腳本
+TitleId: 稱號 ID
 ```
 
-### Score <a name="score"></a>
+### 成就點數 <a name="score"></a>
 
-Achievement points that are given on completion.
+完成成就時獲得的成就點數。
 
-### Example <a name="example"></a>
+### 範例 <a name="example"></a>
 
 ```yml
  - Id: 99
    Group: Baby
-   Name: Example Achieve
+   Name: 範例成就
    Targets:
      - Id: 0
        Mob: XM_CELINE_KIMI
