@@ -98,6 +98,9 @@
     <ClInclude Include="npc.hpp">
       <Filter>Header Files</Filter>
     </ClInclude>
+    <ClInclude Include="npc_event.hpp">
+      <Filter>Header Files</Filter>
+    </ClInclude>
     <ClInclude Include="packets.hpp">
       <Filter>Header Files</Filter>
     </ClInclude>

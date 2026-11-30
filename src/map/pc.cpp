@@ -6894,6 +6894,27 @@ enum e_setpos pc_setpos(map_session_data* sd, unsigned short mapindex, int32 x, 
 	} else if(sd->state.active) //Tag player for rewarping after map-loading is done. [Skotlex]
 		sd->state.rewarp = 1;
 
+	if (sd->state.changemap && !sd->state.connect_new) {
+		if (sd->bl.m > 0) {
+			pc_setreg(sd, add_str("@frommap_id"), sd->bl.m);
+			pc_setreg(sd, add_str("@frommap_x"), sd->bl.x);
+			pc_setreg(sd, add_str("@frommap_y"), sd->bl.y);
+			pc_setregstr(sd, add_str("@frommap_name$"), map_mapid2mapname(sd->bl.m));
+		} else {
+			pc_setreg(sd, add_str("@frommap_id"), 0);
+			pc_setreg(sd, add_str("@frommap_x"), 0);
+			pc_setreg(sd, add_str("@frommap_y"), 0);
+			pc_setregstr(sd, add_str("@frommap_name$"), "");
+		}
+
+		pc_setreg(sd, add_str("@tomap_id"), m);
+		pc_setreg(sd, add_str("@tomap_x"), x);
+		pc_setreg(sd, add_str("@tomap_y"), y);
+		pc_setregstr(sd, add_str("@tomap_name$"), map_mapid2mapname(m));
+
+		npc_script_event(*sd, NPCX_ENTERMAP);
+	}
+
 	sd->mapindex = mapindex;
 	sd->bl.m = m;
 	sd->bl.x = sd->ud.to_x = x;

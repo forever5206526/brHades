@@ -1,0 +1,44 @@
+# HadePanda NPC 事件說明
+
+本文件記錄已移植並完成程式接線的 HadePanda NPC 事件。尚未完成移植的 Pandas 事件不得視為已支援。
+
+## 即時事件
+
+### OnPCEnterMapExpress
+
+- 事件類型：Express 即時事件（`NPCX_ENTERMAP`）。
+- 觸發時機：角色在同一個 map-server 內成功切換地圖後，更新角色目前地圖與座標之前。
+- 首次登入載入地圖時不觸發。
+- 只在地圖索引實際改變時觸發；同一張地圖內移動座標不觸發。
+- 事件腳本同步執行，不加入一般 NPC 事件佇列。
+
+#### 可讀取的暫存變數
+
+| 變數 | 說明 |
+| --- | --- |
+| `@frommap_id` | 原地圖編號；首次載入時為 0 |
+| `@frommap_x` | 原地圖 X 座標 |
+| `@frommap_y` | 原地圖 Y 座標 |
+| `@frommap_name$` | 原地圖名稱；首次載入時為空字串 |
+| `@tomap_id` | 目標地圖編號 |
+| `@tomap_x` | 目標地圖 X 座標 |
+| `@tomap_y` | 目標地圖 Y 座標 |
+| `@tomap_name$` | 目標地圖名稱 |
+
+#### 執行限制
+
+即時事件預設禁止執行會開啟互動視窗或等待玩家操作的指令，包括：
+
+- 對話與選單：`mes`、`next`、`close`、`close2`、`menu`、`select`、`prompt`、`input`。
+- 倉庫與商店：`openstorage`、`guildopenstorage`、`callshop`、`buyingstore`、`openstorage2`。
+- 等待或互動流程：`sleep`、`sleep2`、`openmail`、`openauction`、`progressbar`、`produce`、`cooking`、`birthpet`、`makerune`、`opendressroom`。
+
+若腳本作者已確認後續指令不會造成不適當的等待，可在事件中明確執行 `unlockcmd;` 解除目前腳本狀態的限制。此操作應審慎使用。
+
+#### 執行上下文
+
+事件執行期間，角色的目前事件類型會設為 `NPCX_ENTERMAP`。事件結束後會還原先前事件類型，以及原本的 `@interrupt_npcid` 值，以支援巢狀即時事件。
+
+## 尚未移植
+
+Pandas 的 Filter 事件、其他標準事件與其他 Express 事件仍在逐項核對及移植中。尚未接入觸發點、參數及中斷行為的事件，不列為可用功能。
