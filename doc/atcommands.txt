@@ -271,7 +271,7 @@ zeny_from_mobs: yes
 
 ---------------------------------------
 
-@send <十六進位數值> {<value>}
+@send <十六進位數值> {<數值>}
 
 用於測試客戶端封包傳送（除錯功能）。
 Value：<type=B(default),W,L><number> 或 S<length>"<string>"
@@ -382,7 +382,7 @@ NPC 購買：6z，販售：3z | 重量：1.0
 
 ---------------------------------------
 
-@autoloottype <+/- type name/ID>
+@autoloottype <+/- 類型名稱／ID>
 @autoloottype reset
 
 開始或停止自動拾取指定類型的物品。
@@ -408,7 +408,7 @@ NPC 購買：6z，販售：3z | 重量：1.0
 
 ---------------------------------------
 
-@showmobs <monster name/ID>
+@showmobs <怪物名稱／ID>
 
 在小地圖上標示指定怪物的位置。
 標記會以白色小十字（+）顯示。
@@ -422,7 +422,7 @@ NPC 購買：6z，販售：3z | 重量：1.0
 
 ---------------------------------------
 
-@skillid <skill name>
+@skillid <技能名稱>
 
 依技能名稱或部分名稱搜尋技能。
 
@@ -636,10 +636,10 @@ prt_fild01：1（50%）
 
 ---------------------------------------
 
-@monster <monster name/ID> {<amount>}
+@monster <怪物名稱／ID> {<數量>}
 /monster <怪物名稱>
-@monstersmall <monster name/ID> {<amount>}
-@monsterbig <monster name/ID> {<amount>}
+@monstersmall <怪物名稱／ID> {<數量>}
+@monsterbig <怪物名稱／ID> {<數量>}
 
 召喚指定怪物。
 若有指定數量，則會召喚相應數量的怪物。
@@ -647,7 +647,7 @@ prt_fild01：1（50%）
 
 ---------------------------------------
 
-@summon <monster name/ID> {<duration>}
+@summon <怪物名稱／ID> {<持續時間>}
 
 召喚會將你視為主人的怪物。
 若有指定持續時間，怪物會跟隨你，直到時間結束。
@@ -665,7 +665,7 @@ prt_fild01：1（50%）
 
 ---------------------------------------
 
-@item <道具名稱／ID>{:<道具名稱／ID>:...} {<amount>}
+@item <道具名稱／ID>{:<道具名稱／ID>:...} {<數量>}
 /item <道具名稱>
 
 建立一個或多個物品。
@@ -680,7 +680,7 @@ attribute：0 = 未損壞，1 = 已損壞
 
 ---------------------------------------
 
-@itembound <道具名稱／ID>{:<道具名稱／ID>:...} <amount> <bound type>
+@itembound <道具名稱／ID>{:<道具名稱／ID>:...} <數量> <bound type>
 @itembound2 <道具名稱／ID> <quantity> <identify_flag> <refine> <attribute> <card1> <card2> <card3> <card4> <bound type>
 
 建立綁定至角色的物品。
@@ -694,7 +694,7 @@ attribute：0 = 未損壞，1 = 已損壞
 
 ---------------------------------------
 
-@delitem <道具名稱／ID> <amount>
+@delitem <道具名稱／ID> <數量>
 
 從玩家物品欄刪除指定物品及數量。
 
@@ -1016,7 +1016,7 @@ attribute：0 = 未損壞，1 = 已損壞
 ---------------------------------------
 
 @mount {<dragon color 1-5>}
-@mount {<madogear type 0-2>}
+@mount {<魔導機甲類型 0-2>}
 @mount2
 
 切換職業坐騎（@mount）或商城坐騎（@mount2）的騎乘／下馬狀態。
@@ -1042,10 +1042,10 @@ attribute：0 = 未損壞，1 = 已損壞
 ---------------------------------------
 
 @model <hair style> <hair color> <cloth color>
-@hairstyle <default: 0-27>
-@haircolor <default: 0-8>
+@hairstyle <預設值：0-27>
+@haircolor <預設值：0-8>
 @dye <default: 0-4>
-@bodystyle <default: 0-1>
+@bodystyle <預設值：0-1>
 
 依指定參數變更角色外觀。
 可用數值的最小值與最大值設定於 '/conf/battle/client.conf'。
@@ -1069,7 +1069,7 @@ attribute：0 = 未損壞，1 = 已損壞
 
 ---------------------------------------
 
-@costume {<costume name>}
+@costume {<服飾名稱>}
 
 將玩家的可見外觀變更為指定的服裝造型。
 
@@ -1091,7 +1091,7 @@ Oktoberfest
 
 ---------------------------------------
 
-@fakename {<text string>}
+@fakename {<文字字串>}
 
 暫時將角色名稱變更為指定文字，直到玩家登出為止。
 若未提供文字，則會恢復角色的真實名稱。
@@ -1137,9 +1137,9 @@ Oktoberfest
 
 ---------------------------------------
 
-@disguise <monster/npc name/ID>
+@disguise <怪物／NPC 名稱／ID>
 @undisguise
-@disguiseall <monster/npc name/ID>
+@disguiseall <怪物／NPC 名稱／ID>
 @undisguiseall
 
 將玩家變身為怪物或 NPC 外觀，或取消變身。
@@ -1195,14 +1195,14 @@ Oktoberfest
 ---------------------------------------
 
 @cloneequip <char_id>
-@cloneequip "<char name>"
+@cloneequip "<角色名稱>"
 
 複製其他玩家的裝備並穿戴在目前角色身上。
 
 ---------------------------------------
 
 @clonestat <char_id>
-@clonestat "<char name>"
+@clonestat "<角色名稱>"
 
 複製其他玩家的能力值。
 
@@ -1214,7 +1214,7 @@ Oktoberfest
 
 ---------------------------------------
 
-@camerainfo {<range> <rotation> <latitude>}
+@camerainfo {<範圍> <旋轉角度> <仰角>}
 
 顯示或隱藏客戶端攝影機資訊。
 若有提供參數，則會設定攝影機位置。
@@ -1292,13 +1292,13 @@ Oktoberfest
 ---------------------------------------
 
 @marry <玩家 1> <玩家 2>
-@divorce <player>
+@divorce <玩家>
 
 讓兩名玩家結婚或離婚。
 
 ---------------------------------------
 
-@adopt <player>
+@adopt <玩家>
 
 由目前附加的角色擔任其中一位父母，收養指定玩家。
 
@@ -1516,7 +1516,7 @@ Oktoberfest
 
 ---------------------------------------
 
-@set <variable> {<value>}
+@set <變數> {<數值>}
 
 將玩家或帳號變數變更為指定數值。
 若未提供數值，則會顯示該變數目前的值。
@@ -1524,7 +1524,7 @@ Oktoberfest
 
 ---------------------------------------
 
-@setbattleflag <旗標> <value> {<reload>}
+@setbattleflag <旗標> <數值> {<reload>}
 
 不需重新啟動伺服器，即可變更 battle_config 旗標。
 若有指定 reload 參數，且變更的設定與經驗值或掉落率有關，伺服器會嘗試重新載入怪物資料庫。
@@ -1633,7 +1633,7 @@ Oktoberfest
 
 ---------------------------------------
 
-@partysharelvl <value>
+@partysharelvl <數值>
 
 暫時調整隊伍經驗值共享等級差距；此設定會在角色伺服器重新啟動後失效。
 永久設定值位於 '/conf/inter_athena.conf' 的 'party_share_level'。
@@ -1644,7 +1644,7 @@ Oktoberfest
 | 7. 公會指令 |
 =====================
 
-@guild <guild name>
+@guild <公會名稱>
 
 建立新公會，並將目前角色設為公會會長。
 
@@ -1676,26 +1676,26 @@ Oktoberfest
 
 ---------------------------------------
 
-@disguiseguild <monster/npc name/ID> <guild name/ID>
+@disguiseguild <怪物／NPC 名稱／ID> <公會名稱／ID>
 @undisguiseguild
 
 將指定公會所有在線角色變更為指定怪物或 NPC 外觀，或取消變身。
 
 ---------------------------------------
 
-@sizeguild <size> <guild name>
+@sizeguild <體型> <公會名稱>
 
 變更指定公會所有在線角色的體型。
 
 ---------------------------------------
 
-@guildrecall <guild name>
+@guildrecall <公會名稱>
 
 將指定公會所有在線角色傳送至目前位置。
 
 ---------------------------------------
 
-@guildspy <guild name>
+@guildspy <公會名稱>
 
 監聽指定公會的公會聊天。
 該公會至少必須有一名成員在線。
@@ -1748,14 +1748,14 @@ Oktoberfest
 | 9. 生命體指令 |
 ==========================
 
-@makehomun <Homunculus ID>
+@makehomun <生命體 ID>
 
 建立指定的生命體。
 
 ---------------------------------------
 
 @homevolution
-@hommutate {<Homunculus ID>}
+@hommutate {<生命體 ID>}
 
 在條件允許時進化或變異生命體。
 若 @hommutate 未指定生命體 ID，系統會隨機選擇一個 ID。
@@ -1822,27 +1822,27 @@ Luk：14 (13~15)
 | 10. 頻道指令 |
 ========================
 
-@join <#channel_name> {<password>}
-@channel join <#channel_name> {<password>}
+@join <#頻道名稱> {<password>}
+@channel join <#頻道名稱> {<password>}
 
 加入指定頻道。
 
 ---------------------------------------
 
-@channel leave <#channel_name>
+@channel leave <#頻道名稱>
 
 離開指定頻道。
 
 ---------------------------------------
 
-@channel create <#channel_name> <channel_password>
+@channel create <#頻道名稱> <channel_password>
 
 建立新頻道。
 必須在 '/conf/channels.conf' 中啟用 'allow_user_channel_creation'。
 
 ---------------------------------------
 
-@channel delete <#channel_name>
+@channel delete <#頻道名稱>
 
 刪除指定頻道。
 
@@ -1867,7 +1867,7 @@ Luk：14 (13~15)
 
 ---------------------------------------
 
-@channel setcolor <#channel_name> <color_name>
+@channel setcolor <#頻道名稱> <color_name>
 
 變更指定頻道的文字顏色。
 必須是該頻道擁有者，或具有 channel_admin 權限，才能使用此指令。
@@ -1875,7 +1875,7 @@ Luk：14 (13~15)
 
 ---------------------------------------
 
-@channel setopt <#channel_name> <option> <value>
+@channel setopt <#頻道名稱> <選項> <數值>
 
 設定指定頻道的選項及其數值。
 必須是該頻道擁有者，或具有 channel_admin 權限，才能使用此指令。
@@ -1887,10 +1887,10 @@ Luk：14 (13~15)
 
 ---------------------------------------
 
-@channel ban <#channel_name> <player>
-@channel unban <#channel_name> <player>
-@channel unbanall <#channel_name>
-@channel banlist <#channel_name>
+@channel ban <#頻道名稱> <玩家>
+@channel unban <#頻道名稱> <玩家>
+@channel unbanall <#頻道名稱>
+@channel banlist <#頻道名稱>
 
 封鎖或解除封鎖指定頻道中的玩家。
 'unbanall'：清除該頻道的所有封鎖紀錄。
@@ -1898,7 +1898,7 @@ Luk：14 (13~15)
 
 ---------------------------------------
 
-@channel bindto <#channel_name>
+@channel bindto <#頻道名稱>
 @channel unbind
 
 將全域聊天綁定至指定頻道，或解除綁定。
@@ -1906,10 +1906,10 @@ Luk：14 (13~15)
 
 ---------------------------------------
 
-@setquest <quest ID>
-@erasequest <quest ID>
-@completequest <quest ID>
-@checkquest <quest ID>
+@setquest <任務 ID>
+@erasequest <任務 ID>
+@completequest <任務 ID>
+@checkquest <任務 ID>
 
 變更或查詢指定任務 ID 的狀態。
 
