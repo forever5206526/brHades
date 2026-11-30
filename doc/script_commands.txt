@@ -6297,10 +6297,10 @@ Exemplos:
 	PCBLOCK_SITSTAND Impede que o jogador fique sentado/de pé.
 	PCBLOCK_COMMANDS Impede que o jogador use atcommands/charcommands.
 	PCBLOCK_NPCCLICK Impede que o jogador clique/toque em qualquer NPC/loja/televisão.
-	PCBLOCK_EMOTION Impede que o jogador use emoções.
-	PCBLOCK_EQUIP Impede que o jogador substitua o equipamento.
-	PCBLOCK_NPC Simula interação com NPC. Útil para NPC sem janela de mensagens. Soma de PCBLOCK_MOVE|PCBLOCK_SKILL|PCBLOCK_USEITEM|PCBLOCK_COMMANDS|PCBLOCK_NPCCLICK|PCBLOCK_EQUIP.
-	PCBLOCK_ALL Soma de todos os sinalizadores.
+	PCBLOCK_EMOTION - 禁止玩家使用表情。
+	PCBLOCK_EQUIP - 禁止玩家更換裝備。
+	PCBLOCK_NPC - 模擬與 NPC 互動，適用於不會開啟訊息視窗的 NPC。此值等於 PCBLOCK_MOVE|PCBLOCK_SKILL|PCBLOCK_USEITEM|PCBLOCK_COMMANDS|PCBLOCK_NPCCLICK|PCBLOCK_EQUIP 的總和。
+	PCBLOCK_ALL - 所有封鎖旗標的總和。
 
 Exemplos:
 
@@ -6331,7 +6331,7 @@ Exemplos:
 *macro_detector({<ID da conta>});
 *macro_detector({"<nome do personagem>"});
 
-Este comando exibirá o desafio da interface do captcha no personagem que o invoca ou no <ID da conta>/<nome do personagem> fornecido.
+此指令會在呼叫者角色，或指定的 <帳號 ID>/<角色名稱> 上顯示 CAPTCHA 驗證挑戰視窗。
 
 Exemplo:
 	// Use 'getareaunits' para reunir uma área de jogadores para testar.
@@ -6352,11 +6352,10 @@ Exemplo:
 
 *permission_check(<permissão>{,<char_id>});
 
-Este comando retornará verdadeiro se o caractere anexado tiver a permissão especificada, falso caso contrário.
-Se <char_id> for fornecido, ele verificará a permissão para esse caractere.
+若目前附加的角色具有指定權限，此指令會回傳 true；否則回傳 false。
+若有提供 <char_id>，則會檢查該角色是否具有指定權限。
 
-Uma lista completa das constantes de permissão do jogador (com o prefixo 'PC_PERM') junto com o
-a documentação completa sobre permissões pode ser encontrada em 'doc/permissions.txt'.
+玩家權限常數（以 'PC_PERM' 為前綴）的完整清單，以及權限的完整說明，請參閱 'doc/permissions.txt'。
 
 
 Exemplo:
@@ -6373,11 +6372,9 @@ Exemplo:
 *permission_add(<permissão>{,<char_id>});
 *permission_remove(<permissão>{,<char_id>});
 
-Esses comandos adicionarão ou removerão temporariamente a permissão especificada para o personagem anexado,
-ou o <char_id> fornecido até que o jogador efetue logout.
+這些指令會暫時替目前附加的角色或指定的 <char_id> 新增或移除指定權限，直到玩家登出為止。
 
-Uma lista completa das constantes de permissão do jogador (com o prefixo 'PC_PERM') junto com o
-a documentação completa sobre permissões pode ser encontrada em 'doc/permissions.txt'.
+玩家權限常數（以 'PC_PERM' 為前綴）的完整清單，以及權限的完整說明，請參閱 'doc/permissions.txt'。
 
 Exemplos:
 	// Adiciona a permissão 'can_trade' ao personagem anexado,
@@ -6391,7 +6388,7 @@ Exemplos:
 ---------------------------------------
 
 =================================
-|5.- Comandos relacionados a Mob/NPC.|
+|5. 怪物／NPC 相關指令|
 =================================
 ---------------------------------------
 
@@ -6400,19 +6397,15 @@ Exemplos:
 *areamonster "<nome do mapa>",<x1>,<y1>,<x2>,<y2>,"<nome a ser exibido>",<id do mob>,<quantidade>{,"<rótulo do evento>",<tamanho>,<ai>};
 *areamonster "<nome do mapa>",<x1>,<y1>,<x2>,<y2>,"<nome a ser exibido>","<nome do mob>",<quantidade>{,"<rótulo do evento>",<tamanho>,<ai>};
 
-Este comando irá gerar <quantidade> monstros com <id do mob> ou <nome do mob> no local especificado
-coordenadas no mapa especificado. Se o script for invocado por um personagem, um especial
-<nome do mapa>, "this", será reconhecido como o nome do mapa do caractere invocador
-está localizado em. Este comando funciona bem em scripts de itens.
+此指令會在指定地圖的座標位置，產生指定數量且具有 <怪物 ID> 或 <怪物名稱> 的怪物。
+若腳本由角色呼叫，特殊地圖名稱 "this" 會被視為呼叫者角色目前所在的地圖。
+此指令也適用於物品腳本。
 
-Os mesmos argumentos de comando significam as mesmas coisas descritas acima no
-início deste documento ao falar sobre spawns permanentes de monstros. Monstros
-gerados dessa maneira não reaparecerão ao serem mortos.
+各參數的意義與本文件前段說明永久怪物重生時的參數相同。
+透過此方式產生的怪物被擊敗後不會重新重生。
 
-Ao contrário dos spawns permanentes de monstros, se o ID do mob for -1, um monstro aleatório irá
-ser escolhido de todo o banco de dados de acordo com as regras configuradas no
-servidor para ramos mortos. Isso funcionará para todos os outros tipos de ramos não permanentes
-monstros aparecem.
+與永久怪物重生不同，若怪物 ID 為 -1，系統會依照伺服器針對死亡樹枝所設定的規則，
+從整個怪物資料庫中隨機選取一隻怪物。此規則也適用於其他非永久方式產生的怪物。
 
 A única coisa muito especial sobre este comando é um rótulo de evento, que é um
 parâmetro opcional. Este rótulo é escrito como '<nome do objeto NPC>::<nome do rótulo>'
