@@ -10402,132 +10402,125 @@ $@partymembercount 是找到的隊伍成員數量。
 
 *party_changeoption(<id da parte>,<opção>,<sinalizador>);
 
-Altera uma opção de grupo.
+變更隊伍選項。
 
-As opções válidas são:
-0 - Exp Share (sinalizadores: 0-Cada Take, 1-Even Share)
-1 - Compartilhamento de itens (sinalizadores: 0-Cada tomada, 1-Compartilhamento de grupo)
-2 - Tipo de compartilhamento de itens (sinalizadores: 0-Cada tomada, 1-Compartilhamento uniforme)
+有效選項如下：
+0 - 經驗值分配（旗標：0 = 各自取得；1 = 平均分配）。
+1 - 物品分配（旗標：0 = 各自取得；1 = 隊伍共享）。
+2 - 物品分配方式（旗標：0 = 各自取得；1 = 平均分配）。
 
-O comando retorna 1 em caso de sucesso e estes valores em caso de falha:
-0: Opção inválida.
--1: Parte não encontrada.
+成功時回傳 1；失敗時回傳以下數值：
+0：選項無效。
+-1：找不到隊伍。
 
 ---------------------------------------
 
 *opendressroom(<flag>{,<char_id>});
 
-Isso abrirá a janela Dress Room no cliente conectado ao personagem invocador.
+此指令會在目前附加角色的客戶端開啟 Dress Room 視窗。
 
-	mes "Feche esta janela para abrir a janela do Dress Room.";
+	mes "關閉此視窗以開啟 Dress Room。";
 	close2;
 	opendressroom(1);
 	end;
 
-As bandeiras válidas são:
-1 - Abra a janela do Dress Room
+有效旗標：
+1 - 開啟 Dress Room 視窗。
 
 ---------------------------------------
 
 *navigateto("<mapa>"{,<x>,<y>,<bandeira>,<ocultar_janela>,<id_monstro>,<id_caractere>});
 
-Gera uma navegação para o caractere anexado ou especificado. Requer cliente
-2011-10-10aRagEXE ou mais recente.
+為目前附加或指定的角色產生導航路徑。需要 2011-10-10aRagEXE 或更新版本的客戶端。
 
-O sinalizador especifica como o cliente calculará a rota específica.
+旗標用來指定客戶端計算路徑的方式。
 
-As bandeiras válidas são:
-NAV_NONE - Nenhum serviço
-NAV_AIRSHIP_ONLY - Apenas dirigível
-NAV_SCROLL_ONLY - Rolar somente
-NAV_AIRSHIP_AND_SCROLL - Dirigível e rolagem
-NAV_KAFRA_ONLY - Somente Kafra
-NAV_KAFRA_AND_AIRSHIP - Kafra e dirigível
-NAV_KAFRA_AND_SCROLL - Kafra e pergaminho
-NAV_ALL - Todos os serviços
+有效旗標如下：
+NAV_NONE - 不使用任何服務。
+NAV_AIRSHIP_ONLY - 僅使用飛空艇。
+NAV_SCROLL_ONLY - 僅使用傳送卷軸。
+NAV_AIRSHIP_AND_SCROLL - 使用飛空艇及傳送卷軸。
+NAV_KAFRA_ONLY - 僅使用卡普拉服務。
+NAV_KAFRA_AND_AIRSHIP - 使用卡普拉服務及飛空艇。
+NAV_KAFRA_AND_SCROLL - 使用卡普拉服務及傳送卷軸。
+NAV_ALL - 使用所有服務。
 
-Quando o sinalizador não é especificado, o valor padrão é NAV_KAFRA_AND_AIRSHIP.
+未指定旗標時，預設為 NAV_KAFRA_AND_AIRSHIP。
 
-hide_window especifica se deve exibir (0) ou ocultar (1) a janela de navegação.
-Por padrão, a janela fica oculta.
+hide_window 用來指定是否顯示（0）或隱藏（1）導航視窗。
+預設會隱藏視窗。
 
-Você pode especificar o monster_id em combinação com um mapname para fazer o
-o sistema de navegação informa que você chegou ao local desejado.
+可以搭配 mapname 指定 monster_id，讓導航系統在抵達目標地點時識別玩家已到達。
 
-Observação:
-O cliente requer que os spawns de monstros personalizados estejam no arquivo de navegação
-para usar o recurso de navegação do cliente incorporado para funcionar corretamente. Neste
-por exemplo, enviar o jogador para o mapa onde o monstro aparece é uma maneira mais simples
-solução em vez de enviar o mapa e o monster_id.
+注意：
+客戶端必須將自訂怪物重生資料加入導航檔案，內建導航功能才能正常運作。
+因此，若目標是怪物所在位置，直接將玩家導航至該地圖通常比同時指定地圖及 monster_id 更簡單。
 
 ---------------------------------------
 
 *hateffect(<ID do efeito do chapéu>,<Estado>);
 
-Isso setá um Efeito de Chapéu no jogador. O campo de estado permite que você
-habilitar (true) ou desabilitar (false) o efeito no player.
-As constantes do efeito Hat podem ser encontradas em 'src/map/script_constants.hpp' começando
-com HAT_EF_*.
+此指令會為玩家設定帽子特效。state 欄位可用來啟用（true）或停用（false）玩家的特效。
+帽子特效常數可在 'src/map/script_constants.hpp' 中找到，名稱以 HAT_EF_* 開頭。
 
-Requer o cliente 2015-05-13aRagEXE ou mais recente.
+需要 2015-05-13aRagEXE 或更新版本的客戶端。
 
 ---------------------------------------
 
 *getrandomoptinfo(<tipo>);
 
-Retorna o valor de um atributo da opção aleatória atual.
+回傳目前隨機選項某個屬性的數值。
 
-Os atributos válidos são:
-ROA_ID - ID da opção atual
-ROA_VALUE - Campo de valor da opção atual
-ROA_PARAM - Campo de parâmetro da opção atual
+有效屬性如下：
+ROA_ID - 目前選項的 ID。
+ROA_VALUE - 目前選項的數值欄位。
+ROA_PARAM - 目前選項的參數欄位。
 
-Este comando de script é destinado ao uso em scripts de opções aleatórias.
+此腳本指令 предназначен 用於隨機選項腳本。
 
 ---------------------------------------
 
 *getequiprandomoption(<índice do equipamento>,<índice>,<tipo>{,<id do caractere>});
 
-Retorna o valor de um atributo de uma opção aleatória em um item equipado.
+回傳已裝備物品中指定隨機選項屬性的數值。
 
-Veja 'getequipid' para uma lista completa de slots de equipamentos válidos.
+有效裝備欄位清單請參閱 'getequipid'。
 
-o parâmetro index pode ser de 0 a MAX_ITEM_RDM_OPT-1 (padrão 0-4).
+index 參數的範圍為 0 至 MAX_ITEM_RDM_OPT-1（預設為 0～4）。
 
-Para tipos de atributos válidos, consulte a referência do comando `getrandomoptinfo`.
+有效屬性類型請參閱 `getrandomoptinfo` 指令說明。
 
 ---------------------------------------
 
 *setrandomoption(<slot de equipamento>,<índice>,<id>,<valor>,<parâmetro>{,<id do caractere>});
 
-Define <index+1>ª opção aleatória para equipamento equipado em <slot de equipamento>
-para <id>, <valor> e <parâmetro>.
+將已裝備物品 <equipment slot> 的第 <index+1> 個隨機選項設定為指定的 <id>、<value> 及 <param>。
 
-Veja 'getequipid' para uma lista completa de slots de equipamentos válidos.
+有效裝備欄位清單請參閱 'getequipid'。
 
-o parâmetro index pode ser de 0 a MAX_ITEM_RDM_OPT-1 (padrão 0-4).
+index 參數的範圍為 0 至 MAX_ITEM_RDM_OPT-1（預設為 0～4）。
 
-ID - ID da opção aleatória. Veja db/item_randomopt_db.yml para constantes.
-Valor - Valor da opção aleatória
-Param - Parâmetro de opção aleatória
+ID - 隨機選項 ID。常數請參閱 db/item_randomopt_db.yml。
+Value - 隨機選項數值。
+Param - 隨機選項參數。
 
 ---------------------------------------
 
 *randomoptgroup <ID do grupo de opções aleatórias>;
 
-Este comando preenche as seguintes matrizes com os resultados de um grupo de opções aleatório.
-Os IDs do grupo de opções aleatórias são especificados em 'db/(pre-)re/item_randomopt_group.yml'.
+此指令會將指定隨機選項群組的結果填入以下陣列。
+隨機選項群組 ID 定義於 'db/(pre-)re/item_randomopt_group.yml'。
 
-Matrizes - do índice 0 a MAX_ITEM_RDM_OPT-1:
-.@opt_id[] - matriz de ID de opção aleatória.
-.@opt_value[] - matriz de valores.
-.@opt_param[] - matriz de parâmetros.
+陣列索引範圍為 0 至 MAX_ITEM_RDM_OPT-1：
+.@opt_id[] - 隨機選項 ID 陣列。
+.@opt_value[] - 隨機選項數值陣列。
+.@opt_param[] - 隨機選項參數陣列。
 
-Exemplo:
-	// Preencha as matrizes usando o ID do grupo de opções aleatórias 5 (grupo usado para armas Crimson).
-	grupoopt aleatório(5);
+範例：
+	// 使用隨機選項群組 ID 5 填入陣列（此群組用於 Crimson 武器）。
+	randomoptgroup 5;
 
-	// Cria uma Adaga Carmesim +9 [2] com o Grupo 5 aplicado
+	// 建立一把套用群組 5 的 +9 [2] Crimson Dagger。
 	getitem3 28705,1,1,9,0,0,0,0,0,.@opt_id,.@opt_value,.@opt_param;
 
 ---------------------------------------
