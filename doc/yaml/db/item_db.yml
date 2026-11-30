@@ -1,48 +1,48 @@
 ###########################################################################
-# Item Database
+# 道具資料庫
 ###########################################################################
 #
-# Item Settings
+# 道具設定
 #
 ###########################################################################
-# - Id                      Item ID.
-#   AegisName               Server name to reference the item in scripts and lookups, should use no spaces.
-#   Name                    Name in English for displaying as output.
-#   Type                    Item type. (Default: Etc)
-#   SubType                 Weapon, Ammo or Card type. (Default: 0)
-#   Buy                     Buying price. When not specified, becomes double the sell price. (Default: 0)
-#   Sell                    Selling price. When not specified, becomes half the buy price. (Default: 0)
-#   Weight                  Item weight. Each 10 is 1 weight. (Default: 0)
-#   Attack                  Weapon's attack. (Default: 0)
-#   MagicAttack             Weapon's magic attack. (Default: 0)
-#   Defense                 Armor's defense. (Default: 0)
-#   Range                   Weapon's attack range. (Default: 0)
-#   Slots                   Available slots in item. (Default: 0)
-#   Jobs                    Jobs that can equip the item. (Map default is 'All: true')
-#   Classes                 Upper class types that can equip the item. (Map default is 'All: true')
-#   Gender                  Gender that can equip the item. (Default: Both)
-#   Locations               Equipment's placement. (Default: None)
-#   WeaponLevel             Weapon level. (Default: 1 for Weapons)
-#   ArmorLevel              Armor level. (Default: 1 for Armors)
-#   EquipLevelMin           Minimum required level to equip. (Default: 0)
-#   EquipLevelMax           Maximum level that can equip. (Default: 0)
-#   Refineable              If the item can be refined. (Default: false)
-#   Gradable                If the item can be graded. (Default: false)
-#   View                    View sprite of an item. (Default: 0)
-#   AliasName               Another item's AegisName that will be sent to the client instead of this item's AegisName. (Default: null)
-#   Flags:                  Item flags. (Default: null)
-#     BuyingStore           If the item is available for Buyingstores. (Default: false)
-#     DeadBranch            If the item is a Dead Branch. (Default: false)
-#     Container             If the item is part of a container. (Default: false)
-#     UniqueId              If the item is a unique stack. (Default: false)
-#     BindOnEquip           If the item is bound to the character upon equipping. (Default: false)
-#     DropAnnounce          If the item has a special announcement to self on drop. (Default: false)
-#     NoConsume             If the item is consumed on use. (Default: false)
-#     DropEffect            If the item has a special effect on the ground when dropped by a monster. (Default: None)
-#   Delay:                  Item use delay. (Default: null)
-#     Duration              Duration of delay in seconds.
-#     Status                Status Change used to track delay. (Default: None)
-#   Stack:                  Item stack amount. (Default: null)
+# - Id                      道具 ID。
+#   AegisName               腳本及查詢中使用的道具伺服器端名稱，不應包含空格。
+#   Name                    用於輸出顯示的英文名稱。
+#   Type                    道具類型。（預設值：Etc）
+#   SubType                 武器、彈藥或卡片類型。（預設值：0）
+#   Buy                     購買價格。未指定時，會設為販售價格的兩倍。（預設值：0）
+#   Sell                    販售價格。未指定時，會設為購買價格的一半。（預設值：0）
+#   Weight                  道具重量。每 10 單位代表 1 重量。（預設值：0）
+#   Attack                  武器攻擊力。（預設值：0）
+#   MagicAttack             武器魔法攻擊力。（預設值：0）
+#   Defense                 防具防禦力。（預設值：0）
+#   Range                   武器攻擊距離。（預設值：0）
+#   Slots                   道具可用插槽數量。（預設值：0）
+#   Jobs                    可裝備此道具的職業。（Map 預設值為 'All: true'）
+#   Classes                 可裝備此道具的上位職業類型。（Map 預設值為 'All: true'）
+#   Gender                  可裝備此道具的性別。（預設值：Both）
+#   Locations               裝備穿戴位置。（預設值：None）
+#   WeaponLevel             武器等級。（武器預設值：1）
+#   ArmorLevel              防具等級。（防具預設值：1）
+#   EquipLevelMin           裝備所需最低等級。（預設值：0）
+#   EquipLevelMax           可裝備此道具的最高等級。（預設值：0）
+#   Refineable              此道具是否可以精煉。（預設值：false）
+#   Gradable                此道具是否可以進行階級升級。（預設值：false）
+#   View                    道具顯示用圖像編號。（預設值：0）
+#   AliasName               傳送給客戶端時，取代本道具 AegisName 的另一個道具 AegisName。（預設值：null）
+#   Flags:                  道具旗標。（預設值：null）
+#     BuyingStore           此道具是否可用於收購商店。（預設值：false）
+#     DeadBranch            此道具是否為枯樹枝。（預設值：false）
+#     Container             此道具是否屬於容器道具。（預設值：false）
+#     UniqueId              此道具堆疊是否具有唯一識別碼。（預設值：false）
+#     BindOnEquip           裝備後是否綁定至角色。（預設值：false）
+#     DropAnnounce          掉落時是否向取得者顯示特殊公告。（預設值：false）
+#     NoConsume             使用時是否不消耗道具。（預設值：false）
+#     DropEffect            怪物掉落此道具時，地面是否顯示特殊效果。（預設值：None）
+#   Delay:                  道具使用延遲。（預設值：null）
+#     Duration              延遲持續時間（秒）。
+#     Status                用於追蹤延遲的狀態變更。（預設值：None）
+#   Stack:                  道具堆疊數量。（預設值：null）
 #     Amount                Maximum amount that can be stacked.
 #     Inventory             If the stack is applied to player's inventory. (Default: true)
 #     Cart                  If the stack is applied to the player's cart. (Default: false)
