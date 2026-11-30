@@ -5674,7 +5674,7 @@ GUILD_PERM_ALL - 上述所有權限的組合。
 
 此指令會重設呼叫者角色的能力值，並返還先前用於提升能力值的所有點數。
 角色的其他數值不會受到影響。
-Nada acontecerá com nenhum outro número sobre o personagem.
+角色的其他數值不會受到影響。
 
 此指令通常用於重設 NPC。
 
@@ -5687,7 +5687,7 @@ Nada acontecerá com nenhum outro número sobre o personagem.
 任務技能也會一併重設，前提是 'battle_athena.conf' 中的
 'quest_skill_reset' 設定為 Yes。若同一設定檔中的 'quest_skill_learn'
 設定為 Yes，任務技能點數也會計入總技能點數。
-também contará para o total.
+任務技能點數也會計入總技能點數。
 
 此指令通常用於重設 NPC。
 
@@ -5725,7 +5725,7 @@ também contará para o total.
 
 部分狀態會使用額外參數 <val1>，通常依指定數值或百分比調整角色能力值。
 實際用途依狀態類型而異，有些狀態不會使用此參數。
-status e às vezes é zero.
+部分狀態不會使用此參數。
 
 選用參數 <機率> 用來設定狀態套用機率（100 代表 1%）。
 此參數主要用於物品腳本；若在 NPC 腳本中使用，必須同時指定旗標，
@@ -5804,8 +5804,7 @@ uma taxa e uma bandeira.
 
 若未指定 <資訊類型> 或指定為 0，函式會在狀態生效時回傳 1，否則回傳 0。
 若狀態未生效，即使指定其他資訊類型，函式也一律回傳 0。
-não está ativo quando qualquer um dos campos <tipo> são fornecidos, esta função de script
-sempre retornará 0.
+若狀態未生效，即使指定其他資訊類型，函式也一律回傳 0。
 
 ---------------------------------------
 
@@ -5841,8 +5840,7 @@ exibindo o efeito da habilidade.
 
 此指令的行為與 'skilleffect' 相同，但地面指定型技能效果會以指定地圖座標為中心，
 座標必須位於目前附加角色所在的地圖；其他技能效果則以目前附加角色為中心。
-o personagem anexado e todos os outros tipos de habilidade serão centralizados no anexado
-personagem.
+其他類型的技能效果則會以目前附加的角色為中心。
 
 ---------------------------------------
 
@@ -5851,13 +5849,12 @@ personagem.
 此指令會顯示指定的特殊效果；若有指定 NPC，則以該 NPC 的座標為中心。
 完整效果 ID 清單請參閱 'doc/effect_list.txt'。部分效果可能不支援某些客戶端版本。
 （例如 2005 年 4 月之後發布的客戶端執行檔已不再包含下雨效果。）
-algumas versões do cliente. (Notavelmente, a chuva está ausente de qualquer executável do cliente
-lançado depois de abril de 2005.)
+部分客戶端版本可能不支援某些效果。（例如 2005 年 4 月之後發布的客戶端執行檔已不再包含下雨效果。）
 
 參數 <NPC 名稱> 可指定要在哪個 NPC 上顯示 <效果 ID>。若指定的 NPC 不存在，
 指令不會執行任何動作。指定 NPC 時必須同時提供 <傳送目標>；使用 AREA
 即可維持此指令的預設行為。
-manterá o comportamento padrão do comando.
+即可維持此指令的預設行為。
 
 	// 讓 NPC「John Doe#1」顯示由 Jane Doe 指定的 EF_HIT1 效果。
 	// 想知道 John 做了什麼……
@@ -5876,8 +5873,7 @@ centrado no sprite do personagem invocador.
 
 參數 <玩家名稱> 可指定要在哪位玩家身上顯示 <效果 ID>，而非目前附加的角色。
 指定玩家時也必須提供 <傳送目標>；使用 AREA 可維持預設行為。
-um jogador, <send_target> deve ser fornecido, especificando AREA manterá o padrão
-comportamento do comando.
+指定玩家時也必須提供 <傳送目標>；使用 AREA 可維持此指令的預設行為。
 
 ---------------------------------------
 
@@ -5978,7 +5974,7 @@ executado no ataque (ou quando atacado no caso de autobonus2).
 技能 ID／技能名稱：用來觸發 bonus 的技能（autobonus3）。
 
 選用參數 'flag' 用來分類可觸發腳本的攻擊類型，旗標與 bonus bAutoSpell 使用的旗標相同：
-pode disparar (compartilha os mesmos sinalizadores do script de bônus bAutoSpell):
+可觸發腳本的攻擊類型；旗標與 bonus bAutoSpell 使用的旗標相同：
 
 攻擊距離條件：
 	BF_SHORT：近距離攻擊時觸發。
@@ -6004,11 +6000,11 @@ comando "bonus" somente. E normalmente usamos 'other script' para mostrar efeito
 腳本觸發時，目前附加的角色就是持有 bonus 的玩家。
 目前無法在此腳本中得知另一名角色的資料（例如 autobonus2 的攻擊者，
 或 autobonus／autobonus3 的目標）。
-bônus automático e bônus automático3).
+autobonus 與 autobonus3）。
 
 // 使用武器或其他類型攻擊時，以 1% 機率觸發「全能力值 +10」，持續 10 秒，
 // 並在 bonus 生效期間顯示特殊效果。
-//efeito quando o bônus está ativo.
+// 並在 bonus 生效期間顯示特殊效果。
 	autobonus "{ bonus bAllStats,10; }",10,10000,BF_WEAPON|BF_MISC,"{ specialeffect2 EF_FIRESPLASHHIT; }";
 
 ---------------------------------------
@@ -6063,7 +6059,7 @@ efetua logout.
 do invocador.
 
 若 'flag' 設為 1，代表清除所有腳本，包括永久腳本；預設只會移除非永久腳本。
-ele apenas remove scripts não permanentes.
+預設只會移除非永久腳本。
 
 ---------------------------------------
 
@@ -6109,7 +6105,7 @@ em 'db/(pre-)re/mob_skill_db.txt'.
 
 旗標 2 代表將技能等級參數視為可疊加的額外技能等級。
 若角色原本沒有該技能，則會以 0 加上指定等級作為技能等級。
-anteriormente, agora eles estarão em 0+o nível fornecido.
+若角色原本沒有該技能，則會以 0 加上指定等級作為技能等級。
 
 旗標 3 與旗標 1 相同，會將技能資料寫入資料庫；但進行技能樹調整時，
 （例如重設技能或轉職）不會移除此類技能。
@@ -6117,21 +6113,20 @@ anteriormente, agora eles estarão em 0+o nível fornecido.
 旗標常數：
 	0 - SKILL_PERM
 	1 - SKILL_TEMP
-	2 - SKILL_PERM_GRANT
-	3 - SKILL_PERM_GRANTED
+	2 - SKILL_TEMPLEVEL
+	3 - SKILL_PERM_GRANT
 
 // 永久授予角色 1 級投擲石頭（TF_THROWSTONE，技能 ID 152）。
-// nível 1.
+// 等級 1。
 	skill 152,1,0;
 
 ---------------------------------------
 
-*nu {<char_id>};
+*unequip <裝備欄位>{,<char_id>};
 
-Este comando desequipará qualquer coisa equipada no personagem que o invoca.
+此指令會卸下目前附加角色指定裝備欄位中的裝備。
 
-Não é necessário fazer isso ao mudar de emprego, pois 'jobchange' irá desequipar
-tudo que não pode ser equipado pela nova classe de trabalho de qualquer maneira.
+轉職時不需要額外執行此指令，因為 'jobchange' 會自動卸下新職業無法裝備的物品。
 
 ---------------------------------------
 
@@ -6145,8 +6140,8 @@ Além disso, a constante Sitting é verdadeira quando o personagem está sentado
 
 ---------------------------------------
 
-*disfarce <ID do monstro>{,<id_do_caractere>};
-*desmascarar {<char_id>};
+*disguise <怪物 ID>{,<char_id>};
+*undisguise {<char_id>};
 
 Este comando disfarça o jogador atual com um sprite de monstro.
 O disfarce dura até que "desfazer disfarce" seja emitido ou o jogador efetue logout.
@@ -6159,10 +6154,10 @@ undisguise; // Retorna ao sprite do personagem normal.
 
 ---------------------------------------
 
-*transform <ID do monstro>,<duração>{,<tipo sc>,<val1>,<val2>,<val3>,<val4>};
-*transform "<nome do monstro>",<duração>{,<tipo sc>,<val1>,<val2>,<val3>,<val4>};
-*active_transform <ID do monstro>,<duração>{,<tipo sc>,<val1>,<val2>,<val3>,<val4>};
-*active_transform "<nome do monstro>",<duração>{,<tipo sc>,<val1>,<val2>,<val3>,<val4>};
+*transform <怪物 ID>,<持續時間>{,<SC 類型>,<val1>,<val2>,<val3>,<val4>};
+*transform "<怪物名稱>",<持續時間>{,<SC 類型>,<val1>,<val2>,<val3>,<val4>};
+*active_transform <怪物 ID>,<持續時間>{,<SC 類型>,<val1>,<val2>,<val3>,<val4>};
+*active_transform "<怪物名稱>",<持續時間>{,<SC 類型>,<val1>,<val2>,<val3>,<val4>};
 
 Este comando transformará um jogador em um monstro por um determinado período e pode conceder
 um efeito de atributo SC enquanto transformado. Note que os jogadores não podem ser transformados
@@ -6179,7 +6174,7 @@ Só pode ser removido quando você morrer ou a duração terminar.
 \\
 ---------------------------------------
 
-*casamento("<nome do cônjuge>");
+*marriage("<配偶名稱>");
 
 此函式會將呼叫者角色與指定名稱的另一名角色結婚，並互相設定為配偶。
 目前版本不需要再呼叫第二次函式，即可確保雙方的婚姻關係都正確建立。
@@ -6190,14 +6185,14 @@ Só pode ser removido quando você morrer ou a duração terminar.
 
 ---------------------------------------
 
-*casamento;
+*wedding_effect;
 
 此指令會以呼叫者角色為中心播放婚禮特效，包括音樂及彩紙。
 使用範例可參閱婚禮腳本。
 
 ---------------------------------------
 
-*divórcio({<char_id>})
+*divorce({<char_id>})
 
 此函式會解除呼叫者角色目前的婚姻關係，雙方將不再互為配偶。
 目前版本也會避免多重配偶造成的問題。
@@ -6207,8 +6202,8 @@ Só pode ser removido quando você morrer ou a duração terminar.
 
 ---------------------------------------
 
-*adopt("<nome_dos_pais>","<nome_do_bebê>");
-*adotar(<id_pai>,<id_bebê>);
+*adopt("<父母角色名稱>","<寶寶角色名稱>");
+*adopt(<父母角色 ID>,<寶寶角色 ID>);
 
 此函式會向指定的寶寶角色所連線的客戶端送出收養申請。
 父母參數可以是其中任一方。收養時，父母雙方及寶寶都必須在線上。
@@ -6237,16 +6232,16 @@ ADOPT_MARRIED - 不能收養已婚角色（客戶端訊息）。
 主要差異在於 @follow 可以使用角色名稱，而此指令必須提供目標的帳號 ID。
 
 範例：
-	// Isso fará com que Aaron siga Bullah, quando ambos os personagens estiverem online.
+	// 若兩名角色都在線上，讓 Aaron 開始跟隨 Bullah。
 	pcfollow getCharID(3,"Aaron"),getCharID(3,"Bullah");
 
-	// Faz Aaron parar de seguir quem ele está seguindo.
+	// 讓 Aaron 停止跟隨目前目標。
 	pcstopfollow getCharID(3,"Aaron");
 
 ---------------------------------------
 
-*pcblockmove <id>,<opção>;
-*unitblockmove <id>,<opção>;
+*pcblockmove <GID>,<選項>;
+*unitblockmove <GID>,<選項>;
 
 當選項為 1 時，禁止指定 GID 移動；選項為 0 時，則允許該 GID 再次移動。
 若指定的 GID 為 0，則此指令會對目前附加的單位執行。
@@ -6260,18 +6255,18 @@ ADOPT_MARRIED - 不能收養已婚角色（客戶端訊息）。
 
 ---------------------------------------
 
-*pcblockskill <id>,<opção>;
-*unitblockskill <id>,<opção>;
+*pcblockskill <GID>,<選項>;
+*unitblockskill <GID>,<選項>;
 
 當選項為 1 時，禁止指定 GID 使用技能；選項為 0 時，則允許該 GID 再次使用技能。
 若指定的 GID 為 0，則此指令會對目前附加的單位執行。
 
 範例：
 	// Impede que o personagem atual conjure habilidades.
-	pcblockskill obtercharid(3),1;
+	pcblockskill getcharid(3),1;
 
-	// Habilita o personagem atual a lançar habilidades novamente.
-	pcblockskill obtercharid(3),0;
+	// 允許目前角色再次使用技能。
+	pcblockskill getcharid(3),0;
 
 ---------------------------------------
 
@@ -6293,9 +6288,9 @@ ADOPT_MARRIED - 不能收養已婚角色（客戶端訊息）。
 	PCBLOCK_USEITEM - 禁止玩家使用可使用物品。
 	PCBLOCK_CHAT - 禁止玩家傳送全域／公會／隊伍訊息及密語。
 	PCBLOCK_IMMUNE Evita que o jogador seja atingido por monstros.
-	PCBLOCK_SITSTAND Impede que o jogador fique sentado/de pé.
+	PCBLOCK_SITSTAND - 禁止玩家坐下或站立。
 	PCBLOCK_COMMANDS Impede que o jogador use atcommands/charcommands.
-	PCBLOCK_NPCCLICK Impede que o jogador clique/toque em qualquer NPC/loja/televisão.
+	PCBLOCK_NPCCLICK - 禁止玩家點擊或觸碰 NPC、商店及傳送裝置。
 	PCBLOCK_EMOTION - 禁止玩家使用表情。
 	PCBLOCK_EQUIP - 禁止玩家更換裝備。
 	PCBLOCK_NPC - 模擬與 NPC 互動，適用於不會開啟訊息視窗的 NPC。此值等於 PCBLOCK_MOVE|PCBLOCK_SKILL|PCBLOCK_USEITEM|PCBLOCK_COMMANDS|PCBLOCK_NPCCLICK|PCBLOCK_EQUIP 的總和。
@@ -6303,27 +6298,27 @@ ADOPT_MARRIED - 不能收養已婚角色（客戶端訊息）。
 
 範例：
 
-// Torna o jogador anexado invulnerável a monstros (o mesmo que @monsterignore)
-	setpcblock PCBLOCK_IMMUNE, verdadeiro;
+// 讓目前附加的玩家免受怪物攻擊（效果等同 @monsterignore）。
+	setpcblock PCBLOCK_IMMUNE, true;
 
-// Impede que o jogador anexado ataque e use habilidades
-	setpcblock PCBLOCK_ATTACK|PCBLOCK_SKILL, verdadeiro;
+// 禁止目前附加的玩家攻擊及使用技能。
+	setpcblock PCBLOCK_ATTACK|PCBLOCK_SKILL, true;
 
-// Reativa o ataque, as habilidades e o uso de itens
-	setpcblock PCBLOCK_ATTACK|PCBLOCK_SKILL|PCBLOCK_USEITEM, falso;
+// 重新允許攻擊、使用技能及使用物品。
+	setpcblock PCBLOCK_ATTACK|PCBLOCK_SKILL|PCBLOCK_USEITEM, false;
 
-// verificações relacionadas ao getpcblock
-	if (getpcblock() e PCBLOCK_IMMUNE)
-		mes "Você é invulnerável!";
+// getpcblock 相關檢查。
+	if (getpcblock() & PCBLOCK_IMMUNE)
+		mes "你目前處於無敵狀態！";
 
 	if (getpcblock() & (PCBLOCK_MOVE|PCBLOCK_SITSTAND))
-		mes "Você não pode andar ou sentar.";
+		mes "你目前無法移動或坐下。";
 
 	if ((getpcblock() & (PCBLOCK_ATTACK|PCBLOCK_SKILL)) == 0)
-		mes "Você pode atacar e usar habilidades.";
+		mes "你可以攻擊及使用技能。";
 
 	if (getpcblock() & PCBLOCK_CHAT)
-		mes "Você não pode conversar.";
+		mes "你目前無法聊天。";
 
 ---------------------------------------
 
@@ -6349,7 +6344,7 @@ ADOPT_MARRIED - 不能收養已婚角色（客戶端訊息）。
 
 ---------------------------------------
 
-*permission_check(<permissão>{,<char_id>});
+*permission_check(<權限>{,<char_id>});
 
 若目前附加的角色具有指定權限，此指令會回傳 true；否則回傳 false。
 若有提供 <char_id>，則會檢查該角色是否具有指定權限。
@@ -6358,18 +6353,18 @@ ADOPT_MARRIED - 不能收養已婚角色（客戶端訊息）。
 
 
 範例：
-	if (permissão_verificação(PC_PERM_TRADE)) {
-		mes "Você tem permissão para negociar!";
+	if (permission_check(PC_PERM_TRADE)) {
+		mes "你擁有交易權限！";
 	}
 	else {
-		mes "Você não tem permissão para negociar!";
+		mes "你沒有交易權限！";
 	}
 	end;
 
 ---------------------------------------
 
-*permission_add(<permissão>{,<char_id>});
-*permission_remove(<permissão>{,<char_id>});
+*permission_add(<權限>{,<char_id>});
+*permission_remove(<權限>{,<char_id>});
 
 這些指令會暫時替目前附加的角色或指定的 <char_id> 新增或移除指定權限，直到玩家登出為止。
 
