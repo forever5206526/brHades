@@ -1,0 +1,41 @@
+name: 歷史提交訊息繁體中文重建
+
+on:
+  push:
+    branches:
+      - work/commit-message-zh-rewrite-20261130
+    paths:
+      - 'scripts/history-rewrite/READY'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: hadepanda-history-rewrite
+  cancel-in-progress: false
+
+jobs:
+  rewrite:
+    runs-on: ubuntu-latest
+    steps:
+      - name: 取得完整儲存庫
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          persist-credentials: true
+
+      - name: 設定 Git
+        run: |
+          git config user.name "HadePanda History Rewrite"
+          git config user.email "hadepanda-history-rewrite@users.noreply.github.com"
+
+      - name: 重建完整歷史
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          set -euo pipefail
+          git fetch origin main
+          git branch -f history-source origin/main
+          python3 scripts/history-rewrite/validate_and_rewrite.py
+          git push origin refs/heads/history-source:refs/heads/rewrite/historical-commits-zh --force
