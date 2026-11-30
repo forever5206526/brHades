@@ -94,8 +94,8 @@ for old_sha, new_sha in zip(commits, new_commits):
     if expected_parents != actual_parents:
         raise SystemExit(f"父提交順序或合併拓樸不一致：{old_sha} -> {new_sha}")
 
-    actual_message = git("show", "-s", "--format=%B", new_sha).rstrip("\\n")
-    expected_message = mapping[old_sha].rstrip("\\n")
+    actual_message = git("show", "-s", "--format=%B", new_sha).rstrip("\n")
+    expected_message = mapping[old_sha].rstrip("\n")
     if actual_message != expected_message:
         raise SystemExit(f"重建後提交訊息與對照表不一致：{old_sha} -> {new_sha}")
 
