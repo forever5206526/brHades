@@ -4788,19 +4788,16 @@ Exemplo:
 *rentitem <id do item>,<hora>{,<id_da_conta>};
 *rentitem "<nome do item>",<hora>{,<id_da_conta>};
 
-Cria um item de aluguel no inventário do personagem anexado. O item irá expirar
-em <tempo> segundos e será excluído automaticamente. Ao receber um item alugado,
-o personagem receberá uma mensagem na janela de bate-papo. O personagem irá
-também recebem mensagens de aviso na janela de bate-papo antes que o item desapareça.
+在目前附加角色的物品欄中建立租賃物品。物品會在 <時間> 秒後到期並自動刪除。
+角色收到租賃物品時，聊天視窗會顯示通知；物品即將消失前，也會顯示提醒訊息。
 
-Quando os aluguéis expirarem, ele chamará o UnEquipScript do item. Isso pode ser usado
-para casos especiais, como remover uma mudança de status ou reset uma variável ou estado
-do jogador.
+租賃期限到期時，系統會執行該物品的 UnEquipScript。
+此功能可用於特殊情況，例如移除狀態變更，或重設玩家的變數及狀態。
 
-Este comando não pode ser usado para alugar itens empilháveis. Os itens de aluguel não podem ser
-descartado, negociado ou colocado no armazenamento da guilda. (ou seja, máscara de troca 67)
-Observação: 'delitem' em um script de NPC ainda pode remover itens alugados.
-Nota: 'countitem' não contará nenhum item com um timer de aluguel. Use 'rentalcountitem' em vez disso.
+此指令不能用於租賃可堆疊物品。租賃物品不能丟棄、交易或存入公會倉庫
+（也就是交易遮罩 67）。
+注意：NPC 腳本中的 'delitem' 仍可刪除租賃物品。
+注意：'countitem' 不會計算具有租賃計時器的物品，請改用 'rentalcountitem'。
 
 ---------------------------------------
 
@@ -4811,25 +4808,25 @@ Nota: 'countitem' não contará nenhum item com um timer de aluguel. Use 'rental
 *rentitem4 <id do item>,<hora>,<identificar>,<refinar>,<atributo>,<cartão1>,<cartão2>,<cartão3>,<cartão4>,<nota>,<RandomIDArray>,<RandomValueArray>,<RandomParamArray>{,<id_da_conta>};
 *rentitem4 "<nome do item>",<hora>,<identificar>,<refinar>,<atributo>,<cartão1>,<cartão2>,<cartão3>,<cartão4>,<nota>,<RandomIDArray>,<RandomValueArray>,<RandomParamArray>{,<id_da_conta>};
 
-Cria um item de aluguel no inventário do personagem anexado. O item irá expirar
-em <tempo> segundos e será automaticamente excluído. Veja 'rentitem' para mais detalhes.
+在目前附加角色的物品欄中建立租賃物品。物品會在 <時間> 秒後到期並自動刪除。
+詳細說明請參閱 'rentitem'。
 
-Veja 'getitem2' para uma explicação dos parâmetros expandidos.
+擴充參數的說明請參閱 'getitem2'。
 
-'rentitem3' é uma versão avançada de 'rentitem2' que também usa a Opção Aleatória de Item como valores adicionais.
-<RandomIDArray> : Variável de matriz de ID para opção aleatória de item, veja db/[pre-]re/item_randomopt_db.yml
-<RandomValueArray> : Variável de matriz do valor da opção aleatória do item.
-<RandomParamArray> : Variável de matriz do parâmetro da opção aleatória do item.
+'rentitem3' 是 'rentitem2' 的進階版本，另外使用物品隨機選項作為額外參數。
+<RandomIDArray>：物品隨機選項的 ID 陣列變數，請參閱 db/[pre-]re/item_randomopt_db.yml。
+<RandomValueArray>：物品隨機選項的數值陣列變數。
+<RandomParamArray>：物品隨機選項的參數陣列變數。
 
-'rentitem4' é uma versão avançada de 'rentitem3' que também usa a nota como valores adicionais.
-As notas válidas são:
-	ENCHANTGRADE_NONE - Sem nota
-	ENCHANTGRADE_D - Grau D
-	ENCHANTGRADE_C - Grau C
-	ENCHANTGRADE_B - Grau B
-	ENCHANTGRADE_A - Grau A
+'rentitem4' 是 'rentitem3' 的進階版本，另外使用附魔階級作為額外參數。
+有效的階級如下：
+	ENCHANTGRADE_NONE - 無階級
+	ENCHANTGRADE_D - D 級
+	ENCHANTGRADE_C - C 級
+	ENCHANTGRADE_B - B 級
+	ENCHANTGRADE_A - A 級
 
-Exemplo para obter Arma Carmesim com propriedade Fantasma:
+取得幽靈屬性緋紅武器的範例：
 	// +9 Adaga Carmesim [2]
 	setarray .@OptID[0],RDMOPT_WEAPON_ATTR_TELEKINESIS;
 	setarray .@OptVal[0],0;
@@ -4841,16 +4838,15 @@ Exemplo para obter Arma Carmesim com propriedade Fantasma:
 *makeitem <id do item>,<quantidade>,"<nome do mapa>",<X>,<Y>{,<canShowEffect>};
 *makeitem "<nome do item>",<quantidade>,"<nome do mapa>",<X>,<Y>{,<canShowEffect>};
 
-Este comando criará um item na célula especificada de um mapa.
+此指令會在地圖指定的格子上建立物品。
 
-Como acontece com qualquer item descartado, os itens criados com este comando desaparecerão após
-um período de tempo. Usar um valor maior que 1 criará uma única pilha de
-quantidade dada, não múltiplas pilhas de 1.
+與一般掉落物品相同，使用此指令建立的物品會在一段時間後消失。
+數量大於 1 時，會建立一個包含指定數量的堆疊，而不是多個各含 1 個物品的堆疊。
 
-Assim como 'getitem', ele também aceita um campo 'nome em inglês' do banco de dados e cria
-Maçãs se o nome não for encontrado.
-Se o nome do mapa for fornecido como "this", o mapa em que o personagem invocador está será usado.
-Se o sinalizador <canShowEffect> estiver definido como verdadeiro, ele mostrará um efeito de pilar no chão quando for solto, dependendo do sinalizador DropEffect do banco de dados do item.
+與 'getitem' 相同，此指令也接受資料庫中的英文名稱欄位；若找不到指定名稱，則會建立蘋果。
+若地圖名稱指定為 "this"，則會使用呼叫角色目前所在的地圖。
+若 <canShowEffect> 旗標設為 true，且物品資料庫的 DropEffect 旗標允許，
+物品掉落時便會在地面顯示柱狀特效。
 
 ---------------------------------------
 
@@ -4861,28 +4857,27 @@ Se o sinalizador <canShowEffect> estiver definido como verdadeiro, ele mostrará
 *makeitem4 <id do item>,<quantidade>,"<nome do mapa>",<X>,<Y>,<identificar>,<refinar>,<atributo>,<cartão1>,<cartão2>,<cartão3>,<cartão4>,<nota>,<RandomIDArray>,<RandomValueArray>,<RandomParamArray>{,<canShowEffect>};
 *makeitem4 "<nome do item>",<quantidade>,"<nome do mapa>",<X>,<Y>,<identificar>,<refinar>,<atributo>,<cartão1>,<cartão2>,<cartão3>,<cartão4>,<nota>,<RandomIDArray>,<RandomValueArray>,<RandomParamArray>{,<canShowEffect>};
 
-Este comando criará um item na célula especificada de um mapa. Veja 'makeitem' para
-mais detalhes.
+此指令會在地圖指定的格子上建立物品，詳細說明請參閱 'makeitem'。
 
-Veja 'getitem2' para uma explicação dos parâmetros expandidos.
+擴充參數的說明請參閱 'getitem2'。
 
-'makeitem3' é uma versão avançada de 'makeitem2' que também usa a Opção Aleatória de Item como valores adicionais.
-<RandomIDArray> : Variável de matriz de ID para opção aleatória de item, veja db/[pre-]re/item_randomopt_db.yml
-<RandomValueArray> : Variável de matriz do valor da opção aleatória do item.
-<RandomParamArray> : Variável de matriz do parâmetro da opção aleatória do item.
+'makeitem3' 是 'makeitem2' 的進階版本，另外使用物品隨機選項作為額外參數。
+<RandomIDArray>：物品隨機選項的 ID 陣列變數，請參閱 db/[pre-]re/item_randomopt_db.yml。
+<RandomValueArray>：物品隨機選項的數值陣列變數。
+<RandomParamArray>：物品隨機選項的參數陣列變數。
 
-'makeitem4' é uma versão avançada de 'makeitem3' que também usa a nota como valores adicionais.
-As notas válidas são:
-	ENCHANTGRADE_NONE - Sem nota
-	ENCHANTGRADE_D - Grau D
-	ENCHANTGRADE_C - Grau C
-	ENCHANTGRADE_B - Grau B
-	ENCHANTGRADE_A - Grau A
+'makeitem4' 是 'makeitem3' 的進階版本，另外使用附魔階級作為額外參數。
+有效的階級如下：
+	ENCHANTGRADE_NONE - 無階級
+	ENCHANTGRADE_D - D 級
+	ENCHANTGRADE_C - C 級
+	ENCHANTGRADE_B - B 級
+	ENCHANTGRADE_A - A 級
 
-Exemplo para obter Arma Carmesim com propriedade Fantasma:
-	// 0,5% de chance de obter +0 Escudo de Valquíria [1]
-	// com Resistência Neutra +10% e 5% de redução de dano de Demi-Humano ou Jogador
-	// quando Valkyrie Randgris matou
+取得幽靈屬性緋紅武器的範例：
+	// 0.5% 機率取得 +0 女武神之盾 [1]
+	// 附帶無屬性抗性 +10%，以及對半人形或玩家的傷害減免 +5%
+	// 觸發條件：擊敗女武神蘭特克力斯
 	OnNPCKillEvent:
 		if (killedrid == 1751 && rand(0,10000) > 9950) { // Valquíria Randgris
 			obtermapxy(.@map$,.@x,.@y,BL_PC);
