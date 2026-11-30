@@ -1,182 +1,179 @@
 ====================
-//= Documentação rAthena ================================
-//= Lista de Bônus de Itens do rAthena
-//===== By: ==================================================
-//= Equipe de Desenvolvimento do rAthena
-//===== Última Atualização: ========================================
+//= rAthena 文件說明 =========================================
+//= rAthena 物品效果加成清單
+//===== 作者：=================================================
+//= rAthena 開發團隊
+//===== 最後更新：=============================================
 //= 20151029
-//===== Descrição: =========================================
-//= Lista de instruções de script usadas nos bônus de itens.
+//===== 說明：=================================================
+//= 列出物品效果加成所使用的腳本指令。
 //============================================================
 
-Constantes
+常數
 ---------
-Esta lista contém todas as constantes disponíveis referenciadas nos comandos 'bonus'.
+本清單列出「bonus」指令可使用的所有常數。
 
-* Efeito de status (eff)
+* 狀態效果（eff）
 	Eff_Bleeding, Eff_Blind, Eff_Burning, Eff_Confusion, Eff_Crystalize, Eff_Curse, Eff_DPoison,
 	Eff_Fear, Eff_Freeze, Eff_Poison, Eff_Silence, Eff_Sleep, Eff_Stone, Eff_Stun, Eff_Freezing,
 	Eff_Heat, Eff_Deepsleep
 
-* Elemento (e)
+* 屬性（e）
 	Ele_Dark, Ele_Earth, Ele_Fire, Ele_Ghost, Ele_Holy, Ele_Neutral, Ele_Poison,
 	Ele_Undead, Ele_Water, Ele_Wind, Ele_All
 
-* Raça (r)
+* 種族（r）
 	RC_Angel, RC_Brute, RC_DemiHuman, RC_Demon, RC_Dragon, RC_Fish, RC_Formless,
-	RC_Insect, RC_Plant, RC_Player_Human (RC_Player depreciado), RC_Player_Doram, RC_Undead, RC_All
+	RC_Insect, RC_Plant, RC_Player_Human（已棄用 RC_Player）, RC_Player_Doram, RC_Undead, RC_All
 
-* Raça do Monstro (mr)
+* 怪物種族（mr）
 	RC2_Goblin, RC2_Kobold, RC2_Orc, RC2_Golem, RC2_Guardian, RC2_Ninja, RC2_GVG, RC2_Battlefield,
 	RC2_Treasure, RC2_BioLab, RC2_Manuk, RC2_Splendide, RC2_Scaraba, RC2_OGH_ATK_DEF, RC2_OGH_Hidden,
 	RC2_Bio5_Swordman_Thief, RC2_Bio5_Acolyte_Merchant, RC2_Bio5_Mage_Archer, RC2_Bio5_MVP,
 	RC2_Clocktower, RC2_Thanatos, RC2_Faceworm, RC2_Hearthunter, RC2_Rockridge, RC2_Werner_Lab,
 	RC2_Temple_Demon, RC2_Illusion_Vampire, RC2_Malangdo
 
-* Classe (c)
+* 類別（c）
 	Class_Normal, Class_Boss, Class_Guardian, Class_All
 
-* Tamanho (s)
+* 體型（s）
 	Size_Small, Size_Medium, Size_Large, Size_All
 
-* Critérios de gatilho (bf)
-	BF_SHORT	= Gatilho em ataques corpo a corpo
-	BF_LONG		= Gatilho em ataques à distância
-	(Padrão: BF_SHORT+BF_LONG)
-   
-	BF_WEAPON	= Gatilho em habilidades de arma 
-	BF_MAGIC	= Gatilho em habilidades mágicas 
-	BF_MISC		= Gatilho em habilidades diversas
-	(Padrão: BF_WEAPON)
-   
-	BF_NORMAL	= Gatilho em ataques normais
-	BF_SKILL	= Gatilho em habilidades
-	(Padrão: BF_SKILL se o tipo for BF_MISC ou BF_MAGIC, BF_NORMAL se o tipo for BF_WEAPON)
+* 觸發條件（bf）
+	BF_SHORT	= 近距離攻擊時觸發
+	BF_LONG		= 遠距離攻擊時觸發
+	（預設：BF_SHORT+BF_LONG）
 
-* Critérios de gatilho (atf)
-	Alvo do efeito: (Padrão: Alvo atacado)
-	ATF_SELF	= At
+	BF_WEAPON	= 武器技能時觸發
+	BF_MAGIC	= 魔法技能時觸發
+	BF_MISC		= 其他類型技能時觸發
+	（預設：BF_WEAPON）
 
-ivar efeito em si mesmo
-	ATF_TARGET	= Ativar efeito no alvo
-	
-	Critérios de alcance do ataque: (Padrão: Todos os ataques)
-	ATF_SHORT	= Gatilho em ataques corpo a corpo
-	ATF_LONG	= Gatilho em ataques à distância
-	
-	Critérios de tipo de habilidade/ataque: (Padrão: Físico/arma)
-	ATF_SKILL	= Gatilho em habilidades mágicas/diversas
-	ATF_WEAPON	= Gatilho em habilidades de arma / ataques físicos
-	ATF_MAGIC	= Gatilho em habilidades mágicas
-	ATF_MISC	= Gatilho em habilidades diversas
+	BF_NORMAL	= 普通攻擊時觸發
+	BF_SKILL	= 技能攻擊時觸發
+	（預設：若類型為 BF_MISC 或 BF_MAGIC，使用 BF_SKILL；若類型為 BF_WEAPON，則使用 BF_NORMAL）
 
-* Outros valores:
-	Habilidade (sk): consulte 'db/(pre-)re/skill_db.yml' (OBSERVAÇÃO: IDs e nomes de habilidades, entre aspas, são suportados.)
-	ID do Monstro (mid): consulte 'db/(pre-)re/mob_db.yml'
-	ID do Item (iid): consulte 'db/item_db.yml'
-	Grupo de Itens (ig): consulte 'db/(pre-)re/item_group_db.yml' e as constantes em 'src/map/script_constants.hpp', prefixadas com IG_*
-	Tipo de Arma (w): consulte 'doc/item_db.txt' -> SubType
+* 觸發條件（atf）
+	效果目標：（預設：被攻擊的目標）
+	ATF_SELF	= 對自己觸發效果
+	ATF_TARGET	= 對目標觸發效果
 
+	攻擊距離條件：（預設：所有攻擊）
+	ATF_SHORT	= 近距離攻擊時觸發
+	ATF_LONG	= 遠距離攻擊時觸發
 
-Bônus
+	技能／攻擊類型條件：（預設：物理／武器攻擊）
+	ATF_SKILL	= 魔法／其他類型技能時觸發
+	ATF_WEAPON	= 武器技能／物理攻擊時觸發
+	ATF_MAGIC	= 魔法技能時觸發
+	ATF_MISC	= 其他類型技能時觸發
+
+* 其他數值：
+	技能（sk）：請參閱「db/(pre-)re/skill_db.yml」（注意：支援以引號括住的技能 ID 與技能名稱）。
+	怪物 ID（mid）：請參閱「db/(pre-)re/mob_db.yml」。
+	道具 ID（iid）：請參閱「db/item_db.yml」。
+	道具群組（ig）：請參閱「db/(pre-)re/item_group_db.yml」及「src/map/script_constants.hpp」中以 IG_* 為前綴的常數。
+	武器類型（w）：請參閱「doc/item_db.txt」中的 SubType。
+
+效果加成
 -------
-O formato dos bônus listados neste arquivo é o seguinte:
-	1. Bônus Básicos
-	2. Bônus Estendidos
-	3. Bônus Específicos para Grupos
-	4. Bônus Relacionados a Status
-	5. Bônus de AutoMagia
-	6. Bônus Diversos
+本文件列出的效果加成格式如下：
+	1. 基本加成
+	2. 擴充加成
+	3. 特定群組加成
+	4. 狀態相關加成
+	5. 自動念咒加成
+	6. 其他加成
 
 ====================
-| 1. Bônus Básicos |
+| 1. 基本加成 |
 ====================
 
-Atributos base
+基本能力值
 ----------
-bonus bStr,n;      			STR + n
-bonus bAgi,n;      			AGI + n
-bonus bVit,n;      			VIT + n
-bonus bInt,n;      			INT + n
-bonus bDex,n;      			DEX + n
-bonus bLuk,n;      			LUK + n
+bonus bStr,n;       			STR + n
+bonus bAgi,n;       			AGI + n
+bonus bVit,n;       			VIT + n
+bonus bInt,n;       			INT + n
+bonus bDex,n;       			DEX + n
+bonus bLuk,n;       			LUK + n
 bonus bAllStats,n; 			STR + n, AGI + n, VIT + n, INT + n, DEX + n, LUK + n
 bonus bAgiVit,n;   			AGI + n, VIT + n
 bonus bAgiDexStr,n;			STR + n, AGI + n, DEX + n
 
-Atributos de Característica
+特性能力值
 -----------
-bonus bPow,n;      			POW + n
-bonus bSta,n;      			STA + n
-bonus bWis,n;      			WIS + n
-bonus bSpl,n;      			SPL + n
-bonus bCon,n;      			CON + n
-bonus bCrt,n;      			CRT + n
-bonus bAllTraitStats,n; 		POW + n, STA + n, WIS + n, SPL + n, CON + n, CRT + n
+bonus bPow,n;       			POW + n
+bonus bSta,n;       			STA + n
+bonus bWis,n;       			WIS + n
+bonus bSpl,n;       			SPL + n
+bonus bCon,n;       			CON + n
+bonus bCrt,n;       			CRT + n
+bonus bAllTraitStats,n;		POW + n, STA + n, WIS + n, SPL + n, CON + n, CRT + n
 
-HP/SP/AP
+HP／SP／AP
 -----
 bonus bMaxHP,n;    			MaxHP + n
-bonus bMaxHPrate,n;			MaxHP + n% 
+bonus bMaxHPrate,n;			MaxHP + n%
 bonus bMaxSP,n;    			MaxSP + n
 bonus bMaxSPrate,n;			MaxSP + n%
 bonus bMaxAP,n;    			MaxAP + n
 bonus bMaxAPrate,n;			MaxAP + n%
 
-Atk/Def
+攻擊／防禦
 -------
-bonus bBaseAtk,n;  			Poder de ataque básico + n
-bonus bAtk,n;      			ATK + n (não oficial)
+bonus bBaseAtk,n;  			基本物理攻擊力 + n
+bonus bAtk,n;      			ATK + n（非官方）
 bonus bAtk2,n;     			ATK2 + n
-bonus bAtkRate,n;  			ATK + n% que não interfere com o modificador de dano e SC_EDP (apenas modo de renovação)
-bonus bWeaponAtkRate,n; 	Weapon ATK + n%
-bonus bMatk,n;     			Poder de ataque mágico + n
-bonus bMatkRate,n; 			Poder de ataque mágico + n%
-bonus bWeaponMatkRate,n;	Weapon Magical ATK + n% (apenas modo de renovação)
-bonus bDef,n;      			Equipment DEF + n
-bonus bDefRate,n;  			Equipment DEF + n%
-bonus bDef2,n;     			VIT based DEF + n
-bonus bDef2Rate,n; 			VIT based DEF + n%
-bonus bMdef,n;     			Equipment MDEF + n
-bonus bMdefRate,n; 			Equipment MDEF + n%
-bonus bMdef2,n;    			INT based MDEF + n
-bonus bMdef2Rate,n;			INT based MDEF + n%
+bonus bAtkRate,n;  			ATK + n%（不影響傷害修正與 SC_EDP；僅適用於 Renewal 模式）
+bonus bWeaponAtkRate,n;		武器 ATK + n%
+bonus bMatk,n;     			基本魔法攻擊力 + n
+bonus bMatkRate,n;			魔法攻擊力 + n%
+bonus bWeaponMatkRate,n;	武器魔法攻擊力 + n%（僅適用於 Renewal 模式）
+bonus bDef,n;      			裝備 DEF + n
+bonus bDefRate,n;  			裝備 DEF + n%
+bonus bDef2,n;     			依 VIT 計算的 DEF + n
+bonus bDef2Rate,n;			依 VIT 計算的 DEF + n%
+bonus bMdef,n;     			裝備 MDEF + n
+bonus bMdefRate,n;			裝備 MDEF + n%
+bonus bMdef2,n;    			依 INT 計算的 MDEF + n
+bonus bMdef2Rate,n;			依 INT 計算的 MDEF + n%
 
-Estatísticas adicionais
+其他能力值
 ----------------
-bonus bHit,n;         			Hit + n
-bonus bHitRate,n;     			Hit + n%
-bonus bCritical,n;    			Critical + n
-bonus bCriticalLong,n;			Critical + n para ataques normais de longa distância (não será exibido na janela de status)
-bonus2 bCriticalAddRace,r,n;	Critical + n contra inimigos da raça r
-bonus bCriticalRate,n;			Critical + n%
-bonus bFlee,n;        			Flee + n
-bonus bFleeRate,n;    			Flee + n%
-bonus bFlee2,n;       			Perfect Dodge + n
-bonus bFlee2Rate,n;   			Perfect Dodge + n%
-bonus bPerfectHitRate,n;		Probabilidade de acerto no alvo n% (apenas o maior entre todos é aplicado)
-bonus bPerfectHitAddRate,n;	Probabilidade de acerto no alvo + n%
-bonus bSpeedRate,n;   			Velocidade de movimento + n% (apenas o maior entre todos é aplicado, não se acumula com SC_SPEEDUP0, SC_SPEEDUP1)
-bonus bSpeedAddRate,n;			Velocidade de movimento + n%
-bonus bAspd,n;        			Velocidade de ataque + n
-bonus bAspdRate,n;    			Velocidade de ataque + n%
-bonus bAtkRange,n;    			Alcance de ataque + n
-bonus bAddMaxWeight,n;			MaxWeight + n (em unidades de 0.1)
-bonus bPAtk,n;         			PAtk + n
-bonus bPAtkRate,n;     			PAtk + n%
-bonus bSMatk,n;         		SMatk + n
-bonus bSMatkRate,n;     		SMatk + n%
-bonus bRes,n;         			Res + n
-bonus bResRate,n;     			Res + n%
-bonus bMRes,n;         			MRes + n
-bonus bMResRate,n;     			MRes + n%
-bonus bHPlus,n;         		HPlus + n
-bonus bHPlusRate,n;     		HPlus + n%
-bonus bCRate,n;         		CRate + n
-bonus bCRateRate,n;     		CRate + n%
+bonus bHit,n;          		命中率 + n
+bonus bHitRate,n;      		命中率 + n%
+bonus bCritical,n;     		暴擊率 + n
+bonus bCriticalLong,n;		遠距離普通攻擊的暴擊率 + n（不會顯示於狀態視窗）
+bonus2 bCriticalAddRace,r,n;	對種族 r 的敵人增加 n 點暴擊率
+bonus bCriticalRate,n;		暴擊率 + n%
+bonus bFlee,n;         		迴避率 + n
+bonus bFleeRate,n;     		迴避率 + n%
+bonus bFlee2,n;        		完全迴避 + n
+bonus bFlee2Rate,n;   		完全迴避 + n%
+bonus bPerfectHitRate,n;	對目標的必中機率 + n%（所有加成中僅套用最大值）
+bonus bPerfectHitAddRate,n;	對目標的必中機率額外增加 n%
+bonus bSpeedRate,n;   		移動速度 + n%（所有加成中僅套用最大值；不與 SC_SPEEDUP0、SC_SPEEDUP1 疊加）
+bonus bSpeedAddRate,n;		移動速度額外增加 n%
+bonus bAspd,n;         		攻擊速度 + n
+bonus bAspdRate,n;     		攻擊速度 + n%
+bonus bAtkRange,n;     		攻擊距離 + n
+bonus bAddMaxWeight,n;		最大負重 + n（單位為 0.1）
+bonus bPAtk,n;         		PAtk + n
+bonus bPAtkRate,n;     		PAtk + n%
+bonus bSMatk,n;        		SMatk + n
+bonus bSMatkRate,n;    		SMatk + n%
+bonus bRes,n;          		Res + n
+bonus bResRate,n;      		Res + n%
+bonus bMRes,n;         		MRes + n
+bonus bMResRate,n;     		MRes + n%
+bonus bHPlus,n;        		HPlus + n
+bonus bHPlusRate,n;    		HPlus + n%
+bonus bCRate,n;        		CRate + n
+bonus bCRateRate,n;    		CRate + n%
 
 =======================
-| 2. Bônus Estendidos |
+| 2. 擴充加成 |
 =======================
 
 HP/SP
