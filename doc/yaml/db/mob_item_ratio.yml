@@ -1,4 +1,4 @@
-# Specific Item Drop Ratio Database
+# 指定道具掉落倍率資料庫
 # This file is a part of rAthena.
 #   Copyright(C) 2021 rAthena Development Team
 #   https://rathena.org - https://github.com/rathena
@@ -17,13 +17,13 @@
 # along with this program. If not, see <http://www.gnu.org/licenses/>.
 #
 ###########################################################################
-# Mob Item Ratio Database
+# 怪物道具掉落倍率資料庫
 ###########################################################################
 #
-# Mob Item Ratio Settings
+# 怪物道具掉落倍率設定
 #
 ###########################################################################
-# - Item          AegisName of item to adjust.
-#   Ratio         Drop rate.
-#   List:         List of monster(s) affected (format <Aegis monster name>: true/false). (Defaulted to all monsters)
+# - Item          要調整的道具 AegisName。
+#   Ratio         掉落倍率。
+#   List:         受影響的怪物清單（格式為 <怪物 AegisName>: true／false）。（預設套用至所有怪物）
 ###########################################################################
