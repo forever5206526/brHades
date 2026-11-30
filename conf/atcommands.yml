@@ -151,19 +151,19 @@ Body:
       顯示在線玩家清單，以及其所在位置。
   - Command: whomap
     Help: |
-      @whomap/@whomap2/@whomap3 [地圖名稱] - like @who/@who2/@who3 but only for specified map.
+      @whomap/@whomap2/@whomap3 [地圖名稱]－功能與 @who/@who2/@who3 相同，但只顯示指定地圖的玩家。
   - Command: whogm
     Help: |
-      參數： [比對文字] - Like @who+@who2+who3, but only for GM.
+      參數： [比對文字]－功能相當於 @who、@who2 與 @who3 的組合，但只列出 GM。
   - Command: guildspy
     Help: |
-      參數： <公會名稱或 ID> - You will receive all messages of the guild channel (Chat logging must be enabled)
+      參數： <公會名稱或 ID>－你將會收到公會頻道的所有訊息（必須啟用聊天記錄功能）。
   - Command: partyspy
     Help: |
-      @partyspy <隊伍名稱或 ID> - You will receive all messages of the party channel (Chat logging must be enabled)
+      @partyspy <隊伍名稱或 ID>－你將會收到隊伍頻道的所有訊息（必須啟用聊天記錄功能）。
   - Command: mapinfo
     Help: |
-      參數： [<0-3> [地圖名稱]] - Give information about a map (general info +: 0: no more, 1: players, 2: NPC, 3: chatrooms).
+      參數： [<0-3> [地圖名稱]]－顯示地圖資訊（一般資訊之外，可選擇顯示：0：不顯示其他資訊、1：玩家、2：NPC、3：聊天室）。
   - Command: go
     Help: |
       參數： <城市名稱或編號>
@@ -219,10 +219,10 @@ Body:
       恢復指定公會所有角色的正常外觀。
   - Command: model
     Help: |
-      參數：  <髮型 ID：0-17> <髮色：0-8> <服裝顏色：0-4> - Changes your characters appearence.
+      參數： <髮型 ID：0-17> <髮色：0-8> <服裝顏色：0-4>－變更角色外觀。
   - Command: size
     Help: |
-      參數：  <0-2> Changes your size (0-Normal 1-Small 2-Large)
+      參數： <0-2>－變更角色體型（0：一般、1：小型、2：大型）。
   - Command: sizeall
     Help: |
       變更所有玩家的體型。
@@ -351,7 +351,7 @@ Body:
     Aliases:
       - hcolor
     Help: |
-      Params <髮色調色盤編號>
+      參數： <髮色調色盤編號>
       變更角色的髮色。
   - Command: speed
     Help: |
@@ -796,7 +796,7 @@ Body:
     Help: |
       參數： <時間> <名稱>\n" "暫時封鎖指定帳號。
       時間格式：調整值（+／- 數值）及時間單位（y／a：年、m：月、d／j：日、h：時、mn：分、s：秒）。
-      Example: @ban +1m-2mn1s-6y testplayer
+      範例：@ban +1m-2mn1s-6y testplayer
   - Command: unban
     Aliases:
       - unbanish
