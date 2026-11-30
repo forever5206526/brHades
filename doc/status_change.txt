@@ -2601,260 +2601,260 @@ SC_SHRIMP	(EFST_SHRIMP)
 	val1: BATK%／MATK%
 
 SC_FRESHSHRIMP	(EFST_FRESHSHRIMP)
-	desc: Recovers a small amount of HP. Each level reduces the time between each HP recovery tick.
-	val1: Skill Lv
-	val2: Heal amount
-	val4: Tick
+	desc: 恢復少量 HP；技能等級越高，每次 HP 恢復的間隔越短。
+	val1: 技能等級
+	val2: HP 恢復量
+	val4: 計時值
 
 SC_HISS	(EFST_HISS)
-	desc: Increases movement speed and perfect dodge of the user and his party.
-	val1: Skill Lv
-	val2: Perfect Dodge
+	desc: 提高使用者及隊伍成員的移動速度與完全迴避率。
+	val1: 技能等級
+	val2: 完全迴避率
 
 SC_NYANGGRASS	(EFST_NYANGGRASS)
-	desc: Reduces monster's DEF and MDEF by 50%. Reduces other player's equipment DEF and MDEF to 0.
-	val1: Skill Lv
+	desc: 怪物的 DEF 與 MDEF 降低 50%；其他玩家的裝備 DEF 與 MDEF 降為 0。
+	val1: 技能等級
 
 SC_GROOMING	(EFST_GROOMING)
-	desc: FLEE + 100. Cures Poison, Frozen, Stun, Sleep, Bleeding, Silence, Crystallization, Deep Sleep, Fear, and Mandragora Howling.
-	val1: Skill Lv
+	desc: FLEE +100；解除中毒、冰凍、眩暈、睡眠、出血、沉默、結晶化、深度睡眠、恐懼及曼陀羅魔花的尖叫效果。
+	val1: 技能等級
 	val2: FLEE
 
 SC_SHRIMPBLESSING	(EFST_PROTECTIONOFSHRIMP)
-	desc: Increases caster's SP recovery by 150%.
-	val1: Skill Lv
+	desc: 施法者的 SP 恢復速度增加 150%。
+	val1: 技能等級
 
 SC_CHATTERING	(EFST_CHATTERING)
-	desc: Increases the player's ATK and MATK by 100. Increases the player's movespeed.
-	val1: Skill Lv
-	val2: ATK / MATK
+	desc: 玩家 ATK 與 MATK 各增加 100，並提高移動速度。
+	val1: 技能等級
+	val2: ATK／MATK 增加值
 
 SC_DORAM_WALKSPEED	()
-	desc: Adjusts player's walk speed.
-	val1: Movement speed adjustment
+	desc: 調整玩家移動速度。
+	val1: 移動速度調整值
 
 SC_DORAM_MATK	()
-	desc: Statically increases MATK for Spirit of Land.
-	val1: MATK
+	desc: 固定提高大地之靈的 MATK。
+	val1: MATK 增加值
 
 SC_DORAM_FLEE2	()
-	desc: Statically increase FLEE2 for Spirit of Land.
-	val1: FLEE2
+	desc: 固定提高大地之靈的完全迴避率。
+	val1: FLEE2 增加值
 
 SC_DORAM_SVSP	()
-	desc: Casts Silvervine Stem Spear when receiving Magic or Ranged damage after using Catnip Meteor for Spirit of Land.
-	val1: Value to know it's active
+	desc: 大地之靈使用貓薄荷隕石後，受到魔法或遠距離傷害時，會施放銀藤莖矛。
+	val1: 用於判斷此效果是否啟用的數值
 
 SC_GVG_GIANT	(EFST_GVG_GIANT)
-	desc: Instantly consumes HP/SP, increases Physical/Magic damage on player enemies by n%.
-	val1: Amount of HP that are instantly consumed
-	val2: Amount of SP that are instantly consumed
-	val3: Increases % Physical damage
-	val4: Increases % Magical damage
+	desc: 立即消耗 HP／SP，並提高對玩家敵人的物理／魔法傷害 n%。
+	val1: 立即消耗的 HP 數量
+	val2: 立即消耗的 SP 數量
+	val3: 物理傷害增加百分比
+	val4: 魔法傷害增加百分比
 
 SC_GVG_GOLEM	(EFST_GVG_GOLEM)
-	desc: Instantly consumes HP/SP, decreases n% damage received from other adventurers.
-	val1: Amount of HP that are instantly consumed
-	val2: Amount of SP that are instantly consumed
-	val3: Decreases % damage received of physical attack
-	val4: Decreases % damage received of magical attack
+	desc: 立即消耗 HP／SP，並降低受到其他冒險者攻擊的傷害 n%。
+	val1: 立即消耗的 HP 數量
+	val2: 立即消耗的 SP 數量
+	val3: 受到物理攻擊的傷害降低百分比
+	val4: 受到魔法攻擊的傷害降低百分比
 
 SC_GVG_STUN	(EFST_GVG_STUN)
-	desc: Instantly consumes HP/SP, immunizes you against Stun.
-	val1: Amount of HP that are instantly consumed
-	val2: Amount of SP that are instantly consumed
+	desc: 立即消耗 HP／SP，並免疫眩暈。
+	val1: 立即消耗的 HP 數量
+	val2: 立即消耗的 SP 數量
 
 SC_GVG_STONE	(EFST_GVG_STONE)
-	desc: Instantly consumes HP/SP, immunizes you against Petrification.
-	val1: Amount of HP that are instantly consumed
-	val2: Amount of SP that are instantly consumed
+	desc: 立即消耗 HP／SP，並免疫石化。
+	val1: 立即消耗的 HP 數量
+	val2: 立即消耗的 SP 數量
 
 SC_GVG_FREEZ	(EFST_GVG_FREEZ)
-	desc: Instantly consumes HP/SP, immunizes you against Frost.
-	val1: Amount of HP that are instantly consumed
-	val2: Amount of SP that are instantly consumed
+	desc: 立即消耗 HP／SP，並免疫冰凍。
+	val1: 立即消耗的 HP 數量
+	val2: 立即消耗的 SP 數量
 
 SC_GVG_SLEEP	(EFST_GVG_SLEEP)
-	desc: Instantly consumes HP/SP, immunizes you against Sleep.
-	val1: Amount of HP that are instantly consumed
-	val2: Amount of SP that are instantly consumed
+	desc: 立即消耗 HP／SP，並免疫睡眠。
+	val1: 立即消耗的 HP 數量
+	val2: 立即消耗的 SP 數量
 
 SC_GVG_CURSE	(EFST_GVG_CURSE)
-	desc: Instantly consumes HP/SP, immunizes you against Curse.
-	val1: Amount of HP that are instantly consumed
-	val2: Amount of SP that are instantly consumed
+	desc: 立即消耗 HP／SP，並免疫詛咒。
+	val1: 立即消耗的 HP 數量
+	val2: 立即消耗的 SP 數量
 
 SC_GVG_SILENCE	(EFST_GVG_SILENCE)
-	desc: Instantly consumes HP/SP, immunizes you against Silence.
-	val1: Amount of HP that are instantly consumed
-	val2: Amount of SP that are instantly consumed
+	desc: 立即消耗 HP／SP，並免疫沉默。
+	val1: 立即消耗的 HP 數量
+	val2: 立即消耗的 SP 數量
 
 SC_GVG_BLIND	(EFST_GVG_BLIND)
-	desc: Instantly consumes HP/SP, immunizes you against Blind.
-	val1: Amount of HP that are instantly consumed
-	val2: Amount of SP that are instantly consumed
+	desc: 立即消耗 HP／SP，並免疫盲目。
+	val1: 立即消耗的 HP 數量
+	val2: 立即消耗的 SP 數量
 
 SC_EXTREMITYFIST2	()
 	desc:
 	val1:
 
 SC_LHZ_DUN_N1	(EFST_LHZ_DUN_N1)
-	desc: Increases damage against Swordman, Thief and reduces damage taken from Acolyte, Merchant monsters of Biolab 5 (except MVPs).
-	val1: +% Damage
-	val2: +% Defense
+	desc: 對生化研究所 5 樓的劍士／盜賊系怪物增加傷害，並降低受到服事／商人系怪物的傷害（MVP 除外）。
+	val1: 傷害增加百分比
+	val2: 防禦增加百分比
 
 SC_LHZ_DUN_N2	(EFST_LHZ_DUN_N2)
-	desc: Increases damage against Acolyte, Merchant and reduces damage taken from Mage, Archer monsters of Biolab 5 (except MVPs).
-	val1: +% Damage
-	val2: +% Defense
+	desc: 對生化研究所 5 樓的服事／商人系怪物增加傷害，並降低受到法師／弓箭手系怪物的傷害（MVP 除外）。
+	val1: 傷害增加百分比
+	val2: 防禦增加百分比
 
 SC_LHZ_DUN_N3	(EFST_LHZ_DUN_N3)
-	desc: Increases damage against Mage, Archer and reduces damage taken from Swordman, Thief monsters of Biolab 5 (except MVPs).
-	val1: +% Damage
-	val2: +% Defense
+	desc: 對生化研究所 5 樓的法師／弓箭手系怪物增加傷害，並降低受到劍士／盜賊系怪物的傷害（MVP 除外）。
+	val1: 傷害增加百分比
+	val2: 防禦增加百分比
 
 SC_LHZ_DUN_N4	(EFST_LHZ_DUN_N4)
-	desc: Increases and reduces damage against MVPs of Biolab 5.
-	val1: +% Damage
-	val2: +% Defense
+	desc: 提高對生化研究所 5 樓 MVP 的傷害，並降低受到其攻擊的傷害。
+	val1: 傷害增加百分比
+	val2: 防禦增加百分比
 
-SC_DORAM_BUF_01 ()
-	desc: Recovers 10 HP every 10 seconds.
+SC_DORAM_BUF_01	()
+	desc: 每 10 秒恢復 10 HP。
 
-SC_DORAM_BUF_02 ()
-	desc: Recovers 5 SP every 10 seconds.
+SC_DORAM_BUF_02	()
+	desc: 每 10 秒恢復 5 SP。
 
-SC_INCREASE_MAXHP (EFST_ATKER_ASPD)
-	desc: Increases MaxHP. Increases natural HP regeneration.
-	val1: + HP
-	val2: +% HP regeneration
+SC_INCREASE_MAXHP	(EFST_ATKER_ASPD)
+	desc: 提高最大 HP 及 HP 自然恢復量。
+	val1: HP 增加值
+	val2: HP 恢復增加百分比
 
-SC_INCREASE_MAXSP (EFST_ATKER_MOVESPEED)
-	desc: Increases MaxSP. Increases natural SP regeneration.
-	val1: + SP
-	val2: +% SP regeneration
+SC_INCREASE_MAXSP	(EFST_ATKER_MOVESPEED)
+	desc: 提高最大 SP 及 SP 自然恢復量。
+	val1: SP 增加值
+	val2: SP 恢復增加百分比
 
-SC_REF_T_POTION (EFST_REF_T_POTION)
-	desc: Decreases reflected damage by 100%.
+SC_REF_T_POTION	(EFST_REF_T_POTION)
+	desc: 受到的反射傷害降低 100%。
 
-SC_ADD_ATK_DAMAGE (EFST_ADD_ATK_DAMAGE)
-	desc: Increases melee physical damage by 15%. Increases ranged physical damage by 15%.
+SC_ADD_ATK_DAMAGE	(EFST_ADD_ATK_DAMAGE)
+	desc: 近距離物理傷害增加 15%；遠距離物理傷害增加 15%。
 	val1:
 
-SC_ADD_MATK_DAMAGE (EFST_ADD_MATK_DAMAGE)
-	desc: Increases all elemental magical damage by 15%.
+SC_ADD_MATK_DAMAGE	(EFST_ADD_MATK_DAMAGE)
+	desc: 所有屬性的魔法傷害增加 15%。
 
-SC_HELPANGEL (EFST_HELPANGEL)
-	desc: Recover 1000 HP every second. Recover 350 SP every second.
+SC_HELPANGEL	(EFST_HELPANGEL)
+	desc: 每秒恢復 1000 HP 與 350 SP。
 	val1:
 	val2:
 	val3:
-	val4: Tick time (milliseconds)
+	val4: 計時間隔（毫秒）
 
-SC_SOUNDOFDESTRUCTION (EFST_SOUND_OF_DESTRUCTION)
-	desc: Doubles incoming damage for 10 seconds.
+SC_SOUNDOFDESTRUCTION	(EFST_SOUND_OF_DESTRUCTION)
+	desc: 受到的傷害加倍，持續 10 秒。
 
-SC_LUXANIMA (EFST_LUXANIMA)
-	desc: Physical attacks has the chance to activate Storm Blast Level 1. Increases physical damage against all sizes.
-		  Increases Critical Damage. Increases Melee and Ranged Physical Damage.
+SC_LUXANIMA	(EFST_LUXANIMA)
+	desc: 物理攻擊有機率觸發 1 級 Storm Blast；提高對所有體型的物理傷害、暴擊傷害，以及近距離／遠距離物理傷害。
 	val1:
-	val2: Storm Blast success 15% (hardcoded)
-	val3: Damage/HP/SP 30% increase (hardcoded)
+	val2: Storm Blast 觸發機率 15%（寫死於程式碼）
+	val3: 傷害／HP／SP 增加 30%（寫死於程式碼）
 
-SC_REUSE_LIMIT_LUXANIMA ()
+SC_REUSE_LIMIT_LUXANIMA	()
 	desc:
 	val1:
 
-SC_ENSEMBLEFATIGUE (EFST_ENSEMBLEFATIGUE)
-	desc: Disables skill use. Movement and attack speed reduced by 30%.
+SC_ENSEMBLEFATIGUE	(EFST_ENSEMBLEFATIGUE)
+	desc: 無法使用技能；移動速度與攻擊速度降低 30%。
 	val1:
-	val2: + 30 Speed and ASPD rates penalty (hardcoded)
+	val2: 移動速度與 ASPD 各降低 30%（寫死於程式碼）
 
-SC_MISTY_FROST (EFST_MISTY_FROST)
-	desc: Freezing.
+SC_MISTY_FROST	(EFST_MISTY_FROST)
+	desc: 冰凍效果。
 
-SC_MAGIC_POISON (EFST_MAGIC_POISON)
-	desc: Decreases resistance against all elemental attacks by 50%.
+SC_MAGIC_POISON	(EFST_MAGIC_POISON)
+	desc: 所有屬性攻擊的抗性降低 50%。
 	val1:
-	val2: Attribute Reduction (50, hardcoded).
+	val2: 屬性抗性降低值 50（寫死於程式碼）。
 
-SC_EP16_2_BUFF_SS (EFST_EP16_2_BUFF_SS)
-	desc: ASPD +10.
+SC_EP16_2_BUFF_SS	(EFST_EP16_2_BUFF_SS)
+	desc: ASPD +10。
 
-SC_EP16_2_BUFF_SC (EFST_EP16_2_BUFF_SC)
-	desc: CRIT +30.
+SC_EP16_2_BUFF_SC	(EFST_EP16_2_BUFF_SC)
+	desc: CRIT +30。
 
-SC_EP16_2_BUFF_AC (EFST_EP16_2_BUFF_AC)
-	desc: Reduce variable cast time by 80%.
+SC_EP16_2_BUFF_AC	(EFST_EP16_2_BUFF_AC)
+	desc: 變動詠唱時間縮短 80%。
 
-SC_EMERGENCY_MOVE (EFST_INC_AGI)
-	desc: Increase AGI and walkspeed, AL_INCAGI effect.
+SC_EMERGENCY_MOVE	(EFST_INC_AGI)
+	desc: 提高 AGI 與移動速度，效果與 AL_INCAGI 相同。
 	val1:
-	val2: Movement speed +25 (hardcoded)
+	val2: 移動速度 +25（寫死於程式碼）
 
 SC_PACKING_ENVELOPE1	(EFST_PACKING_ENVELOPE1)
-	desc: Increases ATK
-	val1: + watk
+	desc: 提高 ATK。
+	val1: WATK 增加值
 
 SC_PACKING_ENVELOPE2	(EFST_PACKING_ENVELOPE2)
-	desc: Increases MATK
-	val1: + ematk
+	desc: 提高 MATK。
+	val1: MATK 增加值
 
 SC_PACKING_ENVELOPE3	(EFST_PACKING_ENVELOPE3)
-	desc: Increases MaxHP
-	val1: +% MaxHP
+	desc: 提高最大 HP。
+	val1: 最大 HP 增加百分比
 
 SC_PACKING_ENVELOPE4	(EFST_PACKING_ENVELOPE4)
-	desc: Increases MaxSP
-	val1: +% MaxSP
+	desc: 提高最大 SP。
+	val1: 最大 SP 增加百分比
 
 SC_PACKING_ENVELOPE5	(EFST_PACKING_ENVELOPE5)
-	desc: Increases FLEE
-	val1: + Flee
+	desc: 提高 FLEE。
+	val1: FLEE 增加值
 
 SC_PACKING_ENVELOPE6	(EFST_PACKING_ENVELOPE6)
-	desc: Increases ASPD
-	val1: + ASPD
+	desc: 提高 ASPD。
+	val1: ASPD 增加值
 
 SC_PACKING_ENVELOPE7	(EFST_PACKING_ENVELOPE7)
-	desc: Increases DEF
-	val1: + DEF
+	desc: 提高 DEF。
+	val1: DEF 增加值
 
 SC_PACKING_ENVELOPE8	(EFST_PACKING_ENVELOPE8)
-	desc: Increases MDEF
-	val1: + MDEF
+	desc: 提高 MDEF。
+	val1: MDEF 增加值
 
 SC_PACKING_ENVELOPE9	(EFST_PACKING_ENVELOPE9)
-	desc: Increases Critical rate
-	val1: + Critical rate
+	desc: 提高暴擊率。
+	val1: 暴擊率增加值
 
 SC_PACKING_ENVELOPE10	(EFST_PACKING_ENVELOPE10)
-	desc: Increases HIT
-	val1: + HIT
+	desc: 提高 HIT。
+	val1: HIT 增加值
 
-SC_WEAPONBREAKER
-	desc: Bonus given when using NPC_WEAPONBRAKER skill
-	val1: Skill level
-	val2: val1 * 2 weapon break chance
+SC_WEAPONBREAKER	()
+	desc: 使用 NPC_WEAPONBRAKER 技能時給予的加成。
+	val1: 技能等級
+	val2: 武器破壞機率 (val1 * 2)
 
-SC_POWERUP
-	desc: Increases ATKpercent and Hit.
-	val1: + ATKpercent
-	val2: +% Hit
+SC_POWERUP	()
+	desc: 提高 ATK 百分比與 HIT。
+	val1: ATK 增加百分比
+	val2: HIT 增加百分比
 
-SC_AGIUP
-	desc: Increase Speed and Flee.
-	val1: +% Walkspeed
-	val2: +% Flee
+SC_AGIUP	()
+	desc: 提高移動速度與 FLEE。
+	val1: 移動速度增加百分比
+	val2: FLEE 增加百分比
 
 SC_BATH_FOAM_A	()
-	desc: Increases physical and magical damage against Meditathio Dungeon Monsters by 5%.
-	val1: +% damage
+	desc: 對 Meditathio 地城怪物造成的物理與魔法傷害增加 5%。
+	val1: 傷害增加百分比
 
 SC_BATH_FOAM_B	()
-	desc: Increases physical and magical damage against Meditathio Dungeon Monsters by 10%.
-	val1: +% damage
+	desc: 對 Meditathio 地城怪物造成的物理與魔法傷害增加 10%。
+	val1: 傷害增加百分比
 
 SC_BATH_FOAM_C	()
-	desc: Increases physical and magical damage against Meditathio Dungeon Monsters by 15%.
-	val1: +% damage
+	desc: 對 Meditathio 地城怪物造成的物理與魔法傷害增加 15%。
+	val1: 傷害增加百分比
+
