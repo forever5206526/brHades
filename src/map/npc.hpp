@@ -13,6 +13,7 @@
 
 #include "clif.hpp" //
 #include "map.hpp" // struct block_list
+#include "npc_event.hpp" // enum npce_event
 #include "status.hpp" // struct status_change
 #include "unit.hpp" // struct unit_data
 
@@ -1594,19 +1595,6 @@ enum e_job_types
 void npc_chat_finalize(struct npc_data* nd);
 #endif
 
-//Script NPC events.
-enum npce_event : uint8 {
-	NPCE_LOGIN,
-	NPCE_LOGOUT,
-	NPCE_LOADMAP,
-	NPCE_BASELVUP,
-	NPCE_JOBLVUP,
-	NPCE_DIE,
-	NPCE_KILLPC,
-	NPCE_KILLNPC,
-	NPCE_MAX
-};
-
 struct view_data* npc_get_viewdata(int32 class_);
 int32 npc_chat_sub(struct block_list* bl, va_list ap);
 int32 npc_event_dequeue(map_session_data* sd,bool free_script_stack=true);
@@ -1672,6 +1660,8 @@ int32 npc_unload(struct npc_data* nd, bool single);
 int32 npc_reload(void);
 void npc_read_event_script(void);
 size_t npc_script_event( map_session_data& sd, enum npce_event type );
+bool npc_event_is_realtime(enum npce_event type);
+bool npc_event_rightnow(map_session_data* sd, struct event_data* ev, enum npce_event type);
 
 int32 npc_duplicate4instance(struct npc_data *snd, int16 m);
 int32 npc_instanceinit(struct npc_data* nd);
