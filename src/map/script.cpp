@@ -4132,7 +4132,7 @@ int32 run_func(struct script_state *st)
 			std::transform(command_name.begin(), command_name.end(), command_name.begin(),
 				[](unsigned char ch) { return static_cast<char>(std::tolower(ch)); });
 			if (std::find(blocked_commands.begin(), blocked_commands.end(), command_name) != blocked_commands.end()) {
-				ShowWarning("即時事件「%s」禁止執行腳本指令「%s」。如確定了解風險，請先執行 unlockcmd。\\n",
+				ShowWarning("即時事件「%s」禁止執行腳本指令「%s」。如確定了解風險，請先執行 unlockcmd。\n",
 					npc_get_script_event_name(sd->workinevent), command_name.c_str());
 				script_reportsrc(st);
 				st->state = END;
@@ -5019,7 +5019,7 @@ BUILDIN_FUNC(unlockcmd) {
 		return SCRIPT_CMD_SUCCESS;
 
 	if (!npc_event_is_realtime(sd->workinevent)) {
-		ShowError("unlockcmd 只能在即時事件中使用。\\n");
+		ShowError("unlockcmd 只能在即時事件中使用。\n");
 		return SCRIPT_CMD_FAILURE;
 	}
 
