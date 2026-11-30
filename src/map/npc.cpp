@@ -1031,7 +1031,7 @@ bool npc_enable_target(npc_data& nd, uint32 char_id, e_npcv_status flag)
 		map_session_data *sd = map_charid2sd(char_id);
 	
 		if (!sd) {
-			ShowError("npc_enable：嘗試對無效目標 %d 執行 NPC '%s' 的%s操作。\n", (flag & NPCVIEW_VISIBLE) ? "show" : "hide", nd.name, char_id);
+			ShowError("npc_enable：嘗試對無效目標執行「%s」操作，NPC：'%s'，目標 ID：%d。\n", (flag & NPCVIEW_VISIBLE) ? "show" : "hide", nd.name, char_id);
 			return false;
 		}
 
@@ -3906,14 +3906,14 @@ static const char* npc_parse_warp(char* w1, char* w2, char* w3, char* w4, const 
 	uint16 i = mapindex_name2id(to_mapname);
 
 	if (i == 0) {
-		ShowError("npc_parse_warp：檔案 '%s' 第 '%d' 行指定了未知的目的地地圖：%s。\n * w1=%s\n * w2=%s\n * w3=%s\n * w4=%s\n", filepath, strline(buffer, start - buffer), to_mapname, w1, w2, w3, w4);
+		ShowError("npc_parse_warp：未知的目的地地圖 '%s'，位於檔案 '%s' 第 '%d' 行。\n * w1=%s\n * w2=%s\n * w3=%s\n * w4=%s\n", filepath, strline(buffer, start - buffer), to_mapname, w1, w2, w3, w4);
 		return strchr(start, '\n');// skip and continue
 	}
 
 	struct map_data* mapdata = map_getmapdata(m);
 
 	if (m != -1 && (x < 0 || x >= mapdata->xs || y < 0 || y >= mapdata->ys)) {
-		ShowWarning("npc_parse_warp：檔案 '%s' 第 '%d' 行的座標（%d，%d）超出地圖 %s（%d × %d）範圍。\n", x, y, mapdata->name, mapdata->xs, mapdata->ys, filepath, strline(buffer, start - buffer));
+		ShowWarning("npc_parse_warp：座標 %d/%d 超出地圖 %s（%dx%d）範圍，位置：檔案 '%s' 第 '%d' 行。\n", x, y, mapdata->name, mapdata->xs, mapdata->ys, filepath, strline(buffer, start - buffer));
 	}
 
 	npc_data* nd = npc_create_npc(m, x, y);
@@ -4024,7 +4024,7 @@ static const char* npc_parse_shop(char* w1, char* w2, char* w3, char* w4, const 
 	struct map_data* mapdata = map_getmapdata(m);
 
 	if (m != -1 && (x < 0 || x >= mapdata->xs || y < 0 || y >= mapdata->ys)) {
-		ShowWarning("npc_parse_shop：檔案 '%s' 第 '%d' 行的座標（%d，%d）超出地圖 %s（%d × %d）範圍。\n", x, y, mapdata->name, mapdata->xs, mapdata->ys, filepath, strline(buffer, start - buffer));
+		ShowWarning("npc_parse_shop：座標 %d/%d 超出地圖 %s（%dx%d）範圍，位置：檔案 '%s' 第 '%d' 行。\n", x, y, mapdata->name, mapdata->xs, mapdata->ys, filepath, strline(buffer, start - buffer));
 	}
 
 	if (!strcasecmp(w2, "cashshop"))
@@ -4287,7 +4287,7 @@ int32 npc_convertlabel_db(DBKey key, DBData *data, va_list ap)
 	// here we check if the label fit into the buffer
 	if( len > NAME_LENGTH )
 	{
-		ShowError("npc_parse_script：標籤名稱 '%s' 超過 %d 個字元！（來源：%s）", NAME_LENGTH, lname, filepath);
+		ShowError("npc_parse_script：標籤名稱長度超過 %d 個字元！名稱：'%s'（來源：%s）", NAME_LENGTH, lname, filepath);
 		return 0;
 	}
 
@@ -4571,7 +4571,7 @@ const char* npc_parse_duplicate(char* w1, char* w2, char* w3, char* w4, const ch
 	struct map_data* mapdata = map_getmapdata(m);
 
 	if (m != -1 && (x < 0 || x >= mapdata->xs || y < 0 || y >= mapdata->ys)) {
-		ShowError("npc_parse_duplicate：檔案 '%s' 第 '%d' 行的座標（%d，%d）超出地圖 %s（%d × %d）範圍。\n", x, y, mapdata->name, mapdata->xs, mapdata->ys, filepath, strline(buffer, start - buffer));
+		ShowError("npc_parse_duplicate：座標 %d/%d 超出地圖 %s（%dx%d）範圍，位置：檔案 '%s' 第 '%d' 行。\n", x, y, mapdata->name, mapdata->xs, mapdata->ys, filepath, strline(buffer, start - buffer));
 	}
 
 	if (type == NPCTYPE_WARP && sscanf(w4, "%6hd,%6hd", &xs, &ys) == 2);// <spanx>,<spany>
@@ -4687,7 +4687,7 @@ int32 npc_duplicate4instance(npc_data* snd, int16 m) {
 
 	snprintf(newname, ARRAYLENGTH(newname), "dup_%d_%d", mapdata->instance_id, snd->bl.id);
 	if (npc_name2id(newname) != nullptr) { // Name already in use
-		ShowError("npc_duplicate4instance：在副本 %d 中複製 NPC %s 時，NPC 名稱（%s）已被使用。\n", newname, snd->exname, mapdata->instance_id);
+		ShowError("npc_duplicate4instance：嘗試將 NPC '%s'（名稱 '%s'）複製至副本 %d，但 NPC 名稱已被使用。\n", newname, snd->exname, mapdata->instance_id);
 		return 1;
 	}
 
