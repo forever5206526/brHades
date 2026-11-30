@@ -795,7 +795,7 @@ Body:
       - banish
     Help: |
       參數： <時間> <名稱>\n" "暫時封鎖指定帳號。
-      time usage: adjustment (+/- value) and element (y/a, m, d/j, h, mn, s)
+      時間格式：調整值（+／- 數值）及時間單位（y／a：年、m：月、d／j：日、h：時、mn：分、s：秒）。
       Example: @ban +1m-2mn1s-6y testplayer
   - Command: unban
     Aliases:
