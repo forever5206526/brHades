@@ -453,7 +453,7 @@ SC_TENSIONRELAX	(EFST_TENSIONRELAX)
 	desc: 坐下時提高 HP 自然恢復速度。
 	val1:
 	val2: 12；SP 消耗量
-	val3: tick/val4
+	val3: 計時值／val4
 	val4: 10000；每 10 秒減少一次。
 
 SC_BERSERK	(EFST_BERSERK)
