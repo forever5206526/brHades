@@ -649,184 +649,177 @@ MaxAp：最大活動點數。
 .@menulines$[0] 是字串陣列 .@menulines$ 的第 0 個元素。
 請注意，'$' 代表字串變數，必須放在表示陣列索引的方括號之前。
 
-Referências Variáveis
--------------------
+變數參照
+--------
 
-//##PENDÊNCIA
+//##待補充
 
 
+運算子
+------
 
-Operadores
----------
+運算子是可用於變數及數字的操作符號，包含一般數學運算及條件運算。
 
-Operadores são coisas que você pode fazer com variáveis ​​e números. Eles são ou
-operações matemáticas comuns ou operadores condicionais
++：將兩個數字相加。若將兩個字串相加，結果會是串接後的字串。
+   也可以將數字加到字串上，結果仍會是字串。其他數學運算子不能用於字串。
+-：將兩個數字相減。
+*：將兩個數字相乘。
+/：將兩個數字相除。注意，這是整數除法；
+   例如 7/2 的結果不是 3.5，而是 3。
+%：取得除法的餘數。例如 7%2 的結果為 1。
 
-+ - adicionará dois números. Se você tentar adicionar duas strings, o resultado será um
-    corda colada no +. Você pode adicionar um número a uma string, e o
-    result será uma string. Nenhum outro operador matemático funciona com strings.
-- - subtrairá dois números.
-* - multiplicará dois números.
-/ - dividirá dois números. Observe que esta é uma divisão inteira, ou seja
-    7/2 não é igual a 3,5, é igual a 3.
-% - lhe dará o resto da divisão. 7%2 é igual a 1.
+此外還有條件運算子，主要搭配條件指令 'if' 使用。
+條件運算子的結果應為 1（條件成立）或 0（條件不成立）。
+這類結果也稱為布林值：0 代表「假」，任何非 0 數值都代表「真」。
+因此，即使是 -1、-5 或其他負數，也都會被視為真。
 
-Existem também operadores condicionais. Isso tem a ver com o condicional
-comando 'if' e eles devem retornar 1 se a condição for satisfeita
-e 0 se não for. (É o que eles chamam de variáveis ​​'booleanas'. 0 significa 'Falso'.
-Qualquer coisa exceto o zero é 'Verdadeiro' Ímpar como é, -1 e -5 e qualquer coisa abaixo
-zero também será Verdadeiro.)
+可以比較兩個數字，也可以比較兩個字串，但不能直接比較數字與字串。
 
-Você pode comparar números entre si e comparar strings entre si, mas
-você não pode comparar números a strings.
+==：兩側的值相等時為真；用於字串時，代表兩個字串內容相同。
+>=：左側數值大於或等於右側數值時為真。
+<=：左側數值小於或等於右側數值時為真。
+>：左側數值大於右側數值時為真。
+<：左側數值小於右側數值時為真。
+!=：兩側的值不相等時為真。
 
-== - É verdadeiro se ambos os lados forem iguais. Para strings, significa que são iguais.
->= - Verdadeiro se o primeiro valor for igual ou maior que o segundo valor.
-<= - Verdadeiro se o primeiro valor for igual ou menor que o segundo valor
-> - Verdadeiro se o primeiro valor for maior que o segundo valor
-< - Verdadeiro se o primeiro valor for menor que o segundo valor
-!= - Verdadeiro se o primeiro valor NÃO for igual ao segundo
+範例：
 
-Exemplos:
+1 == 1 為真。
+1<2 為真，而 1>2 為假。
+當 .@x 等於 3 時，.@x>2 為真；若 .@x 等於 2，則為假。
 
-1 == 1 é Verdadeiro.
-1<2 é Verdadeiro enquanto 1>2 é Falso.
-.@x>2 é verdadeiro se .@x for igual a 3. Mas não é verdadeiro se .@x for 2.
+目前只有 '==' 與 '!=' 經過字串比較測試。
+由於這種語言不適合編寫非常複雜的資料結構，
+嘗試依字母順序比較字串也沒有實際用途。
 
-Apenas ' == ' e '!=' foram testados para comparar strings. Como não há como
-para codificar uma estrutura de dados seriamente complexa nesta linguagem, tentando classificar
-sequências por alfabeto seriam inúteis de qualquer forma.
+同一個條件中可以串接多個比較運算：
 
-As comparações podem ser empilhadas na mesma condição:
+&&：只有左右兩側條件都成立時才為真。
+    （'1 == 1 && 2 == 2' 為真；'2 == 1 && 1 == 1' 為假。）
+||：左右兩側只要有任一條件成立，結果就為真。
 
-&& - É verdadeiro se e somente se AMBOS os lados forem verdadeiros.
-      ('1 == 1 && 2 == 2' é verdadeiro. '2 == 1 && 1 == 1' é falso.)
-|| - É Verdadeiro se qualquer um dos lados desta expressão for Verdadeiro.
+1 == 1 && 2 == 2 為真。
+1 == 1 && 2 == 1 為假。
+1 == 1 || 2 == 1 為真。
 
-1 == 1 && 2 == 2 é Verdadeiro.
-1 == 1 && 2 == 1 é Falso.
-1 == 1 || 2 == 1 é Verdadeiro.
+位元運算子只適用於數字，包含：
 
-Operadores lógicos bit a bit funcionam apenas com números e são os seguintes:
+<<：向左位移。
+>>：向右位移。
+	向左位移會將數字的二進位位元向左移動指定位置，
+	效果等同於連續乘以 2。
+	向右位移會將二進位位元向右移動指定位置，
+	效果等同於連續除以 2。
 
-<< - Deslocamento para a esquerda.
->> - Deslocamento para a direita.
-	O deslocamento para a esquerda move o binário 1(s) de um número n posições para a esquerda,
-	que é o mesmo que multiplicar por 2, n vezes.
-	Por outro lado, o deslocamento para a direita move o binário 1(s) de um número n posições
-	para a direita, o que é o mesmo que dividir por 2, n vezes.
-		Exemplo:
+	範例：
 		set b,2;
 		set a, b << 3;
 		mes a;
 		set a, a >> 2;
 		mes a;
-	O primeiro comando mes exibiria 16, que é o mesmo que 2 x (2 x 2 x 2) = 16.
-	O segundo comando mes exibiria 4, que é o mesmo que 16 / 2 = 8. 8 / 2 = 4.
-& - E.
-| - Ou.
-	O operador bit a bit AND (&) é usado para testar dois valores um contra o outro,
-	e resulta na configuração de bits que são ativos em ambos os argumentos. Isso pode
-	pode ser usado para algumas coisas, mas em brHades esse operador é geralmente usado para
-	criar máscaras de bits em scripts.
 
-	O operador bit a bit OU (|) define como 1 uma posição binária se a posição binária
-	de um dos números é 1. Desta forma uma variável pode conter vários valores que podemos verificar,
-	conhecido como bit-mask. Uma variável atualmente pode conter até 32 bit-mask (da posição 0
-	para a posição 1). Esta é uma maneira barata e fácil de evitar o uso de matrizes para armazenar vários cheques
-	que um jogador pode ter.
+	第一個 mes 會顯示 16，計算方式為 2 × 2 × 2 × 2 = 16。
+	第二個 mes 會顯示 4，計算方式為 16 / 2 = 8，再除以 2 得到 4。
 
-	Uma máscara de bits basicamente é (ab)usar os bits das variáveis ​​para set várias opções em
-	uma variável. Com o limite atual de variáveis ​​é possível armazenar 32
-	diferentes opções em uma variável (usando os bits nas posições 0 a 31).
+&：位元 AND（且）。
+|：位元 OR（或）。
 
-	Exemplo(s):
-	- Exemplo básico do operador &, exemplo de bit:
-		10 e 2 = 2
-	Por que? :
-		10 = 2^1 + 2^3 (2 + 8), então em bits seria 1010
-		2 = 2^1 (2), então em bits (mesmo tamanho) seria 0010
-		O operador & (AND) define bits que são ativos (1) em ambos os argumentos, portanto, no
-		exemplo 1010 e 0010, apenas o bit 2^1 está ativo (1) em ambos. Resultando no bit
-		0010, que é 2.
-	- Exemplo básico de criação e utilização de uma máscara de bits:
-		set .@options,2|4|16; //(nota: isto é o mesmo que 2+4+16, ou 22)
-		if (.@options & 1) mes "A opção 1 está ativada";
-		if (.@options & 2) mes "A opção 2 está ativada";
-		if (.@options & 4) mes "A opção 3 está ativada";
-		if (.@options & 8) mes "A opção 4 está ativada";
-		if (.@options & 16) mes "Opções 5 está ativado";
-	Isso retornaria as mensagens sobre as opções 2, 3 e 5 sendo mostradas (já que definimos
-	os 2,4 e 16 bits para 1).
-^ - Xor.
-	O operador bit a bit XOR (eXclusive OR) define uma posição binária como 0 se ambos
-	os números têm o mesmo valor na referida posição. Por outro lado,
-	define como 1 se eles tiverem valores diferentes na referida posição binária.
-	Esta é outra maneira de set e desset bits em máscaras de bits.
+位元 AND（&）會比較兩個數值，並保留兩個運算元中都設為 1 的位元。
+此運算可用於多種用途，在 brHades 腳本中通常用來建立位元遮罩。
 
-	Exemplo:
-	- Primeiro vamos set as missões que estão em andamento:
-		set inProgress,1|8|16; // quest 1,8 e 16 estão em andamento
-	- Depois de jogar um pouco, o jogador inicia outra missão:
-		if (emProgresso&2 == 0) {
-			// isso setá o bit para a missão 2 (o inProgress tem esse bit definido como 0)
-			definido emProgresso,emProgresso^2;
-			mes "Missão 2: encontre um novato e seja útil a ele por uma hora.";
+位元 OR（|）只要任一運算元在某個位元位置為 1，就會將結果的該位元設為 1。
+因此，一個變數可以同時儲存多個旗標，之後再逐一檢查，這種方式稱為位元遮罩。
+目前一個變數最多可使用 32 個位元旗標（位元位置 0 至 31）。
+這是一種簡單且有效率的方式，可避免使用陣列儲存玩家是否具備多個條件。
+
+位元遮罩的概念，是利用變數中的個別位元代表不同選項。
+目前每個變數最多可以儲存 32 個不同選項（使用位元位置 0 至 31）。
+
+範例：
+- 位元 AND（&）基本範例：
+	10 & 2 = 2
+
+原因：
+	10 = 2^1 + 2^3（2 + 8），二進位表示為 1010。
+	2 = 2^1（2），以相同長度表示為 0010。
+	AND（&）只會保留兩個運算元中都為 1 的位元。
+	因此 1010 與 0010 只有 2^1 位置同時為 1，
+	結果為 0010，也就是十進位的 2。
+
+- 建立及使用位元遮罩的基本範例：
+	set .@options,2|4|16; // 等同於 2+4+16，也就是 22
+	if (.@options & 1) mes "選項 1 已啟用";
+	if (.@options & 2) mes "選項 2 已啟用";
+	if (.@options & 4) mes "選項 3 已啟用";
+	if (.@options & 8) mes "選項 4 已啟用";
+	if (.@options & 16) mes "選項 5 已啟用";
+
+上述範例會顯示選項 2、3 及 5 已啟用的訊息，
+因為我們將位元 2、4 及 16 設為 1。
+
+^：位元 XOR（互斥或）。
+	位元 XOR（eXclusive OR）會在兩個數值的對應位元相同時將結果設為 0；
+	若兩個位元不同，則將結果設為 1。
+	這也是設定或清除位元遮罩旗標的方式之一。
+
+	範例：
+	- 首先，設定目前進行中的任務：
+		set inProgress,1|8|16; // 任務 1、8、16 進行中
+	- 遊玩一段時間後，玩家開始另一個任務：
+		if (inProgress&2 == 0) {
+			// 將任務 2 的位元設為 1（inProgress 原本的此位元為 0）
+			set inProgress,inProgress^2;
+			mes "任務 2：找到一名初心者，並協助他一小時。";
 			close;
 		}
-	- Depois de passar algum tempo lendo informações sobre Xor, o jogador finalmente completa a missão 1:
-		if (emProgresso&1 && estáConcluído) {
-			// isso irá desconfigurar o bit para a missão 1 (o inProgress tem esse bit definido como 1)
-			set emProgresso,emProgresso^1;
-			mes "Missão 1 concluída!! Você desvendou os segredos da dinastia Xor, use-os com sabedoria.";
+	- 玩家完成任務 1 後：
+		if (inProgress&1 && isCompleted) {
+			// 將任務 1 的位元設為 0（inProgress 原本的此位元為 1）
+			set inProgress,inProgress^1;
+			mes "任務 1 已完成！你已解開 Xor 王朝的秘密，請善用這項知識。";
 			close;
 		}
 
-Operadores unários com apenas um único número, que segue o operador, e
-estão seguindo:
+一元運算子只需要一個數值，運算子會放在該數值前方：
 
-- - Negação.
-	O sinal do número será invertido. Se o número for positivo, ele será
-	tornam-se negativos e vice-versa.
+-：負號。
+	反轉數值的正負號。正數會變成負數，負數則會變成正數。
 
-	Exemplo:
+	範例：
 		set .@myvar,10;
-		mes "Negativo 10 é " + (-.@myvar);
+		mes "負 10 為 " + (-.@myvar);
 
-! - Lógico Não.
-	Inverte o resultado booleano de uma expressão. True se tornará false e
-	o falso se tornará verdadeiro.
+!：邏輯 NOT（非）。
+	反轉運算式的布林結果。真會變成假，假會變成真。
 
-	Exemplo:
+	範例：
 		if (!callfunc("F_dosomething"))
 		{
-			mes "Fazer algo falhou.";
+			mes "執行操作失敗。";
 			close;
 		}
 
-~ - Bitwise Não.
-	Inverte cada bit em um número, também conhecido como complemento de um. Bits limpos
-	são definidos e os bits definidos são apagados.
+~：位元 NOT（反相）。
+	反轉數值中的每個位元，也稱為一補數。
+	原本為 0 的位元會變成 1，原本為 1 的位元會變成 0。
 
-	Exemplo:
-	- Certifique-se de que a missão 2 esteja desabilitada, mantendo todas as outras ativas, se estiverem.
-		set inProgress,inProgress&(~2); // o mesmo que set inProgress,inProgress&0xfffffffd
+	範例：
+	- 確保任務 2 處於停用狀態，同時保留其他已啟用的任務：
+		set inProgress,inProgress&(~2); // 等同於 set inProgress,inProgress&0xfffffffd
 
-Os operadores ternários aceitam três expressões (números, strings ou booleanos) e são
-seguindo:
+三元運算子會接受三個運算式（數字、字串或布林值），格式如下：
 
-?: - Operador condicional
-	Muito útil, por exemplo, para substituir
+?:：條件運算子。
+	例如，可用來取代：
 
-		if (sex) mes "..."; else mes "...";
+		if (Sex) mes "..."; else mes "...";
 
-	cláusulas com simples
+	這類簡單條件式，也可以改寫為：
 
-		mes "Bem-vindo, " + (Sexo?"Sr.":"Sra.") + " " + strcharinfo(0);
+		mes "歡迎，" + (Sex?"先生":"女士") + " " + strcharinfo(0);
 
-	ou para substituir quaisquer outras cláusulas if-else simples. Pode valer a pena
-	mencionando que ?: tem baixa prioridade e deve ser incluído com
-	parênteses na maioria dos casos (se não em todos).
+	也可用於取代其他簡單的 if-else 條件。
+	請注意，?: 的優先順序較低，大多數情況下（最好一律）都應使用括號包住。
 
 Etiquetas
 ------
