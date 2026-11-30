@@ -173,7 +173,7 @@
 透過指定的區域編號，禁止在此地圖使用特定道具與技能。區域資料庫位於「db/(pre-)re/item_noequip.txt」及「db/(pre-)re/skill_nocast_db.txt」；兩份檔案均包含此地圖標記的用途說明與範例。
 
 限制區域：
-1 - Aldebaran Turbo Track
+1 - 艾爾帕蘭渦輪賽道
 2 - 監獄
 3 - 伊斯魯德競技場
 4 - WoE:SE 地圖
