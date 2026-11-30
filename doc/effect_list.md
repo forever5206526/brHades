@@ -763,16 +763,16 @@
 |755|EF_ORATIO|祈禱文（旋轉的藍色符號）|
 |756|EF_POTION_BERSERK2|附魔之刃（類似狂暴藥水）|
 |757|EF_CIRCLEPOWER|三轉職業光環（中段）|
-|758|EF_ROLLING1|Rolling Cutter - Spin Count 1|
-|759|EF_ROLLING2|Rolling Cutter - Spin Count 2|
-|760|EF_ROLLING3|Rolling Cutter - Spin Count 3|
-|761|EF_ROLLING4|Rolling Cutter - Spin Count 4|
-|762|EF_ROLLING5|Rolling Cutter - Spin Count 5|
-|763|EF_ROLLING6|Rolling Cutter - Spin Count 6|
-|764|EF_ROLLING7|Rolling Cutter - Spin Count 7|
-|765|EF_ROLLING8|Rolling Cutter - Spin Count 8|
-|766|EF_ROLLING9|Rolling Cutter - Spin Count 9|
-|767|EF_ROLLING10|Rolling Cutter - Spin Count 10|
+|758|EF_ROLLING1|迴旋刀刃－旋轉次數 1|
+|759|EF_ROLLING2|迴旋刀刃－旋轉次數 2|
+|760|EF_ROLLING3|迴旋刀刃－旋轉次數 3|
+|761|EF_ROLLING4|迴旋刀刃－旋轉次數 4|
+|762|EF_ROLLING5|迴旋刀刃－旋轉次數 5|
+|763|EF_ROLLING6|迴旋刀刃－旋轉次數 6|
+|764|EF_ROLLING7|迴旋刀刃－旋轉次數 7|
+|765|EF_ROLLING8|迴旋刀刃－旋轉次數 8|
+|766|EF_ROLLING9|迴旋刀刃－旋轉次數 9|
+|767|EF_ROLLING10|迴旋刀刃－旋轉次數 10|
 |768|EF_PURPLEBODY|閃爍效果|
 |769|EF_STIN6|交叉切割（飛舞的刀刃）|
 |770|EF_RG_COIN4|卸除裝備音效|
