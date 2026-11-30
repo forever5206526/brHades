@@ -10215,99 +10215,86 @@ será escolhido. Veja 'db/homunculus_db.txt' para uma lista completa de IDs.
 
 *getpartymember <id da parte>{,<tipo>{,<variável_de_matriz>}};
 
-Este comando encontrará todos os membros de um grupo especificado e retornará seus nomes
-(ou id do personagem ou id da conta dependendo do valor de "tipo") em uma matriz
-de variáveis ​​globais temporárias. Na verdade, existem alguns comandos como este
-que preencherá uma variável especial com dados durante a execução e não fará nada
-outro.
+此指令會找出指定隊伍的所有成員，並依照 "type" 的值，將成員名稱、角色 ID 或帳號 ID
+存入暫存全域陣列。此類指令會在執行時填入特殊變數，不會執行其他動作。
 
-Ao executar isso,
+執行後會設定以下變數：
 
-$@partymembername$[] é uma matriz de string temporária global que contém todos os
-                     nomes desses membros do partido
-                     (definido somente quando o tipo é 0 ou não especificado)
+$@partymembername$[] 是暫存全域字串陣列，包含所有隊伍成員名稱。
+                     （僅在 type 為 0 或未指定時設定）
 
-$@partymembercid[] é uma matriz numérica temporária global que contém o
-                     ID do personagem desses membros do grupo.
-                     (definido somente quando o tipo é 1)
+$@partymembercid[] 是暫存全域數值陣列，包含所有隊伍成員的角色 ID。
+                     （僅在 type 為 1 時設定）
 
-$@partymemberaid[] é uma matriz numérica temporária global que contém o
-                     ID da conta desses membros do grupo.
-                     (definido somente quando o tipo é 2)
+$@partymemberaid[] 是暫存全域數值陣列，包含所有隊伍成員的帳號 ID。
+                     （僅在 type 為 2 時設定）
 
-$@partymembercount é o número de membros do grupo que foram encontrados.
+$@partymembercount 是找到的隊伍成員數量。
 
-Os membros do partido serão (aparentemente) encontrados independentemente de serem
-online ou offline. Note que os nomes não vêm em nenhuma ordem específica.
+無論成員在線或離線，都會被列入。請注意，名稱不會依照特定順序排列。
 
-Certifique-se de usar $@partymembercount para percorrer esta matriz, e não
-'getarraysize', porque não é limpo entre as execuções de 'getpartymember'. Se
-alguém com 7 membros do grupo invoca este script, a matriz teria 7
-elementos. Mas se outra pessoa chamar o NPC, e ele tiver um grupo de 5, o
-o servidor não limpará a matriz para você, substituindo os valores. Então, em
-além de retornar os nomes dos 5 membros, o 6º e o 7º elementos do último
-ligue para permanecer, e você obterá 5+2 membros, dos quais os 2 últimos não pertencem a
-a festa do novato. $@partymembercount sempre conterá o número correto,
-(5) diferente de 'getarraysize()' que retornará 7 neste caso.
+請務必使用 $@partymembercount 來巡覽陣列，而不是使用 'getarraysize'，
+因為每次執行 'getpartymember' 時，陣列都不會被清空。
+例如，若第一位玩家有 7 名隊伍成員，陣列就會有 7 個元素；之後另一位玩家呼叫 NPC，
+其隊伍只有 5 人時，伺服器不會自動清除多餘的陣列元素。
+因此除了回傳這 5 名成員外，前一次呼叫留下的第 6、7 個元素也仍然存在，
+可能會錯誤地取得 5+2 名成員。$@partymembercount 永遠會包含正確數量（此例為 5），
+但 'getarraysize()' 在此情況下仍會回傳 7。
 
-Se 'array_variable' for definido, o resultado será armazenado nessa variável
-usando variável global.
+若有指定 'array_variable'，結果就會使用全域變數儲存在該變數中。
 
-Exemplo 1: listar nomes dos membros do grupo
+範例 1：列出隊伍成員名稱。
 
-	// obtém os nomes dos membros do grupo
-	obter membro do grupo obter charid(1),0;
+	// 取得隊伍成員名稱。
+	getpartymember getcharid(1),0;
 
-	// É uma boa ideia copiar o temporário global $@partymember*****
-	// variáveis ​​para suas próprias variáveis ​​de escopo porque se você tiver pausas neste
-	// script (sleep, sleep2, next, close2, entrada, menu, selecionar ou prompt),
-	// outro jogador pode clicar neste NPC, acionar 'getpartymember' e
-	// sobrescreve as variáveis ​​$@partymember*****.
-	.@contagem = $@contagem de membros do partido;
-	copyarray .@nome$[0], $@nomemembrodopartido$[0], $@contagemmembrodopartido;
+	// 建議將暫存全域變數 $@partymember***** 複製到自己的作用域變數，
+	// 因為若腳本在以下指令處暫停（sleep、sleep2、next、close2、input、menu、select 或 prompt），
+	// 其他玩家可能會點擊此 NPC、觸發 'getpartymember'，並覆寫 $@partymember***** 變數。
+	.@count = $@partymembercount;
+	copyarray .@name$[0], $@partymembername$[0], .@count;
 
-	// lista os nomes dos membros do grupo
-	para (.@i = 0; .@i < .@count; .@i++)
-		mes (.@i +1) + ". ^0000FF" + .@name$[.@i] + "^000000";
+	// 列出隊伍成員名稱。
+	for (.@i = 0; .@i < .@count; .@i++)
+		mes (.@i + 1) + ". ^0000FF" + .@name$[.@i] + "^000000";
 	close;
 
 
-範例 2： verificar a contagem do grupo (com uma pausa 'próximo'), antes de passar para o evento
+範例 2：在繼續事件前檢查隊伍人數（包含 'next' 暫停）。
 
-	.register_num = 5; // Quantos membros do grupo são necessários?
+	.register_num = 5; // 需要多少名隊伍成員？
 
-	// obtém o charID e o accountID dos membros do grupo do personagem
-	obtermembro do grupo obtercharid(1), 1;
-	obtermembro do grupo obtercharid(1), 2;
+	// 取得角色的隊伍成員角色 ID 與帳號 ID。
+	getpartymember getcharid(1),1;
+	getpartymember getcharid(1),2;
 
-	if ($@partymembercount! = .register_num) {
-		mes "Por favor, forme um grupo de " + .register_num + " para continuar";
+	if ($@partymembercount != .register_num) {
+		mes "請組成一支有 " + .register_num + " 名成員的隊伍後再繼續。";
 		close;
 	}
 
-	// faça um loop em ambos e use 'isloggedin' para contar os membros do grupo online
-	para ( .@i = 0; .@i < $@partymembercount; .@i++ )
-		if ( está logado em ($@partymemberaid[.@i], $@partymembercid[.@i] ) )
-			.@contagem_online++;
+	// 巡覽兩個陣列，並使用 'isloggedin' 計算在線隊伍成員。
+	for ( .@i = 0; .@i < $@partymembercount; .@i++ )
+		if ( isloggedin($@partymemberaid[.@i], $@partymembercid[.@i]) )
+			.@count_online++;
 
-	// Pesquisamos accountID e charID porque uma única parte pode ter vários
-	// caracteres da mesma conta. Sem procurar pelo charID,
-	// se um jogador tiver 2 personagens da mesma conta dentro do grupo, mas
-	// apenas 1 caractere online, o caractere online seria contado duas vezes.
+	// 同一個隊伍可能有多名角色屬於同一個帳號，因此必須同時比對 account ID 與 character ID。
+	// 若只檢查 account ID，當同一帳號有兩個角色在隊伍中但只有一個角色在線時，
+	// 就會把在線角色重複計算。
 
 	if ( .@count_online != .register_num ) {
-		mes "Todos os membros do seu grupo devem estar online para continuar";
+		mes "所有隊伍成員都必須在線才能繼續。";
 		close;
 	}
 
-	// copie o array para evitar que os jogadores trapaceiem no sistema
+	// 複製陣列，避免玩家利用暫存變數變更結果。
 	copyarray .@partymembercid, $@partymembercid, .register_num;
 
-	mes "Você está pronto?";
-	next; // cuidado aqui
-	select("Sim");
+	mes "準備好了嗎？";
+	next; // 請注意此處的暫停。
+	select("是");
 
-	// Quando um script atinge um próximo, menu, suspensão ou entrada que pausa o script,
+	// 當腳本遇到 next、menu、sleep 或 input 等會暫停執行的指令時，
 	// os jogadores podem convidar ou /sair e fazer mudanças em seu grupo. Para evitar
 	// isso, chamamos getpartymember novamente e comparamos com os valores originais.
 
@@ -10330,91 +10317,86 @@ Exemplo 1: listar nomes dos membros do grupo
 
 *getpartyleader(<id da parte>{,<tipo>})
 
-Esta função retorna algumas informações sobre o líder do party-id fornecido.
-Quando o tipo é omitido, a informação padrão recuperada é o nome do líder.
-Os tipos possíveis são:
+此函式會回傳指定隊伍 ID 的隊長資訊。
+若省略 type，預設回傳隊長名稱。
+可用類型如下：
 
-	1: ID da conta do líder
-	2: Id do personagem líder
-	3: Classe do líder
-	4: Nome atual do líder no mapa
-	5: Nível atual do líder conforme armazenado na estrutura do grupo (pode não ser
-	   nível atual se o líder subiu de nível recentemente).
+	1：隊長帳號 ID。
+	2：隊長角色 ID。
+	3：隊長職業。
+	4：隊長目前在地圖上顯示的名稱。
+	5：隊伍資料中記錄的隊長目前等級（若隊長最近剛升級，數值可能不是最新等級）。
 
-Se a recuperação falhar (líder não encontrado ou grupo não existir), esta função
-retorna "null" em vez do nome do caractere e -1 para os outros tipos.
+若查詢失敗（找不到隊長或隊伍不存在），名稱類型會回傳 "null"，其他類型則回傳 -1。
 
 ---------------------------------------
 
 *is_party_leader({<ID do partido>})
 
-Este comando retornará verdadeiro se o jogador anexado ao script for o líder
-do seu partido ou, se for especificado um ID de partido, desse partido.
+若目前附加玩家是自己隊伍的隊長，或是指定隊伍 ID 的隊長，此指令就會回傳 true。
 
 ---------------------------------------
 
 *party_create("<nome da festa>"{,<id do personagem>{,<compartilhamento do item>,<tipo de compartilhamento do item>}});
 
-Organiza uma party com o personagem anexado ou especificado como líder. Se
-bem-sucedido, o comando retorna 1 e define a variável temporária global
-"$@party_create_id" para o ID da festa criada.
+以目前附加角色或指定角色作為隊長建立隊伍。
+成功時回傳 1，並將建立的隊伍 ID 設定至暫存全域變數 "$@party_create_id"。
 
-Além disso, opções de compartilhamento de itens podem ser fornecidas:
-- Compartilhamento de itens: 0-Cada tomada (padrão), 1-Compartilhamento de grupo
-- Tipo de compartilhamento de itens: 0-Cada tomada (padrão), 1-Compartilhamento uniforme
+也可以提供物品分配選項：
+- 物品分配：0 = 各自取得（預設值），1 = 隊伍共享。
+- 物品分配方式：0 = 各自取得（預設值），1 = 平均分配。
 
-Esses valores são retornados em caso de falha:
-0: Erro desconhecido.
--1: Jogador não encontrado.
--2: O jogador já tem um grupo.
--3: O nome da parte existe.
+失敗時回傳以下數值：
+0：未知錯誤。
+-1：找不到玩家。
+-2：玩家已經有隊伍。
+-3：隊伍名稱已存在。
 
 ---------------------------------------
 
 *party_destroy(<id da parte>);
 
-Dissolve um grupo. O comando retorna 1 em caso de sucesso e 0 em caso de falha.
+解散指定隊伍。成功時回傳 1，失敗時回傳 0。
 
 ---------------------------------------
 
 *party_addmember(<id do grupo>,<id do personagem>);
 
-Adiciona um jogador a um grupo existente.
+將玩家加入現有隊伍。
 
-O comando retorna 1 em caso de sucesso e estes valores em caso de falha:
-0: Erro desconhecido.
--1: Jogador não encontrado.
--2: O jogador já tem um grupo.
--3: Parte não encontrada.
--4: A festa está cheia.
--5: Outro personagem da mesma conta já está no grupo.
+成功時回傳 1；失敗時回傳以下數值：
+0：未知錯誤。
+-1：找不到玩家。
+-2：玩家已經有隊伍。
+-3：找不到隊伍。
+-4：隊伍已滿。
+-5：同一帳號的其他角色已經在隊伍中。
 
 ---------------------------------------
 
 *party_delmember({<id do personagem>,<id do grupo>});
 
-Remove um jogador de seu grupo. Se nenhum jogador for especificado, o comando
-será executado para o jogador que invoca. Se esse jogador for o único membro do grupo
-restantes, o partido será dissolvido.
+將玩家從隊伍中移除。若未指定玩家，則會對呼叫指令的玩家執行。
+若該玩家是隊伍中最後一名成員，隊伍就會解散。
 
-O comando retorna 1 em caso de sucesso e estes valores em caso de falha:
-0: Erro desconhecido.
--1: Jogador não encontrado.
--2: Parte não encontrada.
--3: O jogador não está no grupo.
+成功時回傳 1；失敗時回傳以下數值：
+0：未知錯誤。
+-1：找不到玩家。
+-2：找不到隊伍。
+-3：玩家不在該隊伍中。
 
 ---------------------------------------
 
 *party_changeleader(<id do grupo>,<id do personagem>);
 
-Transfere a liderança de um grupo para o personagem especificado.
+將隊伍隊長職位轉移給指定角色。
 
-O comando retorna 1 em caso de sucesso e estes valores em caso de falha:
-0: Erro desconhecido.
--1: Parte não encontrada.
--2: Jogador não encontrado.
--3: O jogador não está no grupo.
--4: O jogador já é o líder do grupo.
+成功時回傳 1；失敗時回傳以下數值：
+0：未知錯誤。
+-1：找不到隊伍。
+-2：找不到玩家。
+-3：玩家不在該隊伍中。
+-4：該玩家已經是隊長。
 
 ---------------------------------------
 
