@@ -1,120 +1,120 @@
-//===== rAthena Documentation ================================
-//= Skill Database Structure
-//===== By: ==================================================
-//= rAthena Dev Team
-//===== Last Updated: ========================================
+//===== rAthena 文件說明 ================================
+//= 技能資料庫結構
+//===== 作者： ==================================================
+//= rAthena 開發團隊
+//===== 最後更新： ========================================
 //= 20220126
-//===== Description: =========================================
-//= Explanation of the skill_db.yml file and structure.
+//===== 說明： =========================================
+//= 說明 skill_db.yml 檔案及其結構。
 //============================================================
 
 ---------------------------------------
 
-Id: Unique skill ID.
+Id：技能唯一識別碼。
 
 ---------------------------------------
 
-Name: Skill Aegis name.
+Name：技能的 Aegis 名稱。
 
 ---------------------------------------
 
-Description: Skill description.
+Description：技能說明。
 
 ---------------------------------------
 
-MaxLevel: Max skill level.
+MaxLevel：技能最高等級。
 
 ---------------------------------------
 
-Type: Skill type.
+Type：技能類型。
 
-None	- No specific type. (Default)
-Weapon	- Weapon type damage.
-Magic	- Magic type damage.
-Misc	- Misc type damage.
-
----------------------------------------
-
-TargetType: Skill target type.
-
-Passive	- Passive skill. (Default)
-Attack	- Damage enemies.
-Ground	- Ground placement skill.
-Self	- Self cast skill.
-Support	- Friendly cast skill.
-Trap	- Trap cast skill.
+None	- 沒有特定類型。（預設）
+Weapon	- 武器類型傷害。
+Magic	- 魔法類型傷害。
+Misc	- 其他類型傷害。
 
 ---------------------------------------
 
-DamageFlags: Skill damage properties.
+TargetType：技能目標類型。
 
-NoDamage		- No damage skill. (Default)
-Splash			- Has splash area.
-SplashSplit		- Damage should be split among targets.
-IgnoreAtkCard	- Skill ignores caster's % damage cards (Misc type always ignores).
-IgnoreElement	- Skill ignores elemental adjustments.
-IgnoreDefense	- Skill ignores target's defense (Misc type always ignores).
-IgnoreFlee		- Skill ignores target's flee (Magic type always ignores)
-IgnoreDefCard	- Skill ignores target's defense cards.
-IgnoreLongCard	- Skill ignores caster's long range damage cards.
-Critical		- Skill can critical.
-SimpleDefense	- (Renewal-only) Physical damage is flatly reduced by DEF+DEF2. RES is ignored.
+Passive	- 被動技能。（預設）
+Attack	- 對敵人造成傷害。
+Ground	- 地面設置型技能。
+Self	- 對自身施放的技能。
+Support	- 對友方施放的輔助技能。
+Trap	- 設置陷阱的技能。
 
 ---------------------------------------
 
-Flags: Skill information flags.
+DamageFlags：技能傷害屬性。
 
-IsQuest						- Quest skill.
-IsNpc						- NPC skill.
-IsWedding					- Wedding skill.
-IsSpirit					- Spirit skill.
-IsGuild						- Guild skill.
-IsSong						- Song/Dance skill.
-IsEnsemble					- Ensemble skill.
-IsTrap						- Trap skill.
-TargetSelf					- Damages/targets self.
-NoTargetSelf				- Cannot target self. If TargetType is Self, changes to Attack.
-PartyOnly					- Usable on party (and enemies if offensive).
-GuildOnly					- Usable on guild (and enemies if offensive).
-NoTargetEnemy				- Disable on enemies (for non-offensive).
-IsShadowSpell				- Make skill available for SC_AUTOSHADOWSPELL.
-IsChorus					- Chorus skill.
-IgnoreBgReduction			- Ignore Battleground reduction.
-IgnoreGvgReduction			- Ignore GvG reduction.
-DisableNearNpc				- Disable self/ground skills near NPC. In tandem with NoNearNpc node.
-TargetTrap					- Damage traps. If TargetType is Trap.
-IgnoreLandProtector			- Ignore SA_LANDPROTECTOR.
-AllowWhenHidden				- Usable while hiding.
-AllowWhenPerforming			- Usable while in dancing state.
-TargetEmperium				- Damages/targets Emperium.
-IgnoreKagehumi				- Ignore KG_KAGEHUMI.
-AlterRangeVulture			- Skill range affected by AC_VULTURE.
-AlterRangeSnakeEye			- Skill range affected by GS_SNAKEEYE.
-AlterRangeShadowJump		- Skill range affected by NJ_SHADOWJUMP.
-AlterRangeRadius			- Skill range affected by WL_RADIUS.
-AlterRangeResearchTrap		- Skill range affected by RA_RESEARCHTRAP.
-IgnoreHovering				- Ignore SC_HOVERING.
-AllowOnWarg					- Usable while riding Warg.
-AllowOnMado					- Usable while on Madogear.
-TargetManHole				- Target enemy with SC__MANHOLE.
-TargetHidden				- Target enemy with OPTION_HIDE.
-IncreaseDanceWithWugDamage	- Increase SC_DANCEWITHWUG damage.
-IgnoreWugBite				- Ignore RA_WUGBITE.
-IgnoreAutoGuard				- Not blocked by SC_AUTOGUARD (When TargetType is Weapon only).
-IgnoreCicada				- Not blocked by SC_UTSUSEMI or SC_BUNSINJYUTSU (When TargetType is Weapon only).
-ShowScale					- Shows AoE area while casting
-IgnoreGtb					- Not blocked by Golden Thief Bug card.
-Toggleable					- Skill can be toggled on and off. When toggled off the skill doesn't consume HP/SP.
+NoDamage		- 不造成傷害的技能。（預設）
+Splash			- 具有範圍效果。
+SplashSplit		- 傷害由多個目標分攤。
+IgnoreAtkCard	- 技能忽略施法者的百分比傷害卡片加成（Misc 類型一律忽略）。
+IgnoreElement	- 技能忽略屬性修正。
+IgnoreDefense	- 技能忽略目標的防禦力（Misc 類型一律忽略）。
+IgnoreFlee		- 技能忽略目標的 FLEE（Magic 類型一律忽略）。
+IgnoreDefCard	- 技能忽略目標的防禦卡片效果。
+IgnoreLongCard	- 技能忽略施法者的遠距離傷害卡片加成。
+Critical		- 技能可以造成暴擊。
+SimpleDefense	-（僅適用 Renewal）物理傷害直接由 DEF+DEF2 固定減免，忽略 RES。
 
 ---------------------------------------
 
-Range: Skill range. Combo skills do not check for range when used. If range is < 5 the skill is considered melee-range.
+Flags：技能資訊旗標。
 
-Can be defined in scalar form or sequence map form:
-Scalar Form
+IsQuest						- 任務技能。
+IsNpc						- NPC 技能。
+IsWedding					- 結婚技能。
+IsSpirit					- 靈魂技能。
+IsGuild						- 公會技能。
+IsSong						- 歌曲／舞蹈技能。
+IsEnsemble					- 合奏技能。
+IsTrap						- 陷阱技能。
+TargetSelf					- 對自身造成傷害／以自身為目標。
+NoTargetSelf				- 不可指定自身為目標。若 TargetType 為 Self，則改為 Attack。
+PartyOnly					- 可對隊伍成員使用（攻擊型技能亦可指定敵人）。
+GuildOnly					- 可對公會成員使用（攻擊型技能亦可指定敵人）。
+NoTargetEnemy				- 非攻擊型技能不可指定敵人。
+IsShadowSpell				- 允許 SC_AUTOSHADOWSPELL 使用此技能。
+IsChorus					- 合唱技能。
+IgnoreBgReduction			- 忽略戰場傷害減免。
+IgnoreGvgReduction			- 忽略 GvG 傷害減免。
+DisableNearNpc				- 在 NPC 附近停用自身／地面施放技能；需搭配 NoNearNpc 節點。
+TargetTrap					- 可對陷阱造成傷害（TargetType 為 Trap 時）。
+IgnoreLandProtector			- 忽略 SA_LANDPROTECTOR。
+AllowWhenHidden				- 隱匿時仍可使用。
+AllowWhenPerforming			- 處於舞蹈狀態時仍可使用。
+TargetEmperium				- 對 Emperium 造成傷害／以 Emperium 為目標。
+IgnoreKagehumi				- 忽略 KG_KAGEHUMI。
+AlterRangeVulture			- 技能射程受 AC_VULTURE 影響。
+AlterRangeSnakeEye			- 技能射程受 GS_SNAKEEYE 影響。
+AlterRangeShadowJump		- 技能射程受 NJ_SHADOWJUMP 影響。
+AlterRangeRadius			- 技能射程受 WL_RADIUS 影響。
+AlterRangeResearchTrap		- 技能射程受 RA_RESEARCHTRAP 影響。
+IgnoreHovering				- 忽略 SC_HOVERING。
+AllowOnWarg					- 騎乘狼時仍可使用。
+AllowOnMado					- 乘坐魔導機甲時仍可使用。
+TargetManHole				- 可指定處於 SC__MANHOLE 狀態的敵人。
+TargetHidden				- 可指定處於 OPTION_HIDE 狀態的敵人。
+IncreaseDanceWithWugDamage	- 提高 SC_DANCEWITHWUG 的傷害。
+IgnoreWugBite				- 忽略 RA_WUGBITE。
+IgnoreAutoGuard				- 不會被 SC_AUTOGUARD 格擋（僅適用 TargetType 為 Weapon 的技能）。
+IgnoreCicada				- 不會被 SC_UTSUSEMI 或 SC_BUNSINJYUTSU 格擋（僅適用 TargetType 為 Weapon 的技能）。
+ShowScale					- 施法時顯示範圍效果區域。
+IgnoreGtb					- 不會被黃金盜蟲卡片抵銷。
+Toggleable					- 技能可切換開啟或關閉；關閉時不會消耗 HP／SP。
+
+---------------------------------------
+
+Range：技能射程。連續技使用時不會檢查射程；射程小於 5 時視為近距離技能。
+
+可使用純量格式或序列映射格式定義：
+純量格式
   Range: 1
 
-Sequence Map Form
+序列映射格式
   Range:
     - Level: 1
       Size: 1
@@ -129,21 +129,21 @@ Sequence Map Form
 
 ---------------------------------------
 
-Hit: Skill hit type.
+Hit：技能命中類型。
 
-Normal		- Passive/No damage skill. (Default)
-Single		- Single hit.
-Multi_Hit	- Multiple hits.
+Normal		- 被動／不造成傷害的技能。（預設）
+Single		- 單次命中。
+Multi_Hit	- 多次命中。
 
 ---------------------------------------
 
-HitCount: Skill hit count. When positive the damage is increased by hits. Negative values the number of hits without increasing the total damage.
+HitCount：技能命中次數。正數代表傷害會依命中次數累加；負數代表命中次數，但總傷害不會因此增加。
 
-Can be defined in scalar form or sequence map form:
-Scalar Form
+可使用純量格式或序列映射格式定義：
+純量格式
   HitCount: 1
 
-Sequence Map Form
+序列映射格式
   HitCount:
     - Level: 1
       Count: 2
@@ -158,9 +158,9 @@ Sequence Map Form
 
 ---------------------------------------
 
-Element: Skill element.
+Element：技能屬性。
 
-Neutral (Default)
+Neutral（預設）
 Water
 Earth
 Fire
@@ -170,15 +170,15 @@ Holy
 Dark
 Ghost
 Undead
-Weapon	- Uses weapon element.
-Endowed	- Uses endowed element.
-Random	- Uses random element.
+Weapon	- 使用武器屬性。
+Endowed	- 使用附加的屬性。
+Random	- 使用隨機屬性。
 
-Can be defined in scalar form or sequence map form:
-Scalar Form
+可使用純量格式或序列映射格式定義：
+純量格式
   Element: Fire
 
-Sequence Map Form
+序列映射格式
   Element:
     - Level: 1
       Element: Neutral
@@ -193,11 +193,11 @@ Sequence Map Form
 
 ---------------------------------------
 
-SplashArea: Skill splash area of effect.
+SplashArea：技能範圍效果的作用區域。
 
--1	- Screen-wide.
- 0	- No splash.
-All other values follow the formula: value * 2 + 1
+-1	- 全螢幕範圍。
+ 0	- 無範圍效果。
+其他數值依照公式計算：value * 2 + 1
  1	- 3x3
  2	- 5x5
  3	- 7x7
@@ -214,11 +214,11 @@ All other values follow the formula: value * 2 + 1
  14	- 29x29
  15	- 31x31
 
-Can be defined in scalar form or sequence map form:
-Scalar Form
+可使用純量格式或序列映射格式定義：
+純量格式
   SplashArea: 1
 
-Sequence Map Form
+序列映射格式
   SplashArea:
     - Level: 1
       Area: 1
@@ -233,13 +233,13 @@ Sequence Map Form
 
 ---------------------------------------
 
-ActiveInstance: Maximum amount of active skill instances that can be on the ground.
+ActiveInstance：地面上可同時存在的技能單位最大數量。
 
-Can be defined in scalar form or sequence map form:
-Scalar Form
+可使用純量格式或序列映射格式定義：
+純量格式
   ActiveInstance: 1
 
-Sequence Map Form
+序列映射格式
   ActiveInstance:
     - Level: 1
       Max: 1
@@ -254,13 +254,13 @@ Sequence Map Form
 
 ---------------------------------------
 
-Knockback: Amount of tiles the skill knockbacks.
+Knockback：技能擊退的格數。
 
-Can be defined in scalar form or sequence map form:
-Scalar Form
+可使用純量格式或序列映射格式定義：
+純量格式
   Knockback: 1
 
-Sequence Map Form
+序列映射格式
   Range:
     - Level: 1
       Amount: 1
@@ -275,12 +275,12 @@ Sequence Map Form
 
 ---------------------------------------
 
-CopyFlags: Determines if the skill is copyable.
+CopyFlags：設定技能是否可以被複製。
 
-Skill				- Type of skill that can copy.
+Skill				- 可複製的技能類型。
   Plagiarism
   Reproduce
-RemoveRequirement	- Ability to remove skill cast requirement.
+RemoveRequirement	- 可移除的技能施放需求。
   HpCost
   SpCost
   HpRateCost
@@ -297,13 +297,13 @@ RemoveRequirement	- Ability to remove skill cast requirement.
 
 ---------------------------------------
 
-NoNearNPC: Determines if the skill can be used near a NPC.
+NoNearNPC：設定技能是否可以在 NPC 附近使用。
 
-AdditionalRange	- Number of cells from an NPC where the skill can be cast.
-	If zero this will read the splash range value.
-	If that is also zero then Unit Range + Unit Layout Range will be used.
+AdditionalRange	- 技能可在距離 NPC 幾格內施放。
+		若為 0，則讀取範圍效果的射程數值。
+		若該值也為 0，則使用 Unit Range + Unit Layout Range。
 
-Type			- Type of NPC that will block the skill.
+Type			- 會阻擋技能施放的 NPC 類型。
 WarpPortal
 Shop
 Npc
@@ -311,21 +311,21 @@ Tomb
 
 ---------------------------------------
 
-CastCancel: Cancel cast when hit.
+CastCancel：受到攻擊時是否取消詠唱。
 
 ---------------------------------------
 
-CastDefenseReduction: Defense reduction rate during skill cast.
+CastDefenseReduction：詠唱期間的防禦力降低倍率。
 
 ---------------------------------------
 
-CastTime: Time to cast the skill in milliseconds.
+CastTime：技能詠唱時間（毫秒）。
 
-Can be defined in scalar form or sequence map form:
-Scalar Form
+可使用純量格式或序列映射格式定義：
+純量格式
   CastTime: 1000
 
-Sequence Map Form
+序列映射格式
   CastTime:
     - Level: 1
       Time: 1000
@@ -340,13 +340,13 @@ Sequence Map Form
 
 ---------------------------------------
 
-AfterCastActDelay: Time the character cannot use skills in milliseconds.
+AfterCastActDelay：角色施放技能後無法再次使用技能的時間（毫秒）。
 
-Can be defined in scalar form or sequence map form:
-Scalar Form
+可使用純量格式或序列映射格式定義：
+純量格式
   AfterCastActDelay: 1000
 
-Sequence Map Form
+序列映射格式
   AfterCastActDelay:
     - Level: 1
       Time: 1000
@@ -361,13 +361,13 @@ Sequence Map Form
 
 ---------------------------------------
 
-AfterCastWalkDelay: Time before the character can move again in milliseconds.
+AfterCastWalkDelay：角色施放技能後恢復移動所需的時間（毫秒）。
 
-Can be defined in scalar form or sequence map form:
-Scalar Form
+可使用純量格式或序列映射格式定義：
+純量格式
   AfterCastWalkDelay: 1000
 
-Sequence Map Form
+序列映射格式
   AfterCastWalkDelay:
     - Level: 1
       Time: 1000
@@ -382,13 +382,13 @@ Sequence Map Form
 
 ---------------------------------------
 
-Duration1: Duration of the skill in milliseconds.
+Duration1：技能持續時間（毫秒）。
 
-Can be defined in scalar form or sequence map form:
-Scalar Form
+可使用純量格式或序列映射格式定義：
+純量格式
   Duration1: 1000
 
-Sequence Map Form
+序列映射格式
   Duration1:
     - Level: 1
       Time: 1000
@@ -403,13 +403,13 @@ Sequence Map Form
 
 ---------------------------------------
 
-Duration2:  Duration of the skill in milliseconds.
+Duration2：技能持續時間（毫秒）。
 
-Can be defined in scalar form or sequence map form:
-Scalar Form
+可使用純量格式或序列映射格式定義：
+純量格式
   Duration2: 1000
 
-Sequence Map Form
+序列映射格式
   Duration2:
     - Level: 1
       Time: 1000
@@ -424,13 +424,13 @@ Sequence Map Form
 
 ---------------------------------------
 
-Cooldown: Time before the character can use the same skill again in milliseconds.
+Cooldown：角色再次使用相同技能前的冷卻時間（毫秒）。
 
-Can be defined in scalar form or sequence map form:
-Scalar Form
+可使用純量格式或序列映射格式定義：
+純量格式
   Cooldown: 1000
 
-Sequence Map Form
+序列映射格式
   Cooldown:
     - Level: 1
       Time: 1000
@@ -445,13 +445,13 @@ Sequence Map Form
 
 ---------------------------------------
 
-FixedCastTime: Time that is fixed during cast of the skill in milliseconds. A value of -1 will use 20% of CastTime as FixedCastTime. See battle_config::default_fixed_castrate to adjust the rate.
+FixedCastTime：技能詠唱期間的固定詠唱時間（毫秒）。設定為 -1 時，會使用 CastTime 的 20% 作為 FixedCastTime。可透過 battle_config::default_fixed_castrate 調整比例。
 
-Can be defined in scalar form or sequence map form:
-Scalar Form
+可使用純量格式或序列映射格式定義：
+純量格式
   FixedCastTime: 1000
 
-Sequence Map Form
+序列映射格式
   FixedCastTime:
     - Level: 1
       Time: 1000
@@ -466,33 +466,33 @@ Sequence Map Form
 
 ---------------------------------------
 
-CastTimeFlags: Effects of the skill's cast time.
+CastTimeFlags：技能詠唱時間的計算旗標。
 
-IgnoreDex		- Cast time not affected by DEX.
-IgnoreStatus	- Cast time not affected by statuses (Suffragium, etc).
-IgnoreItemBonus	- Cast time not affected by item bonuses.
-
----------------------------------------
-
-CastDelayFlags: Effects of the skill's delay.
-
-IgnoreDex		- Delay not affected by DEX.
-IgnoreStatus	- Delay not affected by statuses (Suffragium, etc).
-IgnoreItemBonus	- Delay not affected by item bonuses.
-
-IgnoreDex only makes sense when battle_config::delay_dependon_dex is enabled.
+IgnoreDex		- 詠唱時間不受 DEX 影響。
+IgnoreStatus	- 詠唱時間不受狀態（Suffragium 等）影響。
+IgnoreItemBonus	- 詠唱時間不受道具加成影響。
 
 ---------------------------------------
 
-Requires: List of requirements to cast the skill.
+CastDelayFlags：技能延遲的計算旗標。
 
-HpCost: HP required to cast.
+IgnoreDex		- 延遲時間不受 DEX 影響。
+IgnoreStatus	- 延遲時間不受狀態（Suffragium 等）影響。
+IgnoreItemBonus	- 延遲時間不受道具加成影響。
 
-Can be defined in scalar form or sequence map form:
-Scalar Form
+只有在啟用 battle_config::delay_dependon_dex 時，IgnoreDex 才有作用。
+
+---------------------------------------
+
+Requires：施放技能所需條件清單。
+
+HpCost：施放技能所需的 HP。
+
+可使用純量格式或序列映射格式定義：
+純量格式
   HpCost: 10
 
-Sequence Map Form
+序列映射格式
   HpCost:
     - Level: 1
       Amount: 10
@@ -507,13 +507,13 @@ Sequence Map Form
 
 ------------------
 
-SpCost: SP required to cast.
+SpCost：施放技能所需的 SP。
 
-Can be defined in scalar form or sequence map form:
-Scalar Form
+可使用純量格式或序列映射格式定義：
+純量格式
   SpCost: 10
 
-Sequence Map Form
+序列映射格式
   SpCost:
     - Level: 1
       Amount: 10
@@ -528,13 +528,13 @@ Sequence Map Form
 
 ------------------
 
-ApCost: AP required to cast.
+ApCost：施放技能所需的 AP。
 
-Can be defined in scalar form or sequence map form:
-Scalar Form
+可使用純量格式或序列映射格式定義：
+純量格式
   ApCost: 10
 
-Sequence Map Form
+序列映射格式
   ApCost:
     - Level: 1
       Amount: 10
@@ -549,13 +549,13 @@ Sequence Map Form
 
 ------------------
 
-HpRateCost: HP rate required to cast. If positive, uses current HP, else uses Max HP.
+HpRateCost：施放技能所需的 HP 百分比。正數使用目前 HP，否則使用最大 HP。
 
-Can be defined in scalar form or sequence map form:
-Scalar Form
+可使用純量格式或序列映射格式定義：
+純量格式
   HpRateCost: 10
 
-Sequence Map Form
+序列映射格式
   HpRateCost:
     - Level: 1
       Amount: 10
@@ -570,13 +570,13 @@ Sequence Map Form
 
 ------------------
 
-SpRateCost: SP rate required to cast. If positive, uses current SP, else uses Max SP.
+SpRateCost：施放技能所需的 SP 百分比。正數使用目前 SP，否則使用最大 SP。
 
-Can be defined in scalar form or sequence map form:
-Scalar Form
+可使用純量格式或序列映射格式定義：
+純量格式
   SpRateCost: 10
 
-Sequence Map Form
+序列映射格式
   SpRateCost:
     - Level: 1
       Amount: 10
@@ -591,13 +591,13 @@ Sequence Map Form
 
 ------------------
 
-ApRateCost: AP rate required to cast. If positive, uses current AP, else uses Max AP.
+ApRateCost：施放技能所需的 AP 百分比。正數使用目前 AP，否則使用最大 AP。
 
-Can be defined in scalar form or sequence map form:
-Scalar Form
+可使用純量格式或序列映射格式定義：
+純量格式
   ApRateCost: 10
 
-Sequence Map Form
+序列映射格式
   ApRateCost:
     - Level: 1
       Amount: 10
@@ -612,13 +612,13 @@ Sequence Map Form
 
 ------------------
 
-MaxHpTrigger: Maximum amount of HP to cast the skill.
+MaxHpTrigger：允許施放技能的 HP 最大值條件。
 
-Can be defined in scalar form or sequence map form:
-Scalar Form
+可使用純量格式或序列映射格式定義：
+純量格式
   MaxHpTrigger: 10
 
-Sequence Map Form
+序列映射格式
   MaxHpTrigger:
     - Level: 1
       Amount: 10
@@ -633,13 +633,13 @@ Sequence Map Form
 
 ------------------
 
-ZenyCost: Zeny required to cast.
+ZenyCost：施放技能所需的 Zeny。
 
-Can be defined in scalar form or sequence map form:
-Scalar Form
+可使用純量格式或序列映射格式定義：
+純量格式
   ZenyCost: 10
 
-Sequence Map Form
+序列映射格式
   ZenyCost:
     - Level: 1
       Amount: 10
@@ -654,7 +654,7 @@ Sequence Map Form
 
 ------------------
 
-Weapon: Weapon required to cast.
+Weapon：施放技能所需的武器類型。
 
 All (Default)
 Fist
@@ -684,7 +684,7 @@ Huuma
 
 ------------------
 
-Ammo: Ammo required to cast.
+Ammo：施放技能所需的彈藥類型。
 
 None (Default)
 Arrow
@@ -699,13 +699,13 @@ Throwweapon
 
 ------------------
 
-AmmoAmount: Ammo amount required to cast.
+AmmoAmount：施放技能所需的彈藥數量。
 
-Can be defined in scalar form or sequence map form:
-Scalar Form
+可使用純量格式或序列映射格式定義：
+純量格式
   AmmoAmount: 10
 
-Sequence Map Form
+序列映射格式
   AmmoAmount:
     - Level: 1
       Amount: 1
@@ -720,44 +720,44 @@ Sequence Map Form
 
 ------------------
 
-State: Special state required to cast.
+State：施放技能所需的特殊狀態。
 
-None				- No special state required.
-Hidden				- Requires OPTION_HIDE, OPTION_CLOAK, or OPTION_CHASEWALK.
-Riding				- Requires OPTION_RIDING or OPTION_DRAGON.
-Falcon				- Requires OPTION_FALCON.
-Cart				- Requires OPTION_CART for pre-renewal or SC_PUSH_CART for renewal.
-Shield				- Requires a shield to be equipped.
-Recover_Weight_Rate	- Requires weight to be less than 50% for pre-renewal or 70% for renewal.
-Move_Enable			- Requires to be able to move.
-Water				- Requires to be standing in water.
-RidingDragon		- Requires OPTION_DRAGON.
-Wug					- Requires OPTION_WUG.
-RidingWug			- Requires OPTION_WUGRIDER.
-Mado				- Requires OPTION_MADOGEAR.
-ElementalSpirit		- Requires an Elemental Spirit to be summoned.
-ElementalSpirit2	- Requires an Elemental Spirit to be summoned and will be removed after.
-Peco				- Requires OPTION_RIDING.
-Sunstance			- Requires Sun/Universe Stance status be active.
-Moonstance			- Requires Moon/Universe Stance status be active.
-Starstance			- Requires Star/Universe Stance status be active.
-Universestance		- Requires Universe Stance status be active.
-
-------------------
-
-Status: Status change required to cast.
-
-For a full list, see src/map/status.hpp::sc_type.
+None				- 不需要特殊狀態。
+Hidden				- 需要 OPTION_HIDE、OPTION_CLOAK 或 OPTION_CHASEWALK。
+Riding				- 需要 OPTION_RIDING 或 OPTION_DRAGON。
+Falcon				- 需要 OPTION_FALCON。
+Cart				- Pre-Renewal 需要 OPTION_CART；Renewal 需要 SC_PUSH_CART。
+Shield				- 需要裝備盾牌。
+Recover_Weight_Rate	- Pre-Renewal 負重須低於 50%；Renewal 負重須低於 70%。
+Move_Enable			- 需要角色可以移動。
+Water				- 需要站在水中。
+RidingDragon		- 需要 OPTION_DRAGON。
+Wug					- 需要 OPTION_WUG。
+RidingWug			- 需要 OPTION_WUGRIDER。
+Mado				- 需要 OPTION_MADOGEAR。
+ElementalSpirit		- 需要召喚元素精靈。
+ElementalSpirit2	- 需要先召喚元素精靈，施放後會將其移除。
+Peco				- 需要 OPTION_RIDING。
+Sunstance			- 需要啟用 Sun／Universe Stance 狀態。
+Moonstance			- 需要啟用 Moon／Universe Stance 狀態。
+Starstance			- 需要啟用 Star／Universe Stance 狀態。
+Universestance		- 需要啟用 Universe Stance 狀態。
 
 ------------------
 
-SphereCost: Spirit sphere required to cast.
+Status：施放技能所需的狀態變更。
 
-Can be defined in scalar form or sequence map form:
-Scalar Form
+完整清單請參閱 src/map/status.hpp::sc_type。
+
+------------------
+
+SphereCost：施放技能所需的氣彈數量。
+
+可使用純量格式或序列映射格式定義：
+純量格式
   SphereCost: 10
 
-Sequence Map Form
+序列映射格式
   SphereCost:
     - Level: 1
       Amount: 1
@@ -772,9 +772,9 @@ Sequence Map Form
 
 ------------------
 
-ItemCost: Item required to cast. If the Level is supplied, then the ItemCost becomes skill level dependent.
+ItemCost：施放技能所需的道具。若有指定 Level，則道具消耗量會依技能等級變化。
 
-Levels 1 - 5 have no item cost but levels 6 - 10 require a Blue Gemstone.
+技能等級 1～5 不消耗道具；等級 6～10 需要藍色魔力礦石。
   ItemCost:
     - Item: Blue_Gemstone
       Amount: 1
@@ -792,20 +792,20 @@ Levels 1 - 5 have no item cost but levels 6 - 10 require a Blue Gemstone.
       Amount: 1
       Level: 10
 
-# All levels require a Blue Gemstone.
+# 所有技能等級都需要藍色魔力礦石。
   ItemCost:
     - Item: Blue_Gemstone
       Amount: 1
 
 ------------------
 
-GiveAp: AP given on successful casting.
+GiveAp：成功施放技能後獲得的 AP。
 
-Can be defined in scalar form or sequence map form:
-Scalar Form
+可使用純量格式或序列映射格式定義：
+純量格式
   GiveAp: 10
 
-Sequence Map Form
+序列映射格式
   GiveAp:
     - Level: 1
       Amount: 10
@@ -820,40 +820,40 @@ Sequence Map Form
 
 ------------------
 
-Equipment: Equipped item required to cast.
+Equipment：施放技能時必須裝備的道具。
 
 ---------------------------------------
 
-Unit: Skill unit values.
+Unit：技能單位設定值。
 
-Id: Skill unit ID.
+Id：技能單位 ID。
 
-For a full list, see src/map/skill.hpp::e_skill_unit_id.
-
-------------------
-
-AlternateId: Alternate skill unit ID.
-
-For a full list, see src/map/skill.hpp::e_skill_unit_id.
+完整清單請參閱 src/map/skill.hpp::e_skill_unit_id。
 
 ------------------
 
-Layout: Skill unit layout.
+AlternateId：替代技能單位 ID。
 
--1	- Screen-wide.
- 0	- No splash.
-All other values follow the formula: value * 2 + 1
+完整清單請參閱 src/map/skill.hpp::e_skill_unit_id。
+
+------------------
+
+Layout：技能單位的範圍配置。
+
+-1	- 全螢幕範圍。
+ 0	- 無範圍效果。
+其他數值依照公式計算：value * 2 + 1
  1	- 3x3
  2	- 5x5
  3	- 7x7
  4	- 9x9
  5	- 11x11
 
-Can be defined in scalar form or sequence map form:
-Scalar Form
+可使用純量格式或序列映射格式定義：
+純量格式
   Layout: 10
 
-Sequence Map Form
+序列映射格式
   Layout:
     - Level: 1
       Size: 1
@@ -868,13 +868,13 @@ Sequence Map Form
 
 ------------------
 
-Range: Skill unit range.
+Range：技能單位的作用距離。
 
-Can be defined in scalar form or sequence map form:
-Scalar Form
+可使用純量格式或序列映射格式定義：
+純量格式
   Range: 10
 
-Sequence Map Form
+序列映射格式
   Range:
     - Level: 1
       Size: 1
@@ -889,45 +889,45 @@ Sequence Map Form
 
 ------------------
 
-Interval: Skill unit interval in milliseconds.
+Interval：技能單位的作用間隔（毫秒）。
 
 ------------------
 
-Target: Skill unit target type.
+Target：技能單位的目標類型。
 
-Friend		- Targets Party, Guild, Guild Allies, and neutral players.
-Party		- Targets Party.
-Ally		- Targets Party and Guild and Guild Allies.
-Guild		- Targets Guild and Guild Allies.
-All			- Targets all. (Default)
-Enemy		- Targets enemy.
-Self		- Targets self.
-SameGuild	- Targets Guild but not Guild Allies.
-
-------------------
-
-Flag: Skill unit flags.
-
-None				- No flags.
-NoEnemy				- If battle_config::defunit_not_enemy is enabled, the Target is changed to Friend.
-NoReiteration		- Spell cannot be stacked.
-NoFootSet			- Spell cannot be cast near/on targets.
-NoOverlap			- Spell effects do not overlap.
-PathCheck			- Only cells with a shootable path will be placed.
-NoPc				- Spell cannot affect players.
-NoMob				- Spell cannot affect mobs.
-Skill				- Spell can affect skills.
-Dance				- Dance unit.
-Ensemble			- Duet unit.
-Song				- Song unit.
-DualMode			- Spell has effects both at an interval and when you step in/out.
-NoKnockback			- Cannot be knocked back (only unit that can be damaged).
-RangedSingleUnit	- Layout hack, use layout range property but only display center.
-CrazyWeedImmune		- Immune to GN_CRAZYWEED.
-RemovedByFireRain	- Removed by RL_FIRE_RAIN.
-KnockbackGroup		- Knock back a whole skill group (by default, skill unit is knocked back by each unit).
-HiddenTrap			- Hidden trap. See battle_config::traps_setting to enable this flag.
+Friend		- 目標為隊伍、公會、公會盟友及中立玩家。
+Party		- 目標為隊伍成員。
+Ally		- 目標為隊伍、公會及公會盟友。
+Guild		- 目標為公會及公會盟友。
+All			- 目標為所有對象。（預設）
+Enemy		- 目標為敵人。
+Self		- 目標為自身。
+SameGuild	- 目標為同公會成員，不包含公會盟友。
 
 ------------------
 
-Status: Status Change that is associated to the skill. The status is used in association with the status.yml database.
+Flag：技能單位旗標。
+
+None				- 不設定任何旗標。
+NoEnemy				- 啟用 battle_config::defunit_not_enemy 時，Target 會變更為 Friend。
+NoReiteration		- 技能效果不可重疊堆疊。
+NoFootSet			- 不可在目標附近／目標所在位置施放。
+NoOverlap			- 技能效果不可互相重疊。
+PathCheck			- 只會放置在具有可射擊路徑的格子上。
+NoPc				- 技能不可影響玩家。
+NoMob				- 技能不可影響怪物。
+Skill				- 技能可影響其他技能單位。
+Dance				- 舞蹈單位。
+Ensemble			- 合奏單位。
+Song				- 歌曲單位。
+DualMode			- 技能會定時產生效果，並在單位進入／離開範圍時觸發效果。
+NoKnockback			- 不會被擊退（僅影響可受到傷害的單位）。
+RangedSingleUnit	- 範圍配置特殊處理：使用 layout range 屬性，但只顯示中心位置。
+CrazyWeedImmune		- 免疫 GN_CRAZYWEED。
+RemovedByFireRain	- 會被 RL_FIRE_RAIN 移除。
+KnockbackGroup		- 將整組技能單位一併擊退（預設情況下，每個技能單位會分別受到擊退）。
+HiddenTrap			- 隱藏陷阱。啟用此旗標的設定請參閱 battle_config::traps_setting。
+
+------------------
+
+Status：與技能關聯的狀態變更；此狀態會搭配 status.yml 資料庫使用。
