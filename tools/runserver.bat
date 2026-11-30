@@ -53,7 +53,7 @@ call :startMap
 goto :EOF
 
 :Start
-echo "Starting all serv"
+echo "正在啟動所有伺服器"
 set "restart_mode=off"
 call :startLogin
 call :startChar
