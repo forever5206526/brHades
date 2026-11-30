@@ -1,14 +1,14 @@
-//===== rAthena Script =======================================
-//= Sample: Dynamic Shop
+//===== rAthena 腳本範例 =======================================
+//= 範例：動態商店
 //===== By: ==================================================
 //= Lance
-//===== Last Updated: ========================================
+//===== 最後更新： ========================================
 //= 20140208
-//===== Description: ========================================= 
-//= Contains commands needed for a dynamic shop.
+//===== 說明： ========================================= 
+//= 包含動態商店所需的腳本指令。
 //============================================================
 
-// Dummy shop to insert items into:
+// 用來加入道具的測試商店：
 -	shop	dyn_shop1	-1,501:50.
 
 prontera,181,200,4	script	Dynamic Shop	123,{
@@ -58,7 +58,7 @@ OnBuyItem:
 				getitem 501, @bought_quantity[.@i];
 				$@rpotsleft -= @bought_quantity[.@i];
 			} else {
-				mes "You have insufficient cash.";
+				mes "您的現金不足。";
 				close;
 			}
 		} else /*if (@bought_nameid[.@i] == 502)*/ {
@@ -75,14 +75,14 @@ OnBuyItem:
 				getitem 502, @bought_quantity[.@i];
 				$@opotsleft -= @bought_quantity[.@i];
 			} else {
-				mes "You have insufficient cash.";
+				mes "您的現金不足。";
 				close;
 			}
 		}
 	}
 	deletearray @bought_quantity, getarraysize(@bought_quantity);
 	deletearray @bought_nameid, getarraysize(@bought_nameid);
-	mes "Trade done.";
+	mes "交易完成。";
 	close;
 
 OnInit:
