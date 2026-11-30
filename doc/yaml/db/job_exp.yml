@@ -1,60 +1,60 @@
 ###########################################################################
-# Job Database
+# 職業資料庫
 ###########################################################################
 #
-# Job Settings
+# 職業設定
 #
 ###########################################################################
-# - Jobs:                    List of jobs associated to group.
-#     Job                    Job name.
-#   MaxWeight                Base maximum weight. (Default: 20000)
-#   HpFactor                 Exponential HP increase. Per base level: [HpFactor * BaseLv / 100]. Used when macro HP_SP_TABLES is disabled. (Default: 0)
-#   HpIncrease               Linear HP increase. Per base level: [HpIncrease / 100]. Used when macro HP_SP_TABLES is disabled. (Default: 500)
-#   SpIncrease               Linear SP increase. Per base level: [SpIncrease / 100]. Used when macro HP_SP_TABLES is disabled. (Default: 100)
-#   BaseASPD:                Base ASPD for each weapon type. (Default: 2000)
-#     Weapon                 Weapon type with associated ASPD.
-#   BonusStats:              Job level bonus stats/traits.
-#     - Level                Job level.
-#       Str                  Stength increase amount. (Default: 0)
-#       Agi                  Agility increase amount. (Default: 0)
-#       Vit                  Vitality increase amount. (Default: 0)
-#       Int                  Intelligence increase amount. (Default: 0)
-#       Dex                  Dexterity increase amount. (Default: 0)
-#       Luk                  Luck increase amount. (Default: 0)
-#       Pow                  Power increase amount. (Default: 0)
-#       Sta                  Stamina increase amount. (Default: 0)
-#       Wis                  Wisdom increase amount. (Default: 0)
-#       Spl                  Spell increase amount. (Default: 0)
-#       Con                  Concentration increase amount. (Default: 0)
-#       Crt                  Creative increase amount. (Default: 0)
-#   MaxStats:                Maximum stats/traits applicable. (Default: battle_config::max_*_parameter)
-#     Str                    Strength.
-#     Agi                    Agility.
-#     Vit                    Vitality.
-#     Int                    Intelligence.
-#     Dex                    Dexterity.
-#     Luk                    Luck.
-#     Pow                    Power.
-#     Sta                    Stamina.
-#     Wis                    Wisdom.
-#     Spl                    Spell.
-#     Con                    Concentration.
-#     Crt                    Creative.
-#   MaxBaseLevel             Maximum base level. (Default: MAX_LEVEL)
-#   BaseExp:                 Base experience per level.
-#     - Level                Base level.
+# - Jobs:                    與群組相關聯的職業清單。
+#     Job                    職業名稱。
+#   MaxWeight                基礎最大負重量。（預設值：20000）
+#   HpFactor                 HP 指數成長值。每個 Base 等級依 [HpFactor * BaseLv / 100] 計算。停用 HP_SP_TABLES 巨集時使用。（預設值：0）
+#   HpIncrease               HP 線性成長值。每個 Base 等級依 [HpIncrease / 100] 計算。停用 HP_SP_TABLES 巨集時使用。（預設值：500）
+#   SpIncrease               SP 線性成長值。每個 Base 等級依 [SpIncrease / 100] 計算。停用 HP_SP_TABLES 巨集時使用。（預設值：100）
+#   BaseASPD:                各武器類型的基礎 ASPD。（預設值：2000）
+#     Weapon                 對應 ASPD 的武器類型。
+#   BonusStats:              Job 等級提供的基本能力值／特性加成。
+#     - Level                Job 等級。
+#       Str                  STR 增加量。（預設值：0）
+#       Agi                  AGI 增加量。（預設值：0）
+#       Vit                  VIT 增加量。（預設值：0）
+#       Int                  INT 增加量。（預設值：0）
+#       Dex                  DEX 增加量。（預設值：0）
+#       Luk                  LUK 增加量。（預設值：0）
+#       Pow                  POW 增加量。（預設值：0）
+#       Sta                  STA 增加量。（預設值：0）
+#       Wis                  WIS 增加量。（預設值：0）
+#       Spl                  SPL 增加量。（預設值：0）
+#       Con                  CON 增加量。（預設值：0）
+#       Crt                  CRT 增加量。（預設值：0）
+#   MaxStats:                適用的基本能力值／特性上限。（預設值：battle_config::max_*_parameter）
+#     Str                    力量。
+#     Agi                    敏捷。
+#     Vit                    體質。
+#     Int                    智力。
+#     Dex                    靈巧。
+#     Luk                    幸運。
+#     Pow                    力量特性。
+#     Sta                    耐力特性。
+#     Wis                    智慧特性。
+#     Spl                    法術特性。
+#     Con                    專注特性。
+#     Crt                    創造特性。
+#   MaxBaseLevel             最高 Base 等級。（預設值：MAX_LEVEL）
+#   BaseExp:                 各等級所需的 Base 經驗值。
+#     - Level                Base 等級。
 #       Exp                  Base experience.
 #   MaxJobLevel              Maximum job level. (Default: MAX_LEVEL)
 #   JobExp:                  Job experience per level.
-#     - Level                Job level.
+#     - Level                Job 等級。
 #       Exp                  Job experience.
 #   BaseHp:                  Base HP per base level.
-#     - Level                Base level.
+#     - Level                Base 等級。
 #       Hp                   Base HP.
 #   BaseSp:                  Base SP per base level.
-#     - Level                Base level.
+#     - Level                Base 等級。
 #       Sp                   Base SP.
 #   BaseAp:                  Base AP per base level.
-#     - Level                Base level.
+#     - Level                Base 等級。
 #       Ap                   Base AP.
 ###########################################################################
