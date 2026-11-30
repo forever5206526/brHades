@@ -1,194 +1,85 @@
-//===== Documentação do rAthena ================================
-//= Referência do Banco de Dados de Disponibilidade de Monstros do rAthena
-//===== Por: ===================================================
-//= Equipe de Desenvolvimento do rAthena
-//===== Última Atualização: ===================================
+//===== rAthena 文件說明 =====================================
+//= rAthena 怪物外觀資料庫參考
+//===== 作者：=================================================
+//= rAthena 開發團隊
+//===== 最後更新：=============================================
 //= 20191213
-//===== Descrição: ============================================
-//= Explicação do arquivo mob_avail.yml e sua estrutura.
+//===== 說明：=================================================
+//= 說明 mob_avail.yml 檔案及其結構。
 //=============================================================
 
 ---------------------------------------
 
-Mob: O nome AEGIS do monstro.
+Mob：怪物的 AEGIS 名稱。
 
 ---------------------------------------
 
-Sprite: O nome do sprite para o qual o monstro será alterado.
+Sprite：怪物要變更成的外觀精靈圖名稱。
 
-Isso pode ser outro monstro, um jogador (com prefixo 'JOB_') ou um NPC. Ao usar um sprite de NPC,
-o prefixo não é necessário no banco de dados mob_avail, pois o mecanismo de script o removerá.
+可以指定其他怪物、玩家（名稱前綴為 'JOB_'）或 NPC。
+若使用 NPC 外觀，mob_avail 資料庫中不需要加上前綴，因為腳本引擎會自動移除該前綴。
 
-Exemplo:
+範例：
   - Mob: POPORING
-    Sprite: PORING # Isso transformará o Poporing em um Poring.
+    Sprite: PORING # 將波波利變更為波利。
 
   - Mob: PORING
-    Sprite: JOB_STALKER # Isso transformará o Poring em um Stalker.
+    Sprite: JOB_STALKER # 將波利變更為神行太保。
 
   - Mob: WOLF
-    Sprite: 4_M_BARBER # Isso transformará o Lobo no NPC Barbeiro.
+    Sprite: 4_M_BARBER # 將狼變更為理髮師 NPC。
 
-Essas constantes podem ser encontradas em src/map/script_constants.hpp.
-
----------------------------------------
-
-Sexo: O sexo a ser exibido se o Sprite for um jogador.
-
-Tipos válidos:
-	Feminino
-	Masculino
+這些常數可在 src/map/script_constants.hpp 中找到。
 
 ---------------------------------------
 
-HairStyle: O ID do estilo de cabelo a ser exibido se o Sprite for um jogador.
+Sex：若 Sprite 為玩家，則指定要顯示的性別。
 
----------------------------------------
-
-HairColor: O ID da cor do cabelo a ser exibida se o Sprite for um jogador.
-
----------------------------------------
-
-ClothColor: O ID da cor da roupa a ser exibida se o Sprite for um jogador.
-
----------------------------------------
-
-Arma: O nome AEGIS do item a ser exibido se o Sprite for um jogador.
-
----------------------------------------
-
-Escudo: O nome AEGIS do item a ser exibido se o Sprite for um jogador.
-
----------------------------------------
-
-CabeçaSuperior: O nome AEGIS do item a ser exibido se o Sprite for um jogador.
-
----------------------------------------
-
-CabeçaMeio: O nome AEGIS do item a ser exibido se o Sprite for um jogador.
-
----------------------------------------
-
-CabeçaInferior: O nome AEGIS do item a ser exibido se o Sprite for um jogador.
-
----------------------------------------
-
-PetEquip: O nome AEGIS do item a ser exibido se o Monstro for um animal de estimação válido.
-
----------------------------------------
-
-Opções: A opção de visualização a ser aplicada ao Monstro.
-
-Tipos válidos:
-	Sight
-	Cart1
-	Falcon
-	Riding
-	Cart2
-	Cart3
-	Cart4
-	Cart5
-	Orcish
-	Wedding
-	Ruwach
-	Flying
-	Xmas
-	Transform
-	Summer
-	Dragon1
-	Wug
-	WugRider
-	MadoGear
-	Dragon2
-	Dragon3
-	Dragon4
-	Dragon5
-	Hanbok
-	Oktoberfest
-	Summer2
-
-//===== rAthena Documentation ================================
-//= rAthena Monster Availability Database Reference
-//===== By: ==================================================
-//= rAthena Dev Team
-//===== Last Updated: ========================================
-//= 20191213
-//===== Description: =========================================
-//= Explanation of the mob_avail.yml file and structure.
-//============================================================
-
----------------------------------------
-
-Mob: The AEGIS name of the monster.
-
----------------------------------------
-
-Sprite: The name of the sprite the monster will be changed to.
-
-This can be another mob, a player (prefixed with 'JOB_'), or an NPC. When using an NPC sprite,
-the prefix is not required in the mob_avail database as the script engine will strip it.
-
-Example:
-  - Mob: POPORING
-    Sprite: PORING # This will change the Poporing into a Poring.
-
-  - Mob: PORING
-    Sprite: JOB_STALKER # This will change the Poring into a Stalker.
-
-  - Mob: WOLF
-    Sprite: 4_M_BARBER # This will change the Wolf into the Barber NPC.
-
-These constants can be found in src/map/script_constants.hpp.
-
----------------------------------------
-
-Sex: The sex to be displayed if the Sprite is a player.
-
-Valid types:
+有效值：
 	Female
 	Male
 
 ---------------------------------------
 
-HairStyle: The hair style ID to be displayed if the Sprite is a player.
+HairStyle：若 Sprite 為玩家，則指定要顯示的髮型 ID。
 
 ---------------------------------------
 
-HairColor: The hair color ID to be displayed if the Sprite is a player.
+HairColor：若 Sprite 為玩家，則指定要顯示的頭髮顏色 ID。
 
 ---------------------------------------
 
-ClothColor: The cloth color ID to be displayed if the Sprite is a player.
+ClothColor：若 Sprite 為玩家，則指定要顯示的服裝顏色 ID。
 
 ---------------------------------------
 
-Weapon: The AEGIS name of the item to be displayed if the Sprite is a player.
+Weapon：若 Sprite 為玩家，則指定要顯示道具的 AEGIS 名稱。
 
 ---------------------------------------
 
-Shield: The AEGIS name of the item to be displayed if the Sprite is a player.
+Shield：若 Sprite 為玩家，則指定要顯示道具的 AEGIS 名稱。
 
 ---------------------------------------
 
-HeadTop: The AEGIS name of the item to be displayed if the Sprite is a player.
+HeadTop：若 Sprite 為玩家，則指定要顯示頭部上方裝飾道具的 AEGIS 名稱。
 
 ---------------------------------------
 
-HeadMid: The AEGIS name of the item to be displayed if the Sprite is a player.
+HeadMid：若 Sprite 為玩家，則指定要顯示頭部中間裝飾道具的 AEGIS 名稱。
 
 ---------------------------------------
 
-HeadLow: The AEGIS name of the item to be displayed if the Sprite is a player.
+HeadLow：若 Sprite 為玩家，則指定要顯示頭部下方裝飾道具的 AEGIS 名稱。
 
 ---------------------------------------
 
-PetEquip: The AEGIS name of the item to be displayed if the Mob is a valid pet.
+PetEquip：若 Mob 是有效寵物，則指定要顯示道具的 AEGIS 名稱。
 
 ---------------------------------------
 
-Options: The view option to be applied to the Mob.
+Options：套用至 Mob 的外觀選項。
 
-Valid types:
+有效值：
 	Sight
 	Cart1
 	Falcon
