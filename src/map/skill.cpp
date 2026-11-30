@@ -26116,7 +26116,7 @@ static bool skill_parse_row_changematerialdb( char* split[], size_t columns, siz
 	}
 
 	if (x >= MAX_SKILL_PRODUCE_DB) {
-		ShowError("skill_parse_row_changematerialdb：Change Material 不支援物品 ID（%u）。\n", nameid);
+		ShowError("skill_parse_row_changematerialdb：變更材料功能不支援物品 ID（%u）。\n", nameid);
 		return false;
 	}
 
