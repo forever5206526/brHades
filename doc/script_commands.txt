@@ -3071,15 +3071,14 @@ EQI_COMPOUND_ON：觸發此腳本的物品欄位（物品腳本環境中的預�
 
 *obtertempos()
 
-Esta função retornará a posição do equipamento do qual o
-a função é chamada. (veja constantes EQP_*)
+此函式會回傳呼叫此函式之裝備物品的裝備位置（參閱 EQP_* 常數）。
 
-Esta função deve ser usada em scripts de itens.
+此函式應用於物品腳本。
 
 ---------------------------------------
 //
-2,1.- Fim dos comandos relacionados aos itens.
-//
+2.1. 物品相關指令結束。
+// 
 ---------------------------------------
 
 *getmapxy("<地圖名稱變數>",<X 座標變數>,<Y 座標變數>{,<類型>,"<搜尋值>"})
