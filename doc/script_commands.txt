@@ -6902,16 +6902,16 @@ On5secs:
 1 - 若指定 NPC 尚有等待執行的 "OnTimer<ticks>:" 標籤，則回傳 1。
 2 - 回傳計時器已觸發及即將觸發指定 NPC 的 "OnTimer<tick>:" 標籤次數。
 
-Exemplo 1:
+範例 1：
 
-	<Cabeçalho NPC> {
+	<NPC 標頭> {
 	// 必須使用 attachnpctimer，因為下方的 mes 指令需要附加 RID。
 		attachnpctimer;
 		initnpctimer;
-		npctalk "Não posso falar agora, me dê 10 segundos";
+		npctalk "我現在無法說話，請給我 10 秒鐘。";
 		end;
 	OnTimer5000:
-		npctalk "Ok, mais 5 segundos";
+		npctalk "好的，再等 5 秒鐘。";
 		end;
 	OnTimer6000:
 		npctalk "4";
@@ -7551,22 +7551,22 @@ Battle flag 定義於 battle/*.conf 檔案中，也用於 Lupus 的動態倍率�
 
 這些指令會讓指定的 NPC 物件在地圖上移動。
 
-'npcspeed' 會將 NPC 的行走速度永久設定為指定數值。 Como no
-@speed comando GM, MAX_WALK_SPEED (1000) é a velocidade mais lenta possível enquanto MIN_WALK_SPEED (20) é a mais rápida
-可能（瞬間移動）。DEFAULT_NPC_WALK_SPEED（200）是 NPC 的預設行走速度。
+'npcspeed' 會將 NPC 的行走速度永久設定為指定數值。與 GM 指令 @speed 相同，
+MAX_WALK_SPEED（1000）代表最慢速度，MIN_WALK_SPEED（20）代表最快速度（瞬間移動）。
+DEFAULT_NPC_WALK_SPEED（200）是 NPC 的預設行走速度。
 
 'npcwalkto' 會讓 NPC sprite 朝目前地圖上的指定座標移動。
 NPC 開始移動後，腳本就會立即繼續執行。
 
 'npcstop' 會停止 NPC 的移動。
 
-O valor <flag> em npcstop afeta como a unidade é parada. Os seguintes flags são valores bitwiif (podem ser combinados usando o operador pipe):
-	USW_NONE = A unidade continuará caminhando até seu destino original.
-	USW_FIXPOS = Emita um pacote fixpos posteriormente.
-	USW_MOVE_ONCE = Força a unidade a mover uma célula, caso ainda não o tenha feito.
-	USW_MOVE_FULL_CELL = Habilita a movimentação para a próxima célula quando a unidade já estiver na metade do caminho (pode causar efeitos colaterais ao tocar/colocar, como uma alteração de mapa com script).
-	USW_FORCE_STOP = Forçar parada de movimento.
-Padrão: USW_FIXPOS | USW_MOVE_FULL_CELL | USW_FORCE_STOP
+npcstop 的 <旗標> 會影響單位停止移動的方式。以下旗標採用位元遮罩，可使用位元 OR 運算子（|）組合：
+	USW_NONE：單位會繼續朝原本的目的地移動。
+	USW_FIXPOS：稍後傳送 fixpos 封包。
+	USW_MOVE_ONCE：若單位尚未移動，則強制其移動一格。
+	USW_MOVE_FULL_CELL：若單位已移動至路徑的一半，則允許其繼續移動至下一格；此設定可能在觸碰／放置等情境造成副作用，例如觸發地圖切換腳本。
+	USW_FORCE_STOP：強制停止移動。
+預設值：USW_FIXPOS | USW_MOVE_FULL_CELL | USW_FORCE_STOP
 
 移動期間仍可點擊 NPC，但呼叫 NPC 會使其停止移動；此時 NPC 的座標可能與客戶端
 根據速度及移動狀態計算出的座標不同。
@@ -8519,7 +8519,7 @@ NPC 的參數（索引）如下：
 	// 取得這些資料後，就能依需求顯示或操作該 NPC；不必在 'setunitdata' 之前執行此步驟。
 	getunitdata .GID,.@por_arr;
 
-	// Defina o HP máximo do Poring para 1000 (o HP atual também será atualizado para 1000).
+	// 將波利的最大 HP 設為 1000（目前 HP 也會同步更新為 1000）。
 	setunitdata .GID,UMOB_MAXHP,1000;
 
 ---------------------------------------
@@ -9554,7 +9554,7 @@ OnInit:
 *changequest <ID>,<ID2>{,<id_char>};
 
 從使用者的任務紀錄中移除指定的 <ID> 任務。
-Adicione a missão <ID2> ao registro de missões e o estado será "ativo".
+將 <ID2> 任務加入任務紀錄，並將任務狀態設為「進行中」。
 
 ---------------------------------------
 
@@ -10287,7 +10287,7 @@ $@partymembercount 是找到的隊伍成員數量。
 	}
 	for ( .@i = 0; .@i < $@partymembercount; .@i++ ) {
 		if ( .@partymembercid[.@i] != $@partymembercid[.@i] ) {
-			mes "Você fez mudanças no seu grupo!";
+			mes "你的隊伍成員已經變更！";
 			close;
 		}
 	}
