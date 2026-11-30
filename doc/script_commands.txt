@@ -5372,15 +5372,15 @@ Os níveis de pratos válidos são:
 'autoequip' 則會在玩家取得指定物品時自動裝備。
 'autoequip' 的選項參數為 1 或 0，1 代表啟用，0 代表停用。
 
-Exemplos:
+範例：
 
-//Isso equipará um 1104 (falchion) no personagem, se estiver no inventário.
+// 若角色物品欄持有 1104（闊劍），此範例會將其裝備。
 	equipar 1104;
 
-//O personagem invocado agora equipará automaticamente uma cimitarra quando ela for saqueada.
+// 角色取得彎刀時，現在會自動裝備該物品。
 	autoequipamento 1104,1;
 
-//O personagem invocado não equipará mais uma cimitarra automaticamente.
+// 角色不再自動裝備取得的彎刀。
 	autoequipamento 1104,0;
 
 ---------------------------------------
@@ -5389,42 +5389,38 @@ Exemplos:
 
 開啟購買商店的準備視窗，效果與技能「開設購買商店」相同，但不需要消耗技能要求的物品。
 可使用的欄位數量由伺服器限制為
-um máximo de 5 slots por padrão.
+預設最多可使用 5 個欄位。
 
 Exemplo:
-	// Dá ao jogador a oportunidade de comprar 4 tipos diferentes de itens.
+	// 讓玩家有機會購買 4 種不同的物品。
 	comprandoloja 4;
 
 ---------------------------------------
 
 *searchstores <usos>,<efeito>{,"<nome do mapa>"};
 
-Invoca a janela de pesquisa da loja, que permite pesquisar tanto por vendas
-e comprar lojas.
+開啟商店搜尋視窗，可搜尋販售商店及購買商店。
 
-O parâmetro <uses> indica quantas pesquisas podem ser iniciadas
-antes que a janela tenha que ser reaberta.
+<uses> 參數表示視窗關閉前可以執行的搜尋次數。
 
-O parâmetro <efeito> afeta o que acontece quando um item de resultado é clicado duas vezes
-e pode ser um dos seguintes:
+<effect> 參數會決定使用者連按兩下搜尋結果物品時的動作，可使用下列其中一種值：
 
-	SEARCHSTORE_EFFECT_NORMAL: Mostra a posição da loja no minimapa e destaca a
-								placa de loja com cor amarela, quando a loja está no mesmo mapa
-								como o jogador que invoca.
-	SEARCHSTORE_EFFECT_REMOTE: Abre a loja diretamente, independentemente da distância.
+	SEARCHSTORE_EFFECT_NORMAL：在小地圖上顯示商店位置；若商店與呼叫者位於同一張地圖，
+								也會以黃色標示商店招牌。
+	SEARCHSTORE_EFFECT_REMOTE：不受距離限制，直接開啟商店。
 	
-O parâmetro opcional <nome do mapa> indica o nome do mapa onde as lojas serão pesquisadas.
-Se não for definido, a busca será feita no mapa em que o personagem que o invoca está atualmente.
-Valores especiais para <nome do mapa> são:
+選用參數 <地圖名稱> 用來指定搜尋商店的地圖。
+若未設定，則會搜尋呼叫者角色目前所在的地圖。
+<地圖名稱> 可使用以下特殊值：
 
-	"this": pesquisará lojas no mapa onde o personagem invocador está atualmente. (padrão)
-	"all": pesquisará lojas em todos os mapas.
+	"this"：搜尋呼叫者角色目前所在地圖的商店（預設值）。
+	"all"：搜尋所有地圖中的商店。
 
-Exemplos:
-	// Item Vending_Search_Scroll (10 usos, efeito: mostrar marca no minimapa, mapa atual)
+範例：
+	// 販售搜尋卷軸（10 次使用，效果：在小地圖標示商店，搜尋目前地圖）
 	lojas de pesquisa 10, SEARCHSTORE_EFFECT_NORMAL;
 	
-	// Pesquisar lojas (1 uso, efeito: abrir loja, todos os mapas no servidor)
+	// 搜尋商店（1 次使用，效果：直接開啟商店，搜尋伺服器中的所有地圖）
 	searchstores 1, SEARCHSTORE_EFFECT_REMOTE, "todos";
 
 ---------------------------------------
@@ -5432,25 +5428,23 @@ Exemplos:
 *enable_command;
 *disable_command;
 
-Esses comandos alternam a capacidade de usar atcommand ao interagir com um NPC.
+這些指令會切換玩家與 NPC 互動時使用管理指令（atcommand）的功能。
 
-A configuração padrão, 'atcommand_disable_npc', é definida em 'conf/battle/gm.conf'.
+預設設定 'atcommand_disable_npc' 定義於 'conf/battle/gm.conf'。
 
 ---------------------------------------
 //
-4,1.- Fim dos comandos relacionados a itens
+4.1. 物品相關指令結束
 //
 ---------------------------------------
 
 *armazenamento aberto;
 
-Isso abrirá a janela de armazenamento Kafra do personagem no cliente conectado ao
-invocando personagem. Pode ser usado de qualquer tipo de NPC ou script de item, não apenas
-limitado à equipe da Kafra.
+此指令會在目前附加角色所連線的客戶端開啟 Kafra 倉庫視窗。
+任何類型的 NPC 或物品腳本都可以使用，不限於 Kafra NPC。
 
-A janela de armazenamento abre independentemente de haver diálogos de NPC abertos ou
-não, mas é preferível fechar a caixa de diálogo antes de exibir o armazenamento
-janela, para evitar qualquer interrupção quando ambas as janelas se sobrepõem.
+無論目前是否開啟 NPC 對話視窗，倉庫視窗都會開啟。
+但建議先關閉對話視窗，再顯示倉庫，以免兩個視窗重疊而造成操作中斷。
 
     mes "Feche esta janela para abrir seu armazenamento.";
     close2;
@@ -5461,15 +5455,14 @@ janela, para evitar qualquer interrupção quando ambas as janelas se sobrepõem
 
 *openstorage2 <id_de_armazenamento>{,<modo>{,<id_da_conta>}};
 
-Assim como o comando 'openstorage', exceto que este comando pode abrir armazenamentos adicionais
-pelo <storage_id> especificado. Para <storage_id>, leia o conf/inter_server.yml
-para grupos de armazenamento.
+此指令與 'openstorage' 相同，但可透過指定的 <storage_id> 開啟額外倉庫。
+<storage_id> 對應的倉庫群組請參閱 conf/inter_server.yml。
 
-Os valores para <mode> são:
-	STOR_MODE_NONE: O jogador só pode ler as entradas de armazenamento.
-	STOR_MODE_GET: O jogador pode obter itens do armazenamento.
-	STOR_MODE_PUT: O jogador pode colocar itens no armazenamento.
-	STOR_MODE_ALL: O jogador pode pegar e colocar itens no armazenamento. (padrão)
+<mode> 可使用以下數值：
+	STOR_MODE_NONE：玩家只能查看倉庫內容。
+	STOR_MODE_GET：玩家可以從倉庫取出物品。
+	STOR_MODE_PUT：玩家可以將物品存入倉庫。
+	STOR_MODE_ALL：玩家可以從倉庫存入及取出物品（預設值）。
 
 Exemplo:
 	if (status_vip(STATUS_VIP_ATIVO)) {
