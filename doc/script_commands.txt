@@ -5342,39 +5342,35 @@ Os níveis de pratos válidos são:
 *delequip <slot de equipamento>{,<char_id>};
 
 此指令會摧毀呼叫者角色指定裝備欄位中目前穿戴的物品。
-可用裝備欄位的完整清單請參閱
-slots veja 'getequipid'.
+可用裝備欄位的完整清單請參閱 'getequipid'。
 
-Este comando retornará 1 se um item foi excluído e 0 caso contrário.
+刪除物品時回傳 1；否則回傳 0。
 
 ---------------------------------------
 
 *breakequip <slot de equipamento>{,<char_id>};
 
-Este comando quebrará e desequipará tudo o que estiver equipado no momento.
-invocando o slot de equipamento especificado do personagem. Para uma lista completa de possíveis
-slots de equipamento veja 'getequipid'.
+此指令會使呼叫者角色指定裝備欄位中目前穿戴的所有物品損壞，並將其卸下。
+可用裝備欄位的完整清單請參閱 'getequipid'。
 
-Este comando retornará 1 se um item estiver quebrado e 0 caso contrário.
+物品成功損壞時回傳 1；否則回傳 0。
 
 ---------------------------------------
 
 *limpar item {<char_id>};
 
-Este comando destruirá todos os itens que o personagem invocador tem em seu
-inventário (incluindo itens equipados). Não afetará nada mais, como
-armazenamento ou carrinho.
+此指令會摧毀呼叫者角色物品欄中的所有物品（包括已裝備的物品）。
+不會影響其他位置的物品，例如個人倉庫或手推車。
 
 ---------------------------------------
 
 *equipar <id do item>{,<id_do_caractere>};
 *autoequip <id do item>,<opção>;
 
-Esses comandos servem para equipar um equipamento no personagem anexado.
-A função equipar equipará o ID do item fornecido quando o jogador tiver
-este item em seu inventário, enquanto a função de autoequipamento irá
-equipar o ID do item fornecido quando este for saqueado. O parâmetro de opção de
-o autoequip é 1 ou 0, 1 para ligá-lo e 0 para desligá-lo.
+這些指令用於替目前附加的角色裝備物品。
+'equip' 會在玩家物品欄持有指定物品時裝備該物品；
+'autoequip' 則會在玩家取得指定物品時自動裝備。
+'autoequip' 的選項參數為 1 或 0，1 代表啟用，0 代表停用。
 
 Exemplos:
 
@@ -5391,8 +5387,8 @@ Exemplos:
 
 *buyingstore <slots>;
 
-Invoca a janela de preparação da loja de compras, como a habilidade 'Abrir loja de compras',
-sem o requisito do item. A quantidade de slots é limitada pelo servidor para
+開啟購買商店的準備視窗，效果與技能「開設購買商店」相同，但不需要消耗技能要求的物品。
+可使用的欄位數量由伺服器限制為
 um máximo de 5 slots por padrão.
 
 Exemplo:
