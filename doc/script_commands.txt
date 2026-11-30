@@ -10122,99 +10122,94 @@ será escolhido. Veja 'db/homunculus_db.txt' para uma lista completa de IDs.
 
 *mercenary_create <classe>,<tempo do contrato>;
 
-Este comando invoca um mercenário por um tempo determinado (em milissegundos). Para um
-lista de todas as classes disponíveis, veja 'db/mercenary_db.txt'.
+此指令會依指定時間（毫秒）召喚一名傭兵。
+所有可用職業的清單請參閱 'db/mercenary_db.txt'。
 
-Este comando é normalmente usado em scripts de itens de pergaminhos mercenários.
+此指令通常用於傭兵卷軸的物品腳本。
 
 ---------------------------------------
 
 *mercenary_delete {<id do caractere>{,<resposta>}};
 
-Este comando remove o mercenário de um jogador.
-O parâmetro 'responder' pode ser um dos seguintes valores:
+此指令會移除玩家的傭兵。
+'response' 參數可使用以下數值：
 
-	0 - O horário de serviço do soldado mercenário acabou, a fé aumentou em 1. (padrão)
-	1 - Seu soldado mercenário foi morto, fé reduzida em 1.
-	2 - Seu soldado mercenário foi demitido.
-	3 - Seu soldado mercenário fugiu.
+	0 - 傭兵服務時間結束，忠誠度增加 1。（預設值）
+	1 - 傭兵被擊殺，忠誠度降低 1。
+	2 - 傭兵被解雇。
+	3 - 傭兵逃跑。
 
 ---------------------------------------
 
 *mercenary_heal <hp>,<sp>;
 
-Este comando funciona como 'curar', mas afeta o mercenário do
-personagem atualmente anexado.
+此指令的功能與 'heal' 相同，但影響的是目前附加角色的傭兵。
 
 ---------------------------------------
 
 *mercenary_sc_start <tipo>,<tique>,<val1>;
 
-Este comando funciona como 'sc_start', mas afeta o mercenário do
-personagem atualmente anexado.
+此指令的功能與 'sc_start' 相同，但影響的是目前附加角色的傭兵。
 
 ---------------------------------------
 
 *mercenary_get_calls(<guilda>);
 *mercenary_set_calls <guilda>,<valor>;
 
-Define ou obtém o valor das chamadas de mercenários para a guilda fornecida no momento
-personagem anexado. Guild pode ser uma ou as seguintes constantes:
+設定或取得目前附加角色所屬傭兵公會的召喚次數。
+公會參數可使用以下常數之一：
 
-	GUILDA_ARQUI_MERC
-	LANÇA_MERC_GUILD
-	GUILDA_DE_MERCADOS_DA_ESPADA
+	ARCH_MERC_GUILD
+	SPEAR_MERC_GUILD
+	SWORD_MERC_GUILD
 
 ---------------------------------------
 
 *mercenary_get_faith(<guilda>);
 *mercenary_set_faith <guilda>,<valor>;
 
-Define ou obtém o valor da fé mercenária para a guilda fornecida no momento
-personagem anexado. Guild pode ser uma ou as seguintes constantes:
+設定或取得目前附加角色所屬傭兵公會的忠誠度。
+公會參數可使用以下常數之一：
 
-	GUILDA_ARQUI_MERC
-	LANÇA_MERC_GUILD
-	GUILDA_DE_MERCADOS_DA_ESPADA
+	ARCH_MERC_GUILD
+	SPEAR_MERC_GUILD
+	SWORD_MERC_GUILD
 
 ---------------------------------------
 
 *getmercinfo(<tipo>{,<id do caractere>});
 
-Recupera informações sobre o mercenário do atualmente anexado
-personagem. Se char id for fornecido, as informações desse personagem são
-recuperado em vez disso. O tipo especifica quais informações recuperar e
-pode ser um dos seguintes:
+取得目前附加角色的傭兵資訊。若有提供角色 ID，則會改為取得該角色的資訊。
+<type> 用來指定要取得的資訊，可使用以下數值：
 
-	0 - ID do Mercenário
-	1 - Classe Mercenária
-	2 - Nome Mercenário
-	3 - Valor de fé mercenária para esta guilda de mercenários, se houver
-	4 - O mercenário chama o valor da guilda deste mercenário, se houver
-	5 - Contagem de mortes de mercenários
-	6 - Tempo de vida restante do mercenário em mseg
-	7 - Nível mercenário
-	8 - ID do jogo Mercenário
+	0 - 傭兵 ID。
+	1 - 傭兵職業。
+	2 - 傭兵名稱。
+	3 - 該傭兵公會的忠誠度（若有）。
+	4 - 該傭兵公會的召喚次數（若有）。
+	5 - 傭兵擊殺數。
+	6 - 傭兵剩餘存活時間（毫秒）。
+	7 - 傭兵等級。
+	8 - 傭兵遊戲 ID。
 
-Se o personagem não tiver um mercenário, o comando retornará ""
-para nome e 0 para todos os outros tipos.
+若角色沒有傭兵，名稱類型會回傳空字串，其餘類型則回傳 0。
 
 ---------------------------------------
 
 ======================
-|13.- Comandos do partido.|
+|13. 隊伍指令|
 ======================
 ---------------------------------------
 
 *getpartyname(<id da parte>)
 
-Esta função retornará o nome de uma parte que possui o número de ID especificado.
-Se não houver esse ID de parte, "null" será retornado.
+此函式會回傳指定隊伍 ID 的名稱。
+若該隊伍 ID 不存在，則回傳 "null"。
 
-Digamos que o ID de uma parte foi salvo como uma variável global:
+假設隊伍 ID 已儲存在全域變數中：
 
-	// Isso retornaria o nome da parte do ID armazenado em uma variável
-	mes "Você está na festa '" + getpartyname($@var) + "', eu sei!";
+	// 使用變數中儲存的隊伍 ID 取得隊伍名稱。
+	mes "我知道你在隊伍 '" + getpartyname($@var) + "' 裡！";
 
 ---------------------------------------
 
