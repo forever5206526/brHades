@@ -8096,7 +8096,7 @@ OnTouch:
 因此此指令無法阻止單位繼續移動。
 建議在 OnTouch 中使用 'unitblockmove'，以強制停止單位。
 
-<flag> 值會影響單位停止移動的方式。以下旗標為位元值（可使用 OR 運算子組合）：
+<旗標> 值會影響單位停止移動的方式。以下旗標為位元值（可使用 OR 運算子組合）：
 	USW_NONE = 單位會繼續走向原本的目的地。
 	USW_FIXPOS = 稍後送出 fixpos 封包。
 	USW_MOVE_ONCE = 若單位尚未移動，強制其移動一格。
@@ -8107,7 +8107,7 @@ OnTouch:
 
 ---------------------------------------
 
-*unittalk <GID>,"<texto>"{,flag};
+*unittalk <GID>,"<訊息>"{,<旗標>};
 
 此指令會讓指定的 <GID> 說出一段訊息，訊息前方不會加上 <GID> 的顯示名稱。
 旗標用來指定訊息接收目標：
@@ -8116,10 +8116,10 @@ OnTouch:
 
 ---------------------------------------
 
-*unitskilluseid <GID>,<id da habilidade>,<nível da habilidade>{,<id do alvo>,<tempo de transmissão>,<cancelar>,<ID_da_linha>,<intervalo_de_ignorar>};
-*unitskilluseid <GID>,"<nome da habilidade>",<nível da habilidade>{,<id do alvo>,<tempo de transmissão>,<cancelar>,<ID_da_linha>,<intervalo_de_ignorar>};
-*unitskillusepos <GID>,<id da habilidade>,<nível da habilidade>,<x>,<y>{,<tempo de transmissão>,<cancelar>,<ID_da_linha>,<intervalo_de_ignorar>};
-*unitskillusepos <GID>,"<nome da habilidade>",<nível da habilidade>,<x>,<y>{,<tempo de transmissão>,<cancelar>,<ID_da_linha>,<intervalo_de_ignorar>};
+*unitskilluseid <GID>,<技能 ID>,<技能等級>{,<目標 ID>,<詠唱時間>,<可否中斷>,<訊息行 ID>,<忽略距離限制>};
+*unitskilluseid <GID>,"<技能名稱>",<技能等級>{,<目標 ID>,<詠唱時間>,<可否中斷>,<訊息行 ID>,<忽略距離限制>};
+*unitskillusepos <GID>,<技能 ID>,<技能等級>,<x>,<y>{,<詠唱時間>,<可否中斷>,<訊息行 ID>,<忽略距離限制>};
+*unitskillusepos <GID>,"<技能名稱>",<技能等級>,<x>,<y>{,<詠唱時間>,<可否中斷>,<訊息行 ID>,<忽略距離限制>};
 
 這些指令是舊版指令的替代方案，使用的 GID 值與其他 unit* 指令相同（請參閱 'GID'）。
 
@@ -8168,7 +8168,7 @@ skill_db.yml 中的 CastCancel 是 <cancel> 的預設值。
 
 ---------------------------------------
 
-*setunitname <GID>,"<novo nome>";
+*setunitname <GID>,"<新名稱>";
 
 將指定單位的名稱變更為新名稱。支援的類型包括怪物、生命體及寵物。
 若要變更 NPC 名稱，請參閱 'setnpcdisplay'。傭兵與元素精靈不支援自訂名稱。
@@ -8179,7 +8179,7 @@ skill_db.yml 中的 CastCancel 是 <cancel> 的預設值。
 
 ---------------------------------------
 
-*setunittitle <GID>,<título>;
+*setunittitle <GID>,<標題>;
 
 為指定的 <GID> 設定 <title>。
 
@@ -8193,8 +8193,8 @@ skill_db.yml 中的 CastCancel 是 <cancel> 的預設值。
 
 ---------------------------------------
 
-*getunitdata <GID>,<nome da matriz>;
-*setunitdata <GID>,<parâmetro>,<novo valor>;
+*getunitdata <GID>,<資料陣列名稱>;
+*setunitdata <GID>,<參數>,<新數值>;
 
 這些指令用來取得或設定單位的特殊資料。
 使用 getunitdata 時，指定陣列會填入目前資料；使用 setunitdata 時，
