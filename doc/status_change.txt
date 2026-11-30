@@ -164,167 +164,167 @@ SC_GLORIA	(EFST_GLORIA)
 	val1:
 
 SC_AETERNA	(EFST_LEXAETERNA)
-	desc: Damaged received x2
+	desc: 受到的傷害加倍。
 	val1:
 
 SC_ADRENALINE	(EFST_ADRENALINE)
-	desc: ASPD of Axe & Mace weapons x2
+	desc: 斧頭與鈍器的 ASPD 加倍。
 	val1:
 
 SC_WEAPONPERFECTION	(EFST_WEAPONPERFECT)
-	desc: Ignore damage reduction to any monster size
+	desc: 忽略所有怪物體型造成的傷害減免。
 	val1:
 
 SC_OVERTHRUST	(EFST_OVERTHRUST)
-	desc: Increase ATK by (5*Skill Lv)%; Add a 0.1% of breaking the equipped weapon [except Axes, Maces & Unbreakable weapons]
+	desc: ATK 增加 (5*技能等級)%；裝備中的武器有 0.1% 機率損壞（斧頭、鈍器及不可破壞的武器除外）。
 	val1:
 
 SC_MAXIMIZEPOWER	(EFST_MAXIMIZE)
-	desc: SP Regeneration is disabled; Damage dealt is always the max damage
+	desc: 停止 SP 自然恢復；造成的傷害固定為可造成的最大傷害。
 	val1:
 
 SC_TRICKDEAD	(EFST_TRICKDEAD)
-	desc: HP & SP Regeneration is disabled; Remove SC_DANCING
+	desc: 停止 HP 與 SP 自然恢復；移除 SC_DANCING。
 	val1:
 
 SC_LOUD	(EFST_SHOUT)
-	desc: STR +4
+	desc: STR +4。
 	val1:
 
 SC_ENERGYCOAT	(EFST_ENERGYCOAT)
-	desc: Reduce damage received according to current MaxSP %
+	desc: 依照目前 MaxSP 百分比降低受到的傷害。
 	val1:
 
 SC_BROKENARMOR	(EFST_BROKENARMOR)
-	desc: Shows EFST_BROKENARMOR status icon if the armor is broken
+	desc: 鎧甲損壞時顯示 EFST_BROKENARMOR 狀態圖示。
 	val1:
 
 SC_BROKENWEAPON	(EFST_BROKENWEAPON)
-	desc: Shows EFST_BROKENWEAPON status icon if the armor is broken
+	desc: 武器損壞時顯示 EFST_BROKENWEAPON 狀態圖示。
 	val1:
 
 SC_HALLUCINATION	(EFST_ILLUSION)
-	desc: The screen goes wavy and you see crazy numbers for all damage that is processed around you, but they are all fake. Even other players see those numbers at you.
+	desc: 螢幕會呈現波動效果，周圍所有傷害數字都會變成虛假的混亂數值；其他玩家也會看到你身上的這些數字。
 	val1:
 
 SC_WEIGHT50	(EFST_WEIGHTOVER50)
-	desc: Shows EFST_WEIGHTOVER50 status icon if Weight >= 50%
+	desc: 負重達 50% 以上時顯示 EFST_WEIGHTOVER50 狀態圖示。
 	val1:
 
 SC_WEIGHT90	(EFST_WEIGHTOVER90)
-	desc: Shows EFST_WEIGHTOVER90 status icon if Weight >= 90%
+	desc: 負重達 90% 以上時顯示 EFST_WEIGHTOVER90 狀態圖示。
 	val1:
 
 SC_ASPDPOTION0	(EFST_ATTHASTE_POTION1)
-	desc: Increase ASPD, won't be stacked with SC_ASPDPOTION1, SC_ASPDPOTION2, SC_ASPDPOTION3
-	val1: +ASPD (Renewal)
-	val2: +% ASPD (Pre-Renewal)
+	desc: 提高 ASPD；不會與 SC_ASPDPOTION1、SC_ASPDPOTION2、SC_ASPDPOTION3 疊加。
+	val1: ASPD 增加值（Renewal）
+	val2: ASPD 增加百分比（Pre-Renewal）
 
 SC_ASPDPOTION1	(EFST_ATTHASTE_POTION2)
-	desc: Increase ASPD, won't be stacked with SC_ASPDPOTION0, SC_ASPDPOTION2, SC_ASPDPOTION3
-	val1: +ASPD (Renewal)
-	val2: +% ASPD (Pre-Renewal)
+	desc: 提高 ASPD；不會與 SC_ASPDPOTION0、SC_ASPDPOTION2、SC_ASPDPOTION3 疊加。
+	val1: ASPD 增加值（Renewal）
+	val2: ASPD 增加百分比（Pre-Renewal）
 
 SC_ASPDPOTION2	(EFST_ATTHASTE_POTION3)
-	desc: Increase ASPD, won't be stacked with SC_ASPDPOTION0, SC_ASPDPOTION1, SC_ASPDPOTION3
-	val1: +ASPD (Renewal)
-	val2: +% ASPD (Pre-Renewal)
+	desc: 提高 ASPD；不會與 SC_ASPDPOTION0、SC_ASPDPOTION1、SC_ASPDPOTION3 疊加。
+	val1: ASPD 增加值（Renewal）
+	val2: ASPD 增加百分比（Pre-Renewal）
 
 SC_ASPDPOTION3	(EFST_ATTHASTE_INFINITY)
-	desc: Increase ASPD, won't be stacked with SC_ASPDPOTION0, SC_ASPDPOTION1, SC_ASPDPOTION2
-	val1: + ASPD (Renewal)
-	val2: +% ASPD (Pre-Renewal)
+	desc: 提高 ASPD；不會與 SC_ASPDPOTION0、SC_ASPDPOTION1、SC_ASPDPOTION2 疊加。
+	val1: ASPD 增加值（Renewal）
+	val2: ASPD 增加百分比（Pre-Renewal）
 
 SC_SPEEDUP0	(EFST_MOVHASTE_HORSE)
-	desc: Increase/change walkspeed rate. This effect won't be stacked with bonus bSpeedRate
-	val1: +% Walkspeed
+	desc: 提高／變更移動速度倍率；此效果不會與 bonus bSpeedRate 疊加。
+	val1: 移動速度增加百分比
 
 SC_SPEEDUP1	(EFST_MOVHASTE_POTION)
-	desc: Increase/change walkspeed rate. This effect won't be stacked with bonus bSpeedRate
-	val1: +% Walkspeed
+	desc: 提高／變更移動速度倍率；此效果不會與 bonus bSpeedRate 疊加。
+	val1: 移動速度增加百分比
 
 SC_ATKPOTION	(EFST_PLUSATTACKPOWER)
-	desc: Increase Atk
-	val1: +Atk
+	desc: 增加 ATK。
+	val1: ATK 增加值
 
 SC_MATKPOTION	(EFST_PLUSMAGICPOWER)
-	desc: Increase MAtk
-	val1: +MAtk
+	desc: 增加 MAtk。
+	val1: MAtk 增加值
 
 SC_WEDDING	()
-	desc: Set Movement Speed to 100; Call clif_changelook; Set OPTION_WEDDING
+	desc: 將移動速度設為 100；呼叫 clif_changelook；設定 OPTION_WEDDING。
 	val1:
 
 SC_SLOWDOWN	()
-	desc: Reduce walkspeed rate
-	val1: -% Walkspeed
+	desc: 降低移動速度倍率。
+	val1: 移動速度降低百分比
 
 SC_ANKLE	(EFST_ANKLESNARE)
-	desc: Set DEF to (AGI*50); Can't move
+	desc: DEF 設為 (AGI*50)；無法移動。
 	val1:
 
 SC_KEEPING	()
-	desc: Set DEF to 90
+	desc: DEF 設為 90。
 	val1:
 
 SC_BARRIER	(EFST_BARRIER)
-	desc: Set DEF to 100
+	desc: DEF 設為 100。
 	val1:
 
 SC_STRIPWEAPON	(EFST_NOEQUIPWEAPON)
-	desc: Unequip weapon; On mob ATK -25%
+	desc: 卸下武器；若目標為怪物，ATK -25%。
 	val1:
 
 SC_STRIPSHIELD	(EFST_NOEQUIPSHIELD)
-	desc: Unequip shield; On mob DEF -15%
+	desc: 卸下盾牌；若目標為怪物，DEF -15%。
 	val1:
 
 SC_STRIPARMOR	(EFST_NOEQUIPARMOR)
-	desc: Unequip armor; On mob VIT -40%
+	desc: 卸下鎧甲；若目標為怪物，VIT -40%。
 	val1:
 
 SC_STRIPHELM	(EFST_NOEQUIPHELM)
-	desc: Unequip helm; On mob INT -40%
+	desc: 卸下頭盔；若目標為怪物，INT -40%。
 	val1:
 
 SC_CP_WEAPON	(EFST_PROTECTWEAPON)
-	desc: Protects equipped weapon from damage and strip skill
+	desc: 保護已裝備的武器，使其不會受到損壞或卸除類技能影響。
 	val1:
 
 SC_CP_SHIELD	(EFST_PROTECTSHIELD)
-	desc: Protects equipped shield from damage and strip skill
+	desc: 保護已裝備的盾牌，使其不會受到損壞或卸除類技能影響。
 	val1:
 
 SC_CP_ARMOR	(EFST_PROTECTARMOR)
-	desc: Protects equipped armor from damage and strip skill
+	desc: 保護已裝備的鎧甲，使其不會受到損壞或卸除類技能影響。
 	val1:
 
 SC_CP_HELM	(EFST_PROTECTHELM)
-	desc: Protects equipped helm from damage and strip skill
+	desc: 保護已裝備的頭盔，使其不會受到損壞或卸除類技能影響。
 	val1:
 
 SC_AUTOGUARD	(EFST_AUTOGUARD)
-	desc: Blocks short and long range physical attacks at a certain chance, and stops the caster for 0.3 seconds if it's activated
+	desc: 有一定機率格擋近距離與遠距離物理攻擊；成功觸發時，施法者會停頓 0.3 秒。
 	val1:
 
 SC_REFLECTSHIELD	(EFST_REFLECTSHIELD)
-	desc: Reflects (10+(3*Skill Lv))% of short ranged physical attack back to the attacker
+	desc: 將 (10+(3*技能等級))% 的近距離物理攻擊傷害反射給攻擊者。
 	val1:
 
 SC_SPLASHER	(EFST_SPLASHER)
-	desc: This skill will only work once the target's HP is 1/3 or less of its Max HP. When struck by this skill, the target will explode and damage other enemies in it's vicinity
+	desc: 只有在目標 HP 降至最大 HP 的 1/3 或以下時才會生效。目標受到此技能攻擊後會爆炸，並對附近其他敵人造成傷害。
 	val1:
 
 SC_PROVIDENCE	(EFST_PROVIDENCE)
-	desc: Increase party members' resistance to RC_Demon and Ele_Holy monsters
+	desc: 提高隊伍成員對 RC_Demon 種族及 Ele_Holy 屬性怪物的抗性。
 	val1:
 
 SC_DEFENDER	(EFST_DEFENDER)
-	desc: Decrease (5+(15*Skill Lv))% damage taken from long range attack; Decrease (25+(5*Skill Lv)) ASPD
+	desc: 受到遠距離攻擊的傷害降低 (5+(15*技能等級))%；ASPD 降低 (25+(5*技能等級))。
 	val1:
 
 SC_MAGICROD	(EFST_MAGICROD)
-	desc: Gain (Skill Lv*20)% of SP consumed by the skill used from enemy; Damage received becomes 0; Drain 20% of enemy's Max SP
+	desc: 從敵人使用的技能中，吸收相當於該技能 SP 消耗量 (技能等級*20)% 的 SP；受到的傷害變為 0；吸收敵人最大 SP 的 20%。
 	val1:
 
 SC_SPELLBREAKER	()
