@@ -4145,11 +4145,11 @@ static const char* npc_parse_shop(char* w1, char* w2, char* w3, char* w4, const 
 			else value = 0; // Cashshop doesn't have a "buy price" in the item_db
 		}
 		if (value == 0 && (type == NPCTYPE_SHOP || type == NPCTYPE_MARKETSHOP)) { // NPC selling items for free!
-			ShowWarning("npc_parse_shop: Item %s [%u] is being sold for FREE in file '%s', line '%d'.\n",
+			ShowWarning("npc_parse_shop：物品 %s [%u] 在檔案 '%s' 第 '%d' 行設定為免費販售。\n",
 				id->name.c_str(), nameid2, filepath, strline(buffer, start - buffer));
 		}
 		if ((type == NPCTYPE_SHOP || type == NPCTYPE_MARKETSHOP) && value * 0.75 < id->value_sell * 1.24) { // Exploit possible: you can buy and sell back with profit
-			ShowWarning("npc_parse_shop: Item %s [%u] discounted buying price (%d->%d) is less than overcharged selling price (%d->%d) at file '%s', line '%d'.\n",
+			ShowWarning("npc_parse_shop：物品 %s [%u] 的折扣後購買價格（%d->%d）低於加價後販售價格（%d->%d），位置：檔案 '%s' 第 '%d' 行。\n",
 				id->name.c_str(), nameid2, value, (int32)(value * 0.75), id->value_sell, (int32)(id->value_sell * 1.24), filepath, strline(buffer, start - buffer));
 		}
 		if (type == NPCTYPE_MARKETSHOP && qty < -1) {
@@ -5650,7 +5650,7 @@ int32 npc_parsesrcfile(const char* filepath)
 	// read whole file to buffer
 	FILE* fp = fopen(filepath, "rb");
 	if (fp == nullptr) {
-		ShowError("npc_parsesrcfile: File not found '%s'.\n", filepath);
+		ShowError("npc_parsesrcfile：找不到檔案 '%s'。\n", filepath);
 		return 0;
 	}
 	fseek(fp, 0, SEEK_END);
@@ -5660,7 +5660,7 @@ int32 npc_parsesrcfile(const char* filepath)
 	len = fread(buffer, 1, len, fp);
 	buffer[len] = '\0';
 	if (ferror(fp)) {
-		ShowError("npc_parsesrcfile: Failed to read file '%s' - %s\n", filepath, strerror(errno));
+		ShowError("npc_parsesrcfile：讀取檔案 '%s' 失敗：%s。\n", filepath, strerror(errno));
 		aFree(buffer);
 		fclose(fp);
 		return 0;
@@ -5673,7 +5673,7 @@ int32 npc_parsesrcfile(const char* filepath)
 		// - It's unlikely that the user wants to use UTF-8 data here, since we don't really support it, nor does the client by default.
 		// - If the user really wants to use UTF-8 (instead of latin1, EUC-KR, SJIS, etc), then they can still do it <without BOM>.
 		// More info at http://unicode.org/faq/utf_bom.html#bom5 and http://en.wikipedia.org/wiki/Byte_order_mark#UTF-8
-		ShowError("npc_parsesrcfile: Detected unsupported UTF-8 BOM in file '%s'. Stopping (please consider using another character set).\n", filepath);
+		ShowError("npc_parsesrcfile：檔案 '%s' 含有不支援的 UTF-8 BOM，已停止解析；請考慮改用其他字元編碼。\n", filepath);
 		aFree(buffer);
 		return 0;
 	}
@@ -5690,7 +5690,7 @@ int32 npc_parsesrcfile(const char* filepath)
 		size_t count = sv_parse(p, len + buffer - p, 0, '\t', pos, ARRAYLENGTH(pos), SV_TERMINATE_LF | SV_TERMINATE_CRLF, error);
 
 		if (error) {
-			ShowError("npc_parsesrcfile: Parse error in file '%s', line '%d'. Stopping...\n", filepath, strline(buffer, p - buffer));
+			ShowError("npc_parsesrcfile：檔案 '%s' 第 '%d' 行發生解析錯誤，已停止處理……\n", filepath, strline(buffer, p - buffer));
 			break;
 		}
 
@@ -5698,7 +5698,7 @@ int32 npc_parsesrcfile(const char* filepath)
 
 		// fill w1
 		if (pos[3] - pos[2] > ARRAYLENGTH(w1) - 1)
-			ShowWarning("npc_parsesrcfile: w1 truncated, too much data (%" PRIuPTR ") in file '%s', line '%d'.\n", pos[3] - pos[2], filepath, strline(buffer, p - buffer));
+			ShowWarning("npc_parsesrcfile：w1 資料過長（%" PRIuPTR "），已截斷；檔案 '%s' 第 '%d' 行。\n", pos[3] - pos[2], filepath, strline(buffer, p - buffer));
 
 		size_t index = std::min(pos[3] - pos[2], ARRAYLENGTH(w1) - 1);
 		memcpy(w1, p + pos[2], index * sizeof(char));
@@ -5706,7 +5706,7 @@ int32 npc_parsesrcfile(const char* filepath)
 
 		// fill w2
 		if (pos[5] - pos[4] > ARRAYLENGTH(w2) - 1)
-			ShowWarning("npc_parsesrcfile: w2 truncated, too much data (%" PRIuPTR ") in file '%s', line '%d'.\n", pos[5] - pos[4], filepath, strline(buffer, p - buffer));
+			ShowWarning("npc_parsesrcfile：w2 資料過長（%" PRIuPTR "），已截斷；檔案 '%s' 第 '%d' 行。\n", pos[5] - pos[4], filepath, strline(buffer, p - buffer));
 
 		index = std::min(pos[5] - pos[4], ARRAYLENGTH(w2) - 1);
 		memcpy(w2, p + pos[4], index * sizeof(char));
@@ -5714,7 +5714,7 @@ int32 npc_parsesrcfile(const char* filepath)
 
 		// fill w3
 		if (pos[7] - pos[6] > ARRAYLENGTH(w3) - 1)
-			ShowWarning("npc_parsesrcfile: w3 truncated, too much data (%" PRIuPTR ") in file '%s', line '%d'.\n", pos[7] - pos[6], filepath, strline(buffer, p - buffer));
+			ShowWarning("npc_parsesrcfile：w3 資料過長（%" PRIuPTR "），已截斷；檔案 '%s' 第 '%d' 行。\n", pos[7] - pos[6], filepath, strline(buffer, p - buffer));
 
 		index = std::min(pos[7] - pos[6], ARRAYLENGTH(w3) - 1);
 		memcpy(w3, p + pos[6], index * sizeof(char));
@@ -5722,7 +5722,7 @@ int32 npc_parsesrcfile(const char* filepath)
 
 		// fill w4 (to end of line)
 		if (pos[1] - pos[8] > ARRAYLENGTH(w4) - 1)
-			ShowWarning("npc_parsesrcfile: w4 truncated, too much data (%" PRIuPTR ") in file '%s', line '%d'.\n", pos[1] - pos[8], filepath, strline(buffer, p - buffer));
+			ShowWarning("npc_parsesrcfile：w4 資料過長（%" PRIuPTR "），已截斷；檔案 '%s' 第 '%d' 行。\n", pos[1] - pos[8], filepath, strline(buffer, p - buffer));
 		if (pos[8] != -1) {
 			index = std::min(pos[1] - pos[8], ARRAYLENGTH(w4) - 1);
 			memcpy(w4, p + pos[8], index * sizeof(char));
@@ -5732,7 +5732,7 @@ int32 npc_parsesrcfile(const char* filepath)
 			w4[0] = '\0';
 
 		if (count < 3) {// Unknown syntax
-			ShowError("npc_parsesrcfile: Unknown syntax in file '%s', line '%d'. Stopping...\n * w1=%s\n * w2=%s\n * w3=%s\n * w4=%s\n", filepath, strline(buffer, p - buffer), w1, w2, w3, w4);
+			ShowError("npc_parsesrcfile：檔案 '%s' 第 '%d' 行的語法無法識別，已停止解析。\n * w1=%s\n * w2=%s\n * w3=%s\n * w4=%s\n", filepath, strline(buffer, p - buffer), w1, w2, w3, w4);
 			break;
 		}
 
@@ -5748,7 +5748,7 @@ int32 npc_parsesrcfile(const char* filepath)
 			int32 count2 = sscanf(w1, "%15[^,],%6hd,%6hd[^,]", mapname, &x, &y);
 
 			if (count2 < 1) {
-				ShowError("npc_parsesrcfile: Invalid script definition in file '%s', line '%d'. Skipping line...\n * w1=%s\n * w2=%s\n * w3=%s\n * w4=%s\n", filepath, strline(buffer, p - buffer), w1, w2, w3, w4);
+				ShowError("npc_parsesrcfile：檔案 '%s' 第 '%d' 行的腳本定義無效，已略過該行……\n * w1=%s\n * w2=%s\n * w3=%s\n * w4=%s\n", filepath, strline(buffer, p - buffer), w1, w2, w3, w4);
 				if (has_script && (p = npc_skip_script(p, buffer, filepath)) == nullptr)
 					break;
 				p = strchr(p, '\n');// next line
@@ -5760,7 +5760,7 @@ int32 npc_parsesrcfile(const char* filepath)
 			}
 
 			if (!mapindex_name2id(mapname)) {// Incorrect map, we must skip the script info...
-				ShowError("npc_parsesrcfile: Unknown map '%s' in file '%s', line '%d'. Skipping line...\n", mapname, filepath, strline(buffer, p - buffer));
+				ShowError("npc_parsesrcfile：找不到地圖 '%s'（檔案 '%s' 第 '%d' 行），已略過該行。\n", mapname, filepath, strline(buffer, p - buffer));
 				if (has_script && (p = npc_skip_script(p, buffer, filepath)) == nullptr)
 					break;
 				p = strchr(p, '\n');// next line
@@ -5777,7 +5777,7 @@ int32 npc_parsesrcfile(const char* filepath)
 			map_data* mapdata = map_getmapdata(m);
 
 			if (x < 0 || x >= mapdata->xs || y < 0 || y >= mapdata->ys) {
-				ShowError("npc_parsesrcfile: Unknown coordinates ('%d', '%d') for map '%s' in file '%s', line '%d'. Skipping line...\n", x, y, mapname, filepath, strline(buffer, p - buffer));
+				ShowError("npc_parsesrcfile：地圖 '%s' 的座標（'%d'，'%d'）無效（檔案 '%s' 第 '%d' 行），已略過該行。\n", x, y, mapname, filepath, strline(buffer, p - buffer));
 				if (has_script && (p = npc_skip_script(p, buffer, filepath)) == nullptr)
 					break;
 				p = strchr(p, '\n');// next line
@@ -5795,7 +5795,7 @@ int32 npc_parsesrcfile(const char* filepath)
 				if (strcasecmp(w2, "script") == 0)
 					p = npc_parse_function(w1, w2, w3, w4, p, buffer, filepath);
 				else {
-					ShowError("npc_parsesrcfile: Unable to parse, probably a missing or extra TAB in file '%s', line '%d'. Skipping line...\n * w1=%s\n * w2=%s\n * w3=%s\n * w4=%s\n", filepath, strline(buffer, p - buffer), w1, w2, w3, w4);
+					ShowError("npc_parsesrcfile：無法解析檔案 '%s' 第 '%d' 行，可能缺少或多出 TAB 字元，已略過該行……\n * w1=%s\n * w2=%s\n * w3=%s\n * w4=%s\n", filepath, strline(buffer, p - buffer), w1, w2, w3, w4);
 					p = strchr(p, '\n');// skip and continue
 				}
 			}
@@ -5809,7 +5809,7 @@ int32 npc_parsesrcfile(const char* filepath)
 		else if (strcmpi(w2, "mapflag") == 0 && count >= 3)
 			p = npc_parse_mapflag(w1, w2, trim(w3), trim(w4), p, buffer, filepath);
 		else {
-			ShowError("npc_parsesrcfile: Unable to parse, probably a missing or extra TAB in file '%s', line '%d'. Skipping line...\n * w1=%s\n * w2=%s\n * w3=%s\n * w4=%s\n", filepath, strline(buffer, p - buffer), w1, w2, w3, w4);
+			ShowError("npc_parsesrcfile：無法解析檔案 '%s' 第 '%d' 行，可能缺少或多出 TAB 字元，已略過該行……\n * w1=%s\n * w2=%s\n * w3=%s\n * w4=%s\n", filepath, strline(buffer, p - buffer), w1, w2, w3, w4);
 			p = strchr(p, '\n');// skip and continue
 		}
 	}
@@ -5946,7 +5946,7 @@ struct npc_data* npc_duplicate_npc_for_player( struct npc_data& nd, map_session_
 	int16 new_x, new_y;
 
 	if( !map_search_freecell( &sd.bl, 0, &new_x, &new_y, battle_config.feature_dynamicnpc_rangex, battle_config.feature_dynamicnpc_rangey, 0 ) ){
-		ShowError( "npc_duplicate_npc_for_player: Unable to find a free cell to duplicate NPC \"%s\" for player \"%s\"(AID: %u, CID: %u)\n", nd.exname, sd.status.name, sd.status.account_id, sd.status.char_id );
+		ShowError( "npc_duplicate_npc_for_player：找不到可用的地面格，無法為玩家 '%s'（帳號 ID：%u，角色 ID：%u）複製 NPC「%s」。\n", nd.exname, sd.status.name, sd.status.account_id, sd.status.char_id );
 		return nullptr;
 	}
 
@@ -6033,7 +6033,7 @@ void npc_read_event_script(void)
 	if (battle_config.etc_log) {
 		//Print summary.
 		for (i = 0; i < NPCE_MAX; i++)
-			ShowInfo("%" PRIuPTR " '%s' events.\n", script_event[static_cast<enum npce_event>(i)].size(), npc_get_script_event_name(i));
+			ShowInfo("%" PRIuPTR " 個 '%s' 事件。\n", script_event[static_cast<enum npce_event>(i)].size(), npc_get_script_event_name(i));
 	}
 }
 
@@ -6103,7 +6103,7 @@ int32 npc_reload(void) {
 				}
 
 				if( mapdata->npc_num > 0 ){
-					ShowWarning( "npc_reload: %d npcs weren't removed at map %s!\n", mapdata->npc_num, mapdata->name );
+					ShowWarning( "npc_reload：地圖 %s 尚有 %d 個 NPC 未移除！\n", mapdata->npc_num, mapdata->name );
 				}
 			}
 		}
@@ -6246,7 +6246,7 @@ bool npc_remove_mob_spawns(const char* path) {
 	}
 
 	if(spawn_count > 0 || unit_count > 0)
-		ShowInfo("%d mobs and %d spawns were removed.\n",unit_count,spawn_count);
+		ShowInfo("已移除 %d 隻怪物及 %d 個生成點。\n",unit_count,spawn_count);
 
 	return spawn_count > 0 || unit_count > 0;
 }
@@ -6289,14 +6289,14 @@ static void npc_debug_warps_sub(struct npc_data* nd)
 	struct map_data *mapdata_nd = map_getmapdata(nd->bl.m);
 
 	if (map_getcell(m, nd->u.warp.x, nd->u.warp.y, CELL_CHKNPC)) {
-		ShowWarning("Warp %s at %s(%d,%d) warps directly on top of an area npc at %s(%d,%d)\n",
+		ShowWarning("傳送點 %s 位於地圖 %s（%d，%d），其目的地與區域 NPC 重疊：地圖 %s（%d，%d）。\n",
 			nd->name,
 			mapdata_nd->name, nd->bl.x, nd->bl.y,
 			mapdata->name, nd->u.warp.x, nd->u.warp.y
 			);
 	}
 	if (map_getcell(m, nd->u.warp.x, nd->u.warp.y, CELL_CHKNOPASS)) {
-		ShowWarning("Warp %s at %s(%d,%d) warps to a non-walkable tile at %s(%d,%d)\n",
+		ShowWarning("傳送點 %s 位於地圖 %s（%d，%d），其目的地落在不可行走的格子：地圖 %s（%d，%d）。\n",
 			nd->name,
 			mapdata_nd->name, nd->bl.x, nd->bl.y,
 			mapdata->name, nd->u.warp.x, nd->u.warp.y
