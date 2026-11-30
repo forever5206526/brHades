@@ -10771,10 +10771,9 @@ NPC 訊息會顯示可點擊的物品名稱；玩家點擊後，客戶端就會�
 
 此函式會回傳目前附加玩家或指定 <char id> 的成就之 <type> 數值。
 若玩家尚未啟用該成就（尚未取得任何進度），則該成就尚未
-exist -1 será retornado, ou -2 será retornado em qualquer outro erro, como
-um <tipo> inválido.
+若成就不存在，則回傳 -1；其他錯誤（例如 <type> 無效）則回傳 -2。
 
-Tipos válidos:
+有效類型：
 - ACHIEVEINFO_COUNT1
 - ACHIEVEINFO_COUNT2
 - ACHIEVEINFO_COUNT3
@@ -10785,114 +10784,110 @@ Tipos válidos:
 - ACHIEVEINFO_COUNT8
 - ACHIEVEINFO_COUNT9
 - ACHIEVEINFO_COUNT10
-- ACHIEVEINFO_COMPLETO
+- ACHIEVEINFO_COMPLETE
 - ACHIEVEINFO_COMPLETEDATE
 - ACHIEVEINFO_GOTREWARD
-- ACHIEVEINFO_LEVEL (<id da conquista> é inútil para isso)
-- ACHIEVEINFO_SCORE (<id da conquista> é inútil para isso)
+- ACHIEVEINFO_LEVEL（此類型不需要 <achievement ID>）
+- ACHIEVEINFO_SCORE（此類型不需要 <achievement ID>）
 
 ---------------------------------------
 
 *achievementcomplete(<id da conquista>{,<id do caractere>})
 
-Esta função completará uma conquista para o jogador anexado ou fornecido
-<char id>. Os requisitos objetivos são ignorados ao usar esta função.
-Retorna verdadeiro em caso de sucesso e falso em caso de falha.
+此函式會替目前附加玩家或指定 <char id> 完成成就。
+使用此函式時會忽略成就目標條件。
+成功時回傳 true；失敗時回傳 false。
 
 ---------------------------------------
 
 *achievementexists(<id da conquista>{,<id do caractere>});
 
-Esta função retornará se a conquista existir no jogador ou no fornecido
-<char id> e está concluído.
-Retorna verdadeiro em caso de sucesso e falso em caso de falha.
+此函式會檢查目前附加玩家或指定 <char id> 是否擁有該成就，且成就是否已完成。
+成功時回傳 true；失敗時回傳 false。
 
 ---------------------------------------
 
 *achievementupdate(<id da conquista>,<tipo>,<valor>{,<id do caractere>})
 
-Esta função atualizará o valor de uma conquista para uma conquista do anexo
-jogador ou o <char id> fornecido. Se o jogador não tiver a conquista ativa
-(nenhum progresso foi feito) será adicionado ao log do jogador antes de atualizar
-o valor <tipo>.
-Retorna verdadeiro em caso de sucesso e falso em caso de falha.
+此函式會更新目前附加玩家或指定 <char id> 的成就數值。
+若玩家尚未啟用該成就（尚未取得任何進度），則會先將成就加入玩家紀錄，再更新指定 <type> 的數值。
+成功時回傳 true；失敗時回傳 false。
 
-Veja 'achievementinfo' para valores <type> válidos.
-- ACHIEVEINFO_COMPLETE, ACHIEVEINFO_COMPLETEDATE e ACHIEVEINFO_GOTREWARD requerem o
-  valor específico retornado de 'gettimetick(2)'.
-- Exclui ACHIEVEINFO_LEVEL e ACHIEVEINFO_SCORE.
+有效的 <type> 數值請參閱 'achievementinfo'。
+- ACHIEVEINFO_COMPLETE、ACHIEVEINFO_COMPLETEDATE 及 ACHIEVEINFO_GOTREWARD 必須使用 'gettimetick(2)' 回傳的特定數值。
+- 不支援 ACHIEVEINFO_LEVEL 與 ACHIEVEINFO_SCORE。
 
 ---------------------------------------
 
 *addfame(<quantidade>,{,<id do caractere>})
 
-Aumenta a fama do jogador anexado ou do <id do personagem> fornecido pela <quantidade> fornecida.
-Observação: funciona somente com classes que usam o sistema de classificação.
+將目前附加玩家或指定 <char id> 的名望增加指定 <amount>。
+注意：此功能只適用於使用排名系統的職業。
 
 ---------------------------------------
 
 *getfame({<id do caractere>})
 
-Obtém os pontos de fama do jogador anexado ou do <id do personagem> fornecido.
-Observação: funciona somente com classes que usam o sistema de classificação.
+取得目前附加玩家或指定 <char id> 的名望點數。
+注意：此功能只適用於使用排名系統的職業。
 
 ---------------------------------------
 
 *getfamerank({<id do caractere>})
 
-Retorna a classificação de fama (começa de 1 a MAX_FAME_LIST), caso contrário 0.
-Observação: funciona somente com classes que usam o sistema de classificação.
+回傳名望排名（範圍從 1 至 MAX_FAME_LIST）；若沒有排名則回傳 0。
+注意：此功能只適用於使用排名系統的職業。
 
 ---------------------------------------
 
 *isdead({<id da conta>})
 
-Retorna verdadeiro se o jogador estiver morto, caso contrário, retorna falso.
+若玩家已死亡則回傳 true，否則回傳 false。
 
 ---------------------------------------
 
 *has_autoloot({<id_char>});
 
-Este comando verifica se um jogador configurou o autoloot.
-Retorna o valor atual do autoloot em caso de sucesso.
+此指令會檢查玩家是否已設定自動拾取。
+成功時回傳目前的自動拾取倍率。
 
 ---------------------------------------
 
 *autoloot({<taxa>{, <id_char>}});
 
-Este comando define a taxa de autoloot.
-Se nenhuma taxa for fornecida e o usuário tiver o autoloot desabilitado, o padrão será 10000 = 100% (habilitado) ou
-se o usuário tiver o autoloot habilitado, o padrão será 0 = 0% (desabilitado).
-Retorna verdadeiro em caso de sucesso e falso em caso de falha.
+此指令會設定自動拾取倍率。
+若未提供倍率，且使用者目前停用自動拾取，預設會設為 10000 = 100%（啟用）；
+若使用者目前已啟用自動拾取，預設會設為 0 = 0%（停用）。
+成功時回傳 true；失敗時回傳 false。
 
-Exemplo:
-    autoloot(); // alternar entre ligado/desligado dependendo do autoloot existente
-    autoloot(0); // 0,00% ou desconto
-    autoloot(100); // 1,00%
-    autoloot(3333); // 33,33%
-    autoloot(10000); // 100,00%
+範例：
+    autoloot(); // 依目前狀態切換啟用／停用。
+    autoloot(0); // 0.00%，停用。
+    autoloot(100); // 1.00%。
+    autoloot(3333); // 33.33%。
+    autoloot(10000); // 100.00%。
 
 ---------------------------------------
 
 *setdialogalign(<alinhar>);
 
-Defina o alinhamento vertical ou horizontal no diálogo do NPC.
-Alinhamentos válidos:
-- alinhamento horizontal:
-  DIÁLOGO_ALINHAMENTO_ESQUERDA
-  CENTRO_DE_ALINHAMENTO_DE_DIÁLOGO
-  DIÁLOGO_ALINHAMENTO_DIREITO
+設定 NPC 對話視窗的水平或垂直對齊方式。
+有效對齊常數如下：
+- 水平對齊：
+  DIALOG_ALIGN_LEFT
+  DIALOG_ALIGN_CENTER
+  DIALOG_ALIGN_RIGHT
 
-- alinhamento vertical:
-  DIÁLOGO_ALINHAR_TOPO
-  DIÁLOGO_ALINHAMENTO_MEIO
-  DIÁLOGO_ALINHAMENTO_INFERIOR
+- 垂直對齊：
+  DIALOG_ALIGN_TOP
+  DIALOG_ALIGN_MIDDLE
+  DIALOG_ALIGN_BOTTOM
 
 ---------------------------------------
 
 *setdialogsize(<largura>, <altura>)
 
-Defina o tamanho do diálogo do NPC em pixels.
+以像素為單位設定 NPC 對話視窗大小。
 
 ---------------------------------------
 
