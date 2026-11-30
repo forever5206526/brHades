@@ -6182,67 +6182,60 @@ Só pode ser removido quando você morrer ou a duração terminar.
 
 *casamento("<nome do cônjuge>");
 
-Esta função irá casar dois caracteres, o caractere invocador e o outro
-referidos pelo nome dado, juntos, configurando-os como o casamento um do outro
-parceiro. Nenhuma segunda chamada de função precisa ser emitida (pelo menos no SVN atual) para
-certifique-se de que o casamento funcione nos dois sentidos. A função retorna 1 em caso de sucesso, ou
-0 se o casamento não pôde ser concluído, seja porque o outro personagem
-não foi encontrado ou porque um dos dois personagens já é casado.
+此函式會將呼叫者角色與指定名稱的另一名角色結婚，並互相設定為配偶。
+目前版本不需要再呼叫第二次函式，即可確保雙方的婚姻關係都正確建立。
+成功時回傳 1；若找不到另一名角色，或其中一方已婚，則回傳 0。
 
-Isso não fará nada mais pelo casamento, exceto configurar a identificação do cônjuge para
-ambos os personagens. Nenhum anel será dado e nenhum efeito será mostrado.
+此函式只會設定雙方的配偶識別資料，不會執行其他婚禮流程。
+不會發放戒指，也不會顯示任何特效。
 
 ---------------------------------------
 
 *casamento;
 
-Este comando irá chamar os efeitos do casamento - a música e o confete - centralizados em
-o personagem invocador. Um exemplo pode ser encontrado no script do casamento.
+此指令會以呼叫者角色為中心播放婚禮特效，包括音樂及彩紙。
+使用範例可參閱婚禮腳本。
 
 ---------------------------------------
 
 *divórcio({<char_id>})
 
-Esta função irá "descasar" o personagem invocador de quem quer que ele seja
-casado com. Ambos não serão mais parceiros conjugais um do outro (pelo menos em
-SVN atual, que previne os casos de problemas de múltiplos cônjuges). Ele retornará
-1 em caso de sucesso ou 0 se o personagem não for casado.
+此函式會解除呼叫者角色目前的婚姻關係，雙方將不再互為配偶。
+目前版本也會避免多重配偶造成的問題。
+成功時回傳 1；若角色目前未婚，則回傳 0。
 
-Esta função também destruirá ambas as alianças e enviará uma mensagem para ambas
-jogadores, dizendo-lhes que agora estão divorciados.
+此函式也會摧毀雙方的婚戒，並分別傳送訊息通知兩名玩家已離婚。
 
 ---------------------------------------
 
 *adopt("<nome_dos_pais>","<nome_do_bebê>");
 *adotar(<id_pai>,<id_bebê>);
 
-Esta função enviará a solicitação de adoção do cliente para o bebê especificado
-personagem. O valor pai pode ser qualquer um dos pais. Ambos os pais e o bebê
-precisa estar online para que a adoção funcione.
+此函式會向指定的寶寶角色所連線的客戶端送出收養申請。
+父母參數可以是其中任一方。收養時，父母雙方及寶寶都必須在線上。
 
-Valores de retorno:
-ADOPT_ALLOWED - Envia mensagem ao Baby para aceitar ou negar.
-ADOPT_ALREADY_ADOPTED - O personagem já foi adotado.
-ADOPT_MARRIED_AND_PARTY - Os pais precisam ser casados ​​e estar em uma festa com o bebê.
-ADOTE_EQUIPE_ANÉIS - Os pais precisam equipar as alianças.
-ADOPT_NOT_NOVICE - O bebê não é um novato.
-ADOPT_CHARACTER_NOT_FOUND - Um pai ou bebê não foi encontrado.
-ADOTE_MAIS_CRIANÇAS - Você não pode adotar mais de 1 criança. (mensagem do cliente)
-ADOPT_LEVEL_70 - Os pais precisam ter pelo menos nível 70 para adotar alguém. (mensagem do cliente)
-ADOPT_MARRIED - Você não pode adotar uma pessoa casada. (mensagem do cliente)
+回傳值：
+ADOPT_ALLOWED - 已向寶寶送出接受或拒絕收養的提示。
+ADOPT_ALREADY_ADOPTED - 該角色已被收養。
+ADOPT_MARRIED_AND_PARTY - 父母必須已婚，且與寶寶位於同一隊伍。
+ADOPT_EQUIP_RINGS - 父母必須裝備婚戒。
+ADOPT_NOT_NOVICE - 寶寶角色不是初心者。
+ADOPT_CHARACTER_NOT_FOUND - 找不到父母或寶寶角色。
+ADOPT_MORE_CHILDREN - 不能收養超過 1 名孩子（客戶端訊息）。
+ADOPT_LEVEL_70 - 父母等級必須至少達到 70 級才能收養（客戶端訊息）。
+ADOPT_MARRIED - 不能收養已婚角色（客戶端訊息）。
 
 ---------------------------------------
 //
-4.3.- Fim dos mandamentos relacionados ao casamento
+4.3. 婚姻相關指令結束
 //
 ---------------------------------------
 
 *pcfollow <id>,<id de destino>;
 *pcstopfollow <id>;
 
-Faz um personagem seguir ou parar de seguir alguém. Este comando faz o mesmo
-como o comando @follow. A principal diferença é que @follow pode usar caracteres
-nomes, e este comando precisa do ID da conta do alvo.
+讓指定角色開始跟隨某人，或停止跟隨目前目標。此指令的效果與 @follow 相同。
+主要差異在於 @follow 可以使用角色名稱，而此指令必須提供目標的帳號 ID。
 
 Exemplos:
 	// Isso fará com que Aaron siga Bullah, quando ambos os personagens estiverem online.
@@ -6256,9 +6249,8 @@ Exemplos:
 *pcblockmove <id>,<opção>;
 *unitblockmove <id>,<opção>;
 
-Impede que o GID fornecido se mova quando a opção é 1 e permite que o ID
-mova novamente quando a opção for 0. Este comando será executado para a unidade anexada
-se o GID fornecido for zero.
+當選項為 1 時，禁止指定 GID 移動；選項為 0 時，則允許該 GID 再次移動。
+若指定的 GID 為 0，則此指令會對目前附加的單位執行。
 
 Exemplos:
 	// Evita que o caractere atual se afaste.
@@ -6272,9 +6264,8 @@ Exemplos:
 *pcblockskill <id>,<opção>;
 *unitblockskill <id>,<opção>;
 
-Impede que o GID fornecido lance habilidades quando a opção é 1 e habilita
-o ID para lançar habilidades novamente quando a opção for 0. Este comando será executado por
-a unidade anexada se o GID fornecido for zero.
+當選項為 1 時，禁止指定 GID 使用技能；選項為 0 時，則允許該 GID 再次使用技能。
+若指定的 GID 為 0，則此指令會對目前附加的單位執行。
 
 Exemplos:
 	// Impede que o personagem atual conjure habilidades.
@@ -6288,21 +6279,20 @@ Exemplos:
 *setpcblock <tipo>,<estado>{,<ID da conta>};
 *getpcblock {<ID da conta>};
 
-O comando 'setpcblock' impede/permite que o jogador execute o <tipo> de ação fornecido de acordo
-para o <estado> durante a sessão do player (nota: @reloadscript remove todos os <tipo>, exceto PCBLOCK_IMMUNE).
-Os valores <type> são máscaras de bits, múltiplos de <type> podem ser adicionados para alterar a ação do jogador.
+'setpcblock' 指令會依照 <狀態>，在玩家目前連線期間禁止或允許指定的 <類型> 動作。
+注意：執行 @reloadscript 會移除所有 <類型> 的限制，但 PCBLOCK_IMMUNE 除外。
+<類型> 的值為位元遮罩，可將多個 <類型> 相加，以同時限制多種玩家動作。
 
-A ação é bloqueada quando <estado> é verdadeiro, enquanto falso permite a ação novamente.
+當 <狀態> 為 true 時，會封鎖該動作；為 false 時，則重新允許該動作。
 
-O comando 'getpcblock' retorna o valor da máscara de bits do bloco atual
-sinalizadores de bloco habilitados.
+'getpcblock' 指令會回傳目前已啟用封鎖旗標的位元遮罩值。
 
-Disponível <tipo>:
-	PCBLOCK_MOVE Impede que o jogador se mova.
-	PCBLOCK_ATTACK Impede que o jogador ataque.
-	PCBLOCK_SKILL Impede que o jogador use habilidades/itens.
-	PCBLOCK_USEITEM Impede que o jogador utilize itens utilizáveis.
-	PCBLOCK_CHAT Impede que o jogador envie mensagens globais/de guilda/de grupo/sussurros.
+可用的 <類型>：
+	PCBLOCK_MOVE - 禁止玩家移動。
+	PCBLOCK_ATTACK - 禁止玩家攻擊。
+	PCBLOCK_SKILL - 禁止玩家使用技能／物品。
+	PCBLOCK_USEITEM - 禁止玩家使用可使用物品。
+	PCBLOCK_CHAT - 禁止玩家傳送全域／公會／隊伍訊息及密語。
 	PCBLOCK_IMMUNE Evita que o jogador seja atingido por monstros.
 	PCBLOCK_SITSTAND Impede que o jogador fique sentado/de pé.
 	PCBLOCK_COMMANDS Impede que o jogador use atcommands/charcommands.
