@@ -10390,7 +10390,7 @@ $@partymembercount 是找到的隊伍成員數量。
 
 ---------------------------------------
 
-*party_changeoption(<id da parte>,<opção>,<sinalizador>);
+*party_changeoption(<隊伍 ID>,<選項>,<旗標>);
 
 變更隊伍選項。
 
@@ -10405,7 +10405,7 @@ $@partymembercount 是找到的隊伍成員數量。
 
 ---------------------------------------
 
-*opendressroom(<flag>{,<char_id>});
+*opendressroom(<旗標>{,<角色 ID>});
 
 此指令會在目前附加角色的客戶端開啟 Dress Room 視窗。
 
@@ -10419,7 +10419,7 @@ $@partymembercount 是找到的隊伍成員數量。
 
 ---------------------------------------
 
-*navigateto("<mapa>"{,<x>,<y>,<bandeira>,<ocultar_janela>,<id_monstro>,<id_caractere>});
+*navigateto("<地圖名稱>"{,<x>,<y>,<旗標>,<隱藏視窗>,<怪物 ID>,<角色 ID>});
 
 為目前附加或指定的角色產生導航路徑。需要 2011-10-10aRagEXE 或更新版本的客戶端。
 
@@ -10448,7 +10448,7 @@ hide_window 用來指定是否顯示（0）或隱藏（1）導航視窗。
 
 ---------------------------------------
 
-*hateffect(<ID do efeito do chapéu>,<Estado>);
+*hateffect(<帽子特效 ID>,<狀態>);
 
 此指令會為玩家設定帽子特效。state 欄位可用來啟用（true）或停用（false）玩家的特效。
 帽子特效常數可在 'src/map/script_constants.hpp' 中找到，名稱以 HAT_EF_* 開頭。
@@ -10457,7 +10457,7 @@ hide_window 用來指定是否顯示（0）或隱藏（1）導航視窗。
 
 ---------------------------------------
 
-*getrandomoptinfo(<tipo>);
+*getrandomoptinfo(<類型>);
 
 回傳目前隨機選項某個屬性的數值。
 
@@ -10470,7 +10470,7 @@ ROA_PARAM - 目前選項的參數欄位。
 
 ---------------------------------------
 
-*getequiprandomoption(<índice do equipamento>,<índice>,<tipo>{,<id do caractere>});
+*getequiprandomoption(<裝備欄位索引>,<選項索引>,<類型>{,<角色 ID>});
 
 回傳已裝備物品中指定隨機選項屬性的數值。
 
@@ -10482,7 +10482,7 @@ index 參數的範圍為 0 至 MAX_ITEM_RDM_OPT-1（預設為 0～4）。
 
 ---------------------------------------
 
-*setrandomoption(<slot de equipamento>,<índice>,<id>,<valor>,<parâmetro>{,<id do caractere>});
+*setrandomoption(<裝備欄位>,<選項索引>,<選項 ID>,<數值>,<參數>{,<角色 ID>});
 
 將已裝備物品 <equipment slot> 的第 <index+1> 個隨機選項設定為指定的 <id>、<value> 及 <param>。
 
@@ -10496,7 +10496,7 @@ Param - 隨機選項參數。
 
 ---------------------------------------
 
-*randomoptgroup <ID do grupo de opções aleatórias>;
+*randomoptgroup <隨機選項群組 ID>;
 
 此指令會將指定隨機選項群組的結果填入以下陣列。
 隨機選項群組 ID 定義於 'db/(pre-)re/item_randomopt_group.yml'。
@@ -10515,7 +10515,7 @@ Param - 隨機選項參數。
 
 ---------------------------------------
 
-*clan_join(<id do clã>{,<id do caractere>});
+*clan_join(<氏族 ID>{,<角色 ID>});
 
 將目前附加的玩家加入指定 <clan id> 的氏族。成功時回傳 true，失敗時回傳 false。
 若有指定 <char id>，則會使用該角色，而非目前附加的玩家。
