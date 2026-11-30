@@ -1,355 +1,355 @@
-//===== rAthena Script =======================================
-//= Sample: PCRE
+//===== rAthena 腳本範例 =======================================
+//= 範例：PCRE 正規表示式
 //===== By: ==================================================
 //= MouseJstr
-//===== Last Updated: ========================================
+//===== 最後更新： ========================================
 //= 20100108
-//===== Description: ========================================= 
-//= Demonstrates PCRE commands.
+//===== 說明： ========================================= 
+//= 示範 PCRE 指令及模式比對。
 //============================================================
 
 prontera,152,181,5	script	MouseJstr	763,{
 
-// hello
+// 問候語
 Lquote0:
-        npctalk "How do you do.  Please state your problem.";
+        npctalk "您好，請說明您遇到的問題。";
         end;
 
-// computer
+// 電腦
 Lquote1:
         switch(rand(4)) {
-		case 0: npctalk "Do computers worry you?"; break;
-		case 1: npctalk "What do you think about machines?"; break;
-		case 2: npctalk "Why do you mention computers?"; break;
-		case 3: npctalk "What do you think machines have to do with your problem?"; break;
+		case 0: npctalk "電腦會讓您感到困擾嗎？"; break;
+		case 1: npctalk "您對機器有什麼看法？"; break;
+		case 2: npctalk "您為什麼提到電腦？"; break;
+		case 3: npctalk "您認為機器與您的問題有什麼關係？"; break;
 	}
         end;
 
-// name
+// 名稱
 Lquote2:
-        npctalk "I am not interested in names";
+        npctalk "我對名字沒有興趣。";
         end;
 
-// sorry
+// 道歉
 Lquote3:
 	switch(rand(3)) {
-		case 0: npctalk "Please don't apologize"; break;
-		case 1: npctalk "Apologies are not necessary"; break;
-		case 2: npctalk "What feelings do you have when you apologize"; break;
+		case 0: npctalk "請不要道歉。"; break;
+		case 1: npctalk "不需要道歉。"; break;
+		case 2: npctalk "您道歉時有什麼感受？"; break;
 	}
         end;
 
-// I remember $@p2$
+// 我記得 $@p2$
 Lquote4:
 	switch(rand(6)) {
-		case 0: npctalk "Do you often think of "+$@p2$+"?"; break;
-		case 1: npctalk "Does thinking of "+$@p2$+" bring anything else to mind?"; break;
-		case 2: npctalk "What else do you remember?"; break;
-		case 3: npctalk "Why do you recall "+$@p2$+" right now?"; break;
-		case 4: npctalk "What in the present situation reminds you of "+$@p2$+"?"; break;
-		case 5: npctalk "What is the connection between me and "+$@p2$+"?"; break;
+		case 0: npctalk "您是否經常想到"+$@p2$+"？"; break;
+		case 1: npctalk "想到"+$@p2$+"時，還會讓您想到其他事情嗎？"; break;
+		case 2: npctalk "您還記得什麼？"; break;
+		case 3: npctalk "您為什麼現在想起"+$@p2$+"？"; break;
+		case 4: npctalk "目前的情況讓您想起什麼？"+$@p2$+"？"; break;
+		case 5: npctalk "我與"+$@p2$+"？"; break;
 	}
         end;
 
-//    do you remember
+// 您還記得嗎
 Lquote5:
 	switch (rand(4)) {
-		case 0: npctalk "Did you think I would forget "+$@p2$+" ?"; break;
-		case 1: npctalk "Why do you think I should recall "+$@p2$+" now"; break;
-		case 2: npctalk "What about "+$@p2$+""; break;
-		case 3: npctalk "You mentioned "+$@p2$+""; break;
+		case 0: npctalk "您以為我會忘記"+$@p2$+" ？"; break;
+		case 1: npctalk "您為什麼認為我應該想起"+$@p2$+"？"; break;
+		case 2: npctalk "那麼"+$@p2$+""; break;
+		case 3: npctalk "您提到"+$@p2$+""; break;
 	}
         end;
 
-// if
+// 如果
 Lquote6:
 	switch(rand(4)) {
-		case 0: npctalk "Do you really think its likely that "+$@p2$+""; break;
-		case 1: npctalk "Do you wish that "+$@p2$+"?"; break;
-		case 2: npctalk "What do you think about "+$@p2$+"?"; break;
-		case 3: npctalk "Really-- if "+$@p2$+"?"; break;
+		case 0: npctalk "您真的認為"+$@p2$+""; break;
+		case 1: npctalk "您希望"+$@p2$+"？"; break;
+		case 2: npctalk "您對"+$@p2$+"？"; break;
+		case 3: npctalk "真的嗎？如果"+$@p2$+"？"; break;
 	}
         end;
 
-//  i dreamt
+// 我夢見
 Lquote7:
 	switch(rand(3)) {
 		case 0: npctalk "Really-- "+$@p2$+""; break;
-		case 1: npctalk "Have you ever fantasized "+$@p2$+" while you were awake?"; break;
-		case 2: npctalk "Have you dreamt "+$@p2$+" before?"; break;
+		case 1: npctalk "您清醒時曾幻想過"+$@p2$+" while you were awake？"; break;
+		case 2: npctalk "您曾夢見"+$@p2$+" before？"; break;
 	}
         end;
 
-//   dream about
+// 夢見某事
 Lquote8:
-        npctalk "How do you feel about "+$@p2$+" in reality?";
+        npctalk "您對"+$@p2$+" in reality？";
         end;
 
-//  dream
+// 夢境
 Lquote9:
 	switch(rand(4)) {
-		case 0: npctalk "What does this dream suggest to you?"; break;
-		case 1: npctalk "Do you dream often?"; break;
-		case 2: npctalk "What persons appear in your dreams?"; break;
-		case 3: npctalk "Don't you believe that dream has to do with your problem?"; break;
+		case 0: npctalk "What does this dream suggest to you？"; break;
+		case 1: npctalk "Do you dream often？"; break;
+		case 2: npctalk "What persons appear in your dreams？"; break;
+		case 3: npctalk "Don't you believe that dream has to do with your problem？"; break;
 	}
         end;
 
-//   my mother
+// 我的母親
 Lquote10:
 	switch(rand(2)) {
-		case 0: npctalk "Who else in your family "+$@p2$+""; break;
-		case 1: npctalk "Tell me more about your family"; break;
+		case 0: npctalk "您的家人中還有誰"+$@p2$+""; break;
+		case 1: npctalk "請多談談您的家人。"; break;
 	}
         end;
 
-//   my father
+// 我的父親
 Lquote11:
 	switch(rand(3)) {
-		case 0: npctalk "Your father"; break;
-		case 1: npctalk "Does he influence you strongly?"; break;
-		case 2: npctalk "What else comes to mind when you think of your father?"; break;
+		case 0: npctalk "您的父親"; break;
+		case 1: npctalk "Does he influence you strongly？"; break;
+		case 2: npctalk "What else comes to mind when you think of your father？"; break;
 	}
         end;
 
-//   I want
+// 我想要
 Lquote12:
 	switch(rand(3)) {
-		case 0: npctalk "What would it mean if you got "+$@p2$+""; break;
-		case 1: npctalk "Why do you want "+$@p2$+""; break;
-		case 2: npctalk "Suppose you got "+$@p2$+" soon"; break;
+		case 0: npctalk "如果您得到"+$@p2$+""; break;
+		case 1: npctalk "您為什麼想要"+$@p2$+""; break;
+		case 2: npctalk "假設您很快就得到"+$@p2$+""; break;
 	}
         end;
 
-//    I am glad 
+// 我很高興
 Lquote13:
 	switch(rand(3)) {
-		case 0: npctalk "How have I helped you to be "+$@p2$+""; break;
-		case 1: npctalk "What makes you happy just now"; break;
-		case 2: npctalk "Can you explain why you are suddenly "+$@p2$+""; break;
+		case 0: npctalk "我如何幫助您成為"+$@p2$+""; break;
+		case 1: npctalk "What makes you happy just？"; break;
+		case 2: npctalk "您能解釋為什麼突然變得"+$@p2$+""; break;
 	}
         end;
 
-//    I am sad 
+// 我很難過
 Lquote14:
 	switch(rand(2)) {
-		case 0: npctalk "I am sorry to hear you are depressed"; break;
-		case 1: npctalk "I'm sure its not pleasant to be sad"; break;
+		case 0: npctalk "聽到您感到沮喪，我很遺憾。"; break;
+		case 1: npctalk "我相信難過並不好受。"; break;
 	}
         end;
 
-//   $@p2 are like "+$@p3$+"
+// $@p2 與 $@p3$ 相似
 Lquote15:
-        npctalk "What resemblance do you see between "+$@p2$+" and "+$@p3$+"";
+        npctalk "您認為"+$@p2$+"與"+$@p3$+"";
         end;
 
-//   "+$@p2$+" is like "+$@p3$+"
+// $@p2$ 與 $@p3$ 相似
 Lquote16:
 	switch(rand(4)) {
-		case 0: npctalk "In what way is it that "+$@p2$+" is like "+$@p3$+""; break;
-		case 1: npctalk "What resemblance do you see?"; break;
-		case 2: npctalk "Could there really be some connection?"; break;
-		case 3: npctalk "How?"; break;
+		case 0: npctalk ""+$@p2$+"相似的地方是什麼？"+$@p3$+""; break;
+		case 1: npctalk "What resemblance do you see？"; break;
+		case 2: npctalk "Could there really be some connection？"; break;
+		case 3: npctalk "How？"; break;
 	}
         end;
 
-//   alike
+// 相似
 Lquote17:
 	switch(rand(2)) {
-		case 0: npctalk "In what way?"; break;
-		case 1: npctalk "What similarities are there?"; break;
+		case 0: npctalk "In what way？"; break;
+		case 1: npctalk "What similarities are there？"; break;
 	}
         end;
 
-//    same 
+// 相同
 Lquote18:
-        npctalk "What other connections do you see?";
+        npctalk "What other connections do you see？";
         end;
 
-//   I was "+$@p2$+"
+// 我曾經是 $@p2$
 Lquote19:
 	switch(rand(3)) {
-		case 0: npctalk "Were you really?"; break;
-		case 1: npctalk "Perhaps I already knew you were "+$@p2$+""; break;
-		case 2: npctalk "Why do you tell me you were "+$@p2$+" now?"; break;
+		case 0: npctalk "Were you really？"; break;
+		case 1: npctalk "或許我早就知道您是"+$@p2$+""; break;
+		case 2: npctalk "您為什麼現在告訴我您曾經是"+$@p2$+"？？"; break;
 	}
         end;
 
-//    was I
+// 我曾經是嗎
 Lquote20:
 	switch(rand(3)) {
-		case 0: npctalk "What if you were "+$@p2$+" ?"; break;
-		case 1: npctalk "Do you thin you were "+$@p2$+""; break;
-		case 2: npctalk "What would it mean if you were "+$@p2$+""; break;
+		case 0: npctalk "如果您是"+$@p2$+" ？"; break;
+		case 1: npctalk "您認為自己曾經是"+$@p2$+""; break;
+		case 2: npctalk "如果您是，代表什麼？"+$@p2$+""; break;
 	}
         end;
 
-//    I am
+// 我是
 Lquote21:
 	switch(rand(2)) {
-		case 0: npctalk "In what way are you "+$@p2$+""; break;
-		case 1: npctalk "Do you want to be "+$@p2$+" ?"; break;
+		case 0: npctalk "您在哪方面是"+$@p2$+""; break;
+		case 1: npctalk "您想成為"+$@p2$+" ？"; break;
 	}
         end;
 
-//   am I
+// 我是嗎
 Lquote22:
 	switch(rand(4)) {
-		case 0: npctalk "Do you believe you are "+$@p2$+""; break;
-		case 1: npctalk "Would you want to be "+$@p2$+""; break;
-		case 2: npctalk "You wish I would tell you you are "+$@p2$+""; break;
-		case 3: npctalk "What would it mean if you were "+$@p2$+""; break;
+		case 0: npctalk "您相信自己是"+$@p2$+""; break;
+		case 1: npctalk "您希望成為"+$@p2$+""; break;
+		case 2: npctalk "您希望我告訴您，您是"+$@p2$+""; break;
+		case 3: npctalk "如果您是，代表什麼？"+$@p2$+""; break;
 	}
         end;
 
-//   am
+// 是
 Lquote23:
 	switch(rand(2)) {
-		case 0: npctalk "Why do you say AM?"; break;
-		case 1: npctalk "I don't understand that"; break;
+		case 0: npctalk "Why do you say AM？"; break;
+		case 1: npctalk "我不明白您的意思。"; break;
 	}
         end;
 
-//    are you
+// 您是嗎
 Lquote24:
 	switch(rand(3)) {
-		case 0: npctalk "Why are you interested in whether I am "+$@p2$+" or not?"; break;
-		case 1: npctalk "Would you prefer if I weren't "+$@p2$+""; break;
-		case 2: npctalk "Perhaps I am "+$@p2$+" in your fantasies"; break;
+		case 0: npctalk "您為什麼在意我是否"+$@p2$+" or not？"; break;
+		case 1: npctalk "如果我不是，您會比較喜歡嗎？"+$@p2$+""; break;
+		case 2: npctalk "或許我在您的幻想中是"+$@p2$+""; break;
 	}
         end;
 
-//   you are 
+// 您是
 Lquote25:
-        npctalk "What makes you think I am "+$@p2$+" ?";
+        npctalk "您為什麼認為我"+$@p2$+" ？";
         end;
 
-//   because
+// 因為
 Lquote26:
 	switch(rand(3)) {
-		case 0: npctalk "Is that the real reason?"; break;
-		case 1: npctalk "What other reasons might there be?"; break;
-		case 2: npctalk "Does that reason seem to explain anything else?"; break;
+		case 0: npctalk "Is that the real reason？"; break;
+		case 1: npctalk "What other reasons might there be？"; break;
+		case 2: npctalk "Does that reason seem to explain anything else？"; break;
 	}
         end;
 
-//    were you 
+// 您曾經是嗎
 Lquote27:
 	switch(rand(3)) {
-		case 0: npctalk "Perhaps I was "+$@p2$+""; break;
-		case 1: npctalk "What do you think?"; break;
-		case 2: npctalk "What if I had been "+$@p2$+""; break;
+		case 0: npctalk "或許我曾經是"+$@p2$+""; break;
+		case 1: npctalk "What do you think？"; break;
+		case 2: npctalk "如果我曾經是"+$@p2$+""; break;
 	}
         end;
 
-//   I can't 
+// 我無法
 Lquote28:
 	switch(rand(2)) {
-		case 0: npctalk "Maybe you could "+$@p3$+" now"; break;
-		case 1: npctalk "What if you could "+$@p3$+" ?"; break;
+		case 0: npctalk "也許您可以"+$@p3$+"？"; break;
+		case 1: npctalk "如果您能夠"+$@p3$+" ？"; break;
 	}
         end;
 
-//    I feel 
+// 我感覺
 Lquote29:
-        npctalk "Do you often feel "+$@p2$+" ?";
+        npctalk "您經常感到"+$@p2$+" ？";
         end;
 
-//    I felt
+// 我曾經感覺
 Lquote30:
-        npctalk "What other feelings do you have?";
+        npctalk "What other feelings do you have？";
         end;
 
-//   $@p1$ I $@p2$ you $@p3$
+// $@p1$ 我 $@p2$ 您 $@p3$
 Lquote31:
-        npctalk "Perhaps in your fantasy we "+$@p3$+" each other?";
+        npctalk "或許在您的幻想中，我們"+$@p3$+" each other？";
         end;
 
-//   why don't you 
+// 您為什麼不
 Lquote32:
 	switch(rand(3)) {
-		case 0: npctalk "Should you "+$@p3$+" yourself?"; break;
-		case 1: npctalk "Do you believe I don't "+$@p3$+""; break;
-		case 2: npctalk "Perhaps I will "+$@p3$+" in good time"; break;
+		case 0: npctalk "您是否應該"+$@p3$+" yourself？"; break;
+		case 1: npctalk "您相信我不會"+$@p3$+""; break;
+		case 2: npctalk "或許我會"+$@p3$+"在適當的時候"; break;
 	}
         end;
 
-//   yes 
+// 是
 Lquote33:
 	switch(rand(3)) {
-		case 0: npctalk "You seem quite positive"; break;
-		case 1: npctalk "You are sure?"; break;
-		case 2: npctalk "I understand"; break;
+		case 0: npctalk "您似乎相當肯定。"; break;
+		case 1: npctalk "You are sure？"; break;
+		case 2: npctalk "我明白。"; break;
 	}
         end;
 
-//    no
+// 否
 Lquote34:
 	switch(rand(3)) {
-		case 0: npctalk "Why not?"; break;
-		case 1: npctalk "You are being a bit negative"; break;
-		case 2: npctalk "Are you saying NO just to be negative?"; break;
+		case 0: npctalk "Why not？"; break;
+		case 1: npctalk "您的態度似乎有些消極。"; break;
+		case 2: npctalk "Are you saying NO just to be negative？"; break;
 	}
         end;
 
-//    someone
+// 某人
 Lquote35:
-        npctalk "Can you be more specific?";
+        npctalk "Can you be more specific？";
         end;
 
-//    everyone 
+// 每個人
 Lquote36:
 	switch(rand(4)) {
-		case 0: npctalk "surely not everyone"; break;
-		case 1: npctalk "Can you think of anyone in particular?"; break;
-		case 2: npctalk "Who for example?"; break;
-		case 3: npctalk "You are thinking of a special person?"; break;
+		case 0: npctalk "肯定不是每個人都如此。"; break;
+		case 1: npctalk "Can you think of anyone in particular？"; break;
+		case 2: npctalk "Who for example？"; break;
+		case 3: npctalk "You are thinking of a special person？"; break;
 	}
         end;
 
-//  always 
+// 總是
 Lquote37:
 	switch(rand(4)) {
-		case 0: npctalk "Can you think of a specific example?"; break;
-		case 1: npctalk "When?"; break;
-		case 2: npctalk "What incident are you thinking of?"; break;
-		case 3: npctalk "Really-- always?"; break;
+		case 0: npctalk "Can you think of a specific example？"; break;
+		case 1: npctalk "When？"; break;
+		case 2: npctalk "What incident are you thinking of？"; break;
+		case 3: npctalk "Really-- always？"; break;
 	}
         end;
 
-//   what
+// 什麼
 Lquote38:
 	switch(rand(5)) {
-		case 0: npctalk "Why do you ask?"; break;
-		case 1: npctalk "Does that question interest you?"; break;
-		case 2: npctalk "What is it you really want to know?"; break;
-		case 3: npctalk "What do you think?"; break;
-		case 4: npctalk "What comes to your mind when you ask that?"; break;
+		case 0: npctalk "Why do you ask？"; break;
+		case 1: npctalk "Does that question interest you？"; break;
+		case 2: npctalk "What is it you really want to know？"; break;
+		case 3: npctalk "What do you think？"; break;
+		case 4: npctalk "What comes to your mind when you ask that？"; break;
 	}
         end;
 
-//   perhaps 
+// 或許
 Lquote39:
-        npctalk "You do not seem quite certain";
+        npctalk "您似乎不太確定。";
         end;
 
-//   are
+// 是
 Lquote40:
 	switch(rand(2)) {
-		case 0: npctalk "Did you think they might not be "+$@p2$+""; break;
-		case 1: npctalk "Possibly they are "+$@p2$; break;
+		case 0: npctalk "您認為他們可能不是"+$@p2$+""; break;
+		case 1: npctalk "也許他們是"+$@p2$; break;
 	}
         end;
 
-//   default
+// 預設回應
 Lquote41:
 	switch(rand(6)) {
-		case 0: npctalk "Very interesting"; break;
-		case 1: npctalk "I am not sure I understand you fully"; break;
-		case 2: npctalk "What does that suggest to you?"; break;
-		case 3: npctalk "Please continue"; break;
-		case 4: npctalk "Go on"; break;
-		case 5: npctalk "Do you feel strongly about discussing such things?"; break;
+		case 0: npctalk "非常有趣。"; break;
+		case 1: npctalk "I am not sure 我明白。 you fully"; break;
+		case 2: npctalk "What does that suggest to you？"; break;
+		case 3: npctalk "請繼續。"; break;
+		case 4: npctalk "請接著說。"; break;
+		case 5: npctalk "Do you feel strongly about discussing such things？"; break;
 	}
         end;
 
