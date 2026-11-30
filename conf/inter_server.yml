@@ -16,20 +16,20 @@
 # along with this program. If not, see <http://www.gnu.org/licenses/>.
 #
 ##########################################################################
-# Storage Database
+# 儲存資料庫
 ##########################################################################
 #
-# Storage Settings
+# 儲存設定
 #
 ##########################################################################
-#	- ID                       Storage ID.
-#	  Name                     Storage name that will be sent to the client to display on the title bar.
-#	  Table                    Name of SQL table where storage is saved. The table structure is the same as the default storage table.
-#	  Max                      Maximum number of items. (Default: MAX_STORAGE)
+#	- ID                       儲存空間 ID。
+#	  Name                     傳送至客戶端並顯示於標題列的儲存空間名稱。
+#	  Table                    儲存資料所使用的 SQL 資料表名稱；資料表結構與預設倉庫資料表相同。
+#	  Max                      可存放的最大道具數量。（預設值：MAX_STORAGE）
 ###########################################################################
-# To access the premium storage, use script command 'openstorage2'.
-# If more premium storages are added, copy the structure of the storage table and match the table name in this config.
-# The 'Max' of premium storages are not adjusted by 'vip_storage_increase' config nor MIN_STORAGE.
+# 若要使用 VIP 儲存空間，請使用腳本指令 'openstorage2'。
+# 若要新增其他 VIP 儲存空間，請複製儲存資料表的結構，並在此設定檔指定對應的資料表名稱。
+# VIP 儲存空間的 'Max' 不受 'vip_storage_increase' 設定或 MIN_STORAGE 影響。
 ###########################################################################
 
 Header:
