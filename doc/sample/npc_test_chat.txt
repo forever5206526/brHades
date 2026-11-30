@@ -1,17 +1,17 @@
-//===== rAthena Script =======================================
-//= Sample: Chat Test
+//===== rAthena 腳本範例 =======================================
+//= 範例：聊天室測試
 //===== By: ==================================================
 //= rAthena Dev Team
-//===== Last Updated: ========================================
+//===== 最後更新： ========================================
 //= 20121003
-//===== Description: ========================================= 
-//= Demonstrates waitingroom commands.
+//===== 說明： ========================================= 
+//= 示範 waitingroom 相關指令。
 //============================================================
 
 prontera,158,182,0	script	Chat Test::test0001	116,{
 	mes "Trigger Number: " + getwaitingroomstate(2);
 	mes "Trigger State: " + getwaitingroomstate(3);
-	switch(select("Enable:Disable:Delete:Create")) {
+	switch(select("啟用：停用：刪除：建立")) {
 	case 1:
 		enablewaitingroomevent;
 		close;
