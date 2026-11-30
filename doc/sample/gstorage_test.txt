@@ -1,21 +1,21 @@
-//===== rAthena Script =======================================
-//= Sample: Guild Storage Test
+//===== rAthena 腳本範例 =======================================
+//= 範例：公會倉庫測試
 //===== By: ==================================================
 //= rAthena Dev Team
-//===== Last Updated: ========================================
+//===== 最後更新： ========================================
 //= 20180906
-//===== Description: ========================================= 
-//= Contains commands needed for a guild warehouse NPC.
+//===== 說明： ========================================= 
+//= 包含公會倉庫 NPC 所需的腳本指令。
 //============================================================
 
 prontera,165,188,4	script	Guild Warehouse	112,{
 	cutin "kafra_06",2;
 
 	mes "[Guild Warehouse Coupler]";
-	mes "This is the guild warehouse coupler service."; 
-	mes "You will not receive zeny for this is a test.";
+	mes "這是公會倉庫連線服務。"; 
+	mes "這只是測試，不會取得 Zeny。";
 	next;
-	if (select("Access Guild Warehouse","Exit") != 1) {
+	if (select("開啟公會倉庫","離開") != 1) {
 		mes "[Guild Warehouser]";
 		mes "Come back whenever you want.";
 		cutin "kafra_06", 255;
@@ -25,25 +25,25 @@ prontera,165,188,4	script	Guild Warehouse	112,{
 	switch(guildopenstorage()){
 		case GSTORAGE_STORAGE_ALREADY_OPEN:
 			mes "[Guild Warehouse]";
-			mes "you are using your storage.";
-			mes "Please wait a while, then come back.";
+			mes "您正在使用倉庫。";
+			mes "請稍候再回來。";
 			break;
 		case GSTORAGE_ALREADY_OPEN:
 			mes "[Guild Warehouse]";
-			mes "The guild warehouse is being used right now.";
-			mes "Please wait a while, then come back.";
+			mes "公會倉庫目前正在使用中。";
+			mes "請稍候再回來。";
 			break;
 		case GSTORAGE_NO_GUILD:
 			mes "[Guild Warehouse]";
-			mes "You can't use this service if you're not in a guild!";
+			mes "您必須加入公會才能使用此服務！";
 			break;
 		case GSTORAGE_NO_STORAGE:
 			mes "[Guild Warehouse]";
-			mes "The guild does not have a guild storage.";
+			mes "此公會沒有公會倉庫。";
 			break;
 		case GSTORAGE_NO_PERMISSION:
 			mes "[Guild Warehouse]";
-			mes "You don't have permission to use the guild storage!";
+			mes "您沒有使用公會倉庫的權限！";
 			break;
 	}
 	cutin "kafra_06",255;
