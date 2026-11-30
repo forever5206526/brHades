@@ -126,133 +126,133 @@
 |118|EF_FIREIVY|火球投擲|
 |119|EF_DETECTING|偵測|
 |120|EF_CLOAKING|偽裝|
-|121|EF_SONICBLOW|Sonic Blow (Part 1/2)|
-|122|EF_SONICBLOWHIT|Multi hit effect|
-|123|EF_GRIMTOOTH|Grimtooth Cast|
-|124|EF_VENOMDUST|Venom Dust|
-|125|EF_ENCHANTPOISON|Enchant Poison|
-|126|EF_POISONREACT|Poison React|
-|127|EF_POISONREACT2|Small Posion React|
-|128|EF_OVERTHRUST|Over Thrust|
-|129|EF_SPLASHER|Venom Splasher Explosion|
-|130|EF_TWOHANDQUICKEN|Two-Hand Quicken|
-|131|EF_AUTOCOUNTER|Auto-Counter Hit|
-|132|EF_GRIMTOOTHATK|Grimtooth Hit|
-|133|EF_FREEZE|Ice Effect (Used by NPCs)|
-|134|EF_FREEZED|Ice Effect (Used by NPCs)|
-|135|EF_ICECRASH|Ice Effect (Used by NPCs)|
-|136|EF_SLOWPOISON|Slow Poison|
-|137|EF_BOTTOM2|Old Sanctuary Map Unit (unused)|
-|138|EF_FIREPILLARON|Fire pillar|
-|139|EF_SANDMAN|Sandman Trap|
-|140|EF_REVIVE|Ressurection Aura|
-|141|EF_PNEUMA|Pneuma|
-|142|EF_HEAVENSDRIVE|Heaven's Drive|
-|143|EF_SONICBLOW2|Sonic Blow (Part 2/2)|
-|144|EF_BRANDISH2|Brandish Spear Pre-Hit Effect|
-|145|EF_SHOCKWAVE|Shockwave Trap|
-|146|EF_SHOCKWAVEHIT|Shockwave Trap Hit|
-|147|EF_EARTHHIT|Pierce Hit|
-|148|EF_PIERCESELF|Pierce Cast Animation|
-|149|EF_BOWLINGSELF|Bowling Bash|
-|150|EF_SPEARSTABSELF|Pierce Cast Animation|
-|151|EF_SPEARBMRSELF|Spear Boomerang Cast|
-|152|EF_HOLYHIT|Turn Undead|
-|153|EF_CONCENTRATION|Increase Concentration|
-|154|EF_REFINEOK|Refine Success|
-|155|EF_REFINEFAIL|Refine Fail|
-|156|EF_JOBCHANGE|jobchange.str not found error|
-|157|EF_LVUP|levelup.str not found error|
-|158|EF_JOBLVUP|Job Level Up|
-|159|EF_TOPRANK|PvP circle|
-|160|EF_PARTY|PvP Party Circle|
-|161|EF_RAIN|(Nothing)|
-|162|EF_SNOW|Snow|
-|163|EF_SAKURA|White Sakura Leaves|
-|164|EF_STATUS_STATE|(Nothing)|
-|165|EF_BANJJAKII|Comodo Fireworks Ball|
-|166|EF_MAKEBLUR|Energy Coat (Visual Effect)|
-|167|EF_TAMINGSUCCESS|(Nothing)|
-|168|EF_TAMINGFAILED|(Nothing)|
-|169|EF_ENERGYCOAT|Energy Coat Animation|
-|170|EF_CARTREVOLUTION|Cart Revolution|
-|171|EF_VENOMDUST2|Venom Dust Map Unit|
-|172|EF_CHANGEDARK|Change Element (Dark)|
-|173|EF_CHANGEFIRE|Change Element (Fire)|
-|174|EF_CHANGECOLD|Change Element (Water)|
-|175|EF_CHANGEWIND|Change Element (Wind)|
-|176|EF_CHANGEFLAME|Change Element (Fire)|
-|177|EF_CHANGEEARTH|Change Element (Earth)|
-|178|EF_CHAINGEHOLY|Change Element (Holy)|
-|179|EF_CHANGEPOISON|Change Element (Poison)|
-|180|EF_HITDARK|Darkness Attack|
-|181|EF_MENTALBREAK|Mental Breaker|
-|182|EF_MAGICALATTHIT|Magical Hit|
-|183|EF_SUI_EXPLOSION|Self Destruction|
-|184|EF_DARKATTACK|(Nothing)|
-|185|EF_SUICIDE|(Nothing)|
-|186|EF_COMBOATTACK1|Combo Attack 1|
-|187|EF_COMBOATTACK2|Combo Attack 2|
-|188|EF_COMBOATTACK3|Combo Attack 3|
-|189|EF_COMBOATTACK4|Combo Attack 4|
-|190|EF_COMBOATTACK5|Combo Attack 5|
-|191|EF_GUIDEDATTACK|Guided Attack|
-|192|EF_POISONATTACK|Poison Attack|
-|193|EF_SILENCEATTACK|Silence Attack|
-|194|EF_STUNATTACK|Stun Attack|
-|195|EF_PETRIFYATTACK|Petrify Attack|
-|196|EF_CURSEATTACK|Curse Attack|
-|197|EF_SLEEPATTACK|Sleep Attack|
-|198|EF_TELEKHIT|(Nothing)|
-|199|EF_PONG|	Small Popping Bubble Map Effect|
-|200|EF_LEVEL99|Normal level 99 Aura (Middle)|
-|201|EF_LEVEL99_2|Normal level 99 Aura (Bottom)|
-|202|EF_LEVEL99_3|Lv 99 Aura Bubble|
-|203|EF_GUMGANG|Fury (Visual Effect)|
-|204|EF_POTION1|Red Herb/Potion|
-|205|EF_POTION2|Orange Potion|
-|206|EF_POTION3|Yellow Herb/Potion|
-|207|EF_POTION4|White Herb/Potion|
-|208|EF_POTION5|Blue Herb/Potion|
-|209|EF_POTION6|Green Herb/Potion|
-|210|EF_POTION7|Yellow Circle Healing Effect|
-|211|EF_POTION8|Blue Circle Healing Effect|
-|212|EF_DARKBREATH|Dark Breath|
-|213|EF_DEFFENDER|Defender|
-|214|EF_KEEPING|Keeping|
-|215|EF_SUMMONSLAVE|Summon Slave|
-|216|EF_BLOODDRAIN|Blood Drain|
-|217|EF_ENERGYDRAIN|Energy Drain|
-|218|EF_POTION_CON|Concentration Potion|
-|219|EF_POTION_|Awakening Potion|
-|220|EF_POTION_BERSERK|Berserk Potion|
-|221|EF_POTIONPILLAR|Intense light beam|
-|222|EF_DEFENDER|Defender (Crusader)|
-|223|EF_GANBANTEIN|Holy Cast Aura|
-|224|EF_WIND|	Wind (Map effect)|
-|225|EF_VOLCANO|Volcano casting effect|
-|226|EF_GRANDCROSS|Grand Cross Effect|
-|227|EF_INTIMIDATE|Snatch|
-|228|EF_CHOOKGI|(Nothing)|
-|229|EF_CLOUD|(Nothing)|
-|230|EF_CLOUD2|(Nothing)|
-|231|EF_MAPPILLAR|Map Light Pillar Animation 1|
-|232|EF_LINELINK|Sacrifice (Visual Effect)|
-|233|EF_CLOUD3|Fog|
-|234|EF_SPELLBREAKER|Spell Breaker|
-|235|EF_DISPELL|Dispell|
-|236|EF_DELUGE|Deluge Cast Aura|
-|237|EF_VIOLENTGALE|Violent Gale Cast Aura|
-|238|EF_LANDPROTECTOR|Magnetic Earth Cast Aura|
-|239|EF_BOTTOM_VO|Volcano (Visual Effect)|
-|240|EF_BOTTOM_DE|Deluge (Visual Effect)|
-|241|EF_BOTTOM_VI|Violent Gale (Visual Effect)|
-|242|EF_BOTTOM_LA|Magnetic Earth (Visual Effect)|
-|243|EF_FASTMOVE|(Invalid)|
-|244|EF_MAGICROD|Magic Rod|
-|245|EF_HOLYCROSS|Holy Cross|
-|246|EF_SHIELDCHARGE|Shield Charge|
-|247|EF_MAPPILLAR2|Map Light Pillar Animation 2|
+|121|EF_SONICBLOW|Sonic Blow（音速投擲，第一階段）|
+|122|EF_SONICBLOWHIT|多段命中效果|
+|123|EF_GRIMTOOTH|Grimtooth（伏虎拳）詠唱效果|
+|124|EF_VENOMDUST|毒霧|
+|125|EF_ENCHANTPOISON|毒藥附加|
+|126|EF_POISONREACT|毒性反擊|
+|127|EF_POISONREACT2|小型毒性反擊效果|
+|128|EF_OVERTHRUST|武器值超越|
+|129|EF_SPLASHER|毒液爆發的爆炸效果|
+|130|EF_TWOHANDQUICKEN|雙手劍加速|
+|131|EF_AUTOCOUNTER|自動反擊命中|
+|132|EF_GRIMTOOTHATK|Grimtooth 命中效果|
+|133|EF_FREEZE|冰凍效果（NPC 使用）|
+|134|EF_FREEZED|冰凍效果（NPC 使用）|
+|135|EF_ICECRASH|冰凍效果（NPC 使用）|
+|136|EF_SLOWPOISON|緩毒|
+|137|EF_BOTTOM2|舊版治癒之地地圖單位（未使用）|
+|138|EF_FIREPILLARON|火柱|
+|139|EF_SANDMAN|夢魘陷阱|
+|140|EF_REVIVE|復活光環|
+|141|EF_PNEUMA|光之障壁|
+|142|EF_HEAVENSDRIVE|天使之擊|
+|143|EF_SONICBLOW2|Sonic Blow（音速投擲，第二階段）|
+|144|EF_BRANDISH2|長矛刺擊的前置命中效果|
+|145|EF_SHOCKWAVE|震波陷阱|
+|146|EF_SHOCKWAVEHIT|震波陷阱命中|
+|147|EF_EARTHHIT|穿刺攻擊命中|
+|148|EF_PIERCESELF|穿刺攻擊詠唱動畫|
+|149|EF_BOWLINGSELF|怪物互擊|
+|150|EF_SPEARSTABSELF|穿刺攻擊詠唱動畫|
+|151|EF_SPEARBMRSELF|長矛迴旋投擲詠唱效果|
+|152|EF_HOLYHIT|轉生術|
+|153|EF_CONCENTRATION|集中精神|
+|154|EF_REFINEOK|精煉成功|
+|155|EF_REFINEFAIL|精煉失敗|
+|156|EF_JOBCHANGE|找不到 jobchange.str 的錯誤|
+|157|EF_LVUP|找不到 levelup.str 的錯誤|
+|158|EF_JOBLVUP|Job 等級提升|
+|159|EF_TOPRANK|PvP 圓圈效果|
+|160|EF_PARTY|PvP 隊伍圓圈效果|
+|161|EF_RAIN|無效果|
+|162|EF_SNOW|下雪|
+|163|EF_SAKURA|白色櫻花花瓣|
+|164|EF_STATUS_STATE|無效果|
+|165|EF_BANJJAKII|吉芬煙火球效果|
+|166|EF_MAKEBLUR|能量外套（視覺效果）|
+|167|EF_TAMINGSUCCESS|無效果|
+|168|EF_TAMINGFAILED|無效果|
+|169|EF_ENERGYCOAT|能量外套動畫|
+|170|EF_CARTREVOLUTION|手推車衝撞|
+|171|EF_VENOMDUST2|毒霧地圖單位|
+|172|EF_CHANGEDARK|屬性變更（暗）|
+|173|EF_CHANGEFIRE|屬性變更（火）|
+|174|EF_CHANGECOLD|屬性變更（水）|
+|175|EF_CHANGEWIND|屬性變更（風）|
+|176|EF_CHANGEFLAME|屬性變更（火焰）|
+|177|EF_CHANGEEARTH|屬性變更（地）|
+|178|EF_CHAINGEHOLY|屬性變更（聖）|
+|179|EF_CHANGEPOISON|屬性變更（毒）|
+|180|EF_HITDARK|暗屬性攻擊|
+|181|EF_MENTALBREAK|精神破壞|
+|182|EF_MAGICALATTHIT|魔法命中|
+|183|EF_SUI_EXPLOSION|自我毀滅|
+|184|EF_DARKATTACK|無效果|
+|185|EF_SUICIDE|無效果|
+|186|EF_COMBOATTACK1|連續攻擊 1|
+|187|EF_COMBOATTACK2|連續攻擊 2|
+|188|EF_COMBOATTACK3|連續攻擊 3|
+|189|EF_COMBOATTACK4|連續攻擊 4|
+|190|EF_COMBOATTACK5|連續攻擊 5|
+|191|EF_GUIDEDATTACK|導引攻擊|
+|192|EF_POISONATTACK|毒屬性攻擊|
+|193|EF_SILENCEATTACK|沉默攻擊|
+|194|EF_STUNATTACK|眩暈攻擊|
+|195|EF_PETRIFYATTACK|石化攻擊|
+|196|EF_CURSEATTACK|詛咒攻擊|
+|197|EF_SLEEPATTACK|睡眠攻擊|
+|198|EF_TELEKHIT|無效果|
+|199|EF_PONG|小型啵啵泡泡地圖效果|
+|200|EF_LEVEL99|一般 99 級光環（中段）|
+|201|EF_LEVEL99_2|一般 99 級光環（下段）|
+|202|EF_LEVEL99_3|99 級光環泡泡|
+|203|EF_GUMGANG|狂暴（視覺效果）|
+|204|EF_POTION1|紅色藥草／紅色藥水|
+|205|EF_POTION2|橙色藥水|
+|206|EF_POTION3|黃色藥草／黃色藥水|
+|207|EF_POTION4|白色藥草／白色藥水|
+|208|EF_POTION5|藍色藥草／藍色藥水|
+|209|EF_POTION6|綠色藥草／綠色藥水|
+|210|EF_POTION7|黃色圓形治療效果|
+|211|EF_POTION8|藍色圓形治療效果|
+|212|EF_DARKBREATH|黑暗吐息|
+|213|EF_DEFFENDER|防禦者|
+|214|EF_KEEPING|守護|
+|215|EF_SUMMONSLAVE|召喚僕從|
+|216|EF_BLOODDRAIN|吸血|
+|217|EF_ENERGYDRAIN|能量吸取|
+|218|EF_POTION_CON|集中藥水|
+|219|EF_POTION_|覺醒藥水|
+|220|EF_POTION_BERSERK|狂暴藥水|
+|221|EF_POTIONPILLAR|強烈光束|
+|222|EF_DEFENDER|防禦者（十字軍）|
+|223|EF_GANBANTEIN|聖屬性詠唱光環|
+|224|EF_WIND|風（地圖效果）|
+|225|EF_VOLCANO|火山詠唱效果|
+|226|EF_GRANDCROSS|十字軍聖光效果|
+|227|EF_INTIMIDATE|擄奪|
+|228|EF_CHOOKGI|無效果|
+|229|EF_CLOUD|無效果|
+|230|EF_CLOUD2|無效果|
+|231|EF_MAPPILLAR|地圖光柱動畫 1|
+|232|EF_LINELINK|犧牲（視覺效果）|
+|233|EF_CLOUD3|霧氣|
+|234|EF_SPELLBREAKER|魔法效果解除|
+|235|EF_DISPELL|解除魔法|
+|236|EF_DELUGE|洶湧之水詠唱光環|
+|237|EF_VIOLENTGALE|暴風疾風詠唱光環|
+|238|EF_LANDPROTECTOR|磁場詠唱光環|
+|239|EF_BOTTOM_VO|火山（視覺效果）|
+|240|EF_BOTTOM_DE|洶湧之水（視覺效果）|
+|241|EF_BOTTOM_VI|暴風疾風（視覺效果）|
+|242|EF_BOTTOM_LA|磁場（視覺效果）|
+|243|EF_FASTMOVE|無效|
+|244|EF_MAGICROD|魔力奪取|
+|245|EF_HOLYCROSS|神聖十字攻擊|
+|246|EF_SHIELDCHARGE|盾擊|
+|247|EF_MAPPILLAR2|地圖光柱動畫 2|
 |248|EF_PROVIDENCE|Resistant Souls|
 |249|EF_SHIELDBOOMERANG|Shield Boomerang|
 |250|EF_SPEARQUICKEN|Spear Quicken|
