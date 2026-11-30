@@ -2448,68 +2448,68 @@ SC_E_CHAIN	(EFST_E_CHAIN)
 	val2: 用於成功率計算的硬幣數量 (5 * val)
 
 SC_C_MARKER	(EFST_C_MARKER)
-	desc: (Rebellion) Crimson Marker effect, also sends the target location to the caster
-	val1: SkillLv
+	desc:（叛亂者）紅色標記效果，同時將目標位置傳送給施法者。
+	val1: 技能等級
 	val2:
-	val3: -FLEE (10)
+	val3: FLEE -10
 
 SC_ANTI_M_BLAST	(EFST_ANTI_M_BLAST)
-	desc: (Rebellion) Anti-Material effect, reduce resistance of Neutral attack
-	val1: SkillLv
-	val2: Reduction ratio (10 * val1)
+	desc:（叛亂者）反裝甲效果，降低目標對無屬性攻擊的抗性。
+	val1: 技能等級
+	val2: 抗性降低倍率 (10 * val1)
 
 SC_B_TRAP	(EFST_B_TRAP)
-	desc: (Rebellion) Bind Trap effect, waiting for Flicker to be used
-	val1: SkillLv
+	desc:（叛亂者）束縛陷阱效果，等待使用 Flicker 觸發。
+	val1: 技能等級
 	val2:
-	val3: -Walk Speed (Unstackable penalty) (25 * val1)
+	val3: 移動速度降低值（不可堆疊的懲罰）(25 * val1)
 
 SC_H_MINE	(EFST_H_MINE)
-	desc: (Rebellion) Howling Mine effect, waiting for Flicker to be used
+	desc:（叛亂者）嚎叫地雷效果，等待使用 Flicker 觸發。
 	val1:
 
 SC_QD_SHOT_READY	(EFST_E_QD_SHOT_READY)
-	desc: (Rebellion) Combo stance to cast Quick Draw Shot
+	desc: 施放 Quick Draw Shot 的連擊準備姿態。
 	val1:
 
 SC_MTF_ASPD	(EFST_MTF_ASPD)
-	desc: Increase ASP and Hit
-	val1: +ASPD
-	val2: +Hit
+	desc: 提高 ASPD 與 HIT。
+	val1: ASPD 增加值
+	val2: HIT 增加值
 
 SC_MTF_ASPD2	(EFST_MTF_ASPD2)
-	desc: Increase ASP and Hit
-	val1: +ASPD
-	val2: +Hit
+	desc: 提高 ASPD 與 HIT。
+	val1: ASPD 增加值
+	val2: HIT 增加值
 
 SC_MTF_RANGEATK	(EFST_MTF_RANGEATK)
-	desc: Increase Long-ranged damage while attacking
-	val1: +% Damage (not be shown in status window)
+	desc: 攻擊時提高遠距離傷害。
+	val1: 傷害增加百分比（不會顯示於狀態視窗）
 
 SC_MTF_RANGEATK2	(EFST_MTF_RANGEATK2)
-	desc: Increase Long-ranged damage while attacking
-	val1: +% Damage (not be shown in status window)
+	desc: 攻擊時提高遠距離傷害。
+	val1: 傷害增加百分比（不會顯示於狀態視窗）
 
 SC_MTF_MATK	(EFST_MTF_MATK)
-	desc: Increase MATK damage while attacking
-	val1: +% MATK
+	desc: 攻擊時提高 MATK 傷害。
+	val1: MATK 增加百分比
 
 SC_MTF_MATK2	(EFST_MTF_MATK2)
-	desc: Increase MATK damage while attacking
-	val1: + MATK
+	desc: 攻擊時提高 MATK 傷害。
+	val1: MATK 增加值
 
 SC_MTF_MLEATKED	(EFST_MTF_MLEATKED)
-	desc: Has chance to cast Endure to self while attacked
-	val1: Endure Level
-	val2: Rate to cast
-	val3: Neutral element resistance
+	desc: 受到攻擊時，有機率對自身施放霸體。
+	val1: 霸體技能等級
+	val2: 觸發機率
+	val3: 無屬性抗性
 
 SC_MTF_CRIDAMAGE	(EFST_MTF_CRIDAMAGE)
-	desc: Bonus critical rate of monster transformation
-	val1: +% Critical
+	desc: 怪物變身時的暴擊加成。
+	val1: 暴擊傷害增加百分比
 
 SC_OKTOBERFEST	()
-	desc: Costume
+	desc: 服裝外觀。
 	val1:
 
 SC_STRANGELIGHTS	(EFST_STRANGELIGHTS)
@@ -2522,83 +2522,83 @@ SC_DECORATION_OF_MUSIC	(EFST_DECORATION_OF_MUSIC)
 
 SC_QUEST_BUFF1	(EFST_QUEST_BUFF1)
 	desc:
-	val1: +ATK & +MATK
+	val1: ATK 與 MATK 增加值
 
 SC_QUEST_BUFF2	(EFST_QUEST_BUFF2)
 	desc:
-	val1: +ATK & +MATK
+	val1: ATK 與 MATK 增加值
 
 SC_QUEST_BUFF3	(EFST_QUEST_BUFF3)
 	desc:
-	val1: +ATK & +MATK
+	val1: ATK 與 MATK 增加值
 
 SC_ALL_RIDING	(EFST_ALL_RIDING)
 	desc:
 	val1:
 
 SC_TEARGAS_SOB	()
-	desc: 2nd Teargas effect, do /sob expression each 3 seconds
+	desc: 第二階段催淚瓦斯效果；每 3 秒執行一次 /sob 表情。
 	val1:
 
 SC__FEINTBOMB	()
 	desc:
 	val1:
-	val2: -1 SP each second
+	val2: 每秒消耗 1 SP
 
 SC__CHAOS	()
 	desc:
 	val1:
 
 SC_ELEMENTAL_SHIELD	()
-	desc: Block magic attack
+	desc: 格擋魔法攻擊。
 	val1:
 
 SC_CHASEWALK2	(EFST_CHASEWALK2)
-	desc: 2nd effect of Chasewalk
-	val1: +STR
+	desc: 暗影追蹤的第二階段效果。
+	val1: STR 增加值
 
 SC_SUHIDE	(EFST_SUHIDE)
-	desc: Hide caster. Can be seen by insect, demon, and boss. Cannot move or pickup items.
-	val1: Skill Lv
+	desc: 隱藏施法者。昆蟲、惡魔及 Boss 怪物仍可看見施法者；施法者無法移動或拾取道具。
+	val1: 技能等級
 
 SC_SU_STOOP	(EFST_SU_STOOP)
-	desc: Places a temporary buff on the user that decreases all damage taken by 90%.
-	val1: Skill Lv
+	desc: 對使用者施加暫時增益，使受到的所有傷害降低 90%。
+	val1: 技能等級
 
 SC_SPRITEMABLE	(EFST_SPRITEMABLE)
-	desc: Increase 1000 HP and 100 SP.
+	desc: 增加 1000 HP 與 100 SP。
 	val1:
 
 SC_CATNIPPOWDER	(EFST_CATNIPPOWDER)
-	desc: Reduces ATK and MATK by 50% to targets in a 3x3~7x7 area. HP and SP recovery rate increase.
-	val1: Skill Lv
-	val2: WATK% / MATK%
-	val3: Movement speed reduction
+	desc: 使 3×3 至 7×7 範圍內的目標 ATK 與 MATK 降低 50%；提高 HP 與 SP 恢復速度。
+	val1: 技能等級
+	val2: WATK%／MATK%
+	val3: 移動速度降低值
 
 SC_SV_ROOTTWIST	(EFST_SV_ROOTTWIST)
-	desc: Prevents the target from moving and receives 100 Poison damage every second. Cannot be used on Boss monsters.
-	val1: Skill Lv
+	desc: 阻止目標移動，並且每秒造成 100 點毒屬性傷害；無法對 Boss 怪物使用。
+	val1: 技能等級
 
 SC_BITESCAR	(EFST_BITESCAR)
-	desc: Drains a portion of the target's Max HP each second.
-	val1: Skill Lv
-	val2: Max HP% damage
-	val4: Tick
+	desc: 每秒吸取目標最大 HP 的一部分。
+	val1: 技能等級
+	val2: 最大 HP 傷害百分比
+	val4: 計時值
 
 SC_ARCLOUSEDASH	(EFST_ARCLOUSEDASH)
-	desc: Increases Agi and movement speed.
-	val1: AGI
-	val2: Movement speed increase
-	val4: Ranged ATK increase for Doram
+	desc: 提高 AGI 與移動速度。
+	val1: AGI 增加值
+	val2: 移動速度增加值
+	val4: Doram 的遠距離 ATK 增加值
 
 SC_TUNAPARTY	(EFST_TUNAPARTY)
-	desc: Protects from damage, the amount is based on Max HP.
-	val1: Max HP% to absorb
-	val2: Double the shield life with Spirit of Sea
+	desc: 提供傷害防護，防護量依最大 HP 計算。
+	val1: 可吸收的最大 HP 百分比
+	val2: 使用海洋之靈時，防護罩耐久度加倍
 
 SC_SHRIMP	(EFST_SHRIMP)
-	desc: Gives all party members on screen +10% ATK and MATK.
-	val1: BATK% / MATK%
+	desc: 使畫面內所有隊伍成員的 ATK 與 MATK 增加 10%。
+	val1: BATK%／MATK%
 
 SC_FRESHSHRIMP	(EFST_FRESHSHRIMP)
 	desc: Recovers a small amount of HP. Each level reduces the time between each HP recovery tick.
