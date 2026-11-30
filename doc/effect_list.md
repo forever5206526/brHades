@@ -648,121 +648,121 @@
 |640|EF_POISON_S|地面漂移手榴彈|
 |641|EF_FREEZING_S|地面漂移手榴彈|
 |642|EF_FLARE_S|地面漂移手榴彈|
-|643|EF_RAPIDSHOWER|Rapid Shower|
-|644|EF_MAGICALBULLET|Magic Bullet|
-|645|EF_SPREADATTACK|Spread Attack|
-|646|EF_TRACKCASTING|Tracking (Shown While Casting)|
-|647|EF_TRACKING|Tracking|
-|648|EF_TRIPLEACTION|Triple Action|
-|649|EF_BULLSEYE|Bull's Eye|
-|650|EF_MAP_MAGICZONE|Ice Cave Level 4 Circle|
-|651|EF_MAP_MAGICZONE2|Ice Cave Level 4 Big Circle|
-|652|EF_DAMAGE1|Like Regeneration Number but Red with a Sound|
-|653|EF_DAMAGE1_2|Like Regeneration Number but Red|
-|654|EF_DAMAGE1_3|Like Regeneration Number but Purple|
-|655|EF_UNDEADBODY|Mobs Skill (Change Undead Element)|
-|656|EF_UNDEADBODY_DEL|Last animation before Change Undead Element finish|
-|657|EF_GREEN_NUMBER|(Nothing)|
-|658|EF_BLUE_NUMBER|(Nothing)|
-|659|EF_RED_NUMBER|(Nothing)|
-|660|EF_PURPLE_NUMBER|(Nothing)|
-|661|EF_BLACK_NUMBER|(Nothing)|
-|662|EF_WHITE_NUMBER|(Nothing)|
-|663|EF_YELLOW_NUMBER|(Nothing)|
-|664|EF_PINK_NUMBER|(Nothing)|
-|665|EF_BUBBLE_DROP|Little Blue Ball Falling From the Sky|
-|666|EF_NPC_EARTHQUAKE|Earthquake|
-|667|EF_DA_SPACE|(Nothing)|
-|668|EF_DRAGONFEAR|Dragonfear|
-|669|EF_BLEEDING|Wide Bleeding|
-|670|EF_WIDECONFUSE|Dragon fear (Visual Effect)|
-|671|EF_BOTTOM_RUNNER|The Japan Earth Symbol (like 'Seven Wind Lv1', but on the ground)|
-|672|EF_BOTTOM_TRANSFER|The Japan Wind Symbol (like 'Seven Wind Lv2', but on the ground)|
-|673|EF_CRYSTAL_BLUE|Map turns Blue (like Soul Link)|
-|674|EF_BOTTOM_EVILLAND|Evil Land Cell|
-|675|EF_GUARD3|Like Parrying/Kyrie Eleison barrier but Yellow with small Cross in every barrier piece|
-|676|EF_NPC_SLOWCAST|Slow Casting|
-|677|EF_CRITICALWOUND|Critical Wounds/Bleeding Attack|
-|678|EF_GREEN99_3|White 99 Aura Bubbles|
-|679|EF_GREEN99_5|Green Aura (Middle)|
-|680|EF_GREEN99_6|Green Aura (Bottom)|
-|681|EF_MAPSPHERE|Dimensional Gorge Map Effect|
-|682|EF_POK_LOVE|I Love You Banner|
-|683|EF_POK_WHITE|Happy White Day Banner|
-|684|EF_POK_VALEN|Happy Valentine Day Banner|
-|685|EF_POK_BIRTH|Happy Birthday Banner|
-|686|EF_POK_CHRISTMAS|Merry Christmas Banner|
-|687|EF_MAP_MAGICZONE3|Cast Circle-Like effect 1|
-|688|EF_MAP_MAGICZONE4|Cast Circle-Like effect 2|
-|689|EF_DUST|Endless Tower Map Effect|
-|690|EF_TORCH_RED|Burning Flame (Red)|
-|691|EF_TORCH_GREEN|Burning Flame (Green)|
-|692|EF_MAP_GHOST|Unknown Aura Bubbles (Small ghosts)|
-|693|EF_GLOW1|Translucent yellow circle|
-|694|EF_GLOW2|Translucent green circle|
-|695|EF_GLOW4|Rotating green light|
-|696|EF_TORCH_PURPLE|The same of 690 and 691 but Blue/Purple|
-|697|EF_CLOUD7|(Nothing)|
-|698|EF_CLOUD8|(Nothing)|
-|699|EF_FLOWERLEAF|Fall of powder from the sky and raise of some leaf|
-|700|EF_MAPSPHERE2|Big Colored Green Sphere.|
-|701|EF_GLOW11|Huge Blue Sphere|
-|702|EF_GLOW12|Little Colored Violet Sphere|
-|703|EF_CIRCLELIGHT|Light Infiltration with fall of pownder|
-|704|EF_ITEM315|Client Error (mobile_ef02.str)|
-|705|EF_ITEM316|Client Error (mobile_ef01.str)|
-|706|EF_ITEM317|Client Error (mobile_ef03.str)|
-|707|EF_ITEM318|Client Crash :P|
-|708|EF_STORM_MIN|Storm Gust (same as 89)|
-|709|EF_POK_JAP|A Firework that split in 4 mini fireworks|
-|710|EF_MAP_GREENLIGHT|A Sphere like Effect 701 but Green, and a bit more larger|
-|711|EF_MAP_MAGICWALL|A big violet wall|
-|712|EF_MAP_GREENLIGHT2|A Little Flame Sphere|
-|713|EF_YELLOWFLY1|A lot of Very Small and Yellow Sphere|
-|714|EF_YELLOWFLY2|(Nothing)|
-|715|EF_BOTTOM_BLUE|Little blue Basilica|
-|716|EF_BOTTOM_BLUE2|Same as 715|
-|717|EF_WEWISH|Christmas Carol (copy of Angelus)|
-|718|EF_FIREPILLARON2|Judex (Visual Effect)|
-|719|EF_FORESTLIGHT5|Renovatio (light beam)|
-|720|EF_SOULBREAKER3|Yellow version of Soul Breaker|
-|721|EF_ADO_STR|Adoramus (lightning bolt)|
-|722|EF_IGN_STR|Ignition Break (big explosion)|
-|723|EF_CHIMTO2|Hundred Spear (sound effect)|
-|724|EF_WINDCUTTER|Green version of Detecting|
-|725|EF_DETECT2|Oratorio (like Detecting)|
-|726|EF_FROSTMYSTY|Frost Misty (blue vapor and bubbles)|
-|727|EF_CRIMSON_STR|Crimson Rock|
-|728|EF_HELL_STR|Small fire (part of Hell Inferno)|
-|729|EF_SPR_MASH|Marsh of Abyss (like Close Confine)|
-|730|EF_SPR_SOULE|Small, cartoony explosion (part of Soul Expansion)|
-|731|EF_DHOWL_STR|Dragon Howling (blinking, expanding circle)|
-|732|EF_EARTHWALL|Spike from the ground|
-|733|EF_SOULBREAKER4|Fluffy Ball flying by|
-|734|EF_CHAINL_STR|Chain Lightning|
-|735|EF_CHOOKGI_FIRE|(Nothing)|
-|736|EF_CHOOKGI_WIND|(Nothing)|
-|737|EF_CHOOKGI_WATER|(Nothing)|
-|738|EF_CHOOKGI_GROUND|(Nothing)|
-|739|EF_MAGENTA_TRAP|Old Magenta Trap|
-|740|EF_COBALT_TRAP|Old Cobald Trap|
-|741|EF_MAIZE_TRAP|Old Maize Trap|
-|742|EF_VERDURE_TRAP|Old Verdure Trap|
-|743|EF_NORMAL_TRAP|White Ranger Trap|
-|744|EF_CLOAKING2|Camouflage|
-|745|EF_AIMED_STR|Aimed Bolt (crosshairs)|
-|746|EF_ARROWSTORM_STR|Arrow Storm|
-|747|EF_LAULAMUS_STR|Falling white feathers|
-|748|EF_LAUAGNUS_STR|Falling blue feathers|
-|749|EF_MILSHIELD_STR|Millennium Shield|
-|750|EF_CONCENTRATION2|Detonator (blue sparkles)|
-|751|EF_FIREBALL2|Releasing summoned warlock spheres|
-|752|EF_BUNSINJYUTSU2|Like Energy Coat, but not as dark|
-|753|EF_CLEARTIME|Clearance|
-|754|EF_GLASSWALL3|Green warp portal (root of Epiclesis)|
-|755|EF_ORATIO|Oratio (spinning blue symbol)|
-|756|EF_POTION_BERSERK2|Enchant Blade (like Berserk Potion)|
-|757|EF_CIRCLEPOWER|Third Class Aura (Middle)|
+|643|EF_RAPIDSHOWER|快速連射|
+|644|EF_MAGICALBULLET|魔法子彈|
+|645|EF_SPREADATTACK|散彈攻擊|
+|646|EF_TRACKCASTING|追蹤（詠唱中顯示）|
+|647|EF_TRACKING|追蹤|
+|648|EF_TRIPLEACTION|三連行動|
+|649|EF_BULLSEYE|必殺狙擊|
+|650|EF_MAP_MAGICZONE|冰洞第 4 層圓形效果|
+|651|EF_MAP_MAGICZONE2|冰洞第 4 層大型圓形效果|
+|652|EF_DAMAGE1|類似 HP 恢復數字的紅色效果，並伴隨音效|
+|653|EF_DAMAGE1_2|類似 HP 恢復數字的紅色效果|
+|654|EF_DAMAGE1_3|類似 HP 恢復數字的紫色效果|
+|655|EF_UNDEADBODY|怪物技能：變更為不死屬性|
+|656|EF_UNDEADBODY_DEL|變更不死屬性結束前的最後動畫|
+|657|EF_GREEN_NUMBER|（無）|
+|658|EF_BLUE_NUMBER|（無）|
+|659|EF_RED_NUMBER|（無）|
+|660|EF_PURPLE_NUMBER|（無）|
+|661|EF_BLACK_NUMBER|（無）|
+|662|EF_WHITE_NUMBER|（無）|
+|663|EF_YELLOW_NUMBER|（無）|
+|664|EF_PINK_NUMBER|（無）|
+|665|EF_BUBBLE_DROP|小型藍色光球自空中落下|
+|666|EF_NPC_EARTHQUAKE|地震|
+|667|EF_DA_SPACE|（無）|
+|668|EF_DRAGONFEAR|龍之恐懼|
+|669|EF_BLEEDING|大範圍出血效果|
+|670|EF_WIDECONFUSE|龍之恐懼（視覺效果）|
+|671|EF_BOTTOM_RUNNER|日本地屬性符號（類似七風 Lv1 的地面效果）|
+|672|EF_BOTTOM_TRANSFER|日本風屬性符號（類似七風 Lv2 的地面效果）|
+|673|EF_CRYSTAL_BLUE|地圖轉為藍色（類似靈魂連結）|
+|674|EF_BOTTOM_EVILLAND|邪惡之地地面效果|
+|675|EF_GUARD3|類似格擋／光之障壁的黃色防護屏障，每片屏障帶有小十字|
+|676|EF_NPC_SLOWCAST|緩慢詠唱|
+|677|EF_CRITICALWOUND|致命傷口／出血攻擊|
+|678|EF_GREEN99_3|白色 99 級光環氣泡|
+|679|EF_GREEN99_5|綠色光環（中段）|
+|680|EF_GREEN99_6|綠色光環（底部）|
+|681|EF_MAPSPHERE|次元裂縫地圖效果|
+|682|EF_POK_LOVE|我愛你橫幅|
+|683|EF_POK_WHITE|白色情人節快樂橫幅|
+|684|EF_POK_VALEN|情人節快樂橫幅|
+|685|EF_POK_BIRTH|生日快樂橫幅|
+|686|EF_POK_CHRISTMAS|聖誕快樂橫幅|
+|687|EF_MAP_MAGICZONE3|圓形詠唱效果 1|
+|688|EF_MAP_MAGICZONE4|圓形詠唱效果 2|
+|689|EF_DUST|無限之塔地圖效果|
+|690|EF_TORCH_RED|紅色燃燒火焰|
+|691|EF_TORCH_GREEN|綠色燃燒火焰|
+|692|EF_MAP_GHOST|未知光環氣泡（小型幽靈）|
+|693|EF_GLOW1|半透明黃色圓圈|
+|694|EF_GLOW2|半透明綠色圓圈|
+|695|EF_GLOW4|旋轉的綠色光芒|
+|696|EF_TORCH_PURPLE|與 690、691 相同的藍／紫色效果|
+|697|EF_CLOUD7|（無）|
+|698|EF_CLOUD8|（無）|
+|699|EF_FLOWERLEAF|粉末自空中飄落，並有葉片升起|
+|700|EF_MAPSPHERE2|大型彩色綠色光球|
+|701|EF_GLOW11|大型藍色光球|
+|702|EF_GLOW12|小型彩色紫羅蘭色光球|
+|703|EF_CIRCLELIGHT|光線滲入並伴隨粉末飄落|
+|704|EF_ITEM315|客戶端錯誤（mobile_ef02.str）|
+|705|EF_ITEM316|客戶端錯誤（mobile_ef01.str）|
+|706|EF_ITEM317|客戶端錯誤（mobile_ef03.str）|
+|707|EF_ITEM318|客戶端當機|
+|708|EF_STORM_MIN|暴風雪（與效果 89 相同）|
+|709|EF_POK_JAP|分裂成 4 個小型煙火的煙火效果|
+|710|EF_MAP_GREENLIGHT|類似效果 701、但更大且呈綠色的光球|
+|711|EF_MAP_MAGICWALL|大型紫色牆面|
+|712|EF_MAP_GREENLIGHT2|小型火焰光球|
+|713|EF_YELLOWFLY1|大量極小的黃色光球|
+|714|EF_YELLOWFLY2|（無）|
+|715|EF_BOTTOM_BLUE|小型藍色巴西利卡效果|
+|716|EF_BOTTOM_BLUE2|與效果 715 相同|
+|717|EF_WEWISH|聖誕頌歌（複製天使之障壁效果）|
+|718|EF_FIREPILLARON2|審判（視覺效果）|
+|719|EF_FORESTLIGHT5|治癒術（光束效果）|
+|720|EF_SOULBREAKER3|黃色版本的靈魂破壞|
+|721|EF_ADO_STR|慈悲術（雷電效果）|
+|722|EF_IGN_STR|致命爆裂（大型爆炸）|
+|723|EF_CHIMTO2|百矛穿刺（音效）|
+|724|EF_WINDCUTTER|偵測效果的綠色版本|
+|725|EF_DETECT2|神諭（類似偵測效果）|
+|726|EF_FROSTMYSTY|冰霧（藍色蒸氣與氣泡）|
+|727|EF_CRIMSON_STR|猩紅隕石|
+|728|EF_HELL_STR|小型火焰（地獄烈焰的一部分）|
+|729|EF_SPR_MASH|深淵沼澤（類似束縛效果）|
+|730|EF_SPR_SOULE|卡通風格的小型爆炸（靈魂擴展的一部分）|
+|731|EF_DHOWL_STR|龍之咆哮（閃爍並擴大的圓圈）|
+|732|EF_EARTHWALL|地面竄出的尖刺|
+|733|EF_SOULBREAKER4|飄過的蓬鬆光球|
+|734|EF_CHAINL_STR|連鎖閃電|
+|735|EF_CHOOKGI_FIRE|（無）|
+|736|EF_CHOOKGI_WIND|（無）|
+|737|EF_CHOOKGI_WATER|（無）|
+|738|EF_CHOOKGI_GROUND|（無）|
+|739|EF_MAGENTA_TRAP|舊版洋紅色陷阱|
+|740|EF_COBALT_TRAP|舊版鈷藍色陷阱|
+|741|EF_MAIZE_TRAP|舊版玉米黃色陷阱|
+|742|EF_VERDURE_TRAP|舊版草綠色陷阱|
+|743|EF_NORMAL_TRAP|白色遊俠陷阱|
+|744|EF_CLOAKING2|偽裝|
+|745|EF_AIMED_STR|瞄準射擊（準星效果）|
+|746|EF_ARROWSTORM_STR|箭雨風暴|
+|747|EF_LAULAMUS_STR|白色羽毛飄落|
+|748|EF_LAUAGNUS_STR|藍色羽毛飄落|
+|749|EF_MILSHIELD_STR|千年盾|
+|750|EF_CONCENTRATION2|引爆器（藍色閃光）|
+|751|EF_FIREBALL2|召喚術士法球釋放效果|
+|752|EF_BUNSINJYUTSU2|類似能量外套、但顏色較淡的效果|
+|753|EF_CLEARTIME|淨化|
+|754|EF_GLASSWALL3|綠色傳送門（艾比克雷斯的根部效果）|
+|755|EF_ORATIO|祈禱文（旋轉的藍色符號）|
+|756|EF_POTION_BERSERK2|附魔之刃（類似狂暴藥水）|
+|757|EF_CIRCLEPOWER|三轉職業光環（中段）|
 |758|EF_ROLLING1|Rolling Cutter - Spin Count 1|
 |759|EF_ROLLING2|Rolling Cutter - Spin Count 2|
 |760|EF_ROLLING3|Rolling Cutter - Spin Count 3|
@@ -773,203 +773,203 @@
 |765|EF_ROLLING8|Rolling Cutter - Spin Count 8|
 |766|EF_ROLLING9|Rolling Cutter - Spin Count 9|
 |767|EF_ROLLING10|Rolling Cutter - Spin Count 10|
-|768|EF_PURPLEBODY|Blinking|
-|769|EF_STIN6|Cross Ripper Slasher (flying knives)|
-|770|EF_RG_COIN4|Strip sound|
-|771|EF_POISONWAV|Poison sound|
-|772|EF_POISONSMOKE|Poison particles|
-|773|EF_GUMGANG4|Expanding purple aura (part of Phantom Menace)|
-|774|EF_SHIELDBOOMERANG4|Axe Boomerang|
-|775|EF_CASTSPIN2|Spinning character sprite|
-|776|EF_VULCANWAV|Like Desperado sound effect|
-|777|EF_AGIUP2|Faded light from the ground [S]|
-|778|EF_DETECT3|Expanding white aura (like Clearance)|
-|779|EF_AGIUP3|Faded light from the ground [S]|
-|780|EF_DETECT4|Expanding red aura (from Infrared Scan)|
-|781|EF_ELECTRIC3|Magnetic Field (purple chains)|
-|782|EF_GUARD4|All-around shield [S]|
-|783|EF_BOTTOM_BARRIER|Yellow shaft of light|
-|784|EF_BOTTOM_STEALTH|White shaft of light|
-|785|EF_REPAIRTIME|Upward flying wrenches|
-|786|EF_NC_ANAL|Symbol with bleeping sound [S]|
-|787|EF_FIRETHROW|Flare Launcher (line of fire)|
-|788|EF_VENOMIMPRESS|Venom Impress (green skull)|
-|789|EF_FROSTMISTY|Freezing Status Effect (two ancillas)|
-|790|EF_BURNING|Burning Status Effect (flame symbol)|
-|791|EF_COLDTHROW|Two ice shots|
-|792|EF_MAKEHALLU|Upward streaming white particles|
-|793|EF_HALLUTIME|Same, but more brief|
-|794|EF_INFRAREDSCAN|Infrared Scan (red lasers)|
-|795|EF_CRASHAXE|Power Swing (axe crash)|
-|796|EF_GTHUNDER|Spinning blue triangles|
-|797|EF_STONERING|Stapo|
-|798|EF_INTIMIDATE2|Red triangles (like Intimidate)|
-|799|EF_STASIS|Stasis (expanding blue mist) [S]|
-|800|EF_REDLINE|Hell Inferno (red lights)|
-|801|EF_FROSTDIVER3|Jack Frost unit (ice spikes)|
-|802|EF_BOTTOM_BASILICA2|White Imprison|
-|803|EF_RECOGNIZED|Recognized Spell|
-|804|EF_TETRA|Tetra Vortex [S]|
-|805|EF_TETRACASTING|Tetra Vortex cast animation (blinking colors)|
-|806|EF_FIREBALL3|Flying by as fast as a rocket|
-|807|EF_INTIMIDATE3|Kidnapping sound|
-|808|EF_RECOGNIZED2|Like Recognized Spell, but one symbol|
-|809|EF_CLOAKING3|Shadowy filter [S]|
-|810|EF_INTIMIDATE4|Damp thud sound [S]|
-|811|EF_STRETCH|Body Painting|
-|812|EF_BLACKBODY|Black expanding aura|
-|813|EF_ENERVATION|Masquerade - Enervation|
-|814|EF_ENERVATION2|Masquerade - Groomy|
-|815|EF_ENERVATION3|Masquerade - Ignorance|
-|816|EF_ENERVATION4|Masquerade - Laziness|
-|817|EF_ENERVATION5|Masquerade - Unlucky|
-|818|EF_ENERVATION6|Masquerade - Weakness|
-|819|EF_LINELINK4|(Nothing)|
-|820|EF_RG_COIN5|Strip Accessory|
-|821|EF_WATERFALL_ANI|Waterfall|
-|822|EF_BOTTOM_MANHOLE|Dimension Door (spinning blue aura)|
-|823|EF_MANHOLE|In-the-manhole effect|
-|824|EF_MAKEFEINT|Some filter|
-|825|EF_FORESTLIGHT6|Dimension Door (aura + blue light)|
-|826|EF_DARKCASTING2|Expanding black casting anim.|
-|827|EF_BOTTOM_ANI|Chaos Panic (spinning brown aura)|
-|828|EF_BOTTOM_MAELSTROM|Maelstrom (spinning pink aura)|
-|829|EF_BOTTOM_BLOODYLUST|Bloody Lust (spinning red aura)|
-|830|EF_BEGINSPELL_N1|Blue aura (Arch Bishop cast animation)|
-|831|EF_BEGINSPELL_N2|Blue cone [S]|
-|832|EF_HEAL_N|Sonic Wave|
-|833|EF_CHOOKGI_N|(Nothing)|
-|834|EF_JOBLVUP50_2|Light shooting away circlish|
-|835|EF_CHEMICAL2DASH2|Fastness yellow-reddish|
-|836|EF_CHEMICAL2DASH3|Fastness yellow-pinkish|
-|837|EF_ROLLINGCAST|Casting [S]|
-|838|EF_WATER_BELOW|Watery aura|
-|839|EF_WATER_FADE|[Client Error]|
-|840|EF_BEGINSPELL_N3|Red cone|
-|841|EF_BEGINSPELL_N4|Green cone|
-|842|EF_BEGINSPELL_N5|Yellow cone|
-|843|EF_BEGINSPELL_N6|White cone|
-|844|EF_BEGINSPELL_N7|Purple cone|
-|845|EF_BEGINSPELL_N8|light-bluish turquoise cone|
-|846|EF_WATER_SMOKE|(Nothing)|
-|847|EF_DANCE1|Gloomy Day (white/red light rays)|
-|848|EF_DANCE2|Gloomy Day (white/blue light rays)|
-|849|EF_LINKPARTICLE|(Nothing)|
-|850|EF_SOULLIGHT2|(Nothing)|
-|851|EF_SPR_PARTICLE|Green mushy-foggy stuff (dull)|
-|852|EF_SPR_PARTICLE2|Green mushy-foggy stuff (bright)|
-|853|EF_SPR_PLANT|Bright green flower area|
-|854|EF_CHEMICAL_V|Blue beam of light with notes|
-|855|EF_SHOOTPARTICLE|(Nothing)|
-|856|EF_BOT_REVERB|Reverberation (red eighth notes)|
-|857|EF_RAIN_PARTICLE|Severe Rainstorm (falling red and blue beams)|
-|858|EF_CHEMICAL_V2|Deep Sleep Lullaby (two red beams and music notes)|
-|859|EF_SECRA|Holograph of text (blue)|
-|860|EF_BOT_REVERB2|Distorted note (blue)|
-|861|EF_CIRCLEPOWER2|Green aura (from Circle of Life's Melody)|
-|862|EF_SECRA2|Randomize Spell (holograph of text)|
-|863|EF_CHEMICAL_V3|Dominion Impulse (two spears of light)|
-|864|EF_ENERVATION7|Gloomy Day (colorful lines)|
-|865|EF_CIRCLEPOWER3|Blue aura (from Song of Mana)|
-|866|EF_SPR_PLANT2|Dance with a Warg (Wargs)|
-|867|EF_CIRCLEPOWER4|Yellow aura (from Dance with a Warg)|
-|868|EF_SPR_PLANT3|Song of Mana (Violies)|
-|869|EF_RG_COIN6|Strip sound [S]|
-|870|EF_SPR_PLANT4|Ghostly Succubuses of fire|
-|871|EF_CIRCLEPOWER5|Red aura (from Lerad's Dew)|
-|872|EF_SPR_PLANT5|Lerad's Dew (Minerals)|
-|873|EF_CIRCLEPOWER6|Stargate-wormhole stuff (bright purple)|
-|874|EF_SPR_PLANT6|Melody of Sink (Ktullanuxes)|
-|875|EF_CIRCLEPOWER7|Stargate-wormhole stuff (bright turquoise)|
-|876|EF_SPR_PLANT7|Warcry of Beyond (Garms)|
-|877|EF_CIRCLEPOWER8|Stargate-wormhole stuff (white)|
-|878|EF_SPR_PLANT8|Unlimited Humming Voice (Miyabi Ningyos)|
-|879|EF_HEARTASURA|Siren's Voice (heart-like)|
-|880|EF_BEGINSPELL_150|Bluish castish cone|
-|881|EF_LEVEL99_150|Blue aura|
-|882|EF_PRIMECHARGE|Whirl of fireflies (red)|
-|883|EF_GLASSWALL4|Epiclesis (transparent green tree)|
-|884|EF_GRADIUS_LASER|Green beam|
-|885|EF_BASH3D6|Blue light beams|
-|886|EF_GUMGANG5|Blue castish cone|
-|887|EF_HITLINE8|Wavy sparks|
-|888|EF_ELECTRIC4|Earth Shaker (same as 432)|
-|889|EF_TEIHIT1T|Fast light beams|
-|890|EF_SPINMOVE|Rotation|
-|891|EF_FIREBALL4|Magic shots [S]|
-|892|EF_TRIPLEATTACK4|Fastness with hitting sound[S]|
-|893|EF_CHEMICAL3S|Blue-white light passing by|
-|894|EF_GROUNDSHAKE|(Nothing)|
-|895|EF_DQ9_CHARGE|Big wheel of flat light beams|
-|896|EF_DQ9_CHARGE2|Still sun shaped lightning aura|
-|897|EF_DQ9_CHARGE3|Animated sun shaped lightning aura|
-|898|EF_DQ9_CHARGE4|Animated, curvy sun shaped lightning aura|
-|899|EF_BLUELINE|White/red light shots from below|
-|900|EF_SELFSCROLL|Animated, slow curvy sun shaped lightning aura|
-|901|EF_SPR_LIGHTPRINT|Explosion|
-|902|EF_PNG_TEST|Floating bedtable texture|
-|903|EF_BEGINSPELL_YB|	Castish flamey cone|
-|904|EF_CHEMICAL2DASH4|	Yellow/pink lights passing by|
-|905|EF_GROUNDSHAKE2|Expanding circle|
-|906|EF_PRESSURE2|Shield Press (falling shield)|
-|907|EF_RG_COIN7|Chainy, metalish sound [S]|
-|908|EF_PRIMECHARGE2|Prestige (sphere of yellow particles)|
-|909|EF_PRIMECHARGE3|Banding (sphere of red particles)|
-|910|EF_PRIMECHARGE4|Inspiration (sphere of blue particles)|
-|911|EF_GREENCASTING|Green castish animation [S]|
-|912|EF_WALLOFTHORN|Wall of Thorns unit (green fog cloud)|
-|913|EF_FIREBALL5|Magic projectiles|
-|914|EF_THROWITEM11|(Nothing)|
-|915|EF_SPR_PLANT9|Crazy Weed|
-|916|EF_DEMONICFIRE|Demonic Fire|
-|917|EF_DEMONICFIRE2|More angry, demonic flames|
-|918|EF_DEMONICFIRE3|Fire Insignia (demonic flames)|
-|919|EF_HELLSPLANT|Hell's Plant (green snapping plant)|
-|920|EF_FIREWALL2|Fire Walk unit|
-|921|EF_VACUUM|Vacuum Extreme (whirlwind)|
-|922|EF_SPR_PLANT10|Psychic Wave|
-|923|EF_SPR_LIGHTPRINT2|Poison Buster|
-|924|EF_POISONSMOKE2|Poisoning animation|
-|925|EF_MAKEHALLU2|Some filter|
-|926|EF_SHOCKWAVE2|Electric Walk unit|
-|927|EF_SPR_PLANT11|Earth Grave (speary roots)|
-|928|EF_COLDTHROW2|Ice cloud projectiles|
-|929|EF_DEMONICFIRE4|Warmer (field of flames)|
-|930|EF_PRESSURE3|Varetyr Spear (falling spear)|
-|931|EF_LINKPARTICLE2|	(Nothing)|
-|932|EF_SOULLIGHT3|Firefly|
-|933|EF_CHAREFFECT|[Client Crash]|
-|934|EF_GUMGANG6|White, castishly expanding cone|
-|935|EF_FIREBALL6|Green magic projectile|
-|936|EF_GUMGANG7|Red, castishly expanding cone|
-|937|EF_GUMGANG8|Yellow, castishly expanding cone|
-|938|EF_GUMGANG9|Dark-red, castishly expanding cone|
-|939|EF_BOTTOM_DE2|Blue, conish aura|
-|940|EF_COLDSTATUS|Snow flake|
-|941|EF_SPR_LIGHTPRINT3|Explosion of red, demonic fire|
-|942|EF_WATERBALL3|Expanding, white dome|
-|943|EF_HEAL_N2|Green, fluffy projectile|
-|944|EF_RAIN_PARTICLE2|Falling gems|
-|945|EF_CLOUD9|(Nothing)|
-|946|EF_YELLOWFLY3|Floating lights|
-|947|EF_EL_GUST|Blue lightning sphere|
-|948|EF_EL_BLAST|Two blue lightning spheres|
-|949|EF_EL_AQUAPLAY|Flat, spinning diamond|
-|950|EF_EL_UPHEAVAL|Circling, planetlike spheres|
-|951|EF_EL_WILD_STORM|	Three lightning spheres|
-|952|EF_EL_CHILLY_AIR|	Flat, spinning gem and two lightning spheres|
-|953|EF_EL_CURSED_SOIL|	Spinning, planetlike spheres|
-|954|EF_EL_COOLER|Two lightblue glowing spheres|
-|955|EF_EL_TROPIC|Three spinning flame spheres|
-|956|EF_EL_PYROTECHNIC|	Flame|
-|957|EF_EL_PETROLOGY|Spinning planetlike sphere|
-|958|EF_EL_HEATER|Two flames|
-|959|EF_POISON_MIST|Purple flame|
-|960|EF_ERASER_CUTTER|	Small yellow explosion|
-|961|EF_SILENT_BREEZE|	Cartoony whirlwind|
-|962|EF_MAGMA_FLOW|Rising fire|
-|963|EF_GRAYBODY|Dark filter (like Stone Curse)|
-|964|EF_LAVA_SLIDE|Same as 920|
-|965|EF_SONIC_CLAW|Small white explosion|
-|966|EF_TINDER_BREAKER|	Bone crack|
-|967|EF_MIDNIGHT_FRENZY|	Another little explosion|
+|768|EF_PURPLEBODY|閃爍效果|
+|769|EF_STIN6|交叉切割（飛舞的刀刃）|
+|770|EF_RG_COIN4|卸除裝備音效|
+|771|EF_POISONWAV|毒液音效|
+|772|EF_POISONSMOKE|毒素粒子|
+|773|EF_GUMGANG4|擴大的紫色光環（幻影威脅的一部分）|
+|774|EF_SHIELDBOOMERANG4|斧頭迴旋|
+|775|EF_CASTSPIN2|角色精靈旋轉|
+|776|EF_VULCANWAV|類似亡命之徒的音效|
+|777|EF_AGIUP2|自地面升起的淡色光芒 [S]|
+|778|EF_DETECT3|擴大的白色光環（類似淨化）|
+|779|EF_AGIUP3|自地面升起的淡色光芒 [S]|
+|780|EF_DETECT4|擴大的紅色光環（紅外線掃描效果）|
+|781|EF_ELECTRIC3|磁場（紫色鎖鏈）|
+|782|EF_GUARD4|環繞式盾牌 [S]|
+|783|EF_BOTTOM_BARRIER|黃色光柱|
+|784|EF_BOTTOM_STEALTH|白色光柱|
+|785|EF_REPAIRTIME|向上飛散的扳手|
+|786|EF_NC_ANAL|帶有嗶聲的符號 [S]|
+|787|EF_FIRETHROW|信號彈發射器（火焰線條）|
+|788|EF_VENOMIMPRESS|毒液浸透（綠色骷髏）|
+|789|EF_FROSTMISTY|冰凍狀態效果（兩個安西拉斯）|
+|790|EF_BURNING|燃燒狀態效果（火焰符號）|
+|791|EF_COLDTHROW|兩發冰彈|
+|792|EF_MAKEHALLU|向上飄散的白色粒子|
+|793|EF_HALLUTIME|相同效果，但持續時間較短|
+|794|EF_INFRAREDSCAN|紅外線掃描（紅色雷射）|
+|795|EF_CRASHAXE|強力揮擊（斧頭撞擊）|
+|796|EF_GTHUNDER|旋轉的藍色三角形|
+|797|EF_STONERING|石波|
+|798|EF_INTIMIDATE2|紅色三角形（類似脅持效果）|
+|799|EF_STASIS|停滯（擴散的藍色霧氣）[S]|
+|800|EF_REDLINE|地獄烈焰（紅色光芒）|
+|801|EF_FROSTDIVER3|冰霜新星單位（冰刺）|
+|802|EF_BOTTOM_BASILICA2|白色監禁|
+|803|EF_RECOGNIZED|辨識術|
+|804|EF_TETRA|四元素漩渦 [S]|
+|805|EF_TETRACASTING|四元素漩渦詠唱動畫（閃爍色彩）|
+|806|EF_FIREBALL3|如火箭般快速飛過|
+|807|EF_INTIMIDATE3|綁架音效|
+|808|EF_RECOGNIZED2|類似辨識術，但只有一個符號|
+|809|EF_CLOAKING3|陰影濾鏡 [S]|
+|810|EF_INTIMIDATE4|沉悶撞擊聲 [S]|
+|811|EF_STRETCH|人體藝術彩繪|
+|812|EF_BLACKBODY|擴大的黑色光環|
+|813|EF_ENERVATION|面具：虛弱|
+|814|EF_ENERVATION2|面具：憂鬱|
+|815|EF_ENERVATION3|面具：無知|
+|816|EF_ENERVATION4|面具：懶惰|
+|817|EF_ENERVATION5|面具：不幸|
+|818|EF_ENERVATION6|面具：弱化|
+|819|EF_LINELINK4|（無）|
+|820|EF_RG_COIN5|卸除飾品|
+|821|EF_WATERFALL_ANI|瀑布|
+|822|EF_BOTTOM_MANHOLE|次元之門（旋轉的藍色光環）|
+|823|EF_MANHOLE|陷入地洞的效果|
+|824|EF_MAKEFEINT|特殊濾鏡效果|
+|825|EF_FORESTLIGHT6|次元之門（光環與藍色光芒）|
+|826|EF_DARKCASTING2|擴散的黑色詠唱動畫|
+|827|EF_BOTTOM_ANI|混亂恐慌（旋轉的棕色光環）|
+|828|EF_BOTTOM_MAELSTROM|漩渦（旋轉的粉紅色光環）|
+|829|EF_BOTTOM_BLOODYLUST|血腥慾望（旋轉的紅色光環）|
+|830|EF_BEGINSPELL_N1|藍色光環（大主教詠唱動畫）|
+|831|EF_BEGINSPELL_N2|藍色圓錐光束 [S]|
+|832|EF_HEAL_N|音速衝擊波|
+|833|EF_CHOOKGI_N|（無）|
+|834|EF_JOBLVUP50_2|環狀光線向外射出|
+|835|EF_CHEMICAL2DASH2|快速移動效果（黃紅色）|
+|836|EF_CHEMICAL2DASH3|快速移動效果（黃粉色）|
+|837|EF_ROLLINGCAST|詠唱效果 [S]|
+|838|EF_WATER_BELOW|水流光環|
+|839|EF_WATER_FADE|（客戶端錯誤）|
+|840|EF_BEGINSPELL_N3|紅色圓錐光束|
+|841|EF_BEGINSPELL_N4|綠色圓錐光束|
+|842|EF_BEGINSPELL_N5|黃色圓錐光束|
+|843|EF_BEGINSPELL_N6|白色圓錐光束|
+|844|EF_BEGINSPELL_N7|紫色圓錐光束|
+|845|EF_BEGINSPELL_N8|淺藍綠色圓錐光束|
+|846|EF_WATER_SMOKE|（無）|
+|847|EF_DANCE1|憂鬱之日（白／紅色光束）|
+|848|EF_DANCE2|憂鬱之日（白／藍色光束）|
+|849|EF_LINKPARTICLE|（無）|
+|850|EF_SOULLIGHT2|（無）|
+|851|EF_SPR_PARTICLE|暗淡的綠色霧狀粒子|
+|852|EF_SPR_PARTICLE2|明亮的綠色霧狀粒子|
+|853|EF_SPR_PLANT|明亮的綠色花朵區域|
+|854|EF_CHEMICAL_V|帶有音符的藍色光束|
+|855|EF_SHOOTPARTICLE|（無）|
+|856|EF_BOT_REVERB|迴響（紅色八分音符）|
+|857|EF_RAIN_PARTICLE|暴雨（紅藍色光束落下）|
+|858|EF_CHEMICAL_V2|深沉睡眠搖籃曲（兩道紅色光束與音符）|
+|859|EF_SECRA|藍色文字全息影像|
+|860|EF_BOT_REVERB2|失真音符（藍色）|
+|861|EF_CIRCLEPOWER2|綠色光環（生命之環旋律效果）|
+|862|EF_SECRA2|隨機魔法（文字全息影像）|
+|863|EF_CHEMICAL_V3|支配衝擊（兩道光矛）|
+|864|EF_ENERVATION7|憂鬱之日（彩色線條）|
+|865|EF_CIRCLEPOWER3|藍色光環（魔力之歌效果）|
+|866|EF_SPR_PLANT2|與狼共舞（狼群效果）|
+|867|EF_CIRCLEPOWER4|黃色光環（與狼共舞效果）|
+|868|EF_SPR_PLANT3|魔力之歌（Violies 效果）|
+|869|EF_RG_COIN6|卸除裝備音效 [S]|
+|870|EF_SPR_PLANT4|火焰魅魔的幽靈效果|
+|871|EF_CIRCLEPOWER5|紅色光環（Lerad's Dew 效果）|
+|872|EF_SPR_PLANT5|Lerad's Dew（礦物效果）|
+|873|EF_CIRCLEPOWER6|星門／蟲洞效果（明亮紫色）|
+|874|EF_SPR_PLANT6|沉沒旋律（Ktullanux 效果）|
+|875|EF_CIRCLEPOWER7|星門／蟲洞效果（明亮青綠色）|
+|876|EF_SPR_PLANT7|彼方戰吼（Garm 效果）|
+|877|EF_CIRCLEPOWER8|星門／蟲洞效果（白色）|
+|878|EF_SPR_PLANT8|無限吟唱之聲（宮廷舞孃效果）|
+|879|EF_HEARTASURA|海妖之聲（心形效果）|
+|880|EF_BEGINSPELL_150|藍色詠唱圓錐光束|
+|881|EF_LEVEL99_150|藍色光環|
+|882|EF_PRIMECHARGE|螢火蟲旋風（紅色）|
+|883|EF_GLASSWALL4|艾比克雷斯（透明綠色樹木）|
+|884|EF_GRADIUS_LASER|綠色光束|
+|885|EF_BASH3D6|藍色光束|
+|886|EF_GUMGANG5|藍色詠唱圓錐光束|
+|887|EF_HITLINE8|波浪狀火花|
+|888|EF_ELECTRIC4|大地震擊（與效果 432 相同）|
+|889|EF_TEIHIT1T|快速光束|
+|890|EF_SPINMOVE|旋轉效果|
+|891|EF_FIREBALL4|魔法彈 [S]|
+|892|EF_TRIPLEATTACK4|快速連擊並伴隨打擊音效 [S]|
+|893|EF_CHEMICAL3S|藍白色光束掠過|
+|894|EF_GROUNDSHAKE|（無）|
+|895|EF_DQ9_CHARGE|大型平面光束旋輪|
+|896|EF_DQ9_CHARGE2|靜態太陽形狀的閃電光環|
+|897|EF_DQ9_CHARGE3|動態太陽形狀的閃電光環|
+|898|EF_DQ9_CHARGE4|動態彎曲的太陽形狀閃電光環|
+|899|EF_BLUELINE|白紅色光束由下方射出|
+|900|EF_SELFSCROLL|緩慢旋轉的彎曲太陽形狀閃電光環|
+|901|EF_SPR_LIGHTPRINT|爆炸|
+|902|EF_PNG_TEST|漂浮的床桌材質效果|
+|903|EF_BEGINSPELL_YB|火焰狀詠唱圓錐光束|
+|904|EF_CHEMICAL2DASH4|黃粉色光束掠過|
+|905|EF_GROUNDSHAKE2|擴散的圓圈|
+|906|EF_PRESSURE2|盾牌強壓（盾牌落下）|
+|907|EF_RG_COIN7|鏈條與金屬碰撞音效 [S]|
+|908|EF_PRIMECHARGE2|威望（黃色粒子光球）|
+|909|EF_PRIMECHARGE3|束縛（紅色粒子光球）|
+|910|EF_PRIMECHARGE4|靈感（藍色粒子光球）|
+|911|EF_GREENCASTING|綠色詠唱動畫 [S]|
+|912|EF_WALLOFTHORN|荊棘之牆單位（綠色霧雲）|
+|913|EF_FIREBALL5|魔法投射物|
+|914|EF_THROWITEM11|（無）|
+|915|EF_SPR_PLANT9|瘋狂野草|
+|916|EF_DEMONICFIRE|惡魔火焰|
+|917|EF_DEMONICFIRE2|更猛烈的惡魔火焰|
+|918|EF_DEMONICFIRE3|火焰徽章（惡魔火焰）|
+|919|EF_HELLSPLANT|地獄植物（會咬合的綠色植物）|
+|920|EF_FIREWALL2|火焰步行單位|
+|921|EF_VACUUM|極限真空（旋風）|
+|922|EF_SPR_PLANT10|精神波動|
+|923|EF_SPR_LIGHTPRINT2|毒液破壞|
+|924|EF_POISONSMOKE2|中毒動畫|
+|925|EF_MAKEHALLU2|特殊濾鏡效果|
+|926|EF_SHOCKWAVE2|電流步行單位|
+|927|EF_SPR_PLANT11|大地墳場（根狀尖刺）|
+|928|EF_COLDTHROW2|冰雲投射物|
+|929|EF_DEMONICFIRE4|暖化（火焰場地）|
+|930|EF_PRESSURE3|瓦雷提之矛（長矛落下）|
+|931|EF_LINKPARTICLE2|（無）|
+|932|EF_SOULLIGHT3|螢火蟲|
+|933|EF_CHAREFFECT|（客戶端當機）|
+|934|EF_GUMGANG6|白色擴散圓錐光束|
+|935|EF_FIREBALL6|綠色魔法投射物|
+|936|EF_GUMGANG7|紅色擴散圓錐光束|
+|937|EF_GUMGANG8|黃色擴散圓錐光束|
+|938|EF_GUMGANG9|深紅色擴散圓錐光束|
+|939|EF_BOTTOM_DE2|藍色圓錐形光環|
+|940|EF_COLDSTATUS|雪花|
+|941|EF_SPR_LIGHTPRINT3|紅色惡魔火焰爆炸|
+|942|EF_WATERBALL3|擴大的白色圓頂|
+|943|EF_HEAL_N2|綠色蓬鬆投射物|
+|944|EF_RAIN_PARTICLE2|寶石落下|
+|945|EF_CLOUD9|（無）|
+|946|EF_YELLOWFLY3|漂浮光點|
+|947|EF_EL_GUST|藍色閃電光球|
+|948|EF_EL_BLAST|兩顆藍色閃電光球|
+|949|EF_EL_AQUAPLAY|平面旋轉菱形|
+|950|EF_EL_UPHEAVAL|環繞旋轉的行星狀光球|
+|951|EF_EL_WILD_STORM|三顆閃電光球|
+|952|EF_EL_CHILLY_AIR|平面旋轉寶石與兩顆閃電光球|
+|953|EF_EL_CURSED_SOIL|旋轉的行星狀光球|
+|954|EF_EL_COOLER|兩顆淡藍色發光光球|
+|955|EF_EL_TROPIC|三顆旋轉火焰光球|
+|956|EF_EL_PYROTECHNIC|火焰|
+|957|EF_EL_PETROLOGY|旋轉的行星狀光球|
+|958|EF_EL_HEATER|兩團火焰|
+|959|EF_POISON_MIST|紫色火焰|
+|960|EF_ERASER_CUTTER|小型黃色爆炸|
+|961|EF_SILENT_BREEZE|卡通風格旋風|
+|962|EF_MAGMA_FLOW|上升的火焰|
+|963|EF_GRAYBODY|深色濾鏡（類似石化效果）|
+|964|EF_LAVA_SLIDE|與效果 920 相同|
+|965|EF_SONIC_CLAW|小型白色爆炸|
+|966|EF_TINDER_BREAKER|骨骼斷裂聲|
+|967|EF_MIDNIGHT_FRENZY|另一種小型爆炸|
