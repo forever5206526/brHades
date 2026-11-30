@@ -9224,86 +9224,84 @@ IM_CLAN：綁定氏族。
 -1：類型無效。
 -2：找不到角色／隊伍／公會／氏族。
 -3：副本已存在。
--4: Nenhuma instância livre (MAX_INSTANCE excedido).
+-4：沒有可用的副本（已超過 MAX_INSTANCE 上限）。
 
 ---------------------------------------
 
 *instance_destroy {<id da instância>};
 
-Destrói a instância com o ID <instance id>. Se nenhum ID for especificado, a instância
-o script está anexado é usado. Se isso falhar, o script será interrompido.
-Isso também acionará o rótulo "OnInstanceDestroy" em todos os NPCs dentro da instância.
+摧毀指定 <instance id> 的副本。若未指定 ID，則會使用目前腳本所附加的副本。
+若此操作失敗，腳本就會停止執行。
+此指令也會觸發副本內所有 NPC 的 "OnInstanceDestroy" 標籤。
 
 ---------------------------------------
 
 *instance_enter("<nome da instância>",{<x>,<y>,<char_id>,<id da instância>});
 
-Transmite o player anexado para o <id da instância> especificado. Se nenhum ID for especificado,
-a instância IM_PARTY à qual o jogador que faz a chamada está anexado é usada.
+將目前附加的玩家傳送至指定的 <instance id>。
+若未指定 ID，則會使用呼叫玩家所附加的 IM_PARTY 副本。
 
-O mapa e as coordenadas estão localizados em 'db/(pre-)re/instance_db.yml'.
+地圖及座標設定位於 'db/(pre-)re/instance_db.yml'。
 
-O comando retorna IE_OK em caso de sucesso e estes valores em caso de falha:
-IE_NOMEMBER: Grupo/Guilda/Clã não encontrado (para modos grupo/guilda/clã).
-IE_NOINSTANCE: Personagem/Grupo/Guilda/Clã não tem uma instância.
-IE_OTHER: Outros erros (nome de instância inválido, instância não corresponde ao personagem/grupo/guilda/clã).
+成功時回傳 IE_OK；失敗時回傳以下數值：
+IE_NOMEMBER：找不到隊伍／公會／氏族成員（適用於隊伍／公會／氏族模式）。
+IE_NOINSTANCE：角色／隊伍／公會／氏族沒有副本。
+IE_OTHER：其他錯誤（副本名稱無效，或副本與角色／隊伍／公會／氏族不相符）。
 
-Coloque -1 para x e y se quiser teleportar o jogador com coordenadas de entrada padrão.
+若要使用預設進入座標傳送玩家，請將 x 與 y 設為 -1。
 
 ---------------------------------------
 
 *instance_npcname("<nome do npc>"{,<id da instância>})
 
-Retorna o nome exclusivo do script instanciado. Se nenhuma ID for especificada,
-a instância à qual o script está anexado é usada. Se isso falhar, o script
-irá parar.
+回傳副本腳本的唯一名稱。若未指定 ID，則會使用目前腳本所附加的副本。
+若操作失敗，腳本就會停止執行。
 
 ---------------------------------------
 
 *instance_mapname("<nome do mapa>"{,<id da instância>})
 
-Retorna o nome exclusivo do mapa instanciado. Se nenhuma ID de instância for especificada,
-a instância à qual o script está anexado é usada. Se isso falhar, o comando
-retorna uma string vazia.
+回傳副本地圖的唯一名稱。若未指定副本 ID，則會使用目前腳本所附加的副本。
+若操作失敗，則回傳空字串。
 
 ---------------------------------------
 
 *instance_id({<modo de instância>})
 
-Retorna o ID de instância exclusivo do modo fornecido.
+回傳指定模式的唯一副本 ID。
 
-Por padrão (nenhum parâmetro fornecido), o comando retorna o ID da instância do NPC anexado.
-Se <modo de instância> for fornecido, o ID da instância do player atualmente conectado será retornado.
-Se isso falhar, a função retornará 0.
+預設情況下（未提供參數），此指令會回傳目前附加 NPC 的副本 ID。
+若有提供 <instance mode>，則會回傳目前附加玩家的副本 ID。
+若操作失敗，函式會回傳 0。
 
-Observe que o comando sempre requer o parâmetro <modo de instância> para obter o ID da instância de um jogador anexado!
+請注意：若要取得附加玩家的副本 ID，必須提供 <instance mode> 參數！
 
-Opções do Modo de Instância:
-IM_CHAR: Anexado ao personagem.
-IM_PARTY: Anexado ao grupo do personagem.
-IM_GUILD: Anexado à guilda do personagem.
-IM_CLAN: Anexado ao clã do personagem.
+副本模式選項：
+IM_CHAR：綁定角色。
+IM_PARTY：綁定角色所屬隊伍。
+IM_GUILD：綁定角色所屬公會。
+IM_CLAN：綁定角色所屬氏族。
 
 範例：
-	// Exemplo com um player anexado:
-	npctalk "O ID da instância atual (modo party) do jogador anexado é: " + instance_id(IM_PARTY);
+	// 附加玩家的範例：
+	npctalk "目前附加玩家的副本 ID（隊伍模式）為：" + instance_id(IM_PARTY);
 
-	// Exemplo com um NPC anexado em um mapa de instância:
-	npctalk "O ID da instância atual do NPC anexado é: " + instance_id();
+	// 位於副本地圖中的附加 NPC 範例：
+	npctalk "目前附加 NPC 的副本 ID 為：" + instance_id();
 
 ---------------------------------------
 
 *instance_warpall "<nome do mapa>",<x>,<y>{,<id da instância>,{<flag>}};
 
-Teletransporta todos os jogadores em <id da instância> para <nome do mapa> nas coordenadas fornecidas.
-Se nenhuma ID for especificada, a instância IM_PARTY do player que a invoca será anexada
-para é usado. Se isso falhar, o script será interrompido.
+將 <instance id> 中的所有玩家傳送至 <地圖名稱> 的指定座標。
+若未指定 ID，則會使用呼叫玩家所附加的 IM_PARTY 副本。
+若操作失敗，腳本就會停止執行。
 
-<flag> bitmask permite adicionar restrições.
+<flag> 位元遮罩可用來加入限制條件。
 
-Valores disponíveis para a máscara de bits <flag>:
-IWA_NONE Sem restrição. (padrão)
-IWA_NOTDEAD Se jogadores mortos são teletransportados ou não
+<flag> 可用的位元遮罩值：
+IWA_NONE 不限制（預設值）。
+IWA_NOTDEAD 是否傳送死亡玩家。
 
 ---------------------------------------
 
