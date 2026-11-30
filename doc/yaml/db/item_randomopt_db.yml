@@ -1,11 +1,11 @@
 ###########################################################################
-# Item Random Option Database
+# 道具隨機選項資料庫
 ###########################################################################
 #
-# Item Random Option Settings
+# 道具隨機選項設定
 #
 ###########################################################################
-# - Id          Item Random Option ID matching the ID defined in enumvar.lub in the client.
-#   Option      Item Random Option constant.
-#   Script      Bonus script used for option.
+# - Id          道具隨機選項 ID，必須與客戶端 enumvar.lub 中定義的 ID 相符。
+#   Option      道具隨機選項常數。
+#   Script      此選項使用的加成腳本。
 ###########################################################################
