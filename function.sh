@@ -10,14 +10,14 @@ check_files() {
     for i in ${L_SRV} ${C_SRV} ${M_SRV} ${W_SRV}
     do
         if [ ! -f ./$i ]; then
-            echo "$i does not exist... exiting..."
+            echo "找不到伺服器執行檔：$i。安裝程序即將結束。"
             exit 1;
         fi
     done
 }
 
 check_inst_right(){
-    if [ ! -w "${INST_PATH}" ]; then echo "You must have sudo right to use this install (write/read permission in ${INST_PATH}/ )" && exit; fi
+    if [ ! -w "${INST_PATH}" ]; then echo "需要 sudo 權限才能執行安裝程序（必須具備 ${INST_PATH}/ 的讀取與寫入權限）。" && exit; fi
 }
 
 inst_launch_workaround(){
