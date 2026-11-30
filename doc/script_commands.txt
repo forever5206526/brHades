@@ -7687,28 +7687,24 @@ rand(2,5) 會回傳 2、3、4 或 5。
 	ponto de vista 2,35,45,2,0xFF0000;
 	ponto de vista 2,40,50,3,0xFF0000;
 
-O cliente determina o que faz com os pontos inteiramente, o servidor não mantém nada
-memória de onde os pontos estão colocados.
+標記點的實際顯示完全由客戶端處理；伺服器不會記錄標記點所在的位置。
 
 ---------------------------------------
 
 *viewpointmap "<nome do mapa>",<ação>,<x>,<y>,<número do ponto>,<cor>;
 
-Este comando marcará lugares no minimapa do cliente para todos os jogadores atualmente
-no mapa definido. Ele usa as coordenadas X e Y normais do mapa principal.
-As cores das marcas são definidas através de um número hexadecimal, igual aos
-usado para colorir texto na saída 'mes', mas são escritos como números hexadecimais em C.
-(Eles se parecem com 0x<seis números>.)
+此指令會在指定地圖上所有玩家的客戶端小地圖中標記位置，使用一般地圖的 X、Y 座標。
+標記顏色以十六進位數值指定，與 'mes' 輸出文字使用的顏色格式相同，
+但必須使用 C 語言風格的十六進位數值（格式類似 0x<六位數字>）。
 
 <ação> 用來指定要對標記點執行的操作：1 代表設定，2 代表清除。
 0 也會設定標記，但會在 15 秒後自動移除。
 <標記編號> 是標記點的編號，可以同時設定多個標記。
 若多個標記位於相同座標，它們會輪流顯示，可用來製作閃爍標記。
 
-	// Este comando mostrará uma marca nas coordenadas X 30 Y 40, é a marca número 1,
-	// e ficará vermelho para todos os jogadores atualmente no mapa Prontera.
+	// 在目前位於 Prontera 地圖的所有玩家小地圖中，於 X=30、Y=40 顯示第 1 號紅色標記。
 
-	mapa de ponto de vista "prontera",1,30,40,1,0xFF0000;
+	viewpointmap "prontera",1,30,40,1,0xFF0000;
 
 以下指令會建立三個標記點：
 	.@map$ = "prontera";
@@ -7722,99 +7718,86 @@ usado para colorir texto na saída 'mes', mas são escritos como números hexade
 	viewpointmap .@map$,2,35,45,2,0xFF0000;
 	viewpointmap .@map$,2,40,50,3,0xFF0000;
 
-O cliente determina o que faz com os pontos inteiramente, o servidor não mantém nada
-memória de onde os pontos estão colocados.
+標記點的實際顯示完全由客戶端處理；伺服器不會記錄標記點所在的位置。
 
 ---------------------------------------
 
 *cutin "<nome do arquivo>",<posição>;
 
-Este comando exibirá uma imagem, geralmente uma ilustração de NPC, também chamada
-cutin, para o cliente atualmente conectado. O parâmetro de posição determina o
-colocação da ilustração e assume os seguintes valores:
+此指令會在目前連線的客戶端顯示圖片，通常是 NPC 插圖，也稱為 cutin。
+位置參數用來決定插圖的顯示位置，可使用以下數值：
 
-	0 canto inferior esquerdo
-	1 meio inferior
-	2 canto inferior direito
-	3 meio da tela em uma janela móvel com uma barra de título vazia
-	4 meio da tela sem o cabeçalho da janela, mas ainda móvel
-	255 limpar todos os cortes exibidos
+ 	0 左下角
+	1 下方中央
+	2 右下角
+	3 畫面中央，以可移動且標題列空白的視窗顯示
+	4 畫面中央，不顯示視窗標題列，但仍可移動
+	255 清除所有已顯示的 cutin
 
-A imagem é lida de data\texture\유저인터페이스\illust, do arquivo GRF
-e pasta de dados, e é necessário ser um bitmap. A extensão de arquivo .bmp pode ser
-omitido. A cor magenta (#ff00ff) é considerada transparente. Não há limite
-colocadas no tamanho das ilustrações pelo cliente, embora o carregamento de grandes
-imagens (cerca de 700x700 e maiores) fazem com que o cliente congele por um breve período (atraso).
-Normalmente o tamanho é cerca de 320x480. Novas ilustrações podem ser adicionadas apenas
-colocando o novo arquivo no local acima.
+圖片會從 GRF 檔案或資料夾中的 data\texture\유저인터페이스\illust 路徑讀取，
+且必須是點陣圖格式。檔案副檔名 .bmp 可以省略。
+洋紅色（#ff00ff）會被視為透明色。客戶端對插圖大小沒有明確限制，
+但載入大型圖片（約 700×700 或更大）時，客戶端可能會短暫凍結。
+一般插圖大小約為 320×480。只要將新圖片放入上述路徑，就能新增插圖。
 
-O cliente pode exibir apenas um corte por vez e cada novo corte
-fará com que o antigo desapareça. Para excluir o exibido atualmente
-ilustração sem exibir uma nova, um nome de arquivo vazio e posição 255
-deve ser usado.
+客戶端一次只能顯示一張 cutin；每次顯示新 cutin 時，舊圖片就會消失。
+若要清除目前顯示的圖片而不顯示新圖片，請使用空白檔名及位置 255。
 
-	// Exibe a ilustração do Comodo Kafra no canto inferior direito.
-	corte "kafra_07",2;
+	// 在右下角顯示 Comodo 卡普拉的插圖。
+	cutin "kafra_07",2;
 
-	// Maneira típica de terminar um script, que exibia uma ilustração durante uma
-	// diálogo com um jogador.
+	// 在與玩家對話期間顯示插圖時，通常會以下列方式結束腳本。
 	mes "Até mais.";
 	close2;
-	corte "",255;
+	cutin "",255;
 	end;
 
 ---------------------------------------
 
-*emoção <número da emoção>{,<alvo>};
+*emotion <número da emoção>{,<alvo>};
 
-Este comando faz com que um objeto exiba um sprite de emoção acima do seu próprio
-se eles estivessem fazendo essa emoção. Para uma lista completa de números de emoção,
-veja 'src/map/script_constants.hpp' em 'ET_'. Os não tão óbvios são 'ET_QUESTION'
-(um ponto de interrogação) e 'ET_SURPRISE' (o ponto de exclamação).
+此指令會讓物件在自身上方顯示表情 sprite，彷彿該物件正在做出該表情。
+完整的表情編號清單請參閱 'src/map/script_constants.hpp' 中以 'ET_' 為前綴的常數。
+其中較不直觀的項目包括 'ET_QUESTION'（問號）及 'ET_SURPRISE'（驚嘆號）。
 
-O parâmetro de destino opcional especifica quem receberá a emoção além de
-a cabeça deles. Use o ID do jogo alvo (GID).
+選用的目標參數用來指定除了目前物件之外，還要讓哪個目標顯示表情。
+請使用目標的遊戲內 ID（GID）。
 
 ---------------------------------------
 
 *misceffect <número do efeito>;
 
-Este comando, se executado a partir de um objeto NPC que tenha um sprite, chamará um
-número de efeito especificado, centralizado no sprite do NPC. Se o código em execução não
-não tem um ID de objeto (um NPC 'flutuante') ou não está sendo executado a partir de um objeto NPC em
-todos (um script de item) o efeito será centrado no personagem que está LIVRE
-anexado ao script, se houver. Para scripts de itens utilizáveis, este comando irá
-crie um efeito centrado no jogador que está usando o item.
+若此指令由具有 sprite 的 NPC 物件執行，指定效果就會以 NPC sprite 為中心播放。
+若目前執行的程式碼沒有物件 ID（即「浮動」NPC），或並非由 NPC 物件執行（例如物品腳本），
+效果就會以附加至腳本的角色為中心播放（若有附加角色）。
+對於可使用物品的腳本，此指令會以使用該物品的玩家為中心播放效果。
 
-Uma lista completa de efeitos conhecidos pode ser encontrada em 'doc/effect_list.txt'. A lista de
-aqueles que realmente funcionam podem diferir muito entre as versões do cliente.
+完整的已知效果清單請參閱 'doc/effect_list.txt'。
+實際能正常運作的效果，可能會因客戶端版本不同而有很大差異。
 
 ---------------------------------------
 
 *soundeffect "<nome do arquivo do efeito>",<tipo>;
 *soundeffectall "<nome do arquivo do efeito>",<tipo>{,"<nome do mapa>"}{,<x0>,<y0>,<x1>,<y1>};
 
-Esses dois comandos reproduzirão um efeito sonoro para o caractere de invocação
-apenas ('soundeffect') ou vários caracteres ('soundeffectall'). Se a execução
-o código não tem um ID de objeto (um NPC 'flutuante') ou não está sendo executado a partir de um NPC
-objeto em tudo (um script de item) o som será centralizado no personagem que está
-RID foi anexado ao script, se houver. Se for, será centralizado nisso
-objeto. (um sprite NPC)
+這兩個指令會播放音效：'soundeffect' 只對呼叫端角色播放，'soundeffectall' 則可對多個角色播放。
+若執行中的程式碼沒有物件 ID（即「浮動」NPC），或並非由 NPC 物件執行（例如物品腳本），
+音效就會以附加至腳本的角色為中心播放（若有附加角色）；
+若由 NPC 物件執行，音效則會以該 NPC 物件（NPC sprite）為中心播放。
 
-O nome do arquivo de efeito é o nome do arquivo em um GRF. Ele deve ter a extensão .wav.
+音效檔名是 GRF 中的檔案名稱，且必須包含 .wav 副檔名。
 
-Não é bem certo o que o 'tipo' realmente faz, ele é enviado ao cliente
-diretamente. Provavelmente determina de qual diretório tocar o efeito.
-É certo que dar 0 para o número reproduzirá arquivos de som de '\data\wav\',
-mas não está claro de onde os outros números serão lidos.
+目前不完全清楚 'type' 的實際用途；該數值會直接傳送給客戶端。
+它可能用來決定從哪個資料夾播放音效。
+可以確定的是，指定 0 會播放 '\data\wav\' 中的音效檔，
+但其他數值會從哪裡讀取音效則尚不明確。
 
-Os arquivos de som em si devem estar no formato PCM e os nomes dos arquivos também devem
-ter um comprimento máximo de 23 caracteres, incluindo a extensão .wav:
+音效檔必須使用 PCM 格式，且檔名長度最多為 23 個字元（包含 .wav 副檔名）：
 
-efeito sonoro "1234567890123456789.wav", 0; // isso reproduzirá o efeito sonoro
-efeito sonoro "12345678901234567890.wav", 0; // lança erro de gravidade
+soundeffect "1234567890123456789.wav", 0; // 這會正常播放音效。
+soundeffect "12345678901234567890.wav", 0; // 這會產生嚴重錯誤。
 
-Você pode adicionar seus próprios efeitos dessa forma, naturalmente.
+當然，你也可以用這種方式加入自己的音效。
 
 ---------------------------------------
 
