@@ -1,88 +1,43 @@
-//===== rAthena Documentation ================================
-//===== Documentação do rAthena ================================
-//= Estrutura de Banco de Dados de Proporção de Itens de Monstros
-//===== Por: ==================================================
-//= Equipe de Desenvolvimento do rAthena
-//===== Última Atualização: ===================================
+//===== rAthena 文件說明 =====================================
+//= 怪物道具掉落倍率資料庫結構
+//===== 作者：=================================================
+//= rAthena 開發團隊
+//===== 最後更新：=============================================
 //= 20210624
-//===== Descrição: ============================================
-//= Explicação do arquivo mob_item_ratio.yml e sua estrutura.
-//============================================================
+//===== 說明：=================================================
+//= 說明 mob_item_ratio.yml 檔案及其結構。
+//=============================================================
 
-As taxas de queda base dos itens definidas em mob_db.yml não serão multiplicadas pelos valores globais de item_rate* (taxas de queda) presentes em
-conf/battle/drops.conf e, em vez disso, a proporção (Ratio) será utilizada (100 = 1x).
-Se nenhum monstro for especificado, todos os monstros serão afetados, caso contrário, apenas os listados.
+mob_db.yml 中定義的道具基礎掉落率，不會再乘上 conf/battle/drops.conf 中的全域 item_rate*（掉落率）設定，而是改用 Ratio 值（100 = 1 倍）。
+若未指定 Mob，則所有怪物都會受到影響；若有指定，則只有清單中的怪物會受到影響。
 
-Exemplos:
-Jellopies dos monstros irão cair com uma taxa de queda de 1x, independentemente da taxa de queda global.
-Corpo:
- - Item: Jellopy
-   Ratio: 100
+範例：
 
-Jellopies dos monstros irão cair com uma taxa de queda de 10x, independentemente da taxa de queda global.
-Corpo:
- - Item: Jellopy
-   Ratio: 1000
-
-Remove as Jellopies dos drops dos monstros.
-Corpo:
- - Item: Jellopy
-   Ratio: 0
-
-Jellopies dos Porings irão cair com uma taxa de queda de 1x. Outros monstros que também dropam Jellopies não serão afetados (utilize a taxa de queda global).
-Corpo:
- - Item: Jellopy
-   Ratio: 100
-   List:
-     PORING: true
-
-Observações:
-- Não substitui as configurações item_drop_*_min/max.
-- Não afeta os drops concedidos por cartas/itens. Para ajustar esses drops, edite-os no item_db.
-- Afeta prêmios de MVP e Caixas do Tesouro.
-- É possível adicionar apenas UMA proporção (Ratio) por item. Se você precisar de proporções diferentes para diferentes monstros, substitua a taxa de queda pelo Ratio=100 e edite as taxas de queda base no mob_db.
-- Esse arquivo é recarregado pelo comando @reloadmobdb.
-
-
-//= Mob Item Ratio Database Structure
-//===== By: ==================================================
-//= rAthena Dev Team
-//===== Last Updated: ========================================
-//= 20210624
-//===== Description: =========================================
-//= Explanation of the mob_item_ratio.yml file and structure.
-//============================================================
-
-Item base drop rates defined in mob_db.yml will not get multiplied by global item_rate* values (aka drop rates) from
-conf/battle/drops.conf and instead, Ratio will be used (100 = 1x).
-If no Mob is specified, all monsters will be affected, otherwise only the ones listed.
-
-Examples:
-Jellopies from monsters will drop with 1x drop rate regardless of global drop rate
+所有怪物掉落 Jellopy 的機率固定為 1 倍，不受全域掉落率影響。
 Body:
  - Item: Jellopy
    Ratio: 100
 
-Jellopies from monsters will drop with 10x drop rate regardless of global drop rate
+所有怪物掉落 Jellopy 的機率固定為 10 倍，不受全域掉落率影響。
 Body:
  - Item: Jellopy
    Ratio: 1000
 
-Removes Jellopies from monsters drop
+從所有怪物的掉落清單中移除 Jellopy。
 Body:
  - Item: Jellopy
    Ratio: 0
 
-Jellopies from Porings will drop with 1x drop rate. Other monsters that drop Jellopies are unaffected (use global drop rate).
+只有 Poring 掉落 Jellopy 的機率固定為 1 倍；其他原本也會掉落 Jellopy 的怪物不受影響，仍使用全域掉落率。
 Body:
  - Item: Jellopy
    Ratio: 100
    List:
      PORING: true
 
-Notes:
-- Does not override item_drop_*_min/max settings.
-- Does not affect card/item-granted drops. To adjust card/item-granted drops, edit them in item_db.
-- Does affect MVP prizes and Treasure Boxes.
-- You can add only ONE Ratio per Item. If you need various ratios for different monsters, override drop rate with Ratio=100 and edit base drop rates in mob_db.
-- This file is reloaded by @reloadmobdb.
+注意事項：
+- 不會覆寫 item_drop_*_min/max 設定。
+- 不影響由卡片／道具賦予的掉落效果。若要調整這類掉落，請在 item_db 中修改。
+- 會影響 MVP 獎勵及寶物箱。
+- 每個道具只能設定一個 Ratio。若不同怪物需要不同倍率，請將 Ratio 設為 100，再到 mob_db 中調整各怪物的基礎掉落率。
+- 修改此檔案後，可使用 @reloadmobdb 重新載入。
