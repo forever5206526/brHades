@@ -1,12 +1,12 @@
 ###########################################################################
-# Level Penalty Database
+# 等級懲罰資料庫
 ###########################################################################
 #
-# Level Penalty Settings
+# 等級懲罰設定
 #
 ###########################################################################
-# - Type:             Type of Penalty (Exp, Drop, Mvp_Exp, Mvp_Drop)
-#   LevelDifferences: List of level difference between player and monster
-#     - Difference:   Level difference between player and monster
-#       Rate:         Rate applied to original exp or drop rate (0-10000)
+# - Type:             懲罰類型（Exp、Drop、Mvp_Exp、Mvp_Drop）。
+#   LevelDifferences: 玩家與怪物之間的等級差距清單。
+#     - Difference:   玩家與怪物之間的等級差距。
+#       Rate:         套用至原始經驗值或掉落率的倍率（0-10000）。
 ###########################################################################
