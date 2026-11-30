@@ -1,143 +1,136 @@
-# Import Directories
+# 資料庫匯入目錄
 
-## What is the import directory for?
+## 匯入目錄的用途
 
-The `import/` directory provides a way for you to change your config settings without the need to even touch the main `/conf/` and `/db/` files.
+`import/` 目錄可讓您新增或覆寫資料庫設定，而不必直接修改主要的 `/conf/` 與 `/db/` 檔案。
 
-By placing your custom entries into the `import/` directory within these two locations, your core files will not need to have any conflicts resolved when you update your server. You store your changes, and the rest is updated with rAthena.
+將自訂資料放入對應的 `import/` 目錄後，未來更新伺服器時，核心資料檔就不必反覆處理自訂修改造成的衝突。您只需保留自己的變更，其餘內容即可隨上游版本更新。
 
-## How does this work?
+## 運作方式
 
-Think of "import" as in "override". Place only the settings you have changed in the import files, or settings you are "overriding".
+請將 `import` 理解為「覆寫」。只需把新增或希望覆寫的資料項目放入匯入檔案。
 
-For example, when setting up a server there are always a few config settings that users would like to change in order for rAthena to suit their needs. The following example will show you how to use the `/db/import/` directory correctly. (for `/conf/import/` examples, see [/conf/readme.md](/conf/readme.md))
+以下示範如何正確使用 `/db/import/` 目錄。（設定檔的範例請參閱 [/conf/readme.md](/conf/readme.md)。）
 
-### Achievements
----
-We want to add our own custom achievement that can be given to a player via an NPC Script and another that we can give to our GMs.
+### 成就
+
+需求：新增自訂成就，一項可由 NPC 腳本給予玩家，另一項可提供給管理員。
 
 #### /db/import/achievement_db.yml
 
-```yml
-    - Id: 280000
-      Group: None
-      Name: Emperio
-      Reward:
-        TitleId: 1035
-      Score: 50
-    - Id: 280001
-      Group: None
-      Name: Staff
-      Reward:
-        TitleId: 1036
-      Score: 50
+```yaml
+- Id: 280000
+  Group: None
+  Name: Emperio
+  Reward:
+    TitleId: 1035
+  Score: 50
+- Id: 280001
+  Group: None
+  Name: Staff
+  Reward:
+    TitleId: 1036
+  Score: 50
 ```
 
+### 副本
 
-### Instances
----
-We want to add our own customized Housing Instance.
+需求：新增自訂家園副本。
 
 #### /db/import/instance_db.yml
 
-```yml
-    - Id: 35
-      Name: Home
-      IdleTimeOut: 900
-      Enter:
-        Map: 1@home
-        X: 24
-        Y: 6
-      AdditionalMaps:
-        - Map: 2@home
-        - Map: 3@home
+```yaml
+- Id: 35
+  Name: Home
+  IdleTimeOut: 900
+  Enter:
+    Map: 1@home
+    X: 24
+    Y: 6
+  AdditionalMaps:
+    - Map: 2@home
+    - Map: 3@home
 ```
 
+### 怪物別名
 
-### Mob Alias
----
-We want to make Porings look like Baphomet.
+需求：讓波利使用巴風特的外觀。
 
 #### /db/import/mob_avail.yml
 
-```yml
-    - Mob: PORING
-      Sprite: BAPHOMET
+```yaml
+- Mob: PORING
+  Sprite: BAPHOMET
 ```
 
+### 自訂地圖
 
-### Custom Maps
----
-We want to add our own custom maps. For this we need to add our map names to `import/map_index.txt` and then to the `import/map_cache.dat` file for the Map Server to load.
+需求：新增自訂地圖。必須先將地圖名稱加入 `import/map_index.txt`，再將地圖資料加入 `import/map_cache.dat`，地圖伺服器才能載入。
 
 #### /db/import/map_index.txt
 
 ```
-    1@home	1250
-    2@home
-    3@home
-    ev_has
-    shops
-    prt_pvp
+1@home	1250
+2@home
+3@home
+ev_has
+shops
+prt_pvp
 ```
 
+### 物品交易限制
 
-### Item Trade Restrictions
----
-We want to ensure that specific items cannot be traded, sold, dropped, placed in storage, etc.
+需求：限制指定物品不可交易、販售、丟棄、存入倉庫等。
 
 #### /db/import/item_db.yml
 
-```yml
-    - Id: 34000 # Old Green Box
-      Trade:
-        NoDrop: true
-        NoTrade: true
-        TradePartner: true
-        NoSell: true
-        NoCart: true
-        NoStorage: true
-        NoGuildStorage: true
-        NoMail: true
-        NoAuction: true
-    - Id: 34001 # House Keys
-      Trade:
-        NoDrop: true
-        NoTrade: true
-        TradePartner: true
-        NoSell: true
-        NoCart: true
-        NoStorage: true
-        NoGuildStorage: true
-        NoMail: true
-        NoAuction: true
-    - Id: 34002 # Reputation Journal
-      Trade:
-        NoDrop: true
-        NoTrade: true
-        TradePartner: true
-        NoSell: true
-        NoCart: true
-        NoStorage: true
-        NoGuildStorage: true
-        NoMail: true
-        NoAuction: true
+```yaml
+- Id: 34000 # 舊綠色箱子
+  Trade:
+    NoDrop: true
+    NoTrade: true
+    TradePartner: true
+    NoSell: true
+    NoCart: true
+    NoStorage: true
+    NoGuildStorage: true
+    NoMail: true
+    NoAuction: true
+- Id: 34001 # 房屋鑰匙
+  Trade:
+    NoDrop: true
+    NoTrade: true
+    TradePartner: true
+    NoSell: true
+    NoCart: true
+    NoStorage: true
+    NoGuildStorage: true
+    NoMail: true
+    NoAuction: true
+- Id: 34002 # 聲望日誌
+  Trade:
+    NoDrop: true
+    NoTrade: true
+    TradePartner: true
+    NoSell: true
+    NoCart: true
+    NoStorage: true
+    NoGuildStorage: true
+    NoMail: true
+    NoAuction: true
 ```
 
+### 自訂任務
 
-### Custom Quests
----
-We want to add our own custom quests to the quest_db.
+需求：在 quest_db 中新增自訂任務。
 
 #### /db/import/quest_db.yml
 
-```yml
-    - Id: 89001
-      Title: "Reputation Quest"
-    - Id: 89002
-      Title: "Reputation Quest"
+```yaml
+- Id: 89001
+  Title: "聲望任務"
+- Id: 89002
+  Title: "聲望任務"
 ```
 
-
-
-We cannot stress enough how helpful this system is for everyone. The majority of git conflicts will simply go away if users make use of the `import/` system.
+強烈建議所有人善用此系統。只要使用 `import/` 目錄，大部分 Git 更新衝突都能避免。
