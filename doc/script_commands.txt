@@ -5754,7 +5754,7 @@ executar uma remoção completa de todos os status (embora os permanentes sejam 
 'sc_end_class' funciona como 'sc_end', mas removerá todos os efeitos de status de qualquer classe aprendida
 habilidade no personagem invocador. Se <job_id> for fornecido, ele encerrará o efeito para aquele job.
 
-Exemplos:
+範例：
 	// Isso envenenará o personagem que invocou por 10 minutos com 50% de chance.
 	sc_start SC_POISON,600000,0,5000;
 
@@ -6237,7 +6237,7 @@ ADOPT_MARRIED - 不能收養已婚角色（客戶端訊息）。
 讓指定角色開始跟隨某人，或停止跟隨目前目標。此指令的效果與 @follow 相同。
 主要差異在於 @follow 可以使用角色名稱，而此指令必須提供目標的帳號 ID。
 
-Exemplos:
+範例：
 	// Isso fará com que Aaron siga Bullah, quando ambos os personagens estiverem online.
 	pcfollow getCharID(3,"Aaron"),getCharID(3,"Bullah");
 
@@ -6252,7 +6252,7 @@ Exemplos:
 當選項為 1 時，禁止指定 GID 移動；選項為 0 時，則允許該 GID 再次移動。
 若指定的 GID 為 0，則此指令會對目前附加的單位執行。
 
-Exemplos:
+範例：
 	// Evita que o caractere atual se afaste.
 	pcblockmove getcharid(3),1;
 
@@ -6267,7 +6267,7 @@ Exemplos:
 當選項為 1 時，禁止指定 GID 使用技能；選項為 0 時，則允許該 GID 再次使用技能。
 若指定的 GID 為 0，則此指令會對目前附加的單位執行。
 
-Exemplos:
+範例：
 	// Impede que o personagem atual conjure habilidades.
 	pcblockskill obtercharid(3),1;
 
@@ -6302,7 +6302,7 @@ Exemplos:
 	PCBLOCK_NPC - 模擬與 NPC 互動，適用於不會開啟訊息視窗的 NPC。此值等於 PCBLOCK_MOVE|PCBLOCK_SKILL|PCBLOCK_USEITEM|PCBLOCK_COMMANDS|PCBLOCK_NPCCLICK|PCBLOCK_EQUIP 的總和。
 	PCBLOCK_ALL - 所有封鎖旗標的總和。
 
-Exemplos:
+範例：
 
 // Torna o jogador anexado invulnerável a monstros (o mesmo que @monsterignore)
 	setpcblock PCBLOCK_IMMUNE, verdadeiro;
@@ -6376,7 +6376,7 @@ Exemplo:
 
 玩家權限常數（以 'PC_PERM' 為前綴）的完整清單，以及權限的完整說明，請參閱 'doc/permissions.txt'。
 
-Exemplos:
+範例：
 	// 將 'can_trade' 權限加入目前附加的角色，
 	// 允許該角色交易、丟棄、販售、存放及寄送物品。
 	permissão_add(PC_PERM_TRADE);
@@ -6609,7 +6609,7 @@ Se <steal protected> for verdadeiro, o item será protegido contra TF_STEAL (pad
 <random option group id> vincula o item ao ID do grupo de opções aleatório fornecido (padrão 0).
 ID 必須有效，且須符合 db/[pre-]re/item_randomopt_group.yml 中的定義。
 
-Exemplos:
+範例：
 	// 讓貓頭鷹男爵以 80% 的機率掉落蜂蜜。
 	addmonsterdrop 1295,518,8000;
 
@@ -6939,42 +6939,40 @@ Exemplo 1:
 		mes "[Homem]";
 		mes "Ok, podemos conversar agora";
 		detachnpctimer;
-		// e lembre-se de que attachnpctimer e detachnpctimer só podem ser usados ​​enquanto o timer do NPC não estiver em execução!
+		// 注意：只有在 NPC 計時器未執行時，才能使用 attachnpctimer 與 detachnpctimer！
 	}
 
-Exemplo 2:
+範例 2：
 
 	OnTimer15000:
-		npctalk "Mais 15 segundos se passaram.";
+		npctalk "又過了 15 秒。";
 
-		// Você deve usar 'initnpctimer' em vez de 'setnpctimer 0'.
-		// Isso é igual a 'setnpctimer 0' + 'startnpctimer'.
-		// Alternativamente, você também pode inserir outro rótulo 'OnTimer15001' para que o timer não pare. */
+		// 應使用 'initnpctimer'，而不是 'setnpctimer 0'。
+		// 這相當於 'setnpctimer 0' + 'startnpctimer'。
+		// 另一種方式是加入另一個 'OnTimer15001' 標籤，讓計時器不會停止。 */
 		initnpctimer;
 		end;
 
-	// Este rótulo OnInit será executado quando o script for carregado, para que o temporizador
-	// é inicializado imediatamente quando o servidor inicia. Ele é descartado de volta para 0
-	// toda vez que o NPC disser algo, ele ficará em ciclo contínuo.
+	// 腳本載入時會執行 OnInit 標籤，因此計時器會在伺服器啟動時立即初始化。
+	// 每次 NPC 發話時，計時器都會重設為 0，並持續循環執行。
 	OnInit:
 		initnpctimer;
 		end;
 
-Exemplo 3:
+範例 3：
 
 	mes "[Homem]";
-	mes "Eu estava esperando " + (getnpctimer(0)/1000) + " segundos por você.";
-	// Dividimos o timer retornado por 1000 para converter milissegundos em segundos.
+	mes "我已經等你 " + (getnpctimer(0)/1000) + " 秒了。";
+	// 將回傳的計時器數值除以 1000，即可將毫秒換算為秒。
 	close;
 
-Exemplo 4:
+範例 4：
 
 	mes "[Homem]";
-	mes "Ok, vou deixar você ter mais 30 segundos...";
+	mes "好，再給你 30 秒……";
 	close2;
 	setnpctimer (getnpctimer(0)-30000);
-	// Observe o 'close2'. Se houvesse um 'next' ali o cronômetro seria
-	// alterado somente após o jogador pressionar o botão 'próximo'.
+	// 請注意這裡使用了 'close2'。若改用 'next'，計時器必須等到玩家按下「下一步」後才會變更。
 	end;
 
 ---------------------------------------
@@ -6983,81 +6981,70 @@ Exemplo 4:
 *sleep2 {<milissegundos>};
 *awake "<nome do NPC>";
 
-Esses comandos são usados ​​para controlar a pausa de um NPC.
-sleep e sleep2 pausarão o script pelo número determinado de milissegundos.
-Awake é usado para cancelar um sono. Quando o wake é chamado em um NPC, ele será executado como
-se o temporizador de sono acabasse, e assim fazendo o script continuar. Sleep e sleep2
-basicamente faz o mesmo, mas a principal diferença é que o sono não vai manter o livramento,
-enquanto sleep2 faz. Além disso, sleep2 irá parar o script se não houver nenhuma unidade anexada.
+這些指令用來控制 NPC 腳本的暫停。
+'sleep' 與 'sleep2' 會依指定的毫秒數暫停腳本。
+'awake' 用來取消睡眠；對 NPC 呼叫 awake 時，效果等同於睡眠計時器到期，腳本會因此繼續執行。
+'sleep' 與 'sleep2' 的功能基本相同，主要差異在於 'sleep' 不會保留 RID，
+而 'sleep2' 會保留 RID。此外，若沒有附加任何單位，'sleep2' 會停止腳本。
 
-Exemplos:
-	sleep 10000; //pausa o script por 10 segundos e descarta o RID (para que nenhum player seja mais anexado)
-	sleep2 5000; //pausa o script por 5 segundos e continua com o RID anexado.
-	awake "NPC"; //Cancela qualquer temporizador de sono em execução no NPC 'NPC'.
+範例：
+	sleep 10000; // 暫停腳本 10 秒並解除 RID（之後不會再附加任何玩家）
+	sleep2 5000; // 暫停腳本 5 秒，並保留已附加的 RID。
+	awake "NPC"; // 取消 NPC 'NPC' 上目前執行中的睡眠計時器。
 
 ---------------------------------------
 
 *progressbar "<cor>",<segundos>;
 
-Este comando funciona quase como sleep2, mas exibe uma barra de progresso
-acima da cabeça do personagem atualmente anexado (como barra de conjuração).
-Depois que a quantidade de segundos fornecida passar, o script será retomado. Se o
-o personagem se move enquanto a barra de progresso avança, ele é abortado e
-o script termina. O formato da cor é RGB (RRGGBB). A cor é
-atualmente ignorado pelo cliente e sempre aparece verde.
+此指令的運作方式幾乎與 sleep2 相同，但會在目前附加角色的頭上顯示進度條（類似技能詠唱條）。
+指定秒數經過後，腳本就會繼續執行。若角色在進度條顯示期間移動，進度條會中止，
+腳本也會結束。顏色格式為 RGB（RRGGBB）；目前客戶端會忽略指定顏色，一律顯示為綠色。
 
-OBSERVAÇÃO:
-Os clientes Ragexe são conhecidos por travar aleatoriamente se uma janela de mensagem ainda estiver aberta.
-Se possível, feche todas as janelas de mensagens antes de acionar o comando progressbar.
+注意：
+若訊息視窗仍開啟，Ragexe 客戶端可能會隨機當機。
+如有可能，請在呼叫 progressbar 指令前關閉所有訊息視窗。
 
 ---------------------------------------
 
 *progressbar_npc "<cor>",<segundos>{,<"Nome do NPC">};
 
-Este comando funciona como progressbar, mas exibe uma barra de progresso
-acima da cabeça do NPC atualmente anexado (ou fornecido). Uma vez que o
-dado que a quantidade de segundos passa, o script continua. O formato de cor
-está em RGB (RRGGBB). A cor é atualmente ignorada pelo cliente e
-parece sempre verde.
+此指令與 progressbar 類似，但會在目前附加的 NPC（或指定 NPC）頭上顯示進度條。
+指定秒數經過後，腳本就會繼續執行。顏色格式為 RGB（RRGGBB）；
+目前客戶端會忽略指定顏色，進度條一律顯示為綠色。
 
 ---------------------------------------
 //
-5,1.- Comandos relacionados ao fim dos tempos
+5.1－時間相關指令
 //
 ---------------------------------------
 
 *announce "<texto>",<bandeira>{,<cordafonte>{,<tipodafonte>{,<tamanhodafonte>{,<alinhamentodafonte>{,<fonteY>{,<id_do_caractere>}}}}}};
 
-Este comando transmitirá uma mensagem para todos ou para a maioria dos jogadores, semelhante a
-Comandos do GM @kami/@kamib.
+此指令會向所有或大部分玩家廣播訊息，效果類似 GM 指令 @kami／@kamib。
 
-	announce "Isso será mostrado para todos em amarelo.",0;
+	announce "這則訊息會以黃色顯示給所有玩家。",0;
 
-A região onde a transmissão é ouvida (alvo), fonte da transmissão
-e a cor em que a mensagem aparecerá é determinada pelas bandeiras.
+廣播訊息的接收範圍（目標）、訊息來源及顯示顏色，皆由旗標決定。
 
-Os valores dos sinalizadores são codificados como constantes em 'src/map/script_constants.hpp' para torná-los mais fáceis de usar.
+旗標值已在 'src/map/script_constants.hpp' 中定義為常數，以便於使用。
 
-Bandeiras de destino:
-- bc_all: A mensagem de transmissão é enviada para todo o servidor (padrão).
-- bc_map: A mensagem é enviada para todos no mesmo mapa que a fonte da transmissão (veja abaixo).
-- bc_area: A mensagem é enviada aos jogadores nas proximidades da fonte.
-- bc_self: A mensagem é enviada apenas para o jogador atual, se o sinalizador de origem for bc_pc, também pode
-			ser usado para enviar a mensagem para o ID do personagem, se fornecido.
-Você não pode usar mais de um sinalizador de destino.
+目標旗標：
+- bc_all：將廣播訊息傳送至全伺服器（預設值）。
+- bc_map：將訊息傳送給與廣播來源位於同一地圖的所有玩家（詳見下文）。
+- bc_area：將訊息傳送給來源附近的玩家。
+- bc_self：只將訊息傳送給目前玩家；若來源旗標為 bc_pc，也可用來將訊息傳送給指定角色 ID。
+目標旗標一次只能使用一個。
 
-Sinalizadores de origem:
-- bc_pc: A fonte da transmissão é o jogador anexado ou o ID do personagem, se fornecido (padrão).
-- bc_npc: A fonte da transmissão é o NPC, não o jogador anexado ao script
-  (útil quando um jogador não está anexado ou a mensagem deve ser enviada para aqueles
-  perto do NPC).
-Você não pode usar mais de um sinalizador de origem.
+來源旗標：
+- bc_pc：廣播來源為目前附加的玩家，或指定的角色 ID（預設值）。
+- bc_npc：廣播來源為 NPC，而非腳本附加的玩家（適用於沒有附加玩家，或訊息必須傳送給 NPC 附近玩家的情況）。
+來源旗標一次只能使用一個。
 
-Bandeiras especiais:
-- bc_yellow: A transmissão será exibida na cor amarela (padrão).
-- bc_blue: A transmissão será exibida na cor azul.
-- bc_woe: Indica que esta transmissão é 'Informações WoE' que podem ser desabilitadas no lado do cliente.
-Devido à maneira como o cliente manipula as transmissões, é impossível set bc_blue e bc_woe ao mesmo tempo.
+特殊旗標：
+- bc_yellow：廣播訊息以黃色顯示（預設值）。
+- bc_blue：廣播訊息以藍色顯示。
+- bc_woe：表示此廣播屬於「城戰資訊」，可由客戶端停用。
+由於客戶端處理廣播的方式，bc_blue 與 bc_woe 無法同時使用。
 
 Os parâmetros opcionais permitem o uso de transmissões em cores, espessuras de fonte, tamanhos personalizados, etc.
 Se qualquer um dos parâmetros opcionais for usado, o sinalizador especial será ignorado.
@@ -7463,7 +7450,7 @@ Se o valor de recarga for fornecido, o servidor tentará recarregar os dados do 
 para aplicar corretamente as novas taxas. Isso se aplica às configurações do tipo EXP/Drop. O servidor
 tentará apenas recarregar configurações específicas.
 
-Exemplos:
+範例：
 
 // setá a taxa de experiência base para 20x (2000%) - Os dados do monstro continuarão a usar as taxas anteriores no início do servidor
 	setBattleFlag "taxa_de_exp_base",2000;
@@ -7482,7 +7469,7 @@ Cria um portal de dobra idêntico à habilidade "Portal de dobra" do Acólito.
 As coordenadas de origem especificam a localização do portal no mapa do NPC invocador.
 O mapa de destino e as coordenadas determinam o destino do portal.
 
-Exemplos:
+範例：
 
 // Criará um portal de teletransporte no mapa do NPC em 150.150 levando a prontera, coordenadas 150.180.
 	portal de guerra 150.150,"prontera",150.180;
@@ -8159,7 +8146,7 @@ o ID de destino resultará em um erro.
 Um rótulo de evento opcional também pode ser passado, que será executado quando o <GID> for atingido
 as coordenadas fornecidas ou <Target GID>.
 
-Exemplos:
+範例：
 
 // Faz o jogador caminhar até as coordenadas (150,150).
 	unitwalk getcharid(3),150.150;
@@ -8953,7 +8940,7 @@ As funções 'atoi' e 'strtol' estão em conformidade com as funções C com os 
 e 'axtoi' é o mesmo que strtol, com uma base de 16. Os resultados são fixados em assinados
 Intervalo int de 32 bits (INT_MIN ~ INT_MAX).
 
-Exemplos:
+範例：
 
 	.@var = atoi("11"); // Define .@var como 11
 	.@var = axtoi("FF"); // Define .@var como 255
@@ -8972,7 +8959,7 @@ Exemplos:
 Este comando retorna 1 ou 0 quando a substring está na string principal (1) ou não (0).
 Este comando não diferencia maiúsculas de minúsculas.
 
-Exemplos:
+範例：
 	//dothis; será executado ('Bloody Murderer' contém 'Blood').
 	if (compare("Assassino Sangrento","Sangue"))
 		faça isso;
@@ -9313,7 +9300,7 @@ e tem os seguintes valores possíveis:
 - 2 = O alvo deve ser capaz de caminhar até o ladrilho alvo.
 - 4 = Não deve haver nenhum jogador ao redor do ladrilho alvo (use a configuração no_spawn_on_player).
 
-Exemplos:
+範例：
 	getfreecell("prontera",.@x,.@y); // Encontre uma célula vazia aleatória em Prontera e armazene-a dentro de .@x e .@y
 	getfreecell("prontera",.@x,.@y,150,150,5,5); // Encontre uma célula vazia aleatória em 150,150 (com um intervalo de 5x5) em Prontera e armazene-a dentro de .@x e .@y
 
@@ -9446,7 +9433,7 @@ IM_PARTY: Anexado ao grupo do personagem.
 IM_GUILD: Anexado à guilda do personagem.
 IM_CLAN: Anexado ao clã do personagem.
 
-Exemplos:
+範例：
 	// Exemplo com um player anexado:
 	npctalk "O ID da instância atual (modo party) do jogador anexado é: " + instance_id(IM_PARTY);
 
@@ -9588,7 +9575,7 @@ ILI_OWNER - ID do proprietário
 			  IM_GUILD - o ID da guilda
 			  IM_CLAN - o ID do clã
 
-Exemplos:
+範例：
 	// Retorna o nome da instância anexada ao npc.
 	.@instance_name$ = instance_live_info(ILI_NAME);
 
@@ -9605,7 +9592,7 @@ Retorna o tamanho do array '.@instance_list'.
 Opções de modo de instância: IM_NONE, IM_CHAR, IM_PARTY, IM_GUILD ou IM_CLAN
 Se o modo de instância não for fornecido, ele retornará todos os IDs de instância para esse mapa.
 
-Exemplos:
+範例：
 	// Este exemplo pressupõe que há várias instâncias no mapa de Prontera.
 	.@size = instance_list("prontera");
 	para ( .@i = 0; .@i < .@tamanho; ++.@i )
@@ -9619,7 +9606,7 @@ Exemplos:
 Retorna uma referência a uma variável de instância (prefixo ') do ID de instância específico.
 Isso só pode ser usado para obter ' variáveis.
 
-Exemplos:
+範例：
 	// Isso setá a variável .@s para o valor da variável 'var' do ID de instância específico.
 	set .@s, getinstancevar('var, instance_id(IM_PARTY));
 
@@ -9635,7 +9622,7 @@ Veja o comando 'set' para mais informações.
 
 Retorna a referência da variável.
 
-Exemplos:
+範例：
 	// Isso setá a variável 'var' do ID de instância específico como 9.
 	setinstancevar('var, 9, instance_id(IM_GUILD));
 
@@ -10475,7 +10462,7 @@ Exemplo 1: listar nomes dos membros do grupo
 	close;
 
 
-Exemplo 2: verificar a contagem do grupo (com uma pausa 'próximo'), antes de passar para o evento
+範例 2： verificar a contagem do grupo (com uma pausa 'próximo'), antes de passar para o evento
 
 	.register_num = 5; // Quantos membros do grupo são necessários?
 
@@ -10778,7 +10765,7 @@ usado comigo, mas o nome do item não será clicável. Você deve usar o comando
 "mesitemlink" para exibir links de itens em diálogos do mes, se o cliente os suportar.
 
 
-Exemplos:
+範例：
 
 	npctalk "Faca [3] : "+itemlink(1201)+"";
 	npctalk "+16 Faca [3] : "+itemlink(1201,16)+"";
@@ -10803,7 +10790,7 @@ Por padrão, <use_brackets> é true, que envolve o link com colchetes. Envie fal
 Por padrão, o link será criado com o nome do item armazenado no banco de dados de itens,
 mas em alguns casos pode ser necessário substituir o <display_name> por outra coisa.
 
-Exemplos:
+範例：
 
 	mes mesitemlink( 1201 ); // Irá exibir "[Knife]" e será clicável. Se clicado, abre a descrição para Knife [3]
 	mes "Traga-me um " + mesitemlink( 1201 ) + "."; // Exibirá "Traga-me uma [Faca]." e "[Faca]" será clicável.
@@ -10934,10 +10921,10 @@ Retorna 0 em caso de falha e 1 (ou n grupos contam) em caso de sucesso.
 	// Exemplo 1: Remover grupos
 	channel_setgroup("#evento",0);
 
-	// Exemplo 2: Vários valores
+	// 範例 2： Vários valores
 	channel_setgroup("#vip",2,5);
 
-	// Exemplo 3: Usando array
+	// 範例 3： Usando array
 	setarray .@staffs[0],2,3,4,10,99;
 	channel_setgroup("#equipe",.@equipes);
 
