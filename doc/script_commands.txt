@@ -4773,7 +4773,7 @@ Bound_Char：綁定至角色的物品
 - 物品名稱或 ID 無效。
 - 指定的角色 ID／名稱所屬角色目前不在線上。
 
-Exemplo:
+範例：
 
 // 若 Aaron 在線上，這會給予目前連線的玩家一個由 Aaron 簽名的蘋果。
 	obter nome do item "Maçã", "Aaron";
@@ -8532,7 +8532,7 @@ Exemplo:
 
 ---------------------------------------
 
-*geteleminfo <tipo>{,<id_char>};
+*geteleminfo <類型>{,<角色 ID>};
 
 取得目前附加玩家或指定 char_id 玩家的元素精靈資訊。
 其他資訊可透過 'getunitdata' 指令取得。
@@ -8544,29 +8544,28 @@ Exemplo:
 
 ---------------------------------------
 \\
-6,1.- Fim dos comandos relacionados à unidade
+6.1. 單位相關指令結束
 \\
 ---------------------------------------
 
-*npcskill <id da habilidade>,<nível da habilidade>,<ponto de estatística>,<nível do NPC>;
-*npcskill "<nome da habilidade>",<nível da habilidade>,<ponto de atributo>,<nível do NPC>;
+*npcskill <技能 ID>,<技能等級>,<能力值>,<NPC 等級>;
+*npcskill "<技能名稱>",<技能等級>,<能力值>,<NPC 等級>;
 
-Este comando faz com que o objeto NPC anexado lance uma habilidade no objeto anexado
-jogador. A habilidade não terá tempo de conjuração ou tempo de recarga. O jogador deve estar
-dentro do intervalo de habilidade padrão ou o comando falhará silenciosamente.
+此指令會讓目前附加的 NPC 物件對目前附加的玩家施放技能。
+技能不會有詠唱時間或冷卻時間。玩家必須位於技能的預設施放距離內，
+否則指令會直接失敗且不顯示錯誤訊息。
 
-O parâmetro "stat point" define temporariamente todas as estatísticas do NPC para o valor fornecido,
-e "nível do NPC" é o nível temporário do NPC (usado em algumas habilidades).
-Nenhum valor pode ser maior que o nível máximo definido na configuração e irá
-não funciona corretamente se o NPC tiver um sprite de mob.
+「能力值」參數會暫時將 NPC 的所有能力值設定為指定數值；
+「NPC 等級」則是 NPC 的暫時等級（部分技能會使用此數值）。
+這些數值不得超過設定檔中定義的最高等級；若 NPC 使用怪物 sprite，功能也可能無法正常運作。
 
-Antes de usar habilidades, os NPCs devem ter estatísticas básicas aplicadas a eles, dependendo do
-habilidade sendo usada: UNPC_ATKMIN, UNPC_ATKMAX, UNPC_MATKMIN, UNPC_MATKMAX, UNPC_STR,
-UNPC_AGI, UNPC_VIT, UNPC_INT, UNPC_DEX, UNPC_LUK.
-Veja 'setunitdata' para mais informações sobre uso.
+施放技能前，必須依照所使用的技能，先為 NPC 設定基本能力值：
+UNPC_ATKMIN、UNPC_ATKMAX、UNPC_MATKMIN、UNPC_MATKMAX、UNPC_STR、
+UNPC_AGI、UNPC_VIT、UNPC_INT、UNPC_DEX、UNPC_LUK。
+更多使用方式請參閱 'setunitdata'。
 
-    // Lança Cura de Nível 10 no jogador anexado, calculado com
-    // todas as estatísticas são 99 e nível base 60.
+    // 對目前附加的玩家施放 10 級治癒術，
+    // 計算時使用所有能力值 99、Base 等級 60。
     npcskill "AL_HEAL",10,99,60;
 
 ---------------------------------------
@@ -8577,7 +8576,7 @@ Veja 'setunitdata' para mais informações sobre uso.
 這兩個指令分別會將整個伺服器切換為白天或夜晚模式。
 若伺服器已設定自動切換日夜，之後仍會恢復原本的自動循環。
 
-Exemplo:
+範例：
 
 - script DiaNoite -1,{
 OnClock0600:
@@ -8596,10 +8595,10 @@ OnClock1800:
 
 ---------------------------------------
 
-*defpattern <número do conjunto>,"<padrão de expressão regular>","<rótulo do evento>";
-*activatepset <número do conjunto>;
-*deactivatepset <número do conjunto>;
-*deletepset <número do conjunto>;
+*defpattern <模式集合編號>,"<正規表示式模式>","<事件標籤>";
+*activatepset <模式集合編號>;
+*deactivatepset <模式集合編號>;
+*deletepset <模式集合編號>;
 
 只有在伺服器編譯時啟用正規表示式函式庫，才能使用這組指令。
 預設編譯設定及大多數二進位發行版本都未啟用此功能；雖然這些指令使用起來較複雜，
@@ -8633,7 +8632,7 @@ http://www.weitz.de/regex-coach/
 
 ---------------------------------------
 
-*pow(<número>,<potência>)
+*pow(<數值>,<次方>)
 
 回傳計算結果。
 
@@ -8642,7 +8641,7 @@ http://www.weitz.de/regex-coach/
 
 ---------------------------------------
 
-*sqrt(<número>)
+*sqrt(<數值>)
 
 回傳指定數值的平方根。
 
@@ -8660,10 +8659,10 @@ http://www.weitz.de/regex-coach/
 
 ---------------------------------------
 
-*min(<número ou matriz>{,<número ou matriz>,...})
-*minimum(<número ou matriz>{,<número ou matriz>,...})
-*max(<número ou matriz>{,<número ou matriz>,...})
-*maximum(<número ou matriz>{,<número ou matriz>,...})
+*min(<數值或陣列>{,<數值或陣列>,...})
+*minimum(<數值或陣列>{,<數值或陣列>,...})
+*max(<數值或陣列>{,<數值或陣列>,...})
+*maximum(<數值或陣列>{,<數值或陣列>,...})
 
 回傳所提供參數中的最小值或最大值。
 參數必須是數字或數值陣列。
@@ -8683,7 +8682,7 @@ http://www.weitz.de/regex-coach/
 
 ---------------------------------------
 
-*cap_value(<número>, <mín.>, <máx.>)
+*cap_value(<數值>,<最小值>,<最大值>)
 
 回傳指定數值，並將結果限制在 <min> 與 <max> 之間。
 
