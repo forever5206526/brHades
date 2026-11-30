@@ -588,52 +588,51 @@ This user has logged 27 times, the last time were at 2012-11-24 17:29:07
 ---------------------------------------
 
 ======================
-| 4. Action Commands |
+| 4. 動作指令 |
 ======================
 
 @me <message>
 
-Displays the text as a normal message with the format "*name <message>*" instead of "name: <message>".
+以一般聊天訊息格式顯示文字，格式為 "*name <message>*"，而非 "name: <message>"。
 
 ---------------------------------------
 
 @storage
 
-Opens your Kafra storage.
- 
+開啟卡普拉倉庫。
+
 ---------------------------------------
 
 @mail
 
-Opens your mailbox.
+開啟郵件視窗。
 
 ---------------------------------------
 
 @auction
 
-Opens the auction window.
+開啟拍賣視窗。
 
 ---------------------------------------
 
 @identify
 @identifyall
 
-Opens the Identification window if any unappraised items are in your inventory.
-@identifyall will automatically identify all unappraised items in your inventory.
+若物品欄中有尚未鑑定的物品，則開啟鑑定視窗。
+@identifyall 會自動鑑定物品欄中所有尚未鑑定的物品。
 
 ---------------------------------------
 
 @trade <player name>
 
-Opens the trade window with the specified player.
+與指定玩家開啟交易視窗。
 
 ---------------------------------------
 
 @autotrade
 
-Allows you continue vending offline, then logs off.
-The character will continue vending until you log in to that account again,
-all items are sold, or the mapserver closes.
+登出後仍可繼續擺攤。
+角色會持續販售物品，直到再次登入該帳號、所有物品售完，或地圖伺服器關閉為止。
 
 ---------------------------------------
 
@@ -642,16 +641,16 @@ all items are sold, or the mapserver closes.
 @monstersmall <monster name/ID> {<amount>}
 @monsterbig <monster name/ID> {<amount>}
 
-Spawns the specified monster.
-If an amount is given, that number will be spawned.
-Additionally, monster size can be adjusted.
+召喚指定怪物。
+若有指定數量，則會召喚相應數量的怪物。
+此外，也可以調整怪物體型。
 
 ---------------------------------------
 
 @summon <monster name/ID> {<duration>}
 
-Spawns mobs that treat you as their master.
-If a duration is specified, they will stay with you until the duration has ended.
+召喚會將你視為主人的怪物。
+若有指定持續時間，怪物會跟隨你，直到時間結束。
 
 ---------------------------------------
 
@@ -659,215 +658,215 @@ If a duration is specified, they will stay with you until the duration has ended
 @slaveclone <player name/ID>
 @evilclone <player name/ID>
 
-Spawns a clone of the specified player.
-@clone will spawn a supportive clone.
-@slaveclone will spawn a supportive clone that follows the creator around.
-@evilclone will spawn an aggressive clone.
+建立指定玩家的分身。
+@clone：建立支援型分身。
+@slaveclone：建立會跟隨建立者移動的支援型分身。
+@evilclone：建立攻擊型分身。
 
 ---------------------------------------
 
 @item <item name/ID>{:<item name/ID>:...} {<amount>}
 /item <item name>
 
-Creates an item (or multiple items).
+建立一個或多個物品。
 
 ---------------------------------------
 
 @item2 <item name/ID> <quantity> <identify_flag> <refine> <attribute> <card1> <card2> <card3> <card4>
 
-Creates an item with the given parameters (the 'cards' can be any item).
-identify_flag: 0 = unidentified, 1 = identified
-attribute: 0 = not broken, 1 = broken
+依指定參數建立物品（卡片欄位可填入任何物品）。
+identify_flag：0 = 未鑑定，1 = 已鑑定
+attribute：0 = 未損壞，1 = 已損壞
 
 ---------------------------------------
 
 @itembound <item name/ID>{:<item name/ID>:...} <amount> <bound type>
 @itembound2 <item name/ID> <quantity> <identify_flag> <refine> <attribute> <card1> <card2> <card3> <card4> <bound type>
 
-Creates an item bounded to the character.
-The items cannot be dropped, sold, vended, auctioned, or mailed, and in some cases cannot be traded or stored.
+建立綁定至角色的物品。
+此類物品不可丟棄、販售、擺攤、拍賣或郵寄；部分綁定類型也會限制交易或存入倉庫。
 
-Available types:
--- 1: Account
--- 2: Guild
--- 3: Party
--- 4: Character
+可用綁定類型：
+-- 1：帳號
+-- 2：公會
+-- 3：隊伍
+-- 4：角色
 
 ---------------------------------------
 
 @delitem <item name/ID> <amount>
 
-Deletes the specified item from the player's inventory.
+從玩家物品欄刪除指定物品及數量。
 
 ---------------------------------------
 
 @produce <equip name/ID> <element> <# of Very's>
 
-Creates a weapon with the given parameters.
+依指定參數製作武器。
 
-Example:
+範例：
 @produce 1602 1 2
--> crafts an item called "Very Very Strong Char's Ice Rod".
+-> 製作名為 "Very Very Strong Char's Ice Rod" 的物品。
 
 ---------------------------------------
 
 @refine <equip position> <+/- amount>
 
-Refines an equipped item by the specified amount.
-0: All Equipment
-1: Lower Headgear
-2: Right Hand
-4: Garment
-8: Left Accessory
-16: Body Armor
-32: Left Hand
-64: Shoes
-128: Right Accessory
-256: Top Headgear
-512: Mid Headgear
-65536: Shadow Armor
-131072: Shadow Weapon
-262144: Shadow Shield
-524288: Shadow Shoes
-1048576: Shadow Right Accessory
-2097152: Shadow Left Accessory
+依指定數值精煉已裝備的物品。
+0：所有裝備
+1：下方頭飾
+2：右手
+4：披肩
+8：左側飾品
+16：鎧甲
+32：左手
+64：鞋子
+128：右側飾品
+256：上方頭飾
+512：中間頭飾
+65536：影子鎧甲
+131072：影子武器
+262144：影子盾牌
+524288：影子鞋子
+1048576：影子右側飾品
+2097152：影子左側飾品
 
 ---------------------------------------
 
 @grade <equip position> <+/- amount>
 
-Enchantgrade an equipped item by the specified amount.
-0: All Equipment
-1: Lower Headgear
-2: Right Hand
-4: Garment
-8: Left Accessory
-16: Body Armor
-32: Left Hand
-64: Shoes
-128: Right Accessory
-256: Top Headgear
-512: Mid Headgear
+依指定數值對已裝備物品進行附魔等級提升。
+0：所有裝備
+1：下方頭飾
+2：右手
+4：披肩
+8：左側飾品
+16：鎧甲
+32：左手
+64：鞋子
+128：右側飾品
+256：上方頭飾
+512：中間頭飾
 
 ---------------------------------------
 
 @repairall
 
-Repairs all broken items in your inventory.
+修復物品欄中所有已損壞的物品。
 
 ---------------------------------------
 
 @dropall {<item type>}
 
-Drops all items based on the item type.
+依指定物品類型丟棄物品欄中的物品。
 
-Valid item types:
-    -1 = All Items (default)
-     0 = Healing Items
-     2 = Useable Items
-     3 = Etc Items
-     4 = Armors
-     5 = Weapons
-     6 = Cards
-     7 = Pet Eggs
-     8 = Pet Armors
-     10 = Ammunition Items
+有效物品類型：
+    -1 = 所有物品（預設）
+     0 = 恢復用品
+     2 = 可使用物品
+     3 = 其他物品
+     4 = 防具
+     5 = 武器
+     6 = 卡片
+     7 = 寵物蛋
+     8 = 寵物防具
+    10 = 彈藥
 
-Example:
-To drop all weapons in inventory...
+範例：
+丟棄物品欄中的所有武器：
 @dropall 5
 
 ---------------------------------------
 
 @stockall {<item type>}
 
-Transfer all items from cart to inventory based on the item type.
+依指定物品類型，將手推車中的物品全部移至物品欄。
 
-Valid item types:
-    -1 = All (default)
-     0 = Healing
-     2 = Usable
-     3 = Etc
-     4 = Armors
-     5 = Weapons
-     6 = Cards
-     7 = Pet Eggs
-     8 = Pet Armors
-     10 = Ammunition
+有效物品類型：
+    -1 = 全部（預設）
+     0 = 恢復用品
+     2 = 可使用物品
+     3 = 其他物品
+     4 = 防具
+     5 = 武器
+     6 = 卡片
+     7 = 寵物蛋
+     8 = 寵物防具
+    10 = 彈藥
 
-Example:
-To transfer all weapons from cart to inventory...
+範例：
+將手推車中的所有武器移至物品欄：
 @stockall 5
 
 ---------------------------------------
 
 @storeall
 
-Places all inventory and equipped items directly into your Kafra Storage.
+將物品欄及已裝備的所有物品直接存入卡普拉倉庫。
 
 ---------------------------------------
 
 @itemreset
 
-Deletes all inventory items (not equipped items).
+刪除物品欄中的所有物品，但不會刪除已裝備的物品。
 
 ---------------------------------------
 
 @clearstorage
 @cleargstorage
 
-Deletes all items in storage (or guild storage).
+刪除個人倉庫或公會倉庫中的所有物品。
 
 ---------------------------------------
 
 @clearcart
 
-Deletes all items in cart, but does not remove the cart.
+刪除手推車中的所有物品，但不會移除手推車本身。
 
 ---------------------------------------
 
 @cleanarea
 @cleanmap
 
-Deletes floor items in sight range or across the entire map.
+刪除視野範圍內或整張地圖上的地板物品。
 
 ---------------------------------------
 
 @save
 
-Sets your save point as your current map coordinates.
+將目前地圖座標設定為角色的儲存點。
 
 ---------------------------------------
 
 @memo {<position 0-2>}
 
-Saves a warp point for the "Warp Portal" skill.
-If a number is not specified, the command will output all currently saved locations.
-Location "void" indicates an empty warp point.
+為「瞬間移動」技能儲存傳送位置。
+若未指定位置編號，則會列出目前已儲存的所有位置。
+位置顯示為 "void" 代表該記憶欄位尚未設定。
 
 ---------------------------------------
 
 @load
 
-Warps to your save point.
+傳送至角色的儲存點。
 
 ---------------------------------------
 
 @jump {<x> <y>}
 
-Warps to the given coordinates on the current map.
-If no coordinates are entered, a random location will be chosen.
+傳送至目前地圖的指定座標。
+若未指定座標，系統會隨機選擇位置。
 
 ---------------------------------------
 
 @go {<location name/ID>}
 
-Warps to predefined locations in major cities.
-If no ID is given, all available maps will be displayed in the chat window.
-Locations and coordinates are stored in '/src/map/atcommand.cpp'.
+傳送至主要城市中的預設地點。
+若未指定 ID，聊天視窗會列出所有可用地圖。
+地點及座標定義於 '/src/map/atcommand.cpp'。
 
-Restriction:
-	- Used from console
+限制：
+	- 可從主控台執行
 
 ---------------------------------------
 
