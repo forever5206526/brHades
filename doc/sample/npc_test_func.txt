@@ -1,28 +1,28 @@
-//===== rAthena Script =======================================
-//= Sample: Functions
+//===== rAthena 腳本範例 =======================================
+//= 範例：函式
 //===== By: ==================================================
 //= rAthena Dev Team
-//===== Last Updated: ========================================
+//===== 最後更新： ========================================
 //= 20120901
-//===== Description: ========================================= 
-//= Demonstrates use of functions.
+//===== 說明： ========================================= 
+//= 示範函式的使用方式。
 //============================================================
 
-// Define the function func001
+// 定義函式 func001
 function	script	func001	{
-	mes "Hello there!";
+	mes "您好！";
 	next;
 	return;	// Return to script
 }
 
-// Define the function func002
+// 定義函式 func002
 function	script	func002	{
 	return "I'm a function";
 }
 
-// Uses 3 different methods of displaying dialogue from both internal and external sources.
+// 示範使用 3 種不同方式，顯示內部與外部來源的對話。
 prontera,168,189,1	script	Functions	112,{
-	callfunc "func001";		// Calls func001 and displays "Hello there!"
+	callfunc "func001";		// Calls func001 and displays "您好！"
 	mes callfunc("func002");	// Calls func002 and displays "I'm a function"
 	next;
 	callsub L_SUB001;		// Calls the label L_SUB001 and displays "I'm a label"
