@@ -5479,7 +5479,7 @@ IT_WEAPON、IT_ARMOR、IT_PETARMOR 及 IT_SHADOWGEAR 類型的物品預設會以
 
 ---------------------------------------
 
-*openmail({<id_char>});
+*openmail({<char_id>});
 
 此指令會在目前附加角色所連線的客戶端開啟郵件視窗。
 
@@ -5533,7 +5533,7 @@ IT_WEAPON、IT_ARMOR、IT_PETARMOR 及 IT_SHADOWGEAR 類型的物品預設會以
 	setarray .@mailcard0[0], 0, 0, 4198, 4092; // 帽子插入紫色妖道卡、短劍插入骷髏戰士卡
 	setarray .@mailcard1[0], 0, 0, 0, 4092; // 短劍插入骷髏戰士卡
 	setarray .@mailcard2[0], 0, 0, 0, 4092; // 短劍插入骷髏戰士卡
-	e-mail .@charid, .@sender$, .@title$, .@body$, .@zeny, .@mailitem, .@mailamount, .@mailrefine, .@mailbound, .@mailcard0, .@mailcard1, .@mailcard2;
+	mail .@charid, .@sender$, .@title$, .@body$, .@zeny, .@mailitem, .@mailamount, .@mailrefine, .@mailbound, .@mailcard0, .@mailcard1, .@mailcard2;
 	
 附帶物品及隨機選項的郵件範例：
 	.@charid = getcharid(0);
@@ -5550,7 +5550,7 @@ IT_WEAPON、IT_ARMOR、IT_PETARMOR 及 IT_SHADOWGEAR 類型的物品預設會以
 	setarray .@mailcard2[0], 0, 0, 0, 4092; // 短劍插入骷髏戰士卡
 	setarray .@mailcard3[0], 0, 0, 0, 0; // 清空最後一個卡槽
 	setarray .@mailrndopt_id0[0], 0, 0, 0, RDMOPT_VAR_MAXHPAMOUNT; // 為短劍附加 HP 增加隨機選項
-	setarray .@mailrndopt_val0[0], 0, 0, 0, 1000; // 為短劍附加 HP 增加隨機選項 em 1000 pontos
+	setarray .@mailrndopt_val0[0], 0, 0, 0, 1000; // 為短劍附加 HP 增加 1000 點的 HP 隨機選項
 	setarray .@mailrndopt_prm0[0], 0, 0, 0, 0; // 為短劍附加 HP 增加隨機選項；不需要額外參數
 	e-mail .@charid, .@sender$, .@title$, .@body$, .@zeny, .@mailitem, .@mailamount, .@mailrefine, .@mailbound, .@mailcard0, .@mailcard1, .@mailcard2, .@mailcard3, .@mailrndopt_id0, .@mailrndopt_val0, .@mailrndopt_prm0;
 
