@@ -663,60 +663,60 @@ Body:
       Opens guild storage.
   - Command: idsearch
     Help: |
-      參數： <part_of_item_name>
-      Search all items that name have part_of_item_name
+      參數： <道具名稱片段>
+      搜尋名稱中包含指定文字的所有道具。
   - Command: refine
     Help: |
-      參數： <equip position> <+/- amount>
+      參數： <裝備位置> <增加／減少數量>
   - Command: grade
     Help: |
-      參數： <equip position> <+/- amount>
+      參數： <裝備位置> <增加／減少數量>
   - Command: produce
     Help: |
-      參數： <equip name or equip ID> <element> <# of very's>
-      Element: 0=None 1=Ice 2=Earth 3=Fire 4=Wind
-      You can add up to 3 Star Crumbs and 1 element
+      參數： <裝備名稱或裝備 ID> <element> <星星碎片數量>
+      屬性：0=無、1=水、2=地、3=火、4=風。
+      最多可加入 3 個星星碎片及 1 種屬性。
   - Command: repairall
     Help: |
-      Repair all items of your inventory
+      修復背包中的所有道具。
   - Command: item
     Help: |
-      參數： <item name or ID> <quantity>
-      Gives you the desired item.
+      參數： <道具名稱或 ID> <數量>
+      給予你指定的道具。
   - Command: item2
     Help: |
-      參數： <item name or ID> <quantity> <identified_flag> <refine> <broken_flag> <Card1> <Card2> <Card3> <Card4>
-      Gives you the desired item.
+      參數： <道具名稱或 ID> <數量> <鑑定旗標> <精煉值> <損壞旗標> <卡片1> <卡片2> <卡片3> <卡片4>
+      給予你指定的道具。
   - Command: pvpon
     Help: |
-      Enables PvP on the current map
+      在目前地圖啟用 PvP。
   - Command: pvpoff
     Help: |
-      Disables PvP on the current map
+      在目前地圖停用 PvP。
   - Command: gvgon
     Aliases:
       - gpvpon
     Help: |
-      Enables GvG on the current map
+      在目前地圖啟用 GvG。
   - Command: gvgoff
     Aliases:
       - gpvpoff
     Help: |
-      Disables GvG on the current map
+      在目前地圖停用 GvG。
   - Command: agitstart
     Help: |
-      Starts War of Emperium
+      開始攻城戰。
   - Command: agitend
     Help: |
-      End War of Emperium
+      結束攻城戰。
   - Command: party
     Help: |
-      參數： <party_name>
-      Create a party.
+      參數： <隊伍名稱>
+      建立隊伍。
   - Command: guild
     Help: |
-      參數： <guild_name>
-      Create a guild.
+      參數： <公會名稱>
+      建立公會。
   - Command: glvl
     Aliases:
       - glevel
@@ -725,231 +725,231 @@ Body:
       - guildlevel
       - guildlvlup
     Help: |
-      參數： <# of levels>
-      Raise Guild by desired number of levels
+      參數： <等級數量>
+      將公會等級提高指定級數。
   - Command: guildrecall
     Help: |
-      參數： <guild name|ID>
-      Warps all online characters of a guild to you.
+      參數： <公會名稱或 ID>
+      將指定公會所有在線角色傳送至你所在的位置。
   - Command: partyrecall
     Help: |
-      參數： <party name|ID>
-      Warps all online characters of a party to you.
+      參數： <隊伍名稱或 ID>
+      將指定隊伍所有在線角色傳送至你所在的位置。
   - Command: petrename
     Help: |
-      Re-enable pet rename
+      重新啟用寵物更名功能。
   - Command: pettalk
     Help: |
       參數： <訊息>
-      Makes your pet say a message.
+      讓你的寵物說出指定訊息。
   - Command: petfriendly
     Help: |
       參數： <#>
-      Set pet friendly amount (0-1000) 1000 = Max
+      設定寵物親密度（0-1000，1000 為最高）。
   - Command: pethungry
     Help: |
       參數： <#>
-      Set pet hungry amount (0-100) 100 = Max
+      設定寵物飢餓度（0-100，100 為最高）。
   - Command: hatch
     Help: |
-      Create a pet from your inventory eggs list.
+      從背包中的寵物蛋清單孵化寵物。
   - Command: makeegg
     Help: |
-      參數： <pet_id>
-      Gives pet egg for monster number in pet DB
+      參數： <寵物 ID>
+      依照寵物資料庫中的怪物編號，給予對應寵物蛋。
   - Command: kick
     Help: |
       參數： <角色名稱>
-      Kicks specified character off the server
+      將指定角色踢離伺服器。
   - Command: unjail
     Aliases:
       - discharge
     Help: |
       參數： <角色名稱>
-      Discharges specified character/prisoner
+      釋放指定角色／囚犯。
   - Command: kill
     Aliases:
       - die
     Help: |
-      Kills player.
+      擊殺指定玩家。
   - Command: recall
     Help: |
       參數： <角色名稱>
-      Warps target character to you.
+      將目標角色傳送至你所在的位置。
   - Command: raise
     Aliases:
       - revive
     Help: |
       參數： <角色名稱>
-      Revives target character.
+      復活指定角色。
   - Command: block
     Help: |
       參數： <角色名稱>
-      Permanently blocks an account.
+      永久封鎖指定帳號。
   - Command: unblock
     Help: |
       參數： <角色名稱>
-      Unblocks an account.
+      解除帳號封鎖。
   - Command: ban
     Aliases:
       - banish
     Help: |
-      參數： <time> <名稱>\n" "Temporarily ban an account.
+      參數： <時間> <名稱>\n" "暫時封鎖指定帳號。
       time usage: adjustment (+/- value) and element (y/a, m, d/j, h, mn, s)
       Example: @ban +1m-2mn1s-6y testplayer
   - Command: unban
     Aliases:
       - unbanish
     Help: |
-      參數： <名稱> - Unban a account
+      參數： <名稱> - 解除帳號封鎖。
   - Command: jail
     Help: |
-      參數： <角色名稱> - Sends specified character in jails
+      參數： <角色名稱> - 將指定角色關入監獄。
   - Command: trade
     Help: |
-      參數： <角色名稱> - Open a trade window with a another player
+      參數： <角色名稱> - 與另一名玩家開啟交易視窗。
   - Command: recallall
     Help: |
-      Warps every character online to you.
+      將所有在線角色傳送至你所在的位置。
   - Command: doom
     Help: |
-      Kills all NON GM chars on the server.
+      擊殺伺服器上所有非 GM 角色。
   - Command: doommap
     Help: |
-      Kills all non GM characters on the map.
+      擊殺目前地圖上所有非 GM 角色。
   - Command: raisemap
     Help: |
-      Resurrects all characters on the map.
+      復活目前地圖上的所有角色。
   - Command: night
     Help: |
-      Enables night mode on all maps, all characters are affected.
+      在所有地圖啟用夜晚模式，影響所有角色。
   - Command: day
     Help: |
-      Disables night mode and restores regular lighting, all characters are affected.
+      停用夜晚模式並恢復一般光線，影響所有角色。
   - Command: skillon
     Help: |
-      Turn skills on for a map.
+      在指定地圖啟用技能。
   - Command: skilloff
     Help: |
-      Turn skills off for a map.
+      在指定地圖停用技能。
   - Command: snow
     Help: |
-      Makes all maps to have the snow weather effect.
+      讓所有地圖呈現下雪天氣效果。
   - Command: rain
     Help: |
-      Makes all maps to have the rain weather effect.
+      讓所有地圖呈現下雨天氣效果。
   - Command: clouds
     Help: |
-      Makes all maps to have the cloudy weather effect.
+      讓所有地圖呈現多雲天氣效果。
   - Command: clouds2
     Help: |
-      Makes all maps to have another cloudy weather effect.
+      讓所有地圖呈現另一種多雲天氣效果。
   - Command: fog
     Help: |
-      Makes all maps to have the fog weather effect.
+      讓所有地圖呈現起霧天氣效果。
   - Command: fireworks
     Help: |
-      Makes all maps to have the fireworks weather effect.
+      讓所有地圖呈現煙火天氣效果。
   - Command: sakura
     Help: |
-      Makes all maps to have the sakura weather effect.
+      讓所有地圖呈現櫻花天氣效果。
   - Command: leaves
     Help: |
-      Makes all maps to have the leaves weather effect.
+      讓所有地圖呈現落葉天氣效果。
   - Command: shownpc
     Help: |
       參數： <NPC 名稱>
-      Enable a NPC.
+      啟用指定 NPC。
   - Command: hidenpc
     Help: |
       參數： <NPC 名稱>
-      Disable a NPC.
+      停用指定 NPC。
   - Command: npcmove
     Help: |
       參數： <X 座標> <Y 座標> <NPC 名稱>
-      Move a NPC.
+      移動指定 NPC。
   - Command: loadnpc
     Help: |
-      參數： <path to script>
-      Load the specified script file path.
+      參數： <腳本檔案路徑>
+      載入指定路徑的腳本檔案。
   - Command: unloadnpc
     Help: |
       參數： <NPC 名稱>
-      Unload the specified NPC according to name.
+      依照名稱卸載指定 NPC。
   - Command: unloadnpcfile
     Help: |
-      參數： <path>
-      Unload the specified script file path.
+      參數： <路徑>
+      卸載指定路徑的腳本檔案。
   - Command: adjgroup
     Help: |
-      參數： <level> <角色名稱>
-      Do a temporary adjustment of the group level of a player.
+      參數： <等級> <角色名稱>
+      暫時調整玩家的群組等級。
   - Command: addperm
     Help: |
-      參數： <permission_name>
-      Temporarily add a permission to a player.
+      參數： <權限名稱>
+      暫時授予玩家指定權限。
   - Command: rmvperm
     Help: |
-      參數： <permission_name>
-      Temporarily remove a permission from a player.
+      參數： <權限名稱>
+      暫時移除玩家的指定權限。
   - Command: kickall
     Help: |
-      Kick all characters off the server
+      將所有角色踢離伺服器。
   - Command: mapexit
     Help: |
-      Kick all players and shut down map-server.
+      踢除所有玩家並關閉 Map 伺服器。
   - Command: gat
     Help: |
-      For debugging (you inspect around gat)
+      除錯用途（檢查 GAT 周圍資訊）。
   - Command: send
     Help: |
-      參數： <Hex Number> [<數值>]
-      For debugging (packet variety)
+      參數： <十六進位數值> [<數值>]
+      除錯用途（封包資料檢查）。
   - Command: nuke
     Help: |
       參數： <角色名稱>
-      Blow somebody up, including those surrounding them.
+      引爆指定角色及其周圍的單位。
   - Command: reloadachievementdb
     Help: |
-      Reload achievement database.
+      重新載入成就資料庫。
   - Command: reloadatcommand
     Help: |
-      Reload atcommand settings.
+      重新載入管理指令設定。
   - Command: reloadattendancedb
     Help: |
-      Reload attendance database.
+      重新載入簽到資料庫。
   - Command: reloadbattleconf
     Help: |
-      Reload battle settings.
+      重新載入戰鬥設定。
   - Command: reloadcashdb
     Aliases:
       - reloadcashshop
     Help: |
-      Reload cash shop database.
+      重新載入商城資料庫。
   - Command: reloadinstancedb
     Help: |
-      Reload instance database.
+      重新載入副本資料庫。
   - Command: reloaditemdb
     Help: |
-      Reload item database.
+      重新載入道具資料庫。
   - Command: reloadmobdb
     Help: |
-      Reload monster database.
+      重新載入怪物資料庫。
   - Command: reloadmotd
     Help: |
-      Reload Message of the Day.
+      重新載入每日公告。
   - Command: reloadmsgconf
     Help: |
-      Reload message configuration.
+      重新載入訊息設定。
   - Command: reloadpcdb
     Help: |
-      Reload player settings.
+      重新載入玩家設定。
   - Command: reloadquestdb
     Help: |
-      Reload quest database.
+      重新載入任務資料庫。
   - Command: reloadscript
     Help: |
-      Reload all scripts.
+      重新載入所有腳本。
   - Command: reloadskilldb
     Help: |
       Reload skills definition database.
