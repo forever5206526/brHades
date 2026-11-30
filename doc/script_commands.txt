@@ -8686,7 +8686,7 @@ http://www.weitz.de/regex-coach/
 
 回傳指定數值，並將結果限制在 <min> 與 <max> 之間。
 
-Exemplo:
+範例：
 	// 將數值限制在 0～100 之間。
 	 .@value = cap_value(10, 0, 100); // .@value 的結果為 10。
 	 .@value = cap_value(1000, 0, 100); // .@value 的結果為 100。
@@ -8694,9 +8694,9 @@ Exemplo:
 
 ---------------------------------------
 
-*round(<número>,<precisão>);
-*ceil(<número>,<precisão>);
-*floor(<número>,<precisão>);
+*round(<數值>,<精度>);
+*ceil(<數值>,<精度>);
+*floor(<數值>,<精度>);
 
 將 <數值> 四捨五入至 <精度> 的倍數。
 
@@ -8706,7 +8706,7 @@ Exemplo:
 
 ---------------------------------------
 
-*md5("<sequência de caracteres>")
+*md5("<字串>")
 
 回傳數值或字串的 MD5 雜湊值。
 
@@ -8717,8 +8717,8 @@ Exemplo:
 
 ---------------------------------------
 
-*query_sql("sua consulta MySQL"{, <variável de matriz>{, <variável de matriz>{, ...}}});
-*query_logsql("sua consulta MySQL"{, <variável de matriz>{, <variável de matriz>{, ...}}});
+*query_sql("<MySQL 查詢語句>"{,<陣列變數>{,<陣列變數>{,...}}});
+*query_logsql("<MySQL 查詢語句>"{,<陣列變數>{,<陣列變數>{,...}}});
 
 執行 SQL 查詢。'select' 查詢最多可用 20 億筆資料填入陣列變數，並回傳資料列數（也就是陣列大小）；若失敗則回傳 -1。
 
@@ -8735,7 +8735,7 @@ Exemplo:
 
 ---------------------------------------
 
-*escape_sql(<valor>)
+*escape_sql(<數值或字串>)
 
 將指定值轉換為字串，並跳脫特殊字元，使其可安全用於 query_sql()。
 回傳跳脫後的字串。
@@ -8746,8 +8746,8 @@ Exemplo:
 
 ---------------------------------------
 
-*setiteminfo(<id do item>,<tipo>,<valor>)
-*setiteminfo(<nome do item aegis>,<tipo>,<valor>)
+*setiteminfo(<物品 ID>,<類型>,<數值>)
+*setiteminfo(<Aegis 物品名稱>,<類型>,<數值>)
 
 此函式會設定物品的指定數值。
 成功時回傳新數值；若失敗（找不到 item_id 或類型無效），則回傳 -1。
@@ -8779,7 +8779,7 @@ Exemplo:
 
 ---------------------------------------
 
-*setitemscript(<id do item>,<"{ novo script do item }">{,<tipo>});
+*setitemscript(<物品 ID>,<"{ 新物品腳本 }">{,<類型>});
 
 為物品設定新的腳本加成，對遊戲活動非常有用。
 若將 itemscript 參數留空，即可移除物品的 itemscript。
@@ -8795,9 +8795,9 @@ Exemplo:
 
 ---------------------------------------
 
-*atoi("<string>")
-*axtoi("<string>")
-*strtol("<string>", base)
+*atoi("<字串>")
+*axtoi("<字串>")
+*strtol("<字串>",<基底>)
 
 這些函式用來將字串轉換為數字。'atoi' 會將字串解讀為十進位數字（基底 10），
 'axtoi' 會將字串解讀為十六進位數字（基底 16）。'strtol' 允許使用者指定基底
@@ -8820,7 +8820,7 @@ Exemplo:
 
 ---------------------------------------
 
-*compare("<string>","<substring>")
+*compare("<主字串>","<子字串>")
 
 若子字串存在於主字串中，則回傳 1；否則回傳 0。
 此指令不區分大小寫。
@@ -8836,7 +8836,7 @@ Exemplo:
 
 ---------------------------------------
 
-*strcmp("<sequência de caracteres>","<sequência de caracteres>")
+*strcmp("<字串>","<字串>")
 
 此指令會比較兩個字串並回傳以下數值：
    1：字串 1 > 字串 2
