@@ -1977,190 +1977,186 @@ prontera,150,150,0 script TestNPC 123,{
 
 ---------------------------------------
 
-*jump_zero (<condição>),<rótulo>;
+*jump_zero (<條件>),<標籤>;
 
-Este comando funciona como uma combinação de 'if'+'goto' de uma só vez. (Veja 'if').
-Se a condição for falsa (igual a zero), este comando irá imediatamente pular para
-o rótulo especificado como em 'goto'. Enquanto 'if' é mais geralmente útil, para
-em alguns casos isso pode ser uma otimização.
+此指令相當於將 'if' 與 'goto' 合併為單一操作（請參閱 'if'）。
+若條件為假（等於 0），便會立即跳至指定標籤，效果與 'goto' 相同。
+一般情況下 'if' 的用途較廣，但在部分情境中，使用此指令可能更有效率。
 
-O principal motivo desse comando é que outras instruções de controle, como
-'switch', 'for' ou 'while', são desmontados em expressões simples juntos
-com este comando quando um script é analisado.
+此指令主要供腳本解析器使用：
+當解析 'switch'、'for' 或 'while' 等控制流程時，
+部分結構會被拆解為簡單運算式，並搭配此指令處理。
 
 ---------------------------------------
 
-*switch (expressão);
+*switch (<運算式>);
 
-A instrução switch é semelhante a uma série de instruções if na mesma expressão.
-Em muitas ocasiões, você pode querer comparar a mesma variável (ou expressão)
-com muitos valores diferentes e executar um pedaço diferente de código dependendo
-em qual valor ele é igual. É exatamente para isso que serve a instrução switch.
+switch 敘述的功能類似一連串針對同一運算式執行的 if 判斷。
+當需要將同一個變數（或運算式）與多個不同數值比較，
+並依照符合的數值執行不同程式碼時，就適合使用 switch。
 
-É importante entender como a instrução switch é executada para
-para evitar erros. A instrução switch executa linha por linha (na verdade, instrução por instrução).
-No início, nenhum código é executado. Somente quando uma instrução case é encontrada
-com um valor que corresponde ao valor da expressão switch da(s) declaração(ões) case
-vontade de ser executado. O analisador continua a executar as instruções até o final
-do bloco switch, ou a primeira vez que ele vê uma instrução break. Se você não
-escreva uma instrução break no final da lista de instruções de um caso, o analisador irá
-continue executando as instruções do caso seguinte (fall-through).
+為避免錯誤，必須了解 switch 的執行方式。
+switch 會依照程式碼順序逐行（實際上是逐個敘述）執行。
+一開始不會執行任何 case 內容；
+只有找到與 switch 運算式結果相符的 case 時，才會開始執行該 case。
+之後解析器會繼續執行後續敘述，直到 switch 區塊結束或遇到第一個 break。
+若 case 結尾沒有寫 break，解析器就會繼續執行下一個 case 的內容，
+這種情況稱為 fall-through（貫穿執行）。
 
-Exemplo 1:
+範例 1：
 
-	switch(select("Sim:Não")) {
-		caso 1:
-			mes "Você disse sim!";
-			quebrar;
-		caso 2:
-			mes "Aww, por quê?";
-			quebrar;
+	switch(select("是:否")) {
+		case 1:
+			mes "你回答了是！";
+			break;
+		case 2:
+			mes "啊，為什麼？";
+			break;
 	}
 	close;
 
-O exemplo acima funcionaria como um menu e iria para o primeiro caso se
-o usuário seleciona a opção, caso contrário, irá para a segunda.
+上述範例的效果類似選單：
+玩家選擇第一個選項時會執行第一個 case，否則執行第二個 case。
 
-Exemplo 2:
+範例 2：
 
-	alternar(obteridgrupo()) {
-		caso 1:
-			mes "Uau, você é demais!";
-			quebrar;
-		caso 2:
-			mes "Uma mão amiga!";
-			quebrar;
-		caso 3:
+	switch(getgroupid()) {
+		case 1:
+			mes "哇，你真厲害！";
+			break;
+		case 2:
+			mes "有什麼需要幫忙的嗎？";
+			break;
+		case 3:
 			mes "10001010010011";
-			quebrar;
-		caso 4:
-			mes "Sim, milorde?";
-			quebrar;
-		padrão:
-			mes "Olá!";
-			quebrar;
+			break;
+		case 4:
+			mes "是的，大人？";
+			break;
+		default:
+			mes "你好！";
+			break;
 	}
 
-O exemplo acima imprimiria uma mensagem dependendo do groupid do jogador.
-Se não houver nenhuma declaração para o groupid correspondente, o script
-usaria a declaração 'padrão' que se aplica ao restante dos valores possíveis,
-semelhante a 'else' na instrução if-else.
+上述範例會依照玩家的 group ID 顯示不同訊息。
+若沒有任何 case 符合 group ID，腳本便會執行 'default'，
+其作用類似 if-else 敘述中的 'else'，用來處理其餘所有可能值。
 
 ---------------------------------------
 
-*while (<condição>) <declaração>;
+*while (<條件>) <敘述>;
 
-Esta é provavelmente a estrutura de loop mais simples e mais usada. O 'while'
-a declaração pode ser interpretada como "enquanto <condição> for verdadeira, execute <declaração>".
-É um loop de pré-teste, o que significa que a expressão condicional é testada antes de qualquer um dos
-instruções no corpo do loop são executadas. Se a condição for avaliada como
-falso, a(s) declaração(ões) no corpo do loop nunca é/são executada(s). Se o
-condição é avaliada como verdadeira, a(s) declaração(ões) é(são) executada(s) e, em seguida, o controle é transferido
-de volta à expressão condicional, que é reavaliada e o ciclo continua.
+這是最簡單且最常使用的迴圈結構之一。
+'while' 可以理解為：「只要 <條件> 為真，就執行 <敘述>」。
 
-Várias instruções podem ser agrupadas com { }, chaves, assim como na instrução 'if'.
+這是前測式迴圈，代表在執行迴圈主體中的任何敘述之前，
+會先檢查條件運算式。
+若條件結果為假，迴圈主體中的敘述就完全不會執行。
+若條件為真，便會執行主體中的敘述，之後再回到條件運算式重新檢查，
+如此反覆執行。
 
-Exemplo 1:
-	enquanto (switch(selecionar("Sim:Não") == 2 ))
-		mes "Você escolheu não.";
+與 'if' 相同，可以使用大括號 { } 將多個敘述組成區塊。
+
+範例 1：
+	while (switch(select("是:否") == 2 ))
+		mes "你選擇了否。";
 	close;
 
-Exemplo 2: múltiplas declarações
-	enquanto (switch(selecionar("Sim:Não") == 2 )) {
-		mes "Por que você escolheu não?";
-		mes "Você deveria escolher sim!";
+範例 2：多個敘述
+	while (switch(select("是:否") == 2 )) {
+		mes "你為什麼選擇否？";
+		mes "你應該選擇是才對！";
 	}
 	close;
 
-Exemplo 3: loop controlado por contador
+範例 3：計數器控制迴圈
 	.@i = 1;
-	enquanto (.@i <= 5) {
-		mes "Esta linha será impressa 5 vezes.";
+	while (.@i <= 5) {
+		mes "這一行會顯示 5 次。";
 		.@i += 1;
 	}
 	close;
 
-Exemplo 4: loop controlado por sentinela
-	mes "Digite 0 para parar";
-	entrada .@num;
-	enquanto (.@num != 0) {
-		mes "Você entrou " + .@num;
-		entrada .@num;
+範例 4：哨兵值控制迴圈
+	mes "輸入 0 以停止";
+	input .@num;
+	while (.@num != 0) {
+		mes "你輸入了 " + .@num;
+		input .@num;
 	}
 	close;
 
 ---------------------------------------
 
-*for (<inicialização de variável>; <condição>; <atualização de variável>) <instrução>;
+*for (<變數初始化>; <條件>; <變數更新>) <敘述>;
 
-Outra estrutura de loop de pré-teste é a declaração 'for'. É considerada uma
-forma especializada da declaração 'while' e geralmente é associada a counter-
-loops controlados. Aqui estão as etapas da instrução 'for': a inicialização
-a instrução é executada primeiro e somente uma vez. O teste de condição é executado.
-Quando a condição é avaliada como falsa, o restante da instrução for é ignorado.
-Quando a condição é avaliada como verdadeira, o corpo do loop é executado e, em seguida, o
-a instrução update é executada (isso geralmente envolve incrementar uma variável).
-Então a condição é reavaliada e o ciclo continua.
+另一種前測式迴圈是 'for'。
+它可視為 'while' 的專用形式，通常用於由計數器控制的迴圈。
+'for' 的執行步驟如下：
 
-Exemplo 1:
+首先執行初始化敘述，而且只會執行一次。
+接著檢查條件。
+若條件為假，便略過整個迴圈主體。
+若條件為真，則執行迴圈主體，之後執行更新敘述（通常是增加計數器）。
+接著再次檢查條件，並持續重複上述流程。
+
+範例 1：
 	for( .@i = 1; .@i <= 5; .@i++ )
-		mes "Esta linha será impressa 5 vezes.";
+		mes "這一行會顯示 5 次。";
 
-Exemplo 2:
-	mes "Isso imprimirá os números de 1 a 5.";
+範例 2：
+	mes "以下會顯示 1 到 5。";
 	for( .@i = 1; .@i <= 5; .@i++ )
-		mes "Número: " + .@i;
+		mes "數字：" + .@i;
 
 ---------------------------------------
 
-*do { <declaração>; } while (<condição>);
+*do { <敘述>; } while (<條件>);
 
-'do...while' é a única estrutura de loop pós-teste disponível neste script
-idioma. Com um pós-teste, as instruções são executadas uma vez antes da condição
-é testado. Quando a condição é verdadeira, a(s) declaração(ões) é(são) repetida(s). Quando a
-condição for falsa, o controle é transferido para a declaração seguinte à
-Expressão de loop 'do...while'.
+'do...while' 是此腳本語言唯一的後測式迴圈。
+後測式迴圈會先執行一次主體內容，再檢查條件。
+若條件為真，就會再次執行主體；
+若條件為假，便會繼續執行 'do...while' 之後的敘述。
 
-Exemplo 1: loop controlado por sentinela
-	mes "Este menu continuará aparecendo até que você escolha Cancelar";
-	fazer {
-		.@menu = select("Um:Dois:Três:Cancelar");
-	} enquanto (.@menu != 4);
+範例 1：哨兵值控制迴圈
+	mes "選擇取消之前，這個選單會持續顯示。";
+	do {
+		.@menu = select("一:二:三:取消");
+	} while (.@menu != 4);
 
-Exemplo 2: loop controlado por contador
-	mes "Isso fará uma contagem regressiva de 10 a 1.";
+範例 2：計數器控制迴圈
+	mes "以下會從 10 倒數至 1。";
 	.@i = 10;
-	fazer {
-		eu .@i;
+	do {
+		mes .@i;
 		.@i -= 1;
-	} enquanto (.@i > 0);
+	} while (.@i > 0);
 
 ---------------------------------------
 
-*freeloop({<alternar>})
+*freeloop({<切換值>})
 
-Alternar isso para habilitado (1) permite que a instância do script ignore o loop infinito
-proteção, permitindo que seu script faça um loop tanto quanto for necessário. Desabilitar (0) irá
-avisá-lo se um loop infinito for detectado.
+將此功能設為啟用（1），可讓目前腳本執行個體略過無限迴圈保護，
+允許腳本依需求持續執行迴圈。
+停用（0）時，若偵測到無限迴圈，系統便會發出警告。
 
-O comando retornará o estado do freeloop para o script anexado, mesmo que não haja
-argumento é fornecido.
+即使未提供參數，此指令仍會回傳目前附加腳本的 freeloop 狀態。
 
-Exemplo:
-	freeloop(1); // permite que o script faça um loop livremente
+範例：
+	freeloop(1); // 允許腳本自由執行迴圈。
 
-	// tenha cuidado com o que você faz aqui
-	para ( .@i = 0; .@i < .@bigloop; .@i++ ) {
-		faça isso;
-		// colocará o script em espera por 1 ms quando detectar um loop infinito
-		// deixe o brHades fazer o que precisa fazer (socket, timer, processo, etc.)
+	// 使用時請特別小心。
+	for ( .@i = 0; .@i < .@bigloop; .@i++ ) {
+		dothis;
+		// 偵測到無限迴圈時，腳本會暫停 1 毫秒，
+		// 讓 brHades 有時間處理 socket、timer、process 等工作。
 	}
 
-	freeloop(0); // desabilitar freeloop
+	freeloop(0); // 停用 freeloop。
 
-	para ( .@i = 0; .@i < .@bigloop; .@i++ ) {
-		faça isso;
-		// lança um erro de loop infinito
+	for ( .@i = 0; .@i < .@bigloop; .@i++ ) {
+		dothis;
+		// 這裡會觸發無限迴圈錯誤。
 	}
 
 ---------------------------------------
