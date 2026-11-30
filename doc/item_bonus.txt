@@ -178,94 +178,95 @@ bonus bCRateRate,n;    		CRate + n%
 
 HP/SP
 -----
-bonus bHPrecovRate,n;   		Razão de recuperação de HP natural + n%
-bonus bSPrecovRate,n;   		Razão de recuperação de SP natural + n%
-bonus2 bHPRegenRate,n,t;		Ganha n HP a cada t milissegundos
-bonus2 bHPLossRate,n,t; 		Perde n HP a cada t milissegundos
-bonus2 bSPRegenRate,n,t;		Ganha n SP a cada t milissegundos
-bonus2 bSPLossRate,n,t; 		Perde n SP a cada t milissegundos
-bonus2 bRegenPercentHP,n,t;		Ganha n% do HP máximo a cada t milissegundos
-bonus2 bRegenPercentSP,n,t;		Ganha n% do SP máximo a cada t milissegundos
-bonus bNoRegen,x;       		Interrompe a regeneração de HP ou SP (x: 1=HP, 2=SP)
+bonus bHPrecovRate,n;       	自然 HP 回復量 + n%
+bonus bSPrecovRate,n;       	自然 SP 回復量 + n%
+bonus2 bHPRegenRate,n,t;    	每 t 毫秒恢復 n 點 HP
+bonus2 bHPLossRate,n,t;     	每 t 毫秒失去 n 點 HP
+bonus2 bSPRegenRate,n,t;    	每 t 毫秒恢復 n 點 SP
+bonus2 bSPLossRate,n,t;     	每 t 毫秒失去 n 點 SP
+bonus2 bRegenPercentHP,n,t; 	每 t 毫秒恢復最大 HP 的 n%
+bonus2 bRegenPercentSP,n,t; 	每 t 毫秒恢復最大 SP 的 n%
+bonus bNoRegen,x;           	中斷 HP 或 SP 自然回復（x：1=HP，2=SP）
 
-bonus bUseSPrate,n;         		Consumo de SP + n%
-bonus2 bSkillUseSP,sk,n;    		Reduz o consumo de SP da habilidade sk em n
-bonus2 bSkillUseSPrate,sk,n;		Reduz o consumo de SP da habilidade sk em n%
+bonus bUseSPrate,n;             	SP 消耗量 + n%
+bonus2 bSkillUseSP,sk,n;        	技能 sk 的 SP 消耗量減少 n
+bonus2 bSkillUseSPrate,sk,n;    	技能 sk 的 SP 消耗量減少 n%
 
-Atk/Def
+攻擊／防禦
 -------
-bonus2 bSkillAtk,sk,n;    		Aumenta o dano da habilidade sk em n%
-bonus bShortAtkRate,n;			Aumenta o dano dos ataques de curto alcance em n%
-bonus bLongAtkRate,n;     		Aumenta o dano dos ataques de longo alcance em n%
-bonus bCritAtkRate,n;     		Aumenta o dano crítico em +n%
-bonus bCritDefRate,n;			Diminui o dano crítico recebido em n%
-bonus bCriticalDef,n;     		Diminui a chance de receber acertos críticos em n%
-bonus2 bWeaponAtk,w,n;    		Adiciona n ATK quando a arma do tipo w está equipada
-bonus2 bWeaponDamageRate,w,n;	Adiciona n% de dano a ataques normais quando a arma do tipo w está equipada
+bonus2 bSkillAtk,sk,n;          	技能 sk 的傷害 + n%
+bonus bShortAtkRate,n;          	近距離攻擊傷害 + n%
+bonus bLongAtkRate,n;           	遠距離攻擊傷害 + n%
+bonus bCritAtkRate,n;           	暴擊傷害 + n%
+bonus bCritDefRate,n;           	受到的暴擊傷害 - n%
+bonus bCriticalDef,n;           	受到暴擊攻擊的機率降低 n%
+bonus2 bWeaponAtk,w,n;          	裝備 w 類型武器時，ATK 增加 n
+bonus2 bWeaponDamageRate,w,n;   	裝備 w 類型武器時，普通攻擊傷害增加 n%
 
-bonus bNearAtkDef,n; 			Reduz n% o dano recebido de ataques físicos corpo a corpo
-bonus bLongAtkDef,n; 			Reduz n% o dano recebido de ataques físicos à distância
-bonus bMagicAtkDef,n;			Reduz n% o dano recebido de ataques mágicos
-bonus bMiscAtkDef,n; 			Reduz n% o dano recebido de ataques diversos (armadilhas, falcão, ...)
+bonus bNearAtkDef,n;            	受到的近距離物理攻擊傷害降低 n%
+bonus bLongAtkDef,n;             	受到的遠距離物理攻擊傷害降低 n%
+bonus bMagicAtkDef,n;            	受到的魔法攻擊傷害降低 n%
+bonus bMiscAtkDef,n;             	受到的其他類型攻擊傷害降低 n%（陷阱、獵鷹等）
 
-bonus bNoWeaponDamage,n;		Reduz n% o dano físico recebido
-bonus bNoMagicDamage,n; 		Reduz n% o dano mágico recebido (ataques, cura, magias de suporte são bloqueados)
-bonus bNoMiscDamage,n;  		Reduz n% o dano diverso recebido
+bonus bNoWeaponDamage,n;         	受到的物理傷害降低 n%
+bonus bNoMagicDamage,n;          	受到的魔法傷害降低 n%（攻擊、治療及支援魔法都會被阻擋）
+bonus bNoMiscDamage,n;           	受到的其他類型傷害降低 n%
 
-Healing
+治療
 -------
-bonus bHealPower,n;						Aumenta a quantidade de cura de todas as habilidades de cura em n%
-bonus bHealPower2,n;					Aumenta a quantidade de cura se você for curado por qualquer habilidade em n%
-bonus2 bSkillHeal,sk,n;					Aumenta a quantidade de cura da habilidade sk em n%
-bonus2 bSkillHeal2,sk,n;				Aumenta a quantidade de cura se você for curado pela habilidade sk em n%
-bonus bAddItemHealRate,n;				Aumenta a quantidade de HP recuperada em n% para itens de cura
-bonus2 bAddItemHealRate,iid,n;			Aumenta a quantidade de HP recuperada em n% para o item iid
-bonus2 bAddItemGroupHealRate,ig,n;		Aumenta a quantidade de HP recuperada em n% para itens do grupo de itens ig
-bonus bAddItemSPHealRate,n;				Aumenta a quantidade de SP recuperada em n% para itens de cura
-bonus2 bAddItemSPHealRate,iid,n;		Aumenta a quantidade de SP recuperada em n% para o item iid
-bonus2 bAddItemGroupSPHealRate,ig,n;		Aumenta a quantidade de SP recuperada em n% para itens do grupo de itens ig
+bonus bHealPower,n;              	所有治療技能的治療量增加 n%
+bonus bHealPower2,n;             	受到任何治療技能治療時，治療量增加 n%
+bonus2 bSkillHeal,sk,n;          	技能 sk 的治療量增加 n%
+bonus2 bSkillHeal2,sk,n;         	受到技能 sk 治療時，治療量增加 n%
+bonus bAddItemHealRate,n;        	使用治療道具時，HP 恢復量增加 n%
+bonus2 bAddItemHealRate,iid,n;   	使用道具 iid 時，HP 恢復量增加 n%
+bonus2 bAddItemGroupHealRate,ig,n;	使用道具群組 ig 中的道具時，HP 恢復量增加 n%
+bonus bAddItemSPHealRate,n;      	使用治療道具時，SP 恢復量增加 n%
+bonus2 bAddItemSPHealRate,iid,n; 	使用道具 iid 時，SP 恢復量增加 n%
+bonus2 bAddItemGroupSPHealRate,ig,n;	使用道具群組 ig 中的道具時，SP 恢復量增加 n%
 
-Cast time/delay
+詠唱時間／技能延遲
 ---------------
-bonus bCastrate,n;             		Taxa de tempo de conjuração de habilidades + n% (Se RENEWAL_CAST estiver definido, esse bônus é igual a bVariableCastrate)
-bonus2 bCastrate,n,x;          		Taxa de tempo de conjuração de habilidades + n% (Se RENEWAL_CAST estiver definido, esse bônus é igual a bVariableCastrate) (x:1=Cure (bônus multiplicador) | x:2=Skills normais (bônus aditivo))
-bonus bDelayrate,n;            		Taxa de atraso global de habilidades + n% (Se RENEWAL_DELAY estiver definido, esse bônus é igual a bVariableDelayrate)
-bonus bFixedCastrate,n;       		Taxa de tempo de conjuração fixo de habilidades + n (Se RENEWAL_CAST estiver definido, esse bônus é igual a bFixedVariableCastrate)
-bonus bFixedDelayrate,n;      		Taxa de atraso global fixo de habilidades + n (Se RENEWAL_DELAY estiver definido, esse bônus é igual a bFixedVariableDelayrate)
+bonus bCastrate,n;               	技能詠唱時間倍率 + n%（若定義 RENEWAL_CAST，此加成等同於 bVariableCastrate）
+bonus2 bCastrate,n,x;            	技能詠唱時間倍率 + n%（若定義 RENEWAL_CAST，此加成等同於 bVariableCastrate）（x：1=治癒術類技能，乘算加成；2=一般技能，加算加成）
+bonus bDelayrate,n;              	技能共通延遲倍率 + n%（若定義 RENEWAL_DELAY，此加成等同於 bVariableDelayrate）
+bonus bFixedCastrate,n;          	技能固定詠唱時間倍率 + n（若定義 RENEWAL_CAST，此加成等同於 bFixedVariableCastrate）
+bonus bFixedDelayrate,n;         	技能固定共通延遲倍率 + n（若定義 RENEWAL_DELAY，此加成等同於 bFixedVariableDelayrate）
 
-Misc
+其他
 ----
-bonus2 bSkillVariableTime,sk,n,x;   	Modifica a duração da habilidade sk em n milissegundos (x:1=Duração fixa | x:2=Duração variável)
-bonus2 bSkillVariableTimeRate,sk,n;	Modifica a duração da habilidade sk em n% (apenas modo de renovação)
-bonus bUnbreakable,equipid;       	Protege o equipamento equipid da quebra
-bonus bUnstripable,equipid;       	Protege o equipamento equipid de ser desequipado
-bonus2 bAddEffWhenHit,effectid,chance,n;   	Chance de ativar o efeito effectid quando atacado + n%
-bonus2 bAddEffWhenHitRace,effectid,race,n;	Chance de ativar o efeito effectid quando atacado por inimigos da raça race + n%
-bonus2 bMagicAddRace,eff,r,n;     			Aumenta a efetividade do efeito eff lançado em inimigos da raça r em n%
-bonus2 bMagicAddEle,eff,e,n;      			Aumenta a efetividade do efeito eff lançado em inimigos do elemento e em n%
-bonus2 bSkillAddRace,eff,r,n;     			Aumenta a efetividade do efeito eff de habilidades lançadas em inimigos da raça r em n%
-bonus2 bSkillAddRace2,eff,r,n;    			Aumenta a efetividade do efeito eff de habilidades lançadas em inimigos da raça r em n%
-bonus2 bSkillAddEle,eff,e,n;      			Aumenta a efetividade do efeito eff de habilidades lançadas em inimigos do elemento e em n%
-bonus2 bSkillAddRace,sk,r,n;      			Aumenta a efetividade da habilidade sk lançada em inimigos da raça r em n%
-bonus2 bSkillAddRace2,sk,r,n;    			Aumenta a efetividade da habilidade sk lançada em inimigos da raça r em n%
-bonus2 bSkillAddEle,sk,e,n;      			Aumenta a efetividade da habilidade sk lançada em inimigos do elemento e em n%
-bonus2 bAutoSpell,sk,rate,n;     			Tem n% de chance de lançar a habilidade sk ao atacar
-bonus2 bAutoSpellWhenHit,sk,rate,n;    	Tem n% de chance de lançar a habilidade sk quando atacado
-bonus2 bSkillAutoSpell,sk,rate,n;    		Tem n% de chance de lançar a habilidade sk ao usar uma habilidade específica
-bonus2 bSkillAutoSpellWhenHit,sk,rate,n;	Tem n% de chance de lançar a habilidade sk quando atacado por uma habilidade específica
-bonus2 bSkillAtkRate,n;         			Aumenta o dano de habilidades em n%
-bonus2 bIgnoreMagicDefRace,r,n;  			Ignora a defesa mágica dos inimigos da raça r em n%
-bonus2 bIgnoreMagicDefRace2,r,n; 			Ignora a defesa mágica dos inimigos da raça r em n%
-bonus2 bIgnoreDefRace,r,n;      			Ignora a defesa física dos inimigos da raça r em n%
-bonus2 bIgnoreDefRace2,r,n;     			Ignora a defesa física dos inimigos da raça r em n%
-bonus2 bIgnoreDefEle,e,n;        			Ignora a defesa física dos inimigos do elemento e em n%
-bonus2 bIgnoreDefEle2,e,n;      			Ignora a defesa física dos inimigos do elemento e em n%
+bonus2 bSkillVariableTime,sk,n,x;	變更技能 sk 的持續時間 n 毫秒（x：1=固定持續時間；2=變動持續時間）
+bonus2 bSkillVariableTimeRate,sk,n;	變更技能 sk 的持續時間 n%（僅適用於 Renewal 模式）
+bonus bUnbreakable,equipid;      	防止裝備 equipid 損壞
+bonus bUnstripable,equipid;      	防止裝備 equipid 被卸除
+bonus2 bAddEffWhenHit,effectid,chance,n;	受到攻擊時，觸發效果 effectid 的機率增加 n%
+bonus2 bAddEffWhenHitRace,effectid,race,n;	受到種族 race 的敵人攻擊時，觸發效果 effectid 的機率增加 n%
+bonus2 bMagicAddRace,eff,r,n;    	對種族 r 的敵人施放效果 eff 時，效果強度增加 n%
+bonus2 bMagicAddEle,eff,e,n;     	對屬性 e 的敵人施放效果 eff 時，效果強度增加 n%
+bonus2 bSkillAddRace,eff,r,n;   	對種族 r 的敵人施放技能效果 eff 時，效果強度增加 n%
+bonus2 bSkillAddRace2,eff,r,n;  	對種族 r 的敵人施放技能效果 eff 時，效果強度增加 n%
+bonus2 bSkillAddEle,eff,e,n;    	對屬性 e 的敵人施放技能效果 eff 時，效果強度增加 n%
+bonus2 bSkillAddRace,sk,r,n;    	對種族 r 的敵人施放技能 sk 時，技能效果強度增加 n%
+bonus2 bSkillAddRace2,sk,r,n;  	對種族 r 的敵人施放技能 sk 時，技能效果強度增加 n%
+bonus2 bSkillAddEle,sk,e,n;    	對屬性 e 的敵人施放技能 sk 時，技能效果強度增加 n%
+bonus2 bAutoSpell,sk,rate,n;   	攻擊時有 n% 機率自動施放技能 sk
+bonus2 bAutoSpellWhenHit,sk,rate,n;	受到攻擊時有 n% 機率自動施放技能 sk
+bonus2 bSkillAutoSpell,sk,rate,n;	使用特定技能時有 n% 機率自動施放技能 sk
+bonus2 bSkillAutoSpellWhenHit,sk,rate,n;	受到特定技能攻擊時有 n% 機率自動施放技能 sk
+bonus2 bSkillAtkRate,n;        	技能傷害增加 n%
+bonus2 bIgnoreMagicDefRace,r,n;	忽略種族 r 敵人 n% 的魔法防禦
+bonus2 bIgnoreMagicDefRace2,r,n;	忽略種族 r 敵人 n% 的魔法防禦
+bonus2 bIgnoreDefRace,r,n;     	忽略種族 r 敵人 n% 的物理防禦
+bonus2 bIgnoreDefRace2,r,n;    	忽略種族 r 敵人 n% 的物理防禦
+bonus2 bIgnoreDefEle,e,n;      	忽略屬性 e 敵人 n% 的物理防禦
+bonus2 bIgnoreDefEle2,e,n;     	忽略屬性 e 敵人 n% 的物理防禦
 
 =============================
-| 3. Bônus Específicos de Grupo |
+| 3. 特定群組加成 |
 =============================
 
-Modificadores de Dano
+傷害修正
+----------------
 ----------------
 bonus2 bAddEle,e,x;       	+x% de dano físico contra o elemento e
 bonus3 bAddEle,e,x,bf;    	+x% de dano físico contra o elemento e com critérios de ativação bf
