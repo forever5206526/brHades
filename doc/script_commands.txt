@@ -839,11 +839,11 @@ MaxAp：最大活動點數。
 除了自行定義的標籤外，腳本引擎也會在特定事件發生時，
 從下列特殊標籤開始執行：
 
-OnClock<hour><minute>:
-OnMinute<minute>:
-OnHour<hour>:
-On<day of week><hour><minute>:
-OnDay<month><day>:
+OnClock<小時><分鐘>:
+OnMinute<分鐘>:
+OnHour<小時>:
+On<星期><小時><分鐘>:
+OnDay<月份><日期>:
 
 當伺服器時鐘到達指定日期或時間時，便會執行對應標籤。
 小時與分鐘使用 24 小時制（例如 '0105' 代表凌晨 1:05）。
@@ -955,7 +955,7 @@ OnNaviGenerate:
 執行 map-server-generator 程式時會觸發此特殊標籤。
 通常會搭配 'naviregisterwarp'，為 NPC 註冊額外的傳送點。
 
-On<label>:
+On<標籤>:
 
 這類特殊標籤主要用於怪物腳本，以及需要將指令指定或綁定至怪物或其他 NPC 的腳本指令。
 呼叫時會提供標籤名稱作為執行起點。
@@ -1025,7 +1025,7 @@ OnThisMobDeath:
 =====================
 ---------------------------------------
 
-*mes "<string>"{,"<string>"{,...}};
+*mes "<字串>"{,"<字串>"{,...}};
 
 此指令會為觸發腳本的角色顯示訊息視窗。
 若畫面上尚未開啟訊息視窗，便會先建立一個視窗，再將指定字串顯示其中。
@@ -2799,7 +2799,7 @@ SQL 版本則會讀取 'name_english' 欄位。
 
 ---------------------------------------
 
-*getequippercentrefinery(<裝備欄位>{,<enriched>,<char_id>})
+*getequippercentrefinery(<裝備欄位>{,<是否強化>,<char_id>})
 
 此函式會計算並回傳觸發腳本角色指定裝備欄位中的物品，
 再精煉 +1 的成功機率百分比。
@@ -4186,7 +4186,7 @@ SELF：只傳送給目前附加的玩家。
 
 ---------------------------------------
 
-*warpparty "<目的地地圖>",<x>,<y>,<party_id>,{"<來源地圖>",<range x>,<range y>};
+*warpparty "<目的地地圖>",<x>,<y>,<party_id>,{"<來源地圖>",<X 範圍>,<Y 範圍>};
 
 依照指定隊伍 ID，將整個隊伍傳送至指定地圖與座標。
 隊伍 ID 可透過 getcharid(1) 取得；
@@ -4204,7 +4204,7 @@ RandomAll：所有隊員會傳送至目前地圖上的同一個隨機位置。
 
 若有指定 <來源地圖>，則只會傳送位於該地圖的隊員。
 
-選用參數 <range x> 與 <range y> 可讓傳送位置隨機偏移。
+選用參數 <X 範圍> 與 <Y 範圍> 可讓傳送位置隨機偏移。
 系統會在指定的 <x> 與 <y> 座標上，隨機加上或減去這兩個範圍值。
 
 範例：
@@ -4245,8 +4245,8 @@ warpguild "prontera",x,y,Guild_ID;
 
 ---------------------------------------
 
-*savepoint "<地圖名稱>",<x>,<y>{,{<range x>,<range y>,}<char_id>};
-*save "<地圖名稱>",<x>,<y>{,{<range x>,<range y>,}<char_id>};
+*savepoint "<地圖名稱>",<x>,<y>{,{<X 範圍>,<Y 範圍>,}<char_id>};
+*save "<地圖名稱>",<x>,<y>{,{<X 範圍>,<Y 範圍>,}<char_id>};
 
 這兩個指令會設定觸發腳本角色的儲存點。
 角色死亡或在其他情況下點擊「返回儲存點」時，便會返回此處。
@@ -4255,7 +4255,7 @@ warpguild "prontera",x,y,Guild_ID;
 這些指令會忽略所有 mapflag，
 因此可以讓角色在一般情況下無法傳送的位置重生。
 
-選用參數 <range x> 與 <range y> 可讓角色的儲存點座標隨機偏移。
+選用參數 <X 範圍> 與 <Y 範圍> 可讓角色的儲存點座標隨機偏移。
 系統會在指定的 <x> 與 <y> 座標上，隨機加上或減去範圍值。
 
 	savepoint "place",350,75;
@@ -5504,12 +5504,12 @@ IT_WEAPON、IT_ARMOR、IT_PETARMOR 及 IT_SHADOWGEAR 類型的物品預設會以
 
 ---------------------------------------
 
-*openstorage2 <storage_id>{,<mode>{,<account_id>}};
+*openstorage2 <storage_id>{,<模式>{,<account_id>}};
 
 此指令與 'openstorage' 相同，但可透過指定的 <storage_id> 開啟額外倉庫。
 <storage_id> 對應的倉庫群組請參閱 conf/inter_server.yml。
 
-<mode> 可使用以下數值：
+<模式> 可使用以下數值：
 	STOR_MODE_NONE：玩家只能查看倉庫內容。
 	STOR_MODE_GET：玩家可以從倉庫取出物品。
 	STOR_MODE_PUT：玩家可以將物品存入倉庫。
@@ -5544,7 +5544,7 @@ IT_WEAPON、IT_ARMOR、IT_PETARMOR 及 IT_SHADOWGEAR 類型的物品預設會以
 
 ---------------------------------------
 
-*mail <target_id>,"<sender_name>","<title>","<body>"{,<zeny>{,<item_id_array>,<item_amount_array>{,<refine_array>{,<bound_array>{,<item_card0_array>{,<item_card1_array>{,<item_card2_array>{,<item_card3_array>
+*mail <target_id>,"<sender_name>","<標題>","<內文>"{,<zeny>{,<item_id_array>,<item_amount_array>{,<refine_array>{,<bound_array>{,<item_card0_array>{,<item_card1_array>{,<item_card2_array>{,<item_card3_array>
 		{,<random_option_id0_array>,<random_option_value0_array>,<random_option_param0_array>{,<random_option_id1_array>,<random_option_value1_array>,<random_option_param1_array>
 		{,<random_option_id2_array>,<random_option_value2_array>,<random_option_param2_array>{,<random_option_id3_array>,<random_option_value3_array>,<random_option_param3_array>
 		{,<random_option_id4_array>,<random_option_value4_array>,<random_option_param4_array>}}}}}}}}};
@@ -5648,7 +5648,7 @@ GUILDSTORAGE_LOG_FAILED - 資料庫發生錯誤。
 
 ---------------------------------------
 
-*guild_has_permission(<permission>{,<角色 ID>})
+*guild_has_permission(<權限>{,<角色 ID>})
 
 檢查目前附加的玩家，或指定角色 ID 的玩家，是否具有指定權限。
 權限可以使用位元遮罩，因此能同時指定多個權限。
@@ -7200,7 +7200,7 @@ On5secs:
 
 注意：
 - cashshop、pointshop 或 itemshop 不可使用 -1 來指定預設販售價格。
-- 若附加的商店類型為 marketshop，價格後方必須提供額外參數 <stock>。
+- 若附加的商店類型為 marketshop，價格後方必須提供額外參數 <庫存>。
   請勿重複新增物品！若要設定無限庫存，請使用 -1。
 
 ---------------------------------------
@@ -7386,16 +7386,16 @@ $@warpwaitingpcnum 則包含剛才被傳送的角色數量。
 （mf_snow、mf_fog、mf_sakura、mf_leaves、mf_rain、mf_clouds、mf_fireworks），
 以及此地圖是否啟用夜晚效果（mf_nightenabled）。
 
-選用參數 <zone> 用來設定「restricted」mapflag 的區域、'nocommand' 的 GM 等級略過值、
+選用參數 <區域> 用來設定「restricted」mapflag 的區域、'nocommand' 的 GM 等級略過值、
 'bexp'／'jexp' 的 Base／Job 經驗值，以及 'battleground' 的旗標值。
 
 對於 'skill_damage' mapflag：
 	- 在此設定旗標會調整該地圖中所有技能的整體傷害。
-	- <zone> 是技能傷害調整值，範圍為 -100 至 100000。
-	- 不同的 <type> 數值請參閱 'getmapflag'。
+	- <區域> 是技能傷害調整值，範圍為 -100 至 100000。
+	- 不同的 <類型> 數值請參閱 'getmapflag'。
 對於 'skill_duration' mapflag：
-	- <zone> 是要調整的技能 ID。
-	- <type> 是調整百分比，範圍為 0 至 100000。
+	- <區域> 是要調整的技能 ID。
+	- <類型> 是調整百分比，範圍為 0 至 100000。
 
 ---------------------------------------
 
@@ -7510,7 +7510,7 @@ Battle flag 定義於 battle/*.conf 檔案中，也用於 Lupus 的動態倍率�
 主要是觸發全伺服器各處的 'OnAgitStart:'、'OnAgitEnd:'、'OnAgitStart2:'、
 'OnAgitEnd2:'、'OnAgitStart3:' 或 'OnAgitEnd3:' 事件。
 這些事件標籤是啟動大量伺服器腳本的簡單觸發器，而它們本身則會由時鐘透過
-'OnClock<time>:' 時間事件標籤觸發。
+'OnClock<時間>:' 時間事件標籤觸發。
 
 ---------------------------------------
 
@@ -7997,21 +7997,21 @@ BGM 檔名是 /BGM/ 資料夾中的檔案名稱，檔案必須使用 .mp3 格式
 *set_reputation_points(<類型>,<點數>{,<角色 ID>})
 
 將目前附加玩家或指定角色 ID 的 <類型> 聲望群組點數設定為 <點數>。
-<type> 是客戶端使用的索引，儲存於 reputation.yml 資料庫檔案的 Id 欄位。
+<類型> 是客戶端使用的索引，儲存於 reputation.yml 資料庫檔案的 Id 欄位。
 
 ---------------------------------------
 
 *get_reputation_points(<類型>{,<角色 ID>})
 
 取得目前附加玩家或指定角色 ID 的 <類型> 聲望群組點數。
-<type> 是客戶端使用的索引，儲存於 reputation.yml 資料庫檔案的 Id 欄位。
+<類型> 是客戶端使用的索引，儲存於 reputation.yml 資料庫檔案的 Id 欄位。
 
 ---------------------------------------
 
 *add_reputation_points(<類型>,<點數>{,<角色 ID>})
 
 將 <點數> 加入目前附加玩家或指定角色 ID 的 <類型> 聲望群組。
-<type> 是客戶端使用的索引，儲存於 reputation.yml 資料庫檔案的 Id 欄位。
+<類型> 是客戶端使用的索引，儲存於 reputation.yml 資料庫檔案的 Id 欄位。
 
 ---------------------------------------
 
@@ -8163,12 +8163,12 @@ OnTouch:
 若指定 0 或省略此值，則使用技能的預設詠唱時間。
 使用 UnitSkillUsePos 時，需提供位置的 x 與 y 座標。
 
-<cancel> 用來設定技能施放是否可被攻擊中斷（true／false）。
-skill_db.yml 中的 CastCancel 是 <cancel> 的預設值。
+<可否中斷> 用來設定技能施放是否可被攻擊中斷（true／false）。
+skill_db.yml 中的 CastCancel 是 <可否中斷> 的預設值。
 
 若有設定 <Line_ID>（正整數，預設為 0），怪物施放技能時就會顯示 mob_chat_db.yml 中對應 'Line_ID' 的訊息。
 
-若 <ignore_range> 為 true，單位就會忽略資料庫所設定的技能距離限制。預設值為 false。
+若 <忽略距離限制> 為 true，單位就會忽略資料庫所設定的技能距離限制。預設值為 false。
 注意：此設定並非對所有技能都有效。
 
 ---------------------------------------
@@ -8216,7 +8216,7 @@ skill_db.yml 中的 CastCancel 是 <cancel> 的預設值。
 
 *setunittitle <GID>,<標題>;
 
-為指定的 <GID> 設定 <title>。
+為指定的 <GID> 設定 <標題>。
 
 注意：此功能只適用於非玩家類型的單位。若 battle_config.show_mob_info 已啟用，也無法對怪物使用。
 
@@ -9266,7 +9266,7 @@ IM_CLAN：綁定氏族。
 
 *instance_enter("<副本名稱>"{,<x>,<y>,<角色 ID>,<副本 ID>});
 
-將目前附加的玩家傳送至指定的 <instance id>。
+將目前附加的玩家傳送至指定的 <副本 ID>。
 若未指定 ID，則會使用呼叫玩家所附加的 IM_PARTY 副本。
 
 地圖及座標設定位於 'db/(pre-)re/instance_db.yml'。
@@ -9302,7 +9302,7 @@ IE_OTHER：其他錯誤（副本名稱無效，或副本與角色／隊伍／公
 若有提供 <副本模式>，則會回傳目前附加玩家的副本 ID。
 若操作失敗，函式會回傳 0。
 
-請注意：若要取得附加玩家的副本 ID，必須提供 <instance mode> 參數！
+請注意：若要取得附加玩家的副本 ID，必須提供 <副本模式> 參數！
 
 副本模式選項：
 IM_CHAR：綁定角色。
@@ -9321,7 +9321,7 @@ IM_CLAN：綁定角色所屬氏族。
 
 *instance_warpall "<地圖名稱>",<x>,<y>{,<副本 ID>{,<旗標>}};
 
-將 <instance id> 中的所有玩家傳送至 <地圖名稱> 的指定座標。
+將 <副本 ID> 中的所有玩家傳送至 <地圖名稱> 的指定座標。
 若未指定 ID，則會使用呼叫玩家所附加的 IM_PARTY 副本。
 若操作失敗，腳本就會停止執行。
 
@@ -9540,7 +9540,7 @@ QMARK_YELLOW - 黃色標記。
 QMARK_GREEN - 綠色標記。
 QMARK_PURPLE - 紫色標記。
 
-<condition> 可以是任何類似 'if' 指令中 <condition> 的運算式。
+<條件> 可以是任何類似 'if' 指令中 <條件> 的運算式。
 
 可觸發 questinfo 條件檢查的玩家動作：
 - 物品加入或移出玩家道具欄。
@@ -9720,7 +9720,7 @@ QMARK_PURPLE - 紫色標記。
 
 *bg_join(<戰場隊伍 ID>,{"<地圖名稱>",{<x>,<y>{,<角色 ID>}});
 
-將目前附加的玩家（或指定的 <char id>）加入現有戰場隊伍。
+將目前附加的玩家（或指定的 <角色 ID>）加入現有戰場隊伍。
 玩家也會被傳送至該戰場隊伍的預設重生點，或指定 <地圖> 的 <x>、<y> 座標。
 注意：地圖必須設定 MF_BATTLEGROUND mapflag，否則玩家會被移出戰場隊伍。
 
@@ -9845,10 +9845,10 @@ OnTimer1000:
 
 *bg_get_data(<戰場隊伍 ID>,<類型>);
 
-取得指定戰場隊伍的相關資料。<type> 可使用以下數值：
+取得指定戰場隊伍的相關資料。<類型> 可使用以下數值：
 
 	0 - 目前屬於該隊伍的玩家數量。
-	1 - 將 <Battle Group> 中玩家的 GID 儲存至暫存全域陣列 $@arenamembers，
+	1 - 將 <戰場隊伍> 中玩家的 GID 儲存至暫存全域陣列 $@arenamembers，
 		並將目前屬於該隊伍的玩家數量儲存及回傳至 $@arenamemberscount。
 
 ---------------------------------------
@@ -9863,14 +9863,14 @@ OnTimer1000:
 
 此指令會強制更新目前顯示的計分板。
 只有在地圖設定為第 2 類戰場時才能使用：
-mapflag <map name> battleground 2
+mapflag <地圖名稱> battleground 2
 
 ---------------------------------------
 
 *bg_info("<戰場名稱>",<類型>);
 
 從資料庫中取得指定 <戰場名稱> 的相關資料。必須啟用 feature.bgqueue。
-<type> 可使用以下數值：
+<類型> 可使用以下數值：
 
 	BG_INFO_ID：戰場 ID。
 	BG_INFO_REQUIRED_PLAYERS：啟動戰場所需的玩家人數（每一方）。
@@ -9906,7 +9906,7 @@ mapflag <map name> battleground 2
 若有提供物品 ID，也可以在物品腳本以外使用。
 
 <旗標> 參數可使用以下常數：
-	PET_CATCH_NORMAL：嘗試捕捉寵物資料庫中存在的目標怪物，且馴服道具必須與寵物資料庫要求的道具相符。若未指定 <flag>，此項為預設值。
+	PET_CATCH_NORMAL：嘗試捕捉寵物資料庫中存在的目標怪物，且馴服道具必須與寵物資料庫要求的道具相符。若未指定 <旗標>，此項為預設值。
 	PET_CATCH_UNIVERSAL_NO_BOSS：嘗試捕捉寵物資料庫中的目標怪物，且怪物不得具有 MD_STATUS_IMMUNE 模式。
 	PET_CATCH_UNIVERSAL_ALL：嘗試捕捉寵物資料庫中的目標怪物。
 
@@ -10205,7 +10205,7 @@ PET_HUNGRY_STUFFED = 91～100
 *getmercinfo(<類型>{,<角色 ID>});
 
 取得目前附加角色的傭兵資訊。若有提供角色 ID，則會改為取得該角色的資訊。
-<type> 用來指定要取得的資訊，可使用以下數值：
+<類型> 用來指定要取得的資訊，可使用以下數值：
 
 	0 - 傭兵 ID。
 	1 - 傭兵職業。
@@ -10560,7 +10560,7 @@ index 參數的範圍為 0 至 MAX_ITEM_RDM_OPT-1（預設為 0～4）。
 *clan_leave({<角色 ID>});
 
 讓目前附加的玩家離開其氏族。成功時回傳 true，失敗時回傳 false。
-若有指定 <char id>，則會使用該角色，而非目前附加的玩家。
+若有指定 <角色 ID>，則會使用該角色，而非目前附加的玩家。
 
 ---------------------------------------
 
@@ -10779,7 +10779,7 @@ NPC 訊息會顯示可點擊的物品名稱；玩家點擊後，客戶端就會�
 
 *achievementadd(<成就 ID>{,<角色 ID>})
 
-此函式會將成就加入目前附加玩家或指定 <char id> 的成就紀錄。
+此函式會將成就加入目前附加玩家或指定 <角色 ID> 的成就紀錄。
 使用此函式時，不會略過成就目標條件。
 成功時回傳 true；失敗時回傳 false。
 
@@ -10787,14 +10787,14 @@ NPC 訊息會顯示可點擊的物品名稱；玩家點擊後，客戶端就會�
 
 *achievementremove(<成就 ID>{,<角色 ID>})
 
-此函式會從目前附加玩家或指定 <char id> 的成就紀錄中移除成就。
+此函式會從目前附加玩家或指定 <角色 ID> 的成就紀錄中移除成就。
 成功時回傳 true；失敗時回傳 false。
 
 ---------------------------------------
 
 *achievementinfo(<成就 ID>,<類型>{,<角色 ID>})
 
-此函式會回傳目前附加玩家或指定 <char id> 的成就之 <type> 數值。
+此函式會回傳目前附加玩家或指定 <角色 ID> 的成就之 <類型> 數值。
 若玩家尚未啟用該成就（尚未取得任何進度），則回傳 -1。
 若成就資料庫中不存在指定成就，則回傳 0；其他錯誤（例如 <類型> 無效）則回傳 -2。
 
@@ -10812,8 +10812,8 @@ NPC 訊息會顯示可點擊的物品名稱；玩家點擊後，客戶端就會�
 - ACHIEVEINFO_COMPLETE
 - ACHIEVEINFO_COMPLETEDATE
 - ACHIEVEINFO_GOTREWARD
-- ACHIEVEINFO_LEVEL（此類型不需要 <achievement ID>）
-- ACHIEVEINFO_SCORE（此類型不需要 <achievement ID>）
+- ACHIEVEINFO_LEVEL（此類型不需要 <成就 ID>）
+- ACHIEVEINFO_SCORE（此類型不需要 <成就 ID>）
 
 ---------------------------------------
 
