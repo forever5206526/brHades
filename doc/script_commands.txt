@@ -4615,7 +4615,7 @@ LOOK_BODY2 - 身體造型
 
 範例：
 	if (get_revision() >= 15000)
-		mes "Welcome to rAthena!";
+		mes "歡迎使用 rAthena！";
 
 ---------------------------------------
 
@@ -4624,7 +4624,7 @@ LOOK_BODY2 - 身體造型
 回傳目前伺服器所使用的 Git 雜湊值。
 
 範例：
-	mes "Welcome to rAthena! Git Hash: " + get_githash();
+	mes "歡迎使用 rAthena！Git Hash： " + get_githash();
 
 ---------------------------------------
 
@@ -6970,8 +6970,8 @@ On5secs:
 		end;
 	OnTimer10000:
 		stopnpctimer;
-		mes "[Homem]";
-		mes "Ok, podemos conversar agora";
+		mes "[男子]";
+		mes "好了，現在我們可以交談了。";
 		detachnpctimer;
 		// 注意：只有在 NPC 計時器未執行時，才能使用 attachnpctimer 與 detachnpctimer！
 	}
@@ -6995,14 +6995,14 @@ On5secs:
 
 範例 3：
 
-	mes "[Homem]";
+	mes "[男子]";
 	mes "我已經等你 " + (getnpctimer(0)/1000) + " 秒了。";
 	// 將回傳的計時器數值除以 1000，即可將毫秒換算為秒。
 	close;
 
 範例 4：
 
-	mes "[Homem]";
+	mes "[男子]";
 	mes "好，再給你 30 秒……";
 	close2;
 	setnpctimer (getnpctimer(0)-30000);
