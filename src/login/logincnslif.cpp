@@ -47,15 +47,15 @@ int32 cnslif_parse(const char* buf){
 	char command[64];
 	int32 n=0;
 
-	if( ( n = sscanf(buf, "%127[^:]:%255[^\\n\\r]", type, command) ) < 2 ){
-		if((n = sscanf(buf, "%63[^\\n]", type))<1) return -1; //沒有可處理的參數
+	if( ( n = sscanf(buf, "%127[^:]:%255[^\n\r]", type, command) ) < 2 ){
+		if((n = sscanf(buf, "%63[^\n]", type))<1) return -1; //沒有可處理的參數
 	}
 	if( n != 2 ){ //輸入字串結束
-		ShowNotice("類型：'%s'\\n",type);
-		command[0] = '\\0';
+		ShowNotice("類型：'%s'\n",type);
+		command[0] = '\0';
 	}
 	else
-		ShowNotice("指令類型：'%s'；指令：'%s'\\n",type,command);
+		ShowNotice("指令類型：'%s'；指令：'%s'\n",type,command);
 
 	if( n == 2 ){
 		if(strcmpi("server", type) == 0 ){
@@ -63,9 +63,9 @@ int32 cnslif_parse(const char* buf){
 				global_core->signal_shutdown();
 			}
 			else if( strcmpi("alive", command) == 0 || strcmpi("status", command) == 0 )
-				ShowInfo(CL_CYAN "主控台：" CL_BOLD "伺服器運作中。" CL_RESET"\\n");
+				ShowInfo(CL_CYAN "主控台：" CL_BOLD "伺服器運作中。" CL_RESET"\n");
 			else if( strcmpi("reloadconf", command) == 0 ) {
-				ShowInfo("正在重新載入設定檔 \\"%s\\"\\n", LOGIN_CONF_NAME);
+				ShowInfo("正在重新載入設定檔 \"%s\"\n", LOGIN_CONF_NAME);
 				login_config_read(LOGIN_CONF_NAME, false);
 			}
 		}
@@ -74,7 +74,7 @@ int32 cnslif_parse(const char* buf){
 			char username[NAME_LENGTH], password[NAME_LENGTH], md5password[32+1], sex; //23+1 plaintext 32+1 md5
 			bool md5 = 0;
 			if( sscanf(command, "%23s %23s %c", username, password, &sex) < 3 || strnlen(username, sizeof(username)) < 4 || strnlen(password, sizeof(password)) < 1 ){
-				ShowWarning("主控台：'%s' 的參數無效。用法：%s <使用者名稱> <密碼> <性別:F/M>\\n", type, type);
+				ShowWarning("主控台：'%s' 的參數無效。用法：%s <使用者名稱> <密碼> <性別:F/M>\n", type, type);
 				return 0;
 			}
 			if( login_config.use_md5_passwds ){
@@ -82,18 +82,18 @@ int32 cnslif_parse(const char* buf){
 				md5 = 1;
 			}
 			if( login_mmo_auth_new(username,(md5?md5password:password), TOUPPER(sex), "0.0.0.0") != -1 ){
-				ShowError("主控台：建立帳號失敗。\\n");
+				ShowError("主控台：建立帳號失敗。\n");
 				return 0;
 			}
-			ShowStatus("主控台：帳號 '%s' 已成功建立。\\n", username);
+			ShowStatus("主控台：帳號 '%s' 已成功建立。\n", username);
 		}
 	}
 	else if( strcmpi("help", type) == 0 ){
-		ShowInfo("可用指令：\\n");
-		ShowInfo("\\t server:shutdown => 停止伺服器。\\n");
-		ShowInfo("\\t server:alive => 檢查伺服器是否正在運作。\\n");
-		ShowInfo("\\t server:reloadconf => 重新載入設定檔：\\"%s\\"\\n", LOGIN_CONF_NAME);
-		ShowInfo("\\t create:<使用者名稱> <密碼> <性別:M|F> => 建立新帳號。\\n");
+		ShowInfo("可用指令：\n");
+		ShowInfo("\t server:shutdown => 停止伺服器。\n");
+		ShowInfo("\t server:alive => 檢查伺服器是否正在運作。\n");
+		ShowInfo("\t server:reloadconf => 重新載入設定檔：\"%s\"\n", LOGIN_CONF_NAME);
+		ShowInfo("\t create:<使用者名稱> <密碼> <性別:M|F> => 建立新帳號。\n");
 	}
 	return 1;
 }
