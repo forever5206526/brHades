@@ -206,10 +206,10 @@ NPC 名稱具有特殊格式，格式如下：
 
 ** 建立傳送點
 
-<來源地圖>,<來源X>,<來源Y>,<面向>%TAB%warp%TAB%<傳送點名稱>%TAB%<spanX>,<spanY>,<目的地地圖>,<目的地X>,<目的地Y>
-<來源地圖>,<來源X>,<來源Y>,<面向>%TAB%warp2%TAB%<傳送點名稱>%TAB%<spanX>,<spanY>,<目的地地圖>,<目的地X>,<目的地Y>
-<來源地圖>,<來源X>,<來源Y>,<面向>%TAB%warp(<狀態>)%TAB%<傳送點名稱>%TAB%<spanX>,<spanY>,<目的地地圖>,<目的地X>,<目的地Y>
-<來源地圖>,<來源X>,<來源Y>,<面向>%TAB%warp2(<狀態>)%TAB%<傳送點名稱>%TAB%<spanX>,<spanY>,<目的地地圖>,<目的地X>,<目的地Y>
+<來源地圖>,<來源X>,<來源Y>,<面向>%TAB%warp%TAB%<傳送點名稱>%TAB%<範圍 X>,<範圍 Y>,<目的地地圖>,<目的地X>,<目的地Y>
+<來源地圖>,<來源X>,<來源Y>,<面向>%TAB%warp2%TAB%<傳送點名稱>%TAB%<範圍 X>,<範圍 Y>,<目的地地圖>,<目的地X>,<目的地Y>
+<來源地圖>,<來源X>,<來源Y>,<面向>%TAB%warp(<狀態>)%TAB%<傳送點名稱>%TAB%<範圍 X>,<範圍 Y>,<目的地地圖>,<目的地X>,<目的地Y>
+<來源地圖>,<來源X>,<來源Y>,<面向>%TAB%warp2(<狀態>)%TAB%<傳送點名稱>%TAB%<範圍 X>,<範圍 Y>,<目的地地圖>,<目的地X>,<目的地Y>
 
 這會建立一個傳送點 NPC，讓玩家在不同地圖之間傳送。
 大多數參數的用途都很直觀，以下列出需要特別注意的部分。
@@ -235,10 +235,10 @@ DISABLED：停用指定傳送點。
 
 ** 建立 NPC 物件
 
-<地圖名稱>,<x>,<y>,<面向>%TAB%script%TAB%<NPC 名稱>%TAB%<sprite ID>,{<程式碼>}
-<地圖名稱>,<x>,<y>,<面向>%TAB%script%TAB%<NPC 名稱>%TAB%<sprite ID>,<triggerX>,<triggerY>,{<程式碼>}
-<地圖名稱>,<x>,<y>,<面向>%TAB%script(<狀態>)%TAB%<NPC 名稱>%TAB%<sprite ID>,{<程式碼>}
-<地圖名稱>,<x>,<y>,<面向>%TAB%script(<狀態>)%TAB%<NPC 名稱>%TAB%<sprite ID>,<triggerX>,<triggerY>,{<程式碼>}
+<地圖名稱>,<x>,<y>,<面向>%TAB%script%TAB%<NPC 名稱>%TAB%<精靈圖 ID>,{<程式碼>}
+<地圖名稱>,<x>,<y>,<面向>%TAB%script%TAB%<NPC 名稱>%TAB%<精靈圖 ID>,<觸發範圍 X>,<觸發範圍 Y>,{<程式碼>}
+<地圖名稱>,<x>,<y>,<面向>%TAB%script(<狀態>)%TAB%<NPC 名稱>%TAB%<精靈圖 ID>,{<程式碼>}
+<地圖名稱>,<x>,<y>,<面向>%TAB%script(<狀態>)%TAB%<NPC 名稱>%TAB%<精靈圖 ID>,<觸發範圍 X>,<觸發範圍 Y>,{<程式碼>}
 
 這會在指定地圖的指定位置建立 NPC 物件。
 這是自訂腳本中最常使用的頂層指令之一。
@@ -341,11 +341,11 @@ marketshop：可為商品設定有限庫存。
 
 ** 建立 warp／shop／cashshop／itemshop／pointshop／NPC 的複製物件
 
-warp/warp2：<地圖名稱>,<x>,<y>,<面向>%TAB%duplicate(<標籤>)%TAB%<NPC 名稱>%TAB%<spanX>,<spanY>
+warp/warp2：<地圖名稱>,<x>,<y>,<面向>%TAB%duplicate(<標籤>)%TAB%<NPC 名稱>%TAB%<範圍 X>,<範圍 Y>
 shop/cashshop/itemshop/pointshop/npc：-%TAB%duplicate(<標籤>)%TAB%<NPC 名稱>%TAB%<精靈圖 ID>
 shop/cashshop/itemshop/pointshop/npc：<地圖名稱>,<x>,<y>,<面向>%TAB%duplicate(<標籤>)%TAB%<NPC 名稱>%TAB%<精靈圖 ID>
-npc：-%TAB%duplicate(<標籤>)%TAB%<NPC 名稱>%TAB%<精靈圖 ID>,<triggerX>,<triggerY>
-npc：<地圖名稱>,<x>,<y>,<面向>%TAB%duplicate(<標籤>)%TAB%<NPC 名稱>%TAB%<精靈圖 ID>,<triggerX>,<triggerY>
+npc：-%TAB%duplicate(<標籤>)%TAB%<NPC 名稱>%TAB%<精靈圖 ID>,<觸發範圍 X>,<觸發範圍 Y>
+npc：<地圖名稱>,<x>,<y>,<面向>%TAB%duplicate(<標籤>)%TAB%<NPC 名稱>%TAB%<精靈圖 ID>,<觸發範圍 X>,<觸發範圍 Y>
 
 這會複製由 'label' 參照的 warp、shop、cashshop、itemshop、pointshop 或 NPC。
 複製的傳送點會繼承目的地位置。
@@ -1484,7 +1484,7 @@ menu 指令可以處理空白項目，但只有在空白項目位於清單尾端
 
 ---------------------------------------
 
-*input(<變數>{,<min>{,<max>}})
+*input(<變數>{,<最小值>{,<最大值>}})
 
 此指令會在觸發腳本的角色所連線的客戶端顯示輸入視窗，
 讓玩家輸入數字或字串。
@@ -4263,7 +4263,7 @@ warpguild "prontera",x,y,Guild_ID;
 
 ---------------------------------------
 
-*heal <hp>,<sp>{,<角色 ID>};
+*heal <HP 數值>,<SP 數值>{,<角色 ID>};
 
 此指令會為觸發腳本角色恢復指定數量的 HP 及／或 SP。
 
@@ -4275,7 +4275,7 @@ warpguild "prontera",x,y,Guild_ID;
 
 ---------------------------------------
 
-*healap <ap>{,<角色 ID>};
+*healap <AP 數值>{,<角色 ID>};
 
 此指令會為觸發腳本角色恢復指定數量的 AP。
 
@@ -4286,7 +4286,7 @@ warpguild "prontera",x,y,Guild_ID;
 
 ---------------------------------------
 
-*itemheal <hp>,<sp>{,<角色 ID>};
+*itemheal <HP 數值>,<SP 數值>{,<角色 ID>};
 
 此指令會依照指定數量恢復觸發腳本角色的 HP 及／或 SP。
 與 'heal' 不同，此指令主要供物品腳本使用，
@@ -4304,7 +4304,7 @@ warpguild "prontera",x,y,Guild_ID;
 
 ---------------------------------------
 
-*percentheal <hp>,<sp>{,<角色 ID>};
+*percentheal <HP 數值>,<SP 數值>{,<角色 ID>};
 
 此指令會依照最大 HP／SP 的百分比恢復觸發腳本角色，
 而不是恢復固定數值。
@@ -5987,11 +5987,11 @@ bCrt - CRT（創造）
 
 ---------------------------------------
 
-*bonus <bonus 類型>,<數值 1>;
-*bonus2 <bonus 類型>,<數值 1>,<數值 2>;
-*bonus3 <bonus 類型>,<數值 1>,<數值 2>,<數值 3>;
-*bonus4 <bonus 類型>,<數值 1>,<數值 2>,<數值 3>,<數值 4>;
-*bonus5 <bonus 類型>,<數值 1>,<數值 2>,<數值 3>,<數值 4>,<數值 5>;
+*bonus <效果類型>,<數值 1>;
+*bonus2 <效果類型>,<數值 1>,<數值 2>;
+*bonus3 <效果類型>,<數值 1>,<數值 2>,<數值 3>;
+*bonus4 <效果類型>,<數值 1>,<數值 2>,<數值 3>,<數值 4>;
+*bonus5 <效果類型>,<數值 1>,<數值 2>,<數值 3>,<數值 4>,<數值 5>;
 
 這些指令應用於物品腳本。雖然也可能在其他腳本中執行，
 但 bonus 效果不一定能長時間保存；效果只會套用至目前附加的角色。
@@ -6002,10 +6002,10 @@ bCrt - CRT（創造）
 
 ---------------------------------------
 
-*autobonus <bonus 腳本>,<機率>,<持續時間>{,<旗標>{,<其他腳本>}};
-*autobonus2 <bonus 腳本>,<機率>,<持續時間>{,<旗標>{,<其他腳本>}};
-*autobonus3 <bonus 腳本>,<機率>,<持續時間>,<技能 ID>{,<其他腳本>};
-*autobonus3 <bonus 腳本>,<機率>,<持續時間>,"<技能名稱>"{,<其他腳本>};
+*autobonus <效果腳本>,<機率>,<持續時間>{,<旗標>{,<其他腳本>}};
+*autobonus2 <效果腳本>,<機率>,<持續時間>{,<旗標>{,<其他腳本>}};
+*autobonus3 <效果腳本>,<機率>,<持續時間>,<技能 ID>{,<其他腳本>};
+*autobonus3 <效果腳本>,<機率>,<持續時間>,"<技能名稱>"{,<其他腳本>};
 
 這些指令只能用於物品腳本。寵物用途請參閱 'petautobonus'。
 
@@ -8719,7 +8719,7 @@ http://www.weitz.de/regex-coach/
 
 *cap_value(<數值>,<最小值>,<最大值>)
 
-回傳指定數值，並將結果限制在 <min> 與 <max> 之間。
+回傳指定數值，並將結果限制在 <最小值> 與 <最大值> 之間。
 
 範例：
 	// 將數值限制在 0～100 之間。
@@ -10166,7 +10166,7 @@ PET_HUNGRY_STUFFED = 91～100
 
 ---------------------------------------
 
-*mercenary_heal <hp>,<sp>;
+*mercenary_heal <HP 數值>,<SP 數值>;
 
 此指令的功能與 'heal' 相同，但影響的是目前附加角色的傭兵。
 
