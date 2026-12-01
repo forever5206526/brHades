@@ -1015,7 +1015,7 @@ attribute：0 = 未損壞，1 = 已損壞
 
 ---------------------------------------
 
-@mount {<dragon color 1-5>}
+@mount {<龍的顏色 1-5>}
 @mount {<魔導機甲類型 0-2>}
 @mount2
 
@@ -1041,7 +1041,7 @@ attribute：0 = 未損壞，1 = 已損壞
 
 ---------------------------------------
 
-@model <hair style> <hair color> <cloth color>
+@model <髮型> <髮色> <服裝顏色>
 @hairstyle <預設值：0-27>
 @haircolor <預設值：0-8>
 @dye <default: 0-4>
@@ -1106,7 +1106,7 @@ Oktoberfest
 
 ---------------------------------------
 
-@duel {<duel participant count>}
+@duel {<決鬥參與人數>}
 @duel {<玩家名稱>}
 @invite <玩家名稱>
 @accept
