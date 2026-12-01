@@ -1,4 +1,5 @@
-# brHades Tool
+# HadePanda 工具
 
-## Mapcache
-A ferramenta mapcache permitirá que você gere ou atualize o map_cache.dat que está localizado em `db/`. Basta adicionar os diretórios GRF ou Data que contêm os arquivos `.gat` e `.rsw` ao `conf/grf-files.txt` antes de executar.
+## 地圖快取
+
+`mapcache` 工具可用來產生或更新位於 `db/` 目錄中的 `map_cache.dat`。執行前，請先將包含 `.gat` 與 `.rsw` 檔案的 GRF 或 Data 目錄加入 `conf/grf-files.txt`。
