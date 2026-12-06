@@ -869,7 +869,7 @@ OnStop:
 1@advs,108,358,4	script	#b_sw1	4_ENERGY_YELLOW,2,2,{
 	mes "Ddispel the circle ^ff0000requires your health and mana.^000000 During the process, you ^ff0000becomes immobile and defenseless.^000000 Are you sure you want to start dispelling?";
 	next;
-	if (select( "Cancel", "Proceed" ) == 1)
+	if (select( "取消", "Proceed" ) == 1)
 		end;
 	if ('freyja_gid == 0)
 		end;
@@ -931,7 +931,7 @@ OnTouch:	// effect ?
 	if (isbegin_quest(12520) == 1 && !.@is_hard || isbegin_quest(12521) == 1 && .@is_hard) {
 		if (checkweight(1000405,10, 1000471,1) == 0) {
 			mes "- Wait a minute !! -";
-			mes "- Currently you're carrying -";
+			mes "－你目前攜帶的物品－";
 			mes "- too many items with you. -";
 			mes "- Please try again -";
 			mes "- after you loose some weight. -";
@@ -951,7 +951,7 @@ OnTouch:	// effect ?
 	}
 	mes "^0000ffI think you can get out now.^000000";
 	next;
-	if (select( "Cancel", "Exit" ) == 1)
+	if (select( "取消", "Exit" ) == 1)
 		end;
 	warp "wolfvill",77,258;
 	end;

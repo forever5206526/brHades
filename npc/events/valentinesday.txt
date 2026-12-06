@@ -19,43 +19,43 @@
 //============================================================
 alberta,26,243,4	script	Stephen	58,{
 	mes "[Stephen]";
-	mes "Guess what I've got?";
-	mes "A tasty treat not easily found in Midgard....";
+	mes "猜猜我有什麼好東西？";
+	mes "這是在 Midgard 不容易找到的美味點心……";
 	next;
 	mes "[Stephen]";
-	mes "Chocolate!";
-	mes "That's right, don't you love chocolate.... I do.";
-	mes "And you are in luck, because I'm selling them for only 5,000 zeny a piece!";
+	mes "巧克力！";
+	mes "沒錯，你不喜歡巧克力嗎……我可是很喜歡。";
+	mes "而且你很幸運，因為我每個只賣 5,000 Zeny！";
 	next;
-	if(select("I want some chocolate!:No thanks.")==2) {
+	if(select("我想買一些巧克力！:不用了，謝謝。")==2) {
 		mes "[Stephen]";
-		mes "You don't want any chocolate?";
-		mes "I'm telling you! You'll regret it!";
-		mes "You better get some now... you won't come across Chocolate like this ever again!";
-		mes "Think it over and visit me again sometime.";
+		mes "你不想買巧克力嗎？";
+		mes "我跟你說！你一定會後悔的！";
+		mes "你最好現在就買一些……這種巧克力可不是隨時都能遇到的！";
+		mes "再好好考慮一下，有空再來找我。";
 		close; }
 	mes "[Stephen]";
-	mes "Hah!";
-	mes "I knew it!";
-	mes "But I can't sell you more than 5 at once... but, if you really need more....";
-	mes "you can come back again.";
-	mes "So how many do you want?";
+	mes "哈！";
+	mes "我就知道！";
+	mes "不過，我一次最多只能賣給你 5 個……如果你真的還需要更多……";
+	mes "可以再回來找我。";
+	mes "那麼，你想買幾個？";
 	next;
 	input .@i;
 	if (.@i <= 0) close;
 	mes "[Stephen]";
 	if (.@i > 5)  {
-		mes "I'm sorry, but I can't give you that many.";
+		mes "抱歉，我沒辦法給你那麼多。";
 		close; }
 	if (Zeny < .@i*5000) {
-		mes "I'm sorry, but it seems you can't afford to buy these off me.";
+		mes "抱歉，看來你的金錢不足，無法向我購買這些巧克力。";
 		close; }
 	set Zeny, Zeny - .@i*5000;
 	getitem 558,.@i;
-	mes "There you go!";
-	mes "You can give that to someone as a gift, or enjoy it yourself!";
-	mes "Mmm... sweet chocolate...";
-	mes "Visit me anytime...!";
+	mes "給你！";
+	mes "你可以把它送給別人當禮物，也可以自己享用！";
+	mes "嗯……香甜的巧克力……";
+	mes "隨時都歡迎你再來……！";
 	close;
 }
 
@@ -63,23 +63,23 @@ alberta,26,243,4	script	Stephen	58,{
 //============================================================
 alberta,29,243,4	script	Jainie	53,{
 	mes "[Jainie]";
-	mes "You know what? The chocolate that my boyfriend sells are from me!";
-	mes "I made them by myself.";
+	mes "你知道嗎？我男朋友販售的巧克力其實都是我做的！";
+	mes "全都是我親手製作的。";
 	next;
 	mes "[Jainie]";
-	mes "You know ... In cetain countries, there's a tradition of presenting chocolates to a person that you love...";
-	mes "They call it, ^3355FFValentine's Day^000000.";
+	mes "你知道嗎……在某些國家，有個傳統是把巧克力送給自己心愛的人……";
+	mes "這個節日就叫做 ^3355FF情人節^000000。";
 	next;
 	mes "[Jainie]";
-	mes "So I gave him my delicious chocolate...";
-	mes "And then he made me cook a lot more...";
-	mes "And now he is selling them to everyone.";
-	mes "I guess he really enjoyed it.";
-	mes "But, I do feel good when people buy something I have made.";
+	mes "所以我把自己做的美味巧克力送給他……";
+	mes "結果他又叫我做了更多巧克力……";
+	mes "現在他竟然把這些巧克力拿去賣給大家。";
+	mes "看來他真的很喜歡呢。";
+	mes "不過，看到大家購買我親手做的東西，我也覺得很開心。";
 	next;
 	mes "[Jainie]";
-	mes "It would be great if you bought some too...";
-	mes "I will be making chocolates for a while so...";
+	mes "如果你也願意買一些，那就太好了……";
+	mes "接下來我還會繼續製作巧克力，所以……";
 	close;
 }
 
@@ -87,45 +87,45 @@ alberta,29,243,4	script	Jainie	53,{
 //============================================================
 prt_castle,54,34,4	script	Carl Orleans	47,{
 	mes "[Carl Orleans]";
-	mes "Yes?";
+	mes "有什麼事嗎？";
 	next;
-	if(select("I want some hand made chocolate...:I'm lost, sorry to bother you.")==2) {
+	if(select("我想要一些手工巧克力……:我迷路了，抱歉打擾你。")==2) {
 		mes "[Carl Orleans]";
-		mes "Oh... well, if you want me to make some of my special Hand Made Chocolate....";
-		mes "You will need to give me at least ^0000FF 3 Chocolates^000000.";
+		mes "喔……如果你想要我製作特別的手工巧克力……";
+		mes "你至少需要交給我 ^0000FF3 個 Chocolate^000000。";
 		next;
 		mes "[Carl Orleans]";
-		mes "That's right, only ^0000FF 3 Chocolates^000000";
-		mes "Bring them to me and you'll get what you came for.";
+		mes "沒錯，只需要 ^0000FF3 個 Chocolate^000000，";
+		mes "把它們帶來給我，就能拿到你想要的東西。";
 		next;
 		mes "[Carl Orleans]";
-		mes "See You.";
+		mes "再見。";
 		close; }
 	mes "[Carl Orleans]";
-	mes "Well, I just might be able to fulfill your needs...";
+	mes "嗯，我或許能滿足你的需求……";
 	next;
 	mes "[Carl Orleans]";
 	if (countitem(558) < 3) {
-		mes "I'm sorry, you don't have enough Chocolate Bars to do this.";
+		mes "抱歉，你的 Chocolate Bar 數量不足，無法完成這項製作。";
 		close; }
 	delitem 558,3;
-	mes "You got 3 pieces of pure chocolate, I see.";
-	mes "Give them to me...";
+	mes "我看你帶來了 3 塊純巧克力。";
+	mes "把它們交給我吧……";
 	next;
 	mes "[Carl Orleans]";
-	mes "Ok, now I will only create my special hand made chocolates if you promise to use it wisely.";
+	mes "好，接下來我會製作我的特製手工巧克力，但你要答應我會好好使用它。";
 	next;
 	mes "[Carl Orleans]";
-	mes "....Hmmmmmm.....";
-	mes "Well...";
+	mes "……嗯嗯嗯……";
+	mes "嗯……";
 	next;
 	mes "[Carl Orleans]";
 	getitem 559,1;
-	mes "Here.";
-	mes "I hope you give it to someone special, because its a special chocolate.";
-	mes "As you know... only I can create this.";
+	mes "拿去。";
+	mes "希望你能把它送給特別的人，因為這是特別的巧克力。";
+	mes "你也知道……只有我能製作出這種巧克力。";
 	next;
 	mes "[Carl Orleans]";
-	mes "Enjoy.";
+	mes "好好享用吧。";
 	close;
 }

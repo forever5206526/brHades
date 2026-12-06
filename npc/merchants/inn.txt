@@ -115,45 +115,45 @@ ra_in01,376,69,4	script	Inn Keeper#Annie	931,{
 
 //====================== Lighthalzen =================================
 lhz_in02,230,284,4	script	Hotel Employee#01	86,{
-	mes "[Hotel Employee]";
-	mes "Welcome to";
-	mes "the Royal Dragon,";
-	mes "where you can find the";
-	mes "finest accomodations";
-	mes "and the best service.";
+	mes "[旅館職員]";
+	mes "歡迎來到";
+	mes "皇家巨龍旅館，";
+	mes "在這裡你能享受到";
+	mes "最優質的住宿";
+	mes "與最完善的服務。";
 	next;
-	switch(select("Save Point:Rest - 5,000 zeny:Cancel")) {
+	switch(select("儲存重生點:休息－5,000 Zeny:取消")) {
 	case 1:
 		savepoint "lhz_in02",209,275,1,1;
-		mes "[Hotel Employee]";
-		mes "Thank you, your";
-		mes "Respawn Point has";
-		mes "been saved here in";
-		mes "the Royal Dragon.";
+		mes "[旅館職員]";
+		mes "謝謝你，你的";
+		mes "重生地點已經";
+		mes "儲存在";
+		mes "皇家巨龍旅館。";
 		close;
 	case 2:
 		if(Zeny < 5000) {
-			mes "[Hotel Employee]";
-			mes "I'm sorry, but";
-			mes "you need 5,000 zeny";
-			mes "in order to check in.";
+			mes "[旅館職員]";
+			mes "很抱歉，";
+			mes "你需要 5,000 Zeny";
+			mes "才能辦理入住。";
 			close;
 		}
 		set Zeny,Zeny - 5000;
-		mes "[Hotel Employee]";
-		mes "Thank you~";
-		mes "I hope you enjoy";
-		mes "your stay in the";
-		mes "Royal Dragon.";
+		mes "[旅館職員]";
+		mes "謝謝你～";
+		mes "希望你能享受";
+		mes "在";
+		mes "皇家巨龍旅館的住宿。";
 		close2;
 		warp "lhz_in02",219,150;
 		percentheal 100,100;
 		npcskill "AL_BLESSING",10,99,99;
 		end;
 	case 3:
-		mes "[Hotel Employee]";
-		mes "Thank you and";
-		mes "have a nice day.";
+		mes "[旅館職員]";
+		mes "謝謝你，";
+		mes "祝你今天愉快。";
 		close;
 	}
 }
@@ -168,29 +168,29 @@ hu_in01,246,107,3	script	Inn Maid#Receptionist	53,{
 //======================== Veins ====================================
 ve_in,157,219,5	script	Inn Master#Receptionist	709,{
 	mes "[Inn Master]";
-	mes "Good day~";
-	mes "Welcome to the";
-	mes "most comfortable";
-	mes "inn here in Veins~";
+	mes "日安～";
+	mes "歡迎來到";
+	mes "最舒適的";
+	mes "Veins 旅館～";
 	next;
-	switch(select("Save:Take a Rest -> 5000 zeny:Quit")) {
+	switch(select("儲存重生點:休息－5,000 Zeny:離開")) {
 	case 1:
 		mes "[Inn Master]";
-		mes "Your Respawn Point";
-		mes "has been saved in Veins.";
-		mes "Enjoy your stay in town~";
+		mes "你的重生地點";
+		mes "已儲存在 Veins。";
+		mes "希望你在城鎮裡住得愉快～";
 		savepoint "ve_in",157,209,1,1;
 		close;
 	case 2:
 		mes "[Inn Master]";
 		if(Zeny < 5000){
-			mes "I'm sorry, but I don't";
-			mes "think you have enough";
-			mes "money to check in. The";
-			mes "service charge is 5,000 zeny.";
+			mes "很抱歉，我想你";
+			mes "的錢不夠";
+			mes "辦理入住。這裡的";
+			mes "服務費是 5,000 Zeny。";
 			close;
 		}
-		mes "Enjoy your stay~";
+		mes "祝你住得愉快～";
 		close2;
 		set Zeny,Zeny - 5000;
 		percentheal 100,100;
@@ -198,7 +198,7 @@ ve_in,157,219,5	script	Inn Master#Receptionist	709,{
 		end;
 	case 3:
 		mes "[Inn Master]";
-		mes "Please come again.";
+		mes "歡迎再次光臨。";
 		close;
 	}
 }
@@ -206,21 +206,21 @@ ve_in,157,219,5	script	Inn Master#Receptionist	709,{
 //======================== Brasilis =================================
 bra_in01,27,24,3	script	Hotel Keeper#bra1	478,{
 	mes "[Hotel Keeper]";
-	mes "Welcome to the beautiful Brasilis Hotel.";
+	mes "歡迎來到美麗的巴西里斯旅館。";
 	next;
-	switch(select("Save:Rest -5000 zeny:Cancel")) {
+	switch(select("儲存重生點:休息－5,000 Zeny:取消")) {
 	case 1:
 		mes "[Hotel Keeper]";
-		mes "Do you want to save here at the Brasilis Hotel?";
+		mes "你要將重生地點儲存在巴西里斯旅館嗎？";
 		next;
-		switch(select("No thank you.:Absolutely.")) {
+		switch(select("不用了，謝謝。:當然。")) {
 		case 1:
 			mes "[Hotel Keeper]";
-			mes "Ok then, enjoy your stay.";
+			mes "好的，祝你住宿愉快。";
 			close;
 		case 2:
 			mes "[Hotel Keeper]";
-			mes "Your respawn has been saved here at the hotel. I hope that you enjoy your stay here in Brasilis.";
+			mes "你的重生地點已儲存在這間旅館。希望你在巴西里斯住得愉快。";
 			savepoint "bra_in01",144,69,1,1;
 			close;
 		}
@@ -228,7 +228,7 @@ bra_in01,27,24,3	script	Hotel Keeper#bra1	478,{
 	case 2:
 		if (Zeny > 4999) {
 			mes "[Hotel Keeper]";
-			mes "I will show you a great room.";
+			mes "我帶你去一間很棒的客房。";
 			close2;
 			if (Zeny < 5000)
 				end;
@@ -238,7 +238,7 @@ bra_in01,27,24,3	script	Hotel Keeper#bra1	478,{
 			end;
 		}
 		mes "[Hotel Keeper]";
-		mes "I'm sorry, but the service charge is 5,000 zeny per night.";
+		mes "很抱歉，每晚的服務費是 5,000 Zeny。";
 	case 3:
 		close;
 	}
@@ -246,47 +246,47 @@ bra_in01,27,24,3	script	Hotel Keeper#bra1	478,{
 
 //======================== Einbroch =================================
 ein_in01,206,224,3	script	Hotel Employee#ein	855,{
-	mes "[Hotel Employee]";
-	mes "Good day, welcome to the";
-	mes "Einbroch Hotel. The staff is";
-	mes "always striving to accommodate";
-	mes "our guests with the highest";
-	mes "standards in cleanliness,";
-	mes "service and convenience~";
+	mes "[旅館職員]";
+	mes "日安，歡迎來到";
+	mes "艾音布羅克旅館。我們的員工";
+	mes "一直努力提供";
+	mes "最高品質的";
+	mes "清潔標準、";
+	mes "服務與便利性～";
 	next;
 	if (kain_ticket == 5) {
-		mes "[Hotel Employee]";
-		mes "Are you looking";
-		mes "for Mr. Defru Ark?";
-		mes "Oh right, he did mention";
-		mes "waiting for some package";
-		mes "from the Airport. Now let";
-		mes "me pull up that information...";
+		mes "[旅館職員]";
+		mes "請問你是在找";
+		mes "Defru Ark 先生嗎？";
+		mes "哦，對了，他確實提過";
+		mes "正在等候一件";
+		mes "從機場送來的包裹。現在讓我";
+		mes "查一下相關資料……";
 		next;
-		mes "[Hotel Employee]";
-		mes "Ah, here we are.";
-		mes "Mr. Defru Ark is";
-		mes "staying in Room 201.";
+		mes "[旅館職員]";
+		mes "啊，找到了。";
+		mes "Defru Ark 先生住在";
+		mes "201 號房。";
 		next;
 	}
 	else {
-		switch(select("Save:Take Rest - 5,000 zeny:Cancel")) {
+		switch(select("儲存重生點:休息－5,000 Zeny:取消")) {
 		case 1:
-			mes "[Hotel Employee]";
-			mes "Your Respawn Point";
-			mes "has been saved here";
-			mes "in the Einbroch Hotel.";
-			mes "Thank you, and please";
-			mes "come again.";
+			mes "[旅館職員]";
+			mes "你的重生地點";
+			mes "已經儲存在";
+			mes "艾音布羅克旅館。";
+			mes "謝謝你，請";
+			mes "再次光臨。";
 			close2;
 			savepoint "ein_in01",200,224,1,1;
 			end;
 		case 2:
 			if (Zeny > 4999) {
-				mes "[Hotel Employee]";
-				mes "Thank you.";
-				mes "Please enjoy";
-				mes "your rest~";
+				mes "[旅館職員]";
+				mes "謝謝你。";
+				mes "請好好享受";
+				mes "你的休息時光～";
 				close2;
 				set Zeny, Zeny-5000;
 				percentheal 100,100;
@@ -294,23 +294,23 @@ ein_in01,206,224,3	script	Hotel Employee#ein	855,{
 				end;
 			}
 			else {
-				mes "[Hotel Employee]";
-				mes "I'm sorry, but the";
-				mes "accommodation fee is";
-				mes "5,000 zeny. Next time,";
-				mes "please make sure that you";
-				mes "bring enough zeny, okay?";
+				mes "[旅館職員]";
+				mes "很抱歉，";
+				mes "住宿費是";
+				mes "5,000 Zeny。下次";
+				mes "請記得";
+				mes "帶足夠的 Zeny，好嗎？";
 				close;
 			}
 		case 3:
-			mes "[Hotel Employee]";
-			mes "Thank you and";
-			mes "please come again~";
+			mes "[旅館職員]";
+			mes "謝謝你，";
+			mes "歡迎再次光臨～";
 			close;
 		}
 	}
-	mes "[Hotel Employee]";
-	mes "Have a good day.";
+	mes "[旅館職員]";
+	mes "祝你今天愉快。";
 	close;
 }
 
@@ -319,28 +319,28 @@ function	script	F_InnMaid	{
 	.@npc_name$ = getarg(0);
 
 	mes .@npc_name$;
-	mes "Welcome to";
+	mes "歡迎來到";
 	mes getarg(1) + ".";
-	mes "How may I help you?";
+	mes "有什麼可以為你效勞的嗎？";
 	next;
-	switch(select("Save:Take a Rest -> 5000 zeny:Cancel")) {
+	switch(select("儲存重生點:休息－5,000 Zeny:取消")) {
 	case 1:
 		mes .@npc_name$;
-		mes "Your respawn point";
-		mes "has been saved.";
-		mes "Thank you,";
-		mes "please come again.";
+		mes "你的重生地點";
+		mes "已經儲存。";
+		mes "謝謝你，";
+		mes "歡迎再次光臨。";
 		savepoint getarg(2),getarg(3),getarg(4),1,1;
 		close;
 	case 2:
 		mes .@npc_name$;
 		if(Zeny < 5000){
-			mes "I'm sorry, but the service charge is 5,000 zeny. Please make sure that you have enough money to check in next time, okay?";
+			mes "很抱歉，服務費是 5,000 Zeny。下次請確認帶足夠的錢來辦理入住，好嗎？";
 			close;
 		}
-		mes "Thank you.";
-		mes "I hope you";
-		mes "enjoy your rest~";
+		mes "謝謝你。";
+		mes "希望你";
+		mes "祝你休息愉快～";
 		close2;
 		set Zeny,Zeny - 5000;
 		percentheal 100,100;

@@ -20,64 +20,64 @@ valkyrie,44,55,5	script	Sniper#Valkyrie	727,{
 		set .@karma_d,rand(1,10);
 		if (.@karma_d > 4) {
 			mes "[Sniper]";
-			mes "Congratulations.";
-			mes "Honor to the warriors!";
+			mes "恭喜你。";
+			mes "向勇士致敬！";
 			close;
 		}
 		mes "[Sniper]";
 		mes "One shot.";
 		mes "One kill.";
-		mes "It's not so hard";
-		mes "once you develop the";
-		mes "vision for that style";
+		mes "其實並不困難，";
+		mes "只要你培養出";
+		mes "那種風格所需的眼光。";
 		mes "of battling.";
 		close;
 	}
 	else if (ADVJOB == Job_Sniper && Class == Job_Archer_High && JobLevel > 39) {
 		mes "[Sniper]";
-		mes "The world is in";
-		mes "need of mighty Bowmen";
-		mes "like you. Are you ready for";
-		mes "the awesome responsibility?";
+		mes "這個世界正需要";
+		mes "需要強大的弓箭手";
+		mes "像你這樣的人。你準備好承擔";
+		mes "這項艱鉅的責任了嗎？";
 		next;
 		mes "[Sniper]";
-		mes "Are you willing to";
-		mes "take the next step and";
+		mes "你願意";
+		mes "踏出下一步，";
 		mes "become a Sniper?";
 		next;
-		if (select("No.:Yes.") == 1) {
+		if (select("否。:是。") == 1) {
 			mes "[Sniper]";
-			mes "When you're ready,";
-			mes "feel free to come back.";
-			mes "Honor to the warriors!";
+			mes "等你準備好了，";
+			mes "隨時歡迎再回來。";
+			mes "向勇士致敬！";
 			close;
 		}
 		if (SkillPoint) {
 			mes "[Sniper]";
-			mes "It is still possible for you to learn more skills. Please use";
-			mes "all of your remaining Skill Points before returning to me.";
+			mes "你仍然可以學習更多技能。請先用完";
+			mes "所有剩餘技能點，再回來找我。";
 			close;
 		}
 		jobchange Job_Sniper;
 		set ADVJOB,0;
 		mes "[Sniper]";
-		mes "Congratulations!";
-		mes "As a Sniper, I hope";
-		mes "that the minions of evil";
-		mes "will never be safe so";
-		mes "long as they are in";
+		mes "恭喜你！";
+		mes "身為神射手，我希望";
+		mes "讓邪惡的爪牙";
+		mes "永遠無法安寧，";
+		mes "只要他們仍身處";
 		mes "your sight!";
 		close;
 	}
 	mes "[Sniper]";
-	mes "Welcome";
-	mes "to Valhalla,";
-	mes "the Hall of Honor.";
+	mes "歡迎";
+	mes "前往瓦爾哈拉，";
+	mes "榮耀殿堂。";
 	next;
 	mes "[Sniper]";
-	mes "Please make";
-	mes "yourself comfortable";
-	mes "while you are here.";
-	mes "Honor to the warriors!";
+	mes "請讓自己";
+	mes "放鬆自在";
+	mes "趁你還在這裡。";
+	mes "向勇士致敬！";
 	close;
 }

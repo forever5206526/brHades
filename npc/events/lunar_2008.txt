@@ -27,108 +27,108 @@
 payon_in01,193,30,4	script	Rice Mill Grandma#rat	78,{
 	mes "[Rice Mill Grandma]";
 	if (!lunar_rat) {
-		mes "Those filthy little";
-		mes "creatures! Scurrying";
-		mes "around, snatching things";
-		mes "from me! If only they";
-		mes "weren't so blamed quick...";
+		mes "那些可惡的小傢伙";
+		mes "！四處亂竄的生物";
+		mes "到處跑來跑去，還偷走東西";
+		mes "！要是牠們";
+		mes "不要那麼狡猾、動作那麼快就好了……";
 		next;
-		select("What's wrong?");
+		select("怎麼了？");
 		mes "[Rice Mill Grandma]";
-		mes "Oh, I was just making";
-		mes "some rice cakes and";
-		mes "pastries to celebrate";
-		mes "the new year, but these";
-		mes "animals have been stealing";
-		mes "the Rice Pouches I've prepared.";
+		mes "喔，我原本正在製作";
+		mes "一些年糕和";
+		mes "糕點，準備慶祝";
+		mes "新年，沒想到這些";
+		mes "動物一直偷走我準備的";
+		mes "Rice Pouch。";
 		next;
-		select("Rice Pouches?");
+		select("Rice Pouch？");
 		mes "[Rice Mill Grandma]";
-		mes "Yes, my son needs those";
-		mes "Rice Pouches to pound the";
-		mes "rice in a mortar, but I can't";
-		mes "make any pastries if I don't";
-		mes "even have the rice. Do you";
-		mes "think you can help me?";
+		mes "是啊，我兒子需要那些";
+		mes "Rice Pouch 來搗製";
+		mes "他要用研缽搗米，但如果我連";
+		mes "米都沒有，就沒辦法製作任何糕點。你";
+		mes "覺得你能";
+		mes "幫幫我嗎？";
 		next;
-		if (select("Of course.:I don't even know you.") == 1) {
+		if (select("當然可以。:我根本不認識你。") == 1) {
 			set lunar_rat,1;
 			mes "[" + strcharinfo(0)+"]";
-			mes "Of course.";
-			mes "What can I do?";
+			mes "當然。";
+			mes "我能做些什麼？";
 			next;
 			mes "[Rice Mill Grandma]";
-			mes "Well, do you think you";
-			mes "can catch the animals that";
-			mes "stole my Rice Pouches?";
-			mes "They're these blue and";
-			mes "white rats and these";
-			mes "nasty little moles.";
+			mes "那麼，你覺得自己能不能";
+			mes "抓住那些偷走我";
+			mes "Rice Pouch 的動物？";
+			mes "就是那些藍白色的";
+			mes "老鼠，還有這些";
+			mes "討厭的小鼴鼠。";
 			next;
-			select("Not a problem.");
+			select("沒問題。");
 			mes "[" + strcharinfo(0)+"]";
-			mes "Not a problem.";
-			mes "I'll catch those animals,";
-			mes "and bring back any Rice";
-			mes "Pouches that I can find.";
+			mes "沒問題。";
+			mes "我會抓住那些動物，";
+			mes "並把找到的 Rice";
+			mes "Pouch 帶回來。";
 			next;
 			mes "[Rice Mill Grandma]";
-			mes "Oh, thank you!";
-			mes "Good luck catching";
-			mes "those pests for me~";
+			mes "喔，謝謝你！";
+			mes "祝你順利抓到";
+			mes "那些討厭的傢伙～";
 			close;
 		}
 		mes "[Rice Mill Grandma]";
-		mes "I... Well...";
-		mes "That's true, but I was";
-		mes "planning on giving you";
-		mes "something nice in return";
-		mes "for your help. I know you're";
-		mes "not a bad person, so...";
+		mes "我……這個嘛……";
+		mes "你說得沒錯，不過我原本打算";
+		mes "給你一些東西，作為";
+		mes "你幫忙的回報。畢竟我知道你";
+		mes "不是壞人，所以……";
+		mes "不是壞人，所以……";
 		close;
 	}
 	else if ((lunar_rat >= 1 && lunar_rat <= 2) || lunar_rat == 4) {
 		if (countitem(7770) >= 1 && lunar_rat == 2) {
-			mes "Oh, is that the";
-			mes "Sweet Rice my son made?";
-			mes "Would you let me have it?";
-			mes "Please wait here a moment,";
-			mes "and I'll make you some pastry~";
+			mes "喔，那是我兒子做的";
+			mes "Sweet Rice 嗎？";
+			mes "可以把它交給我嗎？";
+			mes "請在這裡稍等一下，";
+			mes "我馬上替你做些糕點～";
 			delitem 7770,1; //Sweet_rice
 			set lunar_rat,3;
 			close;
 		}
 		else if (lunar_rat == 4) {
 			if (countitem(7770) >= 1) {
-				mes "Oh, is that the";
-				mes "Sweet Rice my son made?";
-				mes "Would you let me have it?";
-				mes "Please wait here a moment,";
-				mes "and I'll make you some pastry~";
+				mes "喔，那是我兒子做的";
+				mes "Sweet Rice 嗎？";
+				mes "可以把它交給我嗎？";
+				mes "請在這裡稍等一下，";
+				mes "我馬上替你做些糕點～";
 				delitem 7770,1; //Sweet_rice
 				set lunar_rat,5;
 				close;
 			}
-			mes "Oh, where are all the";
-			mes "Rice Pouches? We need";
-			mes "them to make more rice cakes...";
+			mes "喔，Rice Pouch 都到哪裡去了？我們還需要";
+			mes "它們來製作更多年糕……";
+			mes "不是壞人，所以……";
 			close;
 		}
 		else if (countitem(7869) < 1 && lunar_rat <= 2) {
-			mes "Ooh, those white and";
-			mes "blue mouses might have";
-			mes "snatched my Rice Pouches";
-			mes "Those moles probably took";
-			mes "them too. Such nasty little";
-			mes "creatures, aren't they?";
+			mes "喔，那些白色和";
+			mes "藍色的老鼠可能偷走了我的";
+			mes "Rice Pouch。";
+			mes "那些鼴鼠大概也把";
+			mes "它們偷走了。真是一群討厭的";
+			mes "小傢伙，對吧？";
 			close;
 		}
-		mes "Oh, is that one of my";
-		mes "Rice Pouches? I'm sorry,";
-		mes "but the pain my hips..";
-		mes "Would you mind being";
-		mes "a dear, and delivering";
-		mes "that to my son for me?";
+		mes "喔，那是我的其中一個";
+		mes "Rice Pouch 嗎？不好意思，";
+		mes "我的腰和臀部實在太痛了……";
+		mes "你願意幫我這個忙，";
+		mes "把它送到我兒子那裡";
+		mes "交給他嗎？";
 		set lunar_rat,2;
 		close;
 	}
@@ -156,18 +156,18 @@ payon_in01,193,30,4	script	Rice Mill Grandma#rat	78,{
 		// Set the quest accordingly for repeat turn-ins.
 		if (lunar_rat == 3) set lunar_rat,2;
 		else if (lunar_rat == 5) set lunar_rat,4;
-		mes "It's not nearly enough";
-		mes "to repay you for what you've";
-		mes "done for me, but I'd like";
-		mes "you to have this pastry that";
-		mes "I just made. Please enjoy it~";
+		mes "這點東西遠遠不足以";
+		mes "回報你為我所做的一切，";
+		mes "但我還是希望你能收下";
+		mes "我剛做好的這份糕點。";
+		mes "請好好享用～";
 		next;
 		mes "[Rice Mill Grandma]";
-		mes "Thank you for the";
-		mes "Sweet Rice! I'll be";
-		mes "sure to make something";
-		mes "delicious for you if you";
-		mes "bring me more, okay?";
+		mes "謝謝你送來";
+		mes "Sweet Rice！如果你能";
+		mes "再帶一些來，我一定會";
+		mes "為你做出美味的點心，";
+		mes "好嗎？";
 		close;
 	}
 }
@@ -175,50 +175,50 @@ payon_in01,193,30,4	script	Rice Mill Grandma#rat	78,{
 payon,215,127,4	script	Rice Mill Man#rat	54,{
 	mes "[Rice Mill Man]";
 	if (!lunar_rat) {
-		mes "Breaks my heart...";
-		mes "My mom spends all this";
-		mes "time preparing rice for";
-		mes "the new year, and it's all";
-		mes "stolen by rats and vermin!";
+		mes "真讓人心碎……";
+		mes "我媽媽花了這麼多時間";
+		mes "準備新年要用的米，";
+		mes "結果全都被老鼠和害獸";
+		mes "偷走了！";
 		close;
 	}
 	else if (lunar_rat == 1) {
-		mes "I hear from my mother";
-		mes "that you're helping her out.";
-		mes "She's a sweet old lady, huh?";
-		mes "If you find ang Rice Pouches,";
-		mes "you might want to have her";
-		mes "inspect them first.";
+		mes "我聽媽媽說";
+		mes "你正在幫她的忙。";
+		mes "她是個很和善的老太太，對吧？";
+		mes "如果你找到任何 Rice Pouch，";
+		mes "最好先拿給她";
+		mes "檢查一下。";
 		close;
 	}
 	else if (lunar_rat >= 2) {
 		if (countitem(7869) < 1) {
-			mes "If you bring me some";
-			mes "Rice Pouches, then I can";
-			mes "pound into into Sweet Rice.";
-			mes "You're here to help out my";
-			mes "mother, right? Thanks,";
-			mes "I really appreciate that.";
+			mes "如果你帶一些";
+			mes "Rice Pouch 給我，我就能";
+			mes "把米搗製成 Sweet Rice。";
+			mes "你是來幫助我";
+			mes "媽媽的，對吧？謝謝你，";
+			mes "我真的非常感激。";
 			close;
 		}
-		mes "Oh, you brought me some";
-		mes "Rice Pouches from my mother?";
-		mes "Give me a second, and I'll";
-		mes "get this rice pounded into";
-		mes "paste, lickety split.";
+		mes "喔，你從我媽媽那裡";
+		mes "帶來 Rice Pouch 了嗎？";
+		mes "稍等一下，我馬上就把";
+		mes "這些米搗成";
+		mes "米糰。很快就好。";
 		next;
 		mes "[Rice Mill Man]";
-		mes "Hoo! Haa! Hi-yah!";
-		mes "Woosha! Whoosha!";
-		mes "Ka-taaaaaaaaaa!";
-		mes "WOOOSHA!";
+		mes "喝！哈！嘿呀！";
+		mes "呼嚇！呼嚇！";
+		mes "喀噠啊啊啊！";
+		mes "呼嚇啊！";
 		next;
 		mes "[Rice Mill Man]";
-		mes "All done. Here, this";
-		mes "Sweet Rice is ready to";
-		mes "be made into pastries";
-		mes "Would you please bring";
-		mes "this to my mother?";
+		mes "完成了。來，這些";
+		mes "Sweet Rice 已經可以";
+		mes "拿來製作糕點了。";
+		mes "可以請你把它";
+		mes "拿去交給我媽媽嗎？";
 		delitem 7869,1; //Rice_Pouch
 		getitem 7770,1; //Sweet_Rice
 		close;
@@ -229,55 +229,55 @@ payon,215,127,4	script	Rice Mill Man#rat	54,{
 payon,126,113,4	script	Miss Lunar#rat	719,{
 	mes "[Lunar]";
 	if ((MaxWeight-Weight) < 3000 || checkweight(1201,1) == 0) {
-		mes "Oh, I'm sorry, but we";
-		mes "can't do any business if";
-		mes "you're carry so much stuff.";
-		mes "Would you mind storing some of";
-		mes "your things with the Kafra Service?";
+		mes "喔，不好意思，但如果你";
+		mes "身上帶著太多物品，";
+		mes "我們就無法進行交易。";
+		mes "可以請你把部分物品";
+		mes "存進 Kafra Service 嗎？";
 		close;
 	}
 	if (lunar_rat < 4) {
-		mes "I want to earn enough";
-		mes "money to buy that big";
-		mes "crescent silver pin.";
-		mes "I have to sell as much";
-		mes "of this Mojji as I can!";
+		mes "我想賺到足夠的錢，";
+		mes "買下那枚大型的";
+		mes "新月銀色別針。";
+		mes "所以我得盡可能多賣一些";
+		mes "Mojji！";
 		close;
 	}
 	else if (lunar_rat >= 4) {
-		mes "Oh, hello! I'm selling";
-		mes "special rice cakes made";
-		mes "from sweet rice. You can";
-		mes "eat it yourself, or feed it";
-		mes "to your New Year Doll if";
-		mes "you have one as a pet.";
+		mes "喔，你好！我正在販售";
+		mes "用 Sweet Rice 製作的";
+		mes "特製年糕。你可以";
+		mes "自己吃，也可以餵給";
+		mes "你的 New Year Doll，前提是你";
+		mes "有養一隻當寵物。";
 		next;
 		mes "[Lunar]";
-		mes "Anyway, I'm selling";
-		mes "10 Mojji for 3,000 zeny";
-		mes "Would you like to try some?";
+		mes "總之，我現在以";
+		mes "3,000 zeny 販售 10 個 Mojji。";
+		mes "你想買一些試試看嗎？";
 		next;
-		if (select("Yes:No") == 1) {
+		if (select("是:否") == 1) {
 			if (Zeny >= 3000) {
 				set Zeny,Zeny-3000;
 				getitem 554,10; // Mojji
 				mes "[Lunar]";
-				mes "Thank you, and I hope you";
-				mes "have a happy new year!";
-				mes "Please come again~";
+				mes "謝謝你，祝你";
+				mes "新年快樂！";
+				mes "歡迎再次光臨～";
 				close;
 			}
 			mes "[Lunar]";
-			mes "Oh, I'm sorry, but you";
-			mes "don't have enough";
-			mes "zeny right now....";
+			mes "喔，不好意思，你目前";
+			mes "沒有足夠的";
+			mes "zeny……";
 			close;
 		}
 		mes "[Lunar]";
-		mes "Oh, alright. Well, I'll";
-		mes "be here if you or your";
-		mes "friends want some Mojji";
-		mes "later, alight? Goodbye~";
+		mes "好吧。那麼，如果你或";
+		mes "你的朋友之後還想買，";
+		mes "我會一直在這裡販售 Mojji，";
+		mes "好嗎？再見～";
 		close;
 	}
 }

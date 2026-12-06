@@ -22,7 +22,7 @@ yuno_in04,33,108,4	script	Pisruik#qsk_al	883,{
 	if (BaseJob == Job_Alchemist) {
 		if (JobLevel < 40) {
 			mes "[Pisruik]";
-			mes "^333333*Cough cough*^000000";
+			mes "^333333*咳咳*^000000";
 			mes "Damn, if only I had";
 			mes "a little more money";
 			mes "to buy some medicine.";
@@ -32,7 +32,7 @@ yuno_in04,33,108,4	script	Pisruik#qsk_al	883,{
 		}
 		if (ALCHE_SK == 0) {
 			mes "[Pisruik]";
-			mes "^333333*Cough cough*^000000";
+			mes "^333333*咳咳*^000000";
 			mes "Ugh, there's nothing";
 			mes "worse than working when";
 			mes "you're supposed to be resting.";
@@ -201,7 +201,7 @@ yuno_in04,33,108,4	script	Pisruik#qsk_al	883,{
 						mes "[Pisruik]";
 						mes "Great, it looks like";
 						mes "everything is here.";
-						mes "Alright, let me take";
+						mes "好，讓我看看";
 						mes "those. Now, guess what";
 						mes "I'll be making with the";
 						mes "materials you've brought.";
@@ -295,7 +295,7 @@ yuno_in04,33,108,4	script	Pisruik#qsk_al	883,{
 							if (Sex == SEX_FEMALE) {
 								next;
 								mes "[Pisruik]";
-								mes "I wonder...";
+								mes "真不知道……";
 								mes "If you understand";
 								mes "the way I feel, how";
 								mes "much I've had to sacrifice";
@@ -356,7 +356,7 @@ yuno_in04,33,108,4	script	Pisruik#qsk_al	883,{
 							if (Sex == SEX_FEMALE) {
 								next;
 								mes "[Pisruik]";
-								mes "I wonder...";
+								mes "真不知道……";
 								mes "If you understand";
 								mes "the way I feel, how";
 								mes "much I've had to sacrifice";
@@ -449,9 +449,9 @@ yuno_in04,33,108,4	script	Pisruik#qsk_al	883,{
 			mes "I'm developing? I mean,";
 			mes "that's why you came, right?";
 			next;
-			if (select("No, thanks.:Yes, please.") == 1) {
+			if (select("不用了，謝謝。:好的，麻煩你。") == 1) {
 				mes "[Pisruik]";
-				mes "Alright then.";
+				mes "那麼，就這樣吧。";
 				mes "Really? Well, I'm";
 				mes "willing to spend the";
 				mes "time to explain it to";
@@ -535,7 +535,7 @@ yuno_in04,33,108,4	script	Pisruik#qsk_al	883,{
 				if (Sex == SEX_FEMALE) {
 					next;
 					mes "[Pisruik]";
-					mes "I wonder...";
+					mes "真不知道……";
 					mes "If you understand";
 					mes "the way I feel, how";
 					mes "much I've had to sacrifice";
@@ -596,7 +596,7 @@ yuno_in04,33,108,4	script	Pisruik#qsk_al	883,{
 				if (Sex == SEX_FEMALE) {
 					next;
 					mes "[Pisruik]";
-					mes "I wonder...";
+					mes "真不知道……";
 					mes "If you understand";
 					mes "the way I feel, how";
 					mes "much I've had to sacrifice";
@@ -757,7 +757,7 @@ yuno_in04,33,108,4	script	Pisruik#qsk_al	883,{
 		else if (ALCHE_SK == 7) {
 			set ALCHE_SK,8;
 			mes "[Pisruik]";
-			mes "Hmmm...";
+			mes "嗯……";
 			mes "Actually, I miscalculated";
 			mes "the number of Maneater";
 			mes "Blossoms that I need. Would";
@@ -849,7 +849,7 @@ yuno_in04,33,108,4	script	Pisruik#qsk_al	883,{
 			}
 			else {
 				mes "[Pisruik]";
-				mes "Hmmm...";
+				mes "嗯……";
 				mes "Actually, I miscalculated";
 				mes "the number of Maneater";
 				mes "Blossoms that I need. Would";
@@ -1054,7 +1054,7 @@ yuno_in04,33,108,4	script	Pisruik#qsk_al	883,{
 		else if (ALCHE_SK == 11) {
 			if (countitem(7434) == 0) {
 				mes "[Pisruik]";
-				mes "Uh oh...";
+				mes "哎呀……";
 				mes "You lost the thesis";
 				mes "I wrote for you? I don't";
 				mes "have the time to write";
@@ -1082,7 +1082,7 @@ yuno_in04,33,108,4	script	Pisruik#qsk_al	883,{
 		}
 		else {
 			mes "[Pisruik]";
-			mes "Mmm...?";
+			mes "嗯……？";
 			mes "Did you need anything";
 			mes "in particular? Though,";
 			mes "I'm afraid someone in";
@@ -1093,7 +1093,7 @@ yuno_in04,33,108,4	script	Pisruik#qsk_al	883,{
 	}
 	else {
 		mes "[Pisruik]";
-		mes "Mmm...?";
+		mes "嗯……？";
 		mes "Did you need anything";
 		mes "in particular? Though,";
 		mes "I'm afraid someone in";
@@ -1207,7 +1207,7 @@ lhz_in01,224,140,3	script	Kellasus#qsk_al	57,{
 		set bioeth,13;
 		skill "AM_BIOETHICS",1,SKILL_PERM;
 		mes "[Kellasus]";
-		mes "Ah...";
+		mes "啊……";
 		mes "" + strcharinfo(0) + ".";
 		mes "I'll remember that. Goodbye";
 		mes "for now, and I hope that you";
@@ -1408,7 +1408,7 @@ lhz_in01,224,140,3	script	Kellasus#qsk_al	57,{
 		mes "several questions, so";
 		mes "I hope you answer all";
 		mes "of these correctly.";
-		mes "Are you ready?";
+		mes "你準備好了嗎？";
 		next;
 		mes "[Kellasus]";
 		mes "First question.";
@@ -1507,7 +1507,7 @@ lhz_in01,224,140,3	script	Kellasus#qsk_al	57,{
 	}
 	if (BaseJob == Job_Alchemist && bioeth > 3) {
 		mes "[Kellasus]";
-		mes "I'm sorry, but";
+		mes "很抱歉，";
 		mes "I refuse to teach";
 		mes "you anything related";
 		mes "to the Homunculus skills.";
@@ -1696,8 +1696,8 @@ lhz_in01,224,140,3	script	Kellasus#qsk_al	57,{
 		mes "You're another";
 		mes "practitioner of";
 		mes "Alchemy, aren't you?";
-		mes "It's been a long time";
-		mes "since I've spoken to";
+		mes "我已經很久沒有";
+		mes "和這麼年輕的人";
 		mes "such a young colleague...";
 		next;
 		mes "[Kellasus]";
@@ -1874,7 +1874,7 @@ lhz_in01,204,138,5	script	Keshibien#qsk_al	750,{
 		mes "he's also a great teacher.";
 		next;
 		mes "[Keshibien]";
-		mes "Now...";
+		mes "所以……";
 		mes "Where could he be?";
 		mes "I know he likes to drink,";
 		mes "so maybe you can find him";
@@ -1953,9 +1953,9 @@ lhz_in01,204,138,5	script	Keshibien#qsk_al	750,{
 		close;
 	}
 	mes "[Keshibien]";
-	mes "Hello there~";
+	mes "你好呀～";
 	mes "You must be from";
-	mes "Rune-Midgarts, right?";
+	mes "盧恩米德加茲的，對吧？";
 	mes "It's nice to meet you.";
 	next;
 	mes "[Keshibien]";
@@ -1990,7 +1990,7 @@ lhz_in02,278,273,3	script	Broncher#qsk_al	709,{
 	if (BaseJob == Job_Alchemist && bioeth == 6) {
 		mes "[Broncher]";
 		mes "^333333*Hiccup!*^000000";
-		mes "Oh man...";
+		mes "天啊……";
 		mes "Oh man, this stuff";
 		mes "is great! Yeah. Yeah,";
 		mes "this really hits the spot.";
@@ -2158,17 +2158,17 @@ lighthalzen,226,210,3	script	Nannan#qsk_al	86,{
 	next;
 	mes "[Nannan]";
 	mes "This guy, what's-his-face,";
-	mes "Broncher, is always wasting";
+	mes "Broncher 總是在浪費";
 	mes "his time drinking. I guess he discovered the secret of turning";
 	mes "water into Grade A booze. But at least he's not the stuffy type.";
 	next;
 	mes "[Nannan]";
-	mes "I don't know how much";
-	mes "help he'd be to an aspiring";
-	mes "Alchemist, but in my opinion,";
-	mes "the man is a fully fledged";
-	mes "genius! At least, compared";
-	mes "to a street guy like me...";
+	mes "我不知道他能對";
+	mes "對一個有志於";
+	mes "有志成為煉金術師的人提供多少幫助，但在我看來，";
+	mes "那傢伙絕對是個貨真價實的";
+	mes "天才！至少和我這種";
+	mes "街頭小人物相比……";
 	close;
 }
 

@@ -40,130 +40,130 @@
 -	script	Senior Crusader_	-1,{
 	mes "[Michael Halig]";
 	if (Upper == 1) { //the baby classes were totally blocked... due to missing == 1
-		mes "Go and train yourself in preparation for the holy war that is coming. Victory will be in the hands of those who are most ready to receive it.";
+		mes "去好好訓練，為即將到來的聖戰做好準備。勝利將屬於準備最充分的人。";
 		next;
 		mes "[Michael Halig]";
-		mes "You don't belong here, my friend.";
-		mes "Be advised to continue practicing yourself.";
+		mes "朋友，你不該待在這裡。";
+		mes "請繼續磨練自己。";
 		close;
 	} 
 	else if(BaseJob != Job_Swordman) {
 		if(BaseJob == Job_Crusader) {
-			mes "Go and train yourself in preparation for the holy war that is coming. Victory will be in the hands of those who are most ready to receive it.";
+			mes "去好好訓練，為即將到來的聖戰做好準備。勝利將屬於準備最充分的人。";
 			next;
 			mes "[Michael Halig]";
-			mes "Chaos will one day arise to challenge our principles of peace, justice and order. Until we have eliminated evil and created our ideal world, we must not cease training.";
+			mes "總有一天，混沌將會挑戰我們對和平、正義與秩序的信念。在消滅邪惡、建立理想世界之前，我們絕不能停止訓練。";
 			close;
 		}
 		else if(BaseJob == Job_Novice) {
-			mes "We are Crusaders,";
+			mes "我們是十字軍，";
 			mes "warriors preparing";
-			mes "to fight in the Holy War.";
+			mes "為聖戰而戰。";
 			next;
 			mes "[Michael Halig]";
-			mes "If you wish to join us, you must first learn the Swordsman discipline and train yourself thoroughly...";
+			mes "如果你希望加入我們，必須先學好劍士的技藝，並徹底磨練自己……";
 			close;
 		}
-		mes "We are Crusaders,";
+		mes "我們是十字軍，";
 		mes "warriors preparing";
-		mes "to fight in the Holy War.";
+		mes "為聖戰而戰。";
 		next;
 		mes "[Michael Halig]";
-		mes "As it happened one thousand years ago, evil forces will one day attack in droves in an attempt to take over the world once again.";
+		mes "就像一千年前發生的事一樣，邪惡勢力總有一天會再次大舉來襲，企圖征服世界。";
 		close;
 	} 
 	else if(CRUS_Q <= 3 && countitem(1004) && countitem(1009)) {
-		mes "Ah...";
-		mes "I see that you have been called to become a Crusader. We are assured of your will, but now we must test your capabilities.";
+		mes "啊……";
+		mes "我看得出你已受到感召，準備成為十字軍。我們相信你的決心，但現在必須考驗你的能力。";
 		next;
 		mes "[Michael Halig]";
-		mes "Meet with Moorenak Miyol who is training in the underground dungeon of the Prontera Castle. Go, and speak with him first.";
+		mes "去找正在 Prontera Castle 地下地牢訓練的 Moorenak Miyol。先去和他交談。";
 		next;
 		delitem 1004, 1;
 		delitem 1009, 1;
 		set CRUS_Q,4;
 		mes "[Michael Halig]";
-		mes "Moorenak and others like him will test the limits of your capabilities and help you find your path. Return to me after you have completed their tests...";
+		mes "Moorenak 和其他像他一樣的人會測試你的能力極限，並幫助你找到自己的道路。完成他們的測驗後，再回來找我……";
 		close;
 	}
 	else if(CRUS_Q == 0) {
-		mes "We are Crusaders, warriors preparing for the Holy War.";
-		mes "What brings you";
-		mes "to this place?";
+		mes "我們是十字軍，是為聖戰做準備的戰士。";
+		mes "你來這裡";
+		mes "有什麼事？";
 		next;
-		if (select("I want to prepare for the Holy War!:Nothing in particular.") == 1) {
+		if (select("我想為聖戰做好準備！:沒什麼特別的事。") == 1) {
 			mes "[Michael Halig]";
-			mes "You wish to become";
+			mes "你想成為";
 			mes "a Crusader...?";
-			mes "Joining us is not as";
-			mes "easy as it sounds.";
+			mes "加入我們並不像";
+			mes "聽起來那麼容易。";
 			next;
 			mes "[Michael Halig]";
-			mes "I am Michael Halig. I am one of but many Crusaders preparing for the Holy War. We continuously train ourselves with sincere faith and endless loyalty.";
+			mes "我是 Michael Halig，是眾多準備聖戰的十字軍之一。我們以真誠的信仰與無盡的忠誠，不斷磨練自己。";
 			next;
 			mes "[Michael Halig]";
-			mes "We recruit Swordsmen that express exceptional faith, or those who were born as warriors";
-			mes "by Odin's will.";
+			mes "我們招募具有非凡信仰的劍士，或是天生就具備戰士資質、";
+			mes "受到 Odin 意志眷顧的人。";
 			next;
 			mes "[Michael Halig]";
-			mes "Possessing the ^3355FFChivalry Emblem^000000 and ^3355FFHand of God^000000 is seen as a sign that you have been called to become a Crusader.";
+			mes "持有 ^3355FFChivalry Emblem^000000 和 ^3355FFHand of God^000000，代表你已受到感召，得以成為十字軍。";
 			next;
 			mes "[Michael Halig]";
-			mes "After obtaining those items and passing our tests, you too, can become a Crusader.";
+			mes "取得那些道具並通過我們的測驗後，你也能成為十字軍。";
 			next;
 			mes "[Michael Halig]";
-			mes "I don't know what type of person you are right now though. But";
-			mes "I shall test you if you desire. Are you willing to endure these tests in preparation for the Holy War?";
+			mes "不過，我目前還不了解你是怎樣的人。但";
+			mes "如果你願意，我會考驗你。你願意接受這些試煉，為聖戰做好準備嗎？";
 			next;
-			if (select("Yes, I do.:I'd like to think about it.") == 1) {
+			if (select("是的，我願意。:我想再考慮一下。") == 1) {
 				if(JobLevel < 40) {
 					mes "[Michael Halig]";
 					mes "Wait...";
-					mes "You're not ready yet.";
-					mes "You need to be at least";
-					mes "Job Level 40 to become";
+					mes "你還沒有準備好。";
+					mes "你的職業等級至少必須達到";
+					mes "40 級，才能成為";
 					mes "a Crusader.";
 					next;
 					mes "[Michael Halig]";
-					mes "Train yourself more as a Swordsman and wait for your calling. I understand your intent, but as of now, you cannot join us.";
+					mes "以劍士身分繼續磨練自己，等待感召到來。我理解你的心意，但目前你還不能加入我們。";
 					close;
 				} 
 				if (SkillPoint) {
 					mes "[Michael Halig]";
-					mes "You haven't finished learning everything as a Swordsman. Use all of your remaining skill points, and then return to me.";
+					mes "你還沒有學完劍士的所有技能。請用完剩餘的技能點數，再回來找我。";
 					close;
 				}
 				mes "[Michael Halig]";
 				mes "Then...";
-				mes "I shall test you to see if you are fit to become a Crusader.";
+				mes "我要測試你是否具備成為十字軍的資格。";
 				next;
 				mes "[Michael Halig]";
-				mes "Your name is";
+				mes "你的名字是";
 				mes "" + strcharinfo(0) + "...?";
 				mes "Let's see...";
 				next;
 				if (countitem(1004) && countitem(1009)) {
 					mes "[Michael Halig]";
-					mes "Ah...";
-					mes "I see that you have been called to become a Crusader. We are assured of your will, but now we must test your capabilities.";
+					mes "啊……";
+					mes "我看得出你已受到感召，準備成為十字軍。我們相信你的決心，但現在必須考驗你的能力。";
 					next;
 					mes "[Michael Halig]";
-					mes "Meet with Moorenak Miyol who is training in the underground dungeon of the Prontera Castle. Go, and speak with him first.";
+					mes "去找正在 Prontera Castle 地下地牢訓練的 Moorenak Miyol。先去和他交談。";
 					next;
 					delitem 1004, 1;
 					delitem 1009, 1;
 					set CRUS_Q,4;
 					setquest 3009;
 					mes "[Michael Halig]";
-					mes "Moorenak and others like him will test the limits of your capabilities and help you find your path. Return to me after you have completed their tests...";
+					mes "Moorenak 和其他像他一樣的人會測試你的能力極限，並幫助你找到自己的道路。完成他們的測驗後，再回來找我……";
 					close;
 				}
 				mes "[Michael Halig]";
-				mes "Mmm. I can't discern whether or not you have the heart to become a Crusader. However, if you have the will and put forth the effort, you may have what it takes.";
+				mes "嗯，我還無法判斷你是否具備成為十字軍的心志。不過，只要你有決心並付出努力，或許就能達到要求。";
 				next;
 				mes "[Michael Halig]";
-				mes "Now...";
-				mes "This is my test for you. Bring me the following items and prove your determination to me.";
+				mes "所以……";
+				mes "這是我要給你的測驗。把以下道具帶來，向我證明你的決心。";
 				next;
 				mes "[Michael Halig]";
 				set .@cru_m1,rand(1,3);
@@ -195,25 +195,25 @@
 					next;
 				}
 				mes "[Michael Halig]";
-				mes "Show me the strength of your will by gathering these items. If you prove successful, you will progress to the next test. May Odin protect you.";
+				mes "收集這些道具，向我展現你的意志力。如果成功完成，就能進入下一項測驗。願 Odin 保佑你。";
 				close;
 			}
 			mes "[Michael Halig]";
-			mes "Nobody knows when the Holy War will come. We must prepare in advance and cannot afford to slacken";
+			mes "沒有人知道聖戰何時到來。我們必須提前做好準備，絕不能鬆懈。";
 			mes "our training.";
 			next;
 			mes "[Michael Halig]";
-			mes "If you feel that participating in the Holy War is your calling, please come back right away and take the test to become";
+			mes "如果你覺得參與聖戰是你的使命，請立刻回來接受測驗，成為";
 			mes "a Crusader.";
 			close;
 		}
 		mes "[Michael Halig]";
-		if (Sex == SEX_MALE) mes "If you, too, are a man of the sword, constantly train and prepare yourself. No one knows when the Holy War may begin.";
-		else mes "As a woman of the sword, you must train diligently and constantly. Prepare yourself, for no one knows when the Holy War may be coming.";
+		if (Sex == SEX_MALE) mes "如果你也是一名劍士，就要不斷訓練、做好準備。沒有人知道聖戰何時會開始。";
+		else mes "身為女劍士，你必須勤奮且持續地訓練。做好準備，因為沒有人知道聖戰何時會到來。";
 		close;
 	}
 	else if(CRUS_Q >= 1 && CRUS_Q <= 3) {
-		mes "Have you proven your determination with the task I have given you, or do you possess the items proving that you have received your calling?";
+		mes "你是否已透過我交付的任務證明自己的決心，或是已取得證明你受到感召的道具？";
 		next;
 		switch(CRUS_Q) {
 		case 1:
@@ -237,11 +237,11 @@
 		}
 		if (countitem(.@item1) > 9 && countitem(.@item2) > 9 && countitem(.@item3) > 9 && countitem(.@item4) > 9) {
 			mes "[Michael Halig]";
-			mes "Ah, well done.";
-			mes "I must acknowledge your efforts and determination. You may now proceed to take the next test.";
+			mes "啊，做得很好。";
+			mes "我必須肯定你的努力與決心。現在你可以繼續接受下一項測驗。";
 			next;
 			mes "[Michael Halig]";
-			mes "Meet with Moorenak Miyol who is training in the underground dungeon of the Prontera Castle. Go, and speak with him first.";
+			mes "去找正在 Prontera Castle 地下地牢訓練的 Moorenak Miyol。先去和他交談。";
 			next;
 			delitem .@item1, 10;
 			delitem .@item2, 10;
@@ -258,11 +258,11 @@
 				changequest 3008,3009;
 			}
 			mes "[Michael Halig]";
-			mes "Moorenak and others like him will test the limits of your capabilities and help you find your path. Return to me after you have completed their tests...";
+			mes "Moorenak 和其他像他一樣的人會測試你的能力極限，並幫助你找到自己的道路。完成他們的測驗後，再回來找我……";
 			close;
 		}
 		mes "[Michael Halig]";
-		mes "Ah, you still have not completed the task I have given to you. Bring me the following items, and prove your will to become a Crusader to me...";
+		mes "啊，你還沒有完成我交付的任務。把以下道具帶來，向我證明你成為十字軍的決心……";
 		next;
 		mes "[Michael Halig]";
 		mes "10 ^3355FF"+getitemname(.@item1)+"^000000";
@@ -271,18 +271,18 @@
 		mes "10 ^3355FF"+getitemname(.@item4)+"^000000";
 		next;
 		mes "[Michael Halig]";
-		mes "If you put forth the effort, you'll be able to accomplish this task. May Odin protect you on your journeys.";
+		mes "只要付出努力，你就能完成這項任務。願 Odin 在旅途中保佑你。";
 		close;
 	}
 	else if(CRUS_Q == 10) {
 		if(SkillPoint) {
-			mes "You haven't finished learning everything as a Swordsman. Use all of your remaining skill points, and then return to me.";
+			mes "你還沒有學完劍士的所有技能。請用完剩餘的技能點數，再回來找我。";
 			close;
 		}
-		mes "Congratulations on completing all of your tests. You are truly worthy of fighting alongside side us in the Holy War as a Crusader.";
+		mes "恭喜你完成所有測驗。你確實有資格以十字軍身分，與我們並肩參加聖戰。";
 		next;
 		mes "[Michael Halig]";
-		mes "Together, let us ready ourselves and be victorious over evil and tyranny!";
+		mes "讓我們一起做好準備，戰勝邪惡與暴政！";
 		next;
 		set .@Joblevel,JobLevel;
 		completequest 3015;
@@ -290,28 +290,28 @@
 		callfunc "F_ClearJobVar";		//clears all job variables for the current player
 		mes "[Michael Halig]";
 		mes "Behold...!";
-		mes "You are now a Crusader!";
-		mes "When the Holy War comes, we shall fight side by side against the forces of evil.";
+		mes "你現在已經是十字軍了！";
+		mes "聖戰來臨時，我們將並肩對抗邪惡勢力。";
 		next;
 		mes "[Michael Halig]";
-		mes "Now you are";
-		mes "one of us!";
+		mes "現在你已經是";
+		mes "我們的一員了！";
 		if (Sex == SEX_MALE) mes "...Brother.";
 		else mes "...Comrade.";
 		next;
 		if(.@JobLevel != 50) getitem 504, 6;
 		else getitem 504, 12;
 		mes "[Michael Halig]";
-		mes "And use this in times of dire peril. It will give you strength when your wounds are most grievous.";
+		mes "在危急時刻使用它吧。當你身受重傷時，它會給你力量。";
 		next;
 		mes "[Michael Halig]";
-		mes "Never forget that the Holy War is approaching. We must be prepare for the inevitable tide of evil that will sweep this world. Now, go forth and fight for the principles of freedom and justice!";
+		mes "永遠不要忘記聖戰即將到來。我們必須為席捲世界的邪惡浪潮做好準備。現在，出發吧，為自由與正義而戰！";
 		close;
 	}
-	mes "It seems that you have not yet completed all of the testing. You will not be ready to become a Crusader until you have completed the tests set before you.";
+	mes "看來你還沒有完成所有測驗。在完成所有指定試煉之前，你還不能成為十字軍。";
 	next;
 	mes "[Michael Halig]";
-	mes "Return to me when you have completed all of your tests. When you finally prove eligible, you will join the proud ranks of the mighty Crusaders.";
+	mes "完成所有測驗後再回來找我。等你證明自己符合資格，就能加入偉大的十字軍行列。";
 	close;
 }
 
@@ -321,131 +321,131 @@
 	mes "[Murnak Mijoul]";
 	if(BaseJob != Job_Swordman) {
 		if (BaseJob == Job_Crusader) {
-			mes "Don't linger around in a place like this and forge your own path towards discovering your own strengths. The day that we will join hands in battle will come soon.";
+			mes "別在這種地方徘徊，走出自己的道路，發掘自身的力量。我們並肩作戰的日子很快就會到來。";
 			close;
 		}
 		else if(BaseJob == Job_Novice) {
 			mes "A Novice...?";
-			mes "So green, and yet,";
-			mes "so much potential.";
+			mes "如此稚嫩，卻又";
+			mes "潛力十足。";
 			next;
 			mes "[Murnak Mijoul]";
-			mes "Let me assure you that I'm no criminal. I'm here merely to train myself. Perhaps as you become stronger, you will understand.";
+			mes "我可以向你保證，我不是罪犯。我只是在這裡磨練自己。或許等你變得更強，就會明白了。";
 			close;
 		}
-		mes "Hm. You have no business in a place like this. Please leave, and do not interrupt my training.";
+		mes "嗯，你不該出現在這種地方。請離開，不要打擾我的訓練。";
 		close;
 	}
 	else if(CRUS_Q >= 0 && CRUS_Q <= 3) {
-		mes "What do you want...?";
-		mes "If you have no business here,";
-		mes "then please leave. A tranquil state of mind is essential in self training...";
+		mes "你想做什麼……？";
+		mes "如果你沒有要事，";
+		mes "就請離開。自我訓練時，平靜的心境是不可或缺的……";
 		next;
 		mes "[Murnak Mijoul]";
-		mes "I wish to improve the sense of serenity in my heart in preparation for the Holy War that is to come. So please, do not disturb me.";
+		mes "我希望在即將到來的聖戰前，讓自己的內心更加平靜。因此，請不要打擾我。";
 		close;
 	}
 	else if(CRUS_Q == 4) {
-		mes "What is it...?";
-		mes "Do you have business";
-		if (Sex == SEX_MALE) mes "with me, man of the sword?";
-		else mes "with me, woman of the sword?";
+		mes "怎麼了……？";
+		mes "你有事要找";
+		if (Sex == SEX_MALE) mes "我嗎，劍士？";
+		else mes "我嗎，女劍士？";
 		next;
-		if (select("I'd like to take the Crusader test.:Nothing.") == 1) {
+		if (select("我想參加十字軍測驗。:沒什麼。") == 1) {
 			mes "[Murnak Mijoul]";
-			mes "You wish to become a Crusader...? Hm, fighting in the Holy War is an admirable goal we may both share.";
+			mes "你想成為十字軍……？嗯，為聖戰而戰，是我們都能認同的崇高目標。";
 			next;
 			mes "[Murnak Mijoul]";
-			mes "Your name is";
+			mes "你的名字是";
 			mes "" + strcharinfo(0) + "...?";
-			mes "Let me take";
-			mes "a look at your face.";
+			mes "讓我看看";
+			mes "你的臉。";
 			next;
 			if(getequipid(EQI_ACC_L) != 2608 && getequipid(EQI_ACC_R) != 2608) {
 				mes "[Murnak Mijoul]";
-				mes "Hmm. You wish to become a Crusader, but do not wear a Rosary? I have no business with you if you cannot uphold our customs.";
+				mes "嗯。你想成為十字軍，卻沒有佩戴 Rosary？如果你連我們的傳統都不願遵守，我就沒什麼好和你談的。";
 				close;
 			}
 			mes "[Murnak Mijoul]";
-			mes "Hmm...";
-			mes "You seem so-so, but also young and ambitious. Ambition may work against you if it is not tempered with patience.";
+			mes "嗯……";
+			mes "你看起來平平無奇，但年輕又有抱負。若沒有耐心加以調和，野心反而可能成為你的阻礙。";
 			next;
 			mes "[Murnak Mijoul]";
-			mes "Don't give me a reason to doubt you, and show me your patience. You must endure my test with your patience if you wish to become a Crusader.";
+			mes "別讓我有理由懷疑你，向我展現你的耐心。想成為十字軍，就必須耐心地完成我的測驗。";
 			next;
 			mes "[Murnak Mijoul]";
-			mes "You may take my test right away. It's actually quite simple. All you must do is walk to the end of the corridor.";
+			mes "你現在就可以參加我的測驗。其實很簡單，你只需要走到走廊的盡頭。";
 			next;
 			mes "[Murnak Mijoul]";
 			mes "But...";
-			mes "You must keep one thing in mind. Under no condition are you allowed to kill the monsters.";
+			mes "你必須記住一件事：無論如何，都不可以殺死魔物。";
 			next;
 			set CRUS_Q,5;
 			changequest 3009,3010;
 			mes "[Murnak Mijoul]";
-			mes "Well then...";
+			mes "那麼……";
 			mes "Good luck.";
 			close2;
 			warp "job_cru",98,40;
 			end;
 		}
 		mes "[Murnak Mijoul]";
-		mes "You seem to have a lot of time on your hands. Why don't you do something more productive, like pick Jellopy off the streets or something?";
+		mes "看來你很閒。何不做些更有意義的事，例如到街上撿 Jellopy 之類的？";
 		close;
 	}
 	else if(CRUS_Q == 5) {
-		mes "What is it...?";
-		mes "You're the Swordman from before. What happened, did you fail?";
+		mes "怎麼了……？";
+		mes "你就是之前那位劍士。怎麼了，測驗失敗了嗎？";
 		next;
-		if (select("Let me retake the test.:What kind of test was that?!") == 1) {
+		if (select("讓我重新參加測驗。:那到底是什麼測驗？！") == 1) {
 			mes "[Murnak Mijoul]";
-			mes "I'll let you retake the test as much as you like. But if you continuously fail, there's an inherent problem with your";
-			mes "state of mind.";
+			mes "你想重考幾次都可以。但如果你一直失敗，那就表示你的";
+			mes "心態本身有問題。";
 			next;
 			if(getequipid(EQI_ACC_L) != 2608 && getequipid(EQI_ACC_R) != 2608) {
 				mes "[Murnak Mijoul]";
 				mes "Wait...";
-				mes "Where have you left your Rosary? You can't let that lie around just anywhere. We are supposed to be warriors of holiness.";
+				mes "你的 Rosary 放到哪裡去了？不能把它隨便亂丟。我們可是神聖的戰士。";
 				next;
 				mes "[Murnak Mijoul]";
-				mes "Carelessly losing things is an attitude for mere Swordsmen. If you really want to retake the test, you must respect the Crusader traditions.";
+				mes "粗心遺失物品是普通劍士才會有的態度。如果你真的想重新測驗，就必須尊重十字軍的傳統。";
 				close;
 			}
 			mes "[Murnak Mijoul]";
-			mes "Your problem is your habit of hitting monsters the moment you see one. You must develop your patience and endurance.";
+			mes "你的問題在於一看到魔物就忍不住攻擊。你必須培養耐心與忍耐力。";
 			next;
 			mes "[Murnak Mijoul]";
 			mes "Just focus...";
-			mes "Your only goal is to walk from one end of the corridor to the other. It's simple when you think";
+			mes "你的唯一目標，就是從走廊的一端走到另一端。仔細想想，其實很簡單，";
 			mes "about it.";
 			next;
 			mes "[Murnak Mijoul]";
-			mes "No matter what you do, do not kill any of the monsters. This time, think carefully before you draw your sword.";
+			mes "無論如何都不要殺死任何魔物。這次拔劍之前，先仔細想清楚。";
 			next;
 			set CRUS_Q,5;
 			mes "[Murnak Mijoul]";
-			mes "Well then...";
+			mes "那麼……";
 			mes "Good luck.";
 			close2;
 			warp "job_cru",98,40;
 		}
 		mes "[Murnak Mijoul]";
-		mes "Who are you to say that you don't like my test? With that kind of attitude, you'll never become a Crusader.";
+		mes "你憑什麼說不喜歡我的測驗？抱持這種態度，你永遠也成不了十字軍。";
 		next;
 		mes "[Murnak Mijoul]";
-		mes "I can understand if you are easily frustrated, but you must overcome your frustration to pass this test.";
+		mes "我能理解你容易感到挫折，但想通過這項測驗，就必須克服挫折感。";
 		close;
 	}
 	else if(CRUS_Q == 6) {
-		mes "Hmm, seems like you did well. It shouldn't have been too hard. You no longer have any business";
+		mes "嗯，看來你做得不錯。這項測驗應該不算太難。你現在已經沒有其他事";
 		mes "with me.";
 		next;
 		mes "[Murnak Mijoul]";
-		mes "For your next test, go look for Gabriel Valentine in the Prontera Sanctuary. Well then, I'll see you around.";
+		mes "下一項測驗請去 Prontera Sanctuary 找 Gabriel Valentine。那麼，回頭見。";
 		close;
 	}
-	mes "Hmmm...";
-	mes "You still have tests to complete if you want to become a Crusader, don't you?";
+	mes "嗯……";
+	mes "你還有測驗要完成，才能成為十字軍，不是嗎？";
 	close;
 }
 
@@ -455,271 +455,271 @@ prt_church,95,127,3	script	Crusader	745,{
 	mes "[Gabriel Valentine]";
 	if(BaseJob != Job_Swordman) {
 		if (BaseJob == Job_Crusader) {
-			mes "Welcome, fellow Crusader.";
-			mes "How is your training";
+			mes "歡迎你，同袍十字軍。";
+			mes "你的訓練進展";
 			mes "coming along?";
 			next;
 			mes "[Gabriel Valentine]";
-			mes "You must not forget to train everyday, and prepare for the day the Holy War will come upon us.";
+			mes "你絕不可忘記每天訓練，並為聖戰降臨的那一天做好準備。";
 			close;
 		}
 		else if(BaseJob == Job_Novice) {
-			mes "Welcome, I am a Crusader.";
-			mes "I am preparing for the";
-			mes "foretold Holy War";
-			mes "that is to come.";
+			mes "歡迎，我是一名十字軍。";
+			mes "我正在為即將到來的";
+			mes "預言中的聖戰";
+			mes "做準備。";
 			next;
 			mes "[Gabriel Valentine]";
-			mes "If you are interested in becoming a Crusader, you must train first as a Swordman. Come and visit us again when you believe that you have learned enough as a Swordman...";
+			mes "如果你有興趣成為十字軍，就必須先以劍士身分接受訓練。等你認為自己已經學得足夠，再來拜訪我們……";
 			next;
 			mes "[Gabriel Valentine]";
-			mes "We are located in the Prontera Central Palace, so if you have time, it wouldn't hurt to stop by.";
+			mes "我們位於 Prontera Central Palace，有空的話不妨過來看看。";
 			close;
 		}
-		mes "Welcome, we are Crusaders.";
-		mes "We are preparing for the";
-		mes "foretold Holy War";
-		mes "that is to come.";
+		mes "歡迎，我們是十字軍。";
+		mes "我們正為即將到來的";
+		mes "預言中的聖戰";
+		mes "做準備。";
 		next;
 		mes "[Gabriel Valentine]";
-		mes "I hope you will train yourself in preparation for the future as well.";
+		mes "希望你也能持續磨練自己，為未來做好準備。";
 		close;
 	}
 	else if(CRUS_Q == 0) {
-		mes "Welcome. We are Crusaders.";
-		mes "We are preparing for the";
-		mes "foretold Holy War";
-		mes "that is to come.";
+		mes "歡迎。我們是十字軍。";
+		mes "我們正為即將到來的";
+		mes "預言中的聖戰";
+		mes "做準備。";
 		next;
 		mes "[Gabriel Valentine]";
-		mes "If you would like to become a Crusader, please speak with our leader in the Prontera Central Palace.";
+		mes "如果你想成為十字軍，請前往 Prontera Central Palace 與我們的領袖交談。";
 		close;
 	}
 	else if((CRUS_Q == 6) || (CRUS_Q == 7)) {
 		if(CRUS_Q == 6) {
-			mes "Welcome.";
-			mes "Did you do well";
-			mes "on those painful tests?";
-			mes "I will be conducting your next test.";
+			mes "歡迎光臨。";
+			mes "你是否順利完成";
+			mes "那些艱難的測驗？";
+			mes "接下來由我負責你的測驗。";
 			next;
 			mes "[Gabriel Valentine]";
-			mes "My name is Gabriel Valentine. I, too, am preparing for the Holy War. For the time being, I act as guard for this church.";
+			mes "我叫 Gabriel Valentine。我也正在為聖戰做準備，目前負責守衛這座教堂。";
 			next;
 			mes "[Gabriel Valentine]";
-			mes "I will test to see if you have acquired the knowledge that is necessary to become a Crusader.";
-			mes "We can't very well win the Holy War just by swinging a sword.";
+			mes "我要測試你是否具備成為十字軍所需的知識。";
+			mes "光靠揮舞刀劍，可無法贏得聖戰。";
 			next;
 			mes "[Gabriel Valentine]";
 			mes "I will give";
 			mes "you 10 questions.";
-			mes "Answer them correctly.";
+			mes "請正確回答。";
 			next;
 		}
 		else if(CRUS_Q == 7) {
 			mes "Welcome back~";
-			mes "Did you prepare";
-			mes "well for this test?";
-			mes "Let's try again,";
+			mes "你為這次測驗";
+			mes "做好充分準備了嗎？";
+			mes "再試一次吧，";
 			mes "shall we...?";
 			next;
 			mes "[Gabriel Valentine]";
-			mes "Once again, I'm going";
-			mes "to give you 10 questions";
-			mes "Listen carefully, and";
-			mes "choose the correct answer.";
+			mes "我再給你";
+			mes "10 道題目，";
+			mes "請仔細聆聽，並";
+			mes "選出正確答案。";
 			next;
 		}
 		set .@cru_m,rand(1,3);
 		if (.@cru_m == 1) {
 			mes "[Gabriel Valentine]";
-			mes "1. Which attribute is the most effective in atttacking the Undead?";
+			mes "1. 哪一種屬性對不死系魔物最有效？";
 			next;
-			if (select("Neutral:Earth:Undead:Holy") == 4)
+			if (select("無屬性:地屬性:不死屬性:聖屬性") == 4)
 				set .@cru_t,.@cru_t+10;
 
 			mes "[Gabriel Valentine]";
-			mes "2. If the monster is a Level 2 Undead, how much more damage does a Holy attack do compared to Fire?";
+			mes "2. 如果魔物是不死屬性 2 級，聖屬性攻擊比火屬性攻擊多造成多少傷害？";
 			next;
 			if (select("25 %:50 %:75 %:100 %") == 1)
 				set .@cru_t,.@cru_t+10;
 
 			mes "[Gabriel Valentine]";
-			mes "3. What item can you not get from an Evil Druid?";
+			mes "3. 哪一種道具無法從 Evil Druid 身上取得？";
 			next;
-			if (select("Monk Hat:Yggdrasil leaf:White Herb:Amulet ") == 1)
+			if (select("Monk Hat:Yggdrasil Leaf:White Herb:Amulet") == 1)
 				set .@cru_t,.@cru_t+10;
 
 			mes "[Gabriel Valentine]";
-			mes "4. Which Undead monster";
-			mes "has the highest HP?";
+			mes "4. 哪一種不死系魔物";
+			mes "HP 最高？";
 			next;
 			if (select("Ghoul:Skeleton Prisoner:Wraith:Zombie Prisoner") == 4) 
 				set .@cru_t,.@cru_t+10;
 
 			mes "[Gabriel Valentine]";
-			mes "5. Which of the following monsters is a different size than the others?";
+			mes "5. 下列哪一隻魔物的體型與其他魔物不同？";
 			next;
 			if (select("Wraith:Khalitzburg:Drake:Evil Druid") == 3)
 				set .@cru_t,.@cru_t+10;
 
 			mes "[Gabriel Valentine]";
-			mes "6. Which card grants you tolerance to Undead property attacks?";
+			mes "6. 哪張卡片能提高對不死屬性攻擊的抗性？";
 			next;
 			if (select("Orc Skeleton Card:Orc Zombie Card:Ghoul Card:Skel Worker Card") == 2)
 				set .@cru_t,.@cru_t+10;
 
 			mes "[Gabriel Valentine]";
-			mes "7. What was the relationship between Munak and Bongun before they passed away?";
+			mes "7. Munak 和 Bongun 生前是什麼關係？";
 			next;
-			if (select("Big Brother and Little Sister:Childhood friends in the same village:Stepbrother and sister:Complete strangers") == 2)
+			if (select("哥哥與妹妹:同村的童年玩伴:繼兄妹:完全陌生的人") == 2)
 				set .@cru_t,.@cru_t+10;
 
 			mes "[Gabriel Valentine]";
-			mes "8. Which of the following monsters is not aggressive?";
+			mes "8. 下列哪一種魔物不會主動攻擊？";
 			next;
 			if (select("Soldier Skeleton:Orc Skeleton:Skeleton:Skel Worker") == 3)
 				set .@cru_t,.@cru_t+10;
 
 			mes "[Gabriel Valentine]";
-			mes "9. What is the name of the shield in which a Munak Card has been inserted?";
+			mes "9. 插入 Munak Card 的盾牌名稱是什麼？";
 			next;
 			if (select("Atomic Shield:Amulet Shield:Hypnotic Shield:Homeroth Shield") == 2)
 				set .@cru_t,.@cru_t+10;
 
 			mes "[Gabriel Valentine]";
-			mes "10. Which of the following monsters does not drop Memento?";
+			mes "10. 下列哪一種魔物不會掉落 Memento？";
 			next;
 			if (select("Munak:Ghoul:Mummy:Soldier Skeleton") == 1)
 				set .@cru_t,.@cru_t+10;
 		}
 		else if (.@cru_m == 2) {
 			mes "[Gabriel Valentine]";
-			mes "1. Which of the following monsters is a different attribute than the others?";
+			mes "1. 下列哪一隻魔物的屬性與其他魔物不同？";
 			next;
 			if (select("Carat:Wind Ghost:Isis:Wanderer") == 3)
 				set .@cru_t,.@cru_t+10;
 
 			mes "[Gabriel Valentine]";
-			mes "2. Which sword is effective in attacking Demon monsters?";
+			mes "2. 哪一把劍對惡魔系魔物最有效？";
 			next;
 			if (select("Decussate Tsurugi:Hollowed Tsurugi:Damned Tsurugi:Drowsy Tsurugi") == 1)
 				set .@cru_t,.@cru_t+10;
 
 			mes "[Gabriel Valentine]";
-			mes "3. Which item is NOT dropped by Dokebi?";
+			mes "3. 哪一種道具不是 Dokebi 掉落的？";
 			next;
 			if (select("Rough Elunium:Golden Hammer:Sword Mace:Mighty Staff") == 2)
 				set .@cru_t,.@cru_t+10;
 
 			mes "[Gabriel Valentine]";
-			mes "4. Which Demon monster has the most HP?";
+			mes "4. 哪一隻惡魔系魔物的 HP 最高？";
 			next;
 			if (select("Giearth:Magnolia:Dokebi:Marionette") == 4)
 				set .@cru_t,.@cru_t+10;
 
 			mes "[Gabriel Valentine]";
-			mes "5. Which Demon monster is a different size than the others?";
+			mes "5. 下列哪一隻惡魔系魔物的體型與其他魔物不同？";
 			next;
 			if (select("Ghostring:Whisper:Deviruchi:Baphomet Junior") == 1)
 				set .@cru_t,.@cru_t+10;
 
 			mes "[Gabriel Valentine]";
-			mes "6. Which shield reduces damage inflicted by Demon monsters?";
+			mes "6. 哪一面盾牌能減少惡魔系魔物造成的傷害？";
 			next;
 			if (select("Satanic Shield:Shield from Hell:Amulet Shield:Excellent Shield") == 2)
 				set .@cru_t,.@cru_t+10;
 
 			mes "[Gabriel Valentine]";
-			mes "7. Which attribute is the most effective on the Wind Ghost?";
+			mes "7. 哪一種屬性對 Wind Ghost 最有效？";
 			next;
-			if (select("Water:Earth:Fire:Wind") == 2)
+			if (select("水屬性:地屬性:火屬性:風屬性") == 2)
 				set .@cru_t,.@cru_t+10;
 
 			mes "[Gabriel Valentine]";
-			mes "8. Which monster is different from the other Demon monsters?";
+			mes "8. 下列哪一隻魔物與其他惡魔系魔物不同？";
 			next;
 			if (select("Sohee:Isis:Dokebi:Whisper") == 4)
 				set .@cru_t,.@cru_t+10;
 
 			mes "[Gabriel Valentine]";
-			mes "9. What effect does the Marionette Card have?";
+			mes "9. Marionette Card 有什麼效果？";
 			next;
-			if (select("Increase defense against Shadow attacks by 30 %:Increase defense against poison attacks by 30 %:Increase defense against Ghost attacks by 30 %:Increase defense against Neutral attacks by 30 %") == 3)
+			if (select("對暗屬性攻擊的防禦力增加 30%:對毒屬性攻擊的防禦力增加 30%:對幽靈屬性攻擊的防禦力增加 30%:對無屬性攻擊的防禦力增加 30%") == 3)
 				set .@cru_t,.@cru_t+10;
 
 			mes "[Gabriel Valentine]";
-			mes "10. Which of the following is an effective way to react when encountering a demon monster?";
+			mes "10. 遇到惡魔系魔物時，下列哪一種應對方式最有效？";
 			next;
-			if (select("Scream, 'Evil one, go away!':Offer your soul and get a deal.:Put Holy Water on a weapon and attack.:Put on a Deviruchi hat.") == 3)
+			if (select("大喊「邪惡的傢伙，快離開！」:獻出靈魂並與牠交易。:在武器上塗抹 Holy Water 後攻擊。:戴上 Deviruchi Hat。") == 3)
 				set .@cru_t,.@cru_t+10;
 		}
 		else {
 			mes "[Gabriel Valentine]";
-			mes "1. What level of 'Divine Protection' do you need to learn 'Demon Bane?'";
+			mes "1. Divine Protection 必須達到幾級，才能學習 Demon Bane？";
 			next;
-			if (select("Level 1:Level 2:Level 3:Level 4") == 3)
+			if (select("1 級:2 級:3 級:4 級") == 3)
 				set .@cru_t,.@cru_t+10;
 
 			mes "[Gabriel Valentine]";
-			mes "2. If your INT is 30, including INT bonuses from quipment, at level 55, how much HP does Level 5 Heal recover?";
+			mes "2. 如果你的 INT 為 30（包含裝備加成），等級為 55，Lv 5 Heal 可以恢復多少 HP？";
 			next;
 			if (select("396:440:484:528") == 2)
 				set .@cru_t,.@cru_t+10;
 
 			mes "[Gabriel Valentine]";
-			mes "3. With Level 7 Divine Protection, by how much is your defense against the Undead increased?";
+			mes "3. Divine Protection Lv 7 能讓你對不死系魔物的防禦力提高多少？";
 			next;
 			if (select("21:22:23:24") == 1)
 				set .@cru_t,.@cru_t+10;
 
 			mes "[Gabriel Valentine]";
-			mes "4. Which of the following spears can attack Nightmare, which is endowed with the Ghost attribute?";
+			mes "4. 下列哪一把長矛可以攻擊幽靈屬性的 Nightmare？";
 			next;
-			if (select("Lance:Bill Guisarme:Cresent scythe:Zephyrus") == 4)
+			if (select("Lance:Bill Guisarme:Crescent Scythe:Zephyrus") == 4)
 				set .@cru_t,.@cru_t+10;
 
 			mes "[Gabriel Valentine]";
-			mes "5. What level of 'Heal' do you need to learn 'Cure?'";
+			mes "5. Heal 必須達到幾級，才能學習 Cure？";
 			next;
-			if (select("Level 1:Level 2:Level 3:Level 4") == 2)
+			if (select("1 級:2 級:3 級:4 級") == 2)
 				set .@cru_t,.@cru_t+10;
 
 			mes "[Gabriel Valentine]";
-			mes "6. What is the attack speed when Level 3 Cavalier Mastery is learned?";
+			mes "6. 學會 Cavalier Mastery Lv 3 後，攻擊速度是多少？";
 			next;
-			if (select("70 % of normal speed:80 % of normal speed:90 % of normal speed:100 % of normal speed") == 2)
+			if (select("正常速度的 70%:正常速度的 80%:正常速度的 90%:正常速度的 100%") == 2)
 				set .@cru_t,.@cru_t+10;
 
 			mes "[Gabriel Valentine]";
-			mes "7. Which of the following is not correct of the Demon Bane skill?";
+			mes "7. 關於 Demon Bane 技能，下列哪一項敘述不正確？";
 			next;
-			if (select("Increase attack on Undead:Only Acolytes can learn the skill:When mastered, + 30 increase:Passive Skill") == 2)
+			if (select("增加對不死系魔物的攻擊力:只有服事能學習此技能:精通後增加 30 點:被動技能") == 2)
 				set .@cru_t,.@cru_t+10;
 
 			mes "[Gabriel Valentine]";
-			mes "8. How much SP does Level 7 Heal use?";
+			mes "8. Heal Lv 7 會消耗多少 SP？";
 			next;
 			if (select("30:31:33:35") == 2)
 				set .@cru_t,.@cru_t+10;
 
 			mes "[Gabriel Valentine]";
-			mes "9. What status cannot be";
-			mes "cured with the Cure skill?";
+			mes "9. 哪一種狀態無法";
+			mes "使用 Cure 技能解除？";
 			next;
-			if (select("Curse:Silence:Chaos:Blind") == 1)
+			if (select("詛咒:沉默:混亂:黑暗") == 1)
 				set .@cru_t,.@cru_t+10;
 
 			mes "[Gabriel Valentine]";
-			mes "10. What best describes a Crusader?";
+			mes "10. 下列哪一項最能描述十字軍？";
 			next;
-			if (select("One preparing for matrimony.:One preparing for the Holy War.:One preparing consummation.:One preparing potions.") == 2)
+			if (select("準備結婚的人。:為聖戰做準備的人。:準備圓房的人。:準備藥水的人。") == 2)
 				set .@cru_t,.@cru_t+10;
 
 		}
 		mes "[Gabriel Valentine]";
 		mes "Good work~";
-		mes "Well, first let me";
-		mes "look at your results.";
+		mes "好，首先讓我";
+		mes "看看你的測驗結果。";
 		next;
 		mes "[Gabriel Valentine]";
 		mes " " + strcharinfo(0) + "'s score";
@@ -727,74 +727,74 @@ prt_church,95,127,3	script	Crusader	745,{
 		if(.@cru_t == 100) {
 			set CRUS_Q, 8;
 			changequest 3011,3013;
-			mes "Superb! Now, it's time for";
-			mes "you to take the next test.";
+			mes "太棒了！現在該讓你";
+			mes "接受下一項測驗了。";
 			next;
 			mes "[Gabriel Valentine]";
-			mes "Go to Prontera Castle";
-			mes "and meet Bliant Piyord.";
-			mes "I will inform him that";
-			mes "he will be testing you next.";
+			mes "前往 Prontera Castle，";
+			mes "找 Bliant Piyord。";
+			mes "我會通知他，";
+			mes "接下來由他負責測驗。";
 			close;
 		}
 		else if(.@cru_t == 90) {
 			set CRUS_Q, 8;
 			changequest 3011,3013;
-			mes "Well done~ Now, it's time for";
-			mes "you to take the next test.";
+			mes "做得好～現在該讓你";
+			mes "接受下一項測驗了。";
 			next;
 			mes "[Gabriel Valentine]";
-			mes "Go to Prontera Castle";
-			mes "and meet Bliant Piyord.";
-			mes "I will inform him that";
-			mes "he will be testing you next.";
+			mes "前往 Prontera Castle，";
+			mes "找 Bliant Piyord。";
+			mes "我會通知他，";
+			mes "接下來由他負責測驗。";
 			close;
 		}
 		else if (.@cru_t == 80 && CRUS_Q == 7) {
 			set CRUS_Q,8;
 			changequest 3011,3013;
-			mes "Seems like you prepared a lot so I'll let you pass this time.";
-			mes "Hurry now and go take the next test.";
+			mes "看來你準備得很充分，這次就讓你通過吧。";
+			mes "快去參加下一項測驗吧。";
 			next;
 			mes "[Gabriel Valentine]";
-			mes "Go to the Prontera Castle and meet Bliant Piyord.";
-			mes "I will inform him to prepare the next test.";
+			mes "前往 Prontera Castle 找 Bliant Piyord。";
+			mes "我會通知他準備下一項測驗。";
 			close;
 		}
 		set CRUS_Q,7;
 		if(checkquest(3011) != -1) {
 			changequest 3011,3012;
 		}
-		mes "Hmmm... What a pity.";
-		mes "Go study some more and";
-		mes "take this test again, okay?";
+		mes "嗯……真可惜。";
+		mes "再多讀一些資料，";
+		mes "然後重新參加測驗，好嗎？";
 		next;
 		mes "[Gabriel Valentine]";
-		mes "Don't stress, you need to know a lot in order to pass this test. In any case, I'll be waiting right here. When you think you're ready, come back, alright?";
+		mes "別太緊張，想通過這項測驗，你需要具備很多知識。總之，我會在這裡等你。覺得準備好了就回來，好嗎？";
 		close;
 	} 
 	else if(CRUS_Q == 8 || CRUS_Q == 9) {
-		mes "Like I mentioned before, you should go to Prontera Castle and meet with Bliant Piyord to take your next test. Good luck, and become a Crusder soon, alright?";
+		mes "就像我之前說過的，你應該前往 Prontera Castle 找 Bliant Piyord，參加下一項測驗。祝你好運，希望你很快就能成為十字軍！";
 		close;
 	}
 	else if(CRUS_Q == 10) {
-		mes "What are you still doing here? You've already completed all the tests. Go talk to our leader, you're pretty much ready to become a Crusader now.";
+		mes "你還待在這裡做什麼？你已經完成所有測驗了。去找我們的領袖談談，你現在已經準備好成為十字軍了。";
 		next;
 		mes "[Gabriel Valentine]";
-		mes "You will soon join us in our preparations for the Holy War. Continue to live with faith after becoming a Crusader.";
+		mes "你很快就會加入我們，為聖戰做準備。成為十字軍後，也要繼續懷抱信仰生活。";
 		close;
 	}
-	mes "Mmm...?";
-	mes "It seems that you're";
-	mes "an aspiring Crusader...";
-	mes "But, it's not my turn";
-	mes "to test you quite yet.";
+	mes "嗯……？";
+	mes "看來你是";
+	mes "一位有志成為十字軍的人……";
+	mes "不過，現在還沒輪到我";
+	mes "負責測驗你。";
 	next;
 	mes "[Gabriel Valentine]";
-	mes "Finish those other tests,";
-	mes "and come to me once you're";
-	mes "instructed. Until then,";
-	mes "I'll see you later~";
+	mes "先完成其他測驗，";
+	mes "等你接到通知後，";
+	mes "再來找我。在那之前，";
+	mes "我們晚點再見～";
 	close;
 }
 
@@ -802,140 +802,140 @@ prt_church,95,127,3	script	Crusader	745,{
 //============================================================
 -	script	Patron Knight_	-1,{
 	mes "[Bliant Piyord]";
-	mes "Welcome.";
+	mes "歡迎光臨。";
 	if(BaseJob != Job_Swordman) {
 		if(BaseJob == Job_Crusader) {
 			mes "How goes";
 			mes "your training?";
 			next;
 			mes "[Bliant Piyord]";
-			mes "Develop your faith. From faith springs strength and discipline. Day after day, train yourself and become a great Crusader.";
+			mes "培養你的信仰。力量與紀律源自信仰。日復一日地磨練自己，成為一名偉大的十字軍。";
 			close;
 		}
 		else if(BaseJob == Job_Novice) {
-			mes "We are Crusaders,";
-			mes "warriors of holiness preparing for the great Holy War that is to come.";
+			mes "我們是十字軍，";
+			mes "為即將到來的偉大聖戰做準備的神聖戰士。";
 			next;
 			mes "[Bliant Piyord]";
-			mes "Are you interested";
-			mes "in becoming a Crusader?";
-			mes "We are always waiting";
-			mes "for more capable men and";
-			mes "women to join our ranks.";
+			mes "你有興趣";
+			mes "成為十字軍嗎？";
+			mes "我們一直期待";
+			mes "更多有能力的男性與女性";
+			mes "加入我們的行列。";
 			next;
 			mes "[Bliant Piyord]";
-			mes "Train as a Swordsman and come to us when you think you are ready. If you have been called by Odin to become a Crusader, that would be even better.";
+			mes "先以劍士身分接受訓練，覺得準備好後再來找我們。如果你受到 Odin 感召而成為十字軍，那就更好了。";
 			close;
 		}
-		mes "We are Crusaders,";
-		mes "warriors of holiness preparing for the great Holy War that is to come.";
+		mes "我們是十字軍，";
+		mes "為即將到來的偉大聖戰做準備的神聖戰士。";
 		next;
 		mes "[Bliant Piyord]";
-		mes "Even in these relatively peaceful times, our training is ceaseless. We must be ready for the day with the tides of darkness shall rush against mankind...";
+		mes "即使在這相對和平的時代，我們也從未停止訓練。我們必須為黑暗浪潮席捲人類的那一天做好準備……";
 		close;
 	}
 	else if(CRUS_Q == 0) {
-		mes "We are Crusaders,";
-		mes "warriors of holiness preparing for the great Holy War that is to come.";
+		mes "我們是十字軍，";
+		mes "為即將到來的偉大聖戰做準備的神聖戰士。";
 		next;
 		mes "[Bliant Piyord]";
-		mes "Are you interested";
-		mes "in becoming a Crusader?";
-		mes "We are always waiting";
-		mes "for more capable men and";
-		mes "women to join our ranks.";
+		mes "你有興趣";
+		mes "成為十字軍嗎？";
+		mes "我們一直期待";
+		mes "更多有能力的男性與女性";
+		mes "加入我們的行列。";
 		next;
 		mes "[Bliant Piyord]";
-		mes "To become a Crusader, you must train until you are Job Level 40. For more details, please speak with our leader inside.";
+		mes "想成為十字軍，你必須訓練到職業等級 40。詳細資訊請進去和我們的領袖交談。";
 		next;
 		mes "[Bliant Piyord]";
 		mes "May Odin";
-		mes "be with you...";
+		mes "與你同在……";
 		close;
 	}
 	else if(CRUS_Q == 8 || CRUS_Q == 9) {
 		if (CRUS_Q == 8) {
 			mes "It's nice";
-			mes "to meet you.";
-			mes "It is now time";
-			mes "for your final test.";
+			mes "見到你。";
+			mes "現在是時候";
+			mes "進行你的最後一項測驗了。";
 			next;
 			mes "[Bliant Piyord]";
-			mes "My name is Bliant Piyord and I too, am preparing for the Holy War. It must've been quite a hassle to come all this way.";
+			mes "我叫 Bliant Piyord，我也正在為聖戰做準備。你一路來到這裡，想必費了不少工夫。";
 			next;
 			mes "[Bliant Piyord]";
-			mes "This test will gauge your skills in battle. Only those with great fighting ability can become Crusaders.";
+			mes "這項測驗將評估你的戰鬥技巧。只有具備卓越戰鬥能力的人，才能成為十字軍。";
 			next;
 			mes "[Bliant Piyord]";
-			mes "To take the battle test, bring";
-			mes "1 ^3355FFHoly Water^000000. This will be used to purify you prior to taking the test.";
+			mes "參加戰鬥測驗時，請帶來";
+			mes "1 個 ^3355FFHoly Water^000000。測驗開始前，我會用它為你淨化。";
 			if(checkquest(3013) != -1) {
 				changequest 3013,3014;
 			}
 			next;
 			mes "[Bliant Piyord]";
-			mes "Well then...";
+			mes "那麼……";
 			mes "Shall we";
-			mes "begin right away?";
-			mes "Or do you need time";
-			mes "to prepare yourself?";
+			mes "立刻開始嗎？";
+			mes "還是你需要一些時間";
+			mes "做好準備？";
 		}
 		else {
-			mes "Are you prepared";
-			mes "for the test now?";
+			mes "你現在準備好";
+			mes "參加測驗了嗎？";
 			next;
 			mes "[Bliant Piyord]";
-			mes "Would you like to begin now, or do you still need time to make preparations?";
+			mes "你想現在開始，還是仍需要一些時間做準備？";
 		}
 		next;
-		if (select("I would like to begin.:Give me some time to prepare.") == 1) {
+		if (select("我想現在開始。:請給我一些時間準備。") == 1) {
 			if(getequipid(EQI_ACC_L) != 2608 && getequipid(EQI_ACC_R) != 2608) {
 				mes "[Bliant Piyord]";
-				mes "Just a second, you do not have a Rosary equipped. As a Crusader, you must always have a Rosary on your person.";
+				mes "等一下，你沒有裝備 Rosary。身為十字軍，你必須隨身佩戴 Rosary。";
 				next;
 				mes "[Bliant Piyord]";
-				mes "Come back and take";
-				mes "the test after you";
+				mes "準備好 Rosary 後，";
+				mes "再回來參加";
 				mes "have a Rosary.";
 				close;
 			}
 			else if(countitem(523) < 1) {
 				mes "[Bliant Piyord]";
-				mes "For the battle test, please prepare one ^3355FFHoly water^000000.";
-				mes "I told you just to purify the candidates.";
+				mes "戰鬥測驗請準備 1 個 ^3355FFHoly Water^000000。";
+				mes "我不是說過這只是用來淨化考生嗎？";
 				next;
 				mes "[Bliant Piyord]";
-				mes "Get prepares and come back to here.";
-				mes "I will wait for you.";
+				mes "準備好後再回到這裡。";
+				mes "我會在這裡等你。";
 				close;
 			}
 			delitem 523, 1; //Holy Water
 			mes "[Bliant Piyord]";
-			mes "Then, I'll start";
-			mes "the test. You will";
-			mes "be purified with the";
-			mes "Holy Water you prepared.";
+			mes "那麼，我現在就開始";
+			mes "測驗。你將會";
+			mes "使用你準備的";
+			mes "Holy Water 接受淨化。";
 			next;
 			mes "[Bliant Piyord]";
 			mes "...............";
 			next;
 			mes "[Bliant Piyord]";
 			mes "Let's begin.";
-			mes "Go and enter";
-			mes "the waiting room.";
-			mes "Defeat the monsters";
-			mes "that appear in";
+			mes "請前往並進入";
+			mes "等候室。";
+			mes "擊敗出現的";
+			mes "所有魔物，";
 			mes "the 4 stages.";
 			close2;
 			warp "job_cru",24,169;
 			end;
 		}
 		mes "[Bliant Piyord]";
-		mes "Prepare 1 ^3355FFHoly Water^000000 to take the battle test. As I've said, it will be used to purify you prior to taking the test.";
+		mes "參加戰鬥測驗前，請準備 1 個 ^3355FFHoly Water^000000。如我所說，測驗開始前會用它為你淨化。";
 		next;
 		mes "[Bliant Piyord]";
-		mes "Come back and take";
-		mes "the test after you";
+		mes "準備好 Rosary 後，";
+		mes "再回來參加";
 		mes "have prepared";
 		mes "1 Holy Water.";
 		mes "I shall be";
@@ -943,32 +943,32 @@ prt_church,95,127,3	script	Crusader	745,{
 		close;
 	} 
 	else if(CRUS_Q == 10) {
-		mes "Congratulations.";
-		mes "You have completed";
-		mes "all the tests to";
+		mes "恭喜你。";
+		mes "你已經完成";
+		mes "所有測驗，";
 		mes "become a Crusader.";
 		next;
 		mes "[Bliant Piyord]";
-		mes "Go talk to our";
+		mes "去和我們的";
 		mes "leader inside.";
-		mes "We welcome you into";
-		mes "the ranks of those";
-		mes "preparing for the";
-		mes "coming Holy War.";
+		mes "我們歡迎你加入";
+		mes "為即將到來的";
+		mes "聖戰做準備的";
+		mes "十字軍行列。";
 		close;
 	}
-	mes "Are you not one of the ones in the process of becoming a Crusader?";
+	mes "你不是正在接受十字軍訓練的人嗎？";
 	next;
 	mes "[Bliant Piyord]";
-	mes "It's not your turn";
-	mes "to take my test yet.";
-	mes "Come back after taking";
-	mes "all the other tests.";
+	mes "現在還沒輪到你";
+	mes "參加我的測驗。";
+	mes "完成其他所有";
+	mes "測驗後再回來。";
 	next;
 	mes "[Bliant Piyord]";
-	mes "I'll see you soon.";
-	mes "May Odin's blessings";
-	mes "be with you.";
+	mes "我們很快再見。";
+	mes "願 Odin 的祝福";
+	mes "與你同在。";
 	close;
 }
 
@@ -1209,18 +1209,18 @@ OnDead:
 //----------------------------------------------------------------------------
 job_cru,24,187,4	script	Patron Knight#2	751,{
 	mes "[Bliant Piyord]";
-	mes "Welcome.";
-	mes "You will take";
-	mes "the last test here.";
-	mes "If you are ready for";
-	mes "the test, enter the";
+	mes "歡迎光臨。";
+	mes "你將在這裡";
+	mes "進行最後一項測驗。";
+	mes "如果你已經準備好";
+	mes "參加測驗，請進入";
 	mes "waiting room.";
 	next;
 	mes "[Bliant Piyord]";
-	mes "Only one person can take the test at a time. If someone else is already testing, please wait until the testing area is made available once again.";
+	mes "一次只能有一個人參加測驗。如果有人正在測驗，請等到測驗區再次開放。";
 	next;
 	mes "[Bliant Piyord]";
-	mes "Each person will get 4 minutes to complete the test. If you wish to leave in the middle of the test, please disconnect from the game.";
+	mes "每位考生有 4 分鐘完成測驗。如果你想在測驗途中離開，請直接中斷遊戲連線。";
 	close;
 }
 
@@ -1248,15 +1248,15 @@ OnStart:
 job_cru,168,17,0	script	Zombie Guide	-1,2,2,{
 OnTouch_:
 	mes "[Bliant Piyord]";
-	mes "Go forth and defeat all";
-	mes "the monsters that appear.";
-	mes "You will not pass if any";
+	mes "出發吧，擊敗所有";
+	mes "出現的魔物。";
+	mes "如果有任何魔物";
 	mes "are remaining.";
 	next;
 	mes "[Bliant Piyord]";
-	mes "You will be given";
-	mes "4 minutes. Go forth";
-	mes "and do your best...";
+	mes "你有";
+	mes "4 分鐘的時間。出發吧，";
+	mes "盡全力完成測驗……";
 	close;
 }
 

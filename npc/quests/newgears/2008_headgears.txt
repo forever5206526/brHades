@@ -108,7 +108,7 @@ gef_fild05,80,149,3	script	Myu#08_hat	877,{
 		if(checkquest(7055,HUNTING) == 2) {
 			mes "[Myu]";
 			mes "Did you think I didn't know what you have done?";
-			mes "Huh?";
+			mes "咦？";
 			next;
 			mes "[Myu]";
 			mes "How..just how could you kill those precious children..?";
@@ -201,7 +201,7 @@ gef_fild05,80,149,3	script	Myu#08_hat	877,{
 
 morocc_in,137,102,5	script	Trainee#2008hat01	82,{
 	mes "[Trainee Elgo]";
-	mes "Welcome.";
+	mes "歡迎光臨。";
 	mes "Please talk to our teacher if you are here to make a dyes.";
 	mes "And talk to my friend next to me if it is about the delivery.";
 	next;

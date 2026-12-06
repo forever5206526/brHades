@@ -22,12 +22,12 @@ alberta_in,53,43,6	script	Merchant#mer	86,{
 			mes "What happened?";
 			next;
 			mes "[Chief Mahnsoo]";
-			mes "Whoa...";
+			mes "哇……";
 			mes "You've actually been to Valhalla?! Wow, you've come a long way...";
 			next;
 			if (!callfunc("F_CanChangeJob")) {
 				mes "[Chief Mahnsoo]";
-				mes "Hmmm...";
+				mes "嗯……";
 				mes "It seems that you're not ready to become a Merchant again. Go finish learning the Basic Novice Skills first.";
 				next;
 				mes "[Chief Mahnsoo]";

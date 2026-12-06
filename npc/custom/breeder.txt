@@ -1,27 +1,27 @@
-//===== rAthena Script =======================================
-//= Universal Rental NPC
-//===== By: ==================================================
+//===== rAthena 腳本 =======================================
+//= 通用租借 NPC
+//===== 作者： ================================================
 //= Euphy
-//===== Current Version: =====================================
+//===== 目前版本： ============================================
 //= 1.0a
-//===== Compatible With: =====================================
-//= rAthena Project
-//===== Description: =========================================
-//= One-click automatic mount rentals.
+//===== 相容於： ==============================================
+//= rAthena 專案
+//===== 說明： ================================================
+//= 一鍵自動租借坐騎。
 //============================================================
 
 prontera,124,201,1	script	Universal Rental NPC	726,{
 	if (ismounting()) {
-		message strcharinfo(0),"You must first remove your mount.";
+		message strcharinfo(0),"請先解除坐騎。";
 		end;
 	} else if (((eaclass()&EAJ_THIRDMASK)==EAJ_RANGER) && !countitem(6124)) {
 		if (!checkfalcon() && getskilllv("HT_FALCON") && !checkwug()) {
-			if(select(" ~ Falcon: ~ Warg")==1) setfalcon;
-			else getitem 6124,1; //Wolf's_Flute
-		} else getitem 6124,1; //Wolf's_Flute
+			if(select(" ~ 獵鷹： ~ 狼")==1) setfalcon;
+			else getitem 6124,1; // 狼笛（Wolf's_Flute）
+		} else getitem 6124,1; // 狼笛（Wolf's_Flute）
 	} else if (((eaclass()&EAJ_THIRDMASK)==EAJ_MECHANIC) && !checkcart() && getskilllv("MC_PUSHCART")) {
 		if (!checkmadogear() && getskilllv("NC_MADOLICENCE")) {
-			if(select(" ~ Cart: ~ Mado")==1) setcart;
+			if(select(" ~ 手推車: ~ 魔導機甲")==1) setcart;
 			else setmadogear;
 		} else setcart;
 	} else if (!checkcart() && getskilllv("MC_PUSHCART")) setcart;
@@ -31,7 +31,7 @@ prontera,124,201,1	script	Universal Rental NPC	726,{
 		else setriding;
 	} else if (!checkmadogear() && getskilllv("NC_MADOLICENCE")) setmadogear;
 	else {
-		message strcharinfo(0),"You do not meet requirements to rent.";
+		message strcharinfo(0),"你不符合租借條件。";
 		end;
 	}
 	specialeffect2 EF_TEIHIT3;

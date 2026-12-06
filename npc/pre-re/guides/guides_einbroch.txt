@@ -21,7 +21,7 @@
 einbroch,72,202,4	script	Guide#ein::EinGuide	852,{
 	cutin "ein_soldier",2;
 	mes "[Einbroch Guide]";
-	mes "Welcome";
+	mes "歡迎";
 	mes "to Einbroch,";
 	mes "the City of Steel.";
 	mes "Please ask me if you";
@@ -32,7 +32,7 @@ einbroch,72,202,4	script	Guide#ein::EinGuide	852,{
 		switch(select("City Guide.:Remove Marks from Mini-Map.:Notice.:Cancel.")) {
 		case 1:
 			mes "[Einbroch Guide]";
-			mes "Please select";
+			mes "請選擇";
 			mes "a location from";
 			mes "the following menu.";
 			if (.@compass_check == 0) {
@@ -220,7 +220,7 @@ einbech,67,37,4	script	Guide#4ein::EinGuide2	852,{
 		switch(select("City Guide.:Remove Marks from Mini-Map.:Notice.:Cancel.")) {
 		case 1:
 			mes "[Einbech Guide]";
-			mes "Please select";
+			mes "請選擇";
 			mes "a location from";
 			mes "the following menu.";
 			if (.@compass_check == 0) {

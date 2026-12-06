@@ -264,7 +264,7 @@ p_track01,67,45,5	script	Medal Distributor#single	845,{
 	}
 	if (countitem("Monster_Ticket")) {// 7514
 		mes "[Medal Distributor]";
-		mes "Hello there~";
+		mes "你好呀～";
 		mes "If you've wagered on the";
 		mes "winning monster in a recent";
 		mes "race, then you can exchange";
@@ -363,7 +363,7 @@ p_track01,67,45,5	script	Medal Distributor#single	845,{
 		}
 	}
 	mes "[Medal Distributor]";
-	mes "Hello there~";
+	mes "你好呀～";
 	mes "If you've wagered on the";
 	mes "winning monster in a recent";
 	mes "race, then you can exchange";
@@ -453,7 +453,7 @@ p_track01,76,36,1	script	Exit Guide#single	798,{
 	mes "you outside. Would you like";
 	mes "to leave the arena right now?";
 	next;
-	if (select("Yes:No") == 2) {
+	if (select("是:否") == 2) {
 		mes "[Exit Guide]";
 		mes "Alright, then.";
 		mes "Just let me know";
@@ -463,7 +463,7 @@ p_track01,76,36,1	script	Exit Guide#single	798,{
 	}
 	if (!countitem(7514)) {
 		mes "[Exit Guide]";
-		mes "Thank you for";
+		mes "感謝你";
 		mes "your patronage, and";
 		mes "I hope that you come";
 		mes "visit us again soon~";
@@ -624,7 +624,7 @@ hugel,58,72,6	script	Eckar Ellebird#single	798,{
 		mes "to watch, the fee is 500 zeny";
 		mes "for spectators. Would you like to enter the Monster Race Arena?";
 		next;
-		if (select("Enter:Cancel") == 2) {
+		if (select("進入:取消") == 2) {
 			mes "[Eckar Ellebird]";
 			mes "Alright, then. If you'd like";
 			mes "to wager on a monster";
@@ -636,7 +636,7 @@ hugel,58,72,6	script	Eckar Ellebird#single	798,{
 		}
 		if (Zeny > 499) {
 			mes "[Eckar Ellebird]";
-			mes "Thank you~";
+			mes "謝謝你～";
 			mes "I hope you enjoy";
 			mes "watching this race!";
 			Zeny -= 500;
@@ -647,7 +647,7 @@ hugel,58,72,6	script	Eckar Ellebird#single	798,{
 		}
 		mes "[Eckar Ellebird]";
 		mes "I'm sorry, but you don't";
-		mes "have enough money to pay";
+		mes "無法購買這麼多 pay";
 		mes "the 500 zeny spectator fee.";
 		close;
 	}
@@ -671,7 +671,7 @@ p_track01,39,49,3	script	Game Guide#single	845,{
 	mes "[Game Guide]";
 	mes "Welcome to the";
 	mes "Monster Race Arena.";
-	mes "How can I help you?";
+	mes "有什麼需要我幫忙的嗎？";
 	next;
 	switch(select("Monster Race Info:Wager Info:Ticket Redemption Info")) {
 	case 1:
@@ -1215,7 +1215,7 @@ hugel,62,69,1	script	Eckar Erenes#double	798,{
 		mes "to watch, the fee is 500 zeny";
 		mes "for spectators. Would you like to enter the Monster Race Arena?";
 		next;
-		if (select("Enter:Cancel") == 2) {
+		if (select("進入:取消") == 2) {
 			mes "[Eckar Erenes]";
 			mes "Alright, then. If you'd like";
 			mes "to wager on a monster";
@@ -1227,7 +1227,7 @@ hugel,62,69,1	script	Eckar Erenes#double	798,{
 		}
 		if (Zeny > 499) {
 			mes "[Eckar Erenes]";
-			mes "Thank you~";
+			mes "謝謝你～";
 			mes "I hope you enjoy";
 			mes "watching this race!";
 			Zeny -= 500;
@@ -1238,7 +1238,7 @@ hugel,62,69,1	script	Eckar Erenes#double	798,{
 		}
 		mes "[Eckar Erenes]";
 		mes "I'm sorry, but you don't";
-		mes "have enough money to pay";
+		mes "無法購買這麼多 pay";
 		mes "the 500 zeny spectator fee.";
 		close;
 	}
@@ -1326,7 +1326,7 @@ p_track02,73,22,1	script	Ticket Helper#2	899,{
 				mes "Are you sure you want";
 				mes "to choose this monster?";
 				next;
-				if (select("Yes:No") == 2) {
+				if (select("是:否") == 2) {
 					mes "[Ticket Helper]";
 					mes "You have canceled";
 					mes "your wager. Okay,";
@@ -1449,7 +1449,7 @@ p_track02,39,49,3	script	Game Guide#double	845,{
 	mes "[Game Guide]";
 	mes "Welcome to the";
 	mes "Monster Race Arena.";
-	mes "How can I help you?";
+	mes "有什麼需要我幫忙的嗎？";
 	next;
 	switch(select("Monster Race Info:Wager Info:Ticket Redemption Info")) {
 	case 1:
@@ -1553,7 +1553,7 @@ p_track02,67,45,5	script	Medal Distributor#medal	845,{
 		close;
 	}
 	mes "[Medal Distributor]";
-	mes "Hello there~";
+	mes "你好呀～";
 	mes "If you've wagered on the";
 	mes "winning monster in a recent";
 	mes "race, then you can exchange";
@@ -1649,7 +1649,7 @@ p_track02,76,38,1	script	Exit Guide#double	798,{
 	mes "you outside. Would you like";
 	mes "to leave the arena right now?";
 	next;
-	if (select("Yes:No") == 2) {
+	if (select("是:否") == 2) {
 		mes "[Exit Guide]";
 		mes "Alright, then.";
 		mes "Just let me know";
@@ -1659,7 +1659,7 @@ p_track02,76,38,1	script	Exit Guide#double	798,{
 	}
 	if (!countitem(7514)) {
 		mes "[Exit Guide]";
-		mes "Thank you for";
+		mes "感謝你";
 		mes "your patronage, and";
 		mes "I hope that you come";
 		mes "visit us again soon~";
@@ -2208,7 +2208,7 @@ ein_in01,85,208,5	script	Ei'felle#repay01	854,{
 				setarray .@weapon_id, 1918,1913;
 				break;		
 		}
-		.@j = select (.@weapon$+":Cancel") - 1;
+		.@j = select (.@weapon$+":取消") - 1;
 		explode(.@weapon$,.@weapon$,":");
 		if (.@j == getarraysize(.@weapon$)) close;
 		callsub S_BonusReward,1500,.@weapon_id[.@j];
@@ -2438,7 +2438,7 @@ S_Reward:
 			case 1:
 				mes "[Ei'felle]";
 				mes "Th-thank you!";
-				mes "Thank you so much!";
+				mes "真的非常感謝你！";
 				mes "Your help will greatly";
 				mes "advance my research,";
 				mes "and I promise to repay";
@@ -2449,7 +2449,7 @@ S_Reward:
 				close;
 			case 2:
 				mes "[Ei'felle]";
-				mes "Alright, please enter the";
+				mes "好，請重新輸入";
 				mes "number of medals that";
 				mes "you're willing to give me.";
 				mes "Please don't enter any";
@@ -2477,7 +2477,7 @@ S_Reward:
 				}
 				if (countitem("Marvelous_Medal") < .@input) {
 					mes "[Ei'felle]";
-					mes "I'm sorry, but I don't";
+					mes "很抱歉，我想你";
 					mes "think you have that many";
 					mes "medals with you. Make sure";
 					mes "that you offer me an amount of";
@@ -2487,7 +2487,7 @@ S_Reward:
 				} else {
 					mes "[Ei'felle]";
 					mes "Th-thank you!";
-					mes "Thank you so much!";
+					mes "真的非常感謝你！";
 					mes "Your help will greatly";
 					mes "advance my research,";
 					mes "and I promise to repay";
@@ -2948,7 +2948,7 @@ hugel,5,5,3	script	Monster Race Manager	868,{
 		mes "Error.";
 	} else if (.@i == -1) {
 		mes "[Monster Race Manager]";
-		mes "Incorrect password.";
+		mes "密碼錯誤。";
 	} else if (.@i == 1) {
 		mes "[Monster Race Manager]";
 		switch(.@select) {

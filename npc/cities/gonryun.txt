@@ -1,148 +1,148 @@
-//===== rAthena Script =======================================
-//= Kunlun Town
+//===== rAthena 腳本 =======================================
+//= 崑崙村
 //===== By: ==================================================
 //= x[tsk], KarLaeda
-//===== Current Version: =====================================
+//===== 目前版本：==========================================
 //= 1.6
-//===== Compatible With: =====================================
-//= rAthena Project
-//===== Description: =========================================
-//= [Official Conversion]
-//= Kunlun Town Script
-//===== Additional Comments: =================================
-//= 1.5 Rescripted to Aegis 10.3 standards. [L0ne_W0lf]
-//=     Moved Lost Knife mini-quest to quest file.
-//= 1.6 Moved Alberta NPC to pre-re/re paths. [Euphy]
+//===== 相容專案：==========================================
+//= rAthena 專案
+//===== 腳本說明：==========================================
+//= [官方版本轉換]
+//= 崑崙村 NPC 腳本
+//===== 其他備註：==========================================
+//= 1.5 依照 Aegis 10.3 標準重新編寫。[L0ne_W0lf]
+//=     將遺失的小刀迷你任務移至任務檔案。
+//= 1.6 將艾爾貝塔 NPC 移至 pre-re／re 路徑。[Euphy]
 //============================================================
 
-// Kunlun Transportation
+// 崑崙村交通服務
 //============================================================
 -	script	::Kunlun_Envoy_gonryun	-1,{
 	mes "[Wa Bai Hu]";
-	mes "Good day~";
-	mes "Let me invite you all";
-	mes "to my homeland, Kunlun.";
-	mes "It is my honor to guide";
-	mes "such distinguished quests from";
-	mes "the Rune-Midgarts kingdom.";
+	mes "您好～";
+	mes "讓我邀請各位";
+	mes "來到我的故鄉崑崙。";
+	mes "能夠帶領";
+	mes "來自盧恩米德加茲王國的";
+	mes "尊貴訪客，是我的榮幸。";
 	next;
-	switch(select("About Kunlun:Visit Kunlun:Cancel")) {
+	switch(select("關於崑崙:前往崑崙:取消")) {
 	case 1:
 		mes "[Wa Bai Hu]";
-		mes "Kunlun is a beautiful place,";
-		mes "rich with history, and its";
-		mes "own traditions. I also think";
-		mes "Kunlun is the best place for";
-		mes "sightseeing.";
+		mes "崑崙是個美麗的地方，";
+		mes "擁有悠久的歷史與";
+		mes "獨特的傳統。我也認為";
+		mes "崑崙是最適合觀光的";
+		mes "地方。";
 		next;
 		mes "[Wa Bai Hu]";
-		mes "When you arrive at the harbor of";
-		mes "Kunlun, you'll be able to see";
-		mes "miniature replicas of";
-		mes "buildings found in Alberta";
-		mes "and Prontera.";
+		mes "抵達崑崙港口時，";
+		mes "您就能看見";
+		mes "艾爾貝塔與普隆德拉建築的";
+		mes "微縮模型，";
+		mes "就在港口附近。";
 		next;
 		mes "[Wa Bai Hu]";
-		mes "After enjoying a nice, leisurely";
-		mes "stroll, step into the beautiful";
-		mes "column of light that will take";
-		mes "you up into the clouds to";
-		mes "Kunlun Village.";
+		mes "悠閒地散步一番後，";
+		mes "請踏入那道美麗的";
+		mes "光柱，它會帶您";
+		mes "穿越雲層，前往";
+		mes "崑崙村。";
 		next;
 		mes "[Wa Bai Hu]";
-		mes "I've heard that on the";
-		mes "Rune-Midgarts continent,";
-		mes "there is another city that is";
-		mes "is kept aloft in the sky by";
-		mes "an ancient, mysterious power...";
+		mes "我聽說在";
+		mes "盧恩米德加茲大陸上，";
+		mes "還有另一座城市";
+		mes "靠著古老而神祕的力量";
+		mes "漂浮在天空中……";
 		next;
 		mes "[Wa Bai Hu]";
-		mes "Well, my Kunlun also floats";
-		mes "in the air, but without any";
-		mes "so called technology or";
-		mes "power supply. We consider";
-		mes "our land especially blessed...";
+		mes "嗯，我們崑崙也漂浮";
+		mes "在空中，不過並沒有使用";
+		mes "所謂的科技或";
+		mes "能源供應。我們認為";
+		mes "這片土地受到特別的祝福……";
 		next;
 		mes "[Wa Bai Hu]";
-		mes "When you're in Kunlun, don't";
-		mes "forget to try our specialties";
-		mes "such as the giant dumpling or the heaven peach.";
+		mes "來到崑崙時，別忘了";
+		mes "品嚐我們的特色美食，";
+		mes "例如巨型水餃與天桃。";
 		next;
 		mes "[Wa Bai Hu]";
-		mes "You'd better prepare yourself";
-		mes "if you are planning to visit";
-		mes "the Kunlun dungeon. I must";
-		mes "say, that is not a safe place to go for fun.";
+		mes "如果打算前往崑崙";
+		mes "地下城，最好先做好";
+		mes "準備。我必須提醒您，";
+		mes "那裡可不是適合遊玩的安全場所。";
 		next;
 		mes "[Wa Bai Hu]";
-		mes "If you are interested in visiting";
-		mes "Kunlun, do not hesitate to let";
-		mes "me know. It's my great pleasure";
-		mes "to serve you, honorable guest.";
+		mes "如果您有興趣造訪";
+		mes "崑崙，請隨時告訴我。";
+		mes "能為您服務是我的";
+		mes "榮幸，尊貴的客人。";
 		close;
 	case 2:
 		mes "[Wa Bai Hu]";
-		mes "Excellent choice, I am glad";
-		mes "to have you as our guest~";
-		mes "However, a small fee is required";
-		mes "to board the ship to Kunlun.";
+		mes "真是明智的選擇，我很高興";
+		mes "能接待您這位貴客～";
+		mes "不過，搭船前往崑崙";
+		mes "需要支付一筆小額費用。";
 		next;
 		mes "[Wa Bai Hu]";
-		mes "We ask that you pay 10,000 zeny";
-		mes "prior to departure. That fee also";
-		mes "covers the cost of returning";
-		mes "to Alberta. I am ready to guide";
-		mes "you to Kunlun at any time.";
+		mes "請在出發前支付 10,000 Zeny，";
+		mes "這筆費用也包含";
+		mes "返回艾爾貝塔的船資。";
+		mes "我隨時都能帶您";
+		mes "前往崑崙。";
 		next;
 		mes "[Wa Bai Hu]";
-		mes "Would you like to board?";
+		mes "您要搭船嗎？";
 		next;
-		if (select("To Kunlun~!:No.") == 1) {
+		if (select("前往崑崙～！:不了。") == 1) {
 			if (Zeny > 9999) {
 				mes "[Wa Bai Hu]";
-				mes "Thank you, let me guide you there immediately.";
+				mes "感謝您，讓我立刻帶您前往。";
 				close2;
 				set Zeny, Zeny-10000;
 				warp "gon_fild01",258,82;
 				end;
 			}
 			mes "[Wa Bai Hu]";
-			mes "I am sorry, but you must have";
-			mes "10,000 zeny to travel to Kunlun.";
-			mes "Please make sure you have enough";
-			mes "zeny with you. Thank you, and";
-			mes "please come again.";
+			mes "很抱歉，您必須持有";
+			mes "10,000 Zeny 才能前往崑崙。";
+			mes "請確認您身上有足夠的";
+			mes "Zeny。感謝您的惠顧，";
+			mes "歡迎再次光臨。";
 			close;
 		}
 		mes "[Wa Bai Hu]";
-		mes "I see. However, whenever you";
-		mes "change your mind, please let";
-		mes "me know. It would be a great";
-		mes "please to serve you, most";
-		mes "honorable guest.";
+		mes "我明白了。不過，無論何時";
+		mes "只要您改變心意，請告訴我。";
+		mes "能為您服務將是我的";
+		mes "榮幸，最尊貴的";
+		mes "客人。";
 		close;
 	case 3:
 		mes "[Wa Bai Hu]";
-		mes "I see. However, whenever you";
-		mes "change your mind, please let me";
-		mes "know. It would be a great pleasure to serve you, most honorable guest.";
+		mes "我明白了。不過，無論何時";
+		mes "只要您改變心意，請告訴我。";
+		mes "能為您這位最尊貴的客人服務，是我的榮幸。";
 		close;
 	}
 }
 
 gon_fild01,255,79,7	script	Kunlun Envoy#gon2	776,{
 	mes "[Wa Bai Hu]";
-	mes "So, did you enjoy your trip?";
-	mes "I guess it's the time for you to";
-	mes "go home. The ship to Rune-Midgarts is ready to depart at any time.";
+	mes "那麼，這趟旅程還愉快嗎？";
+	mes "我想您差不多該";
+	mes "回家了。返回盧恩米德加茲的船隨時都能出發。";
 	next;
-	if (select("Go back to Alberta:Cancel") == 1) {
+	if (select("返回艾爾貝塔:取消") == 1) {
 		mes "[Wa Bai Hu]";
-		mes "Please come again.";
-		mes "I hope you will let your friends";
-		mes "know about Kunlun when you get";
-		mes "back. Now, let me guide you";
-		mes "back to Alberta.";
+		mes "歡迎再次光臨。";
+		mes "希望您回去後能將崑崙的美好";
+		mes "告訴您的朋友。現在讓我";
+		mes "帶您";
+		mes "返回艾爾貝塔。";
 		close2;
 		if (checkre(0))
 			warp "alberta",245,87;
@@ -151,132 +151,132 @@ gon_fild01,255,79,7	script	Kunlun Envoy#gon2	776,{
 		end;
 	}
 	mes "[Wa Bai Hu]";
-	mes "Take your time, my guest.";
-	mes "There should be many places";
-	mes "you may have missed.";
+	mes "請慢慢來，貴客。";
+	mes "這裡應該還有許多地方";
+	mes "值得您繼續探索。";
 	close;
 }
 
 gon_fild01,187,239,7	script	Kunlun Envoy#gon3	776,{
 	mes "[Zhang Quing Long]";
-	mes "Please head north to enter Kunlun.";
-	mes "I hope you will have a great time";
-	mes "while staying in Kunlun.";
+	mes "請往北方前進，即可進入崑崙。";
+	mes "希望您在崑崙停留期間";
+	mes "能夠玩得愉快。";
 	close;
 }
 
 gonryun,153,64,7	script	Kunlun Envoy#gon4	776,{
 	mes "[Zhang Quing Long]";
-	mes "Please make yourself comfortable.";
-	mes "If you want to go back, I will";
-	mes "be more than happy to guide you";
-	mes "to the ship to Alberta.";
+	mes "請隨意參觀。";
+	mes "如果您想回去，我很樂意";
+	mes "帶您前往";
+	mes "返回艾爾貝塔的船邊。";
 	next;
-	if (select("Go back to the harbor:Cancel") == 1) {
+	if (select("返回港口:取消") == 1) {
 		mes "[Zhang Quing Long]";
-		mes "I hope you enjoyed your trip.";
-		mes "Now, let me guide you back";
-		mes "to the harbor.";
+		mes "希望您旅途愉快。";
+		mes "現在讓我帶您";
+		mes "返回港口。";
 		close2;
 		warp "gon_fild01",258,82;
 		end;
 	}
 	mes "[Zhang Quing Long]";
-	mes "Take your time, my guest.";
-	mes "There should be many places";
-	mes "you may have missed.";
+	mes "請慢慢來，貴客。";
+	mes "這裡應該還有許多地方";
+	mes "值得您繼續探索。";
 	close;
 }
 
-// Generic Kunlun NPCs
+// 崑崙村一般 NPC
 //============================================================
 gonryun,200,82,3	script	Jian Chung Xun#gon	774,{
 	mes "[Jian Chung Xun]";
-	mes "I simply adore festivals.";
-	mes "That's why I love this town.";
-	mes "This town makes me feel like I am";
-	mes "in the middle of a festival all year round.";
+	mes "我非常喜歡慶典。";
+	mes "這就是我喜歡這座城鎮的原因。";
+	mes "這座城鎮讓我覺得自己";
+	mes "彷彿一年到頭都置身於慶典之中。";
 	close;
 }
 
 gonryun,268,88,3	script	Liang Zhun Bu#gon	776,{
 	mes "[Liang Zhun Bu]";
-	mes "We are proud to be an independent";
-	mes "nation, and have been fighting";
-	mes "against the evil invaders who've";
-	mes "wanted to conquer this blessed land for many years...";
+	mes "我們以身為獨立國家為榮，";
+	mes "多年來一直奮力抵抗";
+	mes "那些企圖征服這片受祝福土地的";
+	mes "邪惡入侵者……";
 	next;
 	mes "[Liang Zhun Bu]";
-	mes "But we have victoriously fended";
-	mes "off every invasion! As long";
-	mes "as we believe in ourselves,";
-	mes "we shall never forget the";
-	mes "Triumphal Song that has helped us in our struggles.";
+	mes "但我們已成功擊退";
+	mes "每一次入侵！只要";
+	mes "我們相信自己，";
+	mes "就永遠不會忘記";
+	mes "在戰鬥中支持我們的勝利之歌。";
 	close;
 }
 
 gonryun,118,111,5	script	Qian Yuen Shuang#gon	89,{
 	mes "[Qian Yuen Shuang]";
-	mes "The chief of this town is a man";
-	mes "who opens his heart to others.";
-	mes "However, I have heard that there";
-	mes "are some people who don't like his personality...";
+	mes "這座城鎮的首領是個";
+	mes "對人坦率、真誠的人。";
+	mes "不過，我聽說有些人";
+	mes "不太喜歡他的個性……";
 	next;
 	mes "[Qian Yuen Shuang]";
-	mes "Well, I like my town. The Chief's";
-	mes "efforts have made our town safer.";
-	mes "I just hope other people feel the";
-	mes "same way about what he has done.";
+	mes "嗯，我很喜歡這座城鎮。首領的";
+	mes "努力讓這裡變得更加安全。";
+	mes "我只希望其他人也能有";
+	mes "相同的感受。";
 	close;
 }
 
 gonryun,181,161,3	script	Jing Wen Zhen#gon	773,{
 	mes "[Jing Wen Zhen]";
-	mes "The men in our town, Kunlun, are";
-	mes "all brave and courageous.";
-	mes "But, they are unable to get";
-	mes "married. It's quite a shame really...";
+	mes "我們崑崙村的男人";
+	mes "個個都勇敢無畏。";
+	mes "但是，他們卻無法";
+	mes "結婚，實在令人惋惜……";
 	next;
 	mes "[Jing Wen Zhen]";
-	mes "It's all because there are";
-	mes "more men than women.";
-	mes "I am not even sure whether";
-	mes "or not my son will be able to";
-	mes "find me a daughter in law.";
+	mes "這一切都是因為";
+	mes "村裡的男人比女人多。";
+	mes "我甚至不確定";
+	mes "我的兒子是否能夠";
+	mes "替我找個媳婦。";
 	close;
 }
 
 gonryun,113,135,6	script	Gatekeeper#gon	780,{
 	mes "[Kunlun Guard]";
-	mes "Welcome.";
-	mes "This is the residence of Shi Yan Wen, the chief of Kunlun.";
+	mes "歡迎光臨。";
+	mes "這裡是崑崙首領石岩文的宅邸。";
 	next;
 	mes "[Kunlun Guard]";
-	mes "You better behave yourself while";
-	mes "you are here. If we see anything";
-	mes "suspicious, we'll arrest you in a heartbeat.";
+	mes "在這裡最好安分守己，";
+	mes "如果我們發現任何";
+	mes "可疑行為，立刻就會逮捕你。";
 	next;
 	mes "[Kunlun Guard]";
-	mes "However, rest assured, you seem";
-	mes "like a trustworthy person.";
-	mes "I'm sure nothing will happen. Enjoy your visit.";
+	mes "不過請放心，你看起來";
+	mes "是個值得信任的人。";
+	mes "我相信不會發生什麼事。祝您參觀愉快。";
 	close;
 }
 
 gonryun,113,127,6	script	Gatekeeper#gon2	780,{
 	mes "[Kunlun Guard]";
-	mes "Welcome.";
-	mes "This is the residence of Shi Yan Wen, the chief of Kunlun.";
+	mes "歡迎光臨。";
+	mes "這裡是崑崙首領石岩文的宅邸。";
 	next;
 	mes "[Kunlun Guard]";
-	mes "You better behave yourself while";
-	mes "you are here. If we see anything";
-	mes "suspicious, we'll arrest you in a heartbeat.";
+	mes "在這裡最好安分守己，";
+	mes "如果我們發現任何";
+	mes "可疑行為，立刻就會逮捕你。";
 	next;
 	mes "[Kunlun Guard]";
-	mes "However, rest assured, you seem";
-	mes "like a trustworthy person.";
-	mes "I'm sure nothing will happen. Enjoy your visit.";
+	mes "不過請放心，你看起來";
+	mes "是個值得信任的人。";
+	mes "我相信不會發生什麼事。祝您參觀愉快。";
 	close;
 }
 
@@ -286,139 +286,139 @@ gon_in,73,82,5	script	Ji Chung Zhe#gon	778,{
 		mes "............";
 		next;
 		mes "[Ji Chung Zhe]";
-		mes "puuuuu....This sure is";
-		mes "something to worry about.";
+		mes "噗～～……這可真是";
+		mes "令人煩惱的事。";
 		close;
 	}
 	if (nakha == 3) {
 		// set cha,1;// unused
 		mes "[Ji Chung Zhe]";
-		mes "I am Ji Chung Zhe, a renown brewer";
-		mes "of teas. Everyday, I put all my";
-		mes "efforts in making scrumptious, delicious tea.";
+		mes "我叫季仲哲，是一位知名的";
+		mes "茶飲調製師。每天我都全心";
+		mes "投入製作美味可口的茶。";
 		next;
 		mes "[Ji Chung Zhe]";
-		mes "*Sigh* But lately, the tea I've";
-		mes "been making hasn't been that";
-		mes "great... If I only had some special ingredients...";
+		mes "*嘆氣* 不過最近我泡的茶";
+		mes "味道一直不太";
+		mes "理想……要是能有些特別的材料就好了……";
 		next;
 		mes "[Ji Chung Zhe]";
-		mes "I've been told that if you use";
-		mes "a snake, you can concoct a truly";
-		mes "extraordinary beverage~";
-		mes "But...where can I find one";
-		mes "and how can I catch one?";
-		mes "Hmm...";
+		mes "聽說只要使用";
+		mes "蛇，就能調製出真正";
+		mes "非凡的飲品～";
+		mes "可是……我該去哪裡找一條蛇，";
+		mes "又該怎麼抓住牠呢？";
+		mes "嗯……";
 		close;
 	}
 }
 
 gon_in,173,27,3	script	Yu Jiu Xia#gon	774,{
 	mes "[Yu Jiu Xia]";
-	mes "Geez, just as I thought.";
-	mes "They won't sell alcohol to me.";
-	mes "Maybe its cuz I'm too young...";
-	mes "Hmmm...I wonder how it tastes...";
+	mes "唉，果然跟我想的一樣。";
+	mes "他們不肯賣酒給我。";
+	mes "也許是因為我年紀太小了……";
+	mes "嗯……真想知道喝起來是什麼味道……";
 	next;
 	mes "[Yu Jiu Xia]";
-	mes "However, I know they're making";
-	mes "some tasty tea that even kids";
-	mes "like me can enjoy.";
-	mes "It makes my mouth water just";
-	mes "thinking about this new tea.";
+	mes "不過，我知道他們正在製作";
+	mes "連小孩子也能享用的";
+	mes "美味茶飲。";
+	mes "光是想到這種新茶，";
+	mes "就讓我直流口水。";
 	close;
 }
 
 gonryun,166,196,3	script	Soldier#gon	780,{
 	if (b_sword < 7) {
 		mes "[Wa Qiu Wu]";
-		mes "Let me tell you something";
-		mes "interesting about this place~";
-		mes "Long ago, this entire area used to be a shrine.";
+		mes "讓我告訴你一件";
+		mes "關於這裡的有趣往事～";
+		mes "很久以前，這整個區域曾經是一座神社。";
 		next;
 		mes "[Wa Qiu Wu]";
-		mes "In those days, Taoist hermits";
-		mes "used to gather here in order to";
-		mes "reach the Sky Kingdom. However,";
-		mes "they failed miserably...slowly the monsters began to come...";
+		mes "那個時代，道士隱士們";
+		mes "經常聚集在此，希望能夠";
+		mes "抵達天界。然而，";
+		mes "他們最後以失敗告終……怪物也逐漸開始出現……";
 		close;
 	}
 	else if ((b_sword > 6) && (b_sword < 10)) {
 		mes "[Wa Qiu Wu]";
-		mes "Don't you think it was quite noisy";
-		mes "last night? It was all because";
-		mes "of that thief. He made quite";
-		mes "a scene...It was so loud that";
-		mes "I couldn't sleep at all...";
+		mes "你不覺得昨晚";
+		mes "特別吵鬧嗎？都是因為";
+		mes "那個小偷。他鬧出了";
+		mes "好大的動靜……聲音大到";
+		mes "我完全睡不著……";
 		next;
 		mes "[Wa Qiu Wu]";
-		mes "Ahh~~~~!";
-		mes "In the middle of all that";
-		mes "commotion, I saw";
-		mes "something running straight";
-		mes "into the shrine.";
+		mes "啊啊啊～～～～！";
+		mes "就在那一片混亂之中，";
+		mes "我看見";
+		mes "有個東西直直地";
+		mes "衝進神社裡。";
 		next;
 		mes "[Wa Qiu Wu]";
-		mes "It was moving so fast that";
-		mes "I couldn't even tell what it was.";
-		mes "From what I could recognize, it";
-		mes "looked human. I wonder";
-		mes "what it was...";
+		mes "那東西移動得實在太快，";
+		mes "我甚至看不清它究竟是什麼。";
+		mes "依我所見，它";
+		mes "看起來像是人類。我真想知道";
+		mes "那究竟是什麼……";
 		next;
 		mes "[Wa Qiu Wu]";
-		mes "It might have been the";
-		mes "thief, but it moved";
-		mes "so fast, it seemed like";
-		mes "just a blur.";
+		mes "那可能就是";
+		mes "那個小偷，但它移動得";
+		mes "實在太快，簡直";
+		mes "只剩一道模糊的影子。";
 		close;
 	}
 	mes "[Wa Qiu Wu]";
-	mes "Let me tell you something";
-	mes "interesting~ This entire area";
-	mes "used to be a shrine.";
+	mes "讓我告訴你一件";
+	mes "有趣的事～這整個區域";
+	mes "以前曾經是一座神社。";
 	next;
 	mes "[Wa Qiu Wu]";
-	mes "A long time ago, Taoist hermits";
-	mes "used to gather here in order to";
-	mes "reach the Sky Kingdom. However,";
-	mes "they failed miserably...slowly the monsters began to come.";
+	mes "很久以前，道士隱士們";
+	mes "經常聚集在此，希望能夠";
+	mes "抵達天界。然而，";
+	mes "他們最後以失敗告終……怪物也逐漸開始出現。";
 	next;
 	mes "[Wa Qiu Wu]";
-	mes "The town is getting ready for the";
-	mes "Festival, but something is delaying";
-	mes "it. This has never happened before...";
+	mes "城鎮正在為";
+	mes "慶典做準備，但有些事情耽擱了";
+	mes "進度。以前從未發生過這種事……";
 	close;
 }
 
 gonryun,169,71,3	script	Guidev#gon	770,{
 	mes "[Li Xi Jiao]";
-	mes "Welcome to Kunlun!";
-	mes "Did you enjoy all the incredible";
-	mes "scenery on your way here?";
-	mes "The buildings may be small, but we";
-	mes "all worked hard to build this city.";
+	mes "歡迎來到崑崙！";
+	mes "沿途的壯麗景色";
+	mes "是否讓您看得盡興呢？";
+	mes "雖然建築物不大，但我們";
+	mes "所有人都努力建造了這座城市。";
 	next;
 	mes "[Li Xi Jiao]";
-	mes "I have some miniatures of";
-	mes "the Rune-Midgarts Kingdom.";
-	mes "You can view all of Prontera in a";
-	mes "single glance. The craftsmanship";
-	mes "on these masterpieces is quite stunning!";
+	mes "我這裡有一些";
+	mes "盧恩米德加茲王國的微縮模型。";
+	mes "您只要一眼就能將整個";
+	mes "普隆德拉盡收眼底。這些模型的";
+	mes "工藝精湛得令人驚嘆！";
 	next;
 	mes "[Li Xi Jiao]";
-	mes "If you look around carefully,";
-	mes "You'll find all sorts of beautiful";
-	mes "sights throughout the town.";
+	mes "只要仔細四處看看，";
+	mes "您就會發現城鎮各處";
+	mes "都有各式各樣的美景。";
 	close;
 }
 
 //============================================================
-// Old changelog
+// 舊版更新紀錄
 //============================================================
-// May be missing npc's and dialogue.
-//= 1.1 Fixed Typos [Nexon]
-//= 1.2 Removed Duplicates [Silent]
-//= 1.3 Max NPC Name is 23 [Toms]
-//= 1.3a Removed temp NPC plugs due Broken Sword quest [Lupus]
-//= 1.4 Added missing NPC [KarLaeda]
+// NPC 與對話內容可能尚未完整。
+//= 1.1 修正錯字。[Nexon]
+//= 1.2 移除重複內容。[Silent]
+//= 1.3 NPC 名稱長度上限為 23。[Toms]
+//= 1.3a 因斷劍任務而移除暫時性的 NPC 佔位內容。[Lupus]
+//= 1.4 補上遺漏的 NPC。[KarLaeda]
 //============================================================

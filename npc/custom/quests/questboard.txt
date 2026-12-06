@@ -21,7 +21,7 @@
 prontera,129,215,5	script	Questboard	4_BOARD3,{
 
 	if(c_run==true){
-		mes "[^FF7700Questboard^000000]";
+		mes "[^FF7700任務公告欄^000000]";
 		mes "^0000FF"+getd("." + currentquest$ + "_collectionname$")+"^000000";
 		mes "--------------------------------";
 		set .@size, getarraysize(getd("."+ currentquest$ + "_collectionitem"));
@@ -29,15 +29,15 @@ prontera,129,215,5	script	Questboard	4_BOARD3,{
 			mes "^FF0000"+getitemname(getd("."+currentquest$+"_collectionitem["+.@j+"]"))+" - "+countitem(getd("."+currentquest$+"_collectionitem["+.@j+"]"))+"/"+getd("."+currentquest$+"_collectionitem["+(.@j+1)+"]")+" ea.^000000";
 		}
 		mes "--------------------------------";
-		mes "[Reward]";
-		mes "Item: ^0000FF"+((getd("." +currentquest$+"_collectionprize"))?getitemname(getd("." +currentquest$+"_collectionprize"))+" - "+getd("." +currentquest$+"_collectionamount")+" ea.^000000":"Nothing^000000");
-		mes "Zeny: ^0000FF"+getd("." +currentquest$+"_collectionzeny")+"^000000";
-		mes "Base EXP: ^0000FF"+getd("." +currentquest$+"_collectionexp["+0+"]")+"^000000";
-		mes "Job EXP: ^0000FF"+getd("." +currentquest$+"_collectionexp["+1+"]")+"^000000";
+		mes "[獎勵]";
+		mes "道具：^0000FF"+((getd("." +currentquest$+"_collectionprize"))?getitemname(getd("." +currentquest$+"_collectionprize"))+" - "+getd("." +currentquest$+"_collectionamount")+" ea.^000000":"Nothing^000000");
+		mes "Zeny：^0000FF"+getd("." +currentquest$+"_collectionzeny")+"^000000";
+		mes "Base EXP：^0000FF"+getd("." +currentquest$+"_collectionexp["+0+"]")+"^000000";
+		mes "Job EXP：^0000FF"+getd("." +currentquest$+"_collectionexp["+1+"]")+"^000000";
 		next;
-		if(select("Finish:Abort") == 2){
-			mes "[^FF7700Questboard^000000]";
-			mes "Quest aborted.";
+		if(select("完成:放棄") == 2){
+			mes "[^FF7700任務公告欄^000000]";
+			mes "已放棄任務。";
 			set currentquest$, "";
 			set c_run, false;
 			close;
@@ -46,7 +46,7 @@ prontera,129,215,5	script	Questboard	4_BOARD3,{
 	}
 
 	if(h_run==true){
-		mes "[^FF7700Questboard^000000]";
+		mes "[^FF7700任務公告欄^000000]";
 		mes "^0000FF"+getd("." + currentquest$ + "_huntingname$")+"^000000";
 		mes "--------------------------------";
 		set .@size, getarraysize(getd("."+ currentquest$ + "_huntingmob"));
@@ -55,15 +55,15 @@ prontera,129,215,5	script	Questboard	4_BOARD3,{
 			mes "^FF0000"+strmobinfo(1,getd("."+currentquest$+"_huntingmob["+.@j+"]"))+" - "+getd(currentquest$+"_"+.@currentmob+"_"+(.@j+1)+"_killcount")+"/"+getd("."+currentquest$+"_huntingmob["+(.@j+1)+"]")+" ea.^000000";
 		}
 		mes "--------------------------------";
-		mes "[Reward]";
-		mes "Item: ^0000FF"+((getd("." +currentquest$+"_huntingprize"))?getitemname(getd("." +currentquest$+"_huntingprize"))+" - "+getd("." +currentquest$+"_huntingamount")+" ea.^000000":"Nothing^000000");
-		mes "Zeny: ^0000FF"+getd("." +currentquest$+"_huntingzeny")+"^000000";
-		mes "Base EXP: ^0000FF"+getd("." +currentquest$+"_huntingexp["+0+"]")+"^000000";
-		mes "Job EXP: ^0000FF"+getd("." +currentquest$+"_huntingexp["+1+"]")+"^000000";
+		mes "[獎勵]";
+		mes "道具：^0000FF"+((getd("." +currentquest$+"_huntingprize"))?getitemname(getd("." +currentquest$+"_huntingprize"))+" - "+getd("." +currentquest$+"_huntingamount")+" ea.^000000":"Nothing^000000");
+		mes "Zeny：^0000FF"+getd("." +currentquest$+"_huntingzeny")+"^000000";
+		mes "Base EXP：^0000FF"+getd("." +currentquest$+"_huntingexp["+0+"]")+"^000000";
+		mes "Job EXP：^0000FF"+getd("." +currentquest$+"_huntingexp["+1+"]")+"^000000";
 		next;
-		if(select("Finish:Abort") == 2){
-			mes "[^FF7700Questboard^000000]";
-			mes "Quest aborted.";
+		if(select("完成:放棄") == 2){
+			mes "[^FF7700任務公告欄^000000]";
+			mes "已放棄任務。";
 			for(set .@x, 1; .@x < .@size; set .@x,.@x+2){
 				set .@currentmob, getd("."+currentquest$+"_huntingmob["+(.@x-1)+"]");
 				setd(currentquest$+"_"+.@currentmob+"_"+.@x+"_killcount", 0);
@@ -75,8 +75,8 @@ prontera,129,215,5	script	Questboard	4_BOARD3,{
 		goto L_checkmobs;
 	}
 
-	mes "[^FF7700Questboard^000000]";
-	mes "Select category:";
+	mes "[^FF7700任務公告欄^000000]";
+	mes "請選擇類別：";
 	next;
 
 	switch(select((.collection)?"Collection Quests":"",
@@ -92,20 +92,20 @@ prontera,129,215,5	script	Questboard	4_BOARD3,{
 		set .@selection,select(.@collectmenu$);
 		if(.quest_repeat == true){
 			if(gettimetick(2) < getd(.@selection + "_collection_delay")){
-				mes "[^FF7700Questboard^000000]";
-				mes "You have to wait ^0000FF"+Time2Str(getd(.@selection + "_collection_delay"))+"^000000 to do this quest again.";
+				mes "[^FF7700任務公告欄^000000]";
+				mes "你必須等待 ^0000FF"+Time2Str(getd(.@selection + "_collection_delay"))+"^000000 to do this quest again.";
 				close;
 			}
 		}
 		else{
 			if(getd(.@selection + "_collection_repeat") == true){
-				mes "[^FF7700Questboard^000000]";
-				mes "You already did this quest.";
-				mes "Please choose another one.";
+				mes "[^FF7700任務公告欄^000000]";
+				mes "你已經完成過這項任務。";
+				mes "請選擇其他任務。";
 				close;
 			}
 		}
-		mes "[^FF7700Questboard^000000]";
+		mes "[^FF7700任務公告欄^000000]";
 		mes "^0000FF"+getd("." + .@selection + "_collectionname$")+"^000000";
 		mes "--------------------------------";
 		set .@size, getarraysize(getd("."+ .@selection + "_collectionitem"));
@@ -113,26 +113,26 @@ prontera,129,215,5	script	Questboard	4_BOARD3,{
 			mes "^FF0000"+getitemname(getd("."+.@selection+"_collectionitem["+.@j+"]"))+" - "+getd("."+.@selection+"_collectionitem["+(.@j+1)+"]")+" ea.^000000";
 		}
 		mes "--------------------------------";
-		mes "[Reward]";
-		mes "Item: ^0000FF"+((getd("." +.@selection+"_collectionprize"))?getitemname(getd("." +.@selection+"_collectionprize"))+" - "+getd("." +.@selection+"_collectionamount")+" ea.^000000":"Nothing^000000");
-		mes "Zeny: ^0000FF"+getd("." +.@selection+"_collectionzeny")+"^000000";
-		mes "Base EXP: ^0000FF"+getd("." +.@selection+"_collectionexp["+0+"]")+"^000000";
-		mes "Job EXP: ^0000FF"+getd("." +.@selection+"_collectionexp["+1+"]")+"^000000";
+		mes "[獎勵]";
+		mes "道具：^0000FF"+((getd("." +.@selection+"_collectionprize"))?getitemname(getd("." +.@selection+"_collectionprize"))+" - "+getd("." +.@selection+"_collectionamount")+" ea.^000000":"Nothing^000000");
+		mes "Zeny：^0000FF"+getd("." +.@selection+"_collectionzeny")+"^000000";
+		mes "Base EXP：^0000FF"+getd("." +.@selection+"_collectionexp["+0+"]")+"^000000";
+		mes "Job EXP：^0000FF"+getd("." +.@selection+"_collectionexp["+1+"]")+"^000000";
 		next;
-		if(select("Accept:Decline") == 2){
+		if(select("接受:拒絕") == 2){
 			close;
 		}
 		if(BaseLevel >= getd("." +.@selection+"_collectionmin") && BaseLevel <= getd("." +.@selection+"_collectionmax")){
-			mes "[^FF7700Questboard^000000]";
-			mes "Quest accepted.";
+			mes "[^FF7700任務公告欄^000000]";
+			mes "已接受任務。";
 			set c_run, true;
 			set currentquest$, .@selection;
 			close;
 		}
 		else{
-			mes "[^FF7700Questboard^000000]";
-			mes "You don't have the required";
-			mes "level to do this quest.";
+			mes "[^FF7700任務公告欄^000000]";
+			mes "你未達到此任務要求的";
+			mes "等級。";
 			close;
 		}
 
@@ -145,20 +145,20 @@ prontera,129,215,5	script	Questboard	4_BOARD3,{
 		set .@selection,select(.@huntmenu$);
 		if(.quest_repeat == true){
 			if(gettimetick(2) < getd(.@selection + "_hunting_delay")){
-				mes "[^FF7700Questboard^000000]";
-				mes "You have to wait ^0000FF"+Time2Str(getd(.@selection + "_hunting_delay"))+"^000000 to do this quest again.";
+				mes "[^FF7700任務公告欄^000000]";
+				mes "你必須等待 ^0000FF"+Time2Str(getd(.@selection + "_hunting_delay"))+"^000000 to do this quest again.";
 				close;
 			}
 		}
 		else{
 			if(getd(.@selection + "_hunting_repeat") == true){
-				mes "[^FF7700Questboard^000000]";
-				mes "You already did this quest.";
-				mes "Please choose another one.";
+				mes "[^FF7700任務公告欄^000000]";
+				mes "你已經完成過這項任務。";
+				mes "請選擇其他任務。";
 				close;
 			}
 		}
-		mes "[^FF7700Questboard^000000]";
+		mes "[^FF7700任務公告欄^000000]";
 		mes "^0000FF"+getd("." + .@selection + "_huntingname$")+"^000000";
 		mes "--------------------------------";
 		set .@size, getarraysize(getd("."+ .@selection + "_huntingmob"));
@@ -166,26 +166,26 @@ prontera,129,215,5	script	Questboard	4_BOARD3,{
 			mes "^FF0000"+strmobinfo(1,getd("."+.@selection+"_huntingmob["+.@j+"]"))+" - "+getd("."+.@selection+"_huntingmob["+(.@j+1)+"]")+" ea.^000000";
 		}
 		mes "--------------------------------";
-		mes "[Reward]";
-		mes "Item: ^0000FF"+((getd("." +.@selection+"_huntingprize"))?getitemname(getd("." +.@selection+"_huntingprize"))+" - "+getd("." +.@selection+"_huntingamount")+" ea.^000000":"Nothing^000000");
-		mes "Zeny: ^0000FF"+getd("." +.@selection+"_huntingzeny")+"^000000";
-		mes "Base EXP: ^0000FF"+getd("." +.@selection+"_huntingexp["+0+"]")+"^000000";
-		mes "Job EXP: ^0000FF"+getd("." +.@selection+"_huntingexp["+1+"]")+"^000000";
+		mes "[獎勵]";
+		mes "道具：^0000FF"+((getd("." +.@selection+"_huntingprize"))?getitemname(getd("." +.@selection+"_huntingprize"))+" - "+getd("." +.@selection+"_huntingamount")+" ea.^000000":"Nothing^000000");
+		mes "Zeny：^0000FF"+getd("." +.@selection+"_huntingzeny")+"^000000";
+		mes "Base EXP：^0000FF"+getd("." +.@selection+"_huntingexp["+0+"]")+"^000000";
+		mes "Job EXP：^0000FF"+getd("." +.@selection+"_huntingexp["+1+"]")+"^000000";
 		next;
-		if(select("Accept:Decline") == 2){
+		if(select("接受:拒絕") == 2){
 			close;
 		}
 		if(BaseLevel >= getd("." +.@selection+"_huntingmin") && BaseLevel <= getd("." +.@selection+"_huntingmax")){
-			mes "[^FF7700Questboard^000000]";
-			mes "Quest accepted.";
+			mes "[^FF7700任務公告欄^000000]";
+			mes "已接受任務。";
 			set h_run, true;
 			set currentquest$, .@selection;
 			close;
 		}
 		else{
-			mes "[^FF7700Questboard^000000]";
-			mes "You don't have the required";
-			mes "level to do this quest.";
+			mes "[^FF7700任務公告欄^000000]";
+			mes "你未達到此任務要求的";
+			mes "等級。";
 			close;
 		}
 
@@ -201,15 +201,15 @@ L_checkitems:
 		}
 	}
 	if(.@checkitem<.@size){
-		mes "[^FF7700Questboard^000000]";
-		mes "You don't have everything.";
+		mes "[^FF7700任務公告欄^000000]";
+		mes "你尚未收集齊所有需求物品。";
 		close;
 	}
 	for( set .@delcount,0; .@delcount < .@size; set .@delcount,.@delcount+2){
 		delitem getd("."+currentquest$+"_collectionitem["+.@delcount+"]"),getd("."+currentquest$+"_collectionitem["+(.@delcount+1)+"]");
 	}
-	mes "[^FF7700Questboard^000000]";
-	mes "Congratulation! Here is your Reward.";
+	mes "[^FF7700任務公告欄^000000]";
+	mes "恭喜！這是你的獎勵。";
 	if(getd("." +currentquest$+"_collectionprize")!=0) getitem(getd("." +currentquest$+"_collectionprize"),getd("." +currentquest$+"_collectionamount"));
 	set Zeny,Zeny+getd("." +currentquest$+"_collectionzeny");
 	getexp getd("." +currentquest$+"_collectionexp["+0+"]"),getd("." +currentquest$+"_collectionexp["+1+"]");
@@ -236,12 +236,12 @@ L_checkmobs:
 
 L_checkmobs2:
 	if(.@checkmonster<.@goal){
-		mes "[^FF7700Questboard^000000]";
-		mes "You didn't kill everything.";
+		mes "[^FF7700任務公告欄^000000]";
+		mes "你還沒有消滅所有目標。";
 		close;
 	}
-	mes "[^FF7700Questboard^000000]";
-	mes "Congratulation! Here is your Reward.";
+	mes "[^FF7700任務公告欄^000000]";
+	mes "恭喜！這是你的獎勵。";
 	set .@size, getarraysize(getd("."+currentquest$+"_huntingmob"));
 	for(set .@x, 1; .@x < .@size; set .@x,.@x+2){
 		set .@currentmob, getd("."+currentquest$+"_huntingmob["+(.@x-1)+"]");

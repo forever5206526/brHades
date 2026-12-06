@@ -20,69 +20,69 @@ valkyrie,44,50,5	script	MasterSmith#Valkyrie	731,{
 		set .@karma_d,rand(1,10);
 		if (.@karma_d > 4) {
 			mes "[MasterSmith]";
-			mes "Congratulations.";
-			mes "Honor to the warriors!";
+			mes "恭喜你。";
+			mes "向勇士致敬！";
 			close;
 		}
 		mes "[MasterSmith]";
-		mes "Ah...";
+		mes "啊……";
 		mes "The pinnacle";
 		mes "of craftsmanship.";
-		mes "That's the work of";
+		mes "那就是";
 		mes "a MasterSmith.";
 		next;
 		mes "[MasterSmith]";
-		mes "Once you're the";
-		mes "the best of the best,";
-		mes "you begin forging with";
-		mes "the goal of discovering";
-		mes "new and better ways of";
+		mes "一旦你成為";
+		mes "頂尖中的頂尖，";
+		mes "你就會開始鍛造，";
+		mes "以尋找";
+		mes "更新、更好的方法";
 		mes "crafting...";
 		close;
 	}
 	else if (ADVJOB == Job_WhiteSmith && Class == Job_Merchant_High && JobLevel > 39) {
 		mes "[MasterSmith]";
-		mes "The time has come!";
-		mes "Our world needs brave,";
+		mes "時刻已經到來！";
+		mes "我們的世界需要勇敢的";
 		mes "hard-working adventurers";
 		mes "like you...";
 		next;
 		mes "[MasterSmith]";
-		mes "Would you like to";
+		mes "你願意";
 		mes "become a MasterSmith?";
 		next;
-		if (select("No.:Yes.") == 1) {
+		if (select("否。:是。") == 1) {
 			mes "[MasterSmith]";
-			mes "When you're ready,";
-			mes "feel free to come back.";
-			mes "Honor to the warriors!";
+			mes "等你準備好了，";
+			mes "隨時歡迎再回來。";
+			mes "向勇士致敬！";
 			close;
 		}
 		if (SkillPoint) {
 			mes "[MasterSmith]";
-			mes "It is still possible for you to learn more skills. Please use";
-			mes "all of your remaining Skill Points before returning to me.";
+			mes "你仍然可以學習更多技能。請先用完";
+			mes "所有剩餘技能點，再回來找我。";
 			close;
 		}
 		jobchange Job_Whitesmith;
 		set ADVJOB,0;
 		mes "[MasterSmith]";
-		mes "Congratulations!";
+		mes "恭喜你！";
 		mes "As a MasterSmith,";
-		mes "I hope you will forge";
+		mes "希望你能打造出";
 		mes "a path towards a brighter";
-		mes "future for Midgard.";
+		mes "米德加爾特的未來。";
 		close;
 	}
 	mes "[MasterSmith]";
-	mes "Welcome";
-	mes "to Valhalla,";
-	mes "the Hall of Honor.";
+	mes "歡迎";
+	mes "前往瓦爾哈拉，";
+	mes "榮耀殿堂。";
 	next;
 	mes "[MasterSmith]";
-	mes "Please make";
-	mes "yourself comfortable";
-	mes "while you are here.";
-	mes "Honor to the warriors!";
+	mes "請讓自己";
+	mes "放鬆自在";
+	mes "趁你還在這裡。";
+	mes "向勇士致敬！";
 	close;
 }

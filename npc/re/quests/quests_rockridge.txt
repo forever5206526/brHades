@@ -15,7 +15,7 @@ alberta,240,103,5	script	Karam Pucci#alberta	4_M_SEAMAN,3,3,{
 			mes "Hello, up-and-coming adventurer!";
 			mes "May I talk to you for a second?";
 			next;
-			if (select( "What can I do for you?", "I'm busy." ) == 2) {
+			if (select( "有什麼可以為你效勞的嗎？", "I'm busy." ) == 2) {
 				mes "[Karam Pucci]";
 				mes "That's heartless.";
 				mes "I was going to tell you about a new continent, but if you don't want to know, that's fine by me.";
@@ -36,7 +36,7 @@ alberta,240,103,5	script	Karam Pucci#alberta	4_M_SEAMAN,3,3,{
 			next;
 			mes "[Karam Pucci]";
 			mes "If you want, I can send you there.";
-			mes "What do you say?";
+			mes "你覺得如何？";
 			next;
 			mes "[Karam Pucci]";
 			mes "Usually, the ship fare is ^4d4dff10,000 Zeny^000000 for a one-way trip,";
@@ -90,7 +90,7 @@ alberta,240,103,5	script	Karam Pucci#alberta	4_M_SEAMAN,3,3,{
 		if (select( "Got it.", "I'm not doing it." ) == 2) {
 			mes "[Karam Pucci]";
 			mes "*Groan* Alright, then I'd better look for someone else.";
-			mes "Thank you for your time.";
+			mes "感謝你 your time.";
 			close;
 		}
 		mes "[Karam Pucci]";
@@ -291,7 +291,7 @@ harboro1,80,218,5	script	Costello#harboro1	4_M_COSTELL,{
 		mes "Protecting my company's profits is important, sure, but I can't do that if I'm dead, now can I?";
 		next;
 		select("I was joking.");
-		npctalk "Huh?", "", bc_self;
+		npctalk "咦？", "", bc_self;
 		mes "[Costello]";
 		mes "What about their wanting to bargain? Were you joking about that too?";
 		mes "That's real, I see.";
@@ -563,7 +563,7 @@ har_in01,20,30,5	script	Wyatt Warp#har_in01	4_M_YATTWARP,{
 		sleep2 2000;
 		setpcblock PCBLOCK_NPC, false;
 		mes "[Wyatt Warp]";
-		mes "Welcome.";
+		mes "歡迎光臨。";
 		mes "*Chuckle* You're so useful. Just having you standing next to us works like a charm.";
 		next;
 		mes "[Wyatt Warp]";
@@ -647,7 +647,7 @@ har_in01,20,30,5	script	Wyatt Warp#har_in01	4_M_YATTWARP,{
 	}
 	if (rock_main_quest == 11) {
 		mes "[Wyatt Warp]";
-		mes "I see.";
+		mes "我明白了。";
 		mes "We could use it to convince the bandits that the mine is not as useful as they think it is.";
 		mes "And that's not a complete lie. Or it won't be, soon.";
 		next;
@@ -797,7 +797,7 @@ har_in01,20,30,5	script	Wyatt Warp#har_in01	4_M_YATTWARP,{
 			mes "[Wyatt Warp]";
 			mes "You want to be careful";
 			mes "about what you get, I see.";
-			mes "Take your time.";
+			mes "慢慢來。";
 			close;
 		}
 		mes "[Wyatt Warp]";
@@ -890,7 +890,7 @@ har_in01,14,24,5	script	Ivoka Skudi#rr03	4_M_EVOKASCUDI,{
 		mes "We could tell him Albert has given up on him,";
 		mes "and that he's turning everyone else against him to become their leader.";
 		next;
-		npctalk "I see.", "Wyatt Warp#har_in01", bc_self;
+		npctalk "我明白了。", "Wyatt Warp#har_in01", bc_self;
 		mes "[Wyatt Warp]";
 		mes "Hmm, this isn't a bad idea.";
 		mes "I wonder what Costello thinks.";
@@ -1082,7 +1082,7 @@ har_in01,89,26,5	script	Johnny James#har_in01	4_M_JOHNNYJAMES,{
 		next;
 		mes "[" + .@player_name$ + "]";
 		mes "And if you help us, we'll take care of Albert for you. He gets in our way to get the mine back, anyway.";
-		mes "What do you say?";
+		mes "你覺得如何？";
 		next;
 		mes "[" + .@player_name$ + "]";
 		mes "Just so you know, this offer won't be on the table too long.";
@@ -1816,7 +1816,7 @@ rockrdg2,279,313,3	script	Concaved Rock#revt09	4_ENERGY_RED,{
 		next;
 		if (select( "Knock, knock-knock-knock, knock.", "Knock, knock, knock." ) == 2) {
 			mes "I feel as if I should help them make a snowman.";
-			mes "Nothing happened.";
+			mes "什麼事也沒有發生。";
 			close;
 		}
 		npctalk "Boss? Is that you, Boss?", "Albert Ford#rockrdg2", bc_self;
@@ -2106,7 +2106,7 @@ rockrdg2,295,309,3	script	Albert Ford#rockrdg2	4_M_ALBERTFORD,{
 		select("Did something happen inside the mine?");
 		mes "[Albert Ford]";
 		mes "Yes. Some guys I sent on a patrol duty didn't come back, and some of our ores?";
-		npctalk "...Wait.", "", bc_self;
+		npctalk "……等等。", "", bc_self;
 		next;
 		mes "[Albert Ford]";
 		mes "That box!";
@@ -2933,7 +2933,7 @@ OnTouch:
 // Collecting Ore Fragments
 rockrdg1,262,90,7	script	Crouched Horse#rr	4_M_CACTUSMAN1,{
 	mes "[Crouched Horse]";
-	mes "Hello.";
+	mes "你好。";
 	mes "May the sun and earth";
 	mes "bless you.";
 	next;
@@ -3152,7 +3152,7 @@ harboro1,231,254,3	script	Exotic Merchant	1_M_MERCHANT,{
 	}
 	if (isbegin_quest(12410) == 0) {
 		mes "[Exotic Merchant]";
-		mes "Nice to meet you.";
+		mes "很高興認識你。";
 		mes "I'm Abraham Iven Hudin. I'm originally from different country.";
 		next;
 		mes "[Exotic Merchant]";
@@ -4113,7 +4113,7 @@ harboro2,291,44,3	duplicate(Red Pipe#1)	White Pipe#40	4_ENERGY_WHITE
 // Pipe Cleaning
 harboro1,138,157,5	script	Donovan	4_M_EINMAN2,{
 	mes "[Donovan]";
-	mes "Hello.";
+	mes "你好。";
 	next;
 	mes "[Donovan]";
 	if (rock_main_quest < 22) {
@@ -4420,7 +4420,7 @@ harboro2,164,80,5	script	Demon#srdg01	4_M_NFMAN,{
 		emotion ET_OK;
 		mes "[Demon]";
 		mes "Yes, we can. People are supposed to trust each other. You didn't know that, did you? Now that he's here, he's one of us now. And I told you, everyone's born good.";
-		npctalk "Yeah, right.", "Midnight#srdg01", bc_self;
+		npctalk "少來了。", "Midnight#srdg01", bc_self;
 		next;
 		mes "[Demon]";
 		mes "Plus, doesn't he look like he's used to rough things? He has a runner's body and keen eyes that miss nothing. I like kids like him.";
@@ -6585,16 +6585,16 @@ harboro1,273,259,4	script	Alain Morlein#dy	4_M_YURI,{
 	next;
 	emotion ET_PROFUSELY_SWEAT, getnpcid(0, "Bank Clerk#dy");
 	emotion ET_SORRY, getnpcid(0, "Bank Clerk#dy");
-	mes "[Bank Clerk]";
+	mes "[銀行職員]";
 	mes "We're sorry, but we do not offer services to individual customers.";
 	next;
 	mes "[Alain Morlein]";
 	mes "Are you kidding me? I used your services yesterday. Look, don't you remember me?";
 	next;
-	mes "[Bank Clerk]";
+	mes "[銀行職員]";
 	mes "Let me see your ID. As you know, a lot of people here look alike.";
 	next;
-	mes "[Bank Clerk]";
+	mes "[銀行職員]";
 	mes "I'm responsible for all transaction errors caused by misidentification. Please, you have to understand me.";
 	next;
 	emotion ET_THINK;
@@ -6602,53 +6602,53 @@ harboro1,273,259,4	script	Alain Morlein#dy	4_M_YURI,{
 	mes "*Snort*";
 	next;
 	emotion ET_THANKS, getnpcid(0, "Bank Clerk#dy");
-	mes "[Bank Clerk]";
+	mes "[銀行職員]";
 	mes "Thank you for your understanding. Have a good day.";
 	close;
 }
 
 harboro1,270,252,6	script	Bank Clerk#dy	4_M_MANAGER,{
 	emotion ET_BIGTHROB;
-	mes "[Bank Clerk]";
-	mes "Hello.";
+	mes "[銀行職員]";
+	mes "你好。";
 	mes "Welcome to GC Bank's Rock Ridge branch. How may I assist you today?";
 	next;
 	switch( select( "Check my bank account.", "Buy an investment product.", "What's GC Bank?", "I'm just stopping by." ) ) {
 	case 1:
-		mes "[Bank Clerk]";
+		mes "[銀行職員]";
 		mes "" + strcharinfo(0) + ", right?";
 		next;
-		mes "[Bank Clerk]";
+		mes "[銀行職員]";
 		mes "You don't have an account with us, but you do have an account under the name of" + strcharinfo(0) + ". Is there anything else I can do for you today?";
 		close2;
 		// todoUI bank
 		end;
 	case 2:
 		emotion ET_SORRY;
-		mes "[Bank Clerk]";
+		mes "[銀行職員]";
 		mes "We're sorry,";
 		mes "but our investment products are only for businesses.";
 		close;
 	case 3:
-		mes "[Bank Clerk]";
+		mes "[銀行職員]";
 		mes "Do you mean this bank?";
 		mes "Not many people know about it because it doesn't have many branches yet.";
 		next;
-		mes "[Bank Clerk]";
+		mes "[銀行職員]";
 		mes "And its main customers are companies and other businesses.";
 		next;
-		mes "[Bank Clerk]";
+		mes "[銀行職員]";
 		mes "Of course, we serve individual customers as well, but companies are what keep most banks in business.";
 		next;
-		mes "[Bank Clerk]";
+		mes "[銀行職員]";
 		mes "This is just a rumor, but the founder of GC Bank named his bank after what he loved the most: gold coins.";
 		next;
 		emotion ET_COOL;
-		mes "[Bank Clerk]";
+		mes "[銀行職員]";
 		mes "Can't you see the big beautiful gold coin on the roof of this building?";
 		close;
 	case 4:
-		mes "[Bank Clerk]";
+		mes "[銀行職員]";
 		mes "Hah hah, I see.";
 		mes "We're in a desert and I can't go into the building, but I hope you'll enjoy your stay.";
 		close;
@@ -6822,7 +6822,7 @@ harboro1,324,124,7	script	Joe	4_MAL_CAPTAIN,{
 		mes "[Joe]";
 		mes "You're too weak";
 		mes "to enter the basement.";
-		mes "Please leave.";
+		mes "請離開。";
 		close;
 	}
 	mes "[Joe]";
@@ -6891,25 +6891,25 @@ harboro2,118,264,5	script	Old Woman#srdg01	4_F_LGTGRAND,{
 	mes "[Old Woman]";
 	mes "This place hasn't changed at all.";
 	next;
-	mes "[Old Man]";
+	mes "[老人]";
 	mes "Remember when we first came here?";
 	next;
 	mes "[Old Woman]";
 	mes "I do.";
 	next;
-	mes "[Old Man]";
+	mes "[老人]";
 	mes "We built this house from scratch, on our own from the foundation stones to the roofing.";
 	next;
 	mes "[Old Woman]";
 	mes "Aww, it's getting chilly. Let's go back up.";
 	next;
-	mes "[Old Man]";
+	mes "[老人]";
 	mes "My lovely Clementine... I proposed to her here.";
 	next;
 	mes "[Old Woman]";
 	mes "I'm here.";
 	next;
-	mes "[Old Man]";
+	mes "[老人]";
 	mes "My Clementine is not so old!";
 	next;
 	mes "[Old Woman]";
@@ -6918,37 +6918,37 @@ harboro2,118,264,5	script	Old Woman#srdg01	4_F_LGTGRAND,{
 }
 
 harboro2,120,265,3	script	Old Man#srdg01	4_M_DST_GRAND,{
-	mes "[Old Man]";
+	mes "[老人]";
 	mes "Mm? Who's there? Is it you, Charlie?";
 	next;
 	mes "[Old Woman]";
 	mes "Charlie can't come here. He lives across the sea.";
 	next;
-	mes "[Old Man]";
+	mes "[老人]";
 	mes "Does he? By the way, this place has changed a lot.";
 	next;
 	mes "[Old Woman]";
 	mes "No, it hasn't. It's just the same as when we left it.";
 	next;
-	mes "[Old Man]";
+	mes "[老人]";
 	mes "Is it? I come here when I miss the old days, but it's too dark. By the way, why has it become so wet?";
 	next;
 	mes "[Old Woman]";
 	mes "It was flooded. That's why it had to be filled up and we had to move up. Have you gone senile? You were the one who insisted this place was too low to build houses on.";
 	next;
-	mes "[Old Man]";
+	mes "[老人]";
 	mes "Was I?";
 	close;
 }
 
 harboro2,125,196,3	script	Mom's Kid#srdg01	4_F_CHILD,{
-	mes "[Kid]";
+	mes "[小孩]";
 	mes "Mommy, when can we live above ground again?";
 	next;
 	mes "[Mom]";
 	mes "Soon. When Daddy can go work at the mine again. When Mommy and Daddy make enough money to buy back the house.";
 	next;
-	mes "[Kid]";
+	mes "[小孩]";
 	mes "I want to go home...";
 	close;
 }
@@ -6957,7 +6957,7 @@ harboro2,123,195,5	script	Kid's Mom#srdg01	1_M_INNKEEPER,{
 	mes "[Mom]";
 	mes "I haven't been able to feed my child well. I can't remember the last time he had a decent meal.";
 	next;
-	mes "[Kid]";
+	mes "[小孩]";
 	mes "Mommy, I'm okay.";
 	next;
 	mes "[Mom]";
@@ -7057,7 +7057,7 @@ harboro1,1,1,3	script	Manager#1	CLEAR_NPC,3,0,{
 
 	.@i = callfunc("F_GM_NPC",1854,0);
 	if (.@i == -1) {
-		mes "The command has been cancelled.";
+		mes "已取消指令。";
 		close;
 	}
 	else if (.@i != 0) {

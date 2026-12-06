@@ -33,7 +33,7 @@ lighthalzen,173,108,3	duplicate(Carbonated Water Vending Machine#ra)	Carbonated 
 
 function	script	F_Brilliant_Soda	{
 	next;
-	switch( select( "Level 70-79", "Level 80-89", "Level 90+", "Cancel" ) ) {
+	switch( select( "Level 70-79", "Level 80-89", "Level 90+", "取消" ) ) {
 	case 1:
 		callsub( S_Menu,
 			70, "Einbroch Northeast Field", "ein_fild06", 253,351,
@@ -132,7 +132,7 @@ rachel,142,152,5	script	Assistant Mumuz#ra	4_M_CRU_HEAD,{
 	}
 	mes .@npc_name$;
 	mes "Hey, I'm Mumuz, the assistant of the Juno Monster Society.";
-	mes "How can I help you?";
+	mes "有什麼需要我幫忙的嗎？";
 	next;
 	if (select( "Guide to the Map Examiner's place.", "Listen to the work of the Juno Monster Association." ) == 2) {
 		mes .@npc_name$;
@@ -279,7 +279,7 @@ einbroch,246,186,5	script	Assistant Remain#ein	4_M_CRU_HEAD,{
 	}
 	mes .@npc_name$;
 	mes "This is Remain, the assistant of the Juno Monster Society!";
-	mes "How can I help you?";
+	mes "有什麼需要我幫忙的嗎？";
 	next;
 	if (select( "Guide to the Map Examiner's place.", "Listen to the work of the Juno Monster Association." ) == 2) {
 		mes .@npc_name$;
@@ -501,7 +501,7 @@ veins,215,122,5	script	Assistant Eureka#ve	4_M_CRU_HEAD,{
 	}
 	mes .@npc_name$;
 	mes "This is Eureka, an assistant to the Juno Monster Society.";
-	mes "How can I help you?";
+	mes "有什麼需要我幫忙的嗎？";
 	next;
 	if (select( "Guide to the Map Examiner's place.", "Listen to the work of the Juno Monster Association." ) == 2) {
 		mes .@npc_name$;
@@ -652,7 +652,7 @@ prontera,168,125,5	script	Assistant Alonzo#prt	4_M_CRU_HEAD,{
 	}
 	mes .@npc_name$;
 	mes "This is Alonzo, assistant to the Juno Monster Society!";
-	mes "How can I help you?";
+	mes "有什麼需要我幫忙的嗎？";
 	next;
 	if (select( "Guide to the Map Examiner's place.", "Listen to the work of the Juno Monster Association." ) == 2) {
 		mes .@npc_name$;
@@ -1285,7 +1285,7 @@ hu_fild01,133,157,6	script	Map Examiner Huf#yma	4_MAL_CAPTAIN,{
 				close;
 			}
 			mes .@npc_name$;
-			mes "Have a nice trip.";
+			mes "祝你旅途愉快。";
 			close2;
 			delitem 1000374,1;	// Brilliant_Soda
 			warp "hugel",97,154;
@@ -1330,7 +1330,7 @@ hu_fild01,133,157,6	script	Map Examiner Huf#yma	4_MAL_CAPTAIN,{
 				close;
 			}
 			mes .@npc_name$;
-			mes "Have a nice trip.";
+			mes "祝你旅途愉快。";
 			close2;
 			delitem 1000374,1;	// Brilliant_Soda
 			warp "hugel",97,154;
@@ -1827,7 +1827,7 @@ tur_dun02,151,256,4	script	Map Examiner Tidun#yma	4_M_NINJA_BLUE,{
 				close;
 			}
 			mes .@npc_name$;
-			mes "Have a nice trip.";
+			mes "祝你旅途愉快。";
 			close2;
 			delitem 1000374,1;	// Brilliant_Soda
 			warp "alberta",117,55;
@@ -1872,7 +1872,7 @@ tur_dun02,151,256,4	script	Map Examiner Tidun#yma	4_M_NINJA_BLUE,{
 				close;
 			}
 			mes .@npc_name$;
-			mes "Have a nice trip.";
+			mes "祝你旅途愉快。";
 			close2;
 			delitem 1000374,1;	// Brilliant_Soda
 			warp "alberta",117,55;
@@ -2543,7 +2543,7 @@ ra_fild04,274,69,5	script	Map Examiner Sukumari#85	4_M_MOC_SOLDIER,{
 			mes "If you have " + .@item_name$ + ", please give me one... and I'll teleport you.";
 			mes "Ha~ It's popular these days, but I can't go buy it.";
 			next;
-			if (select( "Give me 1 " + .@item_name$ + ", Rachel", "No" ) == 2) {
+			if (select( "Give me 1 " + .@item_name$ + ", Rachel", "否" ) == 2) {
 				mes .@npc_name$;
 				mes "Ah... Then what can I do?";
 				mes "When will I try again...";
@@ -2575,7 +2575,7 @@ ra_fild04,274,69,5	script	Map Examiner Sukumari#85	4_M_MOC_SOLDIER,{
 		mes "If you have " + .@item_name$ + ", please give me one... and I'll teleport you.";
 		mes "Ha~ It's popular these days, but I can't go buy it.";
 		next;
-		if (select( "Give me 1 " + .@item_name$ + ", Rachel", "No" ) == 2) {
+		if (select( "Give me 1 " + .@item_name$ + ", Rachel", "否" ) == 2) {
 			mes .@npc_name$;
 			mes "Ah... Then what can I do?";
 			mes "When will I try again...";
@@ -2837,7 +2837,7 @@ ra_fild03,368,183,5	script	Map Examiner Lauren#85	4_M_MOC_SOLDIER,{
 			mes "If you have " + .@item_name$ + ", please give me one... and I'll teleport you.";
 			mes "It's the saddest thing to be here.";
 			next;
-			if (select( "Give me 1 " + .@item_name$ + ", Rachel", "No" ) == 2) {
+			if (select( "Give me 1 " + .@item_name$ + ", Rachel", "否" ) == 2) {
 				mes .@npc_name$;
 				mes "Ah... Then what can I do?";
 				close;
@@ -2867,7 +2867,7 @@ ra_fild03,368,183,5	script	Map Examiner Lauren#85	4_M_MOC_SOLDIER,{
 		mes "If you have " + .@item_name$ + ", please give me one... and I'll teleport you.";
 		mes "Ha~ It's popular these days, but I can't go buy it.";
 		next;
-		if (select( "Give me 1 " + .@item_name$ + ", Rachel", "No" ) == 2) {
+		if (select( "Give me 1 " + .@item_name$ + ", Rachel", "否" ) == 2) {
 			mes .@npc_name$;
 			mes "Ah... Then what can I do?";
 			mes "When will I try again...";
@@ -2985,7 +2985,7 @@ ra_fild05,48,356,5	script	Map Examiner Valenzela#85	4_M_MOC_SOLDIER,{
 			mes "If you have " + .@item_name$ + ", please give me one... and I'll teleport you.";
 			mes "Ha~ It's popular these days, but I can't go buy it.";
 			next;
-			if (select( "Give me 1 " + .@item_name$ + ", Rachel", "No" ) == 2) {
+			if (select( "Give me 1 " + .@item_name$ + ", Rachel", "否" ) == 2) {
 				mes .@npc_name$;
 				mes "Ah... Then what can I do?";
 				mes "When will I try again...";
@@ -3017,7 +3017,7 @@ ra_fild05,48,356,5	script	Map Examiner Valenzela#85	4_M_MOC_SOLDIER,{
 		mes "If you have " + .@item_name$ + ", please give me one... and I'll teleport you.";
 		mes "Ha~ It's popular these days, but I can't go buy it.";
 		next;
-		if (select( "Give me 1 " + .@item_name$ + ", Rachel", "No" ) == 2) {
+		if (select( "Give me 1 " + .@item_name$ + ", Rachel", "否" ) == 2) {
 			mes .@npc_name$;
 			mes "Ah... Then what can I do?";
 			mes "When will I try again...";
@@ -3137,7 +3137,7 @@ ra_fild01,224,319,5	script	Map Examiner Ciara#85	4_M_MOC_SOLDIER,{
 			mes "If you have " + .@item_name$ + ", please give me one... and I'll teleport you.";
 			mes "Ha~ It's popular these days, but I can't go buy it.";
 			next;
-			if (select( "Give me 1 " + .@item_name$ + ", Rachel", "No" ) == 2) {
+			if (select( "Give me 1 " + .@item_name$ + ", Rachel", "否" ) == 2) {
 				mes .@npc_name$;
 				mes "Oh... Then what can I do?no.";
 				mes "When will I try again...";
@@ -3169,7 +3169,7 @@ ra_fild01,224,319,5	script	Map Examiner Ciara#85	4_M_MOC_SOLDIER,{
 		mes "If you have " + .@item_name$ + ", please give me one... and I'll teleport you.";
 		mes "Ha~ It's popular these days, but I can't go buy it.";
 		next;
-		if (select( "Give me 1 " + .@item_name$ + ", Rachel", "No" ) == 2) {
+		if (select( "Give me 1 " + .@item_name$ + ", Rachel", "否" ) == 2) {
 			mes .@npc_name$;
 			mes "Ah... Then what can I do?";
 			mes "When will I try again...";
@@ -3506,7 +3506,7 @@ S_Warp:
 	mes "The nearest place here is ^0033FFVeins^000000,";
 	mes "If you have " + .@item_name$ + ", please give me one... and I'll teleport you.";
 	next;
-	if (select( "Give me 1 " + .@item_name$ + " with Veins", "No" ) == 2) {
+	if (select( "Give me 1 " + .@item_name$ + " with Veins", "否" ) == 2) {
 		mes .@npc_name$;
 		mes "Ah... Then what can I do?";
 		close;
@@ -3629,7 +3629,7 @@ ra_fild06,292,39,5	script	Map Examiner Kantu#85	4_M_MOC_SOLDIER,{
 			mes "If you have " + .@item_name$ + ", please give me one... and I'll teleport you.";
 			mes "Ha~ It's popular these days, but I can't go buy it.";
 			next;
-			if (select( "Give me 1 " + .@item_name$ + ", Rachel", "No" ) == 2) {
+			if (select( "Give me 1 " + .@item_name$ + ", Rachel", "否" ) == 2) {
 				mes .@npc_name$;
 				mes "I can't help it.";
 				close;
@@ -3659,7 +3659,7 @@ ra_fild06,292,39,5	script	Map Examiner Kantu#85	4_M_MOC_SOLDIER,{
 		mes "The nearest place here is ^0033FFRachel^000000,";
 		mes "If you have " + .@item_name$ + ", please give me one... and I'll teleport you.";
 		next;
-		if (select( "Give me 1 " + .@item_name$ + ", Rachel", "No" ) == 2) {
+		if (select( "Give me 1 " + .@item_name$ + ", Rachel", "否" ) == 2) {
 			mes .@npc_name$;
 			mes "I can't help it.";
 			close;
@@ -3741,7 +3741,7 @@ ve_fild03,348,230,5	script	Map Examiner Dew#85	4_M_MOC_SOLDIER,{
 		specialeffect EF_FLASHER;
 		mes .@npc_name$;
 		mes "It's refreshing!";
-		mes "ļ~...";
+		mes "嗯~...";
 		next;
 		mes .@npc_name$;
 		mes "I am asking adventurers to investigate monster subjugation, how do you feel?";
@@ -3780,7 +3780,7 @@ ve_fild03,348,230,5	script	Map Examiner Dew#85	4_M_MOC_SOLDIER,{
 			mes "The nearest place here is ^0033FF Veins^000000,";
 			mes "If you have " + .@item_name$ + ", please give me one... and I'll teleport you.";
 			next;
-			if (select( "Give me 1 " + .@item_name$ + " with Veins", "No" ) == 2) {
+			if (select( "Give me 1 " + .@item_name$ + " with Veins", "否" ) == 2) {
 				mes .@npc_name$;
 				mes "Ah... Then what can I do?";
 				close;
@@ -3810,7 +3810,7 @@ ve_fild03,348,230,5	script	Map Examiner Dew#85	4_M_MOC_SOLDIER,{
 		mes "If you have " + .@item_name$ + ", please give me one... and I'll teleport you.";
 		mes "Ha~ It's popular these days, but I can't go buy it.";
 		next;
-		if (select( "Give me 1 " + .@item_name$ + " with Veins", "No" ) == 2) {
+		if (select( "Give me 1 " + .@item_name$ + " with Veins", "否" ) == 2) {
 			mes .@npc_name$;
 			mes "Ah... Then what can I do?";
 			close;

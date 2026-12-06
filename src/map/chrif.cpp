@@ -231,7 +231,7 @@ void chrif_checkdefaultlogin(void) {
 	if( strcmp( userid, "s1" ) == 0 && strcmp( passwd, "p1" ) == 0 ){
 		ShowWarning("Using the default user/password s1/p1 is NOT RECOMMENDED.\n");
 		ShowNotice("Please edit your 'login' table to create a proper inter-server user/password (gender 'S')\n");
-		ShowNotice("and then edit your user/password in conf/map_athena.conf (or conf/import/map_conf.txt)\n");
+		ShowNotice("and then edit your user/password in conf/map_athena.conf\n");
 	}
 #endif
 }
@@ -241,14 +241,14 @@ int32 chrif_setip(const char* ip) {
 	char ip_str[16];
 
 	if ( !( char_ip = host2ip(ip) ) ) {
-		ShowWarning("Failed to Resolve Char Server Address! (%s)\n", ip);
+		ShowWarning("無法解析角色伺服器位址！(%s)\n", ip);
 
 		return 0;
 	}
 
 	safestrncpy(char_ip_str, ip, sizeof(char_ip_str));
 
-	ShowInfo("Char Server IP Address : '" CL_WHITE "%s" CL_RESET "' -> '" CL_WHITE "%s" CL_RESET "'.\n", ip, ip2str(char_ip, ip_str));
+	ShowInfo("角色伺服器 IP 位址：'" CL_WHITE "%s" CL_RESET "' -> '" CL_WHITE "%s" CL_RESET "'\n", ip, ip2str(char_ip, ip_str));
 
 	return 1;
 }
@@ -356,7 +356,7 @@ int32 chrif_save(map_session_data *sd, int32 flag) {
  * @return 0:request sent
  */
 int chrif_connect(int fd) {
-	ShowStatus("Efetuando login no servidor char...\n", char_fd);
+	ShowStatus("正在登入角色伺服器……\n", char_fd);
 	WFIFOHEAD(fd,60);
 	WFIFOW(fd,0) = 0x2af8;
 	memcpy(WFIFOP(fd,2), userid, NAME_LENGTH);
@@ -371,7 +371,7 @@ int chrif_connect(int fd) {
 
 // sends maps to char-server
 int32 chrif_sendmap(int32 fd) {
-	ShowStatus("Enviando mapas para o servidor char...\n");
+	ShowStatus("正在向角色伺服器傳送地圖……\n");
 
 	// Sending normal maps, not instances
 	WFIFOHEAD( fd, 4 + instance_start * MAP_NAME_LENGTH_EXT );
@@ -395,7 +395,7 @@ int32 chrif_recvmap(int32 fd) {
 	}
 
 	if (battle_config.etc_log)
-		ShowStatus("Mapas recebidos de %d.%d.%d.%d:%d (%d mapas)\n", CONVIP(ip), port, j);
+		ShowStatus("已從 %d.%d.%d.%d:%d (%d 張地圖）\n", CONVIP(ip), port, j);
 
 	other_mapserver_count++;
 
@@ -415,7 +415,7 @@ int32 chrif_removemap(int32 fd) {
 	other_mapserver_count--;
 
 	if(battle_config.etc_log)
-		ShowStatus("remover mapa do servidor %d.%d.%d.%d:%d (%d mapas)\n", CONVIP(ip), port, j);
+		ShowStatus("從伺服器移除地圖 %d.%d.%d.%d:%d (%d 張地圖）\n", CONVIP(ip), port, j);
 
 	return 0;
 }
@@ -487,11 +487,11 @@ int32 chrif_changemapserverack(uint32 account_id, int32 login_id1, int32 login_i
  */
 int32 chrif_connectack(int32 fd) {
 	if (RFIFOB(fd,2)) {
-		ShowFatalError("A conexao com o char-server falhou %d, verifique conf/import/map_conf userid e passwd.\n", RFIFOB(fd,2));
+		ShowFatalError("與角色伺服器的連線失敗（錯誤代碼：%d），請檢查 conf/map_athena.conf 的帳號與密碼設定。\n", RFIFOB(fd,2));
 		exit(EXIT_FAILURE);
 	}
 
-	ShowStatus("Login efetuado com sucesso no Char Server (Conexao: '" CL_WHITE "%d" CL_RESET "').\n",fd);
+	ShowStatus("已成功登入角色伺服器（連線： '" CL_WHITE "%d" CL_RESET "').\n",fd);
 	chrif_state = 1;
 	chrif_connected = 1;
 
@@ -545,7 +545,7 @@ static int32 chrif_reconnect(DBKey key, DBData *data, va_list ap) {
 
 /// Called when all the connection steps are completed.
 void chrif_on_ready(void) {
-	ShowStatus("O servidor de mapas agora esta online.\n");
+	ShowStatus("地圖伺服器現在已上線。\n");
 
 	chrif_state = 2;
 
@@ -590,7 +590,7 @@ int32 chrif_sendmapack(int32 fd) {
 	// Server name
 	safestrncpy( charserver_name, RFIFOCP( fd, offs + NAME_LENGTH ), NAME_LENGTH );
 
-	ShowStatus( "Servidor de mapas conectado ao Char server '" CL_WHITE "%s" CL_RESET "' (whispername: %s).\n", charserver_name, wisp_server_name );
+	ShowStatus( "地圖伺服器已連線至角色伺服器 '" CL_WHITE "%s" CL_RESET "' (whispername: %s).\n", charserver_name, wisp_server_name );
 
 	chrif_on_ready();
 
@@ -1249,7 +1249,7 @@ int32 chrif_recvfamelist(int32 fd) {
 
 	total += num;
 
-	ShowInfo("Received Fame List of '" CL_WHITE "%d" CL_RESET "' characters.\n", total);
+	ShowInfo("已接收 '" CL_WHITE "%d" CL_RESET "' 個角色的名望排行資料。\n", total);
 
 	return 0;
 }
@@ -1866,7 +1866,7 @@ static TIMER_FUNC(check_connect_char_server){
 	static int32 displayed = 0;
 	if ( char_fd <= 0 || session[char_fd] == nullptr ) {
 		if ( !displayed ) {
-			ShowStatus("Tentando conectar ao Char Server. Aguarde.\n");
+			ShowStatus("正在嘗試連線至角色伺服器，請稍候。\n");
 			displayed = 1;
 		}
 

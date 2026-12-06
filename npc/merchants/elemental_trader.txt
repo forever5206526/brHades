@@ -16,82 +16,82 @@
 
 ama_in02,61,27,7	script	Alchemist#ama	749,{
 	mes "[Laspuchin Gregory]";
-	mes "KeekeekeeKeheheh.";
-	mes "This is amazing!";
-	mes "The results are extraordinary!!";
+	mes "嘻嘻嘻呵呵呵。";
+	mes "真是太棒了！";
+	mes "成果真是驚人！！";
 	next;
 	mes "[Laspuchin Gregory]";
-	mes "Using my skills in this distant";
-	mes "land was unexpected...";
-	mes "Keheheh... The lord of palace";
-	mes "was quite accomodating.";
+	mes "在這麼遙遠的";
+	mes "地方施展我的技術，真是意外……";
+	mes "呵呵呵……宮殿的領主";
+	mes "相當通融。";
 	next;
 	mes "[Laspuchin Gregory]";
-	mes "Oops, I better be careful...";
-	mes "If the guild finds out my";
-	mes "location, stupid Myster will";
-	mes "get mad at me. Kehehehkeh...";
+	mes "糟糕，我最好小心一點……";
+	mes "如果公會發現我的";
+	mes "位置，愚蠢的 Myster 一定會";
+	mes "對我發火。呵呵呵……";
 	next;
 	mes "[Laspuchin Gregory]";
-	mes "What? Wanna say something?";
-	mes "If you are here for tourism,";
-	mes "enjoy your day off, then go back to your hometown.";
-	mes "Keekeekee... Or else,";
-	mes "I will let you taste my acid bottle...!";
+	mes "什麼？你有話要說嗎？";
+	mes "如果你是來觀光的，";
+	mes "就好好享受假期，然後回家鄉去。";
+	mes "嘻嘻嘻……否則，";
+	mes "我就讓你嚐嚐我的酸性瓶……！";
 	next;
-	if (select("Please, excuse me:Do you need help?") == 1) {
+	if (select("抱歉打擾了:你需要幫忙嗎？") == 1) {
 		mes "[Laspuchin Gregory]";
-		mes "Keheheh... Did you hear";
-		mes "what I said? It would be";
-		mes "better to forget...";
-		mes "Keekeekeekeekee...";
+		mes "呵呵呵……你聽見";
+		mes "我說的話了嗎？最好";
+		mes "把它忘掉……";
+		mes "嘻嘻嘻嘻……";
 		close;
 	}
 	mes "[Laspuchin Gregory]";
-	mes "Help, eh?...";
-	mes "Now that I think about it...";
-	mes "I need some items right now...";
-	mes "Keeheeheekeehee...";
+	mes "幫忙，是嗎……？";
+	mes "仔細想想……";
+	mes "我現在正好需要一些材料……";
+	mes "嘻嘻嘻嘻……";
 	next;
 	mes "[Laspuchin Gregory]";
-	mes "Sir Laspuchin needs some";
-	mes "enchant stones for an experiment.";
-	mes "I will use it efficiently...";
-	mes "Do you have them now?";
+	mes "Laspuchin 大人需要一些";
+	mes "附魔石來進行實驗。";
+	mes "我會善加利用……";
+	mes "你現在有帶著嗎？";
 	next;
-	if (select("Nope:I got some") == 1) {
+	if (select("沒有:我有帶") == 1) {
 		mes "[Laspuchin Gregory]";
-		mes "Then, find 8 stones of one kind.";
-		mes "If you bring 8 of one kind of";
-		mes "enchant stones, I will change it";
-		mes "to a better one...";
+		mes "那麼，找來同一種類的 8 顆石頭。";
+		mes "如果你帶來同一種類的 8 顆";
+		mes "附魔石，我就能把它們轉換成";
+		mes "更好的種類……";
 		next;
 		mes "[Laspuchin Gregory]";
-		mes "Then, find 8 stones of one kind.";
-		mes "not the round gemstones but";
-		mes "enchant stones.";
-		mes "If you bring the wrong stones,";
-		mes "I will throw a flame bottle!";
+		mes "那麼，找來同一種類的 8 顆石頭。";
+		mes "不是圓形的寶石，";
+		mes "而是附魔石。";
+		mes "如果你帶錯石頭，";
+		mes "我就朝你丟火焰瓶！";
 		next;
 		mes "[Laspuchin Gregory]";
-		mes "Bring me stones, slave~!!";
-		mes "And keep your promise! Kehehehkehkeh...";
+		mes "把石頭帶來給我，奴隸～！！";
+		mes "而且要遵守承諾！呵呵呵呵……";
 		close;
 	}
 	mes "[Laspuchin Gregory]";
-	mes "Uh-huh, what did you bring?";
+	mes "嗯哼，你帶來了什麼？";
 	next;
 	setarray .@Items[1],995,997,994,996;
-	set .@i, .@Items[select("Mystic Frozen:Great Nature:Flame Heart:Rough Wind")];
+	set .@i, .@Items[select("神秘冰晶:大地之恩:火焰之心:粗糙的風")];
 	mes "[Laspuchin Gregory]";
 	if (countitem(.@i) > 7) {
-		mes "I will take 8 of them and";
-		mes "give you an enchant stone.";
-		mes "How's that sound?";
-		mes "Keheheh.....";
+		mes "我會收下其中 8 顆，";
+		mes "並給你一顆附魔石。";
+		mes "你覺得如何？";
+		mes "呵呵呵……";
 		next;
 		mes "[Laspuchin Gregory]";
-		mes "HeeHee, what do you want? Choose one!";
+		mes "嘻嘻，你想要什麼？選一種吧！";
 		next;
 		set .@menu$, "";
 		for(set .@j,1; .@j<5; set .@j,.@j+1) {
@@ -102,59 +102,59 @@ ama_in02,61,27,7	script	Alchemist#ama	749,{
 		set .@j, select(.@menu$);
 		mes "[Laspuchin Gregory]";
 		if (.@j == 5) {
-			mes "Oh, well.";
-			mes "Don't tell anyone about my location...";
-			mes "Keheheh...after all, you did promise~";
+			mes "哦，好吧。";
+			mes "不要把我的位置告訴任何人……";
+			mes "呵呵呵……畢竟你答應過我～";
 			close;
 		}
 		else if (.@j == 4) {
 			if (countitem(.@i) > 11) {
 				delitem .@i,12;
 				getitem 996,1;
-				mes "Kehhehheh, You know something?";
-				mes "I don't have many of those";
-				mes "so I'm going to take ^0000FF12^000000 of yours, okay?";
-				mes "Of course, it is okay.";
-				mes "It is an honor to help Laspuchin!";
+				mes "呵呵呵，你知道嗎？";
+				mes "我手邊沒有太多那種材料，";
+				mes "所以我要收下你 ^0000FF12^000000 顆，好嗎？";
+				mes "當然，沒問題。";
+				mes "能幫助 Laspuchin 是我的榮幸！";
 				close;
 			}
-			mes "Keheheh, You know something.";
-			mes "I don't have many of these so";
-			mes "I can't just get 8 of yours.";
-			mes "If you want to change them to Rough Wind,";
-			mes "bring me 4 more stones. 8 + 4 = 12...";
-			mes "Requires ^0000FF12^000000 stones.";
+			mes "呵呵呵，你知道嗎？";
+			mes "我手邊沒有太多這種材料，";
+			mes "所以不能只收你 8 顆。";
+			mes "如果你想把它們轉換成粗糙的風，";
+			mes "就再帶 4 顆石頭來。8 + 4 = 12……";
+			mes "需要 ^0000FF12^000000 顆石頭。";
 			next;
 			mes "[Laspuchin Gregory]";
-			mes "Bring me stones, slave~!!";
-			mes "And keep your promise! Kehheheheheh...";
+			mes "把石頭帶來給我，奴隸～！！";
+			mes "而且要遵守承諾！呵呵呵呵……";
 			close;
 		}
 		else {
 			delitem .@i,8;
 			getitem .@Items[.@j],1;
-			mes "Keheheh! You've chosen a good one!";
-			mes "Use it well...";
-			mes "Bring me other stones if you have them!";
+			mes "呵呵呵！你選得不錯！";
+			mes "好好使用……";
+			mes "如果你還有其他石頭，也帶來給我！";
 			close;
 		}
 	} else if (countitem(.@i)) {
-		mes "You can't help Laspuchin with just a couple";
-		mes "of enchant stones... I said 8!";
-		mes "Bring me just 8 stones!";
-		mes "Keheheh.....";
+		mes "只有幾顆附魔石";
+		mes "可幫不了 Laspuchin……我說要 8 顆！";
+		mes "只要帶 8 顆石頭來！";
+		mes "呵呵呵……";
 		next;
 		mes "[Laspuchin Gregory]";
-		mes "Bring me stones, slave~!!";
-		mes "And keep your promise! Keheheheheh...";
+		mes "把石頭帶來給我，奴隸～！！";
+		mes "而且要遵守承諾！呵呵呵呵……";
 		close;
 	}
-	mes "Keheheh~ Check your pockets";
-	mes "before you tell me";
-	mes "how foolish you are.....";
+	mes "呵呵呵～先檢查你的口袋，";
+	mes "再來告訴我";
+	mes "你有多愚蠢……";
 	next;
 	mes "[Laspuchin Gregory]";
-	mes "Bring me stones! You said you are going to help me!";
-	mes "Keep your promises! Kehehehkehkeh...";
+	mes "把石頭帶來！你不是說要幫我嗎！";
+	mes "要遵守承諾！呵呵呵呵……";
 	close;
 }

@@ -9,8 +9,10 @@
 #include <unistd.h>
 #endif
 #include <vector>
+#include <sstream>
 
 #include <common/core.hpp>
+#include <common/encoding.hpp>
 #include <common/grfio.hpp>
 #include <common/malloc.hpp>
 #include <common/mmo.hpp>
@@ -214,11 +216,11 @@ bool MapcacheTool::initialize( int32 argc, char* argv[] ){
 	grfio_init(grf_list_file.c_str());
 
 	// Attempt to open the map cache file and force rebuild if not found
-	ShowStatus("Abrindo cache do mapa: %s\n", map_cache_file.c_str());
+	ShowStatus("正在開啟地圖快取： %s\n", map_cache_file.c_str());
 	if(!rebuild) {
 		map_cache_fp = fopen(map_cache_file.c_str(), "rb");
 		if(map_cache_fp == nullptr) {
-			ShowNotice("Cache de mapa existente nao encontrado, forcando modo de reconstrucao\n");
+			ShowNotice("找不到現有地圖快取，強制啟用重建模式\n");
 			rebuild = 1;
 		} else
 			fclose(map_cache_fp);
@@ -228,30 +230,31 @@ bool MapcacheTool::initialize( int32 argc, char* argv[] ){
 	else
 		map_cache_fp = fopen(map_cache_file.c_str(), "r+b");
 	if(map_cache_fp == nullptr) {
-		ShowError("Falha ao abrir o arquivo de cache do mapa %s\n", map_cache_file.c_str());
+		ShowError("無法開啟地圖快取檔案 %s\n", map_cache_file.c_str());
 		return false;
 	}
 
 	// Open the map list
-	FILE *list;
 	std::vector<std::string> directories = { std::string(db_path) + "/",  std::string(db_path) + "/" + std::string(DBIMPORT) + "/" };
 
 	for (const auto &directory : directories) {
 		std::string filename = directory + map_list_file;
 
-		ShowStatus("Abrindo lista de mapas: %s\n", filename.c_str());
-		list = fopen(filename.c_str(), "r");
-		if (list == nullptr) {
-			ShowError("Falha ao abrir o arquivo de lista de mapas %s\n", filename.c_str());
+		ShowStatus("正在開啟地圖清單： %s\n", filename.c_str());
+		std::string listText;
+		if (!hadepanda_read_text_file(filename, listText)) {
+			ShowError("無法讀取或辨識地圖清單檔案 %s。\n", filename.c_str());
 			return false;
 		}
+		std::istringstream listStream(listText);
+		std::string rawLine;
 
 		// Initialize the main header
 		if (rebuild) {
 			header.file_size = sizeof(struct main_header);
 			header.map_count = 0;
 		} else {
-			if (fread(&header, sizeof(struct main_header), 1, map_cache_fp) != 1) { printf("Ocorreu um erro ao ler map_cache_fp \n"); }
+			if (fread(&header, sizeof(struct main_header), 1, map_cache_fp) != 1) { printf("讀取 map_cache_fp 時發生錯誤 \n"); }
 			header.file_size = GetULong((unsigned char *)&(header.file_size));
 			header.map_count = GetUShort((unsigned char *)&(header.map_count));
 		}
@@ -259,8 +262,13 @@ bool MapcacheTool::initialize( int32 argc, char* argv[] ){
 		// Read and process the map list
 		char line[1024];
 
-		while (fgets(line, sizeof(line), list))
-		{
+		while (std::getline(listStream, rawLine)) {
+			if (rawLine.size() >= sizeof(line)) {
+				ShowWarning("地圖清單 %s 存在過長的資料行，已略過。\n", filename.c_str());
+				continue;
+			}
+			strncpy(line, rawLine.c_str(), sizeof(line) - 1);
+			line[sizeof(line) - 1] = '\0';
 			if (line[0] == '/' && line[1] == '/')
 				continue;
 
@@ -277,30 +285,30 @@ bool MapcacheTool::initialize( int32 argc, char* argv[] ){
 			name[MAP_NAME_LENGTH_EXT - 1] = '\0';
 			remove_extension(name);
 			if (find_map(name))
-				ShowInfo("Mapa '" CL_WHITE "%s" CL_RESET "' ja esta no cache.\n", name);
+				ShowInfo("地圖 '" CL_WHITE "%s" CL_RESET "' 已存在於快取中。\n", name);
 			else if (read_map(name, &map)) {
 				cache_map(name, &map);
-				ShowInfo("Mapa '" CL_WHITE "%s" CL_RESET "' armazenado em cache com sucesso.\n", name);
+				ShowInfo("地圖 '" CL_WHITE "%s" CL_RESET "' 已成功寫入快取。\n", name);
 			}
 			else
-				ShowError("Mapa '" CL_WHITE "%s" CL_RESET "' nao encontrado!\n", name);
+				ShowError("地圖 '" CL_WHITE "%s" CL_RESET "' 不存在！\n", name);
 
 		}
 
-		ShowStatus("Fechando lista de mapas: %s\n", filename.c_str());
-		fclose(list);
+		ShowStatus("正在關閉地圖清單： %s\n", filename.c_str());
+
 	}
 
 	// Write the main header and close the map cache
-	ShowStatus("Fechando cache do mapa: %s\n", map_cache_file.c_str());
+	ShowStatus("正在關閉地圖快取： %s\n", map_cache_file.c_str());
 	fseek(map_cache_fp, 0, SEEK_SET);
 	fwrite(&header, sizeof(struct main_header), 1, map_cache_fp);
 	fclose(map_cache_fp);
 
-	ShowStatus("Finalizando grfio\n");
+	ShowStatus("正在結束 GRF 資料讀取\n");
 	grfio_final();
 
-	ShowInfo("%d mapas agora em cache\n", header.map_count);
+	ShowInfo("%d 張地圖已加入快取\n", header.map_count);
 
 	return true;
 }

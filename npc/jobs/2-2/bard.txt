@@ -47,16 +47,16 @@ comodo,226,123,5	script	Wandering Bard	741,{
 	else if(BaseJob != Job_Archer) {
 		if(BaseJob == Job_Bard) {
 			mes "[Lalo]";
-			mes "Ooh hey! How's your singing these days?";
-			mes "I wonder if your voice got any better.";
+			mes "哦，嘿！你最近唱歌唱得如何？";
+			mes "不知道你的歌聲有沒有進步。";
 			next;
 			mes "[Lalo]";
-			mes "You don't forget to spread good news in each town, right?";
-			mes "And don't forget to learn new songs, too...";
+			mes "你沒有忘記在每個城鎮傳播好消息吧？";
+			mes "也別忘了學習新的歌曲……";
 			next;
 			mes "[Lalo]";
-			mes "Never forget to have a positive attitude and the meaning of joy.";
-			mes "Our songs are supposed to deliver happiness and joy to everyone.";
+			mes "永遠不要忘記保持積極的態度，以及喜悅的意義。";
+			mes "我們的歌曲應該為每個人帶來幸福與喜悅。";
 		}
 		else if(Class == Job_Novice) {
 			cutin "job_bard_aiolo01",2;
@@ -68,12 +68,12 @@ comodo,226,123,5	script	Wandering Bard	741,{
 			mes "This must be why I cannot seem to forget you...";
 			next;
 			mes "[Lalo]";
-			mes "Oh, sorry. I didn't see you because I was concentrating on writing some lyrics.";
-			mes "Do you want to listen to my songs? Shall I sing a song for you?";
+			mes "哦，抱歉。我剛才專心寫歌詞，沒注意到你。";
+			mes "你想聽我的歌曲嗎？要我為你唱一首嗎？";
 			next;
 			mes "[Lalo]";
-			mes "Heh... try asking someone else.";
-			mes "I'm trying to compose a new song.";
+			mes "呵……去問問別人吧。";
+			mes "我正在創作一首新歌。";
 		}
 		else {
 			cutin "job_bard_aiolo01",2;
@@ -96,29 +96,29 @@ comodo,226,123,5	script	Wandering Bard	741,{
 	else if(BARD_Q == 0) {
 		cutin "job_bard_aiolo01",2;
 		mes "[Lalo]";
-		if (Sex == SEX_MALE) mes "Hi! Delightful Archer.";
-		else mes "Hello! Beautiful Archer Lady.";
-		mes "How can a wanderer like me help you?";
+		if (Sex == SEX_MALE) mes "嗨！令人愉快的弓箭手。";
+		else mes "你好！美麗的弓箭手小姐。";
+		mes "像我這樣的旅人能為你做些什麼？";
 		next;
-		switch(select("You have a nice voice.:Could you sing for me, please?:Nothing.")) {
+		switch(select("你的聲音很好聽。:可以請你為我唱一首歌嗎？:沒什麼。")) {
 		case 1:
 			mes "[Lalo]";
-			mes "Hahaha! Of course!";
-			mes "if you sing with a happy heart, your voice always gets better.";
+			mes "哈哈哈！當然可以！";
+			mes "只要帶著愉快的心情歌唱，歌聲就會越來越好。";
 			next;
 			mes "[Lalo]";
-			mes "But, to Bards your voice is your life.";
-			mes "Sometimes your voice will go, but you must be careful.";
+			mes "不過，對吟遊詩人來說，歌聲就是生命。";
+			mes "有時候，你可能會失去歌聲，所以一定要小心。";
 			break;
 
 		case 2:
 			mes "[Lalo]";
-			mes "A song... let's see.";
-			mes "Ok, I got one...";
+			mes "一首歌嗎……讓我想想。";
+			mes "好，我想到一首了……";
 			next;
 			mes "[Lalo]";
-			mes "I'll sing.. Drums of War.";
-			mes "*ehem...*cough...gag..mememememe...";
+			mes "我要唱的是《戰鼓》。";
+			mes "*嗯哼……咳嗽……呃……*";
 			mes "1, 2, 3, 4...";
 			next;
 			mes "^000088The sound of horses galloping over the horizon";
@@ -142,17 +142,17 @@ comodo,226,123,5	script	Wandering Bard	741,{
 			mes "This moment will never come again!^000000";
 			next;
 			mes "[Lalo]";
-			mes "Hmm... that's always a good song to sing.";
-			mes "How was it? Don't you think it's a nice song?";
+			mes "嗯……那一直都是一首很適合唱的歌。";
+			mes "你覺得如何？你不覺得這首歌很好聽嗎？";
 			next;
-			if (select("Yes, it was very nice.:No, not really...") == 1) {
+			if (select("是的，非常好聽。:嗯，其實還好……") == 1) {
 				mes "[Lalo]";
-				mes "Thanks! if you enjoyed my song, it makes me happy, too.";
+				mes "謝謝！你喜歡我的歌，我也會很開心。";
 				next;
 				if (Sex == SEX_MALE && JobLevel > 39) {
 					mes "[Lalo]";
-					mes "It would be nice if more people went around and sang...";
-					mes "Well, it's quite ok as it is now... hmmhmm.";
+					mes "如果有更多人到處唱歌，那就太好了……";
+					mes "嗯，現在這樣也相當不錯……哼哼。";
 					set BARD_Q,1;
 					setquest 3000;
 					close2;
@@ -160,26 +160,26 @@ comodo,226,123,5	script	Wandering Bard	741,{
 					end;
 				}
 				mes "[Lalo]";
-				mes "if you ever want to hear my song again, just ask.";
+				mes "如果你還想再聽我的歌，隨時告訴我。";
 				close2;
 				cutin "job_bard_aiolo01",255;
 				end;
 			}
 			cutin "job_bard_aiolo02",2;
 			mes "[Lalo]";
-			mes "Hmm... Did I lose my senses, I'll have to try harder.";
-			mes "Anyways.. Thanks for listening.";
+			mes "嗯……我是不是失去感覺了？看來得再努力一點。";
+			mes "總之……謝謝你願意聆聽。";
 			break;
 
 		case 3:
 			cutin "job_bard_aiolo02",2;
 			mes "[Lalo]";
-			mes "Oy, not requesting a song when you run into a Bard isn't very polite.";
-			mes "Well... can't help it since you look like you're in a hurry anyways.";
+			mes "喂，遇到吟遊詩人卻不點歌，可不太有禮貌喔。";
+			mes "嗯……看你似乎很趕時間，那也沒辦法。";
 			next;
 			mes "[Lalo]";
-			mes "Hunting is good... but you can't forget to relax once in a while.";
-			mes "Youth is short and won't come again once it passes by..";
+			mes "狩獵固然很好……但偶爾也別忘了放鬆。";
+			mes "青春短暫，一旦逝去就不會再回來……";
 			break;
 		}
 		close2;
@@ -189,27 +189,27 @@ comodo,226,123,5	script	Wandering Bard	741,{
 	else if(BARD_Q == 1) {
 		cutin "job_bard_aiolo01",2;
 		mes "[Lalo]";
-		mes "Hey there Archer fellow.";
-		mes "How can a wanderer like me help you?";
+		mes "嘿，弓箭手朋友。";
+		mes "像我這樣的旅人能為你做些什麼？";
 		next;
-		switch(select("You have a nice voice.:Could you sing for me, please?:Nothing.")) {
+		switch(select("你的聲音很好聽。:可以請你為我唱一首歌嗎？:沒什麼。")) {
 		case 1:
 			mes "[Lalo]";
-			mes "Hoho, your voice is rather nice as well?";
-			mes "Ever think about singing?";
+			mes "呵呵，你的聲音也相當好聽呢？";
+			mes "有沒有想過唱歌？";
 			next;
-			if (select("Of course!:I can't quite possibly...") == 1) {
+			if (select("當然！:我恐怕不太行……") == 1) {
 				mes "[Lalo]";
-				mes "Haha, nice attitude. You have to be like that to become a Bard.";
-				mes "I'll help you become a Bard then.";
+				mes "哈哈，態度不錯。想成為吟遊詩人，就該有這樣的精神。";
+				mes "那麼，我會幫助你成為吟遊詩人。";
 				next;
 				mes "[Lalo]";
-				mes "But before that... do you think you can bring me a Flower?";
-				mes "I need to smell the scent of a Flower to feel like teaching.";
+				mes "不過在那之前……你能幫我帶一朵花來嗎？";
+				mes "我需要聞到花香，才有心情教學。";
 				next;
 				mes "[Lalo]";
-				mes "It doesn't really matter which Flower, but try to bring one that I like.";
-				mes "And don't just buy any random Flower, ok?";
+				mes "花的種類其實不重要，不過盡量帶一朵我喜歡的花來。";
+				mes "別隨便買一朵花來敷衍我，好嗎？";
 				set BARD_Q,2;
 				changequest 3000,3001;
 				close2;
@@ -217,31 +217,31 @@ comodo,226,123,5	script	Wandering Bard	741,{
 				end;
 			}
 			mes "[Lalo]";
-			mes "Haha, what a timid one.";
-			mes "Don't think so little of yourself.";
+			mes "哈哈，真是個膽小鬼。";
+			mes "別這麼看輕自己。";
 			next;
 			mes "[Lalo]";
-			mes "You have plenty of talent.";
-			mes "Come again if you change your mind.";
+			mes "你很有天分。";
+			mes "如果你改變主意，歡迎再來。";
 			break;
 
 		case 2:
 			mes "[Lalo]";
-			mes "Hmm... seems like you have some singing talents?";
-			mes "Don't just request songs.. singing to others is quite fun, too.";
+			mes "嗯……看來你確實有一些歌唱天分？";
+			mes "別只顧著點歌……唱歌給別人聽也很有趣。";
 			next;
 			mes "[Lalo]";
-			mes "Try enjoying your life as a Bard.";
-			mes "You go from town to town, singing to the people. Doesn't it sound great?";
+			mes "試著享受身為吟遊詩人的生活吧。";
+			mes "你四處旅行，到各個城鎮為人們歌唱。聽起來很棒，對吧？";
 			break;
 
 		case 3:
 			mes "[Lalo]";
-			mes "Hmm... I'm not sure what's what, but enjoy life.";
-			mes "You look too uptight.";
+			mes "嗯……我也不太清楚，不過好好享受生活吧。";
+			mes "你看起來太緊繃了。";
 			next;
 			mes "[Lalo]";
-			mes "Well then~ Have a great time~";
+			mes "那麼～祝你玩得愉快～";
 			break;
 		}
 		close2;
@@ -251,150 +251,150 @@ comodo,226,123,5	script	Wandering Bard	741,{
 	else if(BARD_Q == 2) {
 		cutin "job_bard_aiolo01",2;
 		mes "[Lalo]";
-		mes "Welcome! Archer friend.";
-		mes "Did you bring a Flower? Let me see.";
+		mes "歡迎！弓箭手朋友。";
+		mes "你帶花來了嗎？讓我看看。";
 		next;
 		mes "[Lalo]";
 		//Good Flowers
 		if (countitem(629) > 0) {
-			mes "Ooh! It's a Singing Flower!";
-			mes "It's full of my memories...";
+			mes "哦！這是 Singing Flower！";
+			mes "它承載著我許多回憶……";
 			next;
 			delitem 629,1; //Singing Flower
 			mes "[Lalo]";
-			mes "My friend Tchaikovsky used to like it.";
-			mes "I wonder what he's doing now...";
+			mes "我的朋友 Tchaikovsky 以前很喜歡這種花。";
+			mes "不知道他現在過得如何……";
 		}
 		else if(countitem(703) > 0) {
-			mes "Aah... the cute Hinelle...";
-			mes "It doesn't have a scent but it's a very moderate cute flower.";
+			mes "啊……可愛的 Hinelle……";
+			mes "它沒有香氣，不過是一朵樸素又可愛的花。";
 			next;
 			delitem 703,1; //Hinalle
 			mes "[Lalo]";
-			mes "The leaves gave me strength when I used to fall.";
-			mes "I really like this flower, thank you.";
+			mes "以前我跌倒時，這些葉子總能給我力量。";
+			mes "我真的很喜歡這朵花，謝謝你。";
 		}
 		else if(countitem(704) > 0) {
-			mes "Aloe... This is a rare flower.";
-			mes "How'd you get it? Rather skilled, eh?";
+			mes "Aloe……這是一種稀有的花。";
+			mes "你是怎麼弄到的？挺有本事嘛？";
 			next;
 			delitem 704,1; //Aloe
 			mes "[Lalo]";
-			mes "The leaves are good and Aloe Vera is delicious, too..";
-			mes "but it's defnitely the most beautiful when it's a flower.";
+			mes "它的葉子也很有用，Aloe Vera 也很好吃……";
+			mes "但它開花時，絕對是最美麗的。";
 		}
 		else if(countitem(708) > 0) {
-			mes "Ment... You can forget about all your hardships with one of these.";
-			mes "Nice to see it in such a long time!";
+			mes "Ment……有了這種花，就能忘掉所有辛勞。";
+			mes "好久沒見到它了，真令人開心！";
 			next;
 			delitem 708,1; //Ment
 			mes "[Lalo]";
-			mes "I heard you can make Anodyne with it...";
-			mes "But that would be a slight waste.. thanks!";
+			mes "我聽說可以用它製作 Anodyne……";
+			mes "不過那樣有點浪費……謝謝你！";
 		}
 		else if(countitem(709) > 0) {
-			mes "Ooh, isn't this an Izidor?";
-			mes "It's a dangerous yet beautiful flower...";
+			mes "哦，這不是 Izidor 嗎？";
+			mes "這是一種既危險又美麗的花……";
 			next;
 			delitem 709,1; //Izidor
 			mes "[Lalo]";
-			mes "The deep purple charms a person.. ";
-			mes "Thank you, I really like this flower.";
+			mes "深紫色的花瓣令人著迷……";
+			mes "謝謝你，我真的很喜歡這朵花。";
 		}
 		else if(countitem(748) > 0) {
-			mes "Ooh, a Witherless Rose. The strong flower that doesn't wither.";
-			mes "Great to give to a girlfriend.";
+			mes "哦，是 Witherless Rose。這種花非常堅韌，永遠不會凋謝。";
+			mes "很適合送給女朋友。";
 			next;
 			delitem 748,1; //Witherless_Rose
 			mes "[Lalo]";
-			mes "I wonder if it would be ok for a wanderer like me to accept it.";
-			mes "Haha, it should be ok.. right?";
+			mes "像我這樣的旅人，收下它真的沒問題嗎？";
+			mes "哈哈，應該沒關係吧……？";
 		}
 		else if(countitem(749) > 0 ) {
-			mes "Frozen Rose... you can't really call this a flower,";
-			mes "But it is still beautiful... a clear Rose.";
+			mes "Frozen Rose……其實已經很難稱它為花了，";
+			mes "但它依然很美……像一朵透明的玫瑰。";
 			next;
 			delitem 749,1; //Frozen_Rose
 			mes "[Lalo]";
-			mes "You can call it a flower even though it doesn't have a scent anymore.";
-			mes "Then I'll greatly take this.";
+			mes "即使它已經沒有香氣，你仍然可以稱它為花。";
+			mes "那我就欣然收下了。";
 		}
 		else if(countitem(710) > 0) {
-			mes "Oh, isn't this an Illusion Flower!?";
-			mes "Wow, how did you obtain such a rare flower!!";
+			mes "哦，這不是 Illusion Flower 嗎！？";
+			mes "哇，你是怎麼得到這麼稀有的花的！！";
 			next;
 			delitem 710,1; //Illusion_Flower
 			mes "[Lalo]";
-			mes "Than you very much, aah... I feel like heaven is in front of my eyes.";
-			mes "What a wonderful feeling! I'm really happy!";
+			mes "非常感謝你，啊……我彷彿看見天堂就在眼前。";
+			mes "這種感覺真美妙！我真的很開心！";
 		}
 		//Bad Flowers
 		else if(countitem(712) > 0) {
 			cutin "job_bard_aiolo02",2;
-			mes "Eh? This is just a normal flower.";
-			mes "I like it... but it's not enough.";
+			mes "咦？這只是一朵普通的花。";
+			mes "我喜歡……但還不夠。";
 			next;
 			mes "[Lalo]";
-			mes "You can get this flower from the girl in Prontera.";
-			mes "Please bring me a different flower.";
+			mes "你可以從 Prontera 的那位女孩手中取得這種花。";
+			mes "請帶另一種花來給我。";
 			close2;
 			cutin "job_bard_aiolo02",255;
 			end;
 		}
 		else if(countitem(744) > 0) {
-			mes "Oh no, you brought a Bouquet?";
-			mes "You can't bring me something like this.";
+			mes "哦，不，你帶來的是 Bouquet 嗎？";
+			mes "你不能拿這種東西來給我。";
 			next;
 			mes "[Lalo]";
-			mes "Go give this to a graduating Sage or something.";
-			mes "Since it's great as that kind of gift... Bring a different flower.";
+			mes "把這個送給即將畢業的賢者之類的人吧。";
+			mes "這種東西很適合當作那類禮物……請換一朵花來。";
 			close2;
 			cutin "job_bard_aiolo01",255;
 			end;
 		}
 		else if(countitem(745) > 0) {
 			cutin "job_bard_aiolo02",2;
-			mes "Oy oy... did you go to a wedding or something?";
-			mes "What do you expect a guy to do with a Wedding Bouquet?";
+			mes "喂喂……你是去參加婚禮了嗎？";
+			mes "你要一個男人拿 Wedding Bouquet 做什麼？";
 			next;
 			mes "[Lalo]";
-			mes "It's not me. Go give it to a lady or something.";
-			mes "This isn't the type of flower I wanted.";
+			mes "這不是給我的。拿去送給哪位女士吧。";
+			mes "這不是我想要的花。";
 			close2;
 			cutin "job_bard_aiolo02",255;
 			end;
 		}
 		else if(countitem(2207) > 0) {
-			mes "Mmm... a Fancy Flower.";
-			mes "It's nice... but this isn't good enough.";
+			mes "嗯……Fancy Flower。";
+			mes "它很漂亮……但還是不夠。";
 			next;
 			mes "[Lalo]";
-			mes "I like flowers that have a scent and are beautiful.";
-			mes "I don't like fake flowers that go on top of heads.";
+			mes "我喜歡既美麗又帶有香氣的花。";
+			mes "我不喜歡戴在頭上的假花。";
 			close2;
 			cutin "job_bard_aiolo01",255;
 			end;
 		}
 		else if(countitem(1032) > 0) {
 			cutin "job_bard_aiolo02",2;
-			mes "...Agh, why'd you bring such a hideous thing?";
-			mes "Are you thinking at all?";
+			mes "……啊，為什麼帶這麼醜的東西來？";
+			mes "你有沒有動腦想過？";
 			next;
 			mes "[Lalo]";
-			mes "if you were trying to be funny, it was a good attempt...";
-			mes "but bring a normal flower now.";
+			mes "如果你是想逗我笑，那確實有點效果……";
+			mes "不過現在請帶一朵正常的花來。";
 			close2;
 			cutin "job_bard_aiolo02",255;
 			end;
 		}
 		else {
 			cutin "job_bard_aiolo02",2;
-			mes "Hmm? What... you didnt' bring anything.";
-			mes "Didn't I ask you to bring a flower?";
+			mes "嗯？怎麼……你什麼都沒帶。";
+			mes "我不是叫你帶一朵花來嗎？";
 			next;
 			mes "[Lalo]";
-			mes "Well... if you want to learn on your own, then so be it.";
-			mes "Anyone can just go out and sing.";
+			mes "好吧……如果你想靠自己學習，那就隨你吧。";
+			mes "任何人都可以出門唱歌。";
 			close2;
 			cutin "job_bard_aiolo02",255;
 			end;
@@ -402,23 +402,23 @@ comodo,226,123,5	script	Wandering Bard	741,{
 		next;
 		cutin "job_bard_aiolo01",2;
 		mes "[Lalo]";
-		mes "As I promised, I'll help you become a Bard.";
-		mes "But it's not easy my friend. Haha!";
+		mes "就像我答應過你的，我會幫助你成為吟遊詩人。";
+		mes "不過，這可不容易，我的朋友。哈哈！";
 		next;
 		mes "[Lalo]";
-		mes "It is important to get to know a lot of people to learn how to sing.";
-		mes "You must also keep up with all the things going on in different villages...";
+		mes "想學會歌唱，認識許多人是很重要的。";
+		mes "你也必須隨時了解各個村莊正在發生的事情……";
 		next;
 		mes "[Lalo]";
-		mes "There's a talking snowman in a town called Lutie.";
-		mes "Go there and bring back a present.";
+		mes "在一個叫作 Lutie 的城鎮裡，有一個會說話的雪人。";
+		mes "去那裡帶一份禮物回來。";
 		next;
 		set BARD_Q,3;
 		changequest 3001,3002;
 		set xmas_npc,1;
 		mes "[Lalo]";
-		mes "if you become friends with ^008800Jack Frost^000000, you will receive something.";
-		mes "And also talk to the townspeople while you're at it...";
+		mes "如果你能和 ^008800Jack Frost^000000 成為朋友，就會得到一些東西。";
+		mes "另外，也趁機和鎮上的居民聊聊……";
 		close2;
 		cutin "job_bard_aiolo01",255;
 		end;
@@ -428,20 +428,20 @@ comodo,226,123,5	script	Wandering Bard	741,{
 			if(xmas_npc > 10) { //this var is set in LUTIE.TXT
 				cutin "job_bard_aiolo01",2;
 				mes "[Lalo]";
-				mes "How was the trip? Did you meet a lot of people?";
-				mes "You should have been able to learn something more important than a gift.";
+				mes "旅程如何？你認識了很多人嗎？";
+				mes "你應該能學到比禮物更重要的事情。";
 				next;
 				mes "[Lalo]";
-				mes "Then, do you want to try singing...?";
-				mes "I'll sing a short melody...";
-				mes "and you try after.";
+				mes "那麼，你想試著唱歌嗎……？";
+				mes "我先唱一小段旋律……";
+				mes "接著換你試試看。";
 				if(checkquest(3003) == -1) {
 					changequest 3002,3003;
 				}
 				next;
 				mes "[Lalo]";
-				mes "Here I go.";
-				mes "Ehem *clears throat*";
+				mes "我要開始了。";
+				mes "嗯哼……*清了清喉嚨*";
 				mes "1, 2, 3, 4";
 				next;
 			}
@@ -449,12 +449,12 @@ comodo,226,123,5	script	Wandering Bard	741,{
 				cutin "job_bard_aiolo01",2;
 				set xmas_npc,1;
 				mes "[Lalo]";
-				mes "Eh, you still haven't become his friend?";
-				mes "Talking will not be enough.";
+				mes "咦，你還沒有和他成為朋友嗎？";
+				mes "光是交談還不夠。";
 				next;
 				mes "[Lalo]";
-				mes "if you become friends with ^008800Jack Frost^000000, you will receive something.";
-				mes "And talk with the village people, too...";
+				mes "如果你能和 ^008800Jack Frost^000000 成為朋友，就會得到一些東西。";
+				mes "也要和村民們聊聊……";
 				close2;
 				cutin "job_bard_aiolo01",255;
 				end;
@@ -463,16 +463,16 @@ comodo,226,123,5	script	Wandering Bard	741,{
 		else if (BARD_Q == 4) {
 			cutin "job_bard_aiolo01",2;
 			mes "[Lalo]";
-			mes "Hmm... this time you can do better, right?";
-			mes "Let's try again, you can do it.";
+			mes "嗯……這次你可以做得更好，對吧？";
+			mes "再試一次吧，你辦得到的。";
 			next;
 			mes "[Lalo]";
-			mes "I'll sing one part...";
-			mes "and you try it after.";
+			mes "我先唱其中一段……";
+			mes "接著你再試一次。";
 			next;
 			mes "[Lalo]";
-			mes "Here we go.";
-			mes "*Ehem*";
+			mes "那麼開始囉。";
+			mes "*清了清喉嚨*";
 			mes "1, 2, 3, 4";
 			next;
 		}
@@ -817,12 +817,12 @@ comodo,226,123,5	script	Wandering Bard	741,{
 			if (.@w_point) {
 				cutin "job_bard_aiolo02",2;
 				mes "[Lalo]";
-				mes "Oy, You got the lyrics wrong!";
-				mes "Can't you even sing along..?";
+				mes "喂，你把歌詞唱錯了！";
+				mes "你連跟著唱都不會嗎……？";
 				next;
 				mes "[Lalo]";
-				mes "Your pronunciation is very unclear.";
-				mes "Do a better job next time.";
+				mes "你的發音非常不清楚。";
+				mes "下次要做得更好。";
 				close2;
 				cutin "job_bard_aiolo02",255;
 				end;
@@ -832,30 +832,30 @@ comodo,226,123,5	script	Wandering Bard	741,{
 			next;
 			set BARD_Q,5;
 			mes "[Lalo]";
-			mes "Wonderful! Finished it in one try!";
-			mes "You can become a great Bard. ";
+			mes "太棒了！一次就完成了！";
+			mes "你一定能成為出色的吟遊詩人。";
 			next;
 			mes "[Lalo]";
-			mes "Mmm... So you will not become a Bard.";
-			mes "But I want to give you a souvenir...";
+			mes "嗯……所以你不打算成為吟遊詩人了。";
+			mes "不過，我還是想送你一份紀念品……";
 			next;
 			mes "[Lalo]";
-			mes "Do you want to just change jobs now?";
-			mes "Or do you want a present.";
+			mes "你想現在直接轉職嗎？";
+			mes "還是想先拿一份禮物？";
 			next;
-			set .@selection,select("Just change my job please.:I'd be thankful for a present.");
+			set .@selection,select("請直接幫我轉職。:如果能收到禮物，我會很感謝。");
 		}
 		if ((.@selection == 1) || (BARD_Q == 5)) {
 			if(SkillPoint) {
 				cutin "job_bard_aiolo01",2;
 				mes "[Lalo]";
-				mes "Ah... Everything is good, but you still have some skill points left.";
-				mes "Go learn the rest of the skills and come back.";
+				mes "啊……其他條件都沒問題，但你還剩下一些技能點數。";
+				mes "先把剩下的技能學完，再回來找我。";
 				next;
 				mes "[Lalo]";
-				mes "And I am going to give you a small present...";
-				mes "So bring some trunks.";
-				mes "It doesn't matter what kind, as long as they are 60 of the same kind...";
+				mes "另外，我打算送你一份小禮物……";
+				mes "所以請帶一些樹枝來。";
+				mes "種類不限，只要是同一種類的 60 個就可以了……";
 				close2;
 				cutin "job_bard_aiolo01",255;
 				end;
@@ -872,21 +872,21 @@ comodo,226,123,5	script	Wandering Bard	741,{
 					}
 					cutin "job_bard_aiolo01",2;
 					mes "[Lalo]";
-					mes "Mmm? Seems like you haven't prepared all trunks the yet? ";
-					mes "Do you want to just change jobs anyways?";
+					mes "嗯？看來你還沒有準備好所有樹枝？";
+					mes "即使如此，你還是想直接轉職嗎？";
 					next;
-					if (select("Yes, just change my job already.:No, I'll go prepare them.") == 2)
+					if (select("是的，現在就幫我轉職吧。:不了，我會去把材料準備好。") == 2)
 						break;
 				default:
 					completequest 3003;
 					callfunc "Job_Change",Job_Bard;
 					callfunc "F_ClearJobVar";		//clears all job variables for the current player
 					mes "[Lalo]";
-					mes "Very well! Hope you sing happy enjoyable songs.";
-					mes "Live like the wind and the clouds!";
+					mes "很好！希望你能唱出歡樂又動聽的歌曲。";
+					mes "像風與雲一樣自在地生活吧！";
 					next;
 					mes "[Lalo]";
-					mes "See you again next time!";
+					mes "下次再見！";
 					close2;
 					cutin "job_bard_aiolo01",255;
 					end;
@@ -895,19 +895,19 @@ comodo,226,123,5	script	Wandering Bard	741,{
 		}
 		changequest 3003,3004;
 		mes "[Lalo]";
-		mes "Hmm... very well, bring some trunks.";
-		mes "It doesn't matter what kind, as long as they are 60 of the same kind...";
+		mes "嗯……好吧，帶一些樹枝來。";
+		mes "種類不限，只要是同一種類的 60 個就可以了……";
 		next;
 		mes "[Lalo]";
-		mes "I will give you a gift once you bring them.";
-		mes "Have a safe trip.";
+		mes "等你把它們帶來，我就會送你一份禮物。";
+		mes "祝你旅途平安。";
 		close2;
 		cutin "job_bard_aiolo01",255;
 		end;
 	}
 	cutin "job_bard_aiolo01",2;
 	mes "[Lalo]";
-	mes "Whee~ whee~ whee~";
+	mes "啦～啦～啦～";
 	close2;
 	cutin "job_bard_aiolo01",255;
 	end;
@@ -917,21 +917,21 @@ S_ChangeJob:
 	callfunc "Job_Change",Job_Bard;
 	callfunc "F_ClearJobVar";
 	mes "[Lalo]";
-	mes "Good job. I will make you a job change souvenir with this.";
-	mes "Wait just a moment.";
+	mes "做得好。我會用這些材料為你製作轉職紀念品。";
+	mes "請稍等一下。";
 	next;
 	mes "[Lalo]";
-	mes "^3355FFScrape Scrape Tang Tang^000000";
-	mes "^3355FFSqueak Squeak Scratch Scratch^000000";
+	mes "^3355FF*刮磨聲、鏗鏘聲*^000000";
+	mes "^3355FF*吱呀聲、刮擦聲*^000000";
 	delitem getarg(0),60;
 	getitem getarg(1),1;
 	next;
 	mes "[Lalo]";
-	mes "Here you go, a souvenir. It is useful when you sing.";
-	mes "Hope you sing happy songs.";
+	mes "拿去，這是送給你的紀念品。唱歌時會派上用場。";
+	mes "希望你能唱出快樂的歌曲。";
 	next;
 	mes "[Lalo]";
-	mes "See you next time!";
+	mes "下次再見！";
 	close2;
 	cutin "job_bard_aiolo01",255;
 	end;

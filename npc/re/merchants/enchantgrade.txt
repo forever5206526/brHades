@@ -11,7 +11,7 @@
 grademk,34,184,4	script	Sratos#sratos	4_JP_GARM_H,{
 	mes "[Sratos]";
 	mes "Hello, dear customer who walked in, let's hope for a miracle today.";
-	mes "How can I help you?";
+	mes "有什麼需要我幫忙的嗎？";
 	next;
 	switch( select( "Enhance the equipment's grade.", "Exchange Etel items", "What is Grade Enhancement?" ) ){
 		case 1:

@@ -650,7 +650,7 @@ izlude,1,1,0	script	Shorty#fgtg01	4_GALAPAGO,{
 		}
 		end;
 	case 5:
-		switch( select( "Basic Operation", "Shortcut Guide", "Cancel" ) ) {
+		switch( select( "Basic Operation", "Shortcut Guide", "取消" ) ) {
 		case 1:
 			while(1) {
 				mes "[Shorty]";
@@ -806,7 +806,7 @@ izlude,1,1,0	script	Shorty#fgtg01	4_GALAPAGO,{
 		mes "The continent is full of festivals all year round. How about participating in the festival when master is also free?";
 		next;
 		mes "[Shorty]";
-		mes "Now...";
+		mes "所以……";
 		next;
 		mes "[Shorty]";
 		mes "I heard that there will be a winter hunting contest hosted by the royal family at the royal palace! I want to do a hunting contest! I want to do it! Fight monsters!!! Let's go to Prontera!!!!";
@@ -826,7 +826,7 @@ izlude,1,1,0	script	Shorty#fgtg01	4_GALAPAGO,{
 		mes "[Shorty]";
 		mes "What information are you curious about?";
 		next;
-		switch( select("Location Information", "Quest Information", "Hunting Field Information", "System Information", "Cancel" ) ) {
+		switch( select("Location Information", "Quest Information", "Hunting Field Information", "System Information", "取消" ) ) {
 		case 1:
 			while(1) {
 				mes "[Shorty]";
@@ -941,7 +941,7 @@ izlude,1,1,0	script	Shorty#fgtg01	4_GALAPAGO,{
 					mes "The continent is full of festivals all year round. How about participating in the festival when master is also free?";
 					next;
 					mes "[Shorty]";
-					mes "Now...";
+					mes "所以……";
 					next;
 					mes "[Shorty]";
 					mes "I heard that there will be a winter hunting contest hosted by the royal family at the royal palace! want to do a hunting contest! I want to do it! Fight monsters!!! Let's go to Prontera!!!!";

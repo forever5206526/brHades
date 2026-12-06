@@ -48,7 +48,7 @@ hu_fild01,140,163,5	script	Tower Keeper	852,3,3,{
 		mes "to exterminate all of them.";
 		next;
 		mes "[Gatei]";
-		mes "If you're interested in";
+		mes "如果您有興趣";
 		mes "temporary contract work,";
 		mes "or would like to know about";
 		mes "this place in detail, please";
@@ -80,7 +80,7 @@ hu_fild01,140,163,5	script	Tower Keeper	852,3,3,{
 		case 1:
 			if (thana_tower > 0) {
 				mes "[Gatei]";
-				mes "Oh, "+strcharinfo(0)+"!";
+				mes "哦，"+strcharinfo(0)+"!";
 				mes "Welcome back! Since you've";
 				mes "got a temporary Rekenber";
 				mes "work contract, your entrance";
@@ -127,7 +127,7 @@ hu_fild01,140,163,5	script	Tower Keeper	852,3,3,{
 				end;
 			}
 			mes "[Gatei]";
-			mes "Well...";
+			mes "嗯……";
 			mes "Hm. I'm sorry, but you";
 			mes "don't seem to have enough";
 			mes "zeny for the entrance fee.";
@@ -146,7 +146,7 @@ hu_fild01,140,163,5	script	Tower Keeper	852,3,3,{
 		mes "But if you wish to visit";
 		mes "this Thanatos Tower, please";
 		mes "do not hesitate to ask me.";
-		mes "Thank you and have a nice day.";
+		mes "謝謝您，祝您有美好的一天。";
 		close;
 	}
 
@@ -311,7 +311,7 @@ L_Contract:
 		mes "see. Your name is...";
 		mes strcharinfo(0) + ", right?";
 		next;
-		select("Yes");
+		select("是");
 		mes "[Ditze]";
 		mes "Alright, please read";
 		mes "this agreement carefully.";
@@ -462,7 +462,7 @@ tha_t01,140,78,4	script	Guide#reward	831,{
 	set .@i, select("Golden Ornament:Red Feather:Blue Feather:Cursed Seal");
 	mes "[Liei]";
 	if (!countitem(.@Items[.@i])) {
-		mes "I'm sorry, but you are not";
+		mes "抱歉，你似乎 are not";
 		mes "carrying any "+callfunc("F_GetPlural",getitemname(.@Items[.@i]))+".";
 		mes "Please check your inventory";
 		mes "one more time, and then come";
@@ -490,7 +490,7 @@ tha_t01,140,78,4	script	Guide#reward	831,{
 	mes "all of your "+callfunc("F_GetPlural",getitemname(.@Items[.@i]));
 	mes "for your reward right now?";
 	next;
-	switch(select("Yes:No")) {
+	switch(select("是:否")) {
 		case 1:
 			mes "[Liei]";
 			mes "Great! Here is your";
@@ -504,7 +504,7 @@ tha_t01,140,78,4	script	Guide#reward	831,{
 			close;
 		case 2:
 			mes "[Liei]";
-			mes "Sure, no problem.";
+			mes "當然，沒問題。";
 			mes "Just come back and";
 			mes "talk to me whenever";
 			mes "you want to receive";
@@ -524,7 +524,7 @@ tha_t02,231,161,5	script	Entrance Guide	874,{
 	}
 	mes "This is the path to the 3rd floor.";
 	mes "Only the contracted staff are allowed to enter.";
-	mes "How can I help you?";
+	mes "有什麼需要我幫忙的嗎？";
 	next;
 	switch(select("Let me go to 3rd floor.:Tower Information.:Start a conversation.")) {
 	case 1:
@@ -628,7 +628,7 @@ tha_t02,231,161,5	script	Entrance Guide	874,{
 			if(select("Really? Don't make me afraid of it.:Just tell me about it.:I'll listen about it later.") == 3) {
 				mes "[Burled]";
 				mes "As you wish...";
-				mes "Take care!";
+				mes "保重！";
 				close;
 			}
 			mes "[Burled]";

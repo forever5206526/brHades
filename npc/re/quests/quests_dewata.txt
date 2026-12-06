@@ -257,7 +257,7 @@ dew_in01,15,49,4	script	Tribal Chief Paiko#dew	540,{
 		next;
 		mes "[Tribal Chief Paiko]";
 		mes "If it's about the crown I want you to stop asking about it.";
-		mes "Please leave.";
+		mes "請離開。";
 		close;
 	} else if (dew_legend == 4) {
 		mes "[Tribal Chief Paiko]";
@@ -681,7 +681,7 @@ dew_dun01,292,164,4	script	Gatekeeper of Krakatau#2	541,{
 	mes "Want to go back";
 	mes "to Dewata?";
 	next;
-	switch(select("Yes:No")) {
+	switch(select("是:否")) {
 	case 1:
 		close2;
 		warp "dewata",232,53;
@@ -797,7 +797,7 @@ dewata,109,262,4	script	Memo#dew_drink	534,{
 		next;
 		select("What happened?");
 		mes "[Memo]";
-		mes "Who are you?";
+		mes "你是誰？";
 		emotion ET_QUESTION;
 		next;
 		mes "[Memo]";
@@ -1112,7 +1112,7 @@ dew_fild01,114,275,4	script	Lero#dew_drink	536,{
 		next;
 		select("Yes, I will find them.");
 		mes "[Lero]";
-		mes "Thank you so much.";
+		mes "真的非常感謝你。";
 		mes "Find Poby.";
 		next;
 		mes "[Lero]";
@@ -1350,7 +1350,7 @@ dew_fild01,259,48,4	script	Poby#dew_drink	538,{
 		next;
 		select("Are you Poby?");
 		mes "[Poby]";
-		mes "Who are you?";
+		mes "你是誰？";
 		next;
 		mes "[Poby]";
 		mes "I do not know you, but";
@@ -1523,7 +1523,7 @@ dew_fild01,259,48,4	script	Poby#dew_drink	538,{
 	} else {
 		mes "There's a palm tree.";
 		mes "You can kick or shake it.";
-		mes "What do you want to do?";
+		mes "你想怎麼做？";
 	}
 	next;
 	switch(select("Shake the tree:Kick the tree")) {

@@ -20,74 +20,74 @@ valkyrie,53,47,3	script	Scholar#Valkyrie	743,{
 		set .@karma_d,rand(1,10);
 		if (.@karma_d > 4) {
 			mes "[Scholar]";
-			mes "Congratulations.";
-			mes "Honor to the warriors!";
+			mes "恭喜你。";
+			mes "向勇士致敬！";
 			close;
 		}
 		mes "[Scholar]";
-		mes "It takes a lifetime...";
+		mes "這需要耗費一生……";
 		mes "Literally a lifetime";
-		mes "to amass the knowledge";
+		mes "才能累積足夠的知識。";
 		mes "necessary to become";
 		mes "a Scholar...";
 		next;
 		mes "[Scholar]";
 		mes "It's overwhelming.";
-		mes "The more you learn, the";
-		mes "more you discover what";
-		mes "else you don't know.";
-		mes "There's no end to the";
+		mes "你學得越多，";
+		mes "就越會發現自己";
+		mes "還有更多不懂的事。";
+		mes "知識的探索";
 		mes "process of learning...";
 		close;
 	}
 	else if (ADVJOB == Job_Professor && Class == Job_Mage_High && JobLevel > 39) {
 		mes "[Scholar]";
 		mes "Midgard doesn't";
-		mes "have enough Scholars to";
+		mes "需要足夠的賢者";
 		mes "help usher in a new age";
-		mes "of prosperity. The";
-		mes "world needs you...";
+		mes "才能迎來繁榮。這個";
+		mes "世界需要你……";
 		next;
 		mes "[Scholar]";
-		mes "Will you take this";
+		mes "你願意接受這份";
 		mes "awesome responsibility?";
-		mes "Will you serve Midgard";
+		mes "你願意為米德加爾特";
 		mes "as a Scholar?";
 		next;
-		if (select("No.:Yes.") == 1) {
+		if (select("否。:是。") == 1) {
 			mes "[Scholar]";
-			mes "When you're ready,";
-			mes "feel free to come back.";
-			mes "Honor to the warriors!";
+			mes "等你準備好了，";
+			mes "隨時歡迎再回來。";
+			mes "向勇士致敬！";
 			close;
 		}
 		if (SkillPoint) {
 			mes "[Scholar]";
-			mes "It is still possible for you to learn more skills. Please use";
-			mes "all of your remaining Skill Points before returning to me.";
+			mes "你仍然可以學習更多技能。請先用完";
+			mes "所有剩餘技能點，再回來找我。";
 			close;
 		}
 		jobchange Job_Professor;
 		set ADVJOB,0;
 		mes "[Scholar]";
-		mes "Congratulations!";
-		mes "As a Professor, I hope";
-		mes "that you will take an";
+		mes "恭喜你！";
+		mes "身為智者，我希望";
+		mes "希望你能肩負起";
 		mes "active part in bringing";
-		mes "the light of knowledge";
-		mes "where there is darkness.";
+		mes "知識之光";
+		mes "帶到黑暗之處。";
 		close;
 	}
 	mes "[Scholar]";
-	mes "Welcome";
-	mes "to Valhalla,";
-	mes "the Hall of Honor.";
+	mes "歡迎";
+	mes "前往瓦爾哈拉，";
+	mes "榮耀殿堂。";
 	next;
 	mes "[Scholar]";
-	mes "Please make";
-	mes "yourself comfortable";
-	mes "while you are here.";
-	mes "Honor to the warriors!";
+	mes "請讓自己";
+	mes "放鬆自在";
+	mes "趁你還在這裡。";
+	mes "向勇士致敬！";
 	close;
 }
 

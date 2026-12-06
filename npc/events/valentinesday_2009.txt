@@ -27,116 +27,116 @@
 //============================================================
 prontera,164,174,4	script	Trader#Val09	58,{
 	mes "[Marco Bassinio]";
-	mes "Hey, folks! Here's something you don't see everyday!";
-	mes "Something you can never find in Rune-Midgarts!";
-	mes "Something that makes you happy with just one bite!";
+	mes "各位！快來看看這可是難得一見的好東西！";
+	mes "這可是你在 Rune-Midgarts 絕對找不到的珍品！";
+	mes "只要吃一口，就能讓你滿心歡喜！";
 	next;
 	mes "[Marco Bassinio]";
-	mes "It's the perfect dessert and the perfect gift for loved ones.";
-	mes "High-quality, traditional homemade chocolate only 5000z each!";
+	mes "這是最完美的甜點，也是送給心愛之人的最佳禮物。";
+	mes "高品質、傳統手工製作的巧克力，每份只要 5000 zeny！";
 	next;
-	switch(select("I'll take it, please!:I want to wrap the chocolate!:End trading.")) {
+	switch(select("我要買一份！:我要把巧克力包裝成禮物！:結束交易。")) {
 		case 1:
 			mes "[Marco Bassinio]";
-			mes "Ahaha, my dear.";
-			mes "This chocolate is nothing like others.";
-			mes "Every piece bears the devotion of the person who made it!";
+			mes "啊哈哈，親愛的。";
+			mes "這款巧克力和其他巧克力完全不同。";
+			mes "每一塊都蘊含製作者滿滿的心意！";
 			next;
 			mes "[Marco Bassinio]";
-			mes "So, that's why I can't sell more than 5 of them at a time.";
-			mes "If you really really want more, then talk to me again.";
-			mes "How many do you want anyway?";
+			mes "所以，我一次最多只能賣給你 5 份。";
+			mes "如果你真的、真的還想要更多，就再來找我吧。";
+			mes "那麼，你想買幾份呢？";
 			next;
 			while(.@input <= 0 || .@input > 5) {
 				input .@input;
 				if (.@input < 1) {
 					mes "[Marco Bassinio]";
-					mes "Oh, it's such a shame!";
-					mes "I'm sure you'll miss this opportunity and regret you didn't buy it.";
+					mes "喔，真是太可惜了！";
+					mes "我敢說你一定會錯過這次機會，之後後悔沒有買下它。";
 					next;
 					mes "[Marco Bassinio]";
-					mes "Remember, you can never find this anywhere else!";
-					mes "Come back anytime, when you change your mind.";
+					mes "記住，這種好東西在其他地方絕對找不到！";
+					mes "改變主意時，隨時歡迎再來。";
 					close;
 				}
 				if (.@input > 5) {
 					mes "[Marco Bassinio]";
-					mes "Ugh.. Didn't I tell you?";
-					mes "5 is the maximum!";
-					mes "I can't sell more than that to the same person.";
+					mes "唉……我不是早就告訴你了嗎？";
+					mes "最多只能買 5 份！";
+					mes "我不能賣給同一個人超過這個數量。";
 					next;
 					mes "[Marco Bassinio]";
-					mes "And you know it's not like an everyday meal.";
-					mes "Eating too much is not really good for you.";
+					mes "而且你也知道，這可不是每天都能吃的普通餐點。";
+					mes "吃太多對身體也不太好。";
 					next;
 				}
 			}
 			if (!checkweight(558, .@input)) {
 				mes "[Marco Bassinio]";
-				mes "You're carrying too many items.";
-				mes "Please use the Kafra Services.";
+				mes "你的背包物品太多了。";
+				mes "請使用卡普拉服務整理物品。";
 				close;
 			}
 			set .@price, .@input * 5000;
 			if (Zeny < .@price) {
 				mes "[Marco Bassinio]";
-				mes "Looks like you don't have enough zeny with ya.";
-				mes "Maybe you should borrow some zeny from a friend.";
-				mes "Cuz, I'm not gonna be here everyday.";
+				mes "看來你身上的 zeny 不夠。";
+				mes "或許你該向朋友借一些 zeny。";
+				mes "因為我可不是每天都會在這裡。";
 				close;
 			} else {
 				mes "[Marco Bassinio]";
-				mes "Good for you!";
-				mes "It's also perfect as a gift!";
-				mes "You know you can't get this kind of chocolate normally.";
+				mes "太好了！";
+				mes "拿來當禮物也非常合適！";
+				mes "你知道，平常可買不到這種巧克力。";
 				next;
 				mes "[Marco Bassinio]";
-				mes "If you want more, you should come back.";
-				mes "Might be a good idea to buy some more while you have a chance...!";
+				mes "如果還想要更多，就再來找我吧。";
+				mes "趁現在還有機會，多買一些或許是個好主意……！";
 				set Zeny,Zeny - .@price;
 				getitem 558,.@input;
 				close;
 			}
 		case 2:
 			mes "[Marco Bassinio]";
-			mes "If you want to gift-wrap the chocolate, of course, you need chocolate, plus, wrapping paper, wrapping strap and a box.";
+			mes "如果你想把巧克力包裝成禮物，當然還需要巧克力、Wrapping Paper、Wrapping Strap 和 Box。";
 			next;
 			mes "[Marco Bassinio]";
-			mes "You also need to pay 500 zeny to carve your name on the box.";
-			mes "Are you all prepared...?";
+			mes "另外還要支付 500 zeny，才能在盒子上刻上你的名字。";
+			mes "你都準備好了嗎……？";
 			next;
 			if (countitem(7175) < 1 || countitem(7174) < 1 || countitem(7948) < 1 || Zeny < 500) {
 				mes "[Marco Bassinio]";
-				mes "Hmm.. Looks like you don't have enough materials to decorate the gift box..";
-				mes "You can't just put your gift into some plain looking box..";
-				mes "Don't you think?";
+				mes "嗯……看來你沒有足夠的材料來裝飾禮物盒……";
+				mes "你總不能把禮物隨便放進一個毫不起眼的盒子裡吧……";
+				mes "你說對吧？";
 				next;
 				mes "[Marco Bassinio]";
-				mes "You need to bring some wrapping paper, wrapping strap, and a box.";
-				mes "Oh, also bring 500 zeny, and don't forget to bring your true loving heart with you!!";
+				mes "你需要帶來 Wrapping Paper、Wrapping Strap 和 Box。";
+				mes "喔，還要帶上 500 zeny，別忘了把你真摯的愛意也一起帶來！！";
 				close;
 			}
 			if (countitem(558) < 1) {
 				mes "[Marco Bassinio]";
-				mes "Hey, look, adventurer!";
-				mes "I can't create something right away!";
-				mes "You know I'm not an alchemist or anything.";
+				mes "嘿，冒險者，看看這裡！";
+				mes "我可沒辦法立刻變出成品！";
+				mes "你知道我又不是煉金術師之類的人。";
 				next;
 				mes "[Marco Bassinio]";
-				mes "You're not saying that you want an empty chocolate box without any chocolate in it, am I right?";
+				mes "你該不會是想要一個裡面沒有巧克力的空盒子吧？";
 				close;
 			}
 			if (!checkweight(12744,1)) {
 				mes "[Marco Bassinio]";
-				mes "You're carrying too many items.";
-				mes "Please use the Kafra Services.";
+				mes "你的背包物品太多了。";
+				mes "請使用卡普拉服務整理物品。";
 				close;
 			}
 			mes "[Marco Bassinio]";
-			mes "Here, look!";
-			mes "It's your chocolate box with your name on it.";
-			mes "Isn't it fabulous?";
-			mes "See, your name looks great on the box!";
+			mes "來，看看這個！";
+			mes "這就是刻有你名字的巧克力盒。";
+			mes "是不是很棒？";
+			mes "瞧，你的名字刻在盒子上真好看！";
 			next;
 			delitem 558,1;
 			delitem 7175,1;
@@ -145,17 +145,17 @@ prontera,164,174,4	script	Trader#Val09	58,{
 			set Zeny,Zeny-500;
 			getnameditem 12744,strcharinfo(0);
 			mes "[Marco Bassinio]";
-			mes "Happy Valentine's Day!";
-			mes "Valentine's the reason I came back.";
+			mes "情人節快樂！";
+			mes "我就是為了情人節才回來的。";
 			close;
 		case 3:
 			mes "[Marco Bassinio]";
-			mes "Oh, it's such a shame!";
-			mes "I'm sure you'll miss this opportunity and regret you didn't buy it.";
+			mes "喔，真是太可惜了！";
+			mes "我敢說你一定會錯過這次機會，之後後悔沒有買下它。";
 			next;
 			mes "[Marco Bassinio]";
-			mes "Remember, you can never find this anywhere else!";
-			mes "Come back anytime, when you change your mind.";
+			mes "記住，這種好東西在其他地方絕對找不到！";
+			mes "改變主意時，隨時歡迎再來。";
 			close;
 	}
 }
@@ -163,142 +163,142 @@ prontera,164,174,4	script	Trader#Val09	58,{
 // Packs Trader (Sells Wrapping Paper, Lace, and Box)
 //============================================================
 prontera,147,171,5	script	Packs Trader#Val09	58,{
-	mes "[Packs Trader]";
-	mes "Hello.";
-	mes "I am a Packs Trader, I sell paper boxes and supplies for packing presents.";
+	mes "[包裝材料商人]";
+	mes "你好。";
+	mes "我是包裝材料商人，販售紙盒以及包裝禮物所需的用品。";
 	next;
 	while(1) {
-		mes "[Packs Trader]";
-		mes "Do you have something to buy?";
+		mes "[包裝材料商人]";
+		mes "你想買些什麼嗎？";
 		next;
-		switch(select("Packing Paper:Packing Ribbon:Box:Cancel.")) {
+		switch(select("Packing Paper:Packing Ribbon:Box:取消。")) {
 			case 1:
-				mes "[Packs Trader]";
-				mes "It's 200 zeny for 1 Packing Paper.";
-				mes "How many do you want?";
-				mes "You can't buy more than 10 items at once.";
+				mes "[包裝材料商人]";
+				mes "1 個 Packing Paper 售價 200 zeny。";
+				mes "你想買幾個？";
+				mes "一次最多只能購買 10 個。";
 				next;
 				input .@input;
 				if (.@input <= 0) {
-					mes "[Packs Trader]";
-					mes "Nothing to buy.";
-					mes "Come back when you need something.";
+					mes "[包裝材料商人]";
+					mes "目前沒有要買的東西。";
+					mes "有需要時再回來吧。";
 					close;
 				}
 				if (.@input > 10) {
-					mes "[Packs Trader]";
-					mes "I told you not to buy more than 10...";
+					mes "[包裝材料商人]";
+					mes "我不是告訴過你，一次不能買超過 10 個嗎……";
 					next;
 					break;
 				}
 				if (!checkweight(7175,.@input)) {
-					mes "[Packs Trader]";
-					mes "You're carrying too many items.";
-					mes "Please use the Kafra Services.";
+					mes "[包裝材料商人]";
+					mes "你的背包物品太多了。";
+					mes "請使用卡普拉服務整理物品。";
 					close;
 				}
 				set .@price, .@input * 200;
 				if (Zeny < .@price) {
-					mes "[Packs Trader]";
-					mes "You don't have enough money.";
-					mes "Please check your wallet.";
+					mes "[包裝材料商人]";
+					mes "你的錢不夠。";
+					mes "請檢查一下你的錢包。";
 					next;
 					break;
 				} else {
-					mes "[Packs Trader]";
-					mes "Here they are.";
-					mes "Hope it makes your Valentine's Day more pleasing!";
+					mes "[包裝材料商人]";
+					mes "你的東西在這裡。";
+					mes "希望這些東西能讓你的情人節更加甜蜜！";
 					set Zeny,Zeny-.@price;
 					getitem 7175,.@input;
 					next;
 					break;
 				}
 			case 2:
-				mes "[Packs Trader]";
-				mes "It's 200 zeny for 1 Packing Ribbon.";
-				mes "How many do you want?";
-				mes "You can't buy more than 10 items at once.";
+				mes "[包裝材料商人]";
+				mes "1 條 Packing Ribbon 售價 200 zeny。";
+				mes "你想買幾個？";
+				mes "一次最多只能購買 10 個。";
 				next;
 				input .@input;
 				if (.@input <= 0) {
-					mes "[Packs Trader]";
-					mes "Nothing to buy.";
-					mes "Come back when you need something.";
+					mes "[包裝材料商人]";
+					mes "目前沒有要買的東西。";
+					mes "有需要時再回來吧。";
 					close;
 				}
 				if (.@input > 10) {
-					mes "[Packs Trader]";
-					mes "I told you not to buy more than 10...";
+					mes "[包裝材料商人]";
+					mes "我不是告訴過你，一次不能買超過 10 個嗎……";
 					next;
 					break;
 				}
 				if (!checkweight(7174,.@input)) {
-					mes "[Packs Trader]";
-					mes "You're carrying too many items.";
-					mes "Please use the Kafra Services.";
+					mes "[包裝材料商人]";
+					mes "你的背包物品太多了。";
+					mes "請使用卡普拉服務整理物品。";
 					close;
 				}
 				set .@price, .@input * 200;
 				if (Zeny < .@price) {
-					mes "[Packs Trader]";
-					mes "You don't have enough money.";
-					mes "Please check your wallet.";
+					mes "[包裝材料商人]";
+					mes "你的錢不夠。";
+					mes "請檢查一下你的錢包。";
 					next;
 					break;
 				} else {
-					mes "[Packs Trader]";
-					mes "Here they are.";
-					mes "Hope it makes your Valentine's Day more pleasing!";
+					mes "[包裝材料商人]";
+					mes "你的東西在這裡。";
+					mes "希望這些東西能讓你的情人節更加甜蜜！";
 					set Zeny,Zeny-.@price;
 					getitem 7174,.@input;
 					next;
 					break;
 				}
 			case 3:
-				mes "[Packs Trader]";
-				mes "It's 600 zeny for 1 Box.";
-				mes "How many do you want?";
-				mes "You can't buy more than 10 items at once.";
+				mes "[包裝材料商人]";
+				mes "1 個 Box 售價 600 zeny。";
+				mes "你想買幾個？";
+				mes "一次最多只能購買 10 個。";
 				next;
 				input .@input;
 				if (.@input <= 0) {
-					mes "[Packs Trader]";
-					mes "Nothing to buy.";
-					mes "Come back when you need something.";
+					mes "[包裝材料商人]";
+					mes "目前沒有要買的東西。";
+					mes "有需要時再回來吧。";
 					close;
 				}
 				if (.@input > 10) {
-					mes "[Packs Trader]";
-					mes "I told you not to buy more than 10...";
+					mes "[包裝材料商人]";
+					mes "我不是告訴過你，一次不能買超過 10 個嗎……";
 					next;
 					break;
 				}
 				if (!checkweight(7948,.@input)) {
-					mes "[Packs Trader]";
-					mes "You're carrying too many items.";
-					mes "Please use the Kafra Services.";
+					mes "[包裝材料商人]";
+					mes "你的背包物品太多了。";
+					mes "請使用卡普拉服務整理物品。";
 					close;
 				}
 				set .@price, .@input * 600;
 				if (Zeny < .@price) {
-					mes "[Packs Trader]";
-					mes "You don't have enough money.";
-					mes "Please check your wallet.";
+					mes "[包裝材料商人]";
+					mes "你的錢不夠。";
+					mes "請檢查一下你的錢包。";
 					next;
 					break;
 				} else {
-					mes "[Packs Trader]";
-					mes "Here they are.";
-					mes "Hope it makes your Valentine's Day more pleasing!";
+					mes "[包裝材料商人]";
+					mes "你的東西在這裡。";
+					mes "希望這些東西能讓你的情人節更加甜蜜！";
 					set Zeny,Zeny-.@price;
 					getitem 7948,.@input;
 					next;
 					break;
 				}
 			case 4:
-				mes "[Packs Trader]";
-				mes "Goodbye!";
-				mes "And enjoy your Valentine's Day.";
+				mes "[包裝材料商人]";
+				mes "再見！";
+				mes "祝你情人節愉快。";
 				close;
 		}
 	}
@@ -308,72 +308,72 @@ prontera,147,171,5	script	Packs Trader#Val09	58,{
 //============================================================
 prontera,154,185,5	script	Event Ring Maker#Val09	721,{
 	if (BaseLevel < 75) {
-		mes "[Event Ring Maker]";
-		mes "Hello, I only make the Valentine rings to those experienced adventurer Level 75 or above.";
+		mes "[活動戒指製作者]";
+		mes "你好，我只替等級 75 以上、經驗豐富的冒險者製作情人節戒指。";
 		next;
-		mes "[Event Ring Maker]";
-		mes "You're not fully experienced yet.";
-		mes "Come back when you're experienced enough to handle the quests.";
+		mes "[活動戒指製作者]";
+		mes "你的冒險經驗還不夠豐富。";
+		mes "等你累積足夠經驗，能夠應付這些任務時再回來吧。";
 		close;
 	}
 	
 	if (iROval09ring >= 1) {
-		mes "[Event Ring Maker]";
-		mes "The box with the ring, carved with your name, is for the one you love.";
+		mes "[活動戒指製作者]";
+		mes "刻有你名字的戒指盒，是要送給你心愛之人的。";
 		next;
-		mes "[Event Ring Maker]";
-		mes "As for the rings that you receive from others, they should all be registered with the Vote Manager.";
-		mes "She is standing near the Prontera Fountain.";
+		mes "[活動戒指製作者]";
+		mes "至於你從別人手中收到的戒指，都應該向投票管理員登記。";
+		mes "她就站在普隆德拉噴水池附近。";
 		next;
-		mes "[Event Ring Maker]";
-		mes "Only the most popular male and female are subjected to getting rewards.";
-		mes "Be aware, and always try to stay popular!";
+		mes "[活動戒指製作者]";
+		mes "只有人氣最高的男性與女性才能獲得獎勵。";
+		mes "記住，要隨時努力維持自己的人氣！";
 		close;
 	}
 	
-	mes "[Event Ring Maker]";
-	mes "Hi, there, how are ya?";
-	mes "Come to me if you're interested in the event, 'Who's Valentine's Hottest?'";
+	mes "[活動戒指製作者]";
+	mes "嗨，你好啊！";
+	mes "如果你對「誰是情人節人氣王？」活動有興趣，就來找我吧。";
 	next;
-	mes "[Event Ring Maker]";
-	mes "I make the most precious rings that you can give to your sweethearts.";
-	mes "Those rings are very special because I carve your names on them!";
+	mes "[活動戒指製作者]";
+	mes "我會製作最珍貴的戒指，讓你送給心愛的人。";
+	mes "這些戒指非常特別，因為我會在上面刻下你們的名字！";
 	next;
-	mes "[Event Ring Maker]";
-	mes "Isn't it exciting?";
-	mes "Isn't it such a brilliant idea?";
-	mes "Give these special rings to your sweethearts!";
+	mes "[活動戒指製作者]";
+	mes "是不是很令人期待？";
+	mes "這個點子是不是很棒？";
+	mes "把這些特別的戒指送給你的心上人吧！";
 	next;
-	mes "[Event Ring Maker]";
-	mes "You should hurry 'cuz this event will only last for two weeks.";
-	mes "Give that special someone a gift of a Valentine's ring.";
+	mes "[活動戒指製作者]";
+	mes "動作要快，因為這個活動只會持續兩週。";
+	mes "送給那個特別的人一枚情人節戒指吧。";
 	next;
-	mes "[Event Ring Maker]";
-	mes "Remember, you can only generate the ring once.";
-	mes "You also need Wrapping Paper, Wrapping Strap and a Box to make the ring.";
+	mes "[活動戒指製作者]";
+	mes "記住，這枚戒指只能製作一次。";
+	mes "製作戒指還需要 Wrapping Paper、Wrapping Strap 和 Box。";
 	next;
-	mes "[Event Ring Maker]";
-	mes "So you better be sure of who you give this to.";
-	mes "By the way, It costs 1,000 zeny.";
-	mes "Would you like to make one?";
+	mes "[活動戒指製作者]";
+	mes "所以，你最好先確定要把它送給誰。";
+	mes "另外，製作費用是 1,000 zeny。";
+	mes "你想製作一枚嗎？";
 	next;
-	if(select("Hmm.. I gotta give it a second thought...:Sure.") == 1) {
-		mes "[Event Ring Maker]";
-		mes "Alrighty!";
-		mes "You can't put a rush on such a thing like this.";
-		mes "Think about what you truly want.";
-		mes "Just follow your heart!";
+	if(select("嗯……我得再考慮一下……:好啊。") == 1) {
+		mes "[活動戒指製作者]";
+		mes "好喔！";
+		mes "這種事情可不能操之過急。";
+		mes "好好想想自己真正想要的是什麼。";
+		mes "跟隨你的心意就對了！";
 		close;
 	}
 	if (countitem(7175) < 1 || countitem(7174) < 1 || countitem(7948) < 1 || Zeny < 1000) {
-		mes "[Event Ring Maker]";
-		mes "Well, you don't have enough materials to make a gift box.";
-		mes "Check what you have, and come back later with all the materials.";
+		mes "[活動戒指製作者]";
+		mes "嗯，你沒有足夠的材料製作禮物盒。";
+		mes "檢查一下你擁有的物品，準備好所有材料後再回來。";
 		close;
 	}
-	mes "[Event Ring Maker]";
-	mes "Okie Dokie!";
-	mes "I'll make it right away.";
+	mes "[活動戒指製作者]";
+	mes "沒問題！";
+	mes "我馬上就幫你製作。";
 	next;
 	delitem 7175,1;
 	delitem 7174,1;
@@ -385,79 +385,79 @@ prontera,154,185,5	script	Event Ring Maker#Val09	721,{
 	} else {
 		getnameditem 12743,strcharinfo(0);
 	}
-	mes "[Event Ring Maker]";
-	mes "Here, the most precious ring in the world!";
-	mes "Don't forget, you can never make this ring again.";
+	mes "[活動戒指製作者]";
+	mes "來，這是世界上最珍貴的戒指！";
+	mes "別忘了，這枚戒指無法再次製作。";
 	next;
-	mes "[Event Ring Maker]";
-	mes "You must pick out the one that you really really love, and give this ring to that person.";
+	mes "[活動戒指製作者]";
+	mes "你一定要選出自己真正、真正愛著的人，再把這枚戒指送給對方。";
 	next;
-	mes "[Event Ring Maker]";
-	mes "Of course, you've got to get rings from others, that's the way you can participate in the voting, right?";
-	mes "Challenge yourself to become Valentine's Hottest!";
+	mes "[活動戒指製作者]";
+	mes "當然，你也必須收集別人送給你的戒指，這樣才能參加投票，對吧？";
+	mes "挑戰自己，成為情人節人氣王吧！";
 	close;
 }
 
 // Valentine Vote Manager (Registers votes)
 //============================================================
 prontera,157,185,4	script	Valentine Vote Manager#v	113,{
-	mes "[Valentine Vote Manager]";
-	mes "Hello, I'm the Valentine's Vote Manager.";
-	mes "I'm in charge of collecting rings for this event!";
+	mes "[情人節投票管理員]";
+	mes "你好，我是情人節投票管理員。";
+	mes "我負責收集這次活動的戒指！";
 	next;
-	mes "[Valentine Vote Manager]";
-	mes "I register the rings you get from others and I calculate the total number of rings.";
+	mes "[情人節投票管理員]";
+	mes "我會登記你從別人那裡收到的戒指，並統計戒指總數。";
 	next;
-	mes "[Valentine Vote Manager]";
-	mes "You know what I do besides just counting those rings?";
-	mes "I can tell you the adventurer's name who's got the most number of votes.";
+	mes "[情人節投票管理員]";
+	mes "你知道除了統計戒指數量之外，我還會做什麼嗎？";
+	mes "我還能告訴你目前得票數最高的冒險者姓名。";
 	next;
-	mes "[Valentine Vote Manager]";
-	mes "Plus, you can also find out how many votes he/she got.";
+	mes "[情人節投票管理員]";
+	mes "此外，你也可以查詢他或她獲得了多少票。";
 	next;
 	while (1) {
-		mes "[Valentine Vote Manager]";
-		mes "So, what do you want?";
+		mes "[情人節投票管理員]";
+		mes "那麼，你想做什麼？";
 		next;
-		switch(select("Please register my rings.:Please count my votes.:Nothing, for now.")) {
+		switch(select("請幫我登記戒指。:請幫我統計票數。:暫時不用。")) {
 			case 1:
-				mes "[Valentine Vote Manager]";
-				mes "Please tell me how many rings you want to register.";
+				mes "[情人節投票管理員]";
+				mes "請告訴我要登記多少枚戒指。";
 				next;
-				mes "[Valentine Vote Manager]";
-				mes "When you write the number of the rings, the number shouldn't be larger than the number of rings you actually have.";
-				mes "'0', cancels everything.";
+				mes "[情人節投票管理員]";
+				mes "輸入要登記的戒指數量時，不可以超過你實際持有的數量。";
+				mes "輸入「0」即可取消所有操作。";
 				next;
 				input .@input;
 
 				if (.@input <= 0) {
-					mes "[Valentine Vote Manager]";
-					mes "You have entered 0.";
-					mes "Registration is cancelled.";
+					mes "[情人節投票管理員]";
+					mes "你輸入的數量是 0。";
+					mes "已取消登記。";
 					next;
 					break;
 				}
 				
 				if (Sex == SEX_MALE) {
 					if (countitem(7947) > .@input) {
-						mes "[Valentine Vote Manager]";
-						mes "Seems like the value you entered is too small.";
-						mes "I know you've got more. Be honest, dear.";
+						mes "[情人節投票管理員]";
+						mes "你輸入的數量似乎太少了。";
+						mes "我知道你持有的數量更多，誠實一點嘛。";
 						next;
 						break;
 					}
 					
 					if (countitem(7947) < .@input) {
-						mes "[Valentine Vote Manager]";
-						mes "Seems like the value you entered is too large.";
-						mes "I know you've got less. Be honest, dear.";
+						mes "[情人節投票管理員]";
+						mes "你輸入的數量似乎太多了。";
+						mes "我知道你持有的數量沒那麼多，誠實一點嘛。";
 						next;
 						break;
 					}
 					
-					mes "[Valentine Vote Manager]";
-					mes "I'll take those silver rings, and count the votes for you.";
-					mes "Thank you for participating.";
+					mes "[情人節投票管理員]";
+					mes "我會收下那些銀戒指，並替你統計票數。";
+					mes "感謝你參與活動。";
 					delitem 7947,.@input;
 					set Val09Rings,Val09Rings+.@input;
 					if (Val09Rings > $Val09votes_M) {
@@ -468,24 +468,24 @@ prontera,157,185,4	script	Valentine Vote Manager#v	113,{
 					break;
 				} else {
 					if (countitem(7946) > .@input) {
-						mes "[Valentine Vote Manager]";
-						mes "Seems like the value you entered is too small.";
-						mes "I know you've got more. Be honest, dear.";
+						mes "[情人節投票管理員]";
+						mes "你輸入的數量似乎太少了。";
+						mes "我知道你持有的數量更多，誠實一點嘛。";
 						next;
 						break;
 					}
 					
 					if (countitem(7946) < .@input) {
-						mes "[Valentine Vote Manager]";
-						mes "Seems like the value you entered is too large.";
-						mes "I know you've got less. Be honest, dear.";
+						mes "[情人節投票管理員]";
+						mes "你輸入的數量似乎太多了。";
+						mes "我知道你持有的數量沒那麼多，誠實一點嘛。";
 						next;
 						break;
 					}
 					
-					mes "[Valentine Vote Manager]";
-					mes "I'll take those gold rings, and count the votes for you.";
-					mes "Thank you for participating.";
+					mes "[情人節投票管理員]";
+					mes "我會收下那些金戒指，並替你統計票數。";
+					mes "感謝你參與活動。";
 					delitem 7946,.@input;
 					set Val09Rings,Val09Rings+.@input;
 					if (Val09Rings > $Val09votes_F) {
@@ -496,24 +496,24 @@ prontera,157,185,4	script	Valentine Vote Manager#v	113,{
 					break;
 				}
 			case 2:
-				mes "[Valentine Vote Manager]";
-				mes "Let's see...";
-				mes "You have registered...."+Val09Rings+" rings so far.";
-				mes "and...";
+				mes "[情人節投票管理員]";
+				mes "讓我看看……";
+				mes "你目前已登記……"+Val09Rings+"……枚戒指。";
+				mes "另外……";
 				next;
-				mes "[Valentine Vote Manager]";
-				mes "The current record shows... "+$Val09name_M$+" is the male vote leader who's registered the total of "+$Val09votes_M+" rings.";
+				mes "[情人節投票管理員]";
+				mes "目前紀錄顯示……"+$Val09name_M$+" 是目前男性得票領先者，累計登記了 "+$Val09votes_M+" 枚戒指。";
 				next;
-				mes "[Valentine Vote Manager]";
-				mes "The current record shows... "+$Val09name_F$+" is the female vote leader who's registered the total of "+$Val09votes_F+" rings.";
+				mes "[情人節投票管理員]";
+				mes "目前紀錄顯示……"+$Val09name_F$+" 是目前女性得票領先者，累計登記了 "+$Val09votes_F+" 枚戒指。";
 				next;
 				break;
 
 			case 3:
-				mes "[Valentine Vote Manager]";
-				mes "Hey, you can be popular too!";
-				mes "Anyone can... really!";
-				mes "Though you have to try a lot harder, but still~ Hahaha!";
+				mes "[情人節投票管理員]";
+				mes "嘿，你也可以成為人氣王！";
+				mes "真的，任何人都有機會！";
+				mes "雖然你可能得更加努力才行，不過還是有機會的～哈哈哈！";
 				close;
 		}
 	}
@@ -524,111 +524,111 @@ prontera,157,185,4	script	Valentine Vote Manager#v	113,{
 prt_castle,42,35,3	script	Dessert Manager#Val09	47,{
 	if (Sex == SEX_MALE) {
 		mes "[Charles Orleans]";
-		mes "Monsieur~! What brings you to my beautiful atelier?";
-		mes "What is it that you want?";
-		mes "Well, my sparkling eyes get dried and lose their shine if not for the pretty little lady.";
+		mes "Monsieur～！是什麼風把你帶到我美麗的 atelier 來了？";
+		mes "請問你想要什麼？";
+		mes "唉，如果沒有美麗的小姐陪伴，我這雙閃亮的眼睛都快乾涸、失去光彩了。";
 		next;
 		mes "[Charles Orleans]";
-		mes "Please leave me alone unless you have business with me.";
-		mes "Haaaa~ I'm a busy person.";
-		mes "Don't bother me....";
-		mes "Annoying, annoying, annoying~~!";
+		mes "如果沒有正事，就請不要打擾我。";
+		mes "唉呀～我可是個大忙人。";
+		mes "別來煩我……";
+		mes "真煩、真煩、真煩～～！";
 		close;
 	}
 	
 	mes "[Charles Orleans]";
-	mes "Oh, Mademoiselle!";
-	mes "This little trifling space felt like heaven the minute you walked in!";
-	mes "Can I help you with anything, if it's alright?";
+	mes "喔，Mademoiselle！";
+	mes "就在你踏進來的那一刻，這個小小的工作室瞬間變成了天堂！";
+	mes "如果你不介意，有什麼事需要我幫忙嗎？";
 	next;
-	if(select("Please, make me some chocolate.:Don't bother. I'm just passing by.") == 2) {
+	if(select("拜託，幫我做一些巧克力。:不用麻煩了，我只是路過。") == 2) {
 		mes "[Charles Orleans]";
-		mes "Ahhh, this is so heartbreaking.";
-		mes "How could you say that?";
-		mes "You're just so mean.";
-		mes "Don't bother? Just passing by?";
+		mes "啊啊，真是令人心碎。";
+		mes "你怎麼能這麼說呢？";
+		mes "你真是太無情了。";
+		mes "不用麻煩？只是路過？";
 		next;
 		mes "[Charles Orleans]";
-		mes "What can I do to make you";
-		mes "pay a little attention to me?";
-		mes "Please.. I feel like my soul is lost..";
+		mes "我要怎麼做，才能讓你";
+		mes "稍微注意我一下呢？";
+		mes "拜託……我感覺自己的靈魂都迷失了……";
 		close;
 	}
 	if (countitem(558) < 3) {
 		mes "[Charles Orleans]";
 		mes "Ahhh, Mademoiselle.";
-		mes "I'm not an alchemist, or a magician.";
-		mes "I don't just make chocolate out of anything.";
+		mes "我可不是煉金術師，也不是魔法師。";
+		mes "我可不是隨便拿些材料就能做出巧克力。";
 		next;
 		mes "[Charles Orleans]";
-		mes "I always think of making chocolate as artistic work.";
-		mes "You see, I'm no ordinary cook...";
-		mes "I make chocolate with feelings..";
-		mes "messages of loving hearts..";
+		mes "我一直認為製作巧克力是一門藝術。";
+		mes "你看，我可不是普通的廚師……";
+		mes "我製作的巧克力充滿情感……";
+		mes "傳遞著戀人們的心意……";
 		next;
 		mes "[Charles Orleans]";
-		mes "I make masterpieces.";
-		mes "No one can imitate the looks and the taste.";
-		mes "Yes, it's nothing like ordinary chocolate!";
+		mes "我創造的是藝術傑作。";
+		mes "無論外觀還是味道，都沒有人能夠模仿。";
+		mes "沒錯，這和普通巧克力完全不同！";
 		next;
 		mes "[Charles Orleans]";
-		mes "I'm afraid I can't make it and prove it to you now.";
-		mes "This is really a shame!";
+		mes "很遺憾，我現在無法立刻製作給你看，證明我的實力。";
+		mes "這實在太可惜了！";
 		next;
 		mes "[Charles Orleans]";
-		mes "I really want to thank you for visiting me and if you only bring ^3152ff3 Chocolates^000000, I'll make you chocolate like you've never seen...";
+		mes "非常感謝你特地來看我，只要你帶來 ^3152ff3 個 Chocolates^000000，我就能為你製作前所未見的巧克力……";
 		next;
 		mes "[Charles Orleans]";
-		mes "never tasted before...";
-		mes "Mademoiselle, with your spirit, I'm sure you can bring 3 pieces of chocolate.";
-		mes "I have no doubt at all.";
+		mes "也是你從未品嚐過的味道……";
+		mes "Mademoiselle，以你的熱情，我相信你一定能帶來 3 個 Chocolates。";
+		mes "我對此深信不疑。";
 		next;
 		mes "[Charles Orleans]";
-		mes "So... what do you think?";
-		mes "Can you bring ^3152ff3 Chocolates^000000?";
-		mes "I could get them myself, but I'm tied up with so much work as you see right now.";
+		mes "那麼……你覺得如何？";
+		mes "你能帶來 ^3152ff3 個 Chocolates^000000 嗎？";
+		mes "我本來可以自己去拿，但你也看到了，我現在工作實在太忙了。";
 		next;
 		mes "[Charles Orleans]";
-		mes "Adios, Mademoiselle.....";
-		mes "I'll be waiting for you.";
+		mes "再見了，Mademoiselle……";
+		mes "我會在這裡等你。";
 		close;
 	} else {
 		if (!checkweight(559,1)) {
 			mes "[Charles Orleans]";
-			mes "You're carrying too many items.";
-			mes "Please use the Kafra Services.";
+			mes "你的背包物品太多了。";
+			mes "請使用卡普拉服務整理物品。";
 			close;
 		}
 		mes "[Charles Orleans]";
-		mes "Oh, Mademoiselle!";
-		mes "I'll make the best chocolate with the pieces you've brought.";
-		mes "I'm going to put the light of your eyes into this chocolate that no one can resist.";
+		mes "喔，Mademoiselle！";
+		mes "我會用你帶來的巧克力，製作出最棒的作品。";
+		mes "我要把你眼中的光彩注入巧克力，讓任何人都無法抗拒。";
 		next;
 		mes "[Charles Orleans]";
-		mes "It'll be stronger than a sweet sweet love potion.....";
+		mes "它的魅力將比最甜蜜的愛情藥水還要強烈……";
 		next;
 		mes "[Charles Orleans]";
-		mes "Un, Deux, Trois, Quatre.....";
-		mes "Just like the ugly duckling that turned to a beautiful swan-";
-		mes "Ordinary chocolate pieces are becoming a piece of art!";
+		mes "Un, Deux, Trois, Quatre……";
+		mes "就像醜小鴨蛻變成美麗的天鵝一樣——";
+		mes "普通的巧克力正逐漸變成一件藝術品！";
 		next;
 		mes "[Charles Orleans]";
-		mes "They're changing!";
-		mes "They're getting warm, softly changing the shape, getting stronger again!";
-		mes "Oh, is it a master piece or";
-		mes "what...!!";
+		mes "它們正在變化！";
+		mes "它們逐漸升溫、柔和地改變形狀，接著又變得更加堅實！";
+		mes "喔，這簡直是件藝術傑作，還是";
+		mes "什麼……！！";
 		next;
 		mes "[Charles Orleans]";
-		mes "Here you go, Mademoiselle!";
-		mes "Ahahahaha, just look at this!";
-		mes "I can't believe I made this.";
-		mes "Oh, I can't take my eyes off..!!";
+		mes "來，Mademoiselle，這是你的成品！";
+		mes "啊哈哈哈哈，快看看這個！";
+		mes "我真不敢相信這是我做出來的。";
+		mes "喔，我的目光完全離不開它……！！";
 		delitem 558,3;
 		getitem 559,1;
 		next;
 		mes "[Charles Orleans]";
-		mes "Alright. Mademoiselle,";
-		mes "I hope this is just what you wanted, for it bears your beautiful heart inside.";
+		mes "好了，Mademoiselle，";
+		mes "希望這正是你想要的，因為它承載著你美麗的心意。";
 		close;
 	}
 	

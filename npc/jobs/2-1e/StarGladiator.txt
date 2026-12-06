@@ -1,22 +1,22 @@
-//===== rAthena Script ======================================= 
-//= Star Gladiator Job Quest
-//===== By: ================================================== 
+//===== rAthena 腳本 =========================================
+//= 星帝轉職任務
+//===== By: ==================================================
 //= Celestria, Samuray22
-//===== Current Version: ===================================== 
+//===== 目前版本：============================================
 //= 1.3
-//===== Compatible With: ===================================== 
-//= rAthena Project
-//===== Description: ========================================= 
-//= [Official Conversion]
-//= Job Change quest for Star Gladiator class.
-//===== Additional Comments: ================================= 
-//= 1.1 Updated to the Aegis Standards. [Samuray22]
-//= 1.1a Corrected a minor error respect to the header. [Samuray22]
-//= 1.1b Corrected NPC name length warning. [L0ne_W0lf]
-//= 1.1c Changed item names to item IDs. [Samuray22]
-//= 1.2 Another round of updates to the script. [L0ne_W0lf]
-//=     Removes the use of labels, and correcets other errors.
-//= 1.3 Added Quest Log commands. [Kisuka]
+//===== 相容專案：============================================
+//= rAthena 專案
+//===== 說明：================================================
+//= [官方版本轉換]
+//= 星帝職業轉職任務。
+//===== 附加註記：============================================
+//= 1.1 更新為 Aegis 標準。[Samuray22]
+//= 1.1a 修正標頭中的一處小錯誤。[Samuray22]
+//= 1.1b 修正 NPC 名稱長度警告。[L0ne_W0lf]
+//= 1.1c 將道具名稱改為道具 ID。[Samuray22]
+//= 1.2 再次更新腳本。[L0ne_W0lf]
+//=     移除標籤的使用方式，並修正其他錯誤。
+//= 1.3 新增任務紀錄指令。[Kisuka]
 //============================================================
 
 payon,215,102,3	script	Moohyun#job_star	828,3,3,{
@@ -24,334 +24,334 @@ payon,215,102,3	script	Moohyun#job_star	828,3,3,{
 		if (STGL_Q == 0) {
 			mes "[Moohyun]";
 			if (Sex == SEX_MALE)
-				mes "Hey, Taekwon Boy!";
+				mes "嘿，跆拳道少年！";
 			else
-				mes "Hey, Taekwon Girl!";
-			mes "Come here for a minute.";
-			mes "I've got a proposition";
-			mes "for you if you'll listen!";
+				mes "嘿，跆拳道少女！";
+			mes "過來一下。";
+			mes "我有個提議，";
+			mes "想問問你有沒有興趣！";
 			next;
-			if (select( "Sure.","No, thanks!") == 1) {
+			if (select( "好啊。","不用了，謝謝！") == 1) {
 				mes "[Moohyun]";
-				mes "Alright, kid.";
-				mes "What's your name?";
+				mes "好吧，小子。";
+				mes "你叫什麼名字？";
 				next;
 				mes "[" + strcharinfo(0) + "]";
 				mes "" + strcharinfo(0) + ".";
 				next;
 				mes "[Moohyun]";
-				mes "Geez, you're so direct.";
-				mes "A little warmth, a little";
-				mes "friendliness wouldn't kill";
-				mes "you, now would it? Anyway,";
-				mes "have you given any thought";
-				mes "as to what you want to be?";
+				mes "哎呀，你還真直接。";
+				mes "稍微熱情一點、友善一點，";
+				mes "又不會怎麼樣，";
+				mes "你說對吧？話說回來，";
+				mes "你有沒有想過";
+				mes "自己將來想成為什麼？";
 				next;
 				mes "[Moohyun]";
-				mes "If your heart isn't already";
-				mes "set on it, why don't you become";
-				mes "a ^4D4DFFwarrior of the Sun, the Moon,^FFFFFF ^4D4DFF and the Stars^000000? Just consider it.";
+				mes "如果你心中還沒有";
+				mes "確定的目標，何不成為";
+				mes "^4D4DFF太陽、月亮^FFFFFF ^4D4DFF與星辰的戰士^000000。好好考慮看看吧。";
 				next;
 				mes "[" + strcharinfo(0) + "]";
-				mes "Warrior of the wha--?";
-				mes "I've never heard of that";
-				mes "job. But I do know I can";
-				mes "change jobs to a Soul";
-				mes "Linker or Taekwon Master.";
+				mes "什麼戰士？";
+				mes "我從沒聽過這種";
+				mes "職業。不過我知道自己可以";
+				mes "轉職成為靈魂連結者";
+				mes "或跆拳道宗師。";
 				next;
 				mes "[Moohyun]";
-				mes "Yeah. Yeah, that's right.";
-				mes "Taekwon Masters are warriors";
-				mes "of the Sun, Moon, and Stars, and wield the power of the cosmos!";
-				mes "Cool, huh? Anyway, interested";
-				mes "in being a Taekwon Master?";
+				mes "沒錯，正是如此。";
+				mes "跆拳道宗師就是";
+				mes "太陽、月亮與星辰的戰士，能運用宇宙的力量！";
+				mes "很酷吧？那麼，你有興趣";
+				mes "成為跆拳道宗師嗎？";
 				next;
-				if (select("Yes, I am!:No, not so much.") == 1) {
+				if (select("是的，我有興趣！:沒有特別想。") == 1) {
 					if (JobLevel > 39) {
 						mes "[Moohyun]";
-						mes "Great, great~ I knew you'd";
-						mes "see things my way. Alright,";
-						mes "you seem to be ready enough.";
-						mes "All you need now is someone";
-						mes "who can train you to become";
-						mes "a Taekwon Master.";
+						mes "太好了～我就知道你會";
+						mes "認同我的想法。好吧，";
+						mes "看來你已經準備得差不多了。";
+						mes "現在你只需要找到一位";
+						mes "能訓練你成為";
+						mes "跆拳道宗師的導師。";
 						next;
 						mes "[Moohyun]";
-						mes "Would you like to ^4D4dffchange";
-						mes "your job to Taekwon Master^000000?";
-						mes "If you do, I'll introduce you to somebody who can help";
-						mes "you accomplish that goal.";
+						mes "你想要^4D4dff轉職成為";
+						mes "跆拳道宗師^000000嗎？";
+						mes "如果你願意，我會介紹一位能幫助你";
+						mes "達成目標的人給你。";
 						next;
-						if (select("Yes, I do.","Let me think about it...") == 1) {
+						if (select("是的，我願意。","讓我再考慮一下……") == 1) {
 							mes "[Moohyun]";
-							mes "Excellent! Now, as you may";
-							mes "have guessed, Taekwon Masters";
-							mes "aren't organized into an official guild. So it's tough for all of us";
-							mes "to gather, but we also have fewer rules and greater freedom.";
+							mes "太好了！你或許已經";
+							mes "猜到了，跆拳道宗師";
+							mes "並沒有正式成立公會，所以大家";
+							mes "不容易聚在一起，但也因此規矩較少、自由度更高。";
 							next;
 							mes "[Moohyun]";
-							mes "Who's around now...? Umm...";
-							mes "Ah, you should visit ^4D4DFFMoogang^000000.";
-							mes "He's one of the few Taekwon";
-							mes "Masters interested in receiving";
-							mes "new students, so he'll be sure";
-							mes "to guide you in your training.";
+							mes "現在有誰能幫忙呢……？嗯……";
+							mes "啊，你應該去找^4D4DFFMoogang^000000。";
+							mes "他是少數願意接收新學徒的";
+							mes "跆拳道宗師之一，";
+							mes "他一定能";
+							mes "指引你的修行。";
 							next;
 							mes "[Moohyun]";
-							mes "Alright, you can find Moogang";
-							mes "in Comodo, supposedly at the";
-							mes "place that's closest to the sky. In the meantime, I'll write a";
-							mes "letter of recommendation that";
-							mes "I'll send to him for you.";
+							mes "好，你可以在";
+							mes "你可以在科摩多找到 Moogang，據說他就在";
+							mes "最接近天空的地方。同時，我會替你寫一封";
+							mes "推薦信，";
+							mes "再替你寄給他。";
 							set STGL_Q,1;
 							setquest 7007;
 							close;
 						}
 						mes "[Moohyun]";
-						mes "That's fine. Changing your";
-						mes "job is an important decision,";
-						mes "so you should consider everything carefully. But let me assure you";
-						mes "that you'll never regret becoming an awesome warrior of the cosmos!";
+						mes "沒關係。轉職是";
+						mes "人生中的重要決定，";
+						mes "所以你應該仔細考慮所有事情。不過我可以向你保證，";
+						mes "成為偉大的宇宙戰士，絕對不會讓你後悔！";
 						close;
 					}
 					mes "[Moohyun]";
-					mes "Great, great~";
-					mes "But first,you";
-					mes "gotta be at least Job Level 40";
-					mes "before you can begin Taekwon";
-					mes "Master training. Otherwise, ";
-					mes "it'll go over your head.";
+					mes "太好了～";
+					mes "不過首先，你";
+					mes "的職業等級必須至少達到 40，";
+					mes "才能開始跆拳道宗師";
+					mes "訓練。否則，";
+					mes "你可能會無法理解。";
 					next;
 					mes "[Moohyun]";
-					mes "I know you can do it,";
-					mes "and it shouldn't take";
-					mes "too long. Promise me";
-					mes "you'll come back so that";
-					mes "I can help you become";
-					mes "a great Taekwon Master~";
+					mes "我相信你一定辦得到，";
+					mes "而且應該不會花";
+					mes "太多時間。答應我，";
+					mes "你會再回來，讓我";
+					mes "幫助你成為";
+					mes "偉大的跆拳道宗師～";
 					close;
 				}
 				mes "[Moohyun]";
-				mes "Really? Well, I still";
-				mes "think you're better suited";
-				mes "to being a Taekwon Master";
-				mes "than a Soul Linker. But the";
-				mes "decision is ultimately yours.";
+				mes "真的嗎？不過，我仍然";
+				mes "認為你更適合";
+				mes "成為跆拳道宗師，";
+				mes "而不是靈魂連結者。但";
+				mes "最後還是由你自己決定。";
 				next;
 				mes "[Moohyun]";
-				mes "Well, if you change your";
-				mes "mind, just come back to";
-				mes "me and let me know. I know";
-				mes "you'd make a great Taekwon";
-				mes "Master if you really tried.";
+				mes "好吧，如果你改變";
+				mes "心意，隨時都可以回來";
+				mes "告訴我。我相信";
+				mes "只要你願意努力，";
+				mes "一定能成為出色的跆拳道宗師。";
 				close;
 			}
 			mes "[Moohyun]";
-			mes "Aw, don't be like that.";
-			mes "It doesn't cost you a zeny";
-			mes "to listen to my spiel. Come";
-			mes "on, just hear me out...";
+			mes "唉呀，別這樣嘛。";
+			mes "聽我說幾句又不用花 Zeny，";
+			mes "就聽我說完吧。來，";
+			mes "再給我一點時間……";
 			close;
 		}
 		else if (STGL_Q == 1) {
 			mes "[Moohyun]";
-			mes "I've already sent him my";
-			mes "letter of recommendation";
-			mes "for you, so go ahead and";
-			mes "visit Moogang in Comodo.";
-			mes "He'll start training you to";
-			mes "become a Taekwon Master.";
+			mes "我已經把";
+			mes "推薦信寄給他了，";
+			mes "所以你可以直接去";
+			mes "科摩多找 Moogang。";
+			mes "他會開始訓練你";
+			mes "成為跆拳道宗師。";
 			close;
 		}
 		else if (STGL_Q == 7) {
 			mes "[Moohyun]";
-			mes "So how's the testing";
-			mes "coming along? Oh hey, you";
-			mes "look worried. Are you in";
-			mes "some kind of trouble?";
+			mes "測驗進行得";
+			mes "如何？嘿，你";
+			mes "看起來很擔心。是不是";
+			mes "遇到什麼麻煩了？";
 			next;
-			if (select("No, I'm fine.:About Beeryu's riddle...") == 1) {
+			if (select("沒有，我很好。:關於 Beeryu 的謎題……") == 1) {
 				mes "[Moohyun]";
-				mes "It's alright to be independent";
-				mes "and solve problems on your";
-				mes "own, but you should elicit help";
-				mes "when you really need it. There";
-				mes "is no shame in being unable to";
-				mes "accomplish something alone...";
+				mes "獨立自主、自己解決問題";
+				mes "當然很好，";
+				mes "但真正需要幫助時，也應該主動求助。";
+				mes "這並不可恥，";
+				mes "沒有人能夠獨自完成";
+				mes "所有事情……";
 				close;
 			}
 			mes "[Moohyun]";
-			mes "Ah, that. Beeryu has";
-			mes "given you that riddle";
-			mes "to solve. Well, first of";
-			mes "all, you have to bring him";
-			mes "something very important,";
-			mes "but it isn't a material object.";
+			mes "啊，原來如此。Beeryu";
+			mes "給了你那道謎題";
+			mes "讓你解答。首先，";
+			mes "你必須帶給他";
+			mes "一樣非常重要的東西，";
+			mes "但那並不是實體物品。";
 			next;
 			mes "[Moohyun]";
-			mes "You have to demonstrate";
-			mes "something for him. Now tell";
-			mes "me, when you face difficulty in";
-			mes "life, obstacles to your goals,";
-			mes "how do you respond? What";
-			mes "does your heart feel, man?";
+			mes "你必須向他展現";
+			mes "某種特質。告訴我，";
+			mes "當你在生活中遇到困難，";
+			mes "或是阻礙你達成目標的障礙時，";
+			mes "你會如何應對？你的";
+			mes "內心又有什麼感受呢？";
 			next;
 			mes "[Moohyun]";
-			mes "I know that Beeryu asked you";
-			mes "to prove your patience to him,";
-			mes "but this is the most important";
-			mes "factor behind patience. What";
-			mes "do you say to yourself when";
-			mes "your life seems hopeless?";
+			mes "我知道 Beeryu 要求你";
+			mes "向他證明自己的耐心，";
+			mes "但耐心最重要的";
+			mes "關鍵就在於這一點。當";
+			mes "人生看似毫無希望時，";
+			mes "你會對自己說些什麼？";
 			next;
-			if (select("I will not give up!:I... I don't know?") == 1) {
+			if (select("我絕不放棄！:我……我不知道？") == 1) {
 				mes "[" + strcharinfo(0) + "]";
-				mes "I will not give up!";
-				mes "I'll make my dreams";
-				mes "come true, no matter";
-				mes "how long it may take!";
+				mes "我絕不放棄！";
+				mes "無論需要花費";
+				mes "多少時間，";
+				mes "我都要實現自己的夢想！";
 				next;
 				mes "[Moohyun]";
-				mes "Yes, that's it!";
-				mes "When your resolution";
-				mes "is backed by an iron will,";
-				mes "you will have the patience";
-				mes "to weather out all things.";
-				mes "Show Beeryu your resolve...";
+				mes "沒錯，就是這樣！";
+				mes "當你的決心";
+				mes "有堅強意志作為後盾，";
+				mes "你就能擁有足夠的耐心";
+				mes "克服所有艱難困境。";
+				mes "向 Beeryu 展現你的決心吧……";
 				next;
 				mes "[Moohyun]";
-				mes "Great, I think you're";
-				mes "ready now. Please go";
-				mes "talk to Moogang and head";
-				mes "back to the Moon Room. Soon,";
-				mes "maybe we'll be able to greet";
-				mes "each other as Taekwon Masters!";
+				mes "太好了，我想你已經";
+				mes "準備好了。請去";
+				mes "找 Moogang，然後前往";
+				mes "月亮房間。或許不久之後，";
+				mes "我們就能以跆拳道宗師的身分";
+				mes "再次相見！";
 				set STGL_Q,8;
 				close;
 			}
 			mes "[Moohyun]";
-			mes "You... You don't know?";
-			mes "If you'd face obstacles";
-			mes "head on and directly confront";
-			mes "your fears, your enemies, and";
-			mes "all of life's challenges, then the answer should come naturally.";
+			mes "你……你不知道嗎？";
+			mes "如果你能正面迎向困難，";
+			mes "直接面對";
+			mes "自己的恐懼、敵人，以及";
+			mes "人生中的所有挑戰，答案自然就會浮現。";
 			next;
 			mes "[Moohyun]";
-			mes "Hmm...";
-			mes "Why don't you contemplate";
-			mes "the value of courage for";
-			mes "a little while? Yes, that";
-			mes "might be useful for now.";
+			mes "嗯……";
+			mes "何不花點時間思考";
+			mes "勇氣的價值呢？";
+			mes "是的，這或許";
+			mes "對現在的你有所幫助。";
 			close;
 		}
 		else if (STGL_Q == 8) {
 			mes "[Moohyun]";
-			mes "Great, I think you're";
-			mes "ready now. Please go";
-			mes "talk to Moogang and head";
-			mes "back to the Moon Room. Soon,";
-			mes "maybe we'll be able to greet";
-			mes "each other as Taekwon Masters!";
+			mes "太好了，我想你已經";
+			mes "準備好了。請去";
+			mes "找 Moogang，然後前往";
+			mes "月亮房間。或許不久之後，";
+			mes "我們就能以跆拳道宗師的身分";
+			mes "再次相見！";
 			close;
 		}
 		mes "[Moohyun]";
-		mes "So, how have you";
-		mes "been doing? I got";
-		mes "faith that you'll become";
-		mes "a great Taekwon Master, so";
-		mes "I'm expecting great things.";
+		mes "那麼，你最近";
+		mes "過得如何？我相信";
+		mes "你一定能成為";
+		mes "出色的跆拳道宗師，所以";
+		mes "我很期待你的表現。";
 		close;
 	}
 	else if (BaseJob == Job_Star_Gladiator) {
 		mes "[Moohyun]";
-		mes "Hey, how have you";
-		mes "been doing? Attuned";
-		mes "with nature and all";
-		mes "that, I see. Heh heh,";
-		mes "isn't the cosmos such";
-		mes "a wonderful thing?";
+		mes "嘿，最近過得如何？";
+		mes "看來你已經更加";
+		mes "融入自然了，";
+		mes "我看得出來。呵呵，";
+		mes "宇宙是不是";
+		mes "非常奇妙呢？";
 		close;
 	}
 	else if (Class== Job_Novice) {
 		mes "[Moohyun]";
-		mes "Hey, kid. Do you want";
-		mes "to learn Taekwon Do?";
-		mes "If you learn it, then you're";
-		mes "guaranteed to become";
-		mes "much stronger! ";
+		mes "嘿，小子。你想不想";
+		mes "學習跆拳道？";
+		mes "只要學會跆拳道，你就";
+		mes "一定會變得";
+		mes "更強！";
 		next;
 		mes "[Moohyun]";
-		mes "Let's see...";
-		mes "There's a man named";
-		mes "Phoenix who can teach";
-		mes "you Taekwon Do. He's";
-		mes "around here somewhere...";
+		mes "讓我想想……";
+		mes "有位名叫";
+		mes "Phoenix 的男子可以教你";
+		mes "跆拳道。他";
+		mes "應該就在這附近……";
 		next;
 		mes "[Moohyun]";
-		mes "Anyway, once you've";
-		mes "learned Taekwon Do for";
-		mes "a while, go ahead and come";
-		mes "back to me if you really want to advance your studies, to master";
-		mes "more than your mind and body.";
+		mes "總之，等你學習";
+		mes "跆拳道一段時間後，";
+		mes "如果你真的想繼續精進，";
+		mes "就回來找我，學習如何超越";
+		mes "身心的極限。";
 		close;
 	}
 	mes "[Moohyun]";
-	mes "Dude...";
-	mes "Whaddya want?";
+	mes "喂……";
+	mes "你想幹嘛？";
 	if (Sex == SEX_MALE) {
-		mes "You wanna join up";
-		mes "with my martial arts";
-		mes "school? It's too late";
-		mes "for you, sorry pal~";
+		mes "你想加入";
+		mes "我的武術";
+		mes "學校嗎？可惜你已經太晚了，";
+		mes "抱歉啦，朋友～";
 	}
 	else {
-		mes "Oh, I didn't realize tha--";
-		mes "Y-you're such a beautiful";
-		mes "lady! I guess I oughta, you";
-		mes "know, apologize for bein' rude.";
+		mes "喔，我不知道你是……";
+		mes "妳、妳真是位美麗的";
+		mes "女士！我想我應該";
+		mes "為剛才的無禮向妳道歉。";
 	}
 	next;
 	mes "[Moohyun]";
-	mes "Anyway, if you think I'm";
-	mes "just some punk, I'll admit";
-	mes "that I look and act the part.";
-	mes "But actually, I'm a warrior of";
-	mes "the Sun, Moon, and Stars.";
+	mes "總之，如果你覺得我";
+	mes "只是個小混混，我承認";
+	mes "自己看起來確實很像。";
+	mes "但事實上，我是";
+	mes "太陽、月亮與星辰的戰士。";
 	next;
 	mes "[Moohyun]";
-	mes "It might be a little late";
-	mes "for you, but if you know ";
-	mes "anybody that wants to become";
-	mes "a Taekwon Master, send them";
-	mes "my way. I'll make sure that";
-	mes "they meet the right people~";
+	mes "對你來說或許有點晚了，";
+	mes "但如果你認識";
+	mes "任何想成為";
+	mes "跆拳道宗師的人，就把他們";
+	mes "介紹到我這裡。我會確保他們";
+	mes "能遇到適合的導師～";
 	close;
 
 OnTouch_:
 	if (Class == Job_Taekwon) {
 		if (STGL_Q == 0) {
 			mes "[Moohyun]";
-			mes "Hm...? Oh, you're just";
-			mes "the kind of person I'm";
-			mes "looking for. Come, I've";
-			mes "got an offer for you if";
-			mes "you're willing to listen...";
+			mes "嗯……？喔，你正是";
+			mes "我正在尋找的";
+			mes "那種人。來吧，我有";
+			mes "一個提議想告訴你，";
+			mes "如果你願意聽聽看……";
 			close;
 		}
 	}
 	else if (BaseJob == Job_Star_Gladiator) {
 		mes "[Moohyun]";
-		mes "How's it going, warrior?";
-		mes "Please continue to use";
-		mes "your skills for the right";
-		mes "causes. Bring pride to all";
-		mes "Taekwon Masters everywhere!";
+		mes "近來如何，戰士？";
+		mes "請繼續將你的";
+		mes "能力用在正確的";
+		mes "事情上，讓所有";
+		mes "跆拳道宗師都以你為榮！";
 		close;
 	}
 	mes "[Moohyun]";
-	mes "Whoa, whoa~";
-	mes "Step aside, will you?";
-	mes "You're blocking my sun!";
+	mes "喂、喂～";
+	mes "可以請你讓開嗎？";
+	mes "你擋住我的陽光了！";
 	close;
 }
 	
@@ -360,129 +360,129 @@ comodo,172,230,3	script	Wandering Master#job_sta	730,{
 		if (STGL_Q == 1) {
 			mes "[Moogang]";
 			mes ""+ strcharinfo(0) + "...";
-			mes "I have been expecting you.";
-			mes "Moohyun has told me about";
-			mes "your arrival and your desire";
-			mes "to become a Taekwon Master.";
-			mes "I will trust his judgment...";
+			mes "我一直在等你。";
+			mes "Moohyun 已經告訴我";
+			mes "你即將到來，以及你想";
+			mes "成為跆拳道宗師的願望。";
+			mes "我相信他的判斷……";
 			next;
 			mes "[Moogang]";
-			mes "Yes, Moohyun is skilled at";
-			mes "discerning the inner strengths";
-			mes "of others. You should do well.";
-			mes "Are you ready for the first test, to use your fists and legs in the";
-			mes "service of the grand cosmos?";
+			mes "沒錯，Moohyun 很擅長";
+			mes "看出他人內在的潛能，";
+			mes "你應該能有很好的表現。";
+			mes "你準備好接受第一項測驗了嗎？運用你的拳腳，";
+			mes "為浩瀚宇宙奉獻力量？";
 			next;
-			if (select("Yes, let me take the test!:Wait, I need to think about this!") == 1) {
+			if (select("是的，請讓我接受測驗！:等等，我需要再想一想！") == 1) {
 				if (SkillPoint) {
 					mes "[Moogang]";
-					mes "Hm? You still have Skill";
-					mes "Points that you haven't yet";
-					mes "allocated. Use them, learn";
+					mes "嗯？你還有尚未使用的技能";
+					mes "點數尚未分配。請使用它們，";
+					mes "學習並提升";
 					if (Sex == SEX_FEMALE)
-						mes "and improve your Taekwon Girl";
+						mes "跆拳道少女技能，";
 					else
-						mes "and improve your Taekwon Boy";
-					mes "skills. When you are finished, come back here for your training.";
+						mes "跆拳道少年技能，";
+					mes "完成後再回來這裡接受訓練。";
 					close;
 				}
 				mes "[Moogang]";
-				mes "Taekwon Do sets the basics.";
-				mes "Mind, body, soul. These are not";
-				mes "separate parts, but a functioning whole. Your self is in touch";
-				mes "with itself, but is it in touch";
-				mes "with the outside world?";
+				mes "跆拳道奠定了修行的基礎。";
+				mes "心靈、身體與靈魂並非";
+				mes "彼此分離，而是一個完整的整體。你能與自己";
+				mes "保持連結，但是否也能與";
+				mes "外在世界產生連結呢？";
 				next;
 				mes "[Moogang]";
-				mes "Close your eyes. Seek out";
-				mes "the sensation of the wind.";
-				mes "Open your arms and embrace";
-				mes "the sky. Can you feel it? The";
-				mes "everspreading flow of the";
-				mes "universal cosmos?";
+				mes "閉上雙眼，感受";
+				mes "微風吹拂的感覺。";
+				mes "張開雙臂，擁抱";
+				mes "天空。你感受到了嗎？那";
+				mes "無邊無際、流轉不息的";
+				mes "宇宙能量？";
 				next;
 				mes "[Moogang]";
-				mes "Nature's laws cannot be broken,";
-				mes "but as your undestanding of nature grows, you'll be able to grasp the";
-				mes "sunlight, hold the moonlight, and mold the starlight. This test will";
-				mes "help you attune yourself...";
+				mes "自然法則無法違背，";
+				mes "但隨著你對自然的理解加深，你將能掌握";
+				mes "陽光、承接月光，並塑造星光。這項測驗將";
+				mes "幫助你與自然調和……";
 				next;
 				mes "[Moogang]";
-				mes "Go forth and gather the";
-				mes "power of nature scattered";
-				mes "around the world. Bring me";
-				mes "pieces of the blustery wind,";
-				mes "solid earth, freezing ice,";
-				mes "and burning flame.";
+				mes "出發收集散落於";
+				mes "世界各地的自然力量。";
+				mes "請帶給我";
+				mes "狂風的碎片、";
+				mes "堅實的大地、冰冷的寒冰，";
+				mes "以及熾熱的火焰。";
 				next;
 				mes "[Moogang]";
-				mes "In other words...";
+				mes "換句話說……";
 				mes "^4D4DFFRough Wind^000000,";
 				mes "^4D4DFFGreat Nature^000000,";
-				mes "^4D4DFFMystic Frozen^000000 and";
+				mes "^4D4DFFMystic Frozen^000000 以及";
 				mes "^4D4DFFFlame Heart^000000.";
-				mes "Now go...";
+				mes "現在出發吧……";
 				set STGL_Q,2;
 				changequest 7007,7008;
 				close;
 			}
 			mes "[Moogang]";
-			mes "I respect your decision,";
-			mes "although I see no reason";
-			mes "for you to hesitate. But like";
-			mes "the phases of the moon, all";
-			mes "changes must occur according";
-			mes "to the grand scheme of things.";
+			mes "我尊重你的決定，";
+			mes "雖然我不明白";
+			mes "你為何猶豫。但就像";
+			mes "月亮的盈虧變化，所有";
+			mes "變化都必須依照";
+			mes "宇宙運行的規律發生。";
 			close;
 		}
 		else if (STGL_Q == 2) {
 			if (countitem(996) > 0 && countitem(997) > 0 && countitem(995) > 0 && countitem(994) > 0) {
 				mes "[Moogang]";
-				mes "Ah, you've completed the";
-				mes "task I've set for you. Very";
-				mes "good. Now, while holding these";
-				mes "shards of the wind, earth, ice";
-				mes "and flame, did you sense the";
-				mes "connection between them all?";
+				mes "啊，你已經完成了";
+				mes "我交給你的任務。很好，";
+				mes "那麼，當你手持這些";
+				mes "風、大地、冰與火的碎片時，";
+				mes "是否感受到它們彼此之間的";
+				mes "連結呢？";
 				next;
 				mes "[Moogang]";
-				mes "Winds provide gentle and";
-				mes "comforting breezes or bring";
-				mes "destructive hurricanes. Earth";
-				mes "is the solid ground on which";
-				mes "all life lives, but it can also";
-				mes "sink and shake buildings.";
+				mes "微風能帶來溫柔";
+				mes "舒適的感受，也能形成";
+				mes "具有破壞力的颶風。大地";
+				mes "是所有生命賴以生存的";
+				mes "堅實基礎，但也可能";
+				mes "下陷並使建築物震動。";
 				next;
 				mes "[Moogang]";
-				mes "Water gives life and provides";
-				mes "cooling refreshment, but it can";
-				mes "also drown and freeze life. Fire can bring comforting warmth,";
-				mes "but it can also reduce life to";
-				mes "gray ashes. Such is nature.";
+				mes "水孕育生命，帶來";
+				mes "清涼與滋潤，但也可能";
+				mes "淹沒生命、將生命凍結。火焰能帶來溫暖，";
+				mes "也能將生命化為";
+				mes "灰燼。這就是自然。";
 				next;
 				mes "[Moogang]";
-				mes "This is the power of nature.";
-				mes "Any force can be used to do";
-				mes "good or evil, depending on";
-				mes "how you wield it. So do you";
-				mes "understand now? This is how";
-				mes "the universe is intertwined.";
+				mes "這就是自然的力量。";
+				mes "任何力量都能用來";
+				mes "行善或作惡，端看";
+				mes "你如何運用它。現在你";
+				mes "明白了嗎？這就是";
+				mes "宇宙萬物彼此交織的方式。";
 				next;
 				mes "[Moogang]";
-				mes "However, the most primal,";
-				mes "the purest elements of our";
-				mes "universe are equated to the";
-				mes "cosmos: the Sun, the Moon,";
-				mes "and the Stars. Contemplate";
-				mes "on this truth for a while...";
+				mes "然而，最原始、";
+				mes "最純粹的宇宙元素，";
+				mes "正是與宇宙相應的";
+				mes "太陽、月亮";
+				mes "與星辰。請好好思索";
+				mes "這個真理……";
 				next;
 				mes "[Moogang]";
-				mes "With the realization of";
-				mes "the nature of the universe";
-				mes "comes the respect for nature";
-				mes "and all things. Now, when you";
-				mes "are ready for the next test, then";
-				mes "I shall guide you to the altar.";
+				mes "當你領悟到";
+				mes "宇宙的本質時，";
+				mes "也會開始尊重自然";
+				mes "與萬物。等你";
+				mes "準備好接受下一項測驗時，";
+				mes "我會帶你前往祭壇。";
 				delitem 996,1; //Rough_Wind
 				delitem 997,1; //Great_Nature
 				delitem 995,1; //Mistic_Frozen
@@ -492,329 +492,329 @@ comodo,172,230,3	script	Wandering Master#job_sta	730,{
 				close;
 			}
 			mes "[Moogang]";
-			mes "For your first test on your";
-			mes "journey towards becoming";
-			mes "a Taekwon Master, bring me ";
-			mes "shards of the natural elements.";
-			mes "I want you to understand their innate harmony with one another.";
+			mes "在你踏上成為";
+			mes "跆拳道宗師的旅程中，";
+			mes "請先帶給我";
+			mes "自然元素的碎片。";
+			mes "我希望你能理解這些元素與生俱來的和諧關係。";
 			next;
 			mes "[Moogang]";
-			mes "Bring...";
+			mes "請帶來……";
 			mes "^4D4DFFRough Wind^000000,";
 			mes "^4D4DFFGreat Nature^000000,";
-			mes "^4D4DFFMystic Frozen^000000 and";
+			mes "^4D4DFFMystic Frozen^000000 以及";
 			mes "^4D4DFFFlame Heart^000000.";
-			mes "Now go...";
+			mes "現在出發吧……";
 			close;
 		}
 		else if (STGL_Q == 3) {
 			mes "[Moogang]";
-			mes "Are you ready for";
-			mes "the next test to become";
-			mes "a Taekwon Master? Then,";
-			mes "I shall guide you to the altar.";
+			mes "你準備好接受";
+			mes "成為跆拳道宗師的";
+			mes "下一項測驗了嗎？那麼，";
+			mes "我會帶你前往祭壇。";
 			next;
-			if (select("Wait, I need more time!:Yes, I am ready.") == 1) {
+			if (select("等等，我還需要一點時間！:是的，我準備好了。") == 1) {
 				mes "[Moogang]";
-				mes "I see. Well then, please";
-				mes "let me know when you";
-				mes "are ready to proceed.";
+				mes "我明白了。那麼，";
+				mes "等你準備好時，";
+				mes "請再告訴我。";
 				close;
 			}
 			mes "[Moogang]";
-			mes "At the altar, speak";
-			mes "to Daru, who will serve";
-			mes "as your guide for that";
-			mes "test. After you complete";
-			mes "the test, come talk to me.";
+			mes "到了祭壇後，請和";
+			mes "Daru 談談，他會擔任";
+			mes "這項測驗的引導者。";
+			mes "完成測驗之後，";
+			mes "再回來找我。";
 			close2;
 			warp "job_star",34,12;
 			end;
 		}
 		else if (STGL_Q > 3 && STGL_Q < 7) {
 			mes "[Moogang]";
-			mes "How very strange...";
-			mes "You cannot have completed";
-			mes "that test by now. Ah, something";
-			mes "must have happened. I shall";
-			mes "send you back to the altar";
-			mes "so that Daru can test you.";
+			mes "真奇怪……";
+			mes "你不可能這麼快就";
+			mes "完成那項測驗。啊，想必";
+			mes "發生了什麼事。我會";
+			mes "送你回祭壇，";
+			mes "讓 Daru 再替你測驗一次。";
 			close2;
 			warp "job_star",34,12;
 			end;
 		}
 		else if (STGL_Q == 7) {
 			mes "[Moogang]";
-			mes "Hmm...";
-			mes "You seem troubled.";
-			mes "Ah, you must be thinking";
-			mes "about Beeryu's riddle, yes?";
-			mes "You are the only one that";
-			mes "can find the answer...";
+			mes "嗯……";
+			mes "你似乎有些煩惱。";
+			mes "啊，你一定是在想";
+			mes "Beeryu 的謎題，對吧？";
+			mes "只有你自己";
+			mes "才能找到答案……";
 			next;
 			mes "[Moogang]";
-			mes "Hmm. Perhaps it would";
-			mes "be best for you to consult";
-			mes "with ^4D4DFFMoohyun^000000 back in Payon";
-			mes "so that you may understand";
-			mes "Beeryu's test regarding the";
-			mes "value of patience.";
+			mes "嗯……或許";
+			mes "你最好回到斐揚，向";
+			mes "^4D4DFFMoohyun^000000 請教，";
+			mes "這樣才能理解";
+			mes "Beeryu 關於";
+			mes "耐心價值的測驗。";
 			next;
 			mes "[Moogang]";
-			mes "Once you discover the";
-			mes "meaning of patience that";
-			mes "Beeryu wants you to find,";
-			mes "come back to me so that";
-			mes "I can send you back to the";
-			mes "Moon Room for testing.";
+			mes "等你找出";
+			mes "Beeryu 希望你理解的";
+			mes "耐心真諦之後，";
+			mes "再回來找我，";
+			mes "我就能送你回";
+			mes "月亮房間接受測驗。";
 			close;
 		}
 		else if (STGL_Q == 8) {
 			mes "[Moogang]";
-			mes "Ah, I see that Moohyun";
-			mes "has helped you achieve a";
-			mes "new level of understanding.";
-			mes "Very well, very well. Let me";
-			mes "send you to the Moon Room";
-			mes "where Beeryu is waiting...";
+			mes "啊，我看得出來 Moohyun";
+			mes "已經幫助你達到了";
+			mes "更深一層的理解。";
+			mes "很好，很好。讓我";
+			mes "送你前往月亮房間，";
+			mes "Beeryu 正在那裡等你……";
 			close2;
 			warp "job_star",100,13;
 			end;
 		}
 		else if (STGL_Q == 9 || STGL_Q == 11) {
 			mes "[Moogang]";
-			mes "Would you like to";
-			mes "return to the Star Room";
-			mes "to complete your Taekwon";
-			mes "Master testing and training?";
+			mes "你想要";
+			mes "返回星辰房間，";
+			mes "完成跆拳道宗師的";
+			mes "測驗與訓練嗎？";
 			next;
-			if (select("Yes, please.:Maybe later.") == 1) {
+			if (select("好的，請送我過去。:晚點再說。") == 1) {
 				mes "[Moogang]";
-				mes "Don't lose heart...";
-				mes "I expect that you will";
-				mes "achieve your goal of";
-				mes "becoming a Taekwon";
-				mes "Master very soon.";
+				mes "不要灰心……";
+				mes "我相信你很快就能";
+				mes "達成目標，";
+				mes "成為一名";
+				mes "跆拳道宗師。";
 				close2;
 				warp "job_star",166,29;
 				end;
 			}
 			mes "[Moogang]";
-			mes "I see. Well, when";
-			mes "your mind, body and";
-			mes "spirit are prepared, please";
-			mes "come and talk to me again.";
+			mes "我明白了。等到";
+			mes "你的心靈、身體與";
+			mes "精神都準備妥當後，";
+			mes "回來找我。";
 			close;
 		}
 		else if (STGL_Q == 10) {
 			mes "[Moogang]";
-			mes "Ah, you have come here in";
-			mes "order to speak to Cheehee.";
-			mes "Would you like me to send";
-			mes "you to the Star Room now?";
+			mes "啊，你來到這裡是為了";
+			mes "和 Cheehee 談談。";
+			mes "你要我現在送你";
+			mes "前往星辰房間嗎？";
 			next;
-			if (select("Yes, please.:Maybe later.") == 1) {
+			if (select("好的，請送我過去。:晚點再說。") == 1) {
 				mes "[Moogang]";
-				mes "Don't lose heart...";
-				mes "I expect that you will";
-				mes "achieve your goal of";
-				mes "becoming a Taekwon";
-				mes "Master very soon.";
+				mes "不要灰心……";
+				mes "我相信你很快就能";
+				mes "達成目標，";
+				mes "成為一名";
+				mes "跆拳道宗師。";
 				close2;
 				warp "job_star",166,29;
 				end;
 			}
 			mes "[Moogang]";
-			mes "I see. Well, when";
-			mes "your mind, body and";
-			mes "spirit are prepared, please";
-			mes "come and talk to me again.";
+			mes "我明白了。等到";
+			mes "你的心靈、身體與";
+			mes "精神都準備妥當後，";
+			mes "回來找我。";
 			close;
 		}
 		else if (STGL_Q == 12) {
 			mes "[Moogang]";
-			mes "Ah, you've returned";
-			mes "wiser and more attuned";
-			mes "with nature than before.";
-			mes "Yes, I can see it in your eyes.";
-			mes "So tell me, what did you learn?";
+			mes "啊，你回來了，";
+			mes "看來你變得更加睿智，";
+			mes "也比以前更能與自然調和。";
+			mes "沒錯，從你的眼神就看得出來。";
+			mes "告訴我，你學到了什麼？";
 			next;
 			mes "[" + strcharinfo(0) + "]";
-			mes "I can feel the bond between";
-			mes "the Sun, the Moon and the";
-			mes "Stars. They all give light,";
-			mes "but their different shades";
-			mes "bestow different gifts.";
+			mes "我能感受到";
+			mes "太陽、月亮與";
+			mes "星辰之間的連結。它們都能帶來光芒，";
+			mes "但各自不同的光彩";
+			mes "也賦予了不同的恩惠。";
 			next;
 			mes "[" + strcharinfo(0) + "]";
-			mes "The sun gives glorious";
-			mes "warmth and is the wellspring";
-			mes "of life. Moonlight is gentle and gives comfort. The twinkling";
-			mes "of stars gives hope in even";
-			mes "the darkest of nights.";
+			mes "太陽帶來燦爛的";
+			mes "溫暖，是生命的";
+			mes "泉源。月光溫柔，帶來慰藉；星光閃爍，";
+			mes "即使在最";
+			mes "黑暗的夜晚也能帶來希望。";
 			next;
 			mes "[" + strcharinfo(0) + "]";
-			mes "I also know the Sun's";
-			mes "scorching, destructive";
-			mes "heat, the loneliness of";
-			mes "the Moon, and the sadness";
-			mes "of the Stars. I now understand";
-			mes "the spectrum of the cosmos!";
+			mes "我也明白太陽";
+			mes "炙熱而具有破壞性的";
+			mes "熱力、月亮的孤寂，";
+			mes "以及星辰的哀傷。如今我已理解";
+			mes "宇宙中";
+			mes "各種不同的情感光譜！";
 			next;
 			mes "[" + strcharinfo(0) + "]";
-			mes "The combined rage of the";
-			mes "cosmos can summon a ";
-			mes "demon of utter darkness.";
-			mes "The combined love of the";
-			mes "cosmos bestows infinite";
-			mes "blessing and light...";
+			mes "宇宙匯聚的憤怒";
+			mes "能召喚出";
+			mes "極度黑暗的惡魔。";
+			mes "而宇宙匯聚的愛";
+			mes "則能賜予無盡的";
+			mes "祝福與光明……";
 			next;
 			mes "[Moogang]";
-			mes "I cannot ask for";
-			mes "anything more. You";
-			mes "are already a warrior";
-			mes "of the Sun, the Moon and";
-			mes "the Stars. Welcome to our";
-			mes "way of martial arts, friend.";
+			mes "我已經別無所求。";
+			mes "你現在";
+			mes "已經是";
+			mes "太陽、月亮與星辰的戰士。";
+			mes "歡迎加入我們的";
+			mes "武術之道，我的朋友。";
 			completequest 7011;
 			callfunc "Job_Change",Job_Star_Gladiator;
 			callfunc "F_ClearJobVar";		//clears all job variables for the current player
 			next;
 			mes "[Moogang]";
-			mes "From now on, please";
-			mes "make your decisions very";
-			mes "carefully. What you decide";
-			mes "will determine the course";
-			mes "of your entire life. Also,";
-			mes "never forget this song...";
+			mes "從今以後，請";
+			mes "務必謹慎地";
+			mes "做出每一個決定。你的選擇";
+			mes "將決定";
+			mes "你一生的道路。此外，";
+			mes "永遠不要忘記這首歌……";
 			next;
 			mes "[Moogang]";
-			mes "''^4D4DFFThe Sun shines on even days.";
-			mes "The Moon gleams on odd days.";
-			mes "The Stars sparkle on every";
-			mes "fifth day without fail.^000000''";
+			mes "''^4D4DFF太陽在偶數日閃耀。";
+			mes "月亮在奇數日發光。";
+			mes "星辰則會在每隔";
+			mes "每逢第五日必定閃耀。^000000''";
 			next;
 			mes "[Moogang]";
-			mes "That is all that I can";
-			mes "share with you. Never forget";
-			mes "that we, as Taekwon Masters,";
-			mes "cannot exist separately from";
-			mes "the Sun, Moon and Stars...";
+			mes "我能告訴你的";
+			mes "就只有這些。永遠不要忘記，";
+			mes "身為跆拳道宗師的我們，";
+			mes "永遠無法與";
+			mes "太陽、月亮及星辰分離……";
 			close;
 		}
 		mes "[Moogang]";
-		mes "Oh, hello. You're a";
-		mes "student of Taekwon Do,";
-		mes "are you not? It's nice to";
-		mes "meet you. Please call";
-		mes "me Moogang. I too used to";
-		mes "study this Tae Kwon Do.";
+		mes "喔，你好。你是";
+		mes "跆拳道的修行者，";
+		mes "對吧？很高興";
+		mes "認識你。請叫我";
+		mes "Moogang。我以前也曾";
+		mes "修習跆拳道。";
 		next;
 		mes "[Moogang]";
-		mes "Um...";
-		mes "Have you ever";
-		mes "considered becoming...";
-		mes "Um... No. Wait. Hmmm...";
+		mes "嗯……";
+		mes "你曾經";
+		mes "考慮成為……";
+		mes "嗯……不。等等……嗯……";
 		next;
 		mes "[" + strcharinfo(0) + "]";
-		mes "Huh...?";
+		mes "咦……？";
 		next;
 		mes "[Moogang]";
-		mes "Oh, dear! I always";
-		mes "have a little bit of";
-		mes "trouble speaking to other";
-		mes "people. Now, why don't";
-		mes "you speak to my good";
-		mes "friend, Moohyun?";
+		mes "哎呀！我總是";
+		mes "有點不擅長";
+		mes "和其他人";
+		mes "交談。那麼，你何不";
+		mes "去和我的好朋友";
+		mes "Moohyun 談談呢？";
 		next;
 		mes "[Moogang]";
-		mes "It's just...";
-		mes "I'm so excited!";
-		mes "There's every chance";
-		mes "that you might possibly";
-		mes "be the warrior I'm seeking!";
+		mes "只是……";
+		mes "我真是太興奮了！";
+		mes "你很有可能";
+		mes "就是我一直在尋找的";
+		mes "那位戰士！";
 		close;
 	}
 	else if (BaseJob == Job_Star_Gladiator) {
 		mes "[Moogang]";
-		mes "Oh, it's very nice to";
-		mes "see you again. So where";
-		mes "have you been lately? I trust";
-		mes "that you've been to places";
-		mes "blessed by the Sun, Moon";
-		mes "and Stars, correct?";
+		mes "喔，很高興";
+		mes "再次見到你。你最近";
+		mes "去了哪些地方？我相信";
+		mes "你一定去過受到";
+		mes "太陽、月亮與星辰";
+		mes "祝福的地方，對吧？";
 		next;
 		mes "[Moogang]";
-		mes "My friend, please keep";
-		mes "my advice in mind and ";
-		mes "always be careful when";
-		mes "you make decisions. I don't";
-		mes "want to see you regreting your decision later on in your life...";
+		mes "朋友，請記住";
+		mes "我的忠告，";
+		mes "做決定時";
+		mes "務必小心。我不希望";
+		mes "你將來因為今天的選擇而後悔……";
 		next;
 		mes "[Moogang]";
-		mes "Ah, if you miss the";
-		mes "Room of the Sun, the";
-		mes "Moon Room or the Star Room,";
-		mes "I can send you there anytime";
-		mes "that you wish. Would you like";
-		mes "to visit any of them now?";
+		mes "啊，如果你想念";
+		mes "太陽房間、";
+		mes "月亮房間或星辰房間，";
+		mes "無論何時我都能送你過去。";
+		mes "你現在想不想";
+		mes "前往其中一個地方呢？";
 		next;
-		switch(select("Maybe next time.:To the Room of the Sun!:To the Moon Room!:To the Star Room!")) {
+		switch(select("下次再說。:前往太陽房間！:前往月亮房間！:前往星辰房間！")) {
 		case 1:
 			mes "[Moogang]";
-			mes "Alright. I'll always be";
-			mes "here, so whenever you";
-			mes "feel like going to any of";
-			mes "those places, just come";
-			mes "and talk to me. Goodbye";
-			mes "for now, "+strcharinfo(0)+"~";
+			mes "好吧。我會一直";
+			mes "待在這裡，所以無論何時";
+			mes "你想前往其中任何一個";
+			mes "地方，只要過來";
+			mes "找我就行了。那麼再見，";
+			mes "先這樣吧，"+strcharinfo(0)+"~";
 			close;
 		case 2:
 			mes "[Moogang]";
-			mes "Ah, you must miss";
-			mes "the glorious warmth";
-			mes "of the sun, eh? Let";
-			mes "me send you there";
-			mes "right away...";
+			mes "啊，你一定很想念";
+			mes "太陽那耀眼的";
+			mes "溫暖吧？讓我";
+			mes "立刻送你過去";
+			mes "……";
 			close2;
 			warp "job_star",34,12;
 			end;
 		case 3:
 			mes "[Moogang]";
-			mes "Hm? Have you need";
-			mes "of the soothing light of";
-			mes "the Moon? Then I hope";
-			mes "that you find peace in";
-			mes "its calming influence...";
+			mes "嗯？你是否渴望";
+			mes "月亮那令人平靜的光芒？";
+			mes "那麼，希望你能";
+			mes "在其中找到平靜，";
+			mes "感受它帶來的安寧……";
 			close2;
 			warp "job_star",100,13;
 			end;
 		case 4:
 			mes "[Moogang]";
-			mes "Ah, there are countless";
-			mes "reasons as to why you'd want";
-			mes "to view the twinkling of the";
-			mes "stars. Well, let me send you";
-			mes "to the Star Room right away~";
+			mes "啊，你想欣賞";
+			mes "星光閃爍的理由";
+			mes "多得數不清。那麼，讓我";
+			mes "送你";
+			mes "立刻前往星辰房間吧～";
 			close2;
 			warp "job_star",166,29;
 			end;
 		}
 	}
-	mes "[Wandering Martial Artist]";
-	mes "Do you enjoy hiking?";
-	mes "The fresh air, the liberation";
-	mes "found in wandering, and the";
-	mes "beauty of natural are all";
-	mes "welcome benefits.";
+	mes "[旅行中的武術家]";
+	mes "你喜歡健行嗎？";
+	mes "清新的空氣、漫步時";
+	mes "感受到的自由，以及";
+	mes "大自然的美景，都是";
+	mes "令人愉悅的收穫。";
 	next;
-	mes "[Wandering Martial Artist]";
-	mes "Of course, I cannot enjoy";
-	mes "the moonlight and starlight";
-	mes "on nighttime hikes as much";
-	mes "as you can. Well then, may the";
-	mes "Sun, Moon and Stars protect";
-	mes "you on all your journeys~";
+	mes "[旅行中的武術家]";
+	mes "當然，我不像你一樣能在";
+	mes "夜間健行時盡情享受";
+	mes "月光與星光。那麼，願";
+	mes "太陽、月亮與星辰";
+	mes "守護你";
+	mes "往後所有的旅程～";
 	close;
 }
 
@@ -822,134 +822,134 @@ job_star,29,33,0	script	Daru#job_star	59,{
 	if (Class == Job_Taekwon) {
 		if (STGL_Q == 3) {
 			mes "[Daru]";
-			mes "Ah, greetings.";
-			mes "I am Daru, and I will";
-			mes "be your guide for this room.";
-			mes "For this test, you must open";
-			mes "your eyes and answer my";
-			mes "questions. Let us begin.";
+			mes "啊，你好。";
+			mes "我是 Daru，接下來由我";
+			mes "擔任這個房間的引導者。";
+			mes "這項測驗需要你睜開雙眼，";
+			mes "並回答我提出的";
+			mes "問題。那麼開始吧。";
 			next;
 			mes "[Daru]";
-			mes "Tell me.";
-			mes "What is it";
-			mes "that you see?";
+			mes "告訴我。";
+			mes "你眼前";
+			mes "看見的是什麼？";
 			next;
-			switch(select("The Sun.:The Moon.:The Stars.:I have no idea.")) {
+			switch(select("太陽。:月亮。:星辰。:我不知道。")) {
 			case 1:
 				mes "[Daru]";
-				mes "Yes! It is the sun!";
-				mes "I suppose you can think";
-				mes "of mankind as the sons of";
-				mes "the sun. Good, very good...";
+				mes "沒錯！那就是太陽！";
+				mes "你可以把人類想成";
+				mes "太陽的子民。很好，非常好……";
+				mes "太陽的子民。很好，非常好……";
 				set .@sun_point,.@sun_point+10;
 				break;
 			case 2:
 				mes "[Daru]";
-				mes "The... The moon?";
-				mes "Mm. But this is the";
-				mes "Sun Room. Hmmm...";
+				mes "月……月亮？";
+				mes "嗯，可是這裡是";
+				mes "太陽房間。嗯……";
 				break;
 			case 3:
 				mes "[Daru]";
-				mes "The Stars. Well, hmm.";
-				mes "I suppose you can think of";
-				mes "the Sun as one of thousands";
-				mes "of stars in the universe...";
+				mes "星辰啊。嗯……";
+				mes "你可以把";
+				mes "太陽想成宇宙中";
+				mes "千萬顆星辰之一……";
 				set .@sun_point,.@sun_point+5;
 				break;
 			case 4:
 				mes "[Daru]";
-				mes "No... idea?";
-				mes "Hmm. You should";
-				mes "open your mind as";
-				mes "well as your eyes.";
-				mes "It wouldn't hurt to";
-				mes "try to guess an answer...";
+				mes "不知道……？";
+				mes "嗯，你應該同時";
+				mes "敞開自己的心靈，";
+				mes "而不只是睜開雙眼。";
+				mes "試著猜猜答案";
+				mes "也沒有什麼壞處……";
 			}
 			next;
 			mes "[Daru]";
-			mes "Now, there is nothing";
-			mes "that can live without the";
-			mes "sun. Do you know what one";
-			mes "needs most from the sun?";
+			mes "現在，沒有任何生命";
+			mes "能夠在沒有太陽的情況下";
+			mes "生存。你知道人們最需要";
+			mes "太陽帶來什麼嗎？";
 			next;
-			switch(select("Warmth:Comfort:Light:Nothing")) {
+			switch(select("溫暖:慰藉:光明:什麼都不需要")) {
 			case 1:
 				mes "[Daru]";
-				mes "That is right.";
-				mes "Without the warmth";
-				mes "of the sun, our world";
-				mes "not only be cold, but it";
-				mes "would be completely lifeless.";
+				mes "答對了。";
+				mes "如果沒有太陽的";
+				mes "溫暖，我們的世界";
+				mes "不僅會變得寒冷，";
+				mes "更會失去所有生命。";
 				set .@sun_point,.@sun_point+10;
 				break;
 			case 2:
 				mes "[Daru]";
-				mes "Comfort...?";
-				mes "Ah, yes. The warmth";
-				mes "of the sun brings comfort.";
-				mes "And without comfort, is life";
-				mes "truly worth living? Good answer.";
+				mes "慰藉……？";
+				mes "啊，沒錯。太陽的溫暖";
+				mes "能帶來慰藉。";
+				mes "如果沒有慰藉，人生";
+				mes "還值得活下去嗎？回答得很好。";
 				set .@sun_point,.@sun_point+10;
 				break;
 			case 3:
 				mes "[Daru]";
-				mes "Yes. Without the";
-				mes "glorious light of the sun,";
-				mes "we would see nothing.";
-				mes "We would know nothing.";
-				mes "We would be nothing.";
+				mes "沒錯。如果沒有";
+				mes "太陽耀眼的光芒，";
+				mes "我們將什麼也看不見。";
+				mes "我們將一無所知。";
+				mes "我們也將失去存在的意義。";
 				set .@sun_point,.@sun_point+10;
 				break;
 			case 4:
 				mes "[Daru]";
-				mes "Mmm...";
-				mes "The answer should";
-				mes "come from your heart,";
-				mes "rather than your mind.";
-				mes "Everyone needs something";
-				mes "from the sun. Let's see now...";
+				mes "嗯……";
+				mes "答案應該";
+				mes "來自你的內心，";
+				mes "而不是單靠理性思考。";
+				mes "每個人都需要太陽帶來";
+				mes "某種事物。讓我想想……";
 				break;
 			}
 			next;
 			mes "[Daru]";
-			mes "There is a song that goes,";
-			mes "''^4D4DFFThe Sun shines on even days.";
-			mes "The Moon gleams on odd days.";
-			mes "The Stars sparkle on every";
-			mes "fifth day without fail.^000000''";
+			mes "有一首歌是這麼唱的，";
+			mes "''^4D4DFF太陽在偶數日閃耀。";
+			mes "月亮在奇數日發光。";
+			mes "星辰則會在每隔";
+			mes "每逢第五日必定閃耀。^000000''";
 			next;
 			mes "[Daru]";
-			mes "''^4D4DFFA desert is a Solar place,";
-			mes "its sands kissed by the Sun.";
-			mes "A marsh is a Lunar place,";
-			mes "its wolves driven by the Moon.";
-			mes "A deep cave is a Stellar place, its knights enchanted by Stars.^000000''";
+			mes "''^4D4DFF沙漠是太陽的領域，";
+			mes "沙粒受到太陽親吻。";
+			mes "沼澤是月亮的領域，";
+			mes "狼群受到月亮驅使。";
+			mes "深邃洞窟是星辰的領域，騎士受到星辰的魔力庇佑。^000000''";
 			next;
 			mes "[Daru]";
-			mes "Now, which of the";
-			mes "following combinations";
-			mes "shines brightest among ";
-			mes "them all? Think carefully...";
+			mes "那麼，以下哪一組";
+			mes "組合";
+			mes "最為耀眼？";
+			mes "仔細想一想……";
 			next;
-			if (select("2nd, Marsh, Knights:4th, Desert, Sand:10th, Desert, Knights:5th, Deep Cave, Wolves") == 2)
+			if (select("第 2 日、沼澤、騎士:第 4 日、沙漠、沙地:第 10 日、沙漠、騎士:第 5 日、深邃洞窟、狼群") == 2)
 				set .@sun_point,.@sun_point+10;
 			mes "[Daru]";
-			mes "Well, that will be all.";
-			mes "I cannot possibly know all";
-			mes "there is to know about you";
-			mes "through just 3 questions...";
-			mes "But this should suit our";
-			mes "purposes for now.";
+			mes "好了，測驗到此為止。";
+			mes "只靠這三個問題，";
+			mes "我不可能完全了解";
+			mes "你的一切……";
+			mes "不過，這樣已足以";
+			mes "達成我們目前的目的。";
 			next;
 			if (.@sun_point == 30) {
 				mes "[Daru]";
-				mes "I admit that I am impressed";
-				mes "with your understanding of";
-				mes "the Sun. It is the source of";
-				mes "all life, the origin of warmth";
-				mes "and comfort. Now, let me lead";
-				mes "you to the Moon Room.";
+				mes "我承認，你對太陽的";
+				mes "理解令我印象深刻。";
+				mes "太陽是所有生命的源頭，";
+				mes "也是溫暖";
+				mes "與慰藉的起源。現在讓我帶你";
+				mes "前往月亮房間。";
 				set STGL_Q,4;
 				close2;
 				warp "job_star",100,13;
@@ -957,47 +957,47 @@ job_star,29,33,0	script	Daru#job_star	59,{
 			}
 			else if (.@sun_point == 25) {
 				mes "[Daru]";
-				mes "Although your understanding";
-				mes "of the Sun is not perfect, you";
-				mes "seem to understand the idea";
-				mes "that it is the source of warm";
-				mes "and life in our world.";
+				mes "雖然你對太陽的理解";
+				mes "還不夠完整，但你";
+				mes "似乎已經明白它是";
+				mes "溫暖";
+				mes "與世間生命的來源。";
 				next;
 				mes "[Daru]";
-				mes "This idea is one of the basics";
-				mes "that will help you in becoming";
-				mes "more attuned with the power of";
-				mes "the cosmos. Now, please come";
-				mes "this way to the Moon Room...";
+				mes "這個觀念是你將來";
+				mes "與宇宙力量更加";
+				mes "契合時不可或缺的基礎。";
+				mes "現在，請跟我";
+				mes "往這邊前往月亮房間……";
 				set STGL_Q,4;
 				close2;
 				warp "job_star",100,13;
 				end;
 			}
 			mes "[Daru]";
-			mes "Hmm... If you do not";
-			mes "understand the role of the";
-			mes "sun in the universe and";
-			mes "the human world, you will";
-			mes "forever be out of touch with";
-			mes "nature, with the cosmos.";
+			mes "嗯……如果你不理解";
+			mes "太陽在宇宙與";
+			mes "人類世界中扮演的角色，";
+			mes "你將永遠無法";
+			mes "與自然及";
+			mes "宇宙產生連結。";
 			next;
 			mes "[Daru]";
-			mes "I advise you to meditate";
-			mes "carefully on the fundamental";
-			mes "truths of nature before coming";
-			mes "to speak to me once again.";
-			mes "Contemplate the infinite";
-			mes "power of the sun...";
+			mes "我建議你仔細";
+			mes "思索自然界的";
+			mes "基本真理，再來";
+			mes "與我交談。";
+			mes "好好思考太陽那";
+			mes "無窮無盡的力量……";
 			set STGL_Q,5;
 			close;
 		}
 		else if (STGL_Q == 4) {
 			mes "[Daru]";
-			mes "There is no longer any";
-			mes "need for us to remain";
-			mes "here. Let us proceed to";
-			mes "the Moon Room together.";
+			mes "我們已經沒有必要";
+			mes "繼續留在";
+			mes "這裡了。讓我們一起前往";
+			mes "月亮房間吧。";
 			close2;
 			warp "job_star",100,13;
 			end;
@@ -1005,101 +1005,101 @@ job_star,29,33,0	script	Daru#job_star	59,{
 		else if (STGL_Q == 5) {
 			if (rand(1,5) == 3) {
 				mes "[Daru]";
-				mes "Hmmm. I believe you've";
-				mes "spent enough time reflecting";
-				mes "on the glory of the Sun and";
-				mes "its importance to the humans";
-				mes "and the world. Well done. Now,";
-				mes "let's proceed to the Moon Room.";
+				mes "嗯，我相信你已經";
+				mes "花了足夠的時間思考";
+				mes "太陽的榮耀，以及";
+				mes "它對人類";
+				mes "與世界的重要性。做得好。現在，";
+				mes "我們前往月亮房間吧。";
 				set STGL_Q,4;
 				close2;
 				warp "job_star",100,13;
 				end;
 			}
 			mes "[Daru]";
-			mes "Relax every muscle in";
-			mes "your body. Close your eyes.";
-			mes "Feel the warmth of the Sun";
-			mes "against your eyelids as you";
-			mes "meditate on its role in the world and your place in the cosmos.";
+			mes "放鬆你身上的";
+			mes "每一塊肌肉，閉上眼睛。";
+			mes "感受太陽的溫暖";
+			mes "輕撫眼皮，同時思考";
+			mes "它在世界中的角色，以及你在宇宙中的位置。";
 			close;
 		}
 		else if (STGL_Q == 6) {
 			mes "[Daru]";
-			mes "Hm? The time for you";
-			mes "to be in the Room of the";
-			mes "Sun has passed. Let us go";
-			mes "to the Star Room now...";
+			mes "嗯？你在太陽房間停留的時間";
+			mes "已經結束了。現在讓我們";
+			mes "一起前往";
+			mes "星辰房間……";
 			close2;
 			warp "job_star",166,29;
 			end;
 		}
 		else if (STGL_Q == 7) {
 			mes "[Daru]";
-			mes "Ah, Beeryu must have";
-			mes "given you his riddle to";
-			mes "solve. Well, you'll need";
-			mes "to go back to town in order";
-			mes "to figure out the answer, so";
-			mes "let me send you there now~";
+			mes "啊，Beeryu 一定是";
+			mes "給了你一道謎題，讓你";
+			mes "設法解答。你必須";
+			mes "先回到城鎮，才能";
+			mes "找出答案，所以";
+			mes "現在就讓我送你回去吧～";
 			close2;
 			warp "payon",164,58;
 			end;
 		}
 		else if (STGL_Q == 8) {
 			mes "[Daru]";
-			mes "Hm? Beeryu is expecting";
-			mes "you in the Moon Room. Let";
-			mes "me send you there right now...";
+			mes "嗯？Beeryu 正在";
+			mes "月亮房間等你。讓我";
+			mes "現在就送你過去……";
 			close2;
 			warp "job_star",100,13;
 			end;
 		}
 		else if (STGL_Q > 8 && STGL_Q < 12) {
 			mes "[Daru]";
-			mes "Hm. I cannot blame";
-			mes "you if you enjoy the";
-			mes "Room of the Sun this";
-			mes "much, but now is the time";
-			mes "for you to be in the Star";
-			mes "Room. I'll send you there...";
+			mes "嗯，我不怪你";
+			mes "如此喜歡";
+			mes "太陽房間，畢竟";
+			mes "現在已經到了";
+			mes "你該前往星辰";
+			mes "房間的時候。我送你過去……";
 			close2;
 			warp "job_star",166,29;
 			end;
 		}
 		mes "[Daru]";
-		mes "Hm. I cannot blame";
-		mes "you if you enjoy the";
-		mes "Room of the Sun this";
-		mes "much, but you have very";
-		mes "important task to complete";
-		mes "now. Let me send you to town.";
+		mes "嗯，我不怪你";
+		mes "如此喜歡";
+		mes "太陽房間，畢竟";
+		mes "不過，你還有一項";
+		mes "非常重要的任務必須完成，";
+		mes "現在讓我送你回城鎮吧。";
 		close2;
 		warp "payon",164,58;
 		end;
 	}
 	mes "[Daru]";
-	mes "While you're here,";
-	mes "I ask that you don't";
-	mes "interfere with anyone";
-	mes "that may be taking the";
-	mes "job change test. So, would";
-	mes "you like to return to town?";
+	mes "你待在這裡時，";
+	mes "請不要";
+	mes "干擾任何正在";
+	mes "參加";
+	mes "轉職測驗的人。那麼，你想";
+	mes "返回城鎮嗎？";
 	next;
-	if (select("Return to Payon:Cancel") == 1) {
+	if (select("返回斐揚:取消") == 1) {
 		mes "[Daru]";
-		mes "I see. Let me";
-		mes "guide you back";
-		mes "to Payon, then.";
+		mes "我知道了。讓我";
+		mes "帶你";
+		mes "返回斐揚吧。";
 		close2;
 		warp "payon",164,58;
 		end;
 	}
 	mes "[Daru]";
-	mes "Please take your";
-	mes "time and enjoy the";
-	mes "splendor of the Sun";
-	mes "while you are here.";
+	mes "請慢慢來，";
+	mes "好好欣賞";
+	mes "太陽的壯麗景色，";
+	mes "趁你還在這裡。";
 	close;
 }
 
@@ -1107,196 +1107,196 @@ job_star,95,33,0	script	Beeryu#job_star	106,{
 	if (Class == Job_Taekwon) {
 		if (STGL_Q == 4) {
 			mes "[Beeryu]";
-			mes "Welcome to the Moon Room.";
-			mes "I am Beeryu, your guide in";
-			mes "this sanctum. I shall ask you a";
-			mes "series of questions, so please";
-			mes "think carefully before giving";
-			mes "me your honest answer.";
+			mes "歡迎來到月亮房間。";
+			mes "我是 Beeryu，將擔任這座";
+			mes "聖殿的引導者。我會向你提出一連串";
+			mes "問題，請你在回答之前";
+			mes "仔細思考，並誠實地";
+			mes "回答我。";
 			next;
 			mes "[Beeryu]";
-			mes "Which Moon do we need";
-			mes "and want most? Think of";
-			mes "the different shades of the";
-			mes "moon, and how it changes";
-			mes "on certain nights.";
+			mes "我們最需要、也最";
+			mes "渴望的是哪一種月亮？想想";
+			mes "月亮不同的色彩，";
+			mes "以及它在不同夜晚";
+			mes "所呈現的變化。";
 			next;
-			switch(select("Red Moon:Blue Moon:Gold Moon:...?")) {
+			switch(select("紅月:藍月:金月:……？")) {
 			case 1:
 				mes "[Beeryu]";
-				mes "The Red Moon...?";
-				mes "It's a fearsome sight,";
-				mes "usually likened to drenching the sky with the color of blood.";
-				mes "The Red Moon stirs dark feelings that we shouldn't fully embrace...";
+				mes "紅月……？";
+				mes "那是令人畏懼的景象，";
+				mes "彷彿鮮血染紅了整片天空。";
+				mes "紅月會喚起黑暗的情緒，而我們不應完全沉溺其中……";
 				break;
 			case 2:
 				mes "[Beeryu]";
-				mes "The Blue Moon...?";
-				mes "Ah, yes. It's a calm and";
-				mes "gentle moon whose soft";
-				mes "light helps you think clearly.";
-				mes "It's a moon of peaceful rest...";
+				mes "藍月……？";
+				mes "啊，沒錯。那是一輪平靜";
+				mes "而溫柔的月亮，它柔和的";
+				mes "光芒能讓人思緒清晰。";
+				mes "那是象徵平和與安眠的月亮……";
 				set .@moon_point,.@moon_point+10;
 				break;
 			case 3:
 				mes "[Beeryu]";
-				mes "The Gold Moon...?";
-				mes "Ah, that is a moon of";
-				mes "affluence and wealth. Now,";
-				mes "to aspire to attain prosperity";
-				mes "is natural, and to fulfill your";
-				mes "aspirations is life's pinnacle.";
+				mes "金月……？";
+				mes "啊，那是象徵";
+				mes "富足與財富的月亮。如今，";
+				mes "渴望獲得繁榮";
+				mes "是人之常情，而實現自己的";
+				mes "願望更是人生的一大成就。";
 				set .@moon_point,.@moon_point+10;
 				break;
 			case 4:
 				mes "[Beeryu]";
-				mes "Hmm...?";
-				mes "Do you not have an";
-				mes "opinion of the Moon?";
-				mes "You should be confident";
-				mes "and tell me which shade";
-				mes "of the moon that you like...";
+				mes "嗯……？";
+				mes "你對月亮";
+				mes "沒有任何想法嗎？";
+				mes "你應該有自信地";
+				mes "告訴我你最喜歡";
+				mes "哪一種月色……";
 			}
 			next;
 			mes "[Beeryu]";
-			mes "Now, if the shadows";
-			mes "of the Moon were to";
-			mes "lend you their power,";
-			mes "to what end would you";
-			mes "use the power of the";
-			mes "Lunar cosmos?";
+			mes "那麼，如果月亮的";
+			mes "陰影將它們的力量";
+			mes "借給你，";
+			mes "你會將這股";
+			mes "月之宇宙的力量";
+			mes "用在什麼目的上？";
 			next;
-			switch(select("Justice:Self Practice:Preservation of Nature:Revenge")) {
+			switch(select("正義:自我修行:守護自然:復仇")) {
 			case 1:
 				mes "[Beeryu]";
-				mes "Yes. Justice is always an";
-				mes "end that is worth fighting";
-				mes "for. Just remember that";
-				mes "both power and compassion";
-				mes "are required to enact the";
-				mes "truest form of justice.";
+				mes "沒錯。正義永遠是";
+				mes "值得奮戰的目標。";
+				mes "但請記住，";
+				mes "要實現真正的正義，";
+				mes "力量與慈悲";
+				mes "兩者缺一不可。";
 				set .@moon_point,.@moon_point+10;
 				break;
 			case 2:
 				mes "[Beeryu]";
-				mes "Self training?";
-				mes "That is an acceptable";
-				mes "answer. However, you must";
-				mes "never forget your reasons";
-				mes "for attaining mastery of the";
-				mes "self, else you lose your way.";
+				mes "自我修行？";
+				mes "這是可以接受的";
+				mes "答案。不過，你絕不能";
+				mes "忘記自己追求";
+				mes "自我精進的";
+				mes "初衷，否則就會迷失方向。";
 				set .@moon_point,.@moon_point+10;
 				break;
 			case 3:
 				mes "[Beeryu]";
-				mes "The preservation of";
-				mes "nature is the responsiblity";
-				mes "of every living human. However,";
-				mes "I was expecting a different";
-				mes "answer in terms of Taekwon";
-				mes "Mastery as a martial art...";
+				mes "守護";
+				mes "自然是";
+				mes "每個人的責任。不過，";
+				mes "我原本期待你能給出";
+				mes "更符合跆拳道";
+				mes "武術修行理念的答案……";
 				break;
 			case 4:
 				mes "[Beeryu]";
-				mes "Sometimes, revenge may";
-				mes "seem to be best course of";
-				mes "action, especially if it is";
-				mes "carried out in the interest";
-				mes "of justice. However, revenge";
-				mes "by itself is usually ignoble.";
+				mes "有時候，復仇似乎";
+				mes "是最好的";
+				mes "行動，尤其當它";
+				mes "是為了伸張";
+				mes "正義時更是如此。然而，復仇";
+				mes "本身通常並不光彩。";
 				next;
 				mes "[Beeryu]";
-				mes "Ask yourself this:";
-				mes "what will you do after";
-				mes "you achieve your revenge?";
-				mes "When you let your rage burn";
-				mes "away at you, you inflict the";
-				mes "most harm to yourself...";
+				mes "問問你自己：";
+				mes "當你完成復仇之後，";
+				mes "接下來又要做什麼？";
+				mes "當憤怒不斷在你心中燃燒，";
+				mes "你受到的";
+				mes "傷害其實是最大的……";
 				break;
 			}
 			next;
 			mes "[Beeryu]";
-			mes "Now, listen carefully";
-			mes "to the lyrics of this";
-			mes "song. I'm sure Daru has";
-			mes "sang this to you already...";
+			mes "現在，請仔細聆聽";
+			mes "這首";
+			mes "歌曲的歌詞。我相信 Daru 已經";
+			mes "唱過給你聽了……";
 			next;
 			mes "[Beeryu]";
-			mes "''^4D4DFFThe Sun shines on even days.";
-			mes "The Moon gleams on odd days.";
-			mes "The Stars sparkle on every";
-			mes "fifth day without fail.^000000''";
+			mes "''^4D4DFF太陽在偶數日閃耀。";
+			mes "月亮在奇數日發光。";
+			mes "星辰則會在每隔";
+			mes "每逢第五日必定閃耀。^000000''";
 			next;
 			mes "[Beeryu]";
-			mes "''^4D4DFFA desert is a Solar place,";
-			mes "its sands kissed by the Sun.";
-			mes "A marsh is a Lunar place,";
-			mes "its wolves driven by the Moon.";
-			mes "A deep cave is a Stellar place, its knights enchanted by Stars.^000000''";
+			mes "''^4D4DFF沙漠是太陽的領域，";
+			mes "沙粒受到太陽親吻。";
+			mes "沼澤是月亮的領域，";
+			mes "狼群受到月亮驅使。";
+			mes "深邃洞窟是星辰的領域，騎士受到星辰的魔力庇佑。^000000''";
 			next;
 			mes "[Beeryu]";
-			mes "According to these";
-			mes "lyrics, which is of";
-			mes "the following most";
-			mes "strongly evokes the";
-			mes "light of the moon?";
+			mes "根據這些";
+			mes "歌詞，以下哪一組";
+			mes "最能喚起";
+			mes "月光意象";
+			mes "呢？";
 			next;
-			if (select("2nd, Marsh, Dark Knights:4th, the Desert, the Sand:10th, Deep Cave, Dark Knight:5th, Marsh, Wolves") == 4)
+			if (select("第 2 日、沼澤、暗黑騎士:第 4 日、沙漠、沙地:第 10 日、深邃洞窟、暗黑騎士:第 5 日、沼澤、狼群") == 4)
 				set .@moon_point,.@moon_point+10;
 			mes "[Beeryu]";
-			mes "Well, I've asked the";
-			mes "questions I wanted to set";
-			mes "before you. You must learn";
+			mes "好了，我已經問完";
+			mes "所有想問你的";
+			mes "問題。你必須學會";
 			if (.@moon_point > 20) {
-				mes "the bond between the moonlight";
-				mes "with the shadows of the moon.";
-				mes "Then, you will become a master.";
+				mes "月光與月亮的陰影";
+				mes "彼此交織，你必須理解這份連結。";
+				mes "如此一來，你才能成為真正的宗師。";
 				next;
 				mes "[Beeryu]";
-				mes "The soft moonlight ";
-				mes "illuminates the darkest night.";
-				mes "The shadows of the moon balance";
-				mes "the Sun's glorious brightness.";
-				mes "Wisdom to power, coolness to";
-				mes "rage. Contemplate on this...";
+				mes "柔和的月光";
+				mes "照亮最深沉的夜晚。";
+				mes "月亮的陰影平衡著";
+				mes "太陽耀眼的光芒。";
+				mes "以智慧調和力量，以冷靜平衡";
+				mes "憤怒。好好思考這一點……";
 				next;
 				mes "[Beeryu]";
-				mes "I have faith that you will soon";
-				mes "become a great Taekwon Master.";
-				mes "Now, the time has come for you";
-				mes "to enter the Star Room. Come,";
-				mes "follow me this way...";
+				mes "我相信你很快就能";
+				mes "成為出色的跆拳道宗師。";
+				mes "現在，該是你";
+				mes "進入星辰房間的時候了。來吧，";
+				mes "跟我往這邊走……";
 				set STGL_Q,6;
 				close2;
 				warp "job_star",166,29;
 				end;
 			}
-			mes "to be as patient and gentle";
-			mes "as the moon's soft glow.";
+			mes "學會像月亮柔和的光芒一樣";
+			mes "保持耐心與溫柔。";
 			next;
 			mes "[Beeryu]";
-			mes "Please think about";
-			mes "this seriously. A true";
-			mes "Taekwon Master can";
-			mes "display calmness of mind";
-			mes "in all situations, no matter";
-			mes "what the stakes may be.";
+			mes "請認真思考";
+			mes "這件事。真正的";
+			mes "跆拳道宗師無論";
+			mes "在任何情況下，都能保持";
+			mes "內心平靜，無論";
+			mes "面臨多大的考驗。";
 			next;
 			mes "[Beeryu]";
-			mes "Now, I want you to";
-			mes "take this chance to";
-			mes "practice achieving the";
-			mes "Lunar mindset. Be calm,";
-			mes "quiet your thoughts and";
-			mes "settle your active mind...";
+			mes "現在，我希望你";
+			mes "把握這個機會";
+			mes "練習培養";
+			mes "月亮般的心境。保持冷靜，";
+			mes "平息思緒，";
+			mes "讓躁動的心靈安定下來……";
 			next;
 			mes "[Beeryu]";
-			mes "For now, I will send";
-			mes "you out into Payon. Go out";
-			mes "and learn the ^4D4DFFtrue meaning";
-			mes "of patience^000000. Then, when you're";
-			mes "ready, please talk to Moogang";
-			mes "so that he can send you to me.";
+			mes "現在，我會送你";
+			mes "回到斐揚。去外面";
+			mes "學習^4D4DFF耐心的真正意義";
+			mes "^000000。等你";
+			mes "準備好之後，請去找 Moogang，";
+			mes "讓他把你送到我這裡。";
 			set STGL_Q,7;
 			close2;
 			warp "payon",164,58;
@@ -1304,70 +1304,70 @@ job_star,95,33,0	script	Beeryu#job_star	106,{
 		}
 		else if (STGL_Q == 5) {
 			mes "[Beeryu]";
-			mes "Hm. You must first pass";
-			mes "testing the Room of the Sun";
-			mes "before you can be tested here";
-			mes "in the Moon Room. Let me send";
-			mes "you to where you must go...";
+			mes "嗯，你必須先通過";
+			mes "太陽房間的測驗，";
+			mes "才能在這裡接受";
+			mes "月亮房間的測驗。讓我送你";
+			mes "前往該去的地方……";
 			close2;
 			warp "job_star",34,12;
 			end;
 		}
 		else if (STGL_Q == 6) {
 			mes "[Beeryu]";
-			mes "How are you still here?";
-			mes "The light of the full moon";
-			mes "brings comfort, but you must";
-			mes "move on if you wish to become";
-			mes "a Taekwon Master. Come, I shall";
-			mes "guide you to the Star Room.";
+			mes "你怎麼還在這裡？";
+			mes "滿月的光芒";
+			mes "雖然令人安心，但你必須";
+			mes "如果你想成為";
+			mes "跆拳道宗師，就必須繼續前進。來吧，我將";
+			mes "帶你前往星辰房間。";
 			close2;
 			warp "job_star",166,29;
 			end;
 		}
 		else if (STGL_Q == 7) {
 			mes "[Beeryu]";
-			mes "I want you to bring me";
-			mes "proof that you understand";
-			mes "the nature of patience that";
-			mes "is associated with the moon.";
-			mes "You cannot become a Taekwon";
-			mes "Master without this attitude...";
+			mes "我要你帶給我";
+			mes "能證明你理解";
+			mes "月亮所象徵的";
+			mes "耐心本質的證據。";
+			mes "若沒有這種心態，你就無法成為";
+			mes "跆拳道宗師……";
 			next;
 			mes "[Beeryu]";
-			mes "The proof I want you to";
-			mes "show me is concrete and";
-			mes "indisputable. Please think";
-			mes "about what it might be. Now,";
-			mes "I shall send you back to town... ";
+			mes "我要你向我展示的證據";
+			mes "必須具體且";
+			mes "無可辯駁。請仔細思考";
+			mes "那會是什麼。現在，";
+			mes "我先送你回城鎮……";
 			close2;
 			warp "payon",164,58;
 			end;
 		}
 		else if (STGL_Q == 8) {
 			mes "[Beeryu]";
-			mes "Ah, you've finally";
-			mes "returned. I can see in";
-			mes "the way that you carry";
-			mes "yourself that your resolve";
-			mes "has been strengthened. Good.";
-			mes "I hope you now know patience...";
+			mes "啊，你終於";
+			mes "回來了。我從";
+			mes "你的舉止中看得出來，";
+			mes "你的決心";
+			mes "已經更加堅定。很好。";
+			mes "希望你現在已經理解耐心的真諦……";
 			next;
 			mes "[Beeryu]";
-			mes "Patience and resolve are";
-			mes "necessary to live life without";
-			mes "any regrets. You must believe";
-			mes "in yourself while being both";
-			mes "considerate and understanding";
-			mes "of others in cosmic harmony.";
+			mes "耐心與決心是";
+			mes "讓人生不留遺憾所";
+			mes "不可或缺的要素。你必須相信";
+			mes "自己，同時也要";
+			mes "體貼並理解";
+			mes "他人，與宇宙保持和諧。";
 			next;
 			mes "[Beeryu]";
-			mes "Learn to control your";
-			mes "power through spiritual";
-			mes "training. Learn how to have";
-			mes "pride without hubris. You're";
-			mes "ready for the Star Room, so";
-			mes "I'll send you to Cheehee now.";
+			mes "學會透過精神";
+			mes "修行來控制自己的力量。";
+			mes "也要學會如何保持自信，";
+			mes "卻不陷入傲慢。你已經";
+			mes "準備好前往星辰房間了，";
+			mes "現在我就送你去找 Cheehee。";
 			set STGL_Q,6;
 			close2;
 			warp "job_star",166,29;
@@ -1375,36 +1375,36 @@ job_star,95,33,0	script	Beeryu#job_star	106,{
 		}
 		else if (STGL_Q > 8 && STGL_Q < 12) {
 			mes "[Beeryu]";
-			mes "You should be";
-			mes "receiving Cheehee's";
-			mes "tutelage in the Star Room";
-			mes "now. Come, let me guide you";
-			mes "there. I hope to see you as";
-			mes "a Taekwon Master soon...";
+			mes "你現在應該";
+			mes "正在接受 Cheehee 的";
+			mes "星辰房間指導。";
+			mes "來吧，讓我帶你";
+			mes "過去。希望很快就能看見你成為";
+			mes "跆拳道宗師……";
 			close2;
 			warp "job_star",166,29;
 			end;
 		}
 		mes "[Beeryu]";
-		mes "Why are you still here?";
-		mes "You have something much";
-		mes "more important to do, so";
-		mes "let me send you back to town...";
+		mes "你怎麼還在這裡？";
+		mes "你還有更";
+		mes "重要的事情要做，所以";
+		mes "讓我送你回城鎮吧……";
 		close2;
 		warp "payon",164,58;
 		end;
 	}
 	mes "[Beeryu]";
-	mes "Try not to bother the";
-	mes "Taekwon Boys and Girls";
-	mes "from completing their job";
-	mes "change test while you're here.";
-	mes "Ah, and let me know when";
-	mes "you want to return to Payon.";
+	mes "你在這裡時，請不要打擾";
+	mes "正在進行轉職測驗的";
+	mes "跆拳道少年與少女，";
+	mes "讓他們能順利完成測驗。";
+	mes "啊，另外，當你想";
+	mes "返回斐揚時，記得告訴我。";
 	next;
-	if (select("Return to Payon:Cancel") == 1) {
+	if (select("返回斐揚:取消") == 1) {
 		mes "[Beeryu]";
-		mes "Be safe!";
+		mes "一路小心！";
 		close2;
 		warp "payon",164,58;
 		end;
@@ -1419,22 +1419,22 @@ job_star,161,33,0	script	Cheehee#job_star	77,{
 	if (Class == Job_Taekwon) {
 		if (STGL_Q == 6) {
 			mes "[Cheehee]";
-			mes "Don't you think stars";
-			mes "are so beautiful? They're";
-			mes "like a pretty girl's teardrops";
-			mes "shed on a background of ";
-			mes "pitch black night sky...";
+			mes "你不覺得星星";
+			mes "非常美麗嗎？它們";
+			mes "就像美麗少女的淚珠，";
+			mes "灑落在";
+			mes "漆黑的夜空之中……";
 			set STGL_Q,9;
 			close;
 		}
 		else if (STGL_Q == 9) {
 			if (rand(1,5) == 3) {
 				mes "[Cheehee]";
-				mes "The test I have for";
-				mes "you is simple. Just";
-				mes "bring me the items on";
-				mes "this earth that come from";
-				mes "the stars. Bring me a piece of a star and the sand of a star...";
+				mes "我要給你的測驗";
+				mes "很簡單。只要";
+				mes "把這個世界上";
+				mes "來自星辰的物品帶給我。";
+				mes "請帶來星星的碎片與星星的沙……";
 				set STGL_Q,10;
 				changequest 7009,7010;
 				close;
@@ -1443,204 +1443,204 @@ job_star,161,33,0	script	Cheehee#job_star	77,{
 			mes "......";
 			mes ".........";
 			next;
-			mes "^3355FFCheehee stands mesmerized,";
-			mes "staring at the sky as if she were counting each and every single";
-			mes "shining star in the heavens.^000000";
+			mes "^3355FFCheehee 看得入迷，";
+			mes "她凝望著天空，彷彿正在細數每一顆";
+			mes "在天際閃耀的星星。^000000";
 			close;
 		}
 		else if (STGL_Q == 10) {
 			if (countitem(1000) > 0 && countitem(1001) > 0) {
 				mes "[Cheehee]";
-				mes "Oh? You've brought exactly";
-				mes "what I've asked you to bring.";
-				mes "Did you know that the spirit";
-				mes "of the stars is used to enhance";
-				mes "the armors and weapons that";
-				mes "all adventurers use in battle?";
+				mes "喔？你帶來的正是";
+				mes "我要求的物品。";
+				mes "你知道嗎？星辰的精髓";
+				mes "能用來強化";
+				mes "所有冒險者在戰鬥中使用的";
+				mes "防具與武器。";
 				next;
 				mes "[Cheehee]";
-				mes "Stars are linked to the";
-				mes "ideas of wishes, dreams,";
-				mes "hopes, magic and romance.";
-				mes "Occasionally, the stars can";
-				mes "be saddening, but it's a very";
-				mes "sweet kind of sadness...";
+				mes "星辰與";
+				mes "願望、夢想、";
+				mes "希望、魔法及浪漫息息相關。";
+				mes "有時候，星辰也會帶來";
+				mes "悲傷，但那是一種";
+				mes "甜美的哀愁……";
 				delitem 1000,1; //Star_Crumb
 				delitem 1001,1; //Sparkling_Dust
 				set STGL_Q,11;
 				close;
 			}
 			mes "[Cheehee]";
-			mes "The pieces of the stars...";
-			mes "The sand of the stars. If you";
-			mes "didn't bring them with you, then you won't find them here. You'll";
-			mes "have to go out and find them out there before bringing them to me.";
+			mes "星星的碎片……";
+			mes "星星的沙。如果你";
+			mes "沒有把它們帶來，這裡就不會有。你必須";
+			mes "先到外面找到它們，再帶回來給我。";
 			close2;
 			warp "payon",164,58;
 			end;
 		}
 		else if (STGL_Q == 11) {
 			mes "[Cheehee]";
-			mes "Have you given any thought";
-			mes "to the idea of feeling sadness";
-			mes "from the stars? Perhaps this";
-			mes "song will help you better";
-			mes "understand, though I know";
-			mes "you've already heard it...";
+			mes "你有沒有想過";
+			mes "星辰所帶來的哀傷";
+			mes "究竟代表什麼？或許這首";
+			mes "歌曲能幫助你更深入";
+			mes "理解，雖然我知道";
+			mes "你已經聽過了……";
 			next;
 			mes "[Cheehee]";
-			mes "''^4D4DFFThe Sun shines on even days.";
-			mes "The Moon gleams on odd days.";
-			mes "The Stars sparkle on every";
-			mes "fifth day without fail.^000000''";
+			mes "''^4D4DFF太陽在偶數日閃耀。";
+			mes "月亮在奇數日發光。";
+			mes "星辰則會在每隔";
+			mes "每逢第五日必定閃耀。^000000''";
 			next;
 			mes "[Cheehee]";
-			mes "''^4D4DFFA desert is a Solar place,";
-			mes "its sands kissed by the Sun.";
-			mes "A marsh is a Lunar place,";
-			mes "its wolves driven by the Moon.";
-			mes "A deep cave is a Stellar place, its knights enchanted by Stars.^000000''";
+			mes "''^4D4DFF沙漠是太陽的領域，";
+			mes "沙粒受到太陽親吻。";
+			mes "沼澤是月亮的領域，";
+			mes "狼群受到月亮驅使。";
+			mes "深邃洞窟是星辰的領域，騎士受到星辰的魔力庇佑。^000000''";
 			next;
 			mes "[Cheehee]";
-			mes "Now...";
-			mes "Which of the following";
-			mes "groups shines brightest";
-			mes "with starlight?";
+			mes "所以……";
+			mes "以下哪一組";
+			mes "組合會散發最耀眼的";
+			mes "星光？";
 			next;
-			if (select("5th day, Deep Cave, Sand:10th day, Desert, Sand:25th day, Deep Cave, Knights:10th day, Desert, Knights") == 3) {
+			if (select("第 5 日、深邃洞窟、沙地:第 10 日、沙漠、沙地:第 25 日、深邃洞窟、騎士:第 10 日、沙漠、騎士") == 3) {
 				mes "[Cheehee]";
-				mes "You're right. The combination";
-				mes "of the 25th day, a multiple of";
-				mes "the number 5, and the Knights";
-				mes "stationed in Deep Caves shines";
-				mes "brightest with starlight.";
+				mes "你答對了。第 25 日是";
+				mes "5 的倍數，再加上";
+				mes "駐守深邃洞窟的騎士，";
+				mes "這樣的組合會讓星光";
+				mes "最為耀眼。";
 				next;
 				mes "[Cheehee]";
-				mes "If you can understand";
-				mes "the lyrics of this song,";
-				mes "you should understand the";
-				mes "essense of being a Taekwon";
-				mes "Master. Remember that light";
-				mes "comes in different shades...";
+				mes "如果你能理解";
+				mes "這首歌的歌詞，";
+				mes "就應該能理解";
+				mes "成為跆拳道宗師的";
+				mes "真諦。請記住，光芒";
+				mes "有著各種不同的色彩……";
 				next;
 				mes "[Cheehee]";
-				mes "The glory of the sun, the";
-				mes "gentle moonlight, and the";
-				mes "melancholic twinkling of the";
-				mes "stars are unique from each";
-				mes "other. Please enjoy the starlight in this room as long as you like.";
+				mes "太陽的榮耀、";
+				mes "溫柔的月光，以及";
+				mes "星辰憂鬱的閃爍，";
+				mes "彼此各有不同。";
+				mes "請盡情享受這個房間的星光。";
 				next;
 				mes "[Cheehee]";
-				mes "When you are ready,";
-				mes "please go speak to";
-				mes "Moogang again. I will";
-				mes "let him know that you";
-				mes "completed our testing.";
+				mes "等你準備好了，";
+				mes "請再去找";
+				mes "Moogang 談談。我會";
+				mes "告訴他你已經";
+				mes "完成我們的測驗。";
 				set STGL_Q,12;
 				changequest 7010,7011;
 				close;
 			}
 			mes "[Cheehee]";
-			mes "Hmm...";
-			mes "You must learn more";
-			mes "about the nature of the";
-			mes "Stars. You must understand";
-			mes "the cosmos if you are to";
-			mes "become a Taekwon Master.";
+			mes "嗯……";
+			mes "你必須更加了解";
+			mes "星辰的本質。若想成為";
+			mes "跆拳道宗師，你就必須理解";
+			mes "整個宇宙，才能";
+			mes "成為跆拳道宗師。";
 			next;
 			mes "[Cheehee]";
-			mes "If you can understand";
-			mes "the lyrics of this song,";
-			mes "you should understand the";
-			mes "essense of being a Taekwon";
-			mes "Master. Remember that light";
-			mes "comes in different shades...";
+			mes "如果你能理解";
+			mes "這首歌的歌詞，";
+			mes "就應該能理解";
+			mes "成為跆拳道宗師的";
+			mes "真諦。請記住，光芒";
+			mes "有著各種不同的色彩……";
 			next;
 			mes "[Cheehee]";
-			mes "The glory of the sun, the";
-			mes "gentle moonlight, and the";
-			mes "melancholic twinkling of the";
-			mes "stars are unique from each";
-			mes "other. Please enjoy the starlight in this room as long as you like.";
+			mes "太陽的榮耀、";
+			mes "溫柔的月光，以及";
+			mes "星辰憂鬱的閃爍，";
+			mes "彼此各有不同。";
+			mes "請盡情享受這個房間的星光。";
 			next;
 			mes "[Cheehee]";
-			mes "When you are ready,";
-			mes "please go speak to";
-			mes "Moogang again. I will";
-			mes "let him know that you";
-			mes "completed our testing.";
+			mes "等你準備好了，";
+			mes "請再去找";
+			mes "Moogang 談談。我會";
+			mes "告訴他你已經";
+			mes "完成我們的測驗。";
 			set STGL_Q,12;
 			changequest 7010,7011;
 			close;
 		}
 		else if (STGL_Q == 12) {
 			mes "[Cheehee]";
-			mes "Do you wish to";
-			mes "leave the Star Room?";
+			mes "你想要";
+			mes "離開星辰房間嗎？";
 			next;
-			if (select("Yes:No") == 1) {
+			if (select("是:否") == 1) {
 				mes "[Cheehee]";
-				mes "Then, I shall guide";
-				mes "you to Payon, the closest";
-				mes "town. Farewell for now...";
+				mes "那麼，我會帶你";
+				mes "前往最近的城鎮斐揚。";
+				mes "暫時就此告別……";
 				close2;
 				warp "payon",164,58;
 				end;
 			}
 			mes "[Cheehee]";
-			mes "Please, take your";
-			mes "time and enjoy the";
-			mes "starlight in this room...";
+			mes "請慢慢來，";
+			mes "好好欣賞";
+			mes "好好欣賞這個房間的星光……";
 			close;
 		}
 		mes "[Cheehee]";
-		mes "The stars certainly";
-		mes "are beautiful, aren't";
-		mes "they? Would you like";
-		mes "to return to Payon now?";
+		mes "星星真的";
+		mes "非常美麗，對";
+		mes "吧？你想不想";
+		mes "現在返回斐揚？";
 		next;
-		if (select("Yes:No") == 1) {
+		if (select("是:否") == 1) {
 			mes "[Cheehee]";
-			mes "I see.";
-			mes "Let me guide";
-			mes "you back to Payon.";
+			mes "我明白了。";
+			mes "讓我帶你";
+			mes "送你回斐揚。";
 			close2;
 			warp "payon",164,58;
 			end;
 		}
 		mes "[Cheehee]";
-		mes "Please, take your";
-		mes "time and enjoy the";
-		mes "starlight in this room...";
+		mes "請慢慢來，";
+		mes "好好欣賞";
+		mes "好好欣賞這個房間的星光……";
 		close;
 	}
 	mes "[Cheehee]";
-	mes "The stars certainly";
-	mes "are beautiful, aren't";
-	mes "they? Would you like";
-	mes "to return to Payon now?";
+	mes "星星真的";
+	mes "非常美麗，對";
+	mes "吧？你想不想";
+	mes "現在返回斐揚？";
 	next;
-	if (select("Yes:No") == 1) {
+	if (select("是:否") == 1) {
 		mes "[Cheehee]";
-		mes "I see.";
-		mes "Let me guide";
-		mes "you back to Payon.";
+		mes "我明白了。";
+		mes "讓我帶你";
+		mes "送你回斐揚。";
 		close2;
 		warp "payon",164,58;
 		end;
 	}
 	mes "[Cheehee]";
-	mes "Please, take your";
-	mes "time and enjoy the";
-	mes "starlight in this room...";
+	mes "請慢慢來，";
+	mes "好好欣賞";
+	mes "好好欣賞這個房間的星光……";
 	close;
 }
 
-//============================================================ 
-// Old changelog
-//============================================================ 
-//= A temp Star Gladiator Job Changer based on the kRO quest.
-//= Quest info from RagnaInfo.
-//= Sprites from kRO screenshots, bar two which I just had to guess at.
-//= 1.0 Optimized, updated [Lupus]
-//============================================================ 
+//============================================================
+// 舊版更新紀錄
+//============================================================
+//= 依據 kRO 任務製作的臨時星帝轉職 NPC。
+//= 任務資訊來源：RagnaInfo。
+//= 角色圖像取自 kRO 截圖，其中兩個圖像為推測補上。
+//= 1.0 最佳化並更新。[Lupus]
+//============================================================

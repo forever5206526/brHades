@@ -15,26 +15,26 @@
   
 payon,93,81,4	script	Exorcist Master Fahae	834,{
 
-	mes "[Exorcist Master Fahae]";
-	mes "Greetings young warrior, I'm the Exorcist Master Fahae.";
-	mes "I have been tracking the elusive Bacsojin for some time.";
+	mes "[驅魔師法海大師]";
+	mes "你好，年輕的戰士，我是驅魔師法海大師。";
+	mes "我追蹤難以捉摸的 Bacsojin 已經有一段時間了。";
 	next;
-	mes "[Exorcist Master Fahae]";
-	mes "I feel it is time I let another warrior try to complete";
-	mes "my quest. I have some items to assist you in my quest.";
+	mes "[驅魔師法海大師]";
+	mes "我認為現在是時候讓另一位戰士";
+	mes "接手完成我的任務。我準備了一些物品，可以協助你完成這項任務。";
 	next;
-	menu "I wish to buy",-, "No thanks",M_FIN;
+	menu "我想購買",-, "不用了",M_FIN;
   
-	mes "[Exorcist Master Fahae]";
-	mes "I have 2 items which might become useful to you.";
+	mes "[驅魔師法海大師]";
+	mes "我有兩種物品，或許能派上用場。";
 	next;
-	menu "Realgar Wine",-, "Exorcize Herb",M_HERB;
+	menu "雄黃酒",-, "驅魔草",M_HERB;
   
-	mes "[Exorcist Master Fahae]";
-	mes "How many do you require?";
-	mes "You may only buy 5 at one time.";
-	mes "Each costs 20000z.";
-	mes "(Type in 0 to cancel)";
+	mes "[驅魔師法海大師]";
+	mes "你需要多少個？";
+	mes "每次最多只能購買 5 個。";
+	mes "每個售價 20,000 Zeny。";
+	mes "（輸入 0 取消）";
 	next;
 	input @input;
 	if(@input==0) close;
@@ -42,26 +42,26 @@ payon,93,81,4	script	Exorcist Master Fahae	834,{
 	if(Zeny< @input*20000) goto L_NOZENY;
 	set Zeny,Zeny-20000*@input;
 	getitem 682,@input;
-	mes "[Exorcist Master Fahae]";
-	mes "Here you go, I hope you may succeed in my quest.";
+	mes "[驅魔師法海大師]";
+	mes "拿去吧，希望這些物品能幫助你順利完成我的任務。";
 	close;
   
 L_SORRY:
-	mes "[Exorcist Master Fahae]";
-	mes "You must not be stingy, it is the path of God to be honest.";
+	mes "[驅魔師法海大師]";
+	mes "不要吝嗇，誠實才是神所指引的道路。";
 	close;
   
 M_FIN:
-	mes "[Exorcist Master Fahae]";
-	mes "The path of fully vanquishing evil is far, help me in the way of God.";
+	mes "[驅魔師法海大師]";
+	mes "徹底消滅邪惡的道路還很漫長，請依循神的旨意幫助我。";
 	close;
   
 M_HERB:
-	mes "[Exorcist Master Fahae]";
-	mes "How many do you require?";
-	mes "You may only buy 5 at one time.";
-	mes "Each costs 10000z.";
-	mes "(Type in 0 to cancel)";
+	mes "[驅魔師法海大師]";
+	mes "你需要多少個？";
+	mes "每次最多只能購買 5 個。";
+	mes "每個售價 10,000 Zeny。";
+	mes "（輸入 0 取消）";
 	next;
 	input @input;
 	if(@input==0) close;
@@ -69,13 +69,13 @@ M_HERB:
 	if(Zeny< @input*10000) goto L_NOZENY;
 	set Zeny,Zeny-10000*@input;
 	getitem 683,@input;
-	mes "[Exorcist Master Fahae]";
-	mes "Here you go, I hope you may succeed in my quest.";
+	mes "[驅魔師法海大師]";
+	mes "拿去吧，希望這些物品能幫助你順利完成我的任務。";
 	close;
 
 L_NOZENY:
-	mes "[Exorcist Master Fahae]";
-	mes "Money doesn't bring joy to everyone, but we need it to support the temple and myself. Please, try to kill some monsters and take their drops.";
+	mes "[驅魔師法海大師]";
+	mes "金錢並不能帶給每個人快樂，但我們需要它來維持神殿及我的生活。請試著打倒一些魔物，收集牠們掉落的物品。";
 	close;
 }
   

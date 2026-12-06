@@ -52,7 +52,7 @@
 prt_in,88,105,2	script	Recruiter	105,{
 	if (MISC_QUEST & 8) {
 		mes "[Recruiter]";
-		mes "Ah...";
+		mes "啊……";
 		mes "I know those eyes.";
 		mes "Full of compassion";
 		mes "...and courage.";
@@ -145,7 +145,7 @@ prt_fild05,270,212,5	script	Culvert Guardian	105,{
 	if (MISC_QUEST & 8) {
 		mes "[Culvert Guardian]";
 		mes "Ah, you're one of our volunteers. This is the entrance of the Prontera Culvert.";
-		mes "Do you wish to";
+		mes "你想要";
 		mes "go inside?";
 		next;
 		if (select("Sure.:Quit.") == 1) {
@@ -173,7 +173,7 @@ prt_in,38,108,4	script	Teacher	53,{
 		switch(select("Show Flowers:Present Flowers:Cancel")) {
 		case 1:
 			mes "[Teacher]";
-			mes "Ah...";
+			mes "啊……";
 			mes "Those are definitely the 4 kinds of Flowers I was looking for! Would you give them to me?";
 			next;
 			mes "[Teacher]";
@@ -350,7 +350,7 @@ prontera,248,212,3	script	Busy Boy#prt	706,3,3,{
 			emotion ET_THINK;
 			next;
 			mes "[Busy-Looking Boy]";
-			mes "Huh...?";
+			mes "咦……？";
 			mes "Oh, thanks for";
 			mes "helping me out here.";
 			mes "I really appreciate it.";
@@ -364,7 +364,7 @@ prontera,248,212,3	script	Busy Boy#prt	706,3,3,{
 			mes "for a client. However, um...";
 			next;
 			mes "[Busy-Looking Boy]";
-			mes "Well...";
+			mes "嗯……";
 			mes "I get motion sick really";
 			mes "easily, so it scares me to";
 			mes "death to ride the Airship";
@@ -409,7 +409,7 @@ prontera,248,212,3	script	Busy Boy#prt	706,3,3,{
 			next;
 			callsub S_GetBooks;
 			mes "[Busy-Looking Boy]";
-			mes "^333333*Sob...*^000000";
+			mes "^333333*啜泣……*^000000";
 			mes "What am I gonna do?";
 			mes "That guy's been waiting";
 			mes "for me to deliver his books";
@@ -484,7 +484,7 @@ OnTouch:
 				close;
 			}
 			mes "[Busy-Looking Boy]";
-			mes "Huh...?";
+			mes "咦……？";
 			mes "Oh, thanks for";
 			mes "helping me out here.";
 			mes "I really appreciate it.";
@@ -498,7 +498,7 @@ OnTouch:
 			mes "for a client. However, um...";
 			next;
 			mes "[Busy-Looking Boy]";
-			mes "Well...";
+			mes "嗯……";
 			mes "I get motion sick really";
 			mes "easily, so it scares me to";
 			mes "death to ride the Airship";
@@ -665,7 +665,7 @@ yuno,311,195,3	script	Historian#prt01	754,{
 			mes "them right now.";
 			next;
 			mes "[Historian]";
-			mes "What...?";
+			mes "什麼……？";
 			mes "Don't tell me that";
 			mes "you lost them! Those";
 			mes "books were priceless!";
@@ -959,7 +959,7 @@ morocc_in,45,126,3	script	Historian#prt02	702,{
 		emotion ET_CRY;
 		next;
 		mes "[Historian Rodafrian]";
-		mes "Hello there.";
+		mes "你好。";
 		mes "E-excuse me, but,";
 		mes "um, may I help you?";
 		next;
@@ -1006,7 +1006,7 @@ morocc_in,45,126,3	script	Historian#prt02	702,{
 			mes "Hopefully I can uncover some new historical evidence that way.";
 			next;
 			mes "[Historian Rodafrian]";
-			mes "If you're interested in";
+			mes "如果您有興趣";
 			mes "learning more about Morocc's";
 			mes "history, please go ahead and";
 			mes "talk to my assistance. He's very passionate about studying this";
@@ -1059,7 +1059,7 @@ morocc_in,45,126,3	script	Historian#prt02	702,{
 				}
 				else {
 					mes "[Historian Rodafrian]";
-					mes "Huh...?";
+					mes "咦……？";
 					mes "That doesn't sound";
 					mes "right at all. Are you sure";
 					mes "that's the lyric you heard?";
@@ -1123,7 +1123,7 @@ morocc_in,45,126,3	script	Historian#prt02	702,{
 				}
 				else {
 					mes "[Historian Rodafrian]";
-					mes "Huh...?";
+					mes "咦……？";
 					mes "That doesn't sound right";
 					mes "at all. Are you sure those";
 					mes "are the lyrics you heard?";
@@ -1378,7 +1378,7 @@ mjolnir_01,135,168,3	script	Historian#prt03	754,{
 	}
 	if (prt_curse == 8) {
 		mes "[Historian Mondo]";
-		mes "Excuse me...";
+		mes "不好意思……";
 		mes "But if you don't have";
 		mes "anything important for";
 		mes "me, then would you";
@@ -1416,7 +1416,7 @@ mjolnir_01,135,168,3	script	Historian#prt03	754,{
 		mes "these little songs are supposed";
 		mes "to scare kids into doing good.";
 		next;
-		select("Excuse me...");
+		select("不好意思……");
 		mes "[Historian Mondo]";
 		mes "Hm? You look confused.";
 		mes "Did you have a question";
@@ -1442,7 +1442,7 @@ mjolnir_01,135,168,3	script	Historian#prt03	754,{
 		mes "[Historian Mondo]" ;
 		mes "Ah, would you tell me";
 		mes "the lyrics of the version of";
-		mes "the Rune-Midgarts Kingdom";
+		mes "那本小說";
 		mes "founding myth song that";
 		mes "you happened to hear?";
 		next;
@@ -1546,7 +1546,7 @@ S_Song:
 		next;
 		mes "["+strcharinfo(0)+"]";
 		mes "Wait, wait...";
-		mes "I think I messed up!";
+		mes "我好像搞砸了！";
 		mes "(Those weren't the";
 		mes "correct lyrics...)";
 		set prt_curse,9;
@@ -1620,7 +1620,7 @@ mjolnir_01,313,269,5	script	Dazed Boy#prt	706,{
 		mes "the eagle, and it slowly died.";
 		next;
 		mes "[Exhausted-Looking Woman]";
-		mes "Goodness...!";
+		mes "天啊……！";
 		mes "Will you please stop";
 		mes "singing that song?";
 		next;
@@ -1777,7 +1777,7 @@ mjolnir_01,316,268,3	script	Exhausted-Looking Woman	879,{
 		mes "the eagle, and it slowly died.";
 		next;
 		mes "[Exhausted-Looking Woman]";
-		mes "Goodness...!";
+		mes "天啊……！";
 		mes "Will you please stop";
 		mes "singing that song?";
 		next;
@@ -2155,7 +2155,7 @@ mjolnir_01,316,268,3	script	Exhausted-Looking Woman	879,{
 	}
 	else if (prt_curse > 54) {
 		mes "[Bonnie Imbullea]";
-		mes "Thank you so much";
+		mes "非常感謝你";
 		mes "for helping out in the";
 		mes "investigation of the";
 		mes "princes. I'd never know";
@@ -2177,7 +2177,7 @@ prt_church,166,106,0	warp	#prtchhall	1,1,prt_church,112,122
 prt_church,185,106,3	script	Father Bamph	60,{
 	if (prt_curse == 13) {
 		mes "[Father Bamph]";
-		mes "Welcome to";
+		mes "歡迎來到";
 		mes "Prontera Church.";
 		mes "Please relax, and";
 		mes "let your mind and";
@@ -2249,7 +2249,7 @@ prt_church,185,106,3	script	Father Bamph	60,{
 		next;
 		select("About Bonnie Imbullea");
 		mes "[Father Bamph]";
-		mes "Well...";
+		mes "嗯……";
 		mes "I don't...";
 		mes "I don't know if";
 		mes "I should be telling ";
@@ -2316,7 +2316,7 @@ prt_church,185,106,3	script	Father Bamph	60,{
 		emotion ET_HUK, playerattached();
 		next;
 		mes "["+strcharinfo(0)+"]";
-		mes "What...?!";
+		mes "什麼……？！";
 		mes "Is this really true?!";
 		mes "Isn't there any way to";
 		mes "counter this horrible curse?!";
@@ -2365,8 +2365,8 @@ prt_church,185,106,3	script	Father Bamph	60,{
 		mes "imposed exile from the kingdom.";
 		next;
 		mes "["+strcharinfo(0)+"]";
-		mes "What...?";
-		mes "That's...";
+		mes "什麼……？";
+		mes "那是……";
 		mes "That's crazy!";
 		next;
 		mes "[Father Biscuss]";
@@ -2414,7 +2414,7 @@ prt_church,185,106,3	script	Father Bamph	60,{
 		mes "A nest upon the swallowed sea.";
 		next;
 		mes "["+strcharinfo(0)+"]";
-		mes "Hmm...";
+		mes "嗯……";
 		mes "Well, I heard a";
 		mes "different version";
 		mes "of the same song.";
@@ -2726,7 +2726,7 @@ prt_church,185,106,3	script	Father Bamph	60,{
 	}
 	else if (prt_curse == 60) {
 		mes "[Father Bamph]";
-		mes "Oh, "+strcharinfo(0)+"~";
+		mes "哦，"+strcharinfo(0)+"~";
 		mes "Long time, no see.";
 		mes "Have you spoken to";
 		mes "Bonnie yet? Ah, and";
@@ -3054,7 +3054,7 @@ prt_church,23,89,3	script	Father Biscuss#tomb	60,{
 	mes "Are you ready to";
 	mes "head back upstairs?";
 	next;
-	if (select("Yes:No") == 1) {
+	if (select("是:否") == 1) {
 		mes "[Father Biscuss]";
 		mes "Please follow me.";
 		next;
@@ -3102,7 +3102,7 @@ prt_church,16,114,4	script	Father Bamph#tomb	60,{
 	}
 	else if (prt_curse == 21) {
 		mes "[Father Bamph]";
-		mes "Now...";
+		mes "所以……";
 		mes "Now we should";
 		mes "examine the third prince.";
 		close;
@@ -3504,12 +3504,12 @@ que_job01,10,16,5	script	Marjana#poison	885,{
 		mes "the Rune-Midgarts Kingdom...";
 		next;
 		mes "[Marjana]";
-		mes "Yeah...";
+		mes "是啊……";
 		mes "The materials used to";
 		mes "make those snake scale";
 		mes "marks... Some of them can't";
 		mes "even be found here on the";
-		mes "Midgard continent.";
+		mes "祈禱。";
 		next;
 		mes "[Marjana]";
 		mes "We're running out of time.";
@@ -3644,7 +3644,7 @@ prt_in,162,99,4	script	Librarian#curse	67,{
 					close;
 				}
 				mes "[Librarian]";
-				mes "Hmm...";
+				mes "嗯……";
 				mes "Come back as soon";
 				mes "as you can with the";
 				mes "700 zeny to pay the";

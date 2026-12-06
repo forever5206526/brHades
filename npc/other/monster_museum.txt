@@ -33,7 +33,7 @@ yuno_in03,32,15,3	script	Museum Guide	67,{
 		mes "the Sages of the Schweicherbil";
 		mes "Magic Academy after researching";
 		mes "every creature dwelling in the";
-		mes "Midgard continent.";
+		mes "祈禱。";
 		next;
 		mes "[Cenia]";
 		mes "In this museum, you can see every";

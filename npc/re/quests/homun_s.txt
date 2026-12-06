@@ -253,7 +253,7 @@ job3_gen01,12,44,3	script	Viorel#job3_gen01	542,{
 L_CheckHomunculus:
 	if (gethominfo(6) < 99 || (gethominfo(1) < 6009 || gethominfo(1) > 6016)) { // Not level 99+ evolved Homunculus
 		mes "[Viorel]";
-		mes "Huh?";
+		mes "咦？";
 		mes "Where's the ^FF4800Homunculus^000000 you used to have?";
 		mes "Perhaps I've mistaken it for something else...";
 		next;
@@ -487,19 +487,19 @@ que_house_s,24,47,3	script	Viorel#homun_s	542,{
 				break;
 			}
 			mes "[Viorel]";
-			mes "Are you sure?";
+			mes "你確定嗎？";
 			next;
 			if(select("Yes.:No.") == 2) {
 				cutin "",255;
 				playbgm "33.mp3"; // Yuna Song
 				mes "[Viorel]";
-				mes "I see.";
+				mes "我明白了。";
 				mes "Give it more time to think.";
 				close;
 			}
 			cutin "",255;
 			mes "[Viorel]";
-			mes "Excellent!";
+			mes "太好了！";
 			mes "Let's get on with it.";
 			next;
 			specialeffect2 EF_BASH;
@@ -521,20 +521,20 @@ que_house_s,24,47,3	script	Viorel#homun_s	542,{
 			mes "[Viorel]";
 			mes "So, your choice is the Unstable Mutation Process.";
 			mes "You believe in destiny?";
-			mes "Seriously...";
+			mes "真是令人難以置信……";
 			mes "Do you really wish to proceed";
 			mes "with the process of random outcome?";
 			next;
 			if(select("Go ahead. (Random Mutation):Cancel.") == 2) {
 				playbgm "33.mp3"; // Yuna Song
 				mes "[Viorel]";
-				mes "I see.";
+				mes "我明白了。";
 				mes "Give it more time to think.";
 				close;
 			}
 			emotion ET_THINK;
 			mes "[Viorel]";
-			mes "Hmm...";
+			mes "嗯……";
 			mes "The exploration of knowledge";
 			mes "is full of surprises.";
 			mes ".......";
@@ -612,7 +612,7 @@ que_house_s,80,42,3	script	Jeyna#homun_s	558,{
 		playbgm "28.mp3"; // You're in Ruins
 		emotion ET_SURPRISE;
 		mes "[Jeyna]";
-		mes "Welcome.";
+		mes "歡迎光臨。";
 		mes "I just got word from ^005DFFViorel^000000 that you were coming.";
 		next;
 		emotion ET_SCRATCH;

@@ -23,7 +23,7 @@
 amatsu,223,236,3	script	Publisher#ama	763,{
 	if (checkweight(1201,1) == 0) {
 		mes "- Wait a moment!! -";
-		mes "- Currently you are carrying -";
+		mes "－你目前攜帶的物品－";
 		mes "- too many items with you. -";
 		mes "- Please store some items into your Kafra storage -";
 		mes "- and try again. -";
@@ -100,7 +100,7 @@ amatsu,223,236,3	script	Publisher#ama	763,{
 				mes "....................";
 				mes "......Mm.....Let's see.....";
 				mes ".............Good!";
-				mes "Alright, then!";
+				mes "那麼，開始吧！";
 				mes "Let it begin~~~!!!!!!!!!";
 				mes "<Momotaro Field Trip>~!";
 				next;
@@ -114,7 +114,7 @@ amatsu,223,236,3	script	Publisher#ama	763,{
 			close;
 		case 3:
 			mes "[Publisher]";
-			mes "Eh?";
+			mes "咦？";
 			mes "...But there are sweet rewards waiting...";
 			close;
 		}
@@ -240,7 +240,7 @@ ama_test,52,44,3	script	Assistant#ama	109,{
 		mes "First of all...Did you hear";
 		mes "about the story from the publisher?";
 		next;
-		if (select("Yes:No") == 1) {
+		if (select("是:否") == 1) {
 			mes "[Satoshi]";
 			mes "Hehe...Good.";
 			mes "Momotaro Story is our";
@@ -720,7 +720,7 @@ OnTouch_:
 	mes "[Coach]";
 	mes "Hohoho~ You are really something.";
 	mes "You've got the moves, kiddo.";
-	mes "I'll give you that.";
+	mes "這點我承認。";
 	next;
 	mes "[Coach]";
 	mes "Well, time's up so...";
@@ -1005,7 +1005,7 @@ ama_in01,162,17,1	script	Sushi Master#ama	765,{
 				next;
 				mes "[Magumagu]";
 				mes "And.....";
-				mes "You...";
+				mes "你……";
 				mes "You are the one.";
 				next;
 				mes "[Magumagu]";
@@ -1445,7 +1445,7 @@ amatsu,171,174,4	script	Gate Soldier#ama6	767,{
 	
 ama_in02,187,57,2	script	Soldier#ama1	767,{
 	mes "[Ichiro]";
-	mes "Welcome.";
+	mes "歡迎光臨。";
 	mes "Our lord prepared guest rooms";
 	mes "for travelers like you.";
 	next;
@@ -1501,7 +1501,7 @@ ama_in02,170,62,4	script	Soldier#ama2	767,{
 		close;
 	case 3:
 		mes "[Jiro]";
-		mes "Well then...";
+		mes "那麼……";
 		mes "Talk to me when you need help.";
 		close;
 	}
@@ -1988,7 +1988,7 @@ ama_in01,22,111,0	script	Grandma#ama2	761,{
 		mes "[Ishida Saoko]";
 		mes "I will tell my son that";
 		mes "you exorcised the fox...";
-		mes "Thank you...";
+		mes "謝謝……";
 		next;
 		mes "[Ishida Saoko]";
 		mes "I should get some rest.";

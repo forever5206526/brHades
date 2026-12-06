@@ -933,7 +933,7 @@ OnTimer28500:
 		mes "To make a ^FF0000" + .@item_name$[.@s] + "^000000";
 		mes "I need " + .@cost + " ^006400" + .@item_name_req$ + "^000000.";
 		next;
-		if (select( "Cancel", "Hand over " + .@cost + " " + .@item_name_req$ + "." ) == 1) {
+		if (select( "取消", "Hand over " + .@cost + " " + .@item_name_req$ + "." ) == 1) {
 			mes "[King]";
 			mes "Someday, Sakray will";
 			mes "get out of this curse for sure.";

@@ -265,10 +265,10 @@ new_1-1,53,114,4	script	Shion#nv1	727,{
 	}
 	else if (nov_1st_cos == 1) {
 		mes "[Shion]";
-		mes "Huh...?";
+		mes "咦……？";
 		mes "Why are you";
 		mes "still here?";
-		mes "^666666*Sigh...*^000000";
+		mes "^666666*唉……*^000000";
 		next;
 		mes "[Shion]";
 		mes "Hey, when you enter the Training Grounds, you'll learn all sorts of things that will help you play the game. You'll even have the chance to get zeny and other rewards.";
@@ -285,7 +285,7 @@ new_1-1,53,114,4	script	Shion#nv1	727,{
 	}
 	else {
 		mes "[Shion]";
-		mes "Hello there~";
+		mes "你好呀～";
 		mes "Welcome to the";
 		mes "Training Grounds!";
 		next;
@@ -496,7 +496,7 @@ new_1-2,99,105,3	script	Interfaces Tutor#nv1	751,{
 			mes "or Party Window.";
 			next;
 			mes "[Kris]";
-			mes "Now...";
+			mes "所以……";
 			mes "The ^3355FFChat Window^000000 is";
 			mes "located at the bottom";
 			mes "of your screen.";
@@ -657,7 +657,7 @@ new_1-2,99,105,3	script	Interfaces Tutor#nv1	751,{
 new_1-2,83,111,3	script	Skill Tutor#nv	753,{
 	if (nov_get_item02 > 9 && nov_get_item03 > 9 && nov_get_item04 > 9) {
 		mes "[Cecil]";
-		mes "Huh...?";
+		mes "咦……？";
 		mes "Did you need more help?";
 		mes "I see that you've completed all the essential courses. Did you speak to the assistant tutors too?";
 		next;
@@ -914,13 +914,13 @@ new_1-2,83,111,3	script	Skill Tutor#nv	753,{
 new_1-2,115,111,3	script	Item Tutor#nv	726,{
 	if (nov_get_item02 > 9 && nov_get_item03 > 9 && nov_get_item04 > 9) {
 		mes "[Alice]";
-		mes "Huh...?";
+		mes "咦……？";
 		mes "Do you need help looking for someone? You seem to have completed all of the essential courses. Where do you need to go?";
 		next;
 		switch(select("I'm not sure~!:Send me to a town.:Cancel")) {
 		case 1:
 			mes "[Alice]";
-			mes "Hmm...";
+			mes "嗯……";
 			mes "You've learned everything else,";
 			mes "so I guess the only thing left is Field Combat Training. Did you want to attend that class now?";
 			next;
@@ -1008,7 +1008,7 @@ new_1-2,115,111,3	script	Item Tutor#nv	726,{
 				}
 			}
 			else {
-				mes "Um...";
+				mes "嗯……";
 				mes "Well, you can drink";
 				mes "it later I guess.";
 			}
@@ -1064,7 +1064,7 @@ new_1-2,115,111,3	script	Item Tutor#nv	726,{
 			disable_items;
 			next;
 			mes "[Alice]";
-			mes "Would you";
+			mes "你想";
 			mes "press the '^3355FFF12^000000' key?";
 			mes "This will summon your";
 			mes "Hotkey bar on your screen.";
@@ -1261,9 +1261,9 @@ new_1-2,115,111,3	script	Item Tutor#nv	726,{
 
 new_1-2,118,108,3	script	Kafra Employee#nv1	117,{
 	mes "[Kafra Employee]";
-	mes "Welcome to";
-	mes "Kafra Corporation.";
-	mes "The Kafra services are";
+	mes "歡迎來到";
+	mes "卡普拉公司。";
+	mes "卡普拉服務";
 	mes "always on your side.";
 	if (NEW_MES_FLAG0) {
 		set NEW_MES_FLAG0,0;
@@ -1306,8 +1306,8 @@ new_1-2,118,108,3	script	Kafra Employee#nv1	117,{
 			mes "^003399Alberta^000000, the port city, is where the Merchant Guild is located. You must also go to Alberta if you wish to travel by sea.";
 			next;
 			mes "[Kafra Employee]";
-			mes "Please choose";
-			mes "your destination.";
+			mes "請選擇";
+			mes "傳送目的地。";
 			next;
 			switch(select("Prontera:Morocc:Payon:Alberta:Geffen")) {
 			case 1:
@@ -1456,7 +1456,7 @@ new_1-2,118,108,3	script	Kafra Employee#nv1	117,{
 				mes "[Kafra Employoee]";
 				mes "The Save Service";
 				mes "is also provided by";
-				mes "the Kafra Corporation";
+				mes "卡普拉公司";
 				mes "free of charge~!";
 				if (nov_1st_cos < 20) {
 					set nov_1st_cos,20;
@@ -1517,7 +1517,7 @@ new_1-2,118,108,3	script	Kafra Employee#nv1	117,{
 				break;
 			case 3:
 				mes "[Kafra Employee]";
-				mes "The Kafra Corporation";
+				mes "卡普拉公司";
 				mes "provides our valued customers with a convenient Teleport Service which greatly cuts down on your";
 				mes "traveling time.";
 				next;
@@ -1531,7 +1531,7 @@ new_1-2,118,108,3	script	Kafra Employee#nv1	117,{
 				break;
 			case 4:
 				mes "[Kafra Employee]";
-				mes "The Kafra Corporation";
+				mes "卡普拉公司";
 				mes "provides a Cart Rental Service to Merchants, as well as Blacksmiths and Alchemists.";
 				next;
 				mes "[Kafra Employee]";
@@ -2121,7 +2121,7 @@ new_1-2,184,172,1	script	Understandings of Skills	47,{
 				if (.@end) break;
 			}
 			mes "[Leo Handerson]";
-			mes "Do you wish to";
+			mes "你想要";
 			mes "learn more about";
 			mes "a different subject?";
 			next;
@@ -2167,7 +2167,7 @@ new_1-2,184,172,1	script	Understandings of Skills	47,{
 			break;
 		case 4:
 			mes "[Leo Handerson]";
-			mes "I see...";
+			mes "我看看……";
 			mes "You don't need me";
 			mes "anymore! Oh! They";
 			mes "grow up so fast";
@@ -2193,7 +2193,7 @@ new_1-2,121,101,2	script	Guide Soldier#nv1	105,{
 new_1-2,17,182,5	script	Helper#nv	84,{
 	if (nov_2nd_cos < 11) {
 		mes "[Elmeen]";
-		mes "Congratulations!";
+		mes "恭喜你！";
 		mes "You have passed the 1st training course! Wow~ I guess now you understand a little bit more about Ragnarok Online.";
 		next;
 		mes "[Elmeen]";
@@ -2203,7 +2203,7 @@ new_1-2,17,182,5	script	Helper#nv	84,{
 		mes "Please check your";
 		mes "equipment before you engaging in battle. Are you sure you've equipped all of your equipment, your weapons and armor?";
 		next;
-		switch(select("Yes:No")) {
+		switch(select("是:否")) {
 		case 1:
 			mes "[Elmeen]";
 			mes "First, you place the cursor on a monster. When you left click, you will hit the monster once.";
@@ -2363,7 +2363,7 @@ new_1-2,17,182,5	script	Helper#nv	84,{
 					break;
 				case 4:
 					mes "[Elmeen]";
-					mes "Feel free to";
+					mes "歡迎隨時";
 					mes "ask me if you";
 					mes "have any questions.";
 					close;
@@ -2467,7 +2467,7 @@ new_1-2,17,182,5	script	Helper#nv	84,{
 				break;
 			case 4:
 				mes "[Elmeen]";
-				mes "Feel free to";
+				mes "歡迎隨時";
 				mes "ask me if you";
 				mes "have any questions.";
 				close;
@@ -2544,7 +2544,7 @@ new_1-2,38,182,3	script	Entrance Guard#nv	92,{
 			end;
 		case 2:
 			mes "[Muriel]";
-			mes "No problem.";
+			mes "沒問題。";
 			mes "If you're not sure if you can pass the test or not, why don't you go talk to the Helper to the left one more time? Please come back";
 			mes "when you're ready.";
 			close;
@@ -2608,7 +2608,7 @@ new_1-2,38,182,3	script	Entrance Guard#nv	92,{
 			end;
 		case 2:
 			mes "[Muriel]";
-			mes "No problem.";
+			mes "沒問題。";
 			mes "If you're not sure if you can pass the test or not, why don't you go talk to the Helper to the left one more time? Please come back";
 			mes "when you're ready.";
 			close;
@@ -2636,7 +2636,7 @@ new_1-2,38,182,3	script	Entrance Guard#nv	92,{
 			end;
 		case 2:
 			mes "[Muriel]";
-			mes "No problem.";
+			mes "沒問題。";
 			mes "If you're not sure if you can pass the test or not, why don't you go talk to the Helper to the left one more time? Please come back when you're ready.";
 			close;
 		}
@@ -2646,7 +2646,7 @@ new_1-2,38,182,3	script	Entrance Guard#nv	92,{
 //Teleport NPC
 new_1-3,95,30,4	script	Trainer#nv1::NovHoffman	84,{
 	mes "[Hoffman]";
-	mes "Hey there~";
+	mes "嗨～";
 	mes "I'm here to provide";
 	mes "you with a little instruction.";
 	next;
@@ -2730,7 +2730,7 @@ new_1-3,96,174,3	script	Test Examiner#nv1::NovKeyman	85,{
 	mes "Would you like to move";
 	mes "to the next course?";
 	next;
-	switch(select("Yes:No")) {
+	switch(select("是:否")) {
 	case 1:
 		mes "[Keyman]";
 		mes "I hope you will be";
@@ -2742,7 +2742,7 @@ new_1-3,96,174,3	script	Test Examiner#nv1::NovKeyman	85,{
 		end;
 	case 2:
 		mes "[Keyman]";
-		mes "I see...";
+		mes "我看看……";
 		mes "It can't hurt to practice until you're more comfortable with the basics of battle.";
 		close;
 	}
@@ -2781,7 +2781,7 @@ new_1-4,100,29,1	script	Hanson#nv	46,{
 		mes "Secondly, after you finish the course we will suggest the job class that seems best suited to your personality and teleport you to a town where you can change into the job we suggested.";
 		next;
 		mes "[Hanson]";
-		mes "Now...";
+		mes "所以……";
 		mes "What would";
 		mes "you like to do?";
 		next;
@@ -4115,7 +4115,7 @@ new_1-4,91,22,4	script	Bruce#nv	57,{
 		}
 		else if (nov_3_swordman == 40) {
 			mes "[Bruce]";
-			mes "I'm sorry, but";
+			mes "很抱歉，";
 			mes "there's nothing";
 			mes "more I can teach you.";
 			next;

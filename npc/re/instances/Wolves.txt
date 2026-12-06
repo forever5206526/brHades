@@ -127,7 +127,7 @@ OnInit:
 rachel,167,244,5	script(CLOAKED)	Priest#sms01	4_F_TRAINEE,{
 	if (checkweight(1000405,4) == 0) {
 		mes "- Wait a minute !! -";
-		mes "- Currently you're carrying -";
+		mes "－你目前攜帶的物品－";
 		mes "- too many items with you. -";
 		mes "- Please try again -";
 		mes "- after you loose some weight. -";
@@ -199,7 +199,7 @@ rachel,167,244,5	script(CLOAKED)	Priest#sms01	4_F_TRAINEE,{
 			close;
 		case IE_NOINSTANCE:
 			mes "The memorial dungeon does not exist.";
-			mes "The party leader did not generate the dungeon yet.";
+			mes "隊伍隊長尚未建立副本。";
 			close;
 		case IE_NOMEMBER:
 			mes "^ff0000Only a member of the party can enter the Memorial Dungeon.^000000";
@@ -989,7 +989,7 @@ OnTouch:
 	next;
 	cutin "",255;
 	mes "[Temple Guard]";
-	mes "Ah...";
+	mes "啊……";
 	next;
 	mes "[Temple Guard]";
 	mes "No one here is suspicious. You may leave now.";
@@ -3067,7 +3067,7 @@ OnTouch:
 	specialeffect EF_NPC_STOP, AREA, instance_npcname("Heart Hunter#2dms43");
 	specialeffect EF_NPC_STOP, AREA, instance_npcname("Heart Hunter#2dms44");
 	specialeffect EF_NPC_STOP, AREA, instance_npcname("Heart Hunter#2dms45");
-	npctalk "Huh...?", instance_npcname("Heart Hunter#2dms43");
+	npctalk "咦……？", instance_npcname("Heart Hunter#2dms43");
 	npctalk "What's this?", instance_npcname("Heart Hunter#2dms44");
 	npctalk "As expected, you have to smack a malfunctioning machine!", instance_npcname("Heart Hunter#2dms45");
 	sleep 2000;
@@ -3080,7 +3080,7 @@ OnTouch:
 	sleep 2000;
 	npctalk "That's not it, I succeeded. Look, we're all resonating with the heart, aren't we?", instance_npcname("Heart Hunter#2dms45");
 	sleep 200;
-	npctalk "Ah...", instance_npcname("Heart Hunter#2dms50");
+	npctalk "啊……", instance_npcname("Heart Hunter#2dms50");
 	sleep 2000;
 	specialeffect EF_NPC_STOP, AREA, instance_npcname("Heart Hunter#2dms41");
 	specialeffect EF_NPC_STOP, AREA, instance_npcname("Heart Hunter#2dms42");

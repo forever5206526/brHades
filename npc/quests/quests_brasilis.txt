@@ -157,7 +157,7 @@ brasilis,192,133,6	script	Lucia#brasilis	4_F_BRZ_WOMAN,{
 	--------------------------------------------------- */
 	if (BaseLevel < 40) {
 		mes "[Lucia]";
-		mes "Hello.";
+		mes "你好。";
 		mes "I'm worried about ^FF0000Strange Hydra^000000's on";
 		mes "the south beach.";
 		mes "I hope some experienced adventurers";
@@ -169,7 +169,7 @@ brasilis,192,133,6	script	Lucia#brasilis	4_F_BRZ_WOMAN,{
 	.@nQState2 = checkquest(9029);
 	if (.@nQState1 == -1) {
 		mes "[Lucia]";
-		mes "Hello.";
+		mes "你好。";
 		mes "Have you come here to hunt ^FF0000Strange Hydra^000000s?";
 		next;
 		switch(select("Yes.:No.:^006400What is happening here?^000000")) {
@@ -1067,7 +1067,7 @@ bra_in01,142,27,5	script	Marta#bra	4_F_BRZ_INDOLD,{
 		mes "Whats your name?";
 		next;
 		mes "["+strcharinfo(0)+"]";
-		mes "I am "+strcharinfo(0)+".";
+		mes "我是 "+strcharinfo(0)+".";
 		next;
 		mes "[Brasilis Boy]";
 		mes "The outsider has a weird name!";
@@ -2466,7 +2466,7 @@ bra_in01,7,181,5	script	Curator#bra	4_M_BRZ_MAN2,{
 	if ((brazil_ghost > 0) && (brazil_ghost < 7)) {
 		if (countitem(11515) > 0) {
 			mes "[Curator]";
-			mes "What can I do for you?";
+			mes "有什麼可以為你效勞的嗎？";
 			next;
 			select("I need to use the bathroom.");
 			mes "[Curator]";
@@ -2507,7 +2507,7 @@ bra_in01,7,181,5	script	Curator#bra	4_M_BRZ_MAN2,{
 		}
 		else {
 			mes "[Curator]";
-			mes "What can I do for you?";
+			mes "有什麼可以為你效勞的嗎？";
 			next;
 			select("I need to use the bathroom.");
 			mes "[Curator]";
@@ -2792,8 +2792,8 @@ brasilis,315,334,5	script	Shaman#nk	4_F_BRZ_INDOLD,{
 				switch(select("No.:Yes, I can.")) {
 				case 1:
 					mes "[Anori]";
-					mes "Hm...";
-					mes "Well, then.";
+					mes "嗯……";
+					mes "那麼，";
 					mes "If you change your mind you can come to me again.";
 					next;
 					mes "[Anori]";

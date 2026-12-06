@@ -80,7 +80,7 @@ pay_arche,44,124,5	script	Marry Jae	4_F_JOB_BLACKSMITH,{
 	mes "I think you're just about ready.";
 	mes "Now, would you like to enter it now?";
 	next;
-	switch( select( .@menu$, "Enter Weekend Dungeon", "Cancel" ) ) {
+	switch( select( .@menu$, "Enter Weekend Dungeon", "取消" ) ) {
 	case 1:
 		instance_create(.@md_name$);
 		mes "[Marry Jae]";
@@ -95,7 +95,7 @@ pay_arche,44,124,5	script	Marry Jae	4_F_JOB_BLACKSMITH,{
 			mes "There is no Memorial Dungeon registered.";
 			close;
 		case IE_OTHER:
-			mes "An unknown error has occurred.";
+			mes "發生未知錯誤。";
 			close;
 		case IE_OK:
 			mes "[Marry Jae]";
@@ -126,7 +126,7 @@ pay_arche,44,121,5	script	Gift Supplies Clerk	4_F_02,{
 	mes "If you have 5 units of <ITEM>" + getitemname(23143) + "<INFO>23143</INFO></ITEM> or <ITEM>" + getitemname(23142) + "<INFO>23142</INFO></ITEM>, I can pack it for just ^FF0000" + F_InsertComma(.@zeny) + "^000000 Zeny!";
 	mes "Do you want to pack it right now?";
 	next;
-	switch( select( "Cancel", "Growth Elixir Packing", "Job Elixir Packing" ) ) {
+	switch( select( "取消", "Growth Elixir Packing", "Job Elixir Packing" ) ) {
 	case 1:
 		mes "[Gift Supplies Clerk]";
 		mes "Come back whenever you need packaging services!";
@@ -160,7 +160,7 @@ pay_arche,44,121,5	script	Gift Supplies Clerk	4_F_02,{
 	}
 	mes "Confirm to spend " + F_InsertComma(.@zeny) + "z to package 5 <ITEM>" + getitemname(.@item) + "<INFO>" + .@item + "</INFO></ITEM> into <ITEM>" + getitemname(.@box) + "<INFO>" + .@box + "</INFO></ITEM>?";
 	next;
-	if (select( "Yes", "No" ) == 2) {
+	if (select( "是", "否" ) == 2) {
 		mes "[Gift Supplies Clerk]";
 		mes "Come back whenever you need packaging services!";
 		close;
@@ -179,7 +179,7 @@ pay_arche,44,121,5	script	Gift Supplies Clerk	4_F_02,{
 	mes "Before we start setting up the environment here, we'll give you the chance to choose an appropriate difficulty level.";
 	mes "I could make my own choice, but each person handles it differently based on their abilities.";
 	next;
-	switch( select( "Cancel", "Lv60 ~ 79", "Lv80 ~ 99", "Lv100 ~ 119", "Lv120 ~ 139", "Lv140 ~ 159", "Lv160 ~ " ) ) {
+	switch( select( "取消", "Lv60 ~ 79", "Lv80 ~ 99", "Lv100 ~ 119", "Lv120 ~ 139", "Lv140 ~ 159", "Lv160 ~ " ) ) {
 	case 1:
 		end;
 	//Familiar, Skeleton, Zombie

@@ -164,7 +164,7 @@ un_myst,163,38,5	script	Mark	4_M_BLUEMAN,{
 		npctalk "Tamarin: Verity, are you alright? Can you walk?", instance_npcname("Tamarin#room1");
 		next;
 		mes "[Verity]";
-		mes "Ugh...";
+		mes "呃……";
 		cutin "EP15_2_brt_6.bmp",2;
 		npctalk "Verity: Ugh...";
 		next;

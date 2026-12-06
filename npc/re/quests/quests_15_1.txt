@@ -31,7 +31,7 @@ prontera,121,77,3	script	Phantasmagorika Spokesperson#prt::spokesperson	4_F_ZOND
 	mes "[Spokesperson]";
 	mes "If you'd like to join, then form an excavation team and fill out your application.";
 	next;
-	switch( select( "Excavation team? Application?", "Phantasmagorika?", "Bye." ) ) {
+	switch( select( "Excavation team? Application?", "Phantasmagorika?", "再見。" ) ) {
 	case 1:
 		mes "[Spokesperson]";
 		mes "We're recruiting teams of excavators for the research of Phantasmagorika, the newly discovered ruins.";
@@ -103,7 +103,7 @@ OnTouch:
 		mes "" + strcharinfo(0) + ". I don't know how we can survive without you.";
 		next;
 		mes "[Secretary Lime Evenor]";
-		mes "Have you heard?";
+		mes "你聽說了嗎？";
 		mes "An ancient site was just discovered in Juperos.";
 		mes "Rekenber is recruiting adventurers for the excavation of the place,";
 		next;
@@ -151,7 +151,7 @@ moc_para01,38,175,5	script	Secretary Lime Evenor#evtat01	4_F_EDEN_OFFICER,{
 		mes "" + strcharinfo(0) + ". I don't know how we can survive without you.";
 		next;
 		mes "[Secretary Lime Evenor]";
-		mes "Have you heard?";
+		mes "你聽說了嗎？";
 		mes "An ancient site was just discovered in Juperos.";
 		mes "Rekenber is recruiting adventurers for the excavation of the place,";
 		next;
@@ -419,7 +419,7 @@ moc_para01,178,167,3	script	Luke Lapez#atnd03	4_M_EDEN_GUARDER,{
 	}
 	else {
 		cutin "looke_rapez04.bmp",0;
-		mes "Hmm...";
+		mes "嗯……";
 	}
 	close3;
 }
@@ -540,7 +540,7 @@ OnInit:
 verus04,182,168,5	script	Receptionist Nara#atnd06	4_F_HUWOMAN,{
 	mes "[Nara]";
 	if (ep15_1_atnad < 4) {
-		mes "Hello.";
+		mes "你好。";
 		mes "Thank you for using the Phantasmagorika excavation reception desk.";
 		mes "Do you have a referral? Or are you a member of an excavation team?";
 		next;
@@ -555,7 +555,7 @@ verus04,182,168,5	script	Receptionist Nara#atnd06	4_F_HUWOMAN,{
 				mes "[Nara]";
 				mes "Either you have a referral, or you have to be a member of an excavation team.";
 				mes "I'm sorry.";
-				mes "Hm...";
+				mes "嗯……";
 				next;
 				mes "[Nara]";
 				mes "If you don't know a place to get a referral or an excavation team,";
@@ -566,7 +566,7 @@ verus04,182,168,5	script	Receptionist Nara#atnd06	4_F_HUWOMAN,{
 				close;
 			}
 			mes "[Nara]";
-			mes "Hm...";
+			mes "嗯……";
 			mes "I'm sorry, but my hands are tied.";
 			mes "This place is too dangerous for you at this moment.";
 			next;
@@ -583,7 +583,7 @@ verus04,182,168,5	script	Receptionist Nara#atnd06	4_F_HUWOMAN,{
 		}
 	}
 	if (ep15_1_atnad == 4) {
-		mes "Hello.";
+		mes "你好。";
 		mes "Thank you for using the Phantasmagorika excavation reception desk.";
 		mes "Do you have a referral? Or are you a member of an excavation team?";
 		next;
@@ -641,7 +641,7 @@ verus04,182,168,5	script	Receptionist Nara#atnd06	4_F_HUWOMAN,{
 		mes "He'll also have some monster subjugation tasks available for you.";
 		next;
 		mes "[Nara]";
-		mes "Good luck!";
+		mes "祝你好運！";
 		close;
 	}
 	mes "How are you today?";
@@ -1472,7 +1472,7 @@ verus04,144,193,3	script	Ian Atnad#ep152	4_M_IAN,{
 		next;
 		cutin "verus_ian03.bmp",2;
 		mes "[Ian Atnad]";
-		mes "Um...";
+		mes "嗯……";
 		mes ".....!";
 		mes "This... this flavor!";
 		mes "Packed with the juiciness of finely ground beef!";
@@ -1526,7 +1526,7 @@ verus04,144,193,3	script	Ian Atnad#ep152	4_M_IAN,{
 		mes "Have you adjusted to the excavation site?";
 		mes "So what is it this time.";
 		next;
-		switch( select( "About the excavation project", "Converse", "Cancel" ) ) {
+		switch( select( "About the excavation project", "Converse", "取消" ) ) {
 		case 1:
 			callsub S_Daily;
 			close3;
@@ -2299,7 +2299,7 @@ function checkstatusquest;
 		mes "[Wandering Bard]";
 		mes "is rumored to conduct research";
 		mes "whose purpose is noble and questionable at the same time.";
-		mes "Do you know";
+		mes "你知道";
 		mes "what's going on behind the closed doors of the corporation?";
 		next;
 		mes "[Wandering Bard]";
@@ -2642,7 +2642,7 @@ verus04,133,212,4	script	Police Chief Kesler#EP15_1	2_M_SWORDMASTER,{
 		mes "You deserve a reward, but I can't think of anything good.";
 		next;
 		mes "[Police Chief Kesler]";
-		mes "Hm...";
+		mes "嗯……";
 		next;
 		emotion ET_SURPRISE;
 		mes "[Police Chief Kesler]";
@@ -2749,7 +2749,7 @@ verus03,36,113,4	script	Police Officer Salgran#EP15	2_M_THIEFMASTER,{
 	case 0:
 		if (.@quest_5305 == 0) {
 			specialeffect EF_SLEEPATTACK;
-			select("Excuse me.");
+			select("不好意思。");
 			emotion ET_HUK;
 			mes "[Police Officer Salgran]";
 			mes "Ch-Chief Kesler! I-I wasn't dozing off!";
@@ -2828,7 +2828,7 @@ verus03,36,113,4	script	Police Officer Salgran#EP15	2_M_THIEFMASTER,{
 		mes "[Police Officer Salgran]";
 		mes "Wow, I thought you left a minute ago, and you're already back. Did you get rid of the Illegal Leaflets?";
 		next;
-		switch( select( "I did.", "Where can I find them?", "Can I not do this?", "Never mind." ) ) {
+		switch( select( "I did.", "Where can I find them?", "Can I not do this?", "算了。" ) ) {
 		case 1:
 			mes "[Police Officer Salgran]";
 			if (checkquest(5314,HUNTING) == 2) {
@@ -3020,7 +3020,7 @@ verus03,116,36,6	script	Police Officer Gerev#EP15_1D	4_M_ALCHE_A,{
 		emotion ET_HUK;
 		mes "Wow, did you already disarm all the traps?";
 		next;
-		switch( select( "I did!", "Where are the traps?", "I have a more pressing matter at hand.", "Never mind." ) ) {
+		switch( select( "I did!", "Where are the traps?", "I have a more pressing matter at hand.", "算了。" ) ) {
 		case 1:
 			if (ep15_1_mang >= 10) {
 				completequest 5315;// Gerev's Request
@@ -3209,7 +3209,7 @@ verus03,81,241,6	script	Police Officer Seiden#EP15_1	4_M_ORIENT02,{
 		mes "[Police Officer Seiden]";
 		mes "*Chuckle* Did you pick up all the stones?";
 		next;
-		switch( select( "I did.", "Where are they?", "I don't have time for them.", "Never mind." ) ) {
+		switch( select( "I did.", "Where are they?", "I don't have time for them.", "算了。" ) ) {
 		case 1:
 			emotion ET_KIK;
 			mes "[Police Officer Seiden]";
@@ -3413,7 +3413,7 @@ verus04,202,258,4	script	Police Officer Piffs#EP15_1	4_M_SAGE_C,{
 			mes "*Yum Yum* Delish!";
 			next;
 			mes "[" + strcharinfo(0) + "]";
-			mes "Excuse me.";
+			mes "不好意思。";
 			next;
 			emotion ET_HUK;
 			mes "[Police Officer Piffs]";
@@ -3477,7 +3477,7 @@ verus04,202,258,4	script	Police Officer Piffs#EP15_1	4_M_SAGE_C,{
 		emotion ET_QUESTION;
 		mes "Welcome back. Did you find all the herbs?";
 		next;
-		switch( select( "There you go.", "Where can I find them?", "I have a more pressing matter at hand.", "Never mind." ) ) {
+		switch( select( "There you go.", "Where can I find them?", "I have a more pressing matter at hand.", "算了。" ) ) {
 		case 1:
 			mes "[Police Officer Piffs]";
 			if (ep15_1_mang > 9 && countitem(6754) > 9) {
@@ -3692,7 +3692,7 @@ verus03,107,177,3	script	Luke Lapez#atnd09	4_M_EDEN_GUARDER,{
 	next;
 	cutin "looke_rapez01.bmp",0;
 	mes "[Luke]";
-	mes "Alright, alright.";
+	mes "好吧，好吧。";
 	mes "But don't worry.";
 	mes "I'm not stupid.";
 	mes "I'll never put my charges in danger.";
@@ -3968,47 +3968,47 @@ ver_eju,117,35,7	script	Rekenber Mercenary#atd03	4_GEFFEN_08,{
 }
 
 ver_eju,15,151,3	script	Rekenber Guard#atd04	4_M_LGTGUARD,{
-	mes "[Rekenber Guard]";
+	mes "[雷根貝勒守衛]";
 	mes "Are you heading for Phantasmagorika?";
 	mes "It may be difficult to find. Let me give you some directions.";
 	next;
-	mes "[Rekenber Guard]";
+	mes "[雷根貝勒守衛]";
 	mes "Follow the road all the way up, and then head southwest.";
 	mes "Let me mark the location on your mini-map.";
 	viewpoint 1,113,36,0,0x4DFF00;
 	next;
-	mes "[Rekenber Guard]";
+	mes "[雷根貝勒守衛]";
 	mes "This place is fraught with formidable monsters, just like the other parts of the old Juperos.";
 	mes "Be safe in your travels.";
 	close;
 }
 
 juperos_01,48,243,5	script	Rekenber Guard#atd05	4_M_LGTGUARD,{
-	mes "[Rekenber Guard]";
+	mes "[雷根貝勒守衛]";
 	mes "Are you heading for Phantasmagorika?";
 	mes "It may be difficult to find. Let me give you some directions.";
 	next;
-	mes "[Rekenber Guard]";
+	mes "[雷根貝勒守衛]";
 	mes "Go straight east, then follow the road south. You'll see a giant status at a corner.";
 	mes "Let me mark the location on your mini-map.";
 	viewpoint 1,242,87,0,0x4DFF00;
 	next;
-	mes "[Rekenber Guard]";
+	mes "[雷根貝勒守衛]";
 	mes "Who knew there's a hidden place behind a statue? It was pure luck that we found it.";
 	mes "The road to the place is dangerous. Please have safe travel.";
 	close;
 }
 
 juperos_01,242,91,3	script	Rekenber Guard#atd06	4_M_LGTGUARD,{
-	mes "[Rekenber Guard]";
+	mes "[雷根貝勒守衛]";
 	mes "Are you a participant of the Phantasmagorika project?";
 	mes "This is the entrance to the newly discovered ruins in the east.";
 	next;
-	mes "[Rekenber Guard]";
+	mes "[雷根貝勒守衛]";
 	mes "There's a guide on the other side of the entrance to guide you to the excavation site.";
 	mes "Please get in before some monsters pounce on you.";
 	next;
-	mes "[Rekenber Guard]";
+	mes "[雷根貝勒守衛]";
 	mes "Oh, the other side of the entrance is teeming with aggressive robots.";
 	mes "You'd better brace yourself.";
 	close;
@@ -4040,19 +4040,19 @@ OnInit:
 }
 
 verus04,194,165,5	script	Rekenber Guard#ver01	4_M_LGTGUARD,{
-	mes "[Rekenber Guard]";
+	mes "[雷根貝勒守衛]";
 	mes "Are you a member of the Excavation Group?";
 	mes "Our chairman has personally ordered us to see to your safety so that you can focus on your excavation work.";
 	close;
 }
 verus04,203,171,3	script	Rekenber Guard#ver02	4_M_LGTGUARD,{
-	mes "[Rekenber Guard]";
+	mes "[雷根貝勒守衛]";
 	mes "We're here to support your excavation of Verus City.";
 	mes "Let us know if you experience any problems.";
 	close;
 }
 verus04,171,267,3	script	Rekenber Guard#ver03	4_M_LGTGUARD2,{
-	mes "[Rekenber Guard]";
+	mes "[雷根貝勒守衛]";
 	if (Sex == SEX_MALE)
 		mes "I hate using portable johns, but my bladder can't seem to hold very much. What about you?";
 	else
@@ -4377,7 +4377,7 @@ OnTouch_:
 	sleep 5000;
 	npctalk "Um, do you know what's for lunch today?", "Scientist#tevt05";
 	sleep 3000;
-	npctalk "Um...", "Archaeologist#tevt01";
+	npctalk "嗯……", "Archaeologist#tevt01";
 	sleep 5000;
 	npctalk "Some frozen food. I'm just going to eat the bread I saved yesterday.", "Civilization Researcher#tevt04";
 	sleep 5000;
@@ -4435,11 +4435,11 @@ verus04,94,251,3	script	Civilization Researcher#tevt04	4_TOWER_16,{
 }
 
 verus04,94,248,1	script	Scientist#tevt05	4_M_SAGE_C,{
-	mes "[Scientist]";
+	mes "[研究員]";
 	mes "This city's level of mechanical engineering is astonishing.";
 	mes "There's no trace of magic.";
 	next;
-	mes "[Scientist]";
+	mes "[研究員]";
 	mes "But I'm concerned:";
 	mes "rapid development and sudden introduction of advanced technology could do more harm than good.";
 	close;
@@ -4597,7 +4597,7 @@ yuno_fild07,221,155,8	script	Adventurer#ep15_1el04	4_M_ALCHE_B,{
 yuno_fild07,217,155,5	script	Adventurer#ep15_1el05	4_F_ROGUE,{
 	mes "[Adventurer]";
 	mes "I'm impressed by Rekenber's support.";
-	mes "Um...";
+	mes "嗯……";
 	close;
 }
 yuno_fild07,225,166,3	script	Merchant#ep15_1el06	4_CAT_DOWN,{
@@ -4840,7 +4840,7 @@ yuno_fild07,216,157,5	script	Guide Elisha#ep15_1bs	4_F_ZONDAGIRL,{
 			emotion ET_HUK, playerattached();
 			next;
 			mes "[Elisha]";
-			mes "Um...";
+			mes "嗯……";
 			mes "What's wrong with it?";
 			mes "Please give me a moment.";
 			emotion ET_PROFUSELY_SWEAT;
@@ -4922,7 +4922,7 @@ yuno_fild07,216,157,5	script	Guide Elisha#ep15_1bs	4_F_ZONDAGIRL,{
 		mes "Would you like to move to Phantasmagorika?";
 		emotion ET_THROB;
 		next;
-		if (select( "No", "Yes" ) == 1) {
+		if (select( "否", "是" ) == 1) {
 			mes "[Elisha]";
 			mes "Have a good day.";
 			close;
@@ -5038,7 +5038,7 @@ lhz_in01,75,209,3	script	Leitner#ep15_1bs	4_LGTSCIENCE,{
 		mes "- have been registered. -^000000";
 		next;
 		mes "[Leitner]";
-		mes "Alright,";
+		mes "好吧，";
 		mes "you're good to go.";
 		mes "Now you can use the elevator.";
 		ep15_1_elb = 2;
@@ -5250,7 +5250,7 @@ verus04,119,220,3	script	Guide Scarlet#ep15_1bs	4_M_TELEPORTER,{
 		cutin "",255;
 		next;
 		mes "[Scarlet]";
-		mes "And " + .@name$ + ", thank you so much.";
+		mes "以及 " + .@name$ + ", thank you so much.";
 		mes "We could have been in big trouble if it weren't for you.";
 		emotion ET_THANKS;
 		next;
@@ -5331,11 +5331,11 @@ verus04,119,220,3	script	Guide Scarlet#ep15_1bs	4_M_TELEPORTER,{
 			close;
 		}
 		mes "[Scarlet]";
-		mes "Hm...";
+		mes "嗯……";
 		mes "Yes, " + .@name$ + ", your registration has been confirmed.";
 		mes "Would you like to move to the entrance to Juperos?";
 		next;
-		if (select( "No", "Yes" ) == 1) {
+		if (select( "否", "是" ) == 1) {
 			mes "[Scarlet]";
 			mes "Have a good day.";
 			close;
@@ -5351,7 +5351,7 @@ verus04,119,220,3	script	Guide Scarlet#ep15_1bs	4_M_TELEPORTER,{
 
 function	script	excavator_part2	{
 	mes "[Du]";
-	mes "Hm...";
+	mes "嗯……";
 	mes "This place doesn't look as exciting as I thought.";
 	cutin "bu_du3.bmp",2;
 	next;
@@ -5370,7 +5370,7 @@ function	script	excavator_part2	{
 	cutin "bu_mark2.bmp",0;
 	next;
 	mes "[Alph]";
-	mes "Um...";
+	mes "嗯……";
 	mes "The place may not look like much, but the building styles and materials are not like what I've seen in Midgard.";
 	cutin "bu_alp1.bmp",2;
 	next;
@@ -5378,7 +5378,7 @@ function	script	excavator_part2	{
 	mes "Or in Juperos.";
 	next;
 	mes "[Du]";
-	mes "Whoa!";
+	mes "哇！";
 	mes "Guys, come look at this fountain!";
 	emotion ET_HUK, getnpcid(0, "Fountain#ep15_1elb");
 	cutin "bu_du2.bmp",2;
@@ -5488,7 +5488,7 @@ verus04,115,220,5	script	Du#ep15_1elb	4_M_REDMAN,{
 		close3;
 	case 6:
 		mes "[Du]";
-		mes "Whoa!";
+		mes "哇！";
 		mes "Guys, come look at this fountain!";
 		emotion ET_HUK, getnpcid(0, "Fountain#ep15_1elb");
 		cutin "bu_du2.bmp",2;
@@ -5676,7 +5676,7 @@ verus04,116,226,0	script	Fountain#ep15_1elb	HIDDEN_NPC,{
 		cutin "ep143_taang.bmp",2;
 		next;
 		mes "[Alph]";
-		mes "Um...";
+		mes "嗯……";
 		mes "Wait.";
 		cutin "bu_alp3.bmp",2;
 		next;
@@ -5693,7 +5693,7 @@ verus04,116,226,0	script	Fountain#ep15_1elb	HIDDEN_NPC,{
 		cutin "bu_alp1.bmp",2;
 		next;
 		mes "[Alph]";
-		mes "Um...";
+		mes "嗯……";
 		mes "It's too clean. I can't tell anything about it.";
 		cutin "bu_alp2.bmp",2;
 		next;
@@ -5735,7 +5735,7 @@ verus04,116,226,0	script	Fountain#ep15_1elb	HIDDEN_NPC,{
 verus04,95,238,0	script	Sundries#ep15_1elb	HIDDEN_NPC,{
 	if (ep15_1_elb == 7) {
 		mes "[Alph]";
-		mes "Hm...";
+		mes "嗯……";
 		mes "Everything looks too clean.";
 		mes "This site doesn't look like it's as old as we thought it was.";
 		cutin "bu_alp1.bmp",2;
@@ -5923,7 +5923,7 @@ verus04,62,255,0	script	Signboard#ep15_1elb	HIDDEN_NPC,{
 verus03,46,23,3	script	Du#ep15_1elb03	4_M_REDMAN,{
 	if (ep15_1_elb == 10) {
 		mes "[Du]";
-		mes "Whoa...";
+		mes "哇……";
 		mes "I thought this place would be the same as the last one, but it's overrun with machines.";
 		emotion ET_HUK;
 		cutin "bu_du5.bmp",2;
@@ -5959,7 +5959,7 @@ verus03,46,23,3	script	Du#ep15_1elb03	4_M_REDMAN,{
 verus03,44,65,0	script	Fountain#ep15_1elb03	HIDDEN_NPC,{
 	if (ep15_1_elb == 11) {
 		mes "[Alph]";
-		mes "Hm...";
+		mes "嗯……";
 		mes "This place is disturbingly clean.";
 		cutin "bu_alp1.bmp",2;
 		next;

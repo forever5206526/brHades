@@ -13,21 +13,21 @@
 //============================================================ 
 
 -	script	::Airship_Staff_izlude	-1,{
-	mes "[Airship Staff]";
-	mes "Welcome! Would you like";
-	mes "to board the Airship that";
-	mes "departs on the flight which stops";
-	mes "in Juno and Rachel?";
+	mes "[飛空艇職員]";
+	mes "歡迎！你想要";
+	mes "搭乘這艘飛空艇嗎？它";
+	mes "會停靠於";
+	mes "朱諾與拉赫爾。";
 	next;
-	if (select("Board the Airship to Juno/Rachel.:Cancel.") == 1) {
-		mes "[Airship Staff]";
-		mes "The boarding fee is";
-		mes "1,200 zeny. However, this";
-		mes "charged is waived if you use";
-		mes "a Free Ticket for Airship. Now,";
-		mes "would you still like to board?";
+	if (select("搭乘前往朱諾／拉赫爾的飛空艇。:取消。") == 1) {
+		mes "[飛空艇職員]";
+		mes "登機費為";
+		mes "1,200 Zeny。不過，如果你使用";
+		mes "飛空艇免費乘船券，就能";
+		mes "免除這筆費用。那麼，";
+		mes "你還是想搭乘嗎？";
 		next;
-		if (select("Yes:No") == 1) {
+		if (select("是:否") == 1) {
 			if (countitem(7311) > 0) {
 				delitem 7311,1; //Free_Flying_Ship_Ticket
 				warp "airplane_01",244,58;
@@ -38,16 +38,16 @@
 				warp "airplane_01",244,58;
 				end;
 			}
-			mes "[Airship Staff]";
-			mes "I'm sorry, but you don't";
-			mes "have 1,200 zeny to pay";
-			mes "for the boarding fee.";
+			mes "[飛空艇職員]";
+			mes "很抱歉，你沒有";
+			mes "足夠的 Zeny 支付";
+			mes "登機費。";
 			close;
 		}
 	}
-	mes "[Airship Staff]";
-	mes "Thank you and";
-	mes "please come again.";
-	mes "Have a good day~";
+	mes "[飛空艇職員]";
+	mes "謝謝你，";
+	mes "歡迎再次光臨。";
+	mes "祝你有美好的一天～";
 	close;
 }

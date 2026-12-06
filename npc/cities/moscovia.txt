@@ -1,5 +1,5 @@
 //===== rAthena Script =======================================
-//= Moscovia Town
+//= 莫斯科比亞城鎮
 //===== By: ==================================================
 //= Kisuka
 //===== Current Version: =====================================
@@ -7,107 +7,107 @@
 //===== Compatible With: =====================================
 //= rAthena Project
 //===== Description: =========================================
-//= Moscovia Town Script
-//===== Additional Comments: =================================
-//= 1.0 First Version. [Kisuka]
-//= 1.1 Removed villagers (they are part of a quest). [Kisuka]
-//= 1.2 Moved Alberta NPC to pre-re/re paths. [Euphy]
+//= 莫斯科比亞城鎮 Script
+//===== 其他註記： =================================
+//= 1.0 初版。[Kisuka]
+//= 1.1 移除村民 NPC（他們屬於任務內容）。[Kisuka]
+//= 1.2 將艾爾帕蘭 NPC 移至 pre-re／re 路徑。[Euphy]
 //============================================================
 
-// Moscovia Transportation :: mosk_trans
+// 莫斯科比亞交通服務 :: mosk_trans
 //============================================================
 -	script	::PR_Officer_moscovia	-1,{
-	mes "[Moscovia P.R. Officer]";
-	mes "Moscovia! Do you know Moscovia?";
-	mes "the paradise spreading on the endless seas...";
-	mes "Welcome to Moscovia";
-	mes "It's adventurous and mystic.";
+	mes "[莫斯科比亞宣傳官]";
+	mes "莫斯科比亞！你聽說過莫斯科比亞嗎？";
+	mes "那是遼闊無垠海洋上的樂園……";
+	mes "歡迎來到莫斯科比亞";
+	mes "這裡充滿冒險氣息，也神祕迷人。";
 	next;
-	switch(select("About Moscovia...:Go to Moscovia.:Cancel")) {
+	switch(select("關於莫斯科比亞……:前往莫斯科比亞:取消")) {
 		case 1:
-			mes "[Moscovia P.R. Officer]";
-			mes "Moscovia is a beautiful kingdom";
-			mes "on an island located north of Rune-";
-			mes "Midgarts.";
+			mes "[莫斯科比亞宣傳官]";
+			mes "莫斯科比亞是一個美麗的王國，";
+			mes "位於盧恩米德加茲北方的一座島嶼上。";
+			mes "";
 			next;
-			mes "[Moscovia P.R. Officer]";
-			mes "I'm sure that you will be";
-			mes "absolutely fascinated";
-			mes "by Moscovia's beautiful scenery";
-			mes "and gorgeous palace.";
+			mes "[莫斯科比亞宣傳官]";
+			mes "我相信你一定會";
+			mes "深深著迷於莫斯科比亞";
+			mes "美麗的景色";
+			mes "以及壯麗的宮殿。";
 			next;
-			mes "[Moscovia P.R. Officer]";
-			mes "Now that our long winter has";
-			mes "passed,";
-			mes "I'm happy that I can now show you";
-			mes "our gorgeous hometown.";
+			mes "[莫斯科比亞宣傳官]";
+			mes "漫長的冬季終於";
+			mes "結束了，";
+			mes "我很高興現在能帶你欣賞";
+			mes "我們美麗的故鄉。";
 			next;
-			mes "[Moscovia P.R. Officer]";
-			mes "If you feel like visiting Moscovia";
-			mes "take the chance now!";
-			mes "I'll help you to have a nice trip";
-			mes "to Moscovia!";
+			mes "[莫斯科比亞宣傳官]";
+			mes "如果你有意造訪莫斯科比亞，";
+			mes "現在正是好機會！";
+			mes "我會協助你享受一趟愉快的";
+			mes "莫斯科比亞之旅！";
 			close;
 
 		case 2:
-			mes "[Moscovia P.R. Officer]";
-			mes "Ok then, let us start now.";
-			mes "You should pay me 10,000 zeny";
-			mes "to go to Moscovia.";
-			mes "But when you come back,";
-			mes "you don't have to pay.";
+			mes "[莫斯科比亞宣傳官]";
+			mes "好，那我們現在就出發吧。";
+			mes "你需要支付我 10,000 Zeny";
+			mes "才能前往莫斯科比亞。";
+			mes "不過，等你返回時，";
+			mes "就不必再付費了。";
 			next;
-			mes "[Moscovia P.R. Officer]";
-			mes "Can we leave now?";
+			mes "[莫斯科比亞宣傳官]";
+			mes "我們現在可以出發了嗎？";
 			next;
-			if (select("Let's go!:Cancel") == 2) {
-				mes "[Moscovia P.R. Officer]";
-				mes "If you're too busy now,";
-				mes "please tell me again whenever you want.";
-				mes "I'm always ready to guide anyone to Moscovia.";
+			if (select("出發吧！:取消") == 2) {
+				mes "[莫斯科比亞宣傳官]";
+				mes "如果你現在有其他事情要忙，";
+				mes "無論何時想出發，再告訴我一聲就好。";
+				mes "我隨時都能帶任何人前往莫斯科比亞。";
 				close;
 			}
 			if (Zeny < 10000) {
-				mes "[Moscovia P.R. Officer]";
-				mes "I'm sorry but you don't have";
-				mes "enough zeny now";
-				mes "You need 10,000 zeny";
-				mes "to go to Moscovia";
-				mes "Thank you.";
+				mes "[莫斯科比亞宣傳官]";
+				mes "很抱歉，你目前沒有";
+				mes "足夠的 Zeny。";
+				mes "你需要準備 10,000 Zeny";
+				mes "才能前往莫斯科比亞。";
+				mes "謝謝。";
 				close;
 			} else {
-				mes "[Moscovia P.R. Officer]";
-				mes "Ok then, we're leaving now.";
+				mes "[莫斯科比亞宣傳官]";
+				mes "好，那我們現在就出發。";
 				close2;
 				set Zeny,Zeny - 10000;
 				warp "moscovia",163,55;
 				end;
 			}
 		case 3:
-			mes "[Moscovia P.R. Officer]";
-			mes "If you're too busy now,";
-			mes "please tell me again whenever you want.";
-			mes "I'm always ready to guide anyone to Moscovia.";
+			mes "[莫斯科比亞宣傳官]";
+			mes "如果你現在有其他事情要忙，";
+			mes "無論何時想出發，再告訴我一聲就好。";
+			mes "我隨時都能帶任何人前往莫斯科比亞。";
 			close;
 	}
 }
 
 moscovia,166,53,4	script	Moscovia P.R. Officer#2	960,{
-	mes "[Moscovia P.R. Officer]";
-	mes "How was your trip?";
-	mes "Do you have good memories from Moscovia?";
-	mes "A ship is now leaving";
-	mes "for Rune-Midgarts.";
+	mes "[莫斯科比亞宣傳官]";
+	mes "旅程還愉快嗎？";
+	mes "你在莫斯科比亞留下了美好的回憶嗎？";
+	mes "現在有一艘船即將啟航，";
+	mes "返回盧恩米德加茲。";
 	next;
-	if (select("Return to Alberta:Cancel") == 2) {
-		mes "[Moscovia P.R. Officer]";
-		mes "If you want to see more";
-		mes "please take your time.";
+	if (select("返回艾爾帕蘭:取消") == 2) {
+		mes "[莫斯科比亞宣傳官]";
+		mes "如果你還想四處看看，";
+		mes "請慢慢來，不必著急。";
 		close;
 	}
-	mes "[Moscovia P.R. Officer]";
-	mes "Please come and visit soon.";
-	mes "Ok then, Let's get going.";
+	mes "[莫斯科比亞宣傳官]";
+	mes "希望你很快能再來造訪。";
+	mes "好了，那我們出發吧。";
 	close2;
 	if (checkre(0))
 		warp "alberta",244,86;
@@ -120,16 +120,16 @@ moscovia,166,53,4	script	Moscovia P.R. Officer#2	960,{
 // Moscovia Palace :: mos_swan
 //============================================================
 moscovia,253,166,4	script	Soldier#mosk1	966,{
-	mes "[Soldier]";
-	mes "Our dear Csar Alexsay III is in the palace.";
-	mes "He rules over Moscovia.";
-	mes "Please be careful not to cause him any trouble.";
+	mes "[士兵]";
+	mes "我們敬愛的沙皇阿列克謝三世就在宮殿裡。";
+	mes "他統治著整個莫斯科比亞。";
+	mes "請小心行事，別給他添麻煩。";
 	close;
 }
 
 -	script	Soldier#mosk::MoscSoldier	966,{
-	mes "[Soldier]";
-	mes "Please be silent or the Csar will be angry.";
+	mes "[士兵]";
+	mes "請保持安靜，否則沙皇會生氣的。";
 	close;
 }
 mosk_in,118,66,5	duplicate(MoscSoldier)	Soldier#mosk02	966

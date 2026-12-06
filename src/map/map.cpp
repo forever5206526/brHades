@@ -4,12 +4,15 @@
 #include "map.hpp"
 
 #include <cstdlib>
+#include <sstream>
 #include <cmath>
 #include <filesystem>
 #include <fstream>
+#include <mutex>
 
 #include <config/core.hpp>
 
+#include <common/encoding.hpp>
 #include <common/cbasetypes.hpp>
 #include <common/cli.hpp>
 #include <common/core.hpp>
@@ -58,15 +61,18 @@
 using namespace brhades;
 using namespace brhades::server_map;
 
-std::string default_codepage = "";
-
 int32 map_server_port = 3306;
 std::string map_server_ip = "127.0.0.1";
 std::string map_server_id = "ragnarok";
 std::string map_server_pw = "";
 std::string map_server_db = "ragnarok";
+static std::string sql_db_mode;
+static std::string sql_db_pre_db;
+static std::string sql_db_re_db;
+static std::string sql_db_selected_db;
 Sql* mmysql_handle;
 Sql* qsmysql_handle; /// For query_sql
+Sql* sqldb_handle = nullptr; /// Separate PRE/RE item and monster database
 
 int32 db_use_sqldbs = 0;
 char barter_table[32] = "barter";
@@ -4017,17 +4023,19 @@ int32 parse_console(const char* buf){
 int32 map_config_read(const char *cfgName)
 {
 	char line[1024], w1[32], w2[1024];
-	FILE *fp;
-
-	fp = fopen(cfgName,"r");
-	if( fp == nullptr )
-	{
-		ShowError("找不到地圖設定檔：%s。\n", cfgName);
+	std::string fileText;
+	if (!hadepanda_read_text_file(cfgName, fileText)) {
+		ShowError("無法讀取或辨識地圖設定檔：%s。\n", cfgName);
 		return 1;
 	}
-
-	while( fgets(line, sizeof(line), fp) )
-	{
+	std::istringstream stream(fileText);
+	std::string rawLine;
+	while (std::getline(stream, rawLine)) {
+		if (rawLine.size() >= sizeof(line)) {
+			ShowWarning("地圖設定檔 %s 存在過長的資料行，已略過。\n", cfgName);
+			continue;
+		}
+		safestrncpy(line, rawLine.c_str(), sizeof(line));
 		char* ptr;
 
 		if( line[0] == '/' && line[1] == '/' )
@@ -4116,24 +4124,25 @@ int32 map_config_read(const char *cfgName)
 			ShowWarning("設定檔 %s 中有未知的設定項目 '%s'。\n", w1, cfgName);
 	}
 
-	fclose(fp);
 	return 0;
 }
 
 void map_reloadnpc_sub(const char *cfgName)
 {
 	char line[1024], w1[1024], w2[1024];
-	FILE *fp;
-
-	fp = fopen(cfgName,"r");
-	if( fp == nullptr )
-	{
-		ShowError("找不到地圖設定檔：%s。\n", cfgName);
+	std::string fileText;
+	if (!hadepanda_read_text_file(cfgName, fileText)) {
+		ShowError("無法讀取或辨識 NPC 腳本清單：%s。\n", cfgName);
 		return;
 	}
-
-	while( fgets(line, sizeof(line), fp) )
-	{
+	std::istringstream stream(fileText);
+	std::string rawLine;
+	while (std::getline(stream, rawLine)) {
+		if (rawLine.size() >= sizeof(line)) {
+			ShowWarning("NPC 腳本清單 %s 存在過長的資料行，已略過。\n", cfgName);
+			continue;
+		}
+		safestrncpy(line, rawLine.c_str(), sizeof(line));
 		char* ptr;
 
 		if( line[0] == '/' && line[1] == '/' )
@@ -4159,7 +4168,6 @@ void map_reloadnpc_sub(const char *cfgName)
 			ShowWarning("設定檔 %s 中有未知的設定項目 '%s'。\n", w1, cfgName);
 	}
 
-	fclose(fp);
 }
 
 void map_reloadnpc(bool clear)
@@ -4177,15 +4185,19 @@ void map_reloadnpc(bool clear)
 int32 inter_config_read(const char *cfgName)
 {
 	char line[1024],w1[1024],w2[1024];
-	FILE *fp;
-
-	fp=fopen(cfgName,"r");
-	if(fp==nullptr){
-		ShowError("找不到檔案：%s。\n",cfgName);
+	std::string fileText;
+	if (!hadepanda_read_text_file(cfgName, fileText)) {
+		ShowError("無法讀取或辨識資料庫設定檔：%s。\n", cfgName);
 		return 1;
 	}
-	while(fgets(line, sizeof(line), fp))
-	{
+	std::istringstream stream(fileText);
+	std::string rawLine;
+	while (std::getline(stream, rawLine)) {
+		if (rawLine.size() >= sizeof(line)) {
+			ShowWarning("資料庫設定檔 %s 存在過長的資料行，已略過。\n", cfgName);
+			continue;
+		}
+		safestrncpy(line, rawLine.c_str(), sizeof(line));
 		if(line[0] == '/' && line[1] == '/')
 			continue;
 		if( sscanf(line,"%1023[^:]: %1023[^\r\n]",w1,w2) < 2 )
@@ -4236,8 +4248,19 @@ int32 inter_config_read(const char *cfgName)
 		else if (strcmpi(w1, "guild_storage_log") == 0)
 			safestrncpy(guild_storage_log_table, w2, sizeof(guild_storage_log_table));
 		else
-		//Map Server SQL DB
-		if(strcmpi(w1,"map_server_ip")==0)
+		// Map Server SQL DB
+		if (strcmpi(w1, "sql_db_mode") == 0)
+			sql_db_mode = w2;
+		else if (strcmpi(w1, "sql_db_pre_db") == 0)
+			sql_db_pre_db = w2;
+		else if (strcmpi(w1, "sql_db_re_db") == 0)
+			sql_db_re_db = w2;
+		else if(strcmpi(w1,"sql_db_id")==0) { map_server_id = w2; log_db_id = w2; }
+        else if(strcmpi(w1,"sql_db_pw")==0) { map_server_pw = w2; log_db_pw = w2; }
+        else if(strcmpi(w1,"sql_db_db")==0) { map_server_db = w2; log_db_db = w2; }
+        else if(strcmpi(w1,"sql_db_ip")==0) { map_server_ip = w2; log_db_ip = w2; }
+        else if(strcmpi(w1,"sql_db_port")==0) { map_server_port = (uint16)strtoul(w2, nullptr, 10); log_db_port = map_server_port; }
+        else if(strcmpi(w1,"map_server_ip")==0)
 			map_server_ip = w2;
 		else
 		if(strcmpi(w1,"map_server_port")==0)
@@ -4251,13 +4274,9 @@ int32 inter_config_read(const char *cfgName)
 		else
 		if(strcmpi(w1,"map_server_db")==0)
 			map_server_db = w2;
-		else
-		if(strcmpi(w1,"default_codepage")==0)
-			default_codepage = w2;
-		else
-		if(strcmpi(w1,"use_sql_db")==0) {
+		else if(strcmpi(w1,"use_sql_db")==0) {
 			db_use_sqldbs = config_switch(w2);
-			ShowStatus ("Usando SQL dbs: %s\n",w2);
+			ShowStatus ("使用 SQL 資料庫： %s\n",w2);
 		} else
 		if(strcmpi(w1,"log_db_ip")==0)
 			log_db_ip = w2;
@@ -4292,7 +4311,32 @@ int32 inter_config_read(const char *cfgName)
 		if(strcmpi(w1,"import")==0)
 			inter_config_read(w2);
 	}
-	fclose(fp);
+
+	if (!sql_db_mode.empty()) {
+		const char* selected_db = nullptr;
+#ifdef RENEWAL
+		const char* compiled_mode = "re";
+#else
+		const char* compiled_mode = "pre";
+#endif
+
+		if (strcmpi(sql_db_mode.c_str(), "pre") == 0)
+			selected_db = sql_db_pre_db.c_str();
+		else if (strcmpi(sql_db_mode.c_str(), "re") == 0)
+			selected_db = sql_db_re_db.c_str();
+
+		if (selected_db == nullptr || selected_db[0] == '\0') {
+			ShowFatalError("sql_db_mode 必須是 pre 或 re，且需設定對應的 SQL 資料庫名稱。\n");
+			return 1;
+		}
+		if (strcmpi(sql_db_mode.c_str(), compiled_mode) != 0) {
+			ShowFatalError("sql_db_mode=%s 與此 map-server 的 %s 編譯模式不一致。\n", sql_db_mode.c_str(), compiled_mode);
+			return 1;
+		}
+
+		sql_db_selected_db = selected_db;
+		ShowStatus("地圖伺服器模式： %s；核心資料庫： %s；SQL 道具／怪物資料庫： %s；use_sql_db： %s\n", compiled_mode, map_server_db.c_str(), sql_db_selected_db.c_str(), db_use_sqldbs ? "yes" : "no");
+	}
 
 	return 0;
 }
@@ -4318,14 +4362,28 @@ int32 map_sql_init(void)
 		Sql_Free(qsmysql_handle);
 		exit(EXIT_FAILURE);
 	}
-	ShowStatus("地圖伺服器資料庫連線成功！\n");
+	ShowStatus("地圖伺服器核心資料庫連線成功：%s\n", map_server_db.c_str());
 
-	if( !default_codepage.empty() ) {
-		if ( SQL_ERROR == Sql_SetEncoding(mmysql_handle, default_codepage.c_str()) )
-			Sql_ShowDebug(mmysql_handle);
-		if ( SQL_ERROR == Sql_SetEncoding(qsmysql_handle, default_codepage.c_str()) )
-			Sql_ShowDebug(qsmysql_handle);
+	// The PRE/RE database contains only item, monster and monster-skill tables.
+	// Keep it separate from the main map database used by runtime server tables.
+	if (db_use_sqldbs) {
+		if (sql_db_selected_db.empty()) {
+			ShowFatalError("已啟用 use_sql_db，但未設定 PRE／RE SQL 資料庫。\n");
+			exit(EXIT_FAILURE);
+		}
+
+		sqldb_handle = Sql_Malloc();
+		if (SQL_ERROR == Sql_Connect(sqldb_handle, map_server_id.c_str(), map_server_pw.c_str(), map_server_ip.c_str(), map_server_port, sql_db_selected_db.c_str())) {
+			ShowError("無法連線至 SQL 道具／怪物資料庫：使用者='%s'，主機='%s'，連接埠='%d'，資料庫='%s'。\n",
+				map_server_id.c_str(), map_server_ip.c_str(), map_server_port, sql_db_selected_db.c_str());
+			Sql_ShowDebug(sqldb_handle);
+			Sql_Free(sqldb_handle);
+			sqldb_handle = nullptr;
+			exit(EXIT_FAILURE);
+		}
+		ShowStatus("SQL 道具、怪物及怪物技能資料庫連線成功：%s\n", sql_db_selected_db.c_str());
 	}
+
 	return 0;
 }
 
@@ -4336,6 +4394,11 @@ int32 map_sql_close(void)
 	Sql_Free(qsmysql_handle);
 	mmysql_handle = nullptr;
 	qsmysql_handle = nullptr;
+
+	if (sqldb_handle != nullptr) {
+		Sql_Free(sqldb_handle);
+		sqldb_handle = nullptr;
+	}
 
 	if (log_config.sql_logs)
 	{
@@ -4361,10 +4424,6 @@ int32 log_sql_init(void)
 		exit(EXIT_FAILURE);
 	}
 	ShowStatus("" CL_WHITE "[SQL]" CL_RESET ": '" CL_GREEN "已成功連線" CL_RESET "' 至資料庫 '" CL_WHITE "%s" CL_RESET "'.\n", log_db_db.c_str());
-
-	if( !default_codepage.empty() )
-		if ( SQL_ERROR == Sql_SetEncoding(logmysql_handle, default_codepage.c_str()) )
-			Sql_ShowDebug(logmysql_handle);
 
 	return 0;
 }
@@ -4908,116 +4967,88 @@ static int32 cleanup_db_sub(DBKey key, DBData *data, va_list va)
 {
 	return cleanup_sub((struct block_list *)db_data2ptr(data), va);
 }
-int trad_count = 0;
-
-#ifdef TRANSLATION_API
-#define TRANSLATED_DB_NAME "db/translated/database_"
-
-std::map<std::string, std::string> codepage_por_idioma = {
-    {"en", "utf-8"},
-	{"ru", "cp1251"},
-	{"es", "cp1252"},
-	{"de", "cp1252"},
-    {"zh-CN", "gbk"},
-	{"mg", "utf-8"},
-	{"id", "utf-8"},
-    {"fr", "cp1252"},
-	{"pt", "cp1252"},
-	{"th", "tis-620"}
-};
-
-std::map<std::string, unsigned char> ISO639 = {
-    {"en", 0},
-    {"ru", 1},
-    {"es", 2},
-    {"de", 3},
-    {"zh-CN", 4},
-    {"mg", 5},
-    {"id", 6},
-    {"fr", 7},
-    {"pt", 8},
-    {"th", 9}
-};
-
-std::map<std::tuple<std::string, std::string>, std::string> map_dialogue_translations;
-
-void map_set_translate(const std::string& origin, const std::string& lang_type, const std::string& result) {
-    map_dialogue_translations[std::make_tuple(origin, lang_type)] = result;
-}
+#ifdef HADEPANDA_NPC_TRANSLATION_CACHE
+#define TRANSLATED_DB_FILE "db/translated/database_zh-TW.lua"
+static constexpr const char* HADEPANDA_TRANSLATION_TARGET = "zh-TW";
+static std::mutex map_dialogue_translations_mutex;
+static std::map<std::tuple<std::string, std::string>, std::string> map_dialogue_translations;
 
 std::string map_get_translate(const std::string& origin, const std::string& lang_type) {
-    auto it = map_dialogue_translations.find(std::make_tuple(origin, lang_type));
-    if (it != map_dialogue_translations.end()) {
-        return it->second;
-    } else {
-        return ""; // Retorna uma string vazia se a tradução não for encontrada
-    }
+	if (lang_type != HADEPANDA_TRANSLATION_TARGET)
+		return {};
+
+	// 依序嘗試系統字碼頁及常見舊式 NPC 腳本編碼，讓快取鍵與原始檔一致。
+	static constexpr unsigned int source_code_pages[] = { 0, 950, 949, 932, 936, 1252 };
+	std::lock_guard<std::mutex> lock(map_dialogue_translations_mutex);
+	for (unsigned int code_page : source_code_pages) {
+		std::string origin_utf8;
+		if (!hadepanda_codepage_to_utf8(origin, code_page, origin_utf8))
+			continue;
+
+		auto it = map_dialogue_translations.find(std::make_tuple(origin_utf8, lang_type));
+		if (it == map_dialogue_translations.end())
+			continue;
+
+		std::string translated_system_encoding;
+		if (!hadepanda_utf8_to_system_encoding(it->second, translated_system_encoding))
+			return {};
+		return translated_system_encoding;
+	}
+	return {};
 }
 
-// Função para carregar as traduções a partir dos arquivos específicos para cada idioma
-void map_load_translation_db() {
-    for (const auto& lang : codepage_por_idioma) {
-
-        std::string lang_code = lang.first;
-        std::string filename = TRANSLATED_DB_NAME + lang_code + ".lua";
-
- 		auto it = ISO639.find(lang_code);
-		if (it != ISO639.end()) {
-			if(msg_checklangtype(ISO639[lang_code],false) != 1 || lang_code == "en")
-				continue;
+static std::string map_translation_unescape_field(const std::string& value) {
+	std::string decoded;
+	decoded.reserve(value.size());
+	for (size_t i = 0; i < value.size(); ++i) {
+		if (value[i] != '\\' || i + 1 >= value.size()) {
+			decoded.push_back(value[i]);
+			continue;
 		}
+		switch (value[++i]) {
+			case '\\': decoded.push_back('\\'); break;
+			case 'p': decoded.push_back('|'); break;
+			case 'n': decoded.push_back('\n'); break;
+			case 'r': decoded.push_back('\r'); break;
+			default: decoded.push_back('\\'); decoded.push_back(value[i]); break;
+		}
+	}
+	return decoded;
+}
 
-        std::ifstream arquivo(filename, std::ios::binary);
-        if (arquivo.is_open()) {
-            uint64 count = 0, dupcount = 0;
-            std::string frase_original, lang_type, traducao;
-            
-            while (std::getline(arquivo, frase_original, '|')) {
-                std::getline(arquivo, lang_type, '|');
-                std::getline(arquivo, traducao);
-				map_dialogue_translations[std::make_tuple(frase_original, lang_type)] = traducao;
-            }
-            ShowStatus("已完成載入 %" PRIu64 " 筆資料至語系 %s。\n", (uint64)map_dialogue_translations.size(), lang_code.c_str());
-        } else {
-			std::ofstream novoArquivo(filename, std::ios::binary);
-			if (!novoArquivo) {
-				ShowDebug("建立檔案失敗：%s。\n", filename.c_str());
+void map_load_translation_db() {
+	std::lock_guard<std::mutex> lock(map_dialogue_translations_mutex);
+	std::string translationText;
+	if (!hadepanda_read_text_file_utf8(TRANSLATED_DB_FILE, translationText)) {
+		if (!std::filesystem::exists(TRANSLATED_DB_FILE)) {
+			std::ofstream create_file(TRANSLATED_DB_FILE, std::ios::binary);
+			if (!create_file.is_open()) {
+				ShowWarning("\u7121\u6cd5\u5efa\u7acb\u8a18\u61b6\u9ad4\u4e2d NPC \u7ffb\u8b6f\u5feb\u53d6\uff1a%s\n", TRANSLATED_DB_FILE);
 				return;
 			}
-        }
-    }
-	trad_count = map_dialogue_translations.size();
-}
-
-void map_save_translation_db() {
-	if (map_dialogue_translations.empty() || trad_count <= map_dialogue_translations.size())
-		return;
-    for (const auto& lang : codepage_por_idioma) {
-        std::string lang_code = lang.first;
-        std::string encoding = lang.second;
-
-        // Define the file name specific to the language
-        std::string filename = TRANSLATED_DB_NAME + lang_code + ".lua";
-
- 		auto it = ISO639.find(lang_code);
-		if (it != ISO639.end()) {
-			if(msg_checklangtype(ISO639[lang_code],false) != 1 || lang_code == "en")
-				continue;
+			ShowStatus("\u5df2\u5efa\u7acb\u8a18\u61b6\u9ad4\u4e2d NPC \u7ffb\u8b6f\u5feb\u53d6\uff1a%s\n", TRANSLATED_DB_FILE);
+		} else {
+			ShowWarning("\u7121\u6cd5\u8b80\u53d6 NPC \u7ffb\u8b6f\u5feb\u53d6\u6216\u6a94\u6848\u7de8\u78bc\u7121\u6548\uff1a%s\n", TRANSLATED_DB_FILE);
 		}
+		return;
+	}
 
-        std::ofstream arquivo(filename, std::ios::binary); // Open in binary mode to avoid encoding issues
-
-        if (arquivo.is_open()) {
-            for (const auto& par : map_dialogue_translations) {
-                const auto& [frase_original, lang_type] = par.first;
-                if (lang_type == lang_code) { // Only save translations for the corresponding language
-                    const auto& traducao = par.second;
-                    arquivo << frase_original << "|" << lang_type << "|" << traducao << std::endl;
-                }
-            }
-        }
-    }
-	map_dialogue_translations.clear();
+	std::istringstream file(translationText);
+	std::string escaped_origin, language, escaped_translated;
+	uint64 loaded = 0;
+	while (std::getline(file, escaped_origin, '|')) {
+		if (!std::getline(file, language, '|') || !std::getline(file, escaped_translated))
+			break;
+		if (!escaped_translated.empty() && escaped_translated.back() == '\r')
+			escaped_translated.pop_back();
+		if (language == HADEPANDA_TRANSLATION_TARGET) {
+			const std::string origin = map_translation_unescape_field(escaped_origin);
+			const std::string translated = map_translation_unescape_field(escaped_translated);
+			map_dialogue_translations[std::make_tuple(origin, language)] = translated;
+			++loaded;
+		}
+	}
+	ShowStatus("\u5df2\u8f09\u5165 %llu \u7b46\u8a18\u61b6\u9ad4\u4e2d NPC \u7ffb\u8b6f\u5feb\u53d6\u3002\n", static_cast<unsigned long long>(loaded));
 }
 
 #endif
@@ -5044,16 +5075,16 @@ void MapServer::finalize(){
 	do_clear_npc();
 
 	// remove all objects on maps
-	ShowStatus("Limpando %d mapas.\n", map_num);
+	ShowStatus("正在清理 %d 張地圖。\n", map_num);
 	for (int32 i = 0; i < map_num; i++) {
 		struct map_data *mapdata = map_getmapdata(i);
 #ifdef DEBUG
-		ShowStatus("Limpando mapas [%d/%d]: %s..." CL_CLL "\r", i++, map_num, mapdata->name);
+		ShowStatus("正在清理地圖 [%d/%d]： %s..." CL_CLL "\r", i++, map_num, mapdata->name);
 #endif
 		map_foreachinmap(cleanup_sub, i, BL_ALL);
 		channel_delete(mapdata->channel,false);
 	}
-	ShowStatus("Limpados %d mapas." CL_CLL "\n", map_num);
+	ShowStatus("已清理 %d 張地圖。" CL_CLL "\n", map_num);
 
 	id_db->foreach(id_db,cleanup_db_sub);
 	chrif_char_reset_offline();
@@ -5140,9 +5171,7 @@ static int32 map_abort_sub(map_session_data* sd, va_list ap)
 //------------------------------
 void MapServer::handle_crash(){
 
-#ifdef TRANSLATION_API
-	map_save_translation_db();
-#endif
+
 
 	static int32 run = 0;
 	//Save all characters and then flush the inter-connection.
@@ -5299,9 +5328,7 @@ void map_data::copyFlags(const map_data& other) {
 /// Called when a terminate signal is received.
 void MapServer::handle_shutdown(){
 	ShowStatus("正在關閉……\n");
-#ifdef TRANSLATION_API
-	map_save_translation_db();
-#endif
+
 	map_session_data* sd;
 	struct s_mapiterator* iter = mapit_getallusers();
 	for( sd = (TBL_PC*)mapit_first(iter); mapit_exists(iter); sd = (TBL_PC*)mapit_next(iter) )
@@ -5434,7 +5461,7 @@ bool MapServer::initialize( int32 argc, char *argv[] ){
 	do_init_buyingstore();
 	do_init_emotes();
 
-#ifdef TRANSLATION_API
+#ifdef HADEPANDA_NPC_TRANSLATION_CACHE
 	map_load_translation_db();
 #endif
 

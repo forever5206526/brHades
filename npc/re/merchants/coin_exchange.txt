@@ -48,7 +48,7 @@ malangdo,220,167,5	script	Coin Exchanger CX-1	564,{
 	switch(.@i) {
 	case 1:
 		mes "[Coin Exchanger CX-1]";
-		mes "Thank you for coming.";
+		mes "感謝你的光臨。";
 		close;
 	default:
 		.@coin = .@coins[.@i-1];
@@ -58,7 +58,7 @@ malangdo,220,167,5	script	Coin Exchanger CX-1	564,{
 	if (countitem(.@coin) == 0) {
 		mes "[Coin Exchanger CX-1]";
 		mes "You chose a coin that you don't have.";
-		mes "Thank you for coming.";
+		mes "感謝你的光臨。";
 		close;
 	}
 	mes "[Coin Exchanger CX-1]";
@@ -85,19 +85,19 @@ malangdo,220,167,5	script	Coin Exchanger CX-1	564,{
 	.@i = select(.@menu$)-2;
 	if (.@i == -1) {
 		mes "[Coin Exchanger CX-1]";
-		mes "Thank you for coming.";
+		mes "感謝你的光臨。";
 		close;
 	}
 	if (.@exchange_id[.@i] == 0) {
 		mes "[Coin Exchanger CX-1]";
 		mes "This coin is not available to exchange to "+.@exchange_name$[.@i]+" coin.";
-		mes "Thank you for coming.";
+		mes "感謝你的光臨。";
 		close;
 	}
 	if (countitem(.@coin) < .@exchange_rate[.@i]) {
 		mes "[Coin Exchanger CX-1]";
 		mes "You don't have enough coins to exchange to "+.@exchange_name$[.@i]+" coin.";
-		mes "Thank you for coming.";
+		mes "感謝你的光臨。";
 		close;
 	}
 	.@exchange_total = .@exchange_rate[(!.@i)] - .@exchange_loss[(!.@i)];
@@ -161,14 +161,14 @@ L_AddItem:
 	switch(select("Stop:"+.@ven_menu$)) {
 	case 1:
 		mes "[Special Vending Machine]";
-		mes "Thank you for coming.";
+		mes "感謝你的光臨。";
 		close;
 	case 2:
 		if (countitem(6417) < .@cost) {
 			mes "[Special Vending Machine]";
 			mes "Not enough Silvervine Fruit.";
 			mes "Closing the transaction.";
-			mes "Thank you for coming.";
+			mes "感謝你的光臨。";
 			close;
 		}
 		mes "[Special Vending Machine]";
@@ -219,7 +219,7 @@ malangdo,236,179,5	script	Dark Merchant K	554,{
 		mes "Exchanged to ^003399"+(.@coin_amount[.@i]/10)+"^000000 Mora Coin.";
 		next;
 		mes "[Merchant K]";
-		mes "Would you like to continue?";
+		mes "你要繼續嗎？";
 		next;
 	}
 }
@@ -256,7 +256,7 @@ malangdo,233,180,3	script	Dark MachineTX100	564,{
 	.@i = select(.@menu$)-1;
 	if (.@i == 0) {
 		mes "[Dark Machine TX100]";
-		mes "Thank you for coming.";
+		mes "感謝你的光臨。";
 		close;
 	}
 	.@coin = .@coins[.@i];
@@ -304,7 +304,7 @@ malangdo,233,180,3	script	Dark MachineTX100	564,{
 	.@i = select(.@menu$)-2;
 	if (.@i == -1) {
 		mes "[Dark Machine TX100]";
-		mes "Thank you for coming.";
+		mes "感謝你的光臨。";
 		close;
 	}
 	if (.@exchange_id[.@i] == 0) {
@@ -456,7 +456,7 @@ function	script	F_mal_coin	{
 		switch(getarg(2)) {
 		case 1:
 			mes "[Wandering Merchant]";
-			mes "Oh~";
+			mes "哦～";
 			mes "These are rental items, so make sure you know if you have the ^0000FF1 hour^000000 or ^0000FF7 day^000000 version.";
 			next;
 			break;
@@ -472,7 +472,7 @@ function	script	F_mal_coin	{
 		mes .@npc_name$;
 		mes "Well then, do you want to take a look at what I have now?";
 		next;
-		switch(select("Yes:No")) {
+		switch(select("是:否")) {
 		case 1:
 			if (checkweight(1201,1) == 0) {
 				mes .@npc_name$;
@@ -493,7 +493,7 @@ function	script	F_mal_coin	{
 		case 2:
 			mes .@npc_name$;
 			mes "Well, then. I'll see you next time.";
-			mes "Goodbye.";
+			mes "再見。";
 			close;
 		}
 	}
@@ -598,7 +598,7 @@ malangdo,162,146,5	script	Wandering Merchant#mal	495,{
 		if (.@i == 13) {
 			mes "[Wandering Merchant]";
 			mes "Well, then. I'll see you next time.";
-			mes "Goodbye.";
+			mes "再見。";
 			close;
 		}
 		mes "[Wandering Merchant]";
@@ -715,7 +715,7 @@ malangdo,173,145,4	script	Stinky Merchant	496,{
 		if (.@i == 3) {
 			mes "[Stinky Merchant]";
 			mes "Well, then. I'll see you next time.";
-			mes "Goodbye.";
+			mes "再見。";
 			close;
 		}
 		mes "[Stinky Merchant]";
@@ -768,7 +768,7 @@ malangdo,150,135,5	script	Roving Merchant	495,{
 		if (.@i == 5) {
 			mes "[Roving Merchant]";
 			mes "Well, then. I'll see you next time.";
-			mes "Goodbye.";
+			mes "再見。";
 			close;
 		}
 		mes "[Roving Merchant]";
@@ -933,7 +933,7 @@ ecl_in01,64,97,5	script	Slot Expert Nattuer#ecl	436,{
 	mes "[Slot Expert]";
 	mes "Let's confirm for the last time. Is the one you want " + getitemname(.@choice) + "?";
 	next;
-	if (select("Yes:No")==2) {
+	if (select("是:否")==2) {
 		mes "[Slot Expert]";
 		mes "Why don't you talk to me when you know for sure.";
 		close;
@@ -1018,7 +1018,7 @@ ecl_in01,33,98,5	script	Herb Merchant Plafina#a	443,{
 	}
 	if (countitem(6081) < (.cost[.@item]*.@buy) ) {
 		mes "[Herb Merchant]";
-		mes "You don't have enough coins.";
+		mes "你的硬幣不足。";
 		close;
 	}
 	mes "[Herb Merchant]";
@@ -1141,7 +1141,7 @@ ecl_in01,67,39,4	script	Replication Expert Paltu	445,{
 		mes "Ay... Credit purchases are difficult for me.";
 		next;
 		mes "[Paltu]";
-		mes "^0571B0"+getitemname(.@items[.@i])+"^000000 and";
+		mes "^0571B0"+getitemname(.@items[.@i])+"^000000，以及";
 		mes "^E1281E50 Splendide Coins, 4 Crystal Mirrors, 1 Fairy Magic Powder, 10 of each Emerald, Ruby, Sapphire, Topaz, and Zircon^000000 are necessary.";
 		next;
 		mes "[Paltu]";

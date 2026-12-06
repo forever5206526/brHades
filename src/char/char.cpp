@@ -11,7 +11,9 @@
 #include <ctime>
 #include <memory>
 #include <unordered_map>
+#include <sstream>
 
+#include <common/encoding.hpp>
 #include <common/cbasetypes.hpp>
 #include <common/cli.hpp>
 #include <common/core.hpp>
@@ -258,7 +260,7 @@ int32 char_mmo_char_tosql(uint32 char_id, struct mmo_charstatus* p){
 	int32 i = 0;
 	int32 count = 0;
 	int32 diff = 0;
-	char save_status[128]; //For displaying save information. [Skotlex]
+	char save_status[256]; //For displaying save information. [Skotlex]
 	int32 errors = 0; //If there are any errors while saving, "cp" will not be updated at the end.
 	StringBuf buf;
 
@@ -333,7 +335,7 @@ int32 char_mmo_char_tosql(uint32 char_id, struct mmo_charstatus* p){
 			Sql_ShowDebug(sql_handle);
 			errors++;
 		} else
-			strcat(save_status, " status");
+			strcat(save_status, " 狀態資料");
 	}
 
 	//Values that will seldom change (to speed up saving)
@@ -363,7 +365,7 @@ int32 char_mmo_char_tosql(uint32 char_id, struct mmo_charstatus* p){
 			Sql_ShowDebug(sql_handle);
 			errors++;
 		} else
-			strcat(save_status, " status2");
+			strcat(save_status, " 外觀資料");
 	}
 
 	/* Mercenary Owner */
@@ -373,7 +375,7 @@ int32 char_mmo_char_tosql(uint32 char_id, struct mmo_charstatus* p){
 		(p->sword_calls != cp->sword_calls) || (p->sword_faith != cp->sword_faith) )
 	{
 		if (mercenary_owner_tosql(char_id, p))
-			strcat(save_status, " mercenary");
+			strcat(save_status, " 傭兵資料");
 		else
 			errors++;
 	}
@@ -411,7 +413,7 @@ int32 char_mmo_char_tosql(uint32 char_id, struct mmo_charstatus* p){
 				errors++;
 			}
 		}
-		strcat(save_status, " memo");
+		strcat(save_status, " 備忘點");
 	}
 
 	//skills
@@ -451,7 +453,7 @@ int32 char_mmo_char_tosql(uint32 char_id, struct mmo_charstatus* p){
 			}
 		}
 
-		strcat(save_status, " skills");
+		strcat(save_status, " 技能");
 	}
 
 	diff = 0;
@@ -491,7 +493,7 @@ int32 char_mmo_char_tosql(uint32 char_id, struct mmo_charstatus* p){
 				errors++;
 			}
 		}
-		strcat(save_status, " friends");
+		strcat(save_status, " 好友");
 	}
 
 #ifdef HOTKEY_SAVING
@@ -514,12 +516,15 @@ int32 char_mmo_char_tosql(uint32 char_id, struct mmo_charstatus* p){
 			Sql_ShowDebug(sql_handle);
 			errors++;
 		} else
-			strcat(save_status, " hotkeys");
+			strcat(save_status, " 快捷鍵");
 	}
 #endif
 	StringBuf_Destroy(&buf);
-	if (save_status[0]!='\0' && charserv_config.save_log)
-		ShowInfo("角色已儲存：%d - %s：%s。\n", char_id, p->name, save_status);
+	if (save_status[0]!='\0' && charserv_config.save_log) {
+		std::string display_character_name;
+		if (!hadepanda_codepage_to_utf8(p->name, 0, display_character_name)) display_character_name = p->name;
+		ShowInfo("角色資料已儲存（角色 ID：%d，名稱：%s）；更新項目：%s。\n", char_id, display_character_name.c_str(), save_status);
+	}
 
 	if( !errors ){
 		memcpy( cp.get(), p, sizeof( struct mmo_charstatus ) );
@@ -540,12 +545,12 @@ int32 char_memitemdata_to_sql(const struct item items[], int32 max, int32 id, en
 
 	switch (tableswitch) {
 		case TABLE_INVENTORY:
-			printname = "Inventory";
+			printname = "物品欄";
 			tablename = schema_config.inventory_db;
 			selectoption = "char_id";
 			break;
 		case TABLE_CART:
-			printname = "Cart";
+			printname = "手推車";
 			tablename = schema_config.cart_db;
 			selectoption = "char_id";
 			break;
@@ -555,7 +560,7 @@ int32 char_memitemdata_to_sql(const struct item items[], int32 max, int32 id, en
 			selectoption = "account_id";
 			break;
 		case TABLE_GUILD_STORAGE:
-			printname = "Guild Storage";
+			printname = "公會倉庫";
 			tablename = schema_config.guild_storage_db;
 			selectoption = "guild_id";
 			break;
@@ -735,7 +740,11 @@ int32 char_memitemdata_to_sql(const struct item items[], int32 max, int32 id, en
 		errors++;
 	}
 
-	ShowInfo("已將 %s（%d）資料儲存至資料表 %s，對象：%s，ID：%d。\n",printname, stor_id, tablename, selectoption, id);
+	std::string display_table_name;
+	if (!hadepanda_codepage_to_utf8(tablename, 0, display_table_name)) display_table_name = tablename;
+	std::string display_print_name = printname;
+	if (tableswitch == TABLE_STORAGE && !hadepanda_codepage_to_utf8(printname, 0, display_print_name)) display_print_name = printname;
+	ShowInfo("已將 %s（%d）資料儲存至資料表「%s」，條件：%s，ID：%d。\n", display_print_name.c_str(), stor_id, display_table_name.c_str(), selectoption, id);
 	StringBuf_Destroy(&buf);
 	aFree(flag);
 
@@ -751,28 +760,28 @@ bool char_memitemdata_from_sql(struct s_storage* p, int32 max, int32 id, enum st
 
 	switch (tableswitch) {
 		case TABLE_INVENTORY:
-			printname = "Inventory";
+			printname = "物品欄";
 			tablename = schema_config.inventory_db;
 			selectoption = "char_id";
 			storage = p->u.items_inventory;
 			max2 = MAX_INVENTORY;
 			break;
 		case TABLE_CART:
-			printname = "Cart";
+			printname = "手推車";
 			tablename = schema_config.cart_db;
 			selectoption = "char_id";
 			storage = p->u.items_cart;
 			max2 = MAX_CART;
 			break;
 		case TABLE_STORAGE:
-			printname = "Storage";
+			printname = "個人倉庫";
 			tablename = inter_premiumStorage_getTableName(stor_id);
 			selectoption = "account_id";
 			storage = p->u.items_storage;
 			max2 = inter_premiumStorage_getMax(p->stor_id);
 			break;
 		case TABLE_GUILD_STORAGE:
-			printname = "Guild Storage";
+			printname = "公會倉庫";
 			tablename = schema_config.guild_storage_db;
 			selectoption = "guild_id";
 			storage = p->u.items_guild;
@@ -841,7 +850,11 @@ bool char_memitemdata_from_sql(struct s_storage* p, int32 max, int32 id, enum st
 		memcpy(&storage[i], &item, sizeof(item));
 
 	p->amount = i;
-	ShowInfo("已載入 %s 資料至資料表 %s，對象：%s，ID：%d（總數：%d）。\n", printname, tablename, selectoption, id, p->amount);
+	std::string display_table_name;
+	if (!hadepanda_codepage_to_utf8(tablename, 0, display_table_name)) display_table_name = tablename;
+	std::string display_print_name = printname;
+	if (tableswitch == TABLE_STORAGE && !hadepanda_codepage_to_utf8(printname, 0, display_print_name)) display_print_name = printname;
+	ShowInfo("已載入 %s 資料至資料表「%s」，條件：%s，ID：%d（總數：%d）。\n", display_print_name.c_str(), display_table_name.c_str(), selectoption, id, p->amount);
 
 	StringBuf_Destroy(&buf);
 
@@ -1033,7 +1046,7 @@ int32 char_mmo_char_fromsql(uint32 char_id, struct mmo_charstatus* p, bool load_
 
 	memset(p, 0, sizeof(struct mmo_charstatus));
 
-	if (charserv_config.save_log) ShowInfo("收到角色載入要求（角色 ID：%d）。\n", char_id);
+	if (charserv_config.save_log) ShowInfo("正在載入角色資料（角色 ID：%d）。\n", char_id);
 
 	// read char data
 	if( SQL_ERROR == stmt.Prepare( "SELECT "
@@ -1138,13 +1151,13 @@ int32 char_mmo_char_fromsql(uint32 char_id, struct mmo_charstatus* p, bool load_
 	}
 	if( SQL_ERROR == stmt.NextRow() )
 	{
-		ShowError("要求載入不存在的角色 ID：%d！\n", char_id);
+		ShowError("無法載入角色資料（角色 ID：%d）。\n", char_id);
 		return 0;
 	}
 	p->sex = char_mmo_gender(nullptr, p, sex[0]);
 
 	StringBuf_Init(&msg_buf);
-	StringBuf_AppendStr(&msg_buf, " status");
+	StringBuf_AppendStr(&msg_buf, " 狀態資料");
 
 	if (!load_everything) // For quick selection of data when displaying the char menu
 	{
@@ -1166,7 +1179,7 @@ int32 char_mmo_char_fromsql(uint32 char_id, struct mmo_charstatus* p, bool load_
 	{
 		memcpy(&p->memo_point[i], &tmp_point, sizeof(tmp_point));
 	}
-	StringBuf_AppendStr(&msg_buf, " memo");
+	StringBuf_AppendStr(&msg_buf, " 備忘點");
 
 	//read skill
 	//`skill` (`char_id`, `id`, `lv`)
@@ -1189,7 +1202,7 @@ int32 char_mmo_char_fromsql(uint32 char_id, struct mmo_charstatus* p, bool load_
 		else
 			ShowWarning("mmo_char_fromsql：忽略無效技能（技能 ID=%u，等級=%u），角色：%s（帳號 ID=%d，角色 ID=%d）。\n", tmp_skill.id, tmp_skill.lv, p->name, p->account_id, p->char_id);
 	}
-	StringBuf_Printf(&msg_buf, " %d skills", skill_count);
+	StringBuf_Printf(&msg_buf, " %d 項技能", skill_count);
 
 	//read friends
 	//`friends` (`char_id`, `friend_id`)
@@ -1203,7 +1216,7 @@ int32 char_mmo_char_fromsql(uint32 char_id, struct mmo_charstatus* p, bool load_
 
 	for( i = 0; i < MAX_FRIENDS && SQL_SUCCESS == stmt.NextRow(); ++i )
 		memcpy(&p->friends[i], &tmp_friend, sizeof(tmp_friend));
-	StringBuf_AppendStr(&msg_buf, " friends");
+	StringBuf_AppendStr(&msg_buf, " 好友");
 
 #ifdef HOTKEY_SAVING
 	//read hotkeys
@@ -1224,16 +1237,19 @@ int32 char_mmo_char_fromsql(uint32 char_id, struct mmo_charstatus* p, bool load_
 		else
 			ShowWarning("mmo_char_fromsql：忽略無效快捷鍵（快捷鍵=%d，類型=%u，ID=%u，等級=%u），角色：%s（帳號 ID=%d，角色 ID=%d）。\n", hotkey_num, tmp_hotkey.type, tmp_hotkey.id, tmp_hotkey.lv, p->name, p->account_id, p->char_id);
 	}
-	StringBuf_AppendStr(&msg_buf, " hotkeys");
+	StringBuf_AppendStr(&msg_buf, " 快捷鍵");
 #endif
 
 	/* Mercenary Owner DataBase */
 	mercenary_owner_fromsql(char_id, p);
-	StringBuf_AppendStr(&msg_buf, " mercenary");
+	StringBuf_AppendStr(&msg_buf, " 傭兵");
 
 
-	if (charserv_config.save_log)
-		ShowInfo("角色已載入（%d - %s）：%s\n", char_id, p->name, StringBuf_Value(&msg_buf)); //ok. all data load successfully!
+	if (charserv_config.save_log) {
+		std::string display_character_name;
+		if (!hadepanda_codepage_to_utf8(p->name, 0, display_character_name)) display_character_name = p->name;
+		ShowInfo("角色資料已載入（角色 ID：%d，名稱：%s）；載入項目：%s。\n", char_id, display_character_name.c_str(), StringBuf_Value(&msg_buf));
+	}
 
 	std::shared_ptr<struct mmo_charstatus> cp = util::umap_find( char_get_chardb(), char_id );
 
@@ -2255,16 +2271,21 @@ TIMER_FUNC(char_clan_member_cleanup){
 // Rewrote: Anvanced subnet check [LuzZza]
 //----------------------------------
 int32 char_lan_config_read(const char *lancfgName) {
-	FILE *fp;
 	int32 line_num = 0, s_subnet=ARRAYLENGTH(subnet);
 	char line[1024], w1[64], w2[64], w3[64], w4[64];
-
-	if((fp = fopen(lancfgName, "r")) == nullptr) {
-		ShowWarning("找不到 LAN 支援設定檔：%s。\n", lancfgName);
+	std::string fileText;
+	if (!hadepanda_read_text_file(lancfgName, fileText)) {
+		ShowWarning("無法讀取或辨識 LAN 支援設定檔：%s。\n", lancfgName);
 		return 1;
 	}
-
-	while(fgets(line, sizeof(line), fp)) {
+	std::istringstream stream(fileText);
+	std::string rawLine;
+	while (std::getline(stream, rawLine)) {
+		if (rawLine.size() >= sizeof(line)) {
+			ShowWarning("LAN 設定檔 %s 存在過長的資料行，已略過。\n", lancfgName);
+			continue;
+		}
+		safestrncpy(line, rawLine.c_str(), sizeof(line));
 		line_num++;
 		if ((line[0] == '/' && line[1] == '/') || line[0] == '\n' || line[1] == '\n')
 			continue;
@@ -2300,7 +2321,6 @@ int32 char_lan_config_read(const char *lancfgName) {
 	if( subnet_count > 1 ) /* only useful if there is more than 1 */
 		ShowStatus("已讀取 %d 個子網路資訊。\n", subnet_count);
 
-	fclose(fp);
 	return 0;
 }
 
@@ -2586,14 +2606,19 @@ bool char_checkdb(void){
 
 void char_sql_config_read(const char* cfgName) {
 	char line[1024], w1[1024], w2[1024];
-	FILE* fp;
-
-	if ((fp = fopen(cfgName, "r")) == nullptr) {
-		ShowError("找不到檔案：%s。\n", cfgName);
+	std::string fileText;
+	if (!hadepanda_read_text_file(cfgName, fileText)) {
+		ShowError("無法讀取或辨識資料庫設定檔：%s。\n", cfgName);
 		return;
 	}
-
-	while(fgets(line, sizeof(line), fp)) {
+	std::istringstream stream(fileText);
+	std::string rawLine;
+	while (std::getline(stream, rawLine)) {
+		if (rawLine.size() >= sizeof(line)) {
+			ShowWarning("資料庫設定檔 %s 存在過長的資料行，已略過。\n", cfgName);
+			continue;
+		}
+		safestrncpy(line, rawLine.c_str(), sizeof(line));
 		if(line[0] == '/' && line[1] == '/')
 			continue;
 
@@ -2610,6 +2635,8 @@ void char_sql_config_read(const char* cfgName) {
 			safestrncpy(schema_config.inventory_db, w2, sizeof(schema_config.inventory_db));
 		else if(!strcmpi(w1,"charlog_db"))
 			safestrncpy(schema_config.charlog_db, w2, sizeof(schema_config.charlog_db));
+		else if(!strcmpi(w1,"storage_db"))
+			safestrncpy(schema_config.storage_db, w2, sizeof(schema_config.storage_db));
 		else if(!strcmpi(w1,"skill_db"))
 			safestrncpy(schema_config.skill_db, w2, sizeof(schema_config.skill_db));
 		else if(!strcmpi(w1,"interlog_db"))
@@ -2686,7 +2713,6 @@ void char_sql_config_read(const char* cfgName) {
 		else if(!strcmpi(w1,"import"))
 			char_sql_config_read(w2);
 	}
-	fclose(fp);
 	ShowInfo("已完成讀取：%s。\n", cfgName);
 }
 
@@ -2699,7 +2725,7 @@ void char_set_default_sql(){
 	safestrncpy(schema_config.cart_db,"cart_inventory",sizeof(schema_config.cart_db));
 	safestrncpy(schema_config.inventory_db,"inventory",sizeof(schema_config.inventory_db));
 	safestrncpy(schema_config.charlog_db,"charlog",sizeof(schema_config.charlog_db));
-	safestrncpy(schema_config.storage_db,"storage",sizeof(schema_config.storage_db));
+	safestrncpy(schema_config.storage_db,"個人倉庫資料",sizeof(schema_config.storage_db));
 	safestrncpy(schema_config.interlog_db,"interlog",sizeof(schema_config.interlog_db));
 	safestrncpy(schema_config.skill_db,"skill",sizeof(schema_config.skill_db));
 	safestrncpy(schema_config.memo_db,"memo",sizeof(schema_config.memo_db));
@@ -2923,14 +2949,19 @@ void char_config_split_startitem(char *w1_value, char *w2_value, struct startite
 
 bool char_config_read(const char* cfgName, bool normal){
 	char line[1024], w1[1024], w2[1024];
-	FILE* fp = fopen(cfgName, "r");
-
-	if (fp == nullptr) {
-		ShowError("找不到設定檔：%s。\n", cfgName);
+	std::string fileText;
+	if (!hadepanda_read_text_file(cfgName, fileText)) {
+		ShowError("無法讀取或辨識角色伺服器設定檔：%s。\n", cfgName);
 		return false;
 	}
-
-	while(fgets(line, sizeof(line), fp)) {
+	std::istringstream stream(fileText);
+	std::string rawLine;
+	while (std::getline(stream, rawLine)) {
+		if (rawLine.size() >= sizeof(line)) {
+			ShowWarning("角色伺服器設定檔 %s 存在過長的資料行，已略過。\n", cfgName);
+			continue;
+		}
+		safestrncpy(line, rawLine.c_str(), sizeof(line));
 		if (line[0] == '/' && line[1] == '/')
 			continue;
 
@@ -3125,7 +3156,6 @@ bool char_config_read(const char* cfgName, bool normal){
 			char_config_read(w2, normal);
 		}
 	}
-	fclose(fp);
 
 	ShowInfo("已完成讀取：%s。\n", cfgName);
 	return true;
@@ -3212,7 +3242,7 @@ bool CharacterServer::initialize( int32 argc, char *argv[] ){
 	if (strcmp(charserv_config.userid, "s1")==0 && strcmp(charserv_config.passwd, "p1")==0) {
 		ShowWarning("不建議使用預設的使用者名稱／密碼 s1/p1。\n");
 		ShowNotice("請編輯 'login' 資料表，建立專用的跨伺服器帳號／密碼（性別欄位設為 'S'）。\n");
-		ShowNotice("接著修改 conf/char_athena.conf（或 conf/import/char_conf.txt）中的跨伺服器帳號／密碼設定。\n");
+		ShowNotice("接著修改 conf/char_athena.conf 中的跨伺服器帳號／密碼設定。\n");
 	}
 #endif
 
@@ -3227,9 +3257,9 @@ bool CharacterServer::initialize( int32 argc, char *argv[] ){
 		ip2str(addr_[0], ip_str);
 
 		if (naddr_ > 1)
-			ShowStatus("Multiplas interfaces detectadas..  usando %s de IP\n", ip_str);
+			ShowStatus("偵測到多個網路介面，使用 IP 位址 %s\n", ip_str);
 		else
-			ShowStatus("Ajustando para %s o IP \n", ip_str);
+			ShowStatus("將 IP 位址設定為 %s \n", ip_str);
 		if (!(charserv_config.login_ip) ) {
 			safestrncpy(charserv_config.login_ip_str, ip_str, sizeof(charserv_config.login_ip_str));
 			charserv_config.login_ip = str2ip(charserv_config.login_ip_str);
@@ -3268,7 +3298,7 @@ bool CharacterServer::initialize( int32 argc, char *argv[] ){
 
 	//check db tables
 	if(charserv_config.char_check_db && char_checkdb() == 0){
-		ShowFatalError("角色伺服器資料庫缺少必要資料表，請依照 sql-files/main.sql 的結構建立資料表。\n");
+		ShowFatalError("角色伺服器資料庫缺少必要資料表，請依照 sql-files/hadepanda_full_install.sql 的結構建立資料表。\n");
 		return false;
 	}
 	//Cleaning the tables for nullptr entrys @ startup [Sirius]
@@ -3293,7 +3323,7 @@ bool CharacterServer::initialize( int32 argc, char *argv[] ){
 
 	do_init_chcnslif();
 
-	ShowStatus("O char-server esta " CL_GREEN "pronto" CL_RESET " (o servidor esta escutando na porta %d).\n\n", charserv_config.char_port);
+	ShowStatus("角色伺服器已" CL_GREEN "就緒" CL_RESET "（正在監聽連接埠 %d）。\n\n", charserv_config.char_port);
 
 	return true;
 }

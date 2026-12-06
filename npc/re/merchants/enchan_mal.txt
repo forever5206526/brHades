@@ -642,7 +642,7 @@ L_Socket:
 		mes "[Mayomayo]";
 		mes "I will only initialize the enchant effect without touching previous refined level and cards.";
 		next;
-		if (select( "Stop", "Continue" ) == 1) {
+		if (select( "Stop", "繼續" ) == 1) {
 			mes "[Mayomayo]";
 			mes "If you change your mind, come back anytime.";
 			close;

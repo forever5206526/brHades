@@ -34,7 +34,7 @@ ayo_fild01,44,241,5	script	Lella#LeafCat_Hunt	877,{
 				mes "Are you sure that you want to stop hunting?";
 				mes "Any progress that you've made will be erased";
 				next;
-				switch(select("Yes:No")) {
+				switch(select("是:否")) {
 				case 1:
 					mes "[Lella]";
 					mes "Ok then, well come back here if you change your mind.";
@@ -74,7 +74,7 @@ ayo_fild01,44,241,5	script	Lella#LeafCat_Hunt	877,{
 				mes "Are you sure that you want to stop hunting?";
 				mes "Any progress that you've made will be erased";
 				next;
-				switch(select("Yes:No")) {
+				switch(select("是:否")) {
 				case 1:
 					mes "[Lella]";
 					mes "Ok then, well come back here if you change your mind.";
@@ -115,7 +115,7 @@ ayo_fild01,44,241,5	script	Lella#LeafCat_Hunt	877,{
 				mes "Are you sure that you want to stop hunting?";
 				mes "Any progress that you've made will be erased";
 				next;
-				switch(select("Yes:No")) {
+				switch(select("是:否")) {
 				case 1:
 					mes "[Lella]";
 					mes "Ok then, well come back here if you change your mind.";

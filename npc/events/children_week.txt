@@ -16,57 +16,57 @@
 prontera,146,91,5	script	Pandit chacha#child07	61,{
 	if (BaseLevel > 50) {
 		mes "[Pandit chacha]";
-		mes "Hahaha~";
-		mes "It is special day, comes only one time in a year.";
-		mes "If you see little adventurers around you send to me~";
-		mes "I will give the special gift.";
+		mes "哈哈哈～";
+		mes "這是一年之中只會出現一次的特別日子。";
+		mes "如果你看到身邊有小小冒險者，請帶他們來找我～";
+		mes "我會送給他們特別的禮物。";
 		close;
 	} else if (BaseLevel < 20) {
 		mes "[Pandit chacha]";
-		mes "Hahaha~";
-		mes "You are a baby adventurer not little adventurer.";
-		mes "When you more grow up, come back again. hahaha.";
+		mes "哈哈哈～";
+		mes "你還是個新手冒險者，還稱不上小小冒險者。";
+		mes "等你再長大一些，就再回來吧。哈哈哈。";
 		close;
 	} else if (oversea_event9 < 1) {
 		mes "[Pandit chacha]";
-		mes "Hahaha~";
-		mes "Welcome, little adventurers!";
-		mes "Today is special day, isn't it~?";
-		mes "I would like to give the small gift to little adventurer...";
-		mes "What about you? Do you want to take it?";
+		mes "哈哈哈～";
+		mes "歡迎各位小小冒險者！";
+		mes "今天是個特別的日子，對吧～？";
+		mes "我想送給小小冒險者一份小禮物……";
+		mes "你呢？想收下這份禮物嗎？";
 		next;
-		if(select("No. I will take it later.:Sure, I want.") == 1) {
+		if(select("不了，我晚點再拿。:好啊，我想要。") == 1) {
 			mes "[Pandit chacha]";
-			mes "That's too bad.... hum...";
-			mes "I gathered some stuffs from far a way world to make it....";
-			mes "Whenever come back again if you want it...";
+			mes "真可惜……嗯……";
+			mes "我從遙遠的世界收集了一些材料，才製作出這份禮物……";
+			mes "如果你之後想要，隨時都可以再回來……";
 			close;
 		}
 		set oversea_event9,1;
 		getitem 11705,10; //Special_White_Potion
 		mes "[Pandit chacha]";
-		mes "Look. This is a child Potion.";
-		mes "The weight is just 1 but recover much HP.";
-		mes "If you want to get more, bring the 1 Wedding Bouquet and 1 Witherless Rose.";
+		mes "你看，這是兒童藥水。";
+		mes "重量只有 1，卻能恢復大量 HP。";
+		mes "如果你想再拿一些，請帶來 1 個 Wedding Bouquet 和 1 個 Witherless Rose。";
 		close;
 	} else if (oversea_event9 == 1) {
 		if (countitem(745) > 0 && countitem(748) > 0) {
 			mes "[Pandit chacha]";
-			mes "Ahha!!";
-			mes "You have remembered my beautiful composition.";
-			mes "You did good work.";
-			mes "Could you give me 1 Wedding Bouquet and 1 Witherless Rose? ";
+			mes "啊哈！！";
+			mes "你還記得我精心調製的配方。";
+			mes "你做得很好。";
+			mes "可以給我 1 個 Wedding Bouquet 和 1 個 Witherless Rose 嗎？";
 			next;
-			if(select("Not yet.:Sure, take it.") == 1) {
+			if(select("還沒準備好。:好，拿去吧。") == 1) {
 				mes "[Pandit chacha]";
-				mes "If you are not prepared yet, call me when you ready.";
+				mes "如果你還沒準備好，等準備好了再來找我。";
 				close;
 			}
 			mes "[Pandit chacha]";
-			mes "Hahaha~";
-			mes "Oh~ you get it.";
-			mes "Here, I will exchange to the 50 child potion.";
-			mes "Once you get this 50 child potion, I won't give any more.";
+			mes "哈哈哈～";
+			mes "喔～你明白了。";
+			mes "來，我會把材料兌換成 50 瓶兒童藥水。";
+			mes "領取這 50 瓶兒童藥水後，我就不會再提供了。";
 			close2;
 			delitem 745,1; //Wedding_Bouquet
 			delitem 748,1; //Witherless_Rose
@@ -75,12 +75,12 @@ prontera,146,91,5	script	Pandit chacha#child07	61,{
 			end;
 		}
 		mes "[Pandit chacha]";
-		mes "Little adventurers, you should bring the 1 Wedding Bouquet and 1 Witherless Rose.";
-		mes "If you bring these stuffs I will exchange them for child Potion. ";
+		mes "小小冒險者，請帶來 1 個 Wedding Bouquet 和 1 個 Witherless Rose。";
+		mes "只要帶來這些材料，我就會幫你兌換成兒童藥水。";
 		close;
 	}
 	mes "[Pandit chacha]";
-	mes "Hahaha~";
-	mes "Are you enjoying children week~?";
+	mes "哈哈哈～";
+	mes "兒童週過得開心嗎～？";
 	close;
 }

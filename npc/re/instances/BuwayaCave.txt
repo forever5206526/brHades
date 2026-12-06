@@ -18,7 +18,7 @@
 //============================================================
 ma_fild02,312,317,5	script	Guard#buwaya_cave	570,{
 	if (BaseLevel < 130) {
-		mes "[Guard]";
+		mes "[守衛]";
 		mes "People under ^ff0000level 130^000000";
 		mes "cannot enter this place.";
 		mes "This place is dangerous. Please go back.";
@@ -29,33 +29,33 @@ ma_fild02,312,317,5	script	Guard#buwaya_cave	570,{
 	set .@md_name$,"Buwaya Cave";
 
 	if (!.@party_id) {
-		mes "[Guard]";
+		mes "[守衛]";
 		mes "Buwaya is dangerous.";
 		mes "Please come back after you form a";
 		mes "team with other people.";
 		close;
 	}
 	if (is_party_leader() == true) {
-		mes "[Guard]";
+		mes "[守衛]";
 		mes "This place is dangerous. Please go back.";
 		mes "If you dont have any business here, please go back.";
 		next;
 		while(1) {
 			switch(select("Why is it so dangerous?:I'm here to hunt down Buwaya.:End conversation.")) {
 			case 1:
-				mes "[Guard]";
+				mes "[守衛]";
 				mes "Recently, there has been a case";
 				mes "where villagers have disappeared.";
 				mes "After investigating the tracks, ";
 				mes "we found out the giant monster Buwaya";
 				mes "was responsible.";
 				next;
-				mes "[Guard]";
+				mes "[守衛]";
 				mes "Soldiers and mercenaries have been dispatched to ";
 				mes "hunt down Buwaya, but were never";
 				mes "completely successful.";
 				next;
-				mes "[Guard]";
+				mes "[守衛]";
 				mes "Buwaya is still kidnapping";
 				mes "the villagers to this day.";
 				mes "Please gather some people to get rid of Buwaya.";
@@ -66,7 +66,7 @@ ma_fild02,312,317,5	script	Guard#buwaya_cave	570,{
 				if (.@playtime == -1) {
 					// fall through
 				} else if (.@playtime == 0 || .@playtime == 1) {
-					mes "[Guard]";
+					mes "[守衛]";
 					mes "Buwaya is still hiding.";
 					mes "Even if you enter now, Buwaya will not come out. ";
 					mes "Please come back later.";
@@ -76,25 +76,25 @@ ma_fild02,312,317,5	script	Guard#buwaya_cave	570,{
 					// fall through
 				}
 				if (instance_create(.@md_name$) < 0) {
-					mes "[Guard]";
+					mes "[守衛]";
 					mes "Party name is... "+getpartyname(.@party_id)+".";
 					mes "Party leader is... "+strcharinfo(0);
 					mes "^0000ff"+.@md_name$+"^000000 cannot be opened now.";
 					mes "Please try a moment later.";
 					close;
 				}
-				mes "[Guard]";
+				mes "[守衛]";
 				mes "I will open up the tunnel to ^0000ff"+.@md_name$+"^000000.";
 				mes "I wish you good luck.";
 				close;
 			case 3:
-				mes "[Guard]";
+				mes "[守衛]";
 				mes "This place is dangerous. You cannot enter.";
 				close;
 			}
 		}
 	} else {
-		mes "[Guard]";
+		mes "[守衛]";
 		mes "Let me talk with the party leader.";
 		mes "Please call forth the leader.";
 		close;
@@ -105,7 +105,7 @@ ma_fild02,315,323,0	script	Cave Entrance#buwaya	45,2,2,{
 	end;
 OnTouch:
 	if (BaseLevel < 130) {
-		mes "[Guard]";
+		mes "[守衛]";
 		mes "People under ^ff0000level 130^000000";
 		mes "cannot enter this place.";
 		mes "This place is dangerous. Please go back.";
@@ -115,7 +115,7 @@ OnTouch:
 	if (.@playtime == -1) {
 		// fall through
 	} else if (.@playtime == 0 || .@playtime == 1) {
-		mes "[Guard]";
+		mes "[守衛]";
 		mes "Buwaya is still hiding.";
 		mes "Even if you enter now, Buwaya will not come out.";
 		mes "Please come back later.";
@@ -128,13 +128,13 @@ OnTouch:
 	case 1:
 		switch(instance_enter("Buwaya Cave")) {
 		case IE_OTHER:
-			mes "[Guard]";
+			mes "[守衛]";
 			mes "Oh, now is not a good time.";
 			mes "Please try again a moment later.";
 			close;
 		case IE_NOINSTANCE:
 		case IE_NOMEMBER:
-			mes "[Guard]";
+			mes "[守衛]";
 			mes "This place is dangerous. Please do not enter.";
 			close;
 		case IE_OK:
@@ -147,7 +147,7 @@ OnTouch:
 			close;
 		}
 	case 2:
-		mes "[Guard]";
+		mes "[守衛]";
 		mes "You must value your life.";
 		mes "It is better to think carefully before you act.";
 		close;

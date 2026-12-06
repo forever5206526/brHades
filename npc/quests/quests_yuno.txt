@@ -171,7 +171,7 @@ yuno_in01,17,30,5	script	Wagan#juno	85,{
 		if (select("Leave it to me.:I wish your village luck in doing so.") == 1) {
 			if (Class == Job_Novice) {
 				mes "[Wagan]";
-				mes "Hmm...";
+				mes "嗯……";
 				mes "Thanks for the offer, but I don't think this is something that you could do...";
 				next;
 				mes "[Wagan]";
@@ -210,7 +210,7 @@ yuno_in01,17,30,5	script	Wagan#juno	85,{
 			mes "He's talkative, so if you approach him, he'll tell you all you need to know.";
 			next;
 			mes "[Wagan]";
-			mes "Yeah...";
+			mes "是啊……";
 			mes "I've been thinking of this plan for a while...";
 			close;
 		}
@@ -344,7 +344,7 @@ yuno_in01,19,183,5	script	Kato#juno	55,{
 		}
 		mes "[Kato]";
 		mes ".........................";
-		mes "Okay...";
+		mes "好的……";
 		mes "Um... Hey.";
 		close;
 	}
@@ -413,7 +413,7 @@ yuno_in03,178,43,0	script	CiCi#juno	121,{
 	}
 	else {
 		mes "[CiCi]";
-		mes "Hmmm...";
+		mes "嗯……";
 		mes "I want to improve the Riding Engine in a new way, but I lack the parts I need...";
 		next;
 		mes "[CiCi]";
@@ -427,7 +427,7 @@ yuno_in03,178,43,0	script	CiCi#juno	121,{
 yuno_in01,103,157,3	script	Bain#juno	98,{
 	if (checkweight(1201,1) == 0) {
 		mes "- Wait a minute !! -";
-		mes "- Currently you're carrying -";
+		mes "－你目前攜帶的物品－";
 		mes "- too many items with you. -";
 		mes "- Please try again -";
 		mes "- after you lose some weight. -";
@@ -559,7 +559,7 @@ S_DelItems:
 yuno_in01,100,153,7	script	Bajin	47,0,0,{
 	if (checkweight(1201,1) == 0) {
 		mes "- Wait a minute !! -";
-		mes "- Currently you're carrying -";
+		mes "－你目前攜帶的物品－";
 		mes "- too many items with you. -";
 		mes "- Please try again -";
 		mes "- after you lose some weight. -";
@@ -695,7 +695,7 @@ yuno,157,87,4	script	A Citizen of Juno#juno	102,{
 	next;
 	if (dmdswrd_Q == 23) {
 		mes "[Shalima]";
-		mes "Oh...?";
+		mes "哦……？";
 		mes "what is that shining object you're carrying with you? Isn't that...?";
 		next;
 		mes "[Shalima]";
@@ -1121,7 +1121,7 @@ yuno,213,298,4	script	Sage Esklah#juno	735,{
 				mes "Now stop whining";
 				mes "and go bring...";
 				mes "^3355FF2 Brigan^000000 and";
-				mes "^3355FF1 Phracon^000000.";
+				mes "^3355FF1 個鐵礦石^000000。";
 				mes "Now isn't that simple?";
 				mes "Muhahahaha!!";
 				set dmdswrd_Q,29;
@@ -1139,7 +1139,7 @@ yuno,213,298,4	script	Sage Esklah#juno	735,{
 		case 29:
 			if (countitem(7054) > 1 && countitem(1010) > 0) {
 				mes "[Esklah]";
-				mes "Now...";
+				mes "所以……";
 				mes "Show me";
 				mes "what you brought.";
 				mes "That's 2 Brigan and...";
@@ -1149,7 +1149,7 @@ yuno,213,298,4	script	Sage Esklah#juno	735,{
 				delitem 1010,1; //Phracon
 				next;
 				mes "[Esklah]";
-				mes "Hmm...";
+				mes "嗯……";
 				mes "Let's see...";
 				mes "There, it's finished.";
 				next;

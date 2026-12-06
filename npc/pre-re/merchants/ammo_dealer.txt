@@ -32,7 +32,7 @@ alberta,118,160,3	script	Bullet Dealer Tony#alb::bdt	4_M_04,{
 		case 5: callsub S_BulletTrade,7054,2,13207;
 		case 6:
 			mes "[Tony]";
-			mes "Changed your mind?";
+			mes "改變主意了嗎？";
 			mes "Well, if you ever need";
 			mes "any bullets, I'll be right";
 			mes "here. Come back whenever";

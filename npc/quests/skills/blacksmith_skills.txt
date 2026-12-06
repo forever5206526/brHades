@@ -100,7 +100,7 @@ geffen,178,72,3	script	Akkie#qsk_bs	726,{
 	}
 	if (BLACK_SK == 0) {
 		mes "[Akkie]";
-		mes "Hello there~";
+		mes "你好呀～";
 		mes "Isn't it such a";
 		mes "wonderful day today?";
 		mes "It's perfect for hunting!";
@@ -127,7 +127,7 @@ geffen,178,72,3	script	Akkie#qsk_bs	726,{
 		mes "for me to teach you";
 		mes "Dubious Salesmanship?";
 		next;
-		if (select("Sure.:No, thanks.") == 1) {
+		if (select("好啊。:不用了，謝謝。") == 1) {
 			mes "["+ strcharinfo(0) +"]";
 			mes "Sure. I'll try learning this";
 			mes "new skill. Who knows?";
@@ -135,7 +135,7 @@ geffen,178,72,3	script	Akkie#qsk_bs	726,{
 			next;
 			mes "[Akkie]";
 			mes "Oh, that's great!";
-			mes "You won't regret this!";
+			mes "您不會後悔的！";
 			mes "Now, let me explain how";
 			mes "this skill works. Um, now";
 			mes "where did I put that-- Ah.";
@@ -345,7 +345,7 @@ geffen,178,72,3	script	Akkie#qsk_bs	726,{
 		mes "...?";
 		next;
 		mes "["+ strcharinfo(0) +"]";
-		mes "Oh no...";
+		mes "糟糕……";
 		mes "Did... Did you...";
 		mes "Did something happen?";
 		next;
@@ -368,7 +368,7 @@ geffen,178,72,3	script	Akkie#qsk_bs	726,{
 			mes "[Akkie]";
 			mes "Waah~! I can't believe";
 			mes "I broke the Iron Hammer!";
-			mes "Would you please bring me";
+			mes "可以請你帶給我";
 			mes "another one so that I can";
 			mes "finish this counterfeit zeny and teach you Dubious Salesmanship?";
 			close;

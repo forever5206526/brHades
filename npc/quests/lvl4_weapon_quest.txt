@@ -24,7 +24,7 @@
 
 umbala,117,285,3	script	Bazo#lv4	85,{
 	if (checkweight(908,300) == 0) {
-		mes "^3355FFWait a second! Right now, you're carrying too many items with you. Please come back after putting some of your things into Kafra Storage.^000000";
+		mes "^3355FF等一下！你目前攜帶的物品太多了。請先將部分物品存入卡普拉倉庫，再回來找我。^000000";
 		close;
 	}
 	if (lv4_weapon == 0) {
@@ -86,7 +86,7 @@ umbala,117,285,3	script	Bazo#lv4	85,{
 			close;
 		case 2:
 			mes "[Bazo]";
-			mes "Oh, okay.";
+			mes "哦，好吧。";
 			mes "That's fine with me.";
 			mes "But I'll be right here if you";
 			mes "ever change your mind.";
@@ -95,7 +95,7 @@ umbala,117,285,3	script	Bazo#lv4	85,{
 	}
 	if (lv4_weapon > 7) {
 		mes "[Bazo]";
-		mes "Hmm...";
+		mes "嗯……";
 		mes "I sense something different about you. I can't quite describe it, but I get the distince feeling that there's nothing I can do for you.";
 		next;
 		mes "[Bazo]";
@@ -180,7 +180,7 @@ umbala,117,285,3	script	Bazo#lv4	85,{
 				mes "of right now?";
 			}
 			else if (.@i == 2) {
-				mes "Alright...";
+				mes "好吧……";
 				mes "Now guess which monster";
 				mes "I'm thinking about right... Now!";
 			}
@@ -455,7 +455,7 @@ umbala,117,285,3	script	Bazo#lv4	85,{
 		close;
 	case 2:
 		mes "[Bazo]";
-		mes "Oh, okay.";
+		mes "哦，好吧。";
 		mes "That's fine with me.";
 		mes "But I'll be right here if you";
 		mes "ever change your mind.";
@@ -465,7 +465,7 @@ umbala,117,285,3	script	Bazo#lv4	85,{
 
 umbala,163,257,3	script	Hibilaithan#lv4	785,{
 	if (checkweight(908,300) == 0) {
-		mes "^3355FFWait a second! Right now, you're carrying too many items with you. Please come back after putting some of your things into Kafra Storage.^000000";
+		mes "^3355FF等一下！你目前攜帶的物品太多了。請先將部分物品存入卡普拉倉庫，再回來找我。^000000";
 		close;
 	}
 	if (event_umbala < 3) {
@@ -618,18 +618,18 @@ umbala,163,257,3	script	Hibilaithan#lv4	785,{
 			setarray .@mons[.@i],rand(1,4);
 			mes "[Hibilaithan]";
 			if (.@i == 1) {
-				mes "Alright...";
+				mes "好吧……";
 				mes "My favorite monsters are";
 				mes "Zealotus, Alice, Munak and";
 				mes "Isis. Now... Guess which one";
 				mes "I'm thinking about right now!";
 			}
 			else if (.@i == 2) {
-				mes "Okay...";
+				mes "好的……";
 				mes "Now I'm thinking about a different monster. Or am I? Guess which one!";
 			}
 			else if (.@i == 3) {
-				mes "Now...";
+				mes "所以……";
 				mes "Which monster am";
 				mes "I thinking about?";
 			}
@@ -690,7 +690,7 @@ umbala,163,257,3	script	Hibilaithan#lv4	785,{
 		}
 		else if (.@dap < 1) {
 			mes "Oooh...";
-			mes "This isn't good.";
+			mes "這樣可不妙。";
 			mes "You got all of them ^660000wrong^000000.";
 			mes "We better drive away all of your bad luck with 10 "+getitemname(.@itemreq)+".";
 			next;
@@ -923,7 +923,7 @@ umbala,163,257,3	script	Hibilaithan#lv4	785,{
 
 um_in,156,77,5	script	Tabezthan#lv4	788,{
 	if (checkweight(908,300) == 0) {
-		mes "^3355FFWait a second! Right now, you're carrying too many items with you. Please come back after putting some of your things into Kafra Storage.^000000";
+		mes "^3355FF等一下！你目前攜帶的物品太多了。請先將部分物品存入卡普拉倉庫，再回來找我。^000000";
 		close;
 	}
 	if (event_umbala < 3) {
@@ -936,7 +936,7 @@ um_in,156,77,5	script	Tabezthan#lv4	788,{
 	}
 	if (lv4_weapon == 0) {
 		mes "[Tabezthan]";
-		mes "Hmm...";
+		mes "嗯……";
 		mes "I feel something different from you. You are a stranger around here, are you not?";
 		next;
 		mes "[Tabezthan]";
@@ -1146,7 +1146,7 @@ um_in,156,77,5	script	Tabezthan#lv4	788,{
 	}
 	if ((lv4_weapon == 16) || (lv4_weapon == 17) || (lv4_weapon == 18)) {
 		mes "[Tabezthan]";
-		mes "Umm...";
+		mes "嗯……";
 		mes "You do not seem to";
 		mes "have enough Rose Quartz.";
 		mes "Please try to gather at";
@@ -1268,7 +1268,7 @@ um_in,156,77,5	script	Tabezthan#lv4	788,{
 		}
 		else {
 			mes "[Tabezthan]";
-			mes "Hmmm...";
+			mes "嗯……";
 			mes "It doesn't look like it. Remember, I need 30 of either Phlogopite, Peridot or Rose Quartz before I can begin crafting.";
 			close;
 		}
@@ -1287,7 +1287,7 @@ um_in,156,77,5	script	Tabezthan#lv4	788,{
 		close;
 	}
 	mes "[Tabezthan]";
-	mes "Hmm...";
+	mes "嗯……";
 	mes "I feel something different from you. You are a stranger around here, are you not?";
 	next;
 	mes "[Tabezthan]";
@@ -1349,7 +1349,7 @@ um_in,156,77,5	script	Tabezthan#lv4	788,{
 aldebaran,178,239,3	script	Bill Thayer#lv4	712,{
 	if (lv4_weapon == 55) {
 		mes "[Bill Thayer]";
-		mes "Hmm...";
+		mes "嗯……";
 		mes "You'll need 30 Pyroxene, Turquoise and Phlogopite. I'm sure those are the materials you need, but I have no idea what the end product is supposed to be...";
 		next;
 		mes "[Bill Thayer]";
@@ -1360,7 +1360,7 @@ aldebaran,178,239,3	script	Bill Thayer#lv4	712,{
 	}
 	if (lv4_weapon == 54) {
 		mes "[Bill Thayer]";
-		mes "Hmm...";
+		mes "嗯……";
 		mes "You'll need 30 Citrin, Agate";
 		mes "and Muscovite. I'm sure those are the materials you need, but I have no idea what the end product is supposed to be...";
 		next;
@@ -1372,7 +1372,7 @@ aldebaran,178,239,3	script	Bill Thayer#lv4	712,{
 	}
 	if (lv4_weapon == 53) {
 		mes "[Bill Thayer]";
-		mes "What...?";
+		mes "什麼……？";
 		mes "Waltboughst's research?";
 		next;
 		mes "[Bill Thayer]";
@@ -1383,7 +1383,7 @@ aldebaran,178,239,3	script	Bill Thayer#lv4	712,{
 		next;
 		if (rand(1,2) == 1) {
 			mes "[Bill Thayer]";
-			mes "Hmm...";
+			mes "嗯……";
 			mes "You'll need 30 Citrin, Agate";
 			mes "and Muscovite. I'm sure those are the materials you need, but I have no idea what the end product is supposed to be...";
 			next;
@@ -1396,7 +1396,7 @@ aldebaran,178,239,3	script	Bill Thayer#lv4	712,{
 		}
 		else {
 			mes "[Bill Thayer]";
-			mes "Hmm...";
+			mes "嗯……";
 			mes "You'll need 30 Pyroxene, Turquoise and Phlogopite. I'm sure those are the materials you need, but I have no idea what the end product is supposed to be...";
 			next;
 			mes "[Bill Thayer]";
@@ -1429,7 +1429,7 @@ aldebaran,178,239,3	script	Bill Thayer#lv4	712,{
 	}
 	if (lv4_weapon == 45) {
 		mes "[Bill Thayer]";
-		mes "Hmm...";
+		mes "嗯……";
 		mes "You'll need 30 Turquoise,";
 		mes "Biotite and Rose Quartz. I'm sure those are the materials you need, but I have no idea what the end product is supposed to be...";
 		next;
@@ -1442,7 +1442,7 @@ aldebaran,178,239,3	script	Bill Thayer#lv4	712,{
 	}
 	if (lv4_weapon == 46) {
 		mes "[Bill Thayer]";
-		mes "Hmm...";
+		mes "嗯……";
 		mes "You'll need 30 Phlogopite,";
 		mes "Citrine and Pyroxene. I'm sure those are the materials you need, but I have no idea what the end product is supposed to be...";
 		next;
@@ -1455,7 +1455,7 @@ aldebaran,178,239,3	script	Bill Thayer#lv4	712,{
 	}
 	if (lv4_weapon == 44) {
 		mes "[Bill Thayer]";
-		mes "What...?";
+		mes "什麼……？";
 		mes "Hein's research?";
 		next;
 		mes "[Bill Thayer]";
@@ -1466,7 +1466,7 @@ aldebaran,178,239,3	script	Bill Thayer#lv4	712,{
 		next;
 		if (rand(1,2) == 1) {
 			mes "[Bill Thayer]";
-			mes "Hmm...";
+			mes "嗯……";
 			mes "You'll need 30 Turquoise,";
 			mes "Biotite and Rose Quartz. I'm sure those are the materials you need, but I have no idea what the end product is supposed to be...";
 			next;
@@ -1479,7 +1479,7 @@ aldebaran,178,239,3	script	Bill Thayer#lv4	712,{
 		}
 		else {
 			mes "[Bill Thayer]";
-			mes "Hmm...";
+			mes "嗯……";
 			mes "You'll need 30 Phlogopite,";
 			mes "Citrine and Pyroxene. I'm sure those are the materials you need, but I have no idea what the end product is supposed to be...";
 			next;
@@ -1510,7 +1510,7 @@ aldebaran,178,239,3	script	Bill Thayer#lv4	712,{
 	}
 	if (lv4_weapon == 37) {
 		mes "[Bill Thayer]";
-		mes "Hmm...";
+		mes "嗯……";
 		mes "You'll need 30 Biotite,";
 		mes "Agate and Citrin. I'm sure those are the materials you need, but I have no idea what the end product is supposed to be...";
 		next;
@@ -1522,7 +1522,7 @@ aldebaran,178,239,3	script	Bill Thayer#lv4	712,{
 	}
 	if (lv4_weapon == 36) {
 		mes "[Bill Thayer]";
-		mes "Hmm...";
+		mes "嗯……";
 		mes "You'll need 30 Muscovite,";
 		mes "Peridot and Rose Quartz. I'm sure those are the materials you need, but I have no idea what the end product is supposed to be...";
 		next;
@@ -1534,7 +1534,7 @@ aldebaran,178,239,3	script	Bill Thayer#lv4	712,{
 	}
 	if (lv4_weapon == 35) {
 		mes "[Bill Thayer]";
-		mes "What...?";
+		mes "什麼……？";
 		mes "Reyghema's research?";
 		next;
 		mes "[Bill Thayer]";
@@ -1545,7 +1545,7 @@ aldebaran,178,239,3	script	Bill Thayer#lv4	712,{
 		next;
 		if (rand(1,2) == 1) {
 			mes "[Bill Thayer]";
-			mes "Hmm...";
+			mes "嗯……";
 			mes "You'll need 30 Muscovite,";
 			mes "Peridot and Rose Quartz. I'm sure those are the materials you need, but I have no idea what the end product is supposed to be...";
 			next;
@@ -1558,7 +1558,7 @@ aldebaran,178,239,3	script	Bill Thayer#lv4	712,{
 		}
 		else {
 			mes "[Bill Thayer]";
-			mes "Hmm...";
+			mes "嗯……";
 			mes "You'll need 30 Biotite,";
 			mes "Agate and Citrin. I'm sure those are the materials you need, but I have no idea what the end product is supposed to be...";
 			next;
@@ -1581,7 +1581,7 @@ aldebaran,178,239,3	script	Bill Thayer#lv4	712,{
 	}
 	if (lv4_weapon == 27) {
 		mes "[Bill Thayer]";
-		mes "Hmm...";
+		mes "嗯……";
 		mes "You'll need 30 Turquoise,";
 		mes "Peridot and Agate. I'm sure those are the materials you need, but I have no idea what the end product is supposed to be...";
 		next;
@@ -1593,7 +1593,7 @@ aldebaran,178,239,3	script	Bill Thayer#lv4	712,{
 	}
 	if (lv4_weapon == 28) {
 		mes "[Bill Thayer]";
-		mes "Hmm...";
+		mes "嗯……";
 		mes "You'll need 30 Phlogopite,";
 		mes "Pyroxene and Rose Quartz. I'm sure those are the materials you need, but I have no idea what the end product is supposed to be...";
 		next;
@@ -1605,7 +1605,7 @@ aldebaran,178,239,3	script	Bill Thayer#lv4	712,{
 	}
 	if (lv4_weapon == 26) {
 		mes "[Bill Thayer]";
-		mes "What...?";
+		mes "什麼……？";
 		mes "Kayron's research?";
 		next;
 		mes "[Bill Thayer]";
@@ -1616,7 +1616,7 @@ aldebaran,178,239,3	script	Bill Thayer#lv4	712,{
 		next;
 		if (rand(1,2) == 1) {
 			mes "[Bill Thayer]";
-			mes "Hmm...";
+			mes "嗯……";
 			mes "You'll need 30 Turquoise,";
 			mes "Peridot and Agate. I'm sure those are the materials you need, but I have no idea what the end product is supposed to be...";
 			next;
@@ -1629,7 +1629,7 @@ aldebaran,178,239,3	script	Bill Thayer#lv4	712,{
 		}
 		else {
 			mes "[Bill Thayer]";
-			mes "Hmm...";
+			mes "嗯……";
 			mes "You'll need 30 Phlogopite,";
 			mes "Pyroxene and Rose Quartz. I'm sure those are the materials you need, but I have no idea what the end product is supposed to be...";
 			next;
@@ -1694,7 +1694,7 @@ morocc,289,230,3	script	Citizen#lv4-2	92,{
 
 niflheim,240,193,3	script	Kayron#lv4	794,{
 	if (checkweight(908,300) == 0) {
-		mes "^3355FFWait a second! Right now, you're carrying too many items with you. Please come back after putting some of your things into Kafra Storage.^000000";
+		mes "^3355FF等一下！你目前攜帶的物品太多了。請先將部分物品存入卡普拉倉庫，再回來找我。^000000";
 		close;
 	}
 	if (BaseLevel < 80) {
@@ -1717,7 +1717,7 @@ niflheim,240,193,3	script	Kayron#lv4	794,{
 		switch(select("Show interest.:Ignore him.")) {
 		case 1:
 			mes "[Kayron]";
-			mes "Huh...?";
+			mes "咦……？";
 			mes "I can't remember what I was going to say. M-my memories! I... I can't seem to recollect...";
 			set lv4_weapon,22;
 			close;
@@ -1744,7 +1744,7 @@ niflheim,240,193,3	script	Kayron#lv4	794,{
 	}
 	if ((lv4_weapon == 29) || (lv4_weapon == 30)) {
 		mes "[Kayron]";
-		mes "Heh heh heh...";
+		mes "嘿嘿嘿……";
 		mes "You're just in time.";
 		mes "The time has come for";
 		mes "me to reveal the results";
@@ -1771,10 +1771,10 @@ niflheim,240,193,3	script	Kayron#lv4	794,{
 			mes "If only Father were able to see this, he'd be really happy for me.";
 			next;
 			mes "[Kayron]";
-			mes "Oh no...";
+			mes "糟糕……";
 			mes "^333333*Sigh*^000000 I can feel my memories beginning to fade again. If you ever see me, please let me";
 			mes "remember my past again.";
-			mes "Thank you...";
+			mes "謝謝……";
 			close;
 		}
 		else {
@@ -1798,10 +1798,10 @@ niflheim,240,193,3	script	Kayron#lv4	794,{
 			mes "If only Father were able to see this, he'd be really happy for me.";
 			next;
 			mes "[Kayron]";
-			mes "Oh no...";
+			mes "糟糕……";
 			mes "^333333*Sigh*^000000 I can feel my memories beginning to fade again. If you ever see me, please let me";
 			mes "remember my past again.";
-			mes "Thank you...";
+			mes "謝謝……";
 			close;
 		}
 	}
@@ -1836,7 +1836,7 @@ niflheim,240,193,3	script	Kayron#lv4	794,{
 			set .@shobu,.@shobu+1;
 		}
 		mes "[Kayron]";
-		mes "Now...";
+		mes "所以……";
 		mes "Let's play";
 		mes "the second match~";
 		next;
@@ -1846,7 +1846,7 @@ niflheim,240,193,3	script	Kayron#lv4	794,{
 			set .@shobu,.@shobu+1;
 		}
 		mes "[Kayron]";
-		mes "Alright...";
+		mes "好吧……";
 		mes "One last time.";
 		mes "Write down 'Rock,'";
 		mes "'Paper' or 'Scissors.'";
@@ -2027,7 +2027,7 @@ niflheim,240,193,3	script	Kayron#lv4	794,{
 	}
 	if (lv4_weapon == 24) {
 		mes "[Kayron]";
-		mes "Alright...";
+		mes "好吧……";
 		mes "I just remembered";
 		mes "most of the things";
 		mes "I need to make you";
@@ -2098,7 +2098,7 @@ niflheim,240,193,3	script	Kayron#lv4	794,{
 		}
 		else {
 			mes "[Kayron]";
-			mes "Huh...?";
+			mes "咦……？";
 			mes "What did you just say?";
 			mes "I'm sorry, I'm trying to remember something my father always used";
 			mes "to say...";
@@ -2113,7 +2113,7 @@ niflheim,240,193,3	script	Kayron#lv4	794,{
 		mes "so useless.";
 		next;
 		mes "[Kayron]";
-		mes "Huh...?";
+		mes "咦……？";
 		mes "I can't remember what I was going to say. M-my memories! I... I can't seem to recollect...";
 		close;
 	}
@@ -2126,7 +2126,7 @@ niflheim,240,193,3	script	Kayron#lv4	794,{
 	switch(select("Show interest.:Ignore him.")) {
 	case 1:
 		mes "[Kayron]";
-		mes "Huh...?";
+		mes "咦……？";
 		mes "I can't remember what I was going to say. M-my memories! I... I can't seem to recollect...";
 		set lv4_weapon,22;
 		close;
@@ -2140,7 +2140,7 @@ niflheim,240,193,3	script	Kayron#lv4	794,{
 
 niflheim,99,268,5	script	Reyghema#lv4	794,{
 	if (MaxWeight - Weight < 3000) {
-		mes "^3355FFWait a second! Right now, you're carrying too many items with you. Please come back after putting some of your things into Kafra Storage.^000000";
+		mes "^3355FF等一下！你目前攜帶的物品太多了。請先將部分物品存入卡普拉倉庫，再回來找我。^000000";
 		close;
 	}
 	if (BaseLevel < 80) {
@@ -2427,7 +2427,7 @@ niflheim,99,268,5	script	Reyghema#lv4	794,{
 	}
 	if ((lv4_weapon == 35) || (lv4_weapon == 36) || (lv4_weapon == 37)) {
 		mes "[Reyghema]";
-		mes "Arrrgh!";
+		mes "啊啊啊！";
 		mes "I still can't";
 		mes "remember what";
 		mes "I need yet! I swear,";
@@ -2548,7 +2548,7 @@ niflheim,99,268,5	script	Reyghema#lv4	794,{
 		}
 		else {
 			mes "[Reyghema]";
-			mes "What...?";
+			mes "什麼……？";
 			mes "You playin' games";
 			mes "with me or what?";
 			mes "Get outta my face~";
@@ -2621,7 +2621,7 @@ niflheim,99,268,5	script	Reyghema#lv4	794,{
 
 niflheim,187,280,3	script	Hein#lv4	795,{
 	if (checkweight(908,300) == 0) {
-		mes "^3355FFWait a second! Right now, you're carrying too many items with you. Please come back after putting some of your things into Kafra Storage.^000000";
+		mes "^3355FF等一下！你目前攜帶的物品太多了。請先將部分物品存入卡普拉倉庫，再回來找我。^000000";
 		close;
 	}
 	if (lv4_weapon == 0) {
@@ -2710,7 +2710,7 @@ niflheim,187,280,3	script	Hein#lv4	795,{
 			next;
 		}
 		mes "[Hein]";
-		mes "Well...";
+		mes "嗯……";
 		mes "It looks like this is goodbye for now. I can already feel my memory getting hazier. Haha, being dead is definitely not good.";
 		next;
 		mes "[Hein]";
@@ -2724,7 +2724,7 @@ niflheim,187,280,3	script	Hein#lv4	795,{
 		mes "The stuff you brought seems to be just what I need to finish my work. Let me have a look at them...";
 		next;
 		mes "[Hein]";
-		mes "Wow...";
+		mes "哇……";
 		mes "How did you know the materials";
 		mes "I needed? It's almost too good to be true! Alright, we're that much closer to finishing my life's work!";
 		next;
@@ -2756,7 +2756,7 @@ niflheim,187,280,3	script	Hein#lv4	795,{
 			set .@shobu,.@shobu+1;
 		}
 		mes "[Hein]";
-		mes "Okay...";
+		mes "好的……";
 		mes "Last round.";
 		mes "After this, we";
 		mes "compare our results.";
@@ -2995,7 +2995,7 @@ niflheim,187,280,3	script	Hein#lv4	795,{
 			mes "Hey, let me ask you a favor. Would you bring the materials I need to finish my research? If I succeed, the finished product is yours to keep. All yours!";
 			next;
 			mes "[Hein]";
-			mes "Take your time";
+			mes "慢慢來，";
 			mes "and think about it.";
 			mes "It can't be that bad";
 			mes "of a deal... Right?";
@@ -3063,12 +3063,12 @@ niflheim,187,280,3	script	Hein#lv4	795,{
 
 niflheim,331,72,3	script	Waltboughst#lv4	795,{
 	if (checkweight(908,300) == 0) {
-		mes "^3355FFWait a second! Right now, you're carrying too many items with you. Please come back after putting some of your things into Kafra Storage.^000000";
+		mes "^3355FF等一下！你目前攜帶的物品太多了。請先將部分物品存入卡普拉倉庫，再回來找我。^000000";
 		close;
 	}
 	if (BaseLevel < 80) {
 		mes "[Waltboughst]";
-		mes "Hah...!";
+		mes "哈……！";
 		mes "A living person!";
 		mes "But not for long!";
 		next;
@@ -3145,7 +3145,7 @@ niflheim,331,72,3	script	Waltboughst#lv4	795,{
 			mes "I'm sure that if you come back and help me retrieve my memories, I can be of service to you again. But for now, I must thank you, even if I do end up forgetting everything...";
 			next;
 			mes "[Waltboughst]";
-			mes "Yes...";
+			mes "是啊……";
 			mes "It will be your job to remember the accomplishments of Waltboughst, and that he was a weaponsmith ahead of his time. Good bye for now, adventurer...";
 			close;
 		}
@@ -3175,7 +3175,7 @@ niflheim,331,72,3	script	Waltboughst#lv4	795,{
 			mes "I'm sure that if you come back and help me retrieve my memories, I can be of service to you again. But for now, I must thank you, even if I do end up forgetting everything...";
 			next;
 			mes "[Waltboughst]";
-			mes "Yes...";
+			mes "是啊……";
 			mes "It will be your job to remember the accomplishments of Waltboughst, and that he was a weaponsmith ahead of his time. Good bye for now, adventurer...";
 			close;
 		}
@@ -3212,7 +3212,7 @@ niflheim,331,72,3	script	Waltboughst#lv4	795,{
 			set .@shobu,.@shobu+1;
 		}
 		mes "[Waltboughst]";
-		mes "Alright...";
+		mes "好吧……";
 		mes "Now, let's play";
 		mes "a second time.";
 		next;
@@ -3273,7 +3273,7 @@ niflheim,331,72,3	script	Waltboughst#lv4	795,{
 			}
 		}
 		mes "[Waltboughst]";
-		mes "Okay...";
+		mes "好的……";
 		mes "I wrote down...";
 		if (.@npchand1 == 1) {
 			mes "Scissors";
@@ -3447,7 +3447,7 @@ niflheim,331,72,3	script	Waltboughst#lv4	795,{
 		}
 		else {
 			mes "[Waltboughst]";
-			mes "What...?";
+			mes "什麼……？";
 			mes "No, no. That";
 			mes "wasn't it at all...";
 			mes "Hmmm.";

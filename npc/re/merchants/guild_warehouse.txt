@@ -14,7 +14,7 @@
 	next;
 	mes "[Warehouse Manager]";
 	mes "You can open the warehouse for 1000 Zeny or look up the usage history of the guild.";
-	mes "How can I help you?";
+	mes "有什麼需要我幫忙的嗎？";
 	next;
 	if( select( "Open guild warehouse:View warehouse usage history" ) == 1 ){
 		.@guildid = getcharid( 2 );

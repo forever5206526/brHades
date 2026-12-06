@@ -2,8 +2,11 @@
 // For more information, see LICENCE in the main folder
 
 #include "mapindex.hpp"
+#include "encoding.hpp"
 
 #include <cstdlib>
+#include <sstream>
+#include <string>
 
 #include "core.hpp"
 #include "mmo.hpp"
@@ -129,8 +132,6 @@ const char* mapindex_idx2name(unsigned short id, const char *func) {
 }
 
 void mapindex_init(void) {
-	FILE *fp;
-	char line[1024];
 	int32 last_index = -1;
 	int32 index;
 	char map_name[MAP_NAME_LENGTH];
@@ -140,40 +141,47 @@ void mapindex_init(void) {
 		DBIMPORT"/map_index.txt"
 	};
 
-	memset (&indexes, 0, sizeof (indexes));
+	memset(&indexes, 0, sizeof(indexes));
 	mapindex_db = strdb_alloc(DB_OPT_DUP_KEY, MAP_NAME_LENGTH);
 
-	for( size_t i = 0; i < ARRAYLENGTH(mapindex_cfgfile); i++ ){
-		sprintf( path, "%s/%s", db_path, mapindex_cfgfile[i] );
+	for (size_t i = 0; i < ARRAYLENGTH(mapindex_cfgfile); i++) {
+		sprintf(path, "%s/%s", db_path, mapindex_cfgfile[i]);
 
-		if( ( fp = fopen( path, "r" ) ) == nullptr ){
-			// It is only fatal if it is the main file
-			if( i == 0 ){
-				ShowFatalError("Unable to read mapindex config file %s!\n", path );
-				exit(EXIT_FAILURE); //Server can't really run without this file.
-			}else{
-				ShowWarning("Unable to read mapindex config file %s!\n", path );
+		std::string fileText;
+		if (!hadepanda_read_text_file(path, fileText)) {
+			if (i == 0) {
+				ShowFatalError("無法讀取或辨識地圖索引設定檔 %s！\n", path);
+				exit(EXIT_FAILURE);
+			} else {
+				ShowWarning("無法讀取或辨識地圖索引設定檔 %s！\n", path);
 				break;
 			}
 		}
 
-		while(fgets(line, sizeof(line), fp)) {
-			if(line[0] == '/' && line[1] == '/')
+		std::istringstream stream(fileText);
+		std::string rawLine;
+		while (std::getline(stream, rawLine)) {
+			if (rawLine.size() >= 1024) {
+				ShowWarning("地圖索引檔 %s 存在超過 1023 位元組的行，已略過。\n", path);
+				continue;
+			}
+			char line[1024];
+			safestrncpy(line, rawLine.c_str(), sizeof(line));
+			if (line[0] == '/' && line[1] == '/')
 				continue;
 
 			switch (sscanf(line, "%11s\t%d", map_name, &index)) {
-				case 1: //Map with no ID given, auto-assign
-					index = last_index+1;
-					[[fallthrough]];
-				case 2: //Map with ID given
-					mapindex_addmap(index,map_name);
-					break;
-				default:
-					continue;
+			case 1:
+				index = last_index + 1;
+				[[fallthrough]];
+			case 2:
+				mapindex_addmap(index, map_name);
+				break;
+			default:
+				continue;
 			}
 			last_index = index;
 		}
-		fclose(fp);
 	}
 }
 

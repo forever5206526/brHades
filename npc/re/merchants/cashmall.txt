@@ -19,9 +19,9 @@ prontera,137,125,4	script	Cash Sales Guide#prontera::cashmall_warper	4_M_HUMAN_0
 	mes "[Guide]";
 	mes "So, are you ready to go there?";
 	next;
-	if (select( "Yes", "No" ) == 2) {
+	if (select( "是", "否" ) == 2) {
 		mes "[Guide]";
-		mes "Okay~";
+		mes "好喔～";
 		mes "But don't get frustrated.";
 		mes "There's always more chances~";
 		close;
@@ -59,14 +59,14 @@ itemmall,21,45,4	script	Exit Guide#cashmall_exit	4_M_HUMAN_02,{
 	mes "[Guide]";
 	mes "Would you like to return from where you came from?";
 	next;
-	if (select( "Yes", "No" ) == 2) {
+	if (select( "是", "否" ) == 2) {
 		mes "[Guide]";
 		mes "There are still more things to see.";
 		mes "Have a good time.";
 		close;
 	}
 	mes "[Guide]";
-	mes "Thank you for coming.";
+	mes "感謝你的光臨。";
 	mes "I'll send you back from where you came from.";
 	close2;
 	switch(cashmall_return) {

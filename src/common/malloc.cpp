@@ -645,9 +645,9 @@ static void memmgr_final (void)
 	}
 #ifdef LOG_MEMMGR
 	if(count == 0) {
-		ShowInfo("Gerenciador de memoria: Nenhum vazamento de memoria encontrado.\n");
+		ShowInfo("記憶體管理器：未發現記憶體洩漏。\n");
 	} else {
-		ShowWarning("Gerenciador de memoria: Vazamentos de memoria encontrados e corrigidos.\n");
+		ShowWarning("記憶體管理器：已發現並修復記憶體洩漏。\n");
 		fclose(log_fp);
 	}
 #endif /* LOG_MEMMGR */
@@ -657,7 +657,7 @@ static void memmgr_init (void)
 {
 #ifdef LOG_MEMMGR
 	snprintf(memmer_logfile, sizeof(memmer_logfile), "log/%s.leaks", SERVER_NAME);
-	ShowStatus("Gerenciador de memoria inicializado: " CL_WHITE "%s" CL_RESET "\n", memmer_logfile);
+	ShowStatus("記憶體管理器已啟動： " CL_WHITE "%s" CL_RESET "\n", memmer_logfile);
 	memset(hash_unfill, 0, sizeof(hash_unfill));
 #endif /* LOG_MEMMGR */
 }

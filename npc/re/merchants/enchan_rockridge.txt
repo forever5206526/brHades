@@ -36,7 +36,7 @@ har_in01,17,74,7	script	Contraband Processor#pa	4_DR_SOLDIER,{
 		mes "Oh, and note that these contraband items are prone to destruction, especially when they are reset.";
 		close;
 	}
-	switch( select( "Cancel", "Armor", "Garment", "Accessory (Right Slot)" ) ) {
+	switch( select( "取消", "Armor", "Garment", "Accessory (Right Slot)" ) ) {
 	case 1:
 		mes "[Contraband Processor]";
 		mes "You're silly.";
@@ -372,7 +372,7 @@ har_in01,34,81,5	script	Howard#rr	4_M_TATIO,{
 
 	mes "[Howard]";
 	mes mesitemlink( atoi( .@data$[.@s+1] ), false, .@data$[.@s+2] ) + ", got it.";
-	mes "That'll be " + .@data$[.@s] + " Rock Ridge Coins.";
+	mes "總共是 " + .@data$[.@s] + " Rock Ridge Coins.";
 	mes "Are you certain you want this item?";
 	next;
 	if (select( "Yes.", "No." ) == 2) {
@@ -382,7 +382,7 @@ har_in01,34,81,5	script	Howard#rr	4_M_TATIO,{
 	}
 	if (countitem(25250) < atoi(.@data$[.@s])) {
 		mes "[Howard]";
-		mes "You don't have enough coins.";
+		mes "你的硬幣不足。";
 		mes "Please bring more.";
 		close;
 	}
@@ -439,7 +439,7 @@ har_in01,19,86,4	script	Weapon Dealer#rockridge01	1_F_02,{
 		end;
 	case 5:
 		mes "[Weapon Dealer]";
-		mes "Come again.";
+		mes "歡迎再來。";
 		close;
 	}
 }

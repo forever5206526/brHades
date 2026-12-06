@@ -51,7 +51,7 @@ OnMyMobDead:
 
 lighthalzen,267,200,3	script	Guard#lhz01	4_M_LGTGUARD,{
 	if (countitem(7350) > 0) {
-		mes "[Guard]";
+		mes "[守衛]";
 		mes "Hold it right th--!";
 		mes "Oh. I'm sorry. I didn't";
 		mes "realize you were carrying";
@@ -61,7 +61,7 @@ lighthalzen,267,200,3	script	Guard#lhz01	4_M_LGTGUARD,{
 		end;
 	}
 	if ($@Lhz_Gangster_Alert >= 100) {
-		mes "[Guard]";
+		mes "[守衛]";
 		mes "Recently too many people";
 		mes "have been traveling between";
 		mes "Uptown and the ghetto, so";
@@ -71,7 +71,7 @@ lighthalzen,267,200,3	script	Guard#lhz01	4_M_LGTGUARD,{
 		close;
 	}
 	if ($@Lhz_Gangster_Alert > 14) {
-		mes "[Guard]";
+		mes "[守衛]";
 		mes "Recently too many people";
 		mes "have been traveling between";
 		mes "Uptown and the ghetto, so";
@@ -83,7 +83,7 @@ lighthalzen,267,200,3	script	Guard#lhz01	4_M_LGTGUARD,{
 		close;
 	}
 	if (gettime(DT_HOUR) >= 22 || gettime(DT_HOUR) < 2) {
-		mes "[Guard]";
+		mes "[守衛]";
 		mes "Zzzz... Zzz...";
 		mes "ZZZzzzzzzzzzz...";
 		next;
@@ -106,7 +106,7 @@ lighthalzen,267,200,3	script	Guard#lhz01	4_M_LGTGUARD,{
 		end;
 	}
 	else {
-		mes "[Guard]";
+		mes "[守衛]";
 		mes "Hold it right there!";
 		mes "I can't permit anyone";
 		mes "to enter the slums.";
@@ -118,7 +118,7 @@ lighthalzen,267,200,3	script	Guard#lhz01	4_M_LGTGUARD,{
 
 lighthalzen,294,223,7	script	Guard#lhz02	4_M_LGTGUARD,{
 	if (countitem(7350) > 0) {
-		mes "[Guard]";
+		mes "[守衛]";
 		mes "Hold it right th--!";
 		mes "Oh. I'm sorry. I didn't";
 		mes "realize you were carrying";
@@ -128,7 +128,7 @@ lighthalzen,294,223,7	script	Guard#lhz02	4_M_LGTGUARD,{
 		end;
 	}
 	if ($@Lhz_Gangster_Alert >= 100) {
-		mes "[Guard]";
+		mes "[守衛]";
 		mes "Recently too many people";
 		mes "have been traveling between";
 		mes "Uptown and the ghetto, so";
@@ -138,7 +138,7 @@ lighthalzen,294,223,7	script	Guard#lhz02	4_M_LGTGUARD,{
 		close;
 	}
 	if ($@Lhz_Gangster_Alert > 14) {
-		mes "[Guard]";
+		mes "[守衛]";
 		mes "Recently too many people";
 		mes "have been traveling between";
 		mes "Uptown and the ghetto, so";
@@ -150,7 +150,7 @@ lighthalzen,294,223,7	script	Guard#lhz02	4_M_LGTGUARD,{
 		close;
 	}
 	if (gettime(DT_HOUR) >= 22 || gettime(DT_HOUR) < 2) {
-		mes "[Guard]";
+		mes "[守衛]";
 		mes "Zzzz... Zzz...";
 		mes "ZZZzzzzzzzzzz...";
 		next;
@@ -173,7 +173,7 @@ lighthalzen,294,223,7	script	Guard#lhz02	4_M_LGTGUARD,{
 		end;
 	}
 	else {
-		mes "[Guard]";
+		mes "[守衛]";
 		mes "Hold it right there!";
 		mes "I can't permit anyone to";
 		mes "enter Uptown Lighthalzen!";
@@ -209,7 +209,7 @@ lighthalzen,341,224,3	script	Fishbone	4_M_LGTGUARD,{
 	if (lhz_boss == 6 || BaseLevel >= 60) {
 		if (lhz_sincube == 0) {
 			mes "[Fishbone]";
-			mes "What...?";
+			mes "什麼……？";
 			mes "Is there something";
 			mes "on my face? Quit looking";
 			mes "at me and let me do my work.";
@@ -261,7 +261,7 @@ lighthalzen,341,224,3	script	Fishbone	4_M_LGTGUARD,{
 			mes "[Fishbone]";
 			mes "...";
 			mes "......";
-			mes "Damn it!";
+			mes "可惡！";
 			mes "This is really";
 			mes "ticking me off! Why";
 			mes "don't you go away?!";
@@ -289,7 +289,7 @@ lighthalzen,341,224,3	script	Fishbone	4_M_LGTGUARD,{
 			mes "into that Laboratory...";
 			next;
 			mes "[" + .@player_name$ + "]";
-			mes "W-wait!";
+			mes "等、等一下！";
 			mes "Laboratory?!";
 			mes "Are you serious?";
 			mes "Can you get me";
@@ -426,7 +426,7 @@ lighthalzen,341,224,3	script	Fishbone	4_M_LGTGUARD,{
 			mes "Did you bring";
 			mes "the stuff?";
 			next;
-			switch( select( "I'm still working on it.", "Here you go!", "Um... Stuff?" ) ) {
+			switch( select( "I'm still working on it.", "拿去吧！", "Um... Stuff?" ) ) {
 			case 1:
 				mes "[Fishbone]";
 				mes "Still working on it?";
@@ -439,7 +439,7 @@ lighthalzen,341,224,3	script	Fishbone	4_M_LGTGUARD,{
 			case 2:
 				if (countitem(909) < 20) {
 					mes "[Fishbone]";
-					mes "Uh...";
+					mes "呃……";
 					mes "I said 20 Jellopies,";
 					mes "didn't I? This ain't";
 					mes "enough pal, so go out";
@@ -474,7 +474,7 @@ lighthalzen,341,224,3	script	Fishbone	4_M_LGTGUARD,{
 				close;
 			case 3:
 				mes "[Fishbone]";
-				mes "What the...?";
+				mes "什麼……？";
 				mes "How could you forget";
 				mes "something like that?";
 				mes "Anyway, I asked you to";
@@ -492,7 +492,7 @@ lighthalzen,341,224,3	script	Fishbone	4_M_LGTGUARD,{
 				mes "willing and ready to go...";
 			}
 			else {
-				mes "Okay...";
+				mes "好的……";
 				mes "Are you ready now?";
 				mes "I'm gonna send you";
 				mes "someplace where you";
@@ -509,7 +509,7 @@ lighthalzen,341,224,3	script	Fishbone	4_M_LGTGUARD,{
 			}
 			mes "[Fishbone]";
 			mes "Great!";
-			mes "Okay then,";
+			mes "那麼，";
 			mes "here we go!";
 			close2;
 			lhz_sincube = 7;
@@ -572,7 +572,7 @@ lighthalzen,341,224,3	script	Fishbone	4_M_LGTGUARD,{
 				completequest 12014;// More missions
 			next;
 			mes "[" + strcharinfo(0) + "]";
-			mes "Yeah...";
+			mes "是啊……";
 			mes "I hope so,";
 			mes "anyway.";
 			next;
@@ -662,7 +662,7 @@ lhz_cube,237,198,0	script	Bundle of Files#cube	HIDDEN_NPC,{
 			mes "sorts of information,";
 			mes "but they're all mixed up.^000000";
 			next;
-			if (select( "Rummage through the files.", "Cancel" ) == 1) {
+			if (select( "Rummage through the files.", "取消" ) == 1) {
 				mes "^3355FFWhile you are";
 				mes "rummaging through";
 				mes "the files, a Red Key";
@@ -695,7 +695,7 @@ lhz_cube,234,202,0	script	Picture#cube	HIDDEN_NPC,{
 		mes "your attention for some";
 		mes "inexplicably strange reason.^000000";
 		next;
-		if ( select("Look behind picture.", "Cancel" ) == 1) {
+		if ( select("Look behind picture.", "取消" ) == 1) {
 			mes "^3355FFYou push and pull";
 			mes "with all your strength,";
 			mes "but the picture won't";
@@ -711,7 +711,7 @@ lhz_cube,234,202,0	script	Picture#cube	HIDDEN_NPC,{
 		mes "your attention for some";
 		mes "inexplicably strange reason.^000000";
 		next;
-		if (select( "Look behind picture.", "Cancel" ) == 1) {
+		if (select( "Look behind picture.", "取消" ) == 1) {
 			mes "^3355FFYou push and pull";
 			mes "with all your strength,";
 			mes "but this picture is too";
@@ -772,7 +772,7 @@ lhz_cube,234,202,0	script	Picture#cube	HIDDEN_NPC,{
 	mes "^3355FFThere is a picture";
 	mes "hanging on the wall.^000000";
 	next;
-	if (select( "Look beneath picture.", "Cancel" ) == 1) {
+	if (select( "Look beneath picture.", "取消" ) == 1) {
 		mes "^3355FFThere are some";
 		mes "numbers behind the";
 		mes "picture, but now there is";
@@ -836,7 +836,7 @@ lhz_cube,248,179,0	script	Chest#cube	HIDDEN_NPC,{
 		mes "there is a utility Axe";
 		mes "laid on top of it.^000000";
 		next;
-		if (select( "Take the utility Axe.", "Cancel" ) == 1) {
+		if (select( "Take the utility Axe.", "取消" ) == 1) {
 			mes "^3355FFWithout shame or";
 			mes "an ounce of guilt, you";
 			mes "pick up the utility ^000000Axe^3355FF";
@@ -1019,7 +1019,7 @@ lhz_cube,244,201,0	script	Status Light#cube	HIDDEN_NPC,{
 		mes "is now off and the";
 		mes "bulb has cooled down.";
 		next;
-		if (select( "Smash the light bulb.", "Cancel" ) == 1) {
+		if (select( "Smash the light bulb.", "取消" ) == 1) {
 			mes "^3355FFYou smash the";
 			mes "Status Light's bulb";
 			mes "and discover another key.";
@@ -1326,7 +1326,7 @@ lhz_cube,229,184,0	script	Goblet#cube	HIDDEN_NPC,{
 			mes "It looks like you";
 			mes "missed the party.^000000";
 			next;
-			if (select( "Examine the goblet.", "Cancel" ) == 1) {
+			if (select( "Examine the goblet.", "取消" ) == 1) {
 				mes "^3355FFInside the goblet,";
 				mes "you find a ^000000Rusty Key^3355FF";
 				mes "which you decide to keep.";
@@ -1402,7 +1402,7 @@ lhz_cube,249,191,0	script	Cabinet#cube	HIDDEN_NPC,{
 		mes "many drawers. Perhaps";
 		mes "something useful is inside?";
 		next;
-		if (select( "Open", "Cancel" ) == 1) {
+		if (select( "Open", "取消" ) == 1) {
 			input .@input$;
 			mes "^3355FFUnfortunately, the";
 			mes "cabinet has been locked.";
@@ -1512,7 +1512,7 @@ lhz_cube,224,197,0	script	Experiment Tube#cube	HIDDEN_NPC,{
 					mes "ground splits open, revealing";
 					mes "an underground staircase.^000000";
 					next;
-					if (select( "Go downstairs", "Cancel" ) == 1) {
+					if (select( "Go downstairs", "取消" ) == 1) {
 						mes "^3355FFYou walk down";
 						mes "the long flight";
 						mes "of winding stairs...^000000";
@@ -1649,7 +1649,7 @@ lhz_cube,248,193,0	script	Box#cube1	HIDDEN_NPC,{
 		mes "are now filled with the";
 		mes "objects you've inserted.^000000";
 		next;
-		if (select( "Open the box.", "Cancel" ) == 1) {
+		if (select( "Open the box.", "取消" ) == 1) {
 			mes "^3355FFYou open the box";
 			mes "and find that there's";
 			mes "a small card labeled";
@@ -1676,7 +1676,7 @@ lhz_cube,250,184,0	script	Door#cube	HIDDEN_NPC,{
 	mes "^3355FFYou've come upon a";
 	mes "door that leads outside.^000000";
 	next;
-	if (select( "Exit", "Cancel" ) == 1) {
+	if (select( "Exit", "取消" ) == 1) {
 		warp "lighthalzen",310,302;
 		end;
 	}
@@ -1712,7 +1712,7 @@ OnTouch_:
 		}
 		next;
 		mes "[" + strcharinfo(0) + "]";
-		mes "Huh...?";
+		mes "咦……？";
 		mes "I sense something...";
 		mes "No. It might just";
 		mes "be my imagination.";
@@ -1728,7 +1728,7 @@ OnTouch_:
 		}
 		next;
 		mes "[" + strcharinfo(0) + "]";
-		mes "Huh...?";
+		mes "咦……？";
 		mes "I could have sworn";
 		mes "that these pockets full";
 		mes "of zeny were heavier";
@@ -1745,14 +1745,14 @@ OnTouch_:
 		}
 		next;
 		mes "[" + strcharinfo(0) + "]";
-		mes "Huh...?";
+		mes "咦……？";
 		mes "What the?!";
 		mes "That guy, did he just...?";
 		mes "He did! Hey! That guy";
 		mes "stole some of my money!";
 		next;
 		mes "[Suspicious Guy]";
-		mes "Oh crap!";
+		mes "糟糕！";
 		mes "Gotta scram!";
 		mes "Eat my dust, good guy!";
 		next;
@@ -1785,7 +1785,7 @@ OnTouch_:
 		}
 		next;
 		mes "[" + strcharinfo(0) + "]";
-		mes "Huh...?";
+		mes "咦……？";
 		mes "I sense something...";
 		mes "No. It might just";
 		mes "be my imagination.";
@@ -1801,7 +1801,7 @@ OnTouch_:
 		}
 		next;
 		mes "[" + strcharinfo(0) + "]";
-		mes "Huh...?";
+		mes "咦……？";
 		mes "I could have sworn";
 		mes "that these pockets full";
 		mes "of zeny were heavier";
@@ -1818,14 +1818,14 @@ OnTouch_:
 		}
 		next;
 		mes "[" + strcharinfo(0) + "]";
-		mes "Huh...?";
+		mes "咦……？";
 		mes "What the?!";
 		mes "That guy, did he just...?";
 		mes "He did! Hey! That guy";
 		mes "stole some of my money!";
 		next;
 		mes "[Suspicious Guy]";
-		mes "Oh crap!";
+		mes "糟糕！";
 		mes "Gotta scram!";
 		mes "Eat my dust, good guy!";
 		if (rand(1,4) == 1) {
@@ -1858,7 +1858,7 @@ OnTouch_:
 		}
 		next;
 		mes "[" + strcharinfo(0) + "]";
-		mes "Huh...?";
+		mes "咦……？";
 		mes "I sense something...";
 		mes "No. It might just";
 		mes "be my imagination.";
@@ -1875,7 +1875,7 @@ OnTouch_:
 		}
 		next;
 		mes "[" + strcharinfo(0) + "]";
-		mes "Huh...?";
+		mes "咦……？";
 		mes "I could have sworn";
 		mes "that these pockets full";
 		mes "of zeny were heavier";
@@ -1892,14 +1892,14 @@ OnTouch_:
 		}
 		next;
 		mes "[" + strcharinfo(0) + "]";
-		mes "Huh...?";
+		mes "咦……？";
 		mes "What the?!";
 		mes "That guy, did he just...?";
 		mes "He did! Hey! That guy";
 		mes "stole some of my money!";
 		next;
 		mes "[Suspicious Guy]";
-		mes "Oh crap!";
+		mes "糟糕！";
 		mes "Gotta scram!";
 		mes "Eat my dust, good gu--!";
 		next;
@@ -1942,7 +1942,7 @@ OnTouch_:
 		case 3: set .@number,3; set .@price,15000*3; break;
 		case 4:
 			mes "[Suspicious Guy]";
-			mes "Well...";
+			mes "嗯……";
 			mes "You're just gonna";
 			mes "let me go, then?";
 			mes "That's awful generous.";
@@ -1951,7 +1951,7 @@ OnTouch_:
 			mes "[Suspicious Guy]";
 			mes "Anyway, I'm gonna";
 			mes "get back to work.";
-			mes "Heh heh heh~";
+			mes "嘿嘿嘿～";
 		}
 		if (.@number) {
 			if (Zeny < .@price) {
@@ -1966,7 +1966,7 @@ OnTouch_:
 				mes "[Suspicious Guy]";
 				mes "Anyway, I'm gonna";
 				mes "get back to work.";
-				mes "Heh heh heh~";
+				mes "嘿嘿嘿～";
 			}
 			else {
 				if ((MaxWeight-Weight) < 400) {
@@ -1980,7 +1980,7 @@ OnTouch_:
 					mes "[Suspicious Guy]";
 					mes "Anyway, I'm gonna";
 					mes "get back to work.";
-					mes "Heh heh heh~";
+					mes "嘿嘿嘿～";
 				}
 				else {
 					mes "[Suspicious Guy]";
@@ -2683,7 +2683,7 @@ lighthalzen,337,232,3	script	Maku	4_M_LGTPOOR,{
 		mes "I guess I better forgive him.";
 		next;
 		mes "["+ strcharinfo(0) +"]";
-		mes "Good...";
+		mes "好……";
 		mes "Because Digotz said";
 		mes "that he'll be coming";
 		mes "by in a few days.";
@@ -3090,7 +3090,7 @@ yuno_in04,96,106,5	script	Passionate Student	4_M_SAGE_A,{
 		}
 		getitem 7350,1; //Pass
 		mes "[Benkaistein]";
-		mes "Anyway, I wish you";
+		mes "總之，祝你";
 		mes "safety in your travels,";
 		mes "adventurer. When the three";
 		mes "of us get together, I'll be";
@@ -3169,7 +3169,7 @@ yuno_in04,96,106,5	script	Passionate Student	4_M_SAGE_A,{
 		select("Tell him about Maku and Digotz.");
 		cutin "lhz_benkaistin02.bmp",2;
 		mes "[Benkaistein]";
-		mes "Oh, how are my friends";
+		mes "哦，我的朋友們";
 		mes "doing? Oh, what? They're";
 		mes "having a huge fight just";
 		mes "because one's rich and";
@@ -3211,9 +3211,9 @@ yuno_in04,96,106,5	script	Passionate Student	4_M_SAGE_A,{
 		mes "on them. This is the friend";
 		mes "mentioned by Maku and Digotz!^000000";
 		next;
-		select("Excuse me...");
+		select("不好意思……");
 		mes "["+ strcharinfo(0) +"]";
-		mes "Excuse me...";
+		mes "不好意思……";
 		mes "Benkaistein?";
 		next;
 		mes "[Passionate Student]";
@@ -3512,8 +3512,8 @@ OnTouch_:
 			mes "............";
 			next;
 			mes "[???]";
-			mes "Waaaah!";
-			mes "Waaaaaaah~!";
+			mes "哇啊！";
+			mes "哇啊啊啊～！";
 			next;
 			mes "[????]";
 			mes "Woman, shut this";
@@ -4143,7 +4143,7 @@ lhz_que01,99,74,5	script	#li_Man	1_M_02,{
 		mes "*Squaaawk~*";
 		next;
 		mes "[???]";
-		mes "Damn it!";
+		mes "可惡！";
 		mes "Shut up, you stupid bird!";
 		mes "Be quiet for just a minute!";
 		next;
@@ -4403,7 +4403,7 @@ lighthalzen,346,263,3	script	Elder#lhz	4_F_EINOLD,{
 			mes "you right now. But if you";
 			mes "find anything related to the";
 			mes "spirits that torment you,";
-			mes "please let me know.";
+			mes "請告訴我。";
 			close;
 		}
 		else if (lhz_curse == 17) {
@@ -4425,7 +4425,7 @@ lighthalzen,346,263,3	script	Elder#lhz	4_F_EINOLD,{
 					mes "This is what you must do.";
 					next;
 					mes "[Elder]";
-					mes "Hurry and bring";
+					mes "快把";
 					mes "^3131FF5 Holy Water^000000 and";
 					mes "^3131FF1 Bouquet^000000. The Holy Water";
 					mes "will purify this Pendant and";
@@ -4433,7 +4433,7 @@ lighthalzen,346,263,3	script	Elder#lhz	4_F_EINOLD,{
 					mes "the spirit of its owner.";
 					next;
 					mes "[Elder]";
-					mes "You don't have much";
+					mes "你自己似乎也沒有";
 					mes "time, so return to me";
 					mes "as soon as possible!";
 					mes "It won't be long until";
@@ -4510,7 +4510,7 @@ lighthalzen,346,263,3	script	Elder#lhz	4_F_EINOLD,{
 			}
 			else {
 				mes "[Elder]";
-				mes "Hurry and bring";
+				mes "快把";
 				mes "^3131FF5 Holy Water^000000 and";
 				mes "^3131FF1 Bouquet^000000 in order";
 				mes "for me to nullify this";
@@ -4749,7 +4749,7 @@ lhz_in03,32,162,3	script	Crippled Girl#li_tre	1_M_INNKEEPER,{
 			mes "I am by now. Hey, you";
 			mes "didn't forget, did you?";
 			next;
-			mes "[Lady]";
+			mes "[女士]";
 			mes "Oh, how do I put this?";
 			mes "The fever she had for the";
 			mes "last few days. She's gotten";
@@ -4805,7 +4805,7 @@ lhz_in03,32,162,3	script	Crippled Girl#li_tre	1_M_INNKEEPER,{
 			mes "......";
 			next;
 			mes "["+strcharinfo(0)+"]";
-			mes "Well...";
+			mes "嗯……";
 			mes "This is awkward.";
 			delitem 7341,1; //Worn_Out_Pendant
 			set lhz_curse,24;
@@ -4827,7 +4827,7 @@ lhz_in03,32,162,3	script	Crippled Girl#li_tre	1_M_INNKEEPER,{
 			mes "I am by now. Hey, you";
 			mes "didn't forget, did you?";
 			next;
-			mes "[Lady]";
+			mes "[女士]";
 			mes "Oh, how do I put this?";
 			mes "The fever she had for the";
 			mes "last few days. She's gotten";
@@ -4857,7 +4857,7 @@ lhz_in03,32,162,3	script	Crippled Girl#li_tre	1_M_INNKEEPER,{
 		mes "[Crippled Girl]";
 		mes "...";
 		mes "......";
-		mes "*Sigh...*";
+		mes "*唉……*";
 		next;
 		select("Hello, how are you?");
 		mes "[Crippled Girl]";
@@ -5011,13 +5011,13 @@ lhz_in03,32,162,3	script	Crippled Girl#li_tre	1_M_INNKEEPER,{
 						mes "it was really my brother, you know?";
 						next;
 						mes "["+strcharinfo(0)+"]";
-						mes "Excuse me...";
+						mes "不好意思……";
 						next;
 						mes "[Setsu]";
 						mes "I'll do my best!";
 						mes "I must be okay when my brother return.";
 						mes "He'll be very proud of me.";
-						mes "Heh heh~";
+						mes "嘿嘿～";
 						next;
 						mes "["+strcharinfo(0)+"]";
 						mes "Yes, I'm sure of that.";
@@ -5040,7 +5040,7 @@ lhz_in03,32,162,3	script	Crippled Girl#li_tre	1_M_INNKEEPER,{
 						mes "your big brother return.";
 						next;
 						mes "[Setsu]";
-						mes "Yes...";
+						mes "是啊……";
 						next;
 						mes "["+strcharinfo(0)+"]";
 						mes "Listen, when your brother";
@@ -5187,7 +5187,7 @@ lhz_in01,114,181,5	script	Representative#li_01	1_F_LIBRARYGIRL,{
 	if (lhz_curse == 7) {
 		mes "[Representative]";
 		mes "Greetings, and welcome";
-		mes "to the Rekenber Corporation.";
+		mes "雷根貝勒企業。";
 		mes "How may I be of service today?";
 		next;
 		switch(select("Building Information:Corporation History")) {
@@ -5217,7 +5217,7 @@ lhz_in01,114,181,5	script	Representative#li_01	1_F_LIBRARYGIRL,{
 					break;
 				case 2:
 					mes "[Representative]";
-					mes "Please use the stairs";
+					mes "請使用北側的";
 					mes "located on both sides of";
 					mes "the Help Desk to go to the";
 					mes "Second Floor. The Second";
@@ -5248,13 +5248,13 @@ lhz_in01,114,181,5	script	Representative#li_01	1_F_LIBRARYGIRL,{
 					mes "services to our customers.";
 					mes "Remember that Rekenber";
 					mes "is the name you can trust.";
-					mes "Thank you and have a nice day.";
+					mes "謝謝您，祝您有美好的一天。";
 					close;
 				}
 			}
 		case 2:
 			mes "[Representative]";
-			mes "If you're interested in";
+			mes "如果您有興趣";
 			mes "learning the history of";
 			mes "our corporation, please";
 			mes "speak to the representative";
@@ -5264,7 +5264,7 @@ lhz_in01,114,181,5	script	Representative#li_01	1_F_LIBRARYGIRL,{
 			mes "Please head down";
 			mes "the hallway to the left in";
 			mes "order to find our Library.";
-			mes "Thank you and have a nice day.";
+			mes "謝謝您，祝您有美好的一天。";
 			set lhz_curse,8;
 			changequest 2087,2088;
 			close;
@@ -5273,7 +5273,7 @@ lhz_in01,114,181,5	script	Representative#li_01	1_F_LIBRARYGIRL,{
 	else {
 		mes "[Representative]";
 		mes "Greetings, and welcome";
-		mes "to the Rekenber Corporation.";
+		mes "雷根貝勒企業。";
 		mes "How may I be of service today?";
 		next;
 		switch(select("Building Information.")) {
@@ -5303,7 +5303,7 @@ lhz_in01,114,181,5	script	Representative#li_01	1_F_LIBRARYGIRL,{
 					break;
 				case 2:
 					mes "[Representative]";
-					mes "Please use the stairs";
+					mes "請使用北側的";
 					mes "located on both sides of";
 					mes "the Help Desk to go to the";
 					mes "Second Floor. The Second";
@@ -5334,7 +5334,7 @@ lhz_in01,114,181,5	script	Representative#li_01	1_F_LIBRARYGIRL,{
 					mes "services to our customers.";
 					mes "Remember that Rekenber";
 					mes "is the name you can trust.";
-					mes "Thank you and have a nice day.";
+					mes "謝謝您，祝您有美好的一天。";
 					close;
 				}
 			}
@@ -5408,7 +5408,7 @@ lhz_in01,27,247,5	script	Representative#li_02	1_F_LIBRARYGIRL,{
 		mes "about our mission statement,";
 		mes "please refer to the Rekenber";
 		mes "Guidebook located to my side.";
-		mes "Thank you and have a nice day.";
+		mes "謝謝您，祝您有美好的一天。";
 		if (isbegin_quest(2088))
 			changequest 2088,2089;
 		close;
@@ -5446,7 +5446,7 @@ lhz_in01,27,247,5	script	Representative#li_02	1_F_LIBRARYGIRL,{
 					break;
 				case 2:
 					mes "[Representative]";
-					mes "Please use the stairs";
+					mes "請使用北側的";
 					mes "located on both sides of";
 					mes "the Help Desk to go to the";
 					mes "Second Floor. The Second";
@@ -5477,7 +5477,7 @@ lhz_in01,27,247,5	script	Representative#li_02	1_F_LIBRARYGIRL,{
 					mes "services to our customers.";
 					mes "Remember that Rekenber";
 					mes "is the name you can trust.";
-					mes "Thank you and have a nice day.";
+					mes "謝謝您，祝您有美好的一天。";
 					close;
 				}
 			}
@@ -5846,7 +5846,7 @@ lhz_in01,286,226,3	script	Secretary Slierre#li	4_F_ZONDAGIRL,{
 				break;
 			case 2:
 				mes "[Sueii Slierre]";
-				mes "Thank you for your";
+				mes "感謝你";
 				mes "cooperation. As you well";
 				mes "know, the Help Desk is there";
 				mes "to answer any of your questions regarding the Rekenber Corporation.";
@@ -5941,7 +5941,7 @@ lhz_in01,286,226,3	script	Secretary Slierre#li	4_F_ZONDAGIRL,{
 						mes "Wolfchev's research in";
 						mes "the Regenschirm Laboratory?";
 						next;
-						switch(select("Yes:No")) {
+						switch(select("是:否")) {
 						case 1:
 							break;
 						case 2:
@@ -6049,7 +6049,7 @@ lhz_in01,286,226,3	script	Secretary Slierre#li	4_F_ZONDAGIRL,{
 			mes "Wolfchev's research in";
 			mes "the Regenschirm Laboratory?";
 			next;
-			switch(select("Yes:No")) {
+			switch(select("是:否")) {
 			case 1:
 				break;
 			case 2:
@@ -6188,7 +6188,7 @@ lhz_in01,286,226,3	script	Secretary Slierre#li	4_F_ZONDAGIRL,{
 		mes "we have such proactive";
 		mes "and concerned customers";
 		mes "such as yourself to support";
-		mes "the Rekenber Corporation.";
+		mes "雷根貝勒企業。";
 		close;
 	}
 	else {
@@ -6197,7 +6197,7 @@ lhz_in01,286,226,3	script	Secretary Slierre#li	4_F_ZONDAGIRL,{
 		mes "not allowed to be in here.";
 		mes "Please visit the Help Desk";
 		mes "if you have any questions about";
-		mes "the Rekenber Corporation.";
+		mes "雷根貝勒企業。";
 		mes "Thank you for cooperating.";
 		close;
 	}
@@ -6276,7 +6276,7 @@ lighthalzen,179,170,4	script	Ordinary Man	4W_M_02,{
 	if(!lhz_boss)
 	{
 		mes "[Ghalstein]";
-		mes "Hello there~";
+		mes "你好呀～";
 		mes "Isn't Lighthalzen such";
 		mes "a wonder to behold with";
 		mes "all of its splendor and";
@@ -6413,7 +6413,7 @@ lighthalzen,179,170,4	script	Ordinary Man	4W_M_02,{
 		mes "that I was involved in some";
 		mes "kind of clandestine meeting.";
 		next;
-		switch( select( "Yes, I'm sure of it!","Well..." ) )
+		switch( select( "Yes, I'm sure of it!","嗯……" ) )
 		{
 			case 1:
 				mes "["+strcharinfo(0)+"]";
@@ -6455,7 +6455,7 @@ lighthalzen,179,170,4	script	Ordinary Man	4W_M_02,{
 								mes "to get really concerned.";
 								next;
 								mes "["+strcharinfo(0)+"]";
-								mes "I don't think I can";
+								mes "我想我無法";
 								mes "ignore hearing about";
 								mes "any kind of dangerous";
 								mes "corporation, even if";
@@ -6463,7 +6463,7 @@ lighthalzen,179,170,4	script	Ordinary Man	4W_M_02,{
 								mes "back to this seems wrong...";
 								next;
 								mes "[Ghalstein]";
-								mes "Hm...";
+								mes "嗯……";
 								mes "You really";
 								mes "feel that way?";
 								next;
@@ -6513,7 +6513,7 @@ lighthalzen,179,170,4	script	Ordinary Man	4W_M_02,{
 
 			case 2:
 				mes "["+strcharinfo(0)+"]";
-				mes "Well...";
+				mes "嗯……";
 				mes "Now I don't know.";
 				mes "I suppose I could";
 				mes "be wrong, I guess.";
@@ -6901,7 +6901,7 @@ lighthalzen,179,170,4	script	Ordinary Man	4W_M_02,{
 	{
 		mes "[Ghalstein]";
 		mes "You're so close to";
-		mes "accomplishing your";
+		mes "自己的";
 		mes "mission. If all goes as";
 		mes "planned, we can do some";
 		mes "real damage to our enemy.";
@@ -7259,7 +7259,7 @@ yuno_pre,69,20,4	script	Secretary#1	4_F_LGTGIRL,{
 				mes "Do you have an appointment";
 				mes "to meet with him today?";
 				next;
-				switch( select( "Yes","No" ) )
+				switch( select( "是","否" ) )
 				{
 					case 1:
 						mes "[Hes O'Neil]";
@@ -7279,7 +7279,7 @@ yuno_pre,69,20,4	script	Secretary#1	4_F_LGTGIRL,{
 						mes "your name on the list. You";
 						mes "can only visit the president";
 						mes "if you have an appointment.";
-						mes "Thank you for your cooperation.";
+						mes "感謝你的配合。";
 						close;
 
 					case 2:
@@ -7338,7 +7338,7 @@ yuno_pre,69,20,4	script	Secretary#1	4_F_LGTGIRL,{
 				}
 				mes "[Hes O'Neil]";
 				mes "Oh... I see.";
-				mes "I'm sorry, but you've";
+				mes "抱歉，你似乎've";
 				mes "come too early for your";
 				mes "appointment. Would you";
 				mes "come back to see the";
@@ -7351,7 +7351,7 @@ yuno_pre,69,20,4	script	Secretary#1	4_F_LGTGIRL,{
 				mes "Do you have an appointment";
 				mes "to meet with him today?";
 				next;
-				switch( select( "Yes","No" ) )
+				switch( select( "是","否" ) )
 				{
 					case 1:
 						mes "[Hes O'Neil]";
@@ -7371,7 +7371,7 @@ yuno_pre,69,20,4	script	Secretary#1	4_F_LGTGIRL,{
 						mes "your name on the list. You";
 						mes "can only visit the president";
 						mes "if you have an appointment.";
-						mes "Thank you for your cooperation.";
+						mes "感謝你的配合。";
 						close;
 
 					case 2:
@@ -7428,7 +7428,7 @@ yuno_pre,69,20,4	script	Secretary#1	4_F_LGTGIRL,{
 	else if(lhz_boss < 21)
 	{
 		mes "[Hes O'Neil]";
-		mes "I'm sorry, but the";
+		mes "很抱歉，";
 		mes "president is currently";
 		mes "outside on business.";
 		mes "Please come back to";
@@ -7493,13 +7493,13 @@ yuno_pre,95,71,5	script	Guard	4_M_EIN_SOLDIER,{
 
 	if(lhz_boss < 11)
 	{
-		mes "[Guard]";
+		mes "[守衛]";
 		mes "You are in the";
 		mes "President's House.";
 		mes "Arms are prohibited";
 		mes "without authorization in";
 		mes "this government building.";
-		mes "Thank you for your cooperation.";
+		mes "感謝你的配合。";
 		close2;
 		nude;
 		warp "yuno_pre",83,22;
@@ -7511,7 +7511,7 @@ yuno_pre,95,71,5	script	Guard	4_M_EIN_SOLDIER,{
 		if(@visit_pre == 7)
 		{
 			mes "[?????]";
-			mes "I see.";
+			mes "我明白了。";
 			mes "Then...";
 			next;
 			mes "[????????]";
@@ -7524,7 +7524,7 @@ yuno_pre,95,71,5	script	Guard	4_M_EIN_SOLDIER,{
 			mes "[?????]";
 			mes "..........";
 			next;
-			mes "[Guard]";
+			mes "[守衛]";
 			mes "Ah, Mr. Keshnaar.";
 			mes "Are you leaving?";
 			next;
@@ -7535,7 +7535,7 @@ yuno_pre,95,71,5	script	Guard	4_M_EIN_SOLDIER,{
 			if(Sex == SEX_MALE) mes "young gentleman here is?";
 			else mes "lovely young lady is?";
 			next;
-			mes "[Guard]";
+			mes "[守衛]";
 			mes "Mr. Keshnaar,";
 			mes "I present "+strcharinfo(0)+".";
 			mes ""+strcharinfo(0)+", allow me";
@@ -7547,7 +7547,7 @@ yuno_pre,95,71,5	script	Guard	4_M_EIN_SOLDIER,{
 			mes "me, I have some business";
 			mes "to attend to. Good day~";
 			next;
-			mes "[Guard]";
+			mes "[守衛]";
 			mes "Take care,";
 			mes "Mr. Keshnaar.";
 			set lhz_boss,13;
@@ -7555,7 +7555,7 @@ yuno_pre,95,71,5	script	Guard	4_M_EIN_SOLDIER,{
 			close;
 
 		}
-		mes "[Guard]";
+		mes "[守衛]";
 		mes "Please wait a moment.";
 		mes "Currently, the president";
 		mes "is seeing another guest.";
@@ -7565,7 +7565,7 @@ yuno_pre,95,71,5	script	Guard	4_M_EIN_SOLDIER,{
 	}
 	else if(lhz_boss == 13)
 	{
-		mes "[Guard]";
+		mes "[守衛]";
 		mes "Now you may enter";
 		mes "and speak with the";
 		mes "president. Thank you";
@@ -7589,7 +7589,7 @@ yuno_pre,95,71,5	script	Guard	4_M_EIN_SOLDIER,{
 				mes "I'm sorry, but would you";
 				mes "please wait one minute?";
 				next;
-				mes "[Guard]";
+				mes "[守衛]";
 				mes "Yes, sir.";
 				mes "My apologies, but would";
 				mes "you please wait until the";
@@ -7597,10 +7597,10 @@ yuno_pre,95,71,5	script	Guard	4_M_EIN_SOLDIER,{
 				close;
 
 			case 2:
-				mes "[Guard]";
+				mes "[守衛]";
 				mes "Oh, Mr. Keshnaar is the";
 				mes "government negotiator from";
-				mes "the Rekenber Corporation.";
+				mes "雷根貝勒企業。";
 				mes "He often visits the president";
 				mes "to discuss various issues.";
 				set lhz_boss,14;
@@ -7609,7 +7609,7 @@ yuno_pre,95,71,5	script	Guard	4_M_EIN_SOLDIER,{
 	}
 	else
 	{
-		mes "[Guard]";
+		mes "[守衛]";
 		mes "Greetings.";
 		mes "You may enter to";
 		mes "see the president.";
@@ -7630,8 +7630,8 @@ yuno_pre,69,79,4	script	Mr. President	4_M_PRESIDENT,{
 
 	if(checkweight(7342,1) != 1)
 	{
-		mes "- Wait a moment! -";
-		mes "- Currently you're carrying -";
+		mes "－請等一下！－";
+		mes "－你目前攜帶的物品－";
 		mes "- too many items with you. -";
 		mes "- Please enlighten your weight -";
 		mes "- and try again. -";
@@ -7682,7 +7682,7 @@ L_Mission:
 				mes "But one day, I was contacted";
 				mes "by some people who claimed to";
 				mes "share my sentiments against";
-				mes "the Rekenber Corporation.";
+				mes "雷根貝勒企業。";
 				mes "Later, I learned that they were";
 				mes "from the Kafra Corporation.";
 				next;
@@ -7915,7 +7915,7 @@ L_Mission:
 			mes "We must learn his";
 			mes "secret if we hope to";
 			mes "do any lasting damage to";
-			mes "the Rekenber Corporation.";
+			mes "雷根貝勒企業。";
 			mes "Your next mission is to";
 			mes "find Shinokas. Good luck.";
 			next;
@@ -8000,7 +8000,7 @@ L_Mission:
 		mes "information may be for";
 		mes "us, but we must learn";
 		mes "anything we can about";
-		mes "the Rekenber Corporation.";
+		mes "雷根貝勒企業。";
 		next;
 		mes "[Karl]";
 		mes "There is so much we";
@@ -8058,13 +8058,13 @@ L_Mission:
 				mes "did learn the secret for";
 				mes "which he was hunted...";
 				next;
-				mes "[Guard]";
+				mes "[守衛]";
 				mes "Mr. President,";
 				mes "Ms. Hes O' Neil has an";
 				mes "urgent message for you.";
 				next;
 				mes "[Karl]";
-				mes "Hmm...";
+				mes "嗯……";
 				mes "Then please,";
 				mes "let her in.";
 				next;
@@ -8268,7 +8268,7 @@ L_Mission:
 				break;
 		}
 		mes "[Karl]";
-		mes "What...?";
+		mes "什麼……？";
 		mes "I can't believe this!";
 		mes "How can our security";
 		mes "be breached like this?!";
@@ -8291,7 +8291,7 @@ L_Mission:
 	else if(lhz_boss == 41)
 	{
 		mes "[Karl]";
-		mes "No...";
+		mes "不……";
 		mes "I can't...";
 		mes "Kurelle? We've";
 		mes "worked together,";
@@ -8322,7 +8322,7 @@ L_Mission:
 	}
 	else if(lhz_boss == 42)
 	{
-		mes "[Guard]";
+		mes "[守衛]";
 		mes "Advisor Kurelle";
 		mes "is here now.";
 		next;
@@ -8330,7 +8330,7 @@ L_Mission:
 		mes "Let him in!";
 		mes "...................";
 		next;
-		mes "[Guard]";
+		mes "[守衛]";
 		mes "...............?";
 		mes "Yes, sir...";
 		next;
@@ -8644,7 +8644,7 @@ aldebaran,58,225,4	script	Kafra Employee#l1	4_F_KAFRA2,{
 			mes "can spot her easily.";
 			next;
 			mes "[Kafra Employee]";
-			mes "Okay then,";
+			mes "那麼，";
 			mes "have a good day!";
 			mes "Always remember";
 			mes "that the Kafra Service";
@@ -8678,7 +8678,7 @@ aldeba_in,155,240,5	script	Kafra Employee#l2	4_F_AGENTKAFRA,{
 	if(lhz_boss < 17)
 	{
 		mes "[Kafra Employee]";
-		mes "Welcome to";
+		mes "歡迎來到";
 		mes "Kafra Headquarters.";
 		mes "What's new with Kafra?";
 		mes "Glad you asked. Right now,";
@@ -8694,7 +8694,7 @@ aldeba_in,155,240,5	script	Kafra Employee#l2	4_F_AGENTKAFRA,{
 		mes "that not... exciting?";
 		next;
 		mes "[Kafra Employee]";
-		mes "Due to technical issues,";
+		mes "由於技術問題，";
 		mes "Kafra Corp and Cool Event";
 		mes "Corp cannot provide teleport";
 		mes "services to the same dungeon,";
@@ -8705,7 +8705,7 @@ aldeba_in,155,240,5	script	Kafra Employee#l2	4_F_AGENTKAFRA,{
 		mes "Therefore, elections will";
 		mes "be held to determine which";
 		mes "company will provide this";
-		mes "Dungeon Teleport Service.";
+		mes "地下城傳送服務.";
 		mes "Please check the eligibility";
 		mes "requirements before voting.";
 		close;
@@ -8713,7 +8713,7 @@ aldeba_in,155,240,5	script	Kafra Employee#l2	4_F_AGENTKAFRA,{
 	else if(lhz_boss == 17)
 	{
 		mes "[Kafra Employee]";
-		mes "Welcome to";
+		mes "歡迎來到";
 		mes "Kafra Headquarters.";
 		mes "What's new with Kafra?";
 		mes "Glad you asked. Right now,";
@@ -8729,7 +8729,7 @@ aldeba_in,155,240,5	script	Kafra Employee#l2	4_F_AGENTKAFRA,{
 		mes "that not... exciting?";
 		next;
 		mes "[Kafra Employee]";
-		mes "Due to technical issues,";
+		mes "由於技術問題，";
 		mes "Kafra Corp and Cool Event";
 		mes "Corp cannot provide teleport";
 		mes "services to the same dungeon,";
@@ -8755,7 +8755,7 @@ aldeba_in,155,240,5	script	Kafra Employee#l2	4_F_AGENTKAFRA,{
 		{
 			case 1:
 				mes "[Kafra Employee]";
-				mes "Uh oh...";
+				mes "哎呀……";
 				mes "Did you have a question?";
 				mes "In all honesty, I don't know";
 				mes "very much about the services";
@@ -8785,7 +8785,7 @@ aldeba_in,155,240,5	script	Kafra Employee#l2	4_F_AGENTKAFRA,{
 							case 1:
 								mes "[Benith]";
 								mes "Really?";
-								mes "Okay, then.";
+								mes "好吧。";
 								close;
 
 							case 2:
@@ -8961,7 +8961,7 @@ lhz_fild02,228,214,0	script	Wounded Man	4_M_DIEMAN,{
 	if(lhz_boss < 18)
 	{
 		mes "[?????]";
-		mes "^333333*Cough cough*^000000";
+		mes "^333333*咳咳*^000000";
 		mes "Can't hold out...";
 		mes "Much longer. They...";
 		mes "They better send";
@@ -8986,7 +8986,7 @@ lhz_fild02,228,214,0	script	Wounded Man	4_M_DIEMAN,{
 	else if(lhz_boss == 18)
 	{
 		mes "[?????]";
-		mes "^333333*Cough cough*^000000";
+		mes "^333333*咳咳*^000000";
 		mes "Can't hold out...";
 		mes "Much longer. They...";
 		mes "They better send";
@@ -9054,7 +9054,7 @@ OnTouch_:
 	if(lhz_boss == 18)
 	{
 		mes "[?????]";
-		mes "^333333*Cough cough*^000000";
+		mes "^333333*咳咳*^000000";
 		mes "Everything's getting";
 		mes "darker. So c-cold...";
 		enablenpc "Wounded Man";
@@ -9335,11 +9335,11 @@ lhz_in01,93,45,4	script	Researcher#1	4_LGTSCIENCE,{
 					mes "Is there anything";
 					mes "I can help you with?";
 					next;
-					switch( select( "No","Yes" ) )
+					switch( select( "否","是" ) )
 					{
 						case 1:
 							mes "[Lestin]";
-							mes "Alright then.";
+							mes "那麼，就這樣吧。";
 							mes "Just be quiet when";
 							mes "you're in the Laboratory.";
 							mes "The people here work";
@@ -9410,7 +9410,7 @@ lhz_in01,285,169,3	script	Researcher#2	4_LGTSCIENCE,{
 	if(lhz_boss < 27)
 	{
 		mes "[Researcher]";
-		mes "This is a restricted";
+		mes "這裡是管制";
 		mes "area. Please leave";
 		mes "immediately.";
 		close;
@@ -9538,7 +9538,7 @@ lhz_in01,285,169,3	script	Researcher#2	4_LGTSCIENCE,{
 	else
 	{
 		mes "[Lestin]";
-		mes "Oh man...";
+		mes "天啊……";
 		mes "Everyone here is";
 		mes "getting too paranoid";
 		mes "for their own good!";
@@ -9866,12 +9866,12 @@ lhz_in01,177,31,0	script	Door#sneak	HIDDEN_NPC,{
 
 	if(lhz_boss < 29)
 	{
-		mes "[Guard]";
-		mes "This is a";
-		mes "restricted area.";
-		mes "Please keep clear";
-		mes "if you do not have";
-		mes "special authorization.";
+		mes "[守衛]";
+		mes "這裡是";
+		mes "管制區域。";
+		mes "若沒有";
+		mes "特殊許可，";
+		mes "請勿靠近。";
 		mes "Thank you for cooperating.";
 		close;
 	}
@@ -10148,7 +10148,7 @@ lhz_in01,177,56,0	script	Area 6-1	HIDDEN_NPC,{
 		mes "[Classified Info]";
 		mes "^8C1717Unofficially, each and";
 		mes "every single factory belongs";
-		mes "to the Rekenber Corporation.";
+		mes "雷根貝勒企業。";
 		mes "Their highest priority is";
 		mes "to uncover Ymir Heart Pieces...^000000";
 		next;
@@ -10275,12 +10275,12 @@ sec_in02,17,170,4	script	boss::lght_boss_admin	1_M_SIGNMONK,{
 lhz_in02,19,274,2	script	Maintenance Guy	4_M_REPAIR,{
 
 	mes "[Kudiuu]";
-	mes "Holy...!";
-	mes "Will this place";
-	mes "ever get cleaned up?!";
-	mes "^333333*Cough cough*^000000 There's";
-	mes "so much dust here, it's";
-	mes "almost a health hazard!";
+	mes "天啊……！";
+	mes "這個地方";
+	mes "到底什麼時候才會打掃乾淨？！";
+	mes "^333333*咳咳*^000000 這裡";
+	mes "灰塵多到幾乎";
+	mes "已經危害健康了！";
 	close;
 }
 
@@ -10292,7 +10292,7 @@ lhz_in01,174,258,3	script	Young Man#reken	4_M_LGTGUARD,{
 	{
 		cutin "lhz_kaz10",2;
 		mes "[Kazien]";
-		mes "Just...";
+		mes "只是……";
 		mes "Leave me alone.";
 		mes "I feel nothing but";
 		mes "guilt when I see you.";
@@ -10833,8 +10833,8 @@ lhz_in01,174,258,3	script	Young Man#reken	4_M_LGTGUARD,{
 		changequest 12008,12009;
 		cutin "lhz_kaz10",2;
 		mes "[Kazien]";
-		mes "Uh oh...";
-		mes "I thought so.";
+		mes "哎呀……";
+		mes "我就知道。";
 		mes "I'm sorry, pal, but";
 		mes "you failed the test.";
 		next;
@@ -11030,14 +11030,14 @@ lhz_in01,174,258,3	script	Young Man#reken	4_M_LGTGUARD,{
 
 lighthalzen,141,162,3	script	Old Man#reken	4_M_03,{
 
-	mes "[Old Man]";
+	mes "[老人]";
 	mes "Lately, Kazien seems";
 	mes "to be having a hard time";
 	mes "managing his business.";
 	mes "Always complaining that";
 	mes "he lacks the manpower...";
 	next;
-	mes "[Old Man]";
+	mes "[老人]";
 	mes "I don't know what kind of";
 	mes "business he's conducting,";
 	mes "but why don't you help him";
@@ -11049,7 +11049,7 @@ lighthalzen,141,162,3	script	Old Man#reken	4_M_03,{
 		set lhz_rekenber,1;
 		setquest 12007;
 	}
-	mes "[Old Man]";
+	mes "[老人]";
 	mes "Well, if you're interested,";
 	mes "you can find Kazien inside";
 	mes "the corporation building.";
@@ -11133,7 +11133,7 @@ einbroch,55,52,3	script	Laboratory Guard#reken	4_M_EIN_SOLDIER,{
 		}
 	}
 	mes "[Laboratory Guard]";
-	mes "This area is restricted";
+	mes "這個區域禁止";
 	mes "to the public. Unless you";
 	mes "have some kind of special";
 	mes "authorization, I'm going";
@@ -11243,7 +11243,7 @@ airplane_01,96,48,3	script	Man#Lyozien	4_M_LGTMAN,{
 		next;
 		cutin "lhz_ryo08",2;
 		mes "[Lyozien]";
-		mes "W-wait...";
+		mes "等、等等……";
 		mes "Did you hear that?";
 		mes "I heard--I think it's them.";
 		mes "Those thugs are back! Don't";
@@ -11737,7 +11737,7 @@ OnStop:
 		mes "I sort of volunteered my time.";
 		next;
 		mes "[Ahman]";
-		mes "Alright, alright.";
+		mes "好吧，好吧。";
 		mes "I suppose that you";
 		mes "also don't know what's";
 		mes "being delivered in these";
@@ -11942,7 +11942,7 @@ OnTouch_:
 		mes "[" + strcharinfo(0) + "]";
 		mes "......";
 		mes ".........";
-		mes "Damn it!";
+		mes "可惡！";
 		close;
 	}
 	end;
@@ -11967,7 +11967,7 @@ airplane_01,10,10,3	script	#LyozienSwitch	HIDDEN_NPC,{
 		close;
 	} else {
 		mes "[Lyozien Switch]";
-		mes "Do you want to";
+		mes "你想要";
 		mes "turn the Lyozien";
 		mes "NPC ON or OFF?";
 		next;

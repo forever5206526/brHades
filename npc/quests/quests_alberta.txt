@@ -40,7 +40,7 @@
 alberta,117,135,0	script	Elin	96,{
 	if (checkweight(1201,1) == 0) {
 		mes "[Elin]";
-		mes "^3355FFWait a second! Right now, you're carrying too many items with you. Please come back after putting some of your things into Kafra Storage.^000000";
+		mes "^3355FF等一下！你目前攜帶的物品太多了。請先將部分物品存入卡普拉倉庫，再回來找我。^000000";
 		close;
 	}
 	mes "[Elin]";
@@ -156,7 +156,7 @@ alberta,117,135,0	script	Elin	96,{
 				next;
 				mes "[Elin]";
 				mes "And..";
-				mes "Uh...";
+				mes "呃……";
 				mes "Thank you";
 				mes "for the doll?";
 				close;
@@ -172,7 +172,7 @@ alberta,117,135,0	script	Elin	96,{
 			if (countitem(740) >= 1) {
 				delitem 740,1; //Stuffed_Doll
 				mes "[Elin]";
-				mes "Wow...!";
+				mes "哇……！";
 				mes "It looks like a bunny!";
 				next;
 				mes "[Elin]";
@@ -180,7 +180,7 @@ alberta,117,135,0	script	Elin	96,{
 				next;
 				mes "[Elin]";
 				mes "Ooh ooh!";
-				mes "I have something";
+				mes "我有件事";
 				mes "for you too!";
 				mes "Um, where";
 				mes "did it... Ah!";
@@ -216,10 +216,10 @@ alberta,117,135,0	script	Elin	96,{
 				close;
 			} else {
 				mes "[Elin]";
-				mes "Awww...";
+				mes "哎呀……";
 				next;
 				mes "[Elin]";
-				mes "You don't";
+				mes "你沒有";
 				mes "really have a doll...?";
 				mes "I was so excited about it, too...";
 				close;
@@ -248,11 +248,11 @@ alberta,117,135,0	script	Elin	96,{
 			} else {
 				mes "[Elin]";
 				mes "Eh...?";
-				mes "You don't";
+				mes "你沒有";
 				mes "have a doll?";
 				next;
 				mes "[Elin]";
-				mes "Awww...";
+				mes "哎呀……";
 				mes "It's not nice";
 				mes "to tease people";
 				mes "like that. ^666666*Sniff, sniff*^000000";
@@ -283,7 +283,7 @@ alberta,117,135,0	script	Elin	96,{
 				close;
 			} else {
 				mes "[Elin]";
-				mes "Awww...";
+				mes "哎呀……";
 				mes "Why do you have";
 				mes "to make fun of me?";
 				close;
@@ -292,7 +292,7 @@ alberta,117,135,0	script	Elin	96,{
 			if (countitem(750) >= 1) {
 				delitem 750,1; //Baphomet_Doll
 				mes "[Elin]";
-				mes "Huh?";
+				mes "咦？";
 				mes "It's a little goat...";
 				next;
 				mes "[Elin]";
@@ -304,7 +304,7 @@ alberta,117,135,0	script	Elin	96,{
 				next;
 				mes "[Elin]";
 				mes "Hee hee~";
-				mes "Thank you for";
+				mes "感謝你";
 				mes "the doll. I won't lose it!";
 				close;
 			} else {
@@ -434,7 +434,7 @@ alberta_in,28,145,4	script	Grampa	120,{
 		}
 	} 
 	else {
-		switch(select("Talk:Cancel")) {
+		switch(select("聊天:取消")) {
 		case 1:
 			mes "[Grampa]";
 			mes "Listen well...";
@@ -500,7 +500,7 @@ alberta_in,122,53,4	script	Cherokee	47,{
 		}
 		else {
 			mes "[Cherokee]";
-			mes "Hmm...";
+			mes "嗯……";
 			mes "You don't seem to have enough. I need ^FF335520 Evil Horns^000000 for my collection.";
 			close;
 		}
@@ -888,7 +888,7 @@ alberta,136,79,1	script	Hat store girl#new30	71,{
 				next;
 				if ((countitem(7086) > 0) && (countitem(969) > 9) && (countitem(999) > 39) && (countitem(1003) > 49) && (countitem(984) > 1)) {
 					mes "[Tempestra]";
-					mes "Hmm...";
+					mes "嗯……";
 					mes "I think I can make a special item from the items you already have.";
 					next;
 					mes "[Tempestra]";
@@ -917,7 +917,7 @@ alberta,136,79,1	script	Hat store girl#new30	71,{
 				}
 				else {
 					mes "[Tempestra]";
-					mes "Hmm...";
+					mes "嗯……";
 					mes "^0000FF1 Emblem of the Sun God^000000";
 					mes "^0000FF10 Gold^000000";
 					mes "^0000FF40 Steel^000000";
@@ -959,7 +959,7 @@ alberta,91,70,4	script	Kinsey#tur	89,{
 	next;
 	if (select("^3333FF*ting!*^000000:Sounds fun~") == 1) {
 		mes "[Kinsey]";
-		mes "Whoa...";
+		mes "哇……";
 		mes "Hey, your eyes just lit up right when I said 'Turtle Island!' Hmm, let me try that again.";
 		next;
 		mes "[Kinsey]";
@@ -971,7 +971,7 @@ alberta,91,70,4	script	Kinsey#tur	89,{
 		mes "^3333FF*ting!*^000000";
 		next;
 		mes "[Kinsey]";
-		mes "Ah...";
+		mes "啊……";
 		mes "You must be an adventurer. It seems like you really wanna learn more about that place, huh?";
 		next;
 		mes "[Kinsey]";
@@ -1054,7 +1054,7 @@ alberta_in,23,104,4	script	Grandpa Turtle#tur	120,{
 			mes "Ah, one more thing! Look around that scholar and you should find his ^3355FFJournal^000000. I promise that it will be an interesting read.";
 			next;
 			mes "[Grandpa Turtle]";
-			mes "Ah...";
+			mes "啊……";
 			mes "The fire of youth!";
 			mes "When the winds die, may your dreams fill your sails~ Good luck to you!";
 			close;
@@ -1069,7 +1069,7 @@ alberta_in,23,104,4	script	Grandpa Turtle#tur	120,{
 		if ((MISC_QUEST & 65536) || TURTLE) {
 			if(MISC_QUEST & 65536) set TURTLE,0; //now clear the var
 			mes "[Grandpa Turtle]";
-			mes "Well...";
+			mes "嗯……";
 			mes "If you go to eastern side of the Alberta port, you should find an old ferryboatman.";
 			next;
 			mes "[Grandpa Turtle]";
@@ -1208,7 +1208,7 @@ alberta_in,23,104,4	script	Grandpa Turtle#tur	120,{
 					end;
 				}
 				mes "[Gotanblue]";
-				mes "Hmmm...";
+				mes "嗯……";
 				mes "Sorry, but you don't have enough zeny. I hope you understand that I can let my expertise and experience be undervalued...";
 				close;
 			}
@@ -1300,7 +1300,7 @@ tur_dun01,165,29,4	script	Sailor#tur2	709,{
 		mes "You've heard of me?";
 		next;
 		mes "[Jornadan Niliria]";
-		mes "Ah...";
+		mes "啊……";
 		mes "I suppose that you know about my treasure hunting days, and probably about Turtle Island.";
 		next;
 		mes "[Jornadan Niliria]";
@@ -2102,7 +2102,7 @@ tur_dun03,105,74,4	script	Mudasamu#tur	119,{
 	mes "talking about you.";
 	next;
 	mes "[Mudasamu]";
-	mes "*Sigh...*";
+	mes "*唉……*";
 	mes "I better be paid";
 	mes "overtime for";
 	mes "putting up with this.";
@@ -2155,7 +2155,7 @@ tur_dun01,190,115,4	script	Knight#tur	105,{
 		close;
 	case 4:
 		mes "[Passats]";
-		mes "Hmmm...";
+		mes "嗯……";
 		next;
 		mes "[Passats]";
 		mes "No clue.";
@@ -2177,7 +2177,7 @@ tur_dun03,189,126,4	script	Knight#tur2	105,{
 	next;
 	if (select("What is that, exactly?:I'm not impressed.") == 1) {
 		mes "[Jayprocat]";
-		mes "Well...";
+		mes "嗯……";
 		mes "We're supposed to protect the people of Alberta. That's our job as proud Security Knights.";
 		next;
 		mes "[Jayprocat]";
@@ -2187,12 +2187,12 @@ tur_dun03,189,126,4	script	Knight#tur2	105,{
 		mes "It turns out that by some joke by fate, our leader is this pudgy guy who attracted a mob on monsters to us by noisily digging up treasure, instead of doing what we were supposed to do.";
 		next;
 		mes "[Jayprocat]";
-		mes "*Sigh...*";
+		mes "*唉……*";
 		mes "Why wasn't Mudasamu in charge? With him as leader, I would've been home for dinner...";
 		close;
 	}
 	mes "[Jayprocat]";
-	mes "Well...";
+	mes "嗯……";
 	mes "It's true that we pretty much messed up our current mission to save anyone here seeking for treasure, since we need rescuing now as well.";
 	next;
 	mes "[Jayprocat]";
@@ -2305,8 +2305,8 @@ tur_dun03,67,130,4	script	Knight#tur4	105,{
 		mes "You look lost! If you stick around here, well, the monsters will probably get the best of you sooner or later.";
 		next;
 		mes "[Nyusurea]";
-		mes "Anyway...";
-		mes "Good luck!";
+		mes "總之……";
+		mes "祝你好運！";
 		mes "You'll need it!";
 		close;
 	}
@@ -2771,7 +2771,7 @@ alberta_in,120,93,3	script	Iromo's Mother#ep3_2	53,{
 		next;
 		mes "[Mother]";
 		mes "You might have";
-		mes "a hard time getting";
+		mes "工夫才穿越";
 		mes "Iromo to talk to you.";
 		close;
 	}

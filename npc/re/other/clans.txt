@@ -118,7 +118,7 @@ prt_in,33,114,5	script	Raffam Oranpere	10058,{
 							mes "You can review Clan info with ^3131FFCtrl+G^000000.";
 							mes "At your service!";
 						} else
-							mes "An error has occurred.";
+							mes "發生錯誤。";
 					}
 				}else{
 					mes "[Raffam Oranpere]";
@@ -153,7 +153,7 @@ prt_in,33,114,5	script	Raffam Oranpere	10058,{
 						mes "Okay, it's done. But let's not be strangers, okay?";
 						mes "It was nice having you!";
 					} else
-						mes "An error has occurred.";
+						mes "發生錯誤。";
 				}
 			}
 			break;
@@ -287,7 +287,7 @@ prt_in,35,114,5	script	Devon Aire	10059,{
 							mes "[Devon Aire]";
 							mes "That's all. Visit often or be expelled. Dismissed.";
 						} else
-							mes "An error has occurred.";
+							mes "發生錯誤。";
 					}
 				}else{
 					mes "[Devon Aire]";
@@ -320,7 +320,7 @@ prt_in,35,114,5	script	Devon Aire	10059,{
 						mes "You are withdrawn from the Clan.";
 						mes "Now leave. I don't feel like talking anymore.";
 					} else
-						mes "An error has occurred.";
+						mes "發生錯誤。";
 				}
 			}		
 			break;
@@ -439,7 +439,7 @@ prt_in,37,114,5	script	Berman Aire	10060,{
 							mes "[Berman Aire]";
 							mes "Please remember the few precautions I gave you, and enjoy your Clan activities!";
 						} else
-							mes "An error has occurred.";
+							mes "發生錯誤。";
 					}
 				}
 			}
@@ -464,7 +464,7 @@ prt_in,37,114,5	script	Berman Aire	10060,{
 						mes "It's processed.";
 						mes "Come back anytime to the ^3131FFGolden Mace Clan^000000. I'll be here.";
 					} else
-						mes "An error has occurred.";
+						mes "發生錯誤。";
 				}
 			}
 			break;
@@ -482,7 +482,7 @@ prt_in,39,114,5	script	Shaam Rumi	10027,{
 	cutin "sham01.bmp", 2;
 	mes "[Shaam Rumi]";
 	mes "Hi, there! I'm Shaam, master of the ^3131FFCrossbow Clan^000000";
-	mes "What can I do for you?";
+	mes "有什麼可以為你效勞的嗎？";
 	next;
 	switch( select( "Clan Information:Join.:Leave." ) ){
 		case 1:
@@ -516,7 +516,7 @@ prt_in,39,114,5	script	Shaam Rumi	10027,{
 					next;
 					cutin "debon03.bmp", 2;
 					mes "[Devon Aire]";
-					mes "You...";
+					mes "你……";
 					next;
 					cutin "sham03.bmp", 2;
 					mes "[Shaam Rumi]";
@@ -586,7 +586,7 @@ prt_in,39,114,5	script	Shaam Rumi	10027,{
 							mes "Don't pick fights with other clansmen. Be social.";
 							mes "If you need help, you can always whisper me, okay? See you around!";
 						} else
-							mes "An error has occurred.";
+							mes "發生錯誤。";
 					}
 				}else{
 					mes "[Shaam Rumi]";
@@ -617,7 +617,7 @@ prt_in,39,114,5	script	Shaam Rumi	10027,{
 						mes "It's done.";
 						mes "If you ever miss us, don't hesitate to come back, alright?";
 					} else
-						mes "An error has occurred.";
+						mes "發生錯誤。";
 				}
 			}
 			break;

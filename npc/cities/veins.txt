@@ -18,519 +18,519 @@
 //============================================================
 veins,162,34,5	script	Towner#ve1	943,{
 	mes "[Towner]";
-	mes "I love cacti. They're";
-	mes "the most beautiful plants";
-	mes "in the desert. Sometimes,";
-	mes "they're the only signs of";
-	mes "life in a barren land.";
+	mes "我很喜歡仙人掌。牠們是";
+	mes "沙漠裡最美麗的";
+	mes "植物。有時候，";
+	mes "牠們是這片荒蕪土地上";
+	mes "唯一的生命跡象。";
 	next;
 	mes "[Towner]";
-	mes "If you feel a stirring";
-	mes "in your heart when you";
-	mes "look at a cactus, you";
-	mes "must appreciate the";
-	mes "desert's true beauty.";
+	mes "如果你看著仙人掌時，";
+	mes "心中產生了某種";
+	mes "悸動，那就表示你";
+	mes "一定懂得欣賞";
+	mes "沙漠真正的美。";
 	next;
 	mes "[Towner]";
-	mes "Well, I don't know if";
-	mes "I can find anyone that";
-	mes "finds the desert as";
-	mes "wonderful and enchanting";
-	mes "as I do. It's a pity, really.";
+	mes "嗯，我不知道是否有人";
+	mes "能像我一樣，覺得";
+	mes "沙漠如此美麗又";
+	mes "迷人。這真的";
+	mes "很可惜。";
 	close;
 }
 
 veins,148,41,3	script	Towner#ve2	940,{
 	mes "[Towner]";
-	mes "Welcome to Veins, the";
-	mes "town near the Temple of";
-	mes "Cheshrumnir. You may think";
-	mes "this is a dreary desert town,";
-	mes "but you'll find that it's as";
-	mes "lively as any other place.";
+	mes "歡迎來到 Veins，這座";
+	mes "鄰近 Cheshrumnir 神殿的";
+	mes "城鎮。你或許覺得";
+	mes "這裡只是個沉悶的沙漠小鎮，";
+	mes "但你會發現這裡和其他地方";
+	mes "一樣熱鬧。";
 	next;
 	mes "[Towner]";
-	mes "Sure, there are a few";
-	mes "characters in town, like";
-	mes "that cactus loving loony";
-	mes "over there, but not everyone's";
-	mes "like him. There's lots of nice,";
-	mes "kind people that you can meet.";
+	mes "當然，鎮上確實有幾個";
+	mes "怪人，像是那個";
+	mes "喜歡仙人掌的瘋子，";
+	mes "但不是每個人都像他那樣。";
+	mes "這裡還有很多善良、";
+	mes "親切的人值得你認識。";
 	next;
 	mes "[Towner]";
-	mes "Well then, I hope that";
-	mes "you enjoy your stay~";
+	mes "那麼，希望你";
+	mes "在這裡過得愉快～";
 	close;
 }
 
 veins,137,179,5	script	Towner#ve3	943,{
 	mes "[Towner]";
-	mes "Geez, why is our weapon";
-	mes "shop so boring? Nothing";
-	mes "there but the same ol'";
-	mes "regular junk. Sad to say,";
-	mes "there's nothing special.";
+	mes "真是的，為什麼我們的武器店";
+	mes "這麼無聊？裡面除了";
+	mes "一成不變的";
+	mes "普通貨色以外，什麼都沒有。很遺憾，";
+	mes "一點特別的東西也沒有。";
 	next;
 	mes "[Towner]";
-	mes "Wouldn't it be great";
-	mes "if there was a shop that";
-	mes "sold the legendary godly";
-	mes "weapons? Of course, that's";
-	mes "asking a bit too much.";
+	mes "如果有一家商店，";
+	mes "販售傳說中的";
+	mes "神級武器，";
+	mes "那該有多好啊？當然，這種要求";
+	mes "可能有點太過分了。";
 	close;
 }
 
 veins,166,91,5	script	Towner#ve4	946,{
 	mes "[Towner]";
-	mes "Though we're in the";
-	mes "middle of the desert,";
-	mes "our enemies continue";
-	mes "to threaten us. Fools!";
-	mes "Goddess Freya will";
-	mes "always protect us!";
+	mes "雖然我們身處";
+	mes "沙漠中央，";
+	mes "敵人仍然不斷";
+	mes "威脅我們。愚蠢的傢伙！";
+	mes "芙蕾雅女神一定會";
+	mes "永遠守護我們！";
 	next;
 	mes "[Towner]";
-	mes "So long as we continue to";
-	mes "train, Freya will watch over";
-	mes "us and bless us with victory";
-	mes "over our foes. That, friend,";
-	mes "is the power of faith.";
+	mes "只要我們持續";
+	mes "訓練，芙蕾雅就會守護";
+	mes "我們，賜予我們戰勝敵人的";
+	mes "勝利。朋友，這就是";
+	mes "信仰的力量。";
 	close;
 }
 
 veins,138,71,5	script	Kid#ve1	941,{
-	mes "[Kid]";
-	mes "Whoa, get out of here!";
-	mes "Can't you see that I'm";
-	mes "playing hide and go seek?!";
-	mes "Move before they find me!";
+	mes "[小孩]";
+	mes "喂，快離開這裡！";
+	mes "你沒看到我正在";
+	mes "玩捉迷藏嗎？！";
+	mes "趁他們找到我之前快走！";
 	close;
 }
 
 veins,253,133,3	script	Kid#ve2	944,{
-	mes "[Kid]";
-	mes "Gosh, where could she";
-	mes "be hiding? I hate being";
-	mes "it... There's so many places";
-	mes "to hide around here. There";
-	mes "must be someplace I haven't";
-	mes "checked yet... Let's see...";
+	mes "[小孩]";
+	mes "天啊，她到底會";
+	mes "躲在哪裡？我最討厭當";
+	mes "鬼了……這裡可以躲藏的";
+	mes "地方太多了。一定還有";
+	mes "某個地方是我還沒";
+	mes "找過的……我看看……";
 	close;
 }
 
 veins,270,164,5	script	Old Man#ve1	945,{
-	mes "[Old Man]";
-	mes "Praise be to Freya";
-	mes "for blessing me with";
-	mes "long life, but I wonder";
-	mes "if I've fully lived life.";
+	mes "[老人]";
+	mes "讚美芙蕾雅，";
+	mes "感謝您賜予我";
+	mes "長壽，但我不禁想知道，";
+	mes "我是否真正活過這一生。";
 	next;
-	mes "[Old Man]";
-	mes "I don't have any regrets";
-	mes "or doubts, but maybe there";
-	mes "are a few things I missed";
-	mes "out on. I guess an old man";
-	mes "can't help but think about";
-	mes "these sorts of things...";
+	mes "[老人]";
+	mes "我沒有任何遺憾，";
+	mes "也沒有疑惑，但或許";
+	mes "仍有一些事情是我";
+	mes "錯過的。我想老人家";
+	mes "總是忍不住思考";
+	mes "這些事情……";
 	close;
 }
 
 veins,310,195,1	script	Towner#ve5	946,{
 	mes "[Towner]";
-	mes "Cacti are wonderful,";
-	mes "they're the most beautiful";
-	mes "plants in the desert. Yes, we";
-	mes "must cherish and nurture them~";
+	mes "仙人掌真是太棒了，";
+	mes "牠們是沙漠裡";
+	mes "最美麗的植物。沒錯，我們";
+	mes "一定要珍惜並好好照料牠們～";
 	next;
 	mes "[Towner]";
-	mes "Regular cacti are ";
-	mes "pretty uncommon, but";
-	mes "I hear there's a kind of";
-	mes "cactus that roams the desert";
-	mes "and makes loud, obnoxious";
-	mes "noises. How can that be true?";
+	mes "一般的仙人掌";
+	mes "其實相當少見，不過";
+	mes "我聽說有一種仙人掌";
+	mes "會在沙漠裡四處走動，";
+	mes "還會發出吵鬧又刺耳的";
+	mes "聲音。這怎麼可能是真的？";
 	close;
 }
 
 veins,320,254,5	script	Towner#ve6	943,{
 	mes "[Towner]";
-	mes "What do you want?";
-	mes "Sorry, but I'm just";
-	mes "a normal guy with normal";
-	mes "problems. Nothing that";
-	mes "I can't solve on my own.";
+	mes "你想做什麼？";
+	mes "抱歉，我只是個";
+	mes "有著普通煩惱的";
+	mes "普通人。沒有什麼事情";
+	mes "是我自己無法解決的。";
 	next;
 	mes "[Towner]";
-	mes "Unless... You can do my";
-	mes "taxes? Pay off my mortgage?";
-	mes "No? Heh. Didn't think so.";
+	mes "除非……你能幫我報";
+	mes "稅？替我還房貸？";
+	mes "不行？嘿，我就知道。";
 	close;
 }
 
 veins,333,318,3	script	Towner#ve7	940,{
 	mes "[Towner]";
-	mes "What's an adventurer";
-	mes "doing here in such an";
-	mes "isolated, dreary town?";
-	mes "Shouldn't you be looking";
-	mes "for adventures? Take it from";
-	mes "me, this place if bo-ring.";
+	mes "冒險者為什麼會來到";
+	mes "這麼偏僻、沉悶的";
+	mes "小鎮呢？";
+	mes "你不是應該去尋找";
+	mes "冒險嗎？聽我說，";
+	mes "這個地方無聊透頂。";
 	close;
 }
 
 veins,218,323,1	script	Towner#ve8	945,{
 	mes "[Towner]";
-	mes "Whoa, it's been a while";
-	mes "seen I've seen tourists";
-	mes "in town. You might think";
-	mes "there's nothing here, but";
-	mes "take a closer look. You";
-	mes "might learn something.";
+	mes "哇，好久沒看到";
+	mes "觀光客來鎮上了。";
+	mes "你或許覺得";
+	mes "這裡什麼都沒有，但";
+	mes "仔細看看吧。你";
+	mes "或許會有所發現。";
 	next;
 	mes "[Towner]";
-	mes "Just like people, you";
-	mes "can't know everything about";
-	mes "a place with only a glance.";
-	mes "If you give it a chance, I'm";
-	mes "sure you'll find something";
-	mes "to like about this town.";
-	mes "and try to find things that mind interest you?";
+	mes "就像人一樣，";
+	mes "光看一眼，";
+	mes "不可能了解一個地方的一切。";
+	mes "如果你願意多花點時間，我";
+	mes "相信你一定能找到";
+	mes "這座城鎮值得喜歡的地方。";
+	mes "不妨試著找出讓你感興趣的事物？";
 	next;
 	mes "[Towner]";
-	mes "What do I mean by ''a";
-	mes "closer look?'' Heh, you'll";
-	mes "see... Maybe. Hahahaha!";
-	mes "Oh, forget it, it's not";
-	mes "that important anyway.";
-	mes "May Freya bless you~";
+	mes "我說的「仔細";
+	mes "看看」是什麼意思？嘿，你";
+	mes "會知道的……也許吧。哈哈哈哈！";
+	mes "哦，算了，這件事";
+	mes "反正也沒那麼重要。";
+	mes "願芙蕾雅祝福你～";
 	close;
 }
 
 veins,206,275,3	script	Kid#ve3	941,{
-	mes "[Kid]";
-	mes "I really want to look";
-	mes "inside the temple, but";
-	mes "it looks so scary from";
-	mes "the outside! I wonder";
-	mes "why it's like that?";
+	mes "[小孩]";
+	mes "我真的很想看看";
+	mes "神殿裡面，但";
+	mes "從外面看起來";
+	mes "實在太可怕了！我很好奇";
+	mes "為什麼會變成那樣？";
 	close;
 }
 
 veins,171,256,3	script	Towner#ve9	943,{
 	mes "[Towner]";
-	mes "Don't get me wrong:";
-	mes "I'd give my life in Freya's";
-	mes "name, but that so-called";
-	mes "temple just looks so strange";
-	mes "and suspicious. How can it";
-	mes "be a place of worship?";
+	mes "別誤會我的意思：";
+	mes "我願意為芙蕾雅";
+	mes "獻出生命，但那座所謂的";
+	mes "神殿看起來實在太奇怪、";
+	mes "太可疑了。它怎麼可能是";
+	mes "供人膜拜的地方？";
 	close;
 }
 
 veins,197,219,5	script	Towner#ve10	943,{
 	mes "[Towner]";
-	mes "I guess you can tell";
-	mes "from this withered tree";
-	mes "that our town is short";
-	mes "on water. I guess that's";
-	mes "a natural consequence of";
-	mes "living here in the desert...";
+	mes "我想從這棵枯萎的樹";
+	mes "就能看出來，";
+	mes "我們鎮上非常";
+	mes "缺水。這大概是";
+	mes "住在這片沙漠裡";
+	mes "必然的結果……";
 	close;
 }
 
 veins,232,169,5	script	Old lady#ve1	942,{
 	mes "[Old Lady]";
-	mes "When I look down on";
-	mes "Veins from here, I've";
-	mes "come to realize many things.";
-	mes "I don't think you'd understand";
-	mes "no matter how much I explained.";
+	mes "當我從這裡俯瞰";
+	mes "Veins 時，我";
+	mes "才逐漸明白了許多事情。";
+	mes "我想無論我解釋多少，";
+	mes "你都不會明白。";
 	next;
 	mes "[Old Lady]";
-	mes "I suppose it's one of those";
-	mes "things that you learn with age.";
-	mes "Yes, there's no substitute for";
-	mes "experience when it comes to";
-	mes "some things. You'll see.";
-	mes "^FFFFFFYes, like secret knowledge.^000000";
+	mes "我想這是其中一件";
+	mes "只有隨著年紀增長才能體會的事。";
+	mes "沒錯，有些事情";
+	mes "是沒有任何東西能取代";
+	mes "經驗的。你以後就會明白。";
+	mes "^FFFFFF沒錯，就像祕密知識一樣。^000000";
 	close;
 }
 
 veins,121,199,3	script	Old Man#ve2	945,{
-	mes "[Old Man]";
-	mes "This isn't good.";
-	mes "The elderly outnumber";
-	mes "the youth here in Veins.";
-	mes "We're too close to becoming";
-	mes "something of a retirement";
-	mes "community. You see it, right?";
+	mes "[老人]";
+	mes "這樣可不妙。";
+	mes "Veins 的老年人口";
+	mes "已經超過年輕人口了。";
+	mes "我們快要變成一個";
+	mes "退休人士聚集的";
+	mes "社區了。你也看得出來吧？";
 	next;
-	mes "[Old Man]";
-	mes "I guess the young people";
-	mes "aren't content living here";
-	mes "since we lack a lot of the";
-	mes "material excitement of other";
-	mes "towns. They can't appreciate";
-	mes "what's really special here...";
+	mes "[老人]";
+	mes "我想年輕人不願意";
+	mes "住在這裡，";
+	mes "是因為我們缺少其他城鎮";
+	mes "那種物質上的";
+	mes "繁華。他們無法體會";
+	mes "這裡真正特別的地方……";
 	close;
 }
 
 veins,111,50,3	script	Towner#ve11	943,{
 	mes "[Towner]";
-	mes "People cherish water";
-	mes "around here, but I've";
-	mes "something even more";
-	mes "precious to me. Yes, even";
-	mes "more precious than water...";
-	mes "You guessed it--true love.";
+	mes "這裡的人們珍惜水，";
+	mes "但對我而言，還有一樣";
+	mes "東西更加";
+	mes "珍貴。沒錯，甚至比水";
+	mes "還要珍貴……";
+	mes "你猜對了——那就是真愛。";
 	next;
 	mes "[Towner]";
-	mes "We actually started dating";
-	mes "here, so this place really";
-	mes "means a lot to me. It's my";
-	mes "favorite spot for spending";
-	mes "time with my girl. Hahaha~";
+	mes "我們就是在這裡開始交往的，";
+	mes "所以這個地方對我來說";
+	mes "意義非凡。這是我最喜歡";
+	mes "和女朋友一起";
+	mes "度過時光的地方。哈哈哈～";
 	close;
 }
 
 veins,112,51,3	script	Towner#ve12	940,{
 	mes "[Towner]";
-	mes "Well, I'm actually";
-	mes "a little tired of coming";
-	mes "here all the time. I kind";
-	mes "of want to try someplace";
-	mes "else, but I also know he";
-	mes "really loves coming here.";
+	mes "嗯，其實我";
+	mes "有點厭倦一直";
+	mes "來這裡了。我也";
+	mes "想去別的地方看看，";
+	mes "但我也知道他";
+	mes "真的很喜歡來這裡。";
 	next;
 	mes "[Towner]";
-	mes "It would actually be";
-	mes "kind of sad if we stopped";
-	mes "coming here altogether.";
-	mes "I'm just happy so long";
-	mes "as he's with me~ Hoho~";
+	mes "如果我們真的不再";
+	mes "來這裡了，";
+	mes "其實也會有點難過。";
+	mes "只要他陪在我身邊，";
+	mes "我就很開心～呵呵～";
 	close;
 }
 
 veins,191,134,3	script	Old Man#ve3	945,{
-	mes "[Old Man]";
-	mes "Why don't you take";
-	mes "a look at my goods?";
-	mes "I've got many things";
-	mes "that might interest you~";
+	mes "[老人]";
+	mes "要不要看看";
+	mes "我的商品？";
+	mes "我這裡有很多";
+	mes "你可能會感興趣的東西～";
 	next;
-	mes "[Old Man]";
-	mes "Praise be to Freya,";
-	mes "who watches over us,";
-	mes "and blesses us with";
-	mes "food and drink. Don't";
-	mes "you think that's great,";
-	mes "young adventurer?";
+	mes "[老人]";
+	mes "讚美芙蕾雅，";
+	mes "感謝您守護我們，";
+	mes "並賜予我們";
+	mes "食物與飲水。你不覺得";
+	mes "這很棒嗎，";
+	mes "年輕的冒險者？";
 	close;
 }
 
 veins,177,147,3	script	Old Lady#ve2	942,{
 	mes "[Old Lady]";
-	mes "Owning a lot of stuff";
-	mes "might seem great, but";
-	mes "many things aren't that";
-	mes "valuable when you think";
-	mes "of them in terms of";
-	mes "real emotional value.";
+	mes "擁有很多東西";
+	mes "看起來或許很棒，但";
+	mes "許多東西從";
+	mes "真正的情感價值";
+	mes "來看，其實";
+	mes "並沒有那麼珍貴。";
 	next;
 	mes "[Old Lady]";
-	mes "Well, that might have been";
-	mes "a dangerous remark when";
-	mes "I'm trying to sell things to";
-	mes "customers. Still, I wish";
-	mes "I could carry a wider";
-	mes "selection of goods.";
+	mes "嗯，當我正在向顧客";
+	mes "推銷商品時，說這種話";
+	mes "或許有點危險。即便如此，我還是希望";
+	mes "自己能夠攜帶更多";
+	mes "種類的";
+	mes "商品。";
 	next;
 	mes "[Old Lady]";
-	mes "Of course, we're here";
-	mes "in the middle of the desert,";
-	mes "so maybe I'm asking too much.";
+	mes "當然，我們現在";
+	mes "身處沙漠中央，";
+	mes "或許是我要求太多了。";
 	close;
 }
 
 veins,223,165,5	script	Kid#ve4	944,{
-	mes "[Kid]";
-	mes "Hey! Do you think";
-	mes "I can reach the bridge";
-	mes "over there if I jump";
-	mes "from over here? Do";
-	mes "you think you can try it?";
+	mes "[小孩]";
+	mes "嘿！你覺得我能不能";
+	mes "從這裡跳過去，";
+	mes "到達那座";
+	mes "橋上？你覺得";
+	mes "你能試試看嗎？";
 	next;
-	mes "[Kid]";
-	mes "What?! You can't do it?";
-	mes "Well, I'm gonna be different";
-	mes "when I grow up! I'm gonna";
-	mes "be the world's best jumper!";
-	mes "I'm gonna be able to jump";
-	mes "all the way to the mooooon!";
+	mes "[小孩]";
+	mes "什麼？！你辦不到嗎？";
+	mes "哼，我長大以後一定會";
+	mes "不一樣！我要成為";
+	mes "世界上最厲害的跳躍高手！";
+	mes "我要能夠一口氣跳到";
+	mes "月～～球上！";
 	close;
 }
 
 veins,263,153,5	script	Towner#ve13	943,{
 	mes "[Towner]";
-	mes "The clothes we make here";
-	mes "are high, airy, and sewn";
-	mes "with high quality fabric.";
-	mes "Of course, we need to wear";
-	mes "stuff like this since the";
-	mes "weather is unbearably hot.";
+	mes "我們這裡製作的衣服";
+	mes "寬鬆透氣，並且使用";
+	mes "高品質布料縫製。";
+	mes "當然，因為天氣";
+	mes "熱得難以忍受，";
+	mes "所以我們必須穿這種衣服。";
 	next;
 	mes "[Towner]";
-	mes "The fabric? Well,";
-	mes "I'll give you a hint.";
-	mes "It's made of something";
-	mes "related to camels. Heh!";
-	mes "I'll leave you to figure it";
-	mes "out on your own. Haha!";
+	mes "布料嗎？嗯，";
+	mes "我給你一個提示。";
+	mes "它是用某種";
+	mes "和駱駝有關的材料製成的。嘿！";
+	mes "剩下的就讓你自己";
+	mes "去猜吧。哈哈！";
 	close;
 }
 
 veins,296,184,3	script	Towner#ve14	940,{
 	mes "[Towner]";
-	mes "Let me tell you a secret.";
-	mes "But promise not to tell";
-	mes "anyone else about it, okay?";
+	mes "讓我告訴你一個祕密。";
+	mes "但你要答應我，";
+	mes "絕對不能告訴其他人，好嗎？";
 	next;
 	mes "[Towner]";
-	mes "When the time comes,";
-	mes "the Temple of Cheshrumnir";
-	mes "will open up and the giant";
-	mes "Freya robot will launch!";
-	mes "It'll destroy every country";
-	mes "except Arunafeltz!";
+	mes "時機成熟時，";
+	mes "Cheshrumnir 神殿";
+	mes "就會打開，巨大的";
+	mes "芙蕾雅機器人將會啟動！";
+	mes "牠會摧毀所有國家，";
+	mes "除了 Arunafeltz 以外！";
 	next;
 	mes "[Towner]";
-	mes "That robot can blow";
-	mes "hurricanes from its mouth,";
-	mes "and shoot lightning from";
-	mes "its horns, and it can fire";
-	mes "its fists away, and its";
-	mes "chest is a flame thrower!";
+	mes "那台機器人能從嘴裡";
+	mes "吹出颶風，";
+	mes "從角上射出閃電，";
+	mes "還能發射";
+	mes "雙拳，胸口則是";
+	mes "火焰噴射器！";
 	next;
 	mes "[Towner]";
 	mes "..............................";
-	mes "You don't believe me, either.";
-	mes "What did you just say? Zinger?";
-	mes "Amazing Z? The hell's that?";
+	mes "你也不相信我。";
+	mes "你剛才說什麼？Zinger？";
+	mes "Amazing Z？那到底是什麼？";
 	close;
 }
 
 veins,291,205,3	script	Kid#ve5	944,{
-	mes "[Kid]";
-	mes "Argh! I'm a war god";
-	mes "protecting Goddess Freya";
-	mes "and Arunafeltz! Ahhhhh!";
-	mes "Death to all our enemies!";
+	mes "[小孩]";
+	mes "啊！我是守護女神芙蕾雅";
+	mes "與 Arunafeltz 的";
+	mes "戰神！啊啊啊！";
+	mes "所有敵人都得死！";
 	next;
-	mes "[Kid]";
-	mes "Burn, heretics, buuurn!";
-	mes "Destroy your homes, your";
-	mes "families, and build a new";
-	mes "perfect world for Freya!";
+	mes "[小孩]";
+	mes "燒吧，異教徒，燒光你們！";
+	mes "摧毀你們的家園、";
+	mes "摧毀你們的家庭，為芙蕾雅";
+	mes "建立一個全新的完美世界！";
 	next;
-	mes "[Kid]";
-	mes "Hee hee! Doesn't that";
-	mes "sound wonderful! When";
-	mes "I grow up, I wanna be";
-	mes "that kind of hero!";
+	mes "[小孩]";
+	mes "嘻嘻！那聽起來";
+	mes "不是很棒嗎？等我";
+	mes "長大後，我也想成為";
+	mes "那樣的英雄！";
 	close;
 }
 
 veins,291,259,3	script	Old Man#ve4	945,{
-	mes "[Old Man]";
-	mes "Fr... Fr...";
+	mes "[老人]";
+	mes "芙……芙……";
 	next;
-	mes "[Old Man]";
-	mes "Fr...";
+	mes "[老人]";
+	mes "芙……";
 	next;
-	mes "[Old Man]";
-	mes "Praise Freya! ^333333*Keck*^000000";
-	mes "^333333*Cough cough*^000000 Fre...";
-	mes "^333333*Cough*^000000 Praise Freya!";
-	mes "Freya! Conquer those";
-	mes "that blaspheme you! Let";
-	mes "me see it before I die!";
+	mes "[老人]";
+	mes "讚美芙蕾雅！^333333*咳*^000000";
+	mes "^333333*咳咳*^000000 芙……";
+	mes "^333333*咳*^000000 讚美芙蕾雅！";
+	mes "芙蕾雅！征服那些";
+	mes "褻瀆您的人！讓我";
+	mes "在死前親眼見證吧！";
 	next;
-	mes "[Old Man]";
-	mes "I have never regretted";
-	mes "^333333*Cough*^000000 my faith in you,";
-	mes "my goddess! ^333333*Keck*^000000 May";
-	mes "the suffering of all our";
-	mes "enemies drive them to";
-	mes "madness before death!";
+	mes "[老人]";
+	mes "我從未後悔過";
+	mes "^333333*咳*^000000 對您的信仰，";
+	mes "我的女神！^333333*咳*^000000 願";
+	mes "我們所有敵人的苦難";
+	mes "在死亡之前";
+	mes "將他們逼至瘋狂！";
 	close;
 }
 
 veins,291,284,3	script	Old Lady#ve3	942,{
 	mes "[Old Lady]";
-	mes "I wonder what my";
-	mes "standing with Freya";
-	mes "is like. Hopefully, she";
-	mes "will take mercy upon me";
-	mes "when I leave this world.";
-	mes "My days here are numbered...";
+	mes "我不知道芙蕾雅";
+	mes "會如何看待我。";
+	mes "希望當我離開這個世界時，";
+	mes "祂能對我";
+	mes "施予憐憫。";
+	mes "我在這世上的日子所剩不多了……";
 	close;
 }
 
 veins,248,301,3	script	Kid#ve6	944,{
-	mes "[Kid]";
-	mes "Huh? You don't live here.";
-	mes "Are you... Are you a traveler?";
-	mes "You musta been to so many";
-	mes "other places, huh? What";
-	mes "do they look like? I want to";
-	mes "travel too when I grow up~";
+	mes "[小孩]";
+	mes "咦？你不是住在這裡的人。";
+	mes "你是……你是旅行者嗎？";
+	mes "你一定去過很多";
+	mes "其他地方吧？那些地方";
+	mes "看起來是什麼樣子？我長大後";
+	mes "也想去旅行～";
 	next;
-	mes "[Kid]";
-	mes "I like this town, but I want";
-	mes "to see how other people live.";
-	mes "The grown-ups think it's a bad";
-	mes "idea, though. They say Freya";
-	mes "hates it. Is it that bad that";
-	mes "I can't stop wondering?";
+	mes "[小孩]";
+	mes "我喜歡這座城鎮，但我也想";
+	mes "看看其他地方的人如何生活。";
+	mes "大人們覺得這不是好";
+	mes "主意。他們說芙蕾雅";
+	mes "不喜歡這樣。難道我只是";
+	mes "好奇一下也不行嗎？";
 	close;
 }
 
 veins,161,63,3	script	Old Man#ve5	945,{
-	mes "[Old Man]";
-	mes "Oh. You must be";
-	mes "sightseeing. Um,";
-	mes "Veins is a small town,";
-	mes "visit Cheshrumnir Temple?";
+	mes "[老人]";
+	mes "哦，你一定是來";
+	mes "觀光的。嗯，";
+	mes "Veins 是一座小鎮，";
+	mes "要去參觀 Cheshrumnir 神殿嗎？";
 	next;
-	mes "[Old Man]";
-	mes "I hope you enjoy";
-	mes "your stay. Now if";
-	mes "you'll excuse me, I'd";
-	mes "like to continue with";
-	mes "my prayers to Freya.";
+	mes "[老人]";
+	mes "希望你在這裡";
+	mes "停留愉快。那麼，";
+	mes "請容我繼續";
+	mes "向芙蕾雅";
+	mes "祈禱。";
 	next;
-	mes "[Old Man]";
-	mes "Oh, gracious Freya, your";
-	mes "servant humbly beseeches";
-	mes "you on bended knee...";
-	mes "Heal me of this infirmity!";
-	mes "The body is droopingly limp,";
-	mes "but the spirit is willing...!";
-	mes "must be... Cheshrumnir Temple.";
+	mes "[老人]";
+	mes "哦，仁慈的芙蕾雅，您的";
+	mes "僕人謙卑地跪下";
+	mes "向您懇求……";
+	mes "請治癒我的病痛！";
+	mes "我的身體已經虛弱無力，";
+	mes "但我的精神仍然堅定……！";
+	mes "一定是……Cheshrumnir 神殿。";
 	close;
 }
 
 veins,157,123,3	script	Towner#ve15	946,{
 	mes "[Towner]";
-	mes "You know what's good";
-	mes "about the desert? No?";
+	mes "你知道沙漠有什麼";
+	mes "好處嗎？不知道？";
 	next;
 	mes "[Towner]";
-	mes "The desert makes you";
-	mes "stronger. Understand";
-	mes "what I mean? Heh, you'll";
-	mes "know as you spend more";
-	mes "time here in the desert.";
+	mes "沙漠會讓你";
+	mes "變得更堅強。明白";
+	mes "我的意思嗎？嘿，等你";
+	mes "在沙漠裡待久一點，";
+	mes "自然就會知道了。";
 	close;
 }
 
@@ -538,272 +538,272 @@ veins,157,123,3	script	Towner#ve15	946,{
 //============================================================
 ve_in,119,386,3	script	Prisoner#ve1	946,{
 	mes "[Prisoner]";
-	mes "Unbelievable!";
-	mes "What kind of country";
-	mes "is this?! How can you";
-	mes "lock me up just because";
-	mes "I don't believe in Freya?!";
+	mes "難以置信！";
+	mes "這到底是什麼樣的";
+	mes "國家？！你們怎麼能";
+	mes "只因為我不相信";
+	mes "芙蕾雅，就把我關起來？！";
 	next;
 	mes "[Prisoner]";
-	mes "This isn't civilized!";
-	mes "You're a bunch of savages";
-	mes "if you can't respect my";
-	mes "beliefs, you know that?";
-	mes "Someone, someone help!";
+	mes "這根本不文明！";
+	mes "如果你們連我的";
+	mes "信仰都無法尊重，";
+	mes "那你們就是一群野蠻人！";
+	mes "來人啊，救命！";
 	close;
 }
 
 ve_in,111,379,8	script	Ward#ve1	946,{
 	mes "[Ward]";
-	mes "This place ensures that";
-	mes "dangerous criminals aren't";
-	mes "threatening the publi--";
-	mes "Wait. Why are you even";
-	mes "here?! This place isn't";
-	mes "safe for you! Leave!";
+	mes "這個地方是為了確保";
+	mes "危險罪犯不會威脅";
+	mes "公眾安全——";
+	mes "等等。你為什麼會在";
+	mes "這裡？！這裡對你來說";
+	mes "並不安全！快離開！";
 	close;
 }
 
 ve_in,126,378,3	script	Ward#ve2	946,{
 	mes "[Ward]";
-	mes "I'm grateful that our";
-	mes "town is relatively peaceful.";
-	mes "If it were any other place,";
-	mes "that tiny cell would be";
-	mes "crammed full of criminals.";
+	mes "我很慶幸我們的";
+	mes "城鎮相當和平。";
+	mes "如果是在其他地方，";
+	mes "那間小牢房早就";
+	mes "塞滿罪犯了。";
 	next;
 	mes "[Ward]";
-	mes "Thank Freya that I've";
-	mes "been assigned to such";
-	mes "a peaceful, quiet place.";
+	mes "感謝芙蕾雅，讓我";
+	mes "被派到這麼";
+	mes "和平又安靜的地方。";
 	close;
 }
 
 ve_in,101,314,1	script	Towner#ve16	943,{
 	mes "[Towner]";
-	mes "^333333*Pant Pant*^000000";
-	mes "I must study as hard as I can";
-	mes "for the grace of Goddess Freya.";
+	mes "^333333*喘氣*^000000";
+	mes "我必須盡全力研讀，";
+	mes "才能獲得芙蕾雅女神的恩典。";
 	next;
 	mes "[Towner]";
-	mes "I really believe that";
-	mes "I can serve Freya one of";
-	mes "these days if I can just";
-	mes "expand my knowledge.";
+	mes "我真的相信，";
+	mes "只要我能夠";
+	mes "持續增廣知識，總有一天";
+	mes "就能為芙蕾雅效力。";
 	close;
 }
 
 ve_in,90,298,3	script	Towner#ve17	849,{
 	mes "[Towner]";
-	mes "It's too hot...";
+	mes "好熱……";
 	next;
 	mes "[Towner]";
-	mes "So sweaty...";
+	mes "滿身是汗……";
 	close;
 }
 
 ve_in,361,243,5	script	Towner#ve18	849,{
 	mes "[Towner]";
-	mes "...............";
-	mes "...............";
-	mes "...............";
+	mes "………………";
+	mes "………………";
+	mes "………………";
 	next;
 	mes "[Towner]";
-	mes "...............";
-	mes "...............";
-	mes "...............";
+	mes "………………";
+	mes "………………";
+	mes "………………";
 	next;
 	mes "[Towner]";
-	mes "Tricked you!";
-	mes "Thought I was dead,";
-	mes "didn't you? Hahaha~";
+	mes "騙到你了！";
+	mes "你以為我死了，";
+	mes "對吧？哈哈哈～";
 	close;
 }
 
 ve_in,242,124,3	script	Towner#ve19	849,{
 	mes "[Towner]";
-	mes "The drinks in this";
-	mes "town are so... They're...";
-	mes "They're so damn strong!";
+	mes "這座城鎮的";
+	mes "飲料真是……真是……";
+	mes "強得不得了！";
 	next;
 	mes "[Towner]";
-	mes "Why...";
-	mes "Why does the ground";
-	mes "keep wobbling?! It's...";
-	mes "It's like it's trying to";
-	mes "betray me! Every time!";
+	mes "為什麼……";
+	mes "為什麼地面";
+	mes "一直在搖晃？！這……";
+	mes "好像想要";
+	mes "背叛我一樣！每次都是！";
 	next;
 	mes "[Towner]";
-	mes "^333333*Hiccup*^000000";
+	mes "^333333*打嗝*^000000";
 	close;
 }
 
 ve_in,180,232,5	script	Towner#ve20	946,{
 	mes "[Towner]";
-	mes "It's nice when a town";
-	mes "is peaceful and quiet...";
-	mes "But it's lame when a";
-	mes "tavern is dead like this.";
+	mes "城鎮和平又安靜";
+	mes "確實是件好事……";
+	mes "但酒館如果像現在這樣";
+	mes "冷冷清清，就太無聊了。";
 	next;
 	mes "[Towner]";
-	mes "Well, there's good";
-	mes "and bad points to";
-	mes "everything. Hopefully";
-	mes "things will pick up";
-	mes "around here as more of";
-	mes "you adventurers come visit.";
+	mes "嗯，每件事都有";
+	mes "好的一面與";
+	mes "壞的一面。希望";
+	mes "隨著更多冒險者";
+	mes "來訪，這裡的生意";
+	mes "能夠逐漸熱絡起來。";
 	close;
 }
 
 ve_in,163,212,3	script	Towner#ve21	940,{
 	mes "[Towner]";
-	mes "There's nothing but";
-	mes "old people and children";
-	mes "in this town. Where's a";
-	mes "decent man worth marrying?";
-	mes "There's a few bachelors that";
-	mes "are my age, but... Well...";
+	mes "這座城鎮裡除了";
+	mes "老人和小孩以外，";
+	mes "幾乎沒有其他人。到底哪裡";
+	mes "才能找到值得嫁的好男人？";
+	mes "有幾個和我年紀相仿的";
+	mes "單身漢，但……唉……";
 	next;
 	mes "[Towner]";
-	mes "They're all too hairy or";
-	mes "too muscular. I don't think";
-	mes "I'll be able to get married";
-	mes "anytime soon! Oh, the misery!";
+	mes "他們不是毛髮太多，";
+	mes "就是肌肉太發達。我想";
+	mes "我近期大概都沒辦法";
+	mes "結婚了！真是悲慘！";
 	close;
 }
 
 ve_in,190,215,3	script	Towner#ve22	946,{
 	mes "[Towner]";
-	mes "Well, our town doesn't";
-	mes "have a choice but to";
-	mes "defend itself in dangerous";
-	mes "times. The young men we";
-	mes "have here are all buff and";
-	mes "tough to protect us.";
+	mes "嗯，我們的城鎮";
+	mes "在危急時刻只能";
+	mes "挺身自衛，沒有其他";
+	mes "選擇。這裡的年輕男人";
+	mes "都很強壯，能夠";
+	mes "保護我們。";
 	next;
 	mes "[Town]";
-	mes "They may not be beautiful,";
-	mes "but they have kind and";
-	mes "gentle hearts. It's a pity";
-	mes "that the women here";
-	mes "are more concerned";
-	mes "with appearances.";
+	mes "他們或許不算英俊，";
+	mes "但內心善良又";
+	mes "溫柔。可惜的是，";
+	mes "這裡的女性";
+	mes "似乎更在意";
+	mes "外表。";
 	next;
 	mes "[Towner]";
-	mes "Don't judge a book";
-	mes "by its cover, but";
-	mes "by its contents.";
+	mes "不要只看一本書的";
+	mes "封面，還要看";
+	mes "它的內容。";
 	close;
 }
 
 ve_in,318,121,3	script	Towner#ve23	943,{
 	mes "[Towner]";
-	mes "This storage solely";
-	mes "exists for serious drinkers.";
-	mes "If it's ever shut down,";
-	mes "I think everyone in town";
-	mes "will riot. Crazy, huh?";
+	mes "這間倉庫完全是";
+	mes "為了嗜酒的人而存在。";
+	mes "如果這裡哪天關門，";
+	mes "我想鎮上的所有人";
+	mes "都會暴動。很瘋狂吧？";
 	next;
 	mes "[Towner]";
-	mes "Veins is famous for its";
-	mes "wide variety of delicious,";
-	mes "irresistible liquor. Just one";
-	mes "sip's enough to hook you.";
+	mes "Veins 以種類繁多的";
+	mes "美味又令人";
+	mes "難以抗拒的酒類聞名。只要一";
+	mes "口，就足以讓你上癮。";
 	next;
 	mes "[Towner]";
-	mes "Praise Freya for";
-	mes "blessing us with the";
-	mes "gift of awesome liquor.";
-	mes "Her graciousness, her";
-	mes "compassion, her liquor";
-	mes "is limitless. Let us pray.";
+	mes "讚美芙蕾雅，感謝您";
+	mes "賜予我們";
+	mes "美味佳釀的恩典。";
+	mes "祂的仁慈、祂的";
+	mes "憐憫，以及祂的美酒";
+	mes "都無窮無盡。讓我們祈禱吧。";
 	close;
 }
 
 ve_in,222,125,5	script	Towner#ve24	943,{
 	mes "[Towner]";
-	mes "I really want to";
-	mes "ask out the woman";
-	mes "right in front of me.";
-	mes "Do you think she'll...?";
+	mes "我真的很想";
+	mes "邀請眼前的那位";
+	mes "女士出去約會。";
+	mes "你覺得她會答應嗎……？";
 	next;
 	mes "[Towner]";
-	mes "Crap! Did I say that";
-	mes "out loud? I-I-I really";
-	mes "didn't want her to hear!";
+	mes "糟糕！我剛才是不是";
+	mes "不小心說出來了？我、我真的";
+	mes "不想讓她聽見啊！";
 	close;
 }
 
 ve_in,222,122,1	script	Towner#ve25	940,{
 	mes "[Towner]";
-	mes "I heard all that...";
-	mes "Gosh, he's so clueless.";
-	mes "I don't hate him, but he";
-	mes "should show a bit more";
-	mes "backbone if he wants";
-	mes "to impress me. Hmmm...";
+	mes "我全都聽到了……";
+	mes "天啊，他真是遲鈍。";
+	mes "我並不討厭他，但如果他想";
+	mes "追求我，就應該再多表現出";
+	mes "一點男子氣概。";
+	mes "嗯……";
 	close;
 }
 
 ve_in,232,135,5	script	Towner#ve26	946,{
 	mes "[Towner]";
-	mes "If you enjoy a good,";
-	mes "stiff drink, then you have";
-	mes "to stop by Veins Tavern~";
+	mes "如果你喜歡喝一杯";
+	mes "烈酒，那就一定要";
+	mes "來 Veins 酒館坐坐～";
 	next;
 	mes "[Towner]";
-	mes "If you don't love";
-	mes "drinking, then Veins";
-	mes "Tavern is the perfect";
-	mes "place to learn! ...To";
-	mes "love... drinking...";
+	mes "如果你還不喜歡";
+	mes "喝酒，那 Veins";
+	mes "酒館就是最適合";
+	mes "學習的地方！……學會";
+	mes "……愛上……喝酒……";
 	close;
 }
 
 ve_in,239,135,5	script	Towner#ve27	946,{
 	mes "[Towner]";
-	mes "Isn't the sun so hot?";
-	mes "Doesn't it make you feel";
-	mes "so thirsty? Well, you may";
-	mes "want to consider quenching";
-	mes "that nasty thirst with liquor!";
+	mes "太陽是不是很熱？";
+	mes "是不是讓你覺得";
+	mes "口渴難耐？那麼，你或許";
+	mes "該考慮用美酒";
+	mes "來解解渴！";
 	next;
 	mes "[Towner]";
-	mes "My job is to serve";
-	mes "delicious, life giving";
-	mes "liquor to my customers to";
-	mes "relieve their parched throats.";
-	mes "Seeing their drunken smiles";
-	mes "really makes my day~";
+	mes "我的工作就是為顧客";
+	mes "提供美味、能讓人";
+	mes "恢復活力的酒，";
+	mes "滋潤他們乾渴的喉嚨。";
+	mes "看到他們喝醉後的笑容，";
+	mes "真的讓我一整天都很開心～";
 	close;
 }
 
 ve_in,232,124,5	script	Towner#ve28	943,{
 	mes "[Towner]";
-	mes "A lone wolf of the desert.";
-	mes "That's me. Well, that's why";
-	mes "I'm drinking here alone.";
+	mes "我是沙漠中的獨行狼。";
+	mes "沒錯，就是我。嗯，這就是為什麼";
+	mes "我會獨自在這裡喝酒。";
 	next;
 	mes "[Towner]";
-	mes "Sweet Freya, these";
-	mes "drinks are so good.";
-	mes "I could drink all day.";
+	mes "親愛的芙蕾雅，這些";
+	mes "酒真是太好喝了。";
+	mes "我可以喝上一整天。";
 	close;
 }
 
 ve_in,234,105,3	script	Towner#ve29	946,{
 	mes "[Towner]";
-	mes "Man, the world is just...";
-	mes "It's just desires...!";
-	mes "Faith? It helps, you";
-	mes "know? Cuz-cuz desires";
-	mes "are all just nothing!";
-	mes "They're nooooooothing!";
+	mes "唉，這個世界真是……";
+	mes "到處都是慾望……！";
+	mes "信仰？那有幫助，";
+	mes "你知道嗎？因為、因為慾望";
+	mes "根本什麼都不是！";
+	mes "它們什麼都不是～～～！";
 	next;
 	mes "[Towner]";
-	mes "Argh! What is life?!";
-	mes "I don't know what to";
-	mes "believe anymore! Freya!";
-	mes "Freya looooves you!";
+	mes "啊！人生到底是什麼？！";
+	mes "我已經不知道該";
+	mes "相信什麼了！芙蕾雅！";
+	mes "芙蕾雅愛著你～～～！";
 	close;
 }

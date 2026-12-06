@@ -20,56 +20,56 @@
 que_job01,68,84,1	script	Black Marketeer#Buying	881,{
 	if (checkweight(1201,1) == 0 || MaxWeight - Weight < 2400) {
 		mes "[Mr. Jass]";
-		mes "You're too greedy, even compared to someone like me!";
-		mes "Why don't you go lighten your bag first?";
+		mes "你真是太貪心了，連我都比不上！";
+		mes "先把背包清出一些空間再來吧？";
 		close;
 	}
 	if (getskilllv("ALL_BUYING_STORE") == 1) {
 		mes "[Mr. Jass]";
-		mes "Hey, you already made a contract with Hugh.";
-		mes "I don't have any business with you.";
+		mes "嘿，你已經和 Hugh 簽訂契約了。";
+		mes "我和你沒什麼生意可談。";
 		close;
 	}
 	mes "[Mr. Jass]";
-	mes "You must need something badly to come to find me.";
-	mes "What do you want?";
+	mes "你一定是有什麼急事，才會特地來找我。";
+	mes "你想要什麼？";
 	next;
-	switch(select("Bulk Buyer Shop License:Who are you?:Nothing, nothing!")) {
+	switch(select("收購商店許可證:你是誰？:沒事，沒事！")) {
 	case 1:
 		mes "[Mr. Jass]";
-		mes "I knew it!";
-		mes "Sure, I can make it for you.";
-		mes "Mine looks just like the authentic one that Merchants get from that bastard Mr. Hugh!";
+		mes "我就知道！";
+		mes "當然，我可以替你製作。";
+		mes "我做的許可證和商人從那個混蛋 Hugh 先生手中取得的正版一模一樣！";
 		next;
 		mes "[Mr. Jass]";
-		mes "And my license is better 'cuz you don't need ta' learn any skills.";
-		mes "How many do you want?";
+		mes "而且我的許可證更好，因為你不需要學習任何技能。";
+		mes "你想要幾張？";
 		next;
 		mes "[Mr. Jass]";
-		mes "Just so you know, I can only make them in small quantities, up to 10 at a time.";
-		mes "It'll cost 500 zeny for each one.";
+		mes "先說清楚，我一次最多只能製作 10 張。";
+		mes "每張售價 500 Zeny。";
 		next;
 		while(1) {
 			input .@input;
 			mes "[Mr. Jass]";
 			if (.@input == 0) {
-				mes "Don't you need those licenses?";
+				mes "你不是需要那些許可證嗎？";
 				close;
 			} else if (.@input > 10) {
-				mes "I can only make up to 10 at a time, you know.";
+				mes "我一次最多只能製作 10 張，知道嗎？";
 				next;
 			} else {
-				mes "It'll cost "+(.@input*500)+" zeny.";
+				mes "總共需要 "+(.@input*500)+" Zeny。";
 				if (Zeny < (.@input*500)) {
-					mes "but you don't have enough money.";
+					mes "但你的錢不夠。";
 					next;
 					mes "[Mr. Jass]";
-					mes "Don't you know the basics of business? Everything has a price.";
-					mes "If you want something, you gotta pay for it.";
+					mes "你難道不懂做生意的基本原則嗎？任何東西都有價格。";
+					mes "想要東西，就得付出代價。";
 				} else {
-					mes "Ha... Ha ha ha!";
-					mes "Mr. Hugh, I'll take over your license business. You'll see!";
-					mes "*Giggle Giggle*";
+					mes "哈……哈哈哈！";
+					mes "Hugh 先生，我一定會搶走你的許可證生意！等著瞧吧！";
+					mes "*嘿嘿嘿*";
 					getitem 12548,.@input; //Buy_Market_Permit2
 					set Zeny,Zeny-(.@input*500);
 				}
@@ -78,23 +78,23 @@ que_job01,68,84,1	script	Black Marketeer#Buying	881,{
 		}
 	case 2:
 		mes "[Mr. Jass]";
-		mes "I left my hometown a long time ago.";
-		mes "It's meaningless to ask who I am because all I've got left now is my hatred.";
+		mes "我很久以前就離開家鄉了。";
+		mes "問我是誰已經沒有意義了，因為我現在只剩下仇恨。";
 		next;
 		mes "[Mr. Jass]";
 		mes "...";
-		mes "Hugh is a corrupt merchant with no sense of business ethics.";
-		mes "My sole purpose in life is to destroy Hugh.";
+		mes "Hugh 是個腐敗的商人，毫無商業道德可言。";
+		mes "我人生唯一的目標，就是打倒 Hugh。";
 		next;
 		mes "[Mr. Jass]";
-		mes "Aw, I drank too much... (*Hic*)";
-		mes "That's just the alohol talking.";
-		mes "Please forget anything I said.";
+		mes "唉，我喝太多了……（*打嗝*）";
+		mes "那只是酒後胡言。";
+		mes "請忘掉我剛才說的所有話。";
 		close;
 	case 3:
 		mes "[Mr. Jass]";
-		mes "Alright, alright! You don't have to yell.";
-		mes "Just leave me alone if you've got no business with me.";
+		mes "好了，好了！你不用這麼大聲。";
+		mes "如果沒事找我，就別來煩我。";
 		close;
 	}
 }
@@ -103,41 +103,41 @@ que_job01,68,84,1	script	Black Marketeer#Buying	881,{
 //============================================================ 
 alberta_in,58,52,4	script	Purchasing Team#Buying	59,{
 	if (checkweight(1201,1) == 0 || MaxWeight - Weight < 2400) {
-		mes "- You cannot converse or perform the quest because you are carrying too many items. -";
+		mes "－你攜帶的物品太多，無法交談或進行任務。－";
 		close;
 	}
 	mes "[Mr. Hugh]";
 	if (BaseClass == Job_Merchant && getskilllv("MC_VENDING") >= 1) {
 		if (getskilllv("ALL_BUYING_STORE") == 1) {
-			mes "I'm Hugh from the Purchasing Team.";
-			mes "How may I help you today?";
+			mes "我是採購部的 Hugh。";
+			mes "今天有什麼可以為你效勞的嗎？";
 			next;
-			if(select("Purchase Bulk Buyer Shop License:Quit") == 2) {
+			if(select("購買收購商店許可證:離開") == 2) {
 				mes "[Mr. Hugh]";
-				mes "Please feel free to ask me if you need any Bulk Buyer Shop Licenses.";
-				mes "Come again~";
+				mes "如果你需要收購商店許可證，隨時都可以來找我。";
+				mes "歡迎再來～";
 				close;
 			}
 			mes "[Mr. Hugh]";
-			mes "It's 200 zeny for each Bulk Buyer Shop License, and you may purchase up to 50 at a time.";
-			mes "How many licenses do you need?";
+			mes "每張收購商店許可證售價 200 Zeny，每次最多可購買 50 張。";
+			mes "你需要幾張許可證？";
 			next;
 			while(1) {
 				input .@input;
 				mes "[Mr. Hugh]";
 				if (.@input == 0) {
-					mes "You have cancelled the trade.";
-					mes "Have a good day.";
+					mes "你已取消交易。";
+					mes "祝你今天愉快。";
 					close;
 				} else if (.@input > 50) {
-					mes "Please enter a value of 50 or less.";
+					mes "請輸入 50 以下的數量。";
 					next;
 				} else {
-					mes "It'll cost "+(.@input*200)+" zeny for "+.@input+" licenses.";
+					mes "總共需要 "+(.@input*200)+" zeny for "+.@input+" 張許可證。";
 					if (Zeny < (.@input*200)) {
-						mes "but you don't seem to have enough money.";
+						mes "但看起來你的錢不夠。";
 					} else {
-						mes "Thank you for your patronage.";
+						mes "感謝你的惠顧。";
 						getitem 6377,.@input; //Buy_Market_Permit
 						set Zeny,Zeny-(.@input*200);
 					}
@@ -145,108 +145,108 @@ alberta_in,58,52,4	script	Purchasing Team#Buying	59,{
 				}
 			}
 		} else {
-			mes "I'm Hugh from the Purchasing Team at the Alberta Merchant Guild.";
-			mes "You're...";
+			mes "我是艾爾貝塔商人公會採購部的 Hugh。";
+			mes "你是……";
 			next;
 			mes "[Mr. Hugh]";
-			mes "Did you know? Our guild has issued a license to allow individuals to buy goods from others.";
+			mes "你知道嗎？我們公會已經核發一種許可證，讓個人也能向其他人收購商品。";
 			next;
-			select("I've never had problems buying items...");
+			select("我買東西從來沒遇過問題……");
 			mes "[Mr. Hugh]";
-			mes "You're right, but think about it:";
-			mes "haven't you had a hard time buying in bulk?";
-			mes "You'd have to find and talk to everyone that has an item you want.";
-			mes "Pretty inconvenient, isn't it?";
-			next;
-			mes "[Mr. Hugh]";
-			mes "Since buying in bulk is an important issue to us Merchants,";
-			mes "I've proposed an innovative plan to our guild, based on my 10 years of experience in making purchases.";
+			mes "你說得沒錯，但仔細想想：";
+			mes "你是否曾經覺得大量收購很麻煩？";
+			mes "你得找到每一個持有你想要物品的人，並逐一和他們交談。";
+			mes "這樣不是很不方便嗎？";
 			next;
 			mes "[Mr. Hugh]";
-			mes "'Let Individuals Open";
-			mes "a Bulk Buyer Shop!'";
-			mes "That's the title of my proposal.";
-			mes "You'll see, when you read it...";
+			mes "對我們商人而言，大量收購是個重要課題，";
+			mes "因此，我根據自己十年的採購經驗，向公會提出了一項創新計畫。";
+			next;
+			mes "[Mr. Hugh]";
+			mes "「讓個人也能開設";
+			mes "收購商店！」";
+			mes "這就是我提案的標題。";
+			mes "等你讀完就會明白……";
 			next;
 			mes "[Mr. Hugh]";
 			mes "...";
-			mes "...(Mr. Hugh yammers on and on with all the details.)";
+			mes "……（Hugh 先生滔滔不絕地說明所有細節。）";
 			next;
-			select("Alright, what's your point?");
+			select("好吧，你到底想說什麼？");
 			mes "[Mr. Hugh]";
-			mes "Oh, yes. In summary,";
-			mes "you can buy certain items in bulk through Vending.";
-			next;
-			mes "[Mr. Hugh]";
-			mes "In order to open a Bulk Buyer Shop, you need a license issued from the Merchant Guild.";
+			mes "哦，對了。簡單來說，";
+			mes "你可以透過露天商店一次大量收購指定物品。";
 			next;
 			mes "[Mr. Hugh]";
-			mes "You need it every time you open the shop. We're expecting a significant increase in profits through this new kind of licensing.";
+			mes "若要開設收購商店，你需要商人公會核發的許可證。";
 			next;
 			mes "[Mr. Hugh]";
-			mes "That's the point of my proposal!";
-			mes "Our president was so happy to hear that we're going to make big bucks!";
+			mes "每次開店都需要使用許可證。我們預期這種新型態的許可制度能大幅增加收益。";
+			next;
+			mes "[Mr. Hugh]";
+			mes "這就是我提案的重點！";
+			mes "我們會長聽到這項計畫能帶來豐厚利潤時，可是高興極了！";
 			next;
 			mes "["+strcharinfo(0)+"]";
-			mes "Please get to the point already!";
+			mes "拜託你快點說重點！";
 			next;
 			mes "[Mr. Hugh]";
-			mes "Don't be so impatient, alright?";
-			mes "My point is, we can let you open the Bulk Buyer Shop if you've learned Vending.";
+			mes "別這麼沒耐心，好嗎？";
+			mes "我的重點是，只要你學會露天商店技能，就能開設收購商店。";
 			next;
 			mes "[Mr. Hugh]";
-			mes "Of course, we charge 10,000 zeny as a one-time registration fee.";
-			mes "You will need the ^4A4AFFBulk Buyer Shop License^000000 every time you open the shop.";
+			mes "當然，首次登記需要支付 10,000 Zeny。";
+			mes "每次開設商店時，都需要使用 ^4A4AFF收購商店許可證^000000。";
 			next;
 			mes "[Mr. Hugh]";
-			mes "Say, would you like to register now?";
-			mes "If you do, I'll teach you how to open the Bulk Buyer Shop.";
+			mes "那麼，你現在要登記嗎？";
+			mes "如果你願意，我就教你如何開設收購商店。";
 			next;
-			if(select("Learn how to open Bulk Buyer Shop:Cancel") == 2) {
+			if(select("學習如何開設收購商店:取消") == 2) {
 				mes "[Mr. Hugh]";
-				mes "Man, that's disappointing!";
-				mes "Using this bulk buyer option can benefit your business in many ways, but it's your call.";
-				mes "I'm always open for consultation!";
+				mes "唉，真令人失望！";
+				mes "使用大量收購功能能為你的生意帶來許多好處，不過由你自己決定。";
+				mes "我隨時都歡迎你來諮詢！";
 				close;
 			}
 			mes "[Mr. Hugh]";
 			if (Zeny < 10000) {
-				mes "The registration fee is 10,000 zeny.";
-				mes "Please have the fee ready first.";
+				mes "登記費為 10,000 Zeny。";
+				mes "請先準備好費用。";
 				close;
 			} else {
-				mes "You've made a good decision.";
-				mes "Please give me the registration fee, and sign right here....";
+				mes "你做了明智的決定。";
+				mes "請交給我登記費，並在這裡簽名……";
 				next;
 				input .@name$;
 				mes "[Mr. Hugh]";
 				mes .@name$+"....";
-				mes "I like your handwriting.";
-				mes "Okay, you're now approved to open the Bulk Buyer Shop.";
+				mes "你的字寫得真漂亮。";
+				mes "好了，你現在已獲准開設收購商店。";
 				set Zeny,Zeny-10000;
 				getitem 6377,5; //Buy_Stall_Permit
 				skill "ALL_BUYING_STORE",1,SKILL_PERM_GRANT;
 				next;
 				mes "[Mr. Hugh]";
-				mes "Currently, only normal items ^8C2121EXCEPT^000000 equipment, certain potions, and hand-crafted items can be purchased in bulk, but this can still be very beneficial to you, depending on how you use it.";
+				mes "目前只有一般物品可以大量收購，^8C2121裝備、部分藥水及手工製作物品除外^000000。不過，只要善加運用，仍然能為你帶來很大的好處。";
 				next;
 				mes "[Mr. Hugh]";
-				mes "Oh, and you need at least one of the item that you want to buy in your inventory because you have to show it to other through your shop.";
+				mes "另外，你的物品欄中至少要有一個想收購的物品，因為你必須透過商店展示該物品。";
 				next;
 				mes "[Mr. Hugh]";
-				mes "Your skill should now be registered in your skill window. If you can't see it you probably have to minimize your Skill List and check the 3rd Job Tab.";
+				mes "技能現在應該已經登錄在技能視窗中。如果看不到，請縮小技能清單，並查看三轉職業分頁。";
 				next;
 				mes "[Mr. Hugh]";
-				mes "I've given you 5 Bulk Buyer Shop Licenses for your trial.";
-				mes "Enjoy shopping!";
+				mes "我已經給你 5 張收購商店許可證，讓你試用。";
+				mes "祝你收購愉快！";
 				close;
 			}
 		}
 	}
-	mes "I'm Hugh from the Purchasing Team at the Alberta Merchant Guild.";
-	mes "I'd love to chat, but I'm too busy at the moment.";
+	mes "我是艾爾貝塔商人公會採購部的 Hugh。";
+	mes "我很樂意和你聊天，但現在實在太忙了。";
 	next;
 	mes "[Mr. Hugh]";
-	mes "My time is solely dedicated to our customers in the Merchant industry.";
+	mes "我的時間都用來服務商業領域的顧客。";
 	close;
 }

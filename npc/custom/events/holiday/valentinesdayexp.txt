@@ -96,7 +96,7 @@ alberta,26,243,4	script	Stephen#val1	58,{
 M_CHOCO:
 	mes "[Stephen]";
 	mes "Hah!";
-	mes "I knew it!";
+	mes "我就知道！";
 	mes "But I can't sell you more than 5 at once....but, if you really need more....";
 	mes "you can come back again.";
 	mes "So how many do you want?";
@@ -222,7 +222,7 @@ prt_castle,54,34,4	script	Carl Orleans#val1	47,{
 	next;
 	mes "[Carl Orleans]";
 	mes "....Hmmmmmm.....";
-	mes "Well...";
+	mes "嗯……";
 	next;
 	getitem 559,1;
 	mes "[Carl Orleans]";
@@ -255,7 +255,7 @@ M_WHITE:
 	next;
 	mes "[Carl Orleans]";
 	mes "....Hmmmmmm.....";
-	mes "Well...";
+	mes "嗯……";
 	next;
 	getitem 560,1;
 	mes "[Carl Orleans]";

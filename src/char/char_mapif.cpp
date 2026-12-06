@@ -1,4 +1,4 @@
-// Copyright (c) rAthena Dev Teams - Licensed under GNU GPL
+﻿// Copyright (c) rAthena Dev Teams - Licensed under GNU GPL
 // For more information, see LICENCE in the main folder
 
 #include "char_mapif.hpp"
@@ -261,9 +261,9 @@ int32 chmapif_parse_getmapname(int32 fd, int32 id){
 
 	mapbuf = RFIFOP(fd,4);
 	RFIFOSKIP(fd,RFIFOW(fd,2));
-	ShowStatus("Map-Server %d conectado: %" PRIuPTR " mapas, do IP %d.%d.%d.%d porta %d.\n",
+	ShowStatus("地圖伺服器 %d 已連線： %" PRIuPTR " 張地圖，IP %d.%d.%d.%d 連接埠 %d。\n",
 		id, map_server[id].maps.size(), CONVIP(map_server[id].ip), map_server[id].port);
-	ShowStatus("Map-server %d Carregamento completo.\n", id);
+	ShowStatus("地圖伺服器 %d 載入完成。\n", id);
 
 	chmapif_send_misc(fd);
 	chmapif_send_fame_list(fd); //Send fame list.
@@ -347,7 +347,7 @@ int32 chmapif_parse_getusercount(int32 fd, int32 id){
 		return 0;
 	if (RFIFOW(fd,2) != map_server[id].users) {
 		map_server[id].users = RFIFOW(fd,2);
-		ShowInfo("Contagem De Usuarios: %d (Servidor: %d)\n", map_server[id].users, id);
+		ShowInfo("線上使用者數量：%d（伺服器：%d）\n", map_server[id].users, id);
 	}
 	RFIFOSKIP(fd, 4);
 	return 1;
@@ -1099,7 +1099,7 @@ int32 chmapif_parse_updmapip(int32 fd, int32 id){
 	if (RFIFOREST(fd) < 6) 
 		return 0;
 	map_server[id].ip = ntohl(RFIFOL(fd, 2));
-	ShowInfo("Endereco IP atualizado do servidor de mapas #%d to %d.%d.%d.%d.\n", id, CONVIP(map_server[id].ip));
+	ShowInfo("地圖伺服器 #%d 的 IP 位址已更新為 %d.%d.%d.%d.\n", id, CONVIP(map_server[id].ip));
 	RFIFOSKIP(fd,6);
 	return 1;
 }
@@ -1324,7 +1324,7 @@ int32 chmapif_bonus_script_get(int32 fd) {
 
 			WFIFOSET(fd, size);
 
-			ShowInfo("Script de bonus carregado para CID=%d. Total: %d.\n", cid, i);
+			ShowInfo("CID=%d 的效果腳本已載入。總數：%d。\n", cid, i);
 
 			if (SQL_ERROR == stmt.Prepare("DELETE FROM `%s` WHERE `char_id`='%d'",schema_config.bonus_script_db,cid) ||
 				SQL_ERROR == stmt.Execute())
@@ -1370,7 +1370,7 @@ int32 chmapif_bonus_script_save(int32 fd) {
 				Sql_ShowDebug(sql_handle);
 
 			StringBuf_Destroy(&buf);
-			ShowInfo("Script de bonus salvo para CID=%d. Total: %d.\n",cid, count);
+			ShowInfo("CID=%d 的效果腳本已儲存。總數：%d。\n",cid, count);
 		}
 		RFIFOSKIP(fd,RFIFOW(fd,2));
 	}
@@ -1403,7 +1403,7 @@ int32 chmapif_parse_macro_user_report(int32 fd)
 
 	StringBuf buffer;
 	StringBuf_Init(&buffer);
-	StringBuf_Printf(&buffer, "INSERT INTO `macro_user_report` (`reporter_aid`, `reported_aid`, `report_type`, `report_msg`) VALUES ('%u', '%u', '%hu', '%s')",
+	StringBuf_Printf(&buffer, "INSERT INTO `巨集使用者回報` (`reporter_aid`, `reported_aid`, `report_type`, `report_msg`) VALUES ('%u', '%u', '%hu', '%s')",
 		reporterAID, reportedAID, reportType, reportMessage
 	);
 
@@ -1566,7 +1566,7 @@ void chmapif_server_reset(int32 id){
  * @param id: id of map-serv (should be >0, FIXME)
  */
 void chmapif_on_disconnect(int32 id){
-	ShowStatus("Servidor de mapa #%d desconectado.\n", id);
+	ShowStatus("地圖伺服器 #%d 已中斷連線。\n", id);
 	chmapif_server_reset(id);
 }
 

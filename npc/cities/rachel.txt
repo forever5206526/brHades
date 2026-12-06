@@ -1,16 +1,16 @@
-//===== rAthena Script =======================================
-//= Rachel City NPCs
+//===== rAthena 腳本 =======================================
+//= 拉赫城 NPC
 //===== By: ==================================================
 //= First Version: Tsuyuki and Harp
 //= iRO Version: L0ne_W0lf
-//===== Current Version: =====================================
+//===== 目前版本：==========================================
 //= 0.9a
-//===== Compatible With: =====================================
+//===== 相容專案：==========================================
 //= rAthena Project
-//===== Description: =========================================
+//===== 腳本說明：==========================================
 //= [Partial Official Conversion]
 //= Arunafeltz NPCs
-//===== Additional Comments: =================================
+//===== 其他備註：==========================================
 //= 0.5 Text translated from Korean > English, incomplete,
 //= possibly missing some NPCs and missing all quests.
 //= 0.6 Removed Inn Keeper (it's in inn.txt), name duplicates [Lupus]
@@ -20,129 +20,129 @@
 //= 0.9a Added 'consumeitem' command. [Euphy]
 //============================================================
 
-//===== Set 1 ================================================
+//===== 第 1 組 ================================================
 ice_dun04,33,166,3	script	Frozen Boy	925,{
 	cutin "ra_sboy.bmp",2;
 	mes "["+strcharinfo(0)+"]";
-	mes "This boy must be the one who Ktullanux tried to protect.";
+	mes "這個男孩一定就是 Ktullanux 試圖保護的人。";
 	next;
-	mes "- The boy was frozen inside a giant ice pole, and he looks as if he is in sleep rather than dead. -";
+	mes "- 男孩被冰封在巨大的冰柱之中，看起來像是睡著了，而不是死去。-";
 	next;
-	mes "- You felt freezing as you come closer to the giant ice pole that held the boy within,";
-	mes "- but for some reason, you felt a mysterious power from the pole. -";
+	mes "- 當你靠近封住男孩的巨大冰柱時，感受到刺骨的寒意，";
+	mes "- 但不知為何，你也感受到冰柱中散發出一股神祕力量。-";
 	next;
-	mes "- The boy appeared to be snowy white, and beautiful from the head to the toe. -";
+	mes "- 男孩全身雪白，從頭到腳都十分美麗。-";
 	next;
-	mes "- You wondered why a young boy had to be confined within this isolated cave, -";
-	mes "- you instinctively knew that no mage in this world would be able to release him from the ice pole.";
+	mes "- 你不禁疑惑，為什麼一名年幼男孩會被囚禁在這座與世隔絕的洞窟中，-";
+	mes "- 你本能地知道，這個世界上沒有任何魔法師能將他從冰柱中解救出來。";
 	next;
 	mes "["+strcharinfo(0)+"]";
-	mes "What happened to this boy?";
+	mes "這個男孩究竟發生了什麼事？";
 	close2;
 	cutin "",255;
 	end;
 }
 
 ra_san04,137,48,3	script	Loomin-1st Class Secret	111,{
-	mes "^3131FFLoomin, the boy";
-	mes "trapped in the Ice Cave.^000000";
-	mes "Class: 1st";
+	mes "^3131FF冰洞中受困的男孩";
+	mes "Loomin。^000000";
+	mes "階級：第一階";
 	mes " ";
 	mes " ";
 	mes " ";
-	mes "^333333The pope was born together";
-	mes "with a twin brother, a fair";
-	mes "skinned boy with pale skin";
-	mes "and silver blond hair. This";
-	mes "had never happened before";
-	mes "and presented a unique problem";
+	mes "^333333教皇出生時有一位雙胞胎弟弟。";
+	mes "雙胞胎弟弟。他有著白皙的";
+	mes "皮膚與銀白色的頭髮。這種";
+	mes "情況前所未見，";
+	mes "也造成了一個特殊的問題。";
+	mes "";
 	mes " ";
-	mes "High Priest Niren acted as";
-	mes "their maternity nurse and";
-	mes "came to Rachel, where the";
-	mes "twins were cared for by the";
-	mes "Priests. They all argued";
-	mes "over the boy's ultimate fate...";
+	mes "高階祭司 Niren 擔任他們的";
+	mes "照護者，並帶著他們來到拉赫，";
+	mes "由祭司們照顧這對";
+	mes "雙胞胎。所有人都在爭論";
+	mes "男孩最終應該何去何從……";
+	mes "";
 	mes " ";
-	mes "No one doubted that the boy";
-	mes "was spiritually powerful, but";
-	mes "was he a sacred complement to";
-	mes "his sister, or a great evil that";
-	mes "was in direct opposition to";
-	mes "her? It was a grueling debate";
+	mes "沒有人懷疑男孩擁有";
+	mes "強大的精神力量，但他究竟是";
+	mes "妹妹神聖的互補存在，還是";
+	mes "與她完全對立的巨大邪惡？";
+	mes "這場辯論十分艱辛。";
+	mes "";
 	mes " ";
-	mes "In the end, the High Priests";
-	mes "decided that the boy posed";
-	mes "a great risk to their society";
-	mes "People may not consider the";
-	mes "pope's birth as divine if they";
-	mes "knew she had a twin brother.";
+	mes "最後，高階祭司們";
+	mes "認定男孩對他們的社會";
+	mes "構成極大威脅。如果人們";
+	mes "知道教皇有一位雙胞胎弟弟，";
+	mes "或許就不會再認為她的誕生";
+	mes "是神蹟。";
 	mes " ";
-	mes "However, not wanting to fear";
-	mes "the wrath of the gods, the";
-	mes "High Priests did not kill the";
-	mes "boy. Instead, they sealed";
-	mes "him in the Ice Cave.";
+	mes "然而，為了避免觸怒";
+	mes "諸神，高階祭司們並沒有";
+	mes "殺死男孩，而是將他";
+	mes "封印在冰洞之中。";
+	mes "";
 	mes " ";
-	mes "The High Priests made";
-	mes "a contract with Ktullanux,";
-	mes "a fearsome ice monster, to";
-	mes "guard the boy's prison, and";
-	mes "to insure that no one would.";
+	mes "高階祭司們與";
+	mes "可怕的冰雪魔物 Ktullanux";
+	mes "訂立契約，命令牠守護";
+	mes "男孩的牢籠，並確保";
+	mes "沒有人能接近他。";
 	close;
 }
 
 rachel,124,132,1	script	Citizen#1 	921,{
 	mes "[Citizen]";
-	mes "May Freya bless";
-	mes "you, and give you an";
-	mes "abundance of health,";
-	mes "wealth, joy, and happiness!";
+	mes "願芙蕾雅保佑";
+	mes "你，賜予你";
+	mes "健康、財富、喜悅";
+	mes "與幸福！";
 	next;
 	mes "[Citizen]";
-	mes "Freya is the goddess of";
-	mes "love and beauty. Do you";
-	mes "think that if I pray hard";
-	mes "enough, she'll help me";
-	mes "get a really pretty girlfriend?";
+	mes "芙蕾雅是愛與美的";
+	mes "女神。你覺得只要我";
+	mes "夠虔誠地祈禱，";
+	mes "她就會幫我找到";
+	mes "一位非常漂亮的女朋友嗎？";
 	close;
 }
 
 rachel,74,150,7	script	Girl#1	914,{
 	mes "[Girl]";
-	mes "I've never seen our pope";
-	mes "before, I hear that she has";
-	mes "silver blond hair and really";
-	mes "white skin. Daddy says that";
-	mes "only one girl is like that";
-	mes "in every generation.";
+	mes "我從來沒見過教皇，";
+	mes "聽說她有著銀白色的頭髮";
+	mes "與非常白皙的皮膚。爸爸說";
+	mes "每一個世代中，";
+	mes "只有一位女孩";
+	mes "會有這樣的特徵。";
 	next;
 	mes "[Girl]";
-	mes "My daddy says the pope is";
-	mes "very special to us because";
-	mes "she's Freya. I mean, Freya";
-	mes "is a goddess, but she also";
-	mes "becomes people like us to talk";
-	mes "to us. Well, just the priests...";
+	mes "爸爸說，教皇對我們";
+	mes "非常特別，因為";
+	mes "她就是芙蕾雅。我的意思是，";
+	mes "芙蕾雅雖然是女神，卻也會";
+	mes "化身為像我們這樣的人，與我們";
+	mes "交談。不過只有祭司見過她……";
 	next;
 	mes "[Girl]";
-	mes "I don't get it all,";
-	mes "but it sounds like";
-	mes "she's a secret princess.";
-	mes "Doesn't that sound so nice?";
-	mes "But when I tell that to Daddy,";
-	mes "he gets so mad at me! Oh, well.";
+	mes "我還是不太懂，";
+	mes "但聽起來她就像";
+	mes "一位神祕的公主。";
+	mes "是不是很棒呢？";
+	mes "可是我這樣告訴爸爸時，";
+	mes "他就會非常生氣！算了。";
 	close;
 }
 
 rachel,144,243,5	script	Cheshrumnir Guard::ChesGuard	934,{
 	mes "[Cheshrumnir Guard]";
-	mes "You are at Cheshrumnir,";
-	mes "the hallowed grounds occupied";
-	mes "by our pope, Freya's mortal";
-	mes "incarnation. In respect for";
-	mes "her Excellency, I expect you";
-	mes "to enter with a pious heart.";
+	mes "你現在位於 Cheshrumnir，";
+	mes "這裡是教皇居住的";
+	mes "神聖場所，也是芙蕾雅";
+	mes "在人間的化身所在之處。為了";
+	mes "表示對殿下的尊敬，我希望你";
+	mes "能懷著虔誠之心進入。";
 	close;
 }
 
@@ -150,56 +150,56 @@ rachel,155,243,3	duplicate(ChesGuard)	Cheshrumnir Guard	934
 
 
 rachel,209,198,3	script	Kinos#aru	921,{
-	mes "[Kid]";
-	mes "If you open this door, you";
-	mes "can go inside this house,";
-	mes "and live in one of the rooms!";
-	mes "Then, you can add your couches";
-	mes "and a bed, and all of your stuff!";
+	mes "[小孩]";
+	mes "只要打開這扇門，";
+	mes "就能進到屋子裡，";
+	mes "住進其中一個房間！";
+	mes "接著還能放進沙發、床，";
+	mes "以及所有自己的東西！";
 	next;
-	mes "[Kid]";
-	mes "All you gotta do is...";
-	mes "Ugh! Turn this knob";
-	mes "and... Grrrrah! Open";
-	mes "this door... But it's";
-	mes "almost impossible..";
+	mes "[小孩]";
+	mes "你只需要……";
+	mes "呃！轉動這個門把，";
+	mes "然後……喝啊！把門";
+	mes "打開……可是這";
+	mes "幾乎不可能……";
 	close;
 }
 
 rachel,260,175,3	script	Anku#aru	914,{
 	mes "[Anku]";
-	mes "It's been so long";
-	mes "already! I can't find";
-	mes "Himuhimu! Hide-and-Seek";
-	mes "shouldn't take this long...";
+	mes "已經過了好久！";
+	mes "我還是找不到";
+	mes "Himuhimu！捉迷藏";
+	mes "不應該花這麼久時間……";
 	next;
 	mes "[Anku]";
-	mes "Oh, I'm already hungry...";
-	mes "Himuhimu, come out so";
-	mes "we can go home and eat!";
-	mes "Himuhimu! I give up!";
-	mes "H-Himuhimu...?";
+	mes "喔，我已經餓了……";
+	mes "Himuhimu，快出來，";
+	mes "我們就能回家吃飯了！";
+	mes "Himuhimu！我認輸了！";
+	mes "H-Himuhimu……？";
 	close;
 }
 
 rachel,272,141,3	script	Himuhimu#aru	921,{
 	mes "[Himuhimu]";
-	mes "Zzzz...Z...";
-	mes "Anku, you'll never";
-	mes "find m... never find";
-	mes "me here... Zzzzz...";
-	mes "... So hungry...";
+	mes "呼……Z……";
+	mes "Anku，你永遠也";
+	mes "找不到我……永遠找不到";
+	mes "躲在這裡的我……呼……";
+	mes "……好餓……";
 	close;
 }
 
 rachel,268,120,1	script	Rachel Guard#1aru::RaGuard	934,{
 	mes "[Rachel Guard]";
-	mes "Welcome to Rachel";
-	mes "the capital of Arunafeltz.";
-	mes "Please ask our guide";
-	mes "at the center of the city";
-	mes "for information and";
-	mes "guest services.";
+	mes "歡迎來到拉赫，";
+	mes "阿盧納貝茲的首都。";
+	mes "如需資訊與旅客服務，";
+	mes "請向市中心的";
+	mes "導覽員詢問，";
+	mes "他會為您提供協助。";
 	close;
 }
 
@@ -209,20 +209,20 @@ rachel,31,130,3	duplicate(RaGuard)	Rachel Guard#3aru	934
 
 rachel,76,77,3	script	Rachel Priest	927,{
 	mes "[Rachel Priest]";
-	mes "Bwahahaha! Somehow,";
-	mes "drinks taste much better";
-	mes "during work hours!";
+	mes "哇哈哈哈！不知為何，";
+	mes "上班時間喝的飲料";
+	mes "就是特別好喝！";
 	close;
 }
 
 ra_fild12,45,230,3	script	Airship Guide#Fild	934,{
 	mes "[Airship Guide]";
-	mes "The Schwarzwald Republic's";
-	mes "international Airship service";
-	mes "for Arunafeltz can only be";
-	mes "accessed in Rachel. Please";
-	mes "follow the mark on your";
-	mes "Mini-Map to find the Airport.";
+	mes "施瓦茲瓦德共和國前往";
+	mes "阿盧納貝茲的國際飛空艇";
+	mes "服務只能在拉赫";
+	mes "搭乘。請依照小地圖上的";
+	mes "標記，前往";
+	mes "飛空艇機場。";
 	viewpoint 1,293,208,1,0xFF0000;
 	close;
 }
@@ -230,83 +230,83 @@ ra_fild12,45,230,3	script	Airship Guide#Fild	934,{
 //rachel,201,174,3	script	Freya's Follower	927,{
 rachel,201,174,3	script	Freya's Follower	926,{
 	mes "[Freya's Follower]";
-	mes "All of Arunafeltz believes";
-	mes "in the goddess Freya, but";
-	mes "there are those of us that";
-	mes "are more seriously involved";
-	mes "in adoration and worship.";
+	mes "整個阿盧納貝茲都信仰";
+	mes "芙蕾雅女神，但我們之中";
+	mes "也有一些人對女神的";
+	mes "崇敬與信仰";
+	mes "更加虔誠。";
 	next;
 	mes "[Freya's Follower]";
-	mes "First, there are ''Freya's";
-	mes "Followers,'' men and women";
-	mes "like me that dress in holy masks";
-	mes "and garments. I realize that our";
-	mes "dress may seem a bit peculiar";
-	mes "to you, but that is our way.";
+	mes "首先，有像我這樣的";
+	mes "「芙蕾雅追隨者」，男女都會";
+	mes "戴上神聖面具，穿著";
+	mes "祭典服飾。我知道我們的";
+	mes "服裝在你看來可能有些奇特，";
+	mes "但這就是我們的傳統。";
 	next;
 	mes "[Freya's Follower]";
-	mes "Then, there are the Priests";
-	mes "who dress in clean, white";
-	mes "flowing robes. They work in";
-	mes "the temple and serve the";
-	mes "community as religious leaders.";
+	mes "接著是祭司，";
+	mes "他們穿著潔白飄逸的";
+	mes "長袍，在神殿中服務，";
+	mes "並以宗教領袖的身分";
+	mes "照料社區。";
 	next;
 	mes "[Freya's Follower]";
-	mes "Among these priests are";
-	mes "the elite High Priests that";
-	mes "directly assist our pope.";
-	mes "They wear more colorful";
-	mes "clothes as a sign of their";
-	mes "higher status in Rachel.";
+	mes "在這些祭司之中，";
+	mes "還有直接協助教皇的";
+	mes "精英高階祭司。";
+	mes "他們會穿著色彩更鮮豔的";
+	mes "服裝，以表示自己在";
+	mes "拉赫擁有較高的地位。";
 	next;
 	mes "[Freya's Follower]";
-	mes "All of us work tirelessly";
-	mes "to bring prosperity to";
-	mes "Arunafeltz, and to carry";
-	mes "out the teachings of our";
-	mes "beloved goddess Freya.";
+	mes "我們所有人都不懈努力，";
+	mes "希望為阿盧納貝茲帶來繁榮，";
+	mes "並實踐我們摯愛的";
+	mes "芙蕾雅女神";
+	mes "所傳授的教義。";
 	close;
 }
 
 rachel,206,30,3	script	Freya's Priest#play	920,{
 	mes "[Freya's Priest]";
-	mes "This...";
-	mes "bores me...";
+	mes "這個……";
+	mes "真無聊……";
 	next;
 	mes "[Freya's Priest]";
-	mes "You!";
-	mes "Entertain me!";
+	mes "你！";
+	mes "快讓我開心！";
 	emotion ET_ANGER;
 	next;
-	if (select("What? You can't tell me what to do!:You got it.") == 1) {
+	if (select("什麼？你不能命令我做事！：知道了。") == 1) {
 		mes "[Freya's Priest]";
-		mes "Oh. That much is";
-		mes "true, I suppose.";
+		mes "喔。這麼說";
+		mes "倒也沒錯。";
 		close;
 	}
 	mes "[Freya's Priest]";
-	mes "Well, then,";
-	mes "what will you be";
-	mes "doing to entertain me?";
+	mes "那麼，";
+	mes "你打算用什麼";
+	mes "方式讓我開心呢？";
 	next;
-	if (select("Here's a funny story...:I will do what you want me to do.") == 1) {
-		mes "^3355FFYou told her the first";
-		mes "funny story that you";
-		mes "could think of.^000000";
+	if (select("我來說個笑話……：我會照你的意思去做。") == 1) {
+		mes "^3355FF你把第一個想到的";
+		mes "有趣故事";
+		mes "告訴了她。^000000";
 		specialeffect2 EF_TALK_FROSTJOKE;
 		next;
 		mes "[Freya's Priest]";
-		mes "That's supposed to";
-		mes "be funny? I suppose";
-		mes "that I don't understand";
-		mes "hoi polloi humor.";
+		mes "那樣就算是";
+		mes "笑話嗎？我想我";
+		mes "大概不懂";
+		mes "平民的幽默吧。";
 		close;
 	}
 	mes "[Freya's Priest]";
-	mes "Fine, fine~";
-	mes "Let me see what these";
-	mes "item of yours can do...";
-	mes "Oh? Oh! That's wonderful!";
+	mes "好啦，好啦～";
+	mes "讓我看看你的這些";
+	mes "道具能做些什麼……";
+	mes "喔？喔！太棒了！";
 	close2;
 	set .@play,rand(1,10);
 	if (.@play < 3)
@@ -321,24 +321,24 @@ rachel,206,30,3	script	Freya's Priest#play	920,{
 
 rachel,197,137,3	script	Bard#aru	51,{
 	mes "[Bard]";
-	mes "I've wandered this";
-	mes "land, singing my songs~";
-	mes "Searching for someone";
-	mes "for my heart longs~";
+	mes "我走遍這片";
+	mes "土地，唱著我的歌～";
+	mes "尋找著一個人，";
+	mes "因為我的心渴望著她～";
 	next;
 	mes "[Bard]";
-	mes "Can I fulfill this hope~?";
-	mes "Meeting the girl with";
-	mes "skin as white as lilies,";
-	mes "eyes sparkling like stars~";
-	mes "Yes, I'm talking about the pope~";
-	mes "Pope, yeah~ Pope, yeah~";
+	mes "我能實現這個願望嗎～？";
+	mes "遇見那位女孩，";
+	mes "她的肌膚如百合般潔白，";
+	mes "雙眼如星辰般閃耀～";
+	mes "沒錯，我說的就是教皇～";
+	mes "教皇呀～教皇呀～";
 	next;
 	mes "["+strcharinfo(0)+"]";
-	mes "You must be off your";
-	mes "rocker singing that";
-	mes "kind of song here";
-	mes "in Arunafeltz!";
+	mes "你一定是瘋了，";
+	mes "竟然在阿盧納貝茲";
+	mes "唱這種歌，";
+	mes "真是不知死活！";
 	next;
 	mes ".........";
 	mes ".........";
@@ -349,12 +349,12 @@ rachel,197,137,3	script	Bard#aru	51,{
 
 ra_temple,148,91,3	script	Follower Akarna	916,{
 	mes "[Follower Akarna]";
-	mes "Cheshrumnir...";
-	mes "It is said that one";
-	mes "day, our goddess Freya";
-	mes "will descend to this place";
-	mes "in all of her glory. I hope";
-	mes "that I live to see that.";
+	mes "Cheshrumnir……";
+	mes "據說有一天，";
+	mes "我們的女神芙蕾雅";
+	mes "將會以無比榮耀的姿態";
+	mes "降臨此地。我希望";
+	mes "自己能活著見證那一刻。";
 	close;
 }
 
@@ -364,323 +364,323 @@ ra_temple,115,148,7	script	Follower Yakum	916,{
 	mes ".........";
 	mes "............";
 	next;
-	mes "^3355FFShe is completely";
-	mes "immersed in deep,";
-	mes "meditative prayer.";
-	mes "It'd be rude to";
-	mes "disturb her now.^000000";
+	mes "^3355FF她完全沉浸在";
+	mes "深沉的冥想";
+	mes "祈禱之中。";
+	mes "現在打擾她";
+	mes "實在太失禮了。^000000";
 	close;
 }
 
 ra_temin,287,88,7	script	Follower Lekua	926,{
 	mes "[Follower Lekua]";
-	mes "Look at these flowers.";
-	mes "Aren't they so beautiful?";
-	mes "I've spent a lot of time";
-	mes "cultivating this flower garden.";
+	mes "看看這些花。";
+	mes "是不是很美呢？";
+	mes "我花了很多時間";
+	mes "照料這座花園。";
 	next;
 	mes "[Follower Lekua]";
-	mes "I think it's Freya's";
-	mes "will for us to";
-	mes "bring as much beauty into";
-	mes "the world as we can. What";
-	mes "do you think about that?";
+	mes "我認為芙蕾雅希望我們";
+	mes "盡可能將美麗";
+	mes "帶進這個";
+	mes "世界。你對這件事";
+	mes "有什麼看法呢？";
 	close;
 }
 
 //ra_temin,228,303,5	script	Freya's Follower#in1	927,{
 ra_temin,228,303,5	script	Freya's Follower#in1	926,{
 	mes "[Freya's Follower]";
-	mes "Once again, I didn't get";
-	mes "any sleep yesterday... I'm";
-	mes "praying so hard for Freya's";
-	mes "second coming. I'm exhausted,";
-	mes "but I feel pretty good about";
-	mes "making that small sacrifice.";
+	mes "昨天我又一次";
+	mes "整晚沒睡……我為了祈禱";
+	mes "芙蕾雅的第二次降臨，";
+	mes "已經精疲力盡，";
+	mes "但我仍覺得自己做出的";
+	mes "這點小小犧牲很值得。";
 	close;
 }
 
 //ra_temin,230,303,3	script	Freya's Follower#in2	927,{
 ra_temin,230,303,3	script	Freya's Follower#in2	926,{
 	mes "[Freya's Follower]";
-	mes "You have done well,";
-	mes "my brother. I am certain";
-	mes "that Freya would be proud";
-	mes "of all your effots.";
+	mes "你做得很好，";
+	mes "我的兄弟。我相信";
+	mes "芙蕾雅一定會為你";
+	mes "所付出的一切感到驕傲。";
 	close;
 }
 
 ra_temin,138,64,5	script	Child Follower#in1	921,{
 	mes "[Child Follower]";
-	mes "No! My Mingming is dead!";
+	mes "不要！我的明明死掉了！";
 	next;
-	select("Mingming?");
+	select("明明？");
 	mes "[Child Follower]";
-	mes "Mingming is a sick bird";
-	mes "I found on the street, and";
-	mes "I really wanted it to just";
-	mes "rest and be healthy again";
-	mes "but it died! Waaaaah!";
+	mes "明明是一隻生病的小鳥，";
+	mes "我在街上發現牠，";
+	mes "我真的希望牠能好好";
+	mes "休息，恢復健康，";
+	mes "可是牠還是死掉了！哇啊啊！";
 	emotion ET_CRY;
 	next;
 	mes "[Child Follower]";
-	mes "I... I'm going to";
-	mes "try to ask the pope!";
-	mes "M-maybe she can bring";
-	mes "Mingming back to life!";
-	mes "Do you know how I can";
-	mes "find our pope?";
+	mes "我……我要去";
+	mes "問問教皇！";
+	mes "也、也許她能讓";
+	mes "明明復活！";
+	mes "你知道我要怎麼";
+	mes "才能找到教皇嗎？";
 	close;
 }
 
 
-//===== Set 2 ================================================
+//===== 第 2 組 ================================================
 ra_fild12,283,208,3	script	Apprentice Priestess	914,{
 	if ($rachel_donate < 10000) {
 		mes "[Papaii]";
-		mes "Welcome to Arunafeltz,";
-		mes "adventurer! Enjoy your stay~";
+		mes "歡迎來到阿盧納貝茲，";
+		mes "冒險者！祝您旅途愉快～";
 		next;
-		if (select("Are you a guide?:Thanks, have a good day.") == 1) {
+		if (select("你是導覽員嗎？：謝謝，祝你今天愉快。") == 1) {
 			mes "[Papaii]";
-			mes "Oh, actually, if you";
-			mes "want to speak to a guide,";
-			mes "head west to Rachel, and";
-			mes "then go north from the plaza";
-			mes "in the center of the city.";
-			mes "You'll find one over there.";
+			mes "喔，對了，如果你";
+			mes "想找導覽員，";
+			mes "請往西前往拉赫，";
+			mes "再從市中心廣場往北走，";
+			mes "";
+			mes "就能找到導覽員。";
 			next;
 			mes "[Papaii]";
-			mes "My name is Papaii,";
-			mes "and I've been sent here to";
-			mes "promote the upcoming festival";
-			mes "in honor of Freya. I encourage";
-			mes "you to donate for our festival";
-			mes "if you can spare the zeny.";
+			mes "我叫 Papaii，";
+			mes "受命來到這裡，";
+			mes "宣傳即將舉辦的";
+			mes "芙蕾雅紀念祭典。如果可以，";
+			mes "我鼓勵您捐款支持祭典，";
+			mes "只要您有多餘的 Zeny。";
 			next;
 			mes "[Papaii]";
-			mes "If you're interested in";
-			mes "learning more, then please";
-			mes "visit our temple, which will";
-			mes "be accepting donations and";
-			mes "hosting the festival, and";
-			mes "speak to Priestess Nemma.";
+			mes "如果您有興趣";
+			mes "進一步了解，請前往";
+			mes "我們的神殿。那裡將會";
+			mes "接受捐款並舉辦祭典，";
+			mes "請向";
+			mes "女祭司 Nemma 詢問。";
 			next;
 			mes "[Papaii]";
-			mes "If you donate, you can";
-			mes "receive Lottery Tickets";
-			mes "that you can redeem for";
-			mes "randomly selected items from";
-			mes "the temple's storage. May";
-			mes "Freya bless you, traveler~";
+			mes "只要捐款，就能獲得";
+			mes "抽獎券，";
+			mes "並可用來兌換神殿倉庫中";
+			mes "隨機挑選的道具。願";
+			mes "芙蕾雅保佑您，";
+			mes "旅人～";
 			close;
 		}
 		mes "[Papaii]";
-		mes "May Freya bless you.";
-		mes "If you have time, please";
-		mes "visit our temple and make";
-		mes "a donation if you can~";
+		mes "願芙蕾雅保佑您。";
+		mes "如果您有時間，請";
+		mes "前往神殿，並在能力所及的";
+		mes "範圍內捐款支持～";
 		close;
 	}
 	mes "[Papaii]";
-	mes "Welcome to Arunafeltz!";
-	mes "The city over the rampart";
-	mes "is Rachel, the capital of";
-	mes "Arunafeltz. If you'd like to";
-	mes "rest from your travels, why";
-	mes "don't you visit Rachel?";
+	mes "歡迎來到阿盧納貝茲！";
+	mes "城牆另一側的城市";
+	mes "就是阿盧納貝茲的首都";
+	mes "拉赫。如果您想在旅途中";
+	mes "稍作休息，為什麼不";
+	mes "去拉赫走走呢？";
 	next;
-	if (select("Are you a guide?:Tell me more about Rachel.") == 1) {
+	if (select("你是導覽員嗎？：告訴我更多關於拉赫的事。") == 1) {
 		mes "[Papaii]";
-		mes "Actually, my name is";
-		mes "Papaii, and I'm stationed";
-		mes "here on behalf of the temple";
-		mes "spread awareness of this our";
-		mes "religion to visiting tourists.";
+		mes "其實，我叫";
+		mes "Papaii，奉命駐守在此，";
+		mes "代表神殿向來訪的旅客";
+		mes "宣傳我們的";
+		mes "宗教信仰。";
 		next;
 		mes "[Papaii]";
-		mes "The entire nation of";
-		mes "Arunafeltz worships the";
-		mes "goddess Freya, and most";
-		mes "aspects of our lives are";
-		mes "largely influenced by our";
-		mes "religion. Did you know that?";
+		mes "整個阿盧納貝茲";
+		mes "都信仰芙蕾雅女神，";
+		mes "我們生活中的大部分";
+		mes "層面都深受";
+		mes "宗教信仰";
+		mes "影響。你知道嗎？";
 		next;
 		mes "[Papaii]";
-		mes "I invite you to visit";
-		mes "our temple if you'd like";
-		mes "to learn more about goddess";
-		mes "Freya. May Freya guide you";
-		mes "in all that you do, and may she";
-		mes "protect you in your journeys!";
+		mes "我邀請您前往";
+		mes "我們的神殿，若您想";
+		mes "進一步了解芙蕾雅女神，";
+		mes "願芙蕾雅指引您";
+		mes "所做的一切，並在旅途中";
+		mes "守護著您！";
 		next;
 		mes "[Papaii]";
-		mes "Welcome to Arunafeltz!";
-		mes "The city over the rampart";
-		mes "is Rachel, the capital of";
-		mes "Arunafeltz. If you'd like to";
-		mes "rest from your travels, why";
-		mes "don't you visit Rachel?";
+		mes "歡迎來到阿盧納貝茲！";
+		mes "城牆另一側的城市";
+		mes "就是阿盧納貝茲的首都";
+		mes "拉赫。如果您想在旅途中";
+		mes "稍作休息，為什麼不";
+		mes "去拉赫走走呢？";
 		close;
 	}
 	mes "[Papaii]";
-	mes "Well, Rachel used to be";
-	mes "a barren desert until our";
-	mes "goddess led our ancestors to";
-	mes "this land. They cultivated the";
-	mes "desert by Freya's grace, and";
-	mes "made this area habitable.";
+	mes "嗯，拉赫過去";
+	mes "原本是一片荒蕪的沙漠，直到";
+	mes "女神引領祖先來到";
+	mes "這片土地。他們在芙蕾雅的";
+	mes "恩典下開墾沙漠，";
+	mes "讓這個地方適合居住。";
 	next;
 	mes "[Papaii]";
-	mes "Everything that you see here";
-	mes "has been artificially created";
-	mes "by humans. See? The blessings";
-	mes "of Freya truly enable us to";
-	mes "do miraculous things. You'll";
-	mes "see once you enter the capital.";
+	mes "你在這裡看到的一切";
+	mes "都是人們親手建造的。";
+	mes "看到了嗎？芙蕾雅的祝福";
+	mes "真的讓我們能夠";
+	mes "完成不可思議的事。等你";
+	mes "進入首都就會明白。";
 	close;
 }
 
 rachel,127,117,4	script	Child Follower#2	914,{
 	mes "[Deno]";
-	mes "Although we pray to";
-	mes "the goddess Freya and";
-	mes "ask her for all sorts of";
-	mes "things, we can't expect";
-	mes "her to do everything for us.";
+	mes "雖然我們向";
+	mes "芙蕾雅女神祈禱，";
+	mes "向她祈求各種";
+	mes "事情，但我們不能期待";
+	mes "她替我們完成所有事情。";
 	next;
 	mes "[Deno]";
-	mes "As humans, it is our";
-	mes "responsibility to do all";
-	mes "in our power to conceive";
-	mes "our own happiness. We";
-	mes "believe that if it is Freya's";
-	mes "will, then it shall be realized.";
+	mes "身為人類，我們有";
+	mes "責任盡自己所能，";
+	mes "創造";
+	mes "屬於自己的幸福。我們";
+	mes "相信只要是芙蕾雅的";
+	mes "意志，願望就會實現。";
 	next;
 	emotion ET_QUESTION;
 	mes "[Deno]";
-	mes "I know it might seem";
-	mes "a little confusing to";
-	mes "an outsider, the idea of";
-	mes "being reliant on our goddess";
-	mes "while relying our ourselves.";
+	mes "我知道對外人來說，";
+	mes "這個想法可能有點";
+	mes "難以理解：一方面";
+	mes "依靠女神，另一方面";
+	mes "也要依靠自己。";
 	close;
 }
 
 ra_temple,167,155,4	script	Child Follower#3	914,{
 	mes "[Lewei]";
-	mes "Shushh!";
-	mes "Be quiet.";
+	mes "噓！";
+	mes "安靜一點。";
 	next;
 	mes "[Lewei]";
 	mes "......";
 	mes ".........";
 	next;
 	mes "[Lewei]";
-	mes "Go away! If someone!";
-	mes "sees you, I'm gonna";
-	mes "get caught, you jerk!";
+	mes "快走開！要是有人";
+	mes "看到你，我就會";
+	mes "被抓到了，你這笨蛋！";
 	next;
-	if (select("What are you doing?:Alright.") == 1) {
+	if (select("你在做什麼？：好吧。") == 1) {
 		mes "[Lewei]";
-		mes "Hellooo~?";
-		mes "Can't you see?";
-		mes "It's called Hide-and-";
-		mes "Go-Seek. Gee whiz!";
-		mes "Hurry, get away!";
+		mes "喂～～？";
+		mes "你沒看到嗎？";
+		mes "這叫做捉迷藏，";
+		mes "真是的！";
+		mes "快點離開！";
 		close;
 	}
 	mes "[Lewei]";
-	mes "Hurry, and get";
-	mes "outta here!";
+	mes "快點，";
+	mes "離開這裡！";
 	close;
 }
 
 ra_temple,179,161,7	script	Child Follower#4	921,{
 	mes "[Zhikka]";
-	mes "Shh! I'm playing";
-	mes "Hide-and-Seek. Would";
-	mes "you leave me alone, please?";
-	mes "I don't wanna get caught again!";
-	mes "Maybe it's because I always";
-	mes "use the same hiding place...";
+	mes "噓！我正在玩";
+	mes "捉迷藏。可以";
+	mes "請你不要打擾我嗎？";
+	mes "我可不想再被抓到了！";
+	mes "也許是因為我總是";
+	mes "躲在同一個地方……";
 	close;
 }
 
 ra_temple,77,114,7	script	Child Follower#5	921,{
 	mes "[Emmet]";
-	mes "Oh my Freya! You scared me!";
-	mes "I thought you were one of the";
-	mes "kids playing Hide-and-Seek!";
-	mes "Ack! Get away, get away!";
-	mes "Can't let them find me!";
+	mes "我的天啊，芙蕾雅！你嚇到我了！";
+	mes "我還以為你是那些";
+	mes "正在玩捉迷藏的小孩！";
+	mes "啊！走開，快走開！";
+	mes "不能讓他們找到我！";
 	close;
 }
 
 ra_temple,172,113,5	script	Child Follower#6	921,{
 	mes "[Harse]";
-	mes "Where are yoooou~";
-	mes "Come out, come out";
-	mes "wherever you are~";
+	mes "你在哪裡呀～～";
+	mes "快出來，快出來，";
+	mes "不管你躲在哪裡～";
 	next;
 	mes "[Harse]";
-	mes "What the Freya?";
-	mes "What's a grown-up";
-	mes "doing around here?";
-	mes "Can't you see I'm";
-	mes "playing Hide-and-Go-Seek?";
+	mes "搞什麼啊，芙蕾雅？";
+	mes "怎麼會有大人";
+	mes "在這附近？";
+	mes "你沒看到我正在";
+	mes "玩捉迷藏嗎？";
 	close;
 }
 
 airplane,238,54,7	script	Adventurer	4_M_ORIENT01,{
 	if ($rachel_donate < 10000) {
 		mes "[Adventurer]";
-		mes "You know that the temple";
-		mes "in Rachel is accepting";
-		mes "donations? They're asking";
-		mes "for a lot of zeny, but my buddies";
-		mes "and I donated anyway. Heck, we";
-		mes "wanted to see what we could win~";
+		mes "你知道拉赫的神殿";
+		mes "正在接受";
+		mes "捐款嗎？他們要的金額";
+		mes "雖然不少，但我和朋友們";
+		mes "還是捐了。嘿，我們只是";
+		mes "想看看能抽到什麼～";
 		next;
 		mes "[Adventurer]";
-		mes "One of my buddies was";
-		mes "real freakin' lucky. He";
-		mes "got some kind of album,";
-		mes "opened it up and found";
-		mes "some kinda card inside.";
-		mes "Really pretty stuff.";
+		mes "我的一位朋友";
+		mes "運氣好得不得了。他";
+		mes "拿到某種卡冊，";
+		mes "打開後發現裡面";
+		mes "有一張卡片。";
+		mes "真是漂亮的東西。";
 		next;
 		mes "[Adventurer]";
-		mes "Another buddy of mine?";
-		mes "Not so lucky. He got a";
-		mes "Condensed White Potion...";
-		mes "Yeah, I don't blame him for";
-		mes "feeling a little gypped, but he";
-		mes "donated for a good cause, right?";
+		mes "至於我另一位朋友呢？";
+		mes "就沒那麼幸運了。他拿到";
+		mes "一瓶濃縮白色藥水……";
+		mes "是啊，我不怪他";
+		mes "覺得有點吃虧，不過他";
+		mes "畢竟是為了好事捐款，對吧？";
 		next;
 		mes "[Adventurer]";
-		mes "Me? I got some yellow";
-		mes "bell shaped fruit. I didn't";
-		mes "really feel like eating it,";
-		mes "but after I took a bite,";
-		mes "it was like... whoa.";
-		mes "So refreshing!";
+		mes "我呢？我拿到一顆黃色的";
+		mes "鐘形水果。一開始我";
+		mes "其實不太想吃，";
+		mes "但咬了一口之後，";
+		mes "感覺就像……哇。";
+		mes "真是清爽！";
 		next;
 		mes "[Adventurer]";
-		mes "Anyway, all the donations";
-		mes "will be used to fund some";
-		mes "kinda festival. Sooo, I don't";
-		mes "think they'll be holding this";
-		mes "special lottery anymore once";
-		mes "they get enough money, you know?";
+		mes "總之，所有捐款";
+		mes "都會用來資助某種";
+		mes "祭典。所以，我想";
+		mes "等到籌到足夠的錢後，";
+		mes "他們就不會再舉辦";
+		mes "這個特別抽獎活動了，你懂吧？";
 		close;
 	}
 	mes "[Adventurer]";
-	mes "You know, one of the";
-	mes "priestesses at the temple";
-	mes "in Rachel looked troubled";
-	mes "for some reason. I should've";
-	mes "asked what was bothering her,";
-	mes "and offered my help. Mm, nah.";
+	mes "你知道嗎，拉赫神殿裡";
+	mes "有一位女祭司";
+	mes "看起來心事重重，";
+	mes "不知道為什麼。我本來應該";
+	mes "問問她遇到了什麼事，";
+	mes "並主動幫忙的。嗯，算了。";
 	close;
 }

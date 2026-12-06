@@ -18,7 +18,7 @@
 //============================================================
 alde_alche,31,186,3	script	Craft Book Merchant#alde	883,{
 	mes "[Craft Book Merchant]";
-	mes "Welcome.";
+	mes "歡迎光臨。";
 	mes "I'm here to sell";
 	mes "^0000FFspecial craft books^000000 for Geneticists.";
 	next;
@@ -93,13 +93,13 @@ alde_alche,31,186,3	script	Craft Book Merchant#alde	883,{
 	}
 	mes "[Craft Book Merchant]";
 	mes "You've entered "+.@amount+"x ^0000FF["+getitemname(.@item)+"]^000000 to be purchased.";
-	mes "Would you like to continue?";
+	mes "你要繼續嗎？";
 	next;
-	if (select("Yes:No") == 1) {
+	if (select("是:否") == 1) {
 		set .@total, .@amount * 100000;
 		if (Zeny < .@total) {
 			mes "[Craft Book Merchant]";
-			mes "I'm sorry, but you don't have enough money.";
+			mes "很抱歉，你的錢不夠。";
 			close;
 		}
 		if (checkweight(.@item,.@amount) == 0){

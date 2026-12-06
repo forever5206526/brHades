@@ -28,16 +28,16 @@ xmas,10,1,5	script	2013questreset2#xmas	10086,{
 xmas,150,134,3	script	Union Commander Cliff	10086,{
 	if (BaseLevel < 40) {
 		mes "[Union Commander Cliff]";
-		mes "No words for noob!! Level 40 below cannot join Singles Union Army!";
+		mes "沒時間和菜鳥廢話！！等級未滿 40 的人不能加入 Singles Union Army！";
 		close;
 	}
 	if (checkweight(1201,1) == 0 || MaxWeight - Weight < 1) {
-		mes "^ff0000You are overweight. Check your inventory and speak to me later.^000000";
+		mes "^ff0000你的負重超標。請整理背包後再來找我。^000000";
 		close;
 	}
 	set .@playtime, checkquest(15059,PLAYTIME);
 	if (.@playtime == 0 || .@playtime == 1) {
-		mes "- You can repeat this quest after 24 hours.";
+		mes "－這項任務每隔 24 小時可以重複一次。";
 		close;
 	} else if (checkquest(15059,PLAYTIME) > 1) {
 		erasequest 15059;
@@ -47,21 +47,21 @@ xmas,150,134,3	script	Union Commander Cliff	10086,{
 	if (isbegin_quest(15057) == 1) {
 		if (countitem(7909) < 10 || countitem(7910) < 10 || countitem(6682) < 10) {
 			mes "[Union Commander Cliff]";
-			mes "We need more materials to hold a Christmas party for the Singles Union Army!";
+			mes "我們需要更多材料，才能替 Singles Union Army 舉辦聖誕派對！";
 			next;
 			mes "[Union Commander Cliff]";
-			mes "Bring ^ff000010 Stolen Cookie, 10 Stolen Candy, and 10 Bag Of Selling Goods^000000 from those damn raccoons!";
+			mes "從那些可惡的 Raccoon 身上收集 ^ff000010 個 Stolen Cookie、10 個 Stolen Candy，以及 10 個 Bag Of Selling Goods^000000！";
 			close;
 		}
 		mes "[Union Commander Cliff]";
-		mes "Did you kick the ass of the Raccoon Hooray team? Oh! You've brought all the items we need. We will be able to feel some Christmas mood with it!";
+		mes "你有好好教訓 Raccoon Hooray 隊伍嗎？喔！你把我們需要的物品都帶來了。這樣總算有點聖誕氣氛了！";
 		next;
 		mes "[Union Commander Cliff]";
-		mes "I will take ALL the items you brought. For that, I'll give you an exclusive reward only for Singles Union Army. You-must-open-it-ALONE!";
+		mes "我會收下你帶來的所有物品。作為回報，我會給你一份 Singles Union Army 專屬獎勵。你必須獨自打開它！";
 		next;
 		mes "[Union Commander Cliff]";
-		mes "Seize the holiday!";
-		mes "Glory to the Singles Union Army! hihihi HAHAHAHA!!";
+		mes "奪回節日！";
+		mes "Singles Union Army 萬歲！嘻嘻嘻，哈哈哈哈！！";
 		delitem 7909, countitem(7909); //Stolen_Cookie
 		delitem 7910, countitem(7910); //Stolen_Candy
 		delitem 6682, countitem(6682); //Bag_Of_Selling_Goods
@@ -74,42 +74,42 @@ xmas,150,134,3	script	Union Commander Cliff	10086,{
 		close;
 	} else if (isbegin_quest(15056) == 1 && xmas2013_01 < 5) {
 		mes "[Union Commander Cliff]";
-		mes "You have a total of " + xmas2013_01 + " couple breaking points.";
-		mes "Break up at least 5 couples and come back to me!";
+		mes "你目前總共有 " + xmas2013_01 + " 點拆散情侶點數。";
+		mes "至少拆散 5 對情侶，再回來找我！";
 		close;
 	} else if (isbegin_quest(15056) == 1 && xmas2013_01 > 4) {
 		mes "[Union Commander Cliff]";
-		mes "Yes! You did it!! More and more are joining the Singles Union Army!! hihihi HAHAHA-HAK! Victory is ours!!";
+		mes "太好了！你成功了！！越來越多人加入 Singles Union Army 了！！嘻嘻嘻，哈哈哈！勝利屬於我們！！";
 		erasequest 15056;
 		setquest 15057;
 		getitem 22686,5; //Solo_Cookie
 		next;
 		mes "[Union Commander Cliff]";
-		mes "BUT!!! While we're busy breaking up couples, those damn Raccoon Hooray brats stole most of our items. Without it, we cannot get the feel of Christmas mood.";
+		mes "但是！！！我們忙著拆散情侶時，那些可惡的 Raccoon Hooray 小鬼偷走了大部分物品。沒有那些東西，就營造不出聖誕氣氛。";
 		next;
 		mes "[Union Commander Cliff]";
-		mes "It's time to punish them and reclaim the items for the Singles Union Army!!";
+		mes "是時候懲罰牠們，替 Singles Union Army 奪回物品了！！";
 		next;
 		mes "[Union Commander Cliff]";
-		mes "^ff0000>10 Stolen Cookie, 10 Stolen Candy and 10 Bag Of Selling Goods^000000 should be enough for the party. Find the raccoons on field maps and dungeons!";
+		mes "^ff0000至少需要 10 個 Stolen Cookie、10 個 Stolen Candy 和 10 個 Bag Of Selling Goods^000000 才足夠舉辦派對。去野外地圖和地下城尋找 Raccoon 吧！";
 		next;
 		mes "[Union Commander Cliff]";
-		mes "It doesn't matter if you brought more, I will take them ALL!!";
+		mes "就算你帶來更多也沒關係，我全都收下！！";
 		close;
 	} else if (isbegin_quest(15055) == 0) {
 		mes "[Union Commander Cliff]";
-		mes "Hey you!! Yes! You right there! You!!";
+		mes "喂，你！！沒錯！就是那邊的你！你！！";
 		next;
 		mes "[Union Commander Cliff]";
-		mes "Let me ask you bluntly.";
-		mes "You must be single. I've got a feeling. Right?!??";
+		mes "我就直接問你了。";
+		mes "你一定是單身吧？我有這種預感。對吧？！？？";
 		next;
-		if(select("- ...maybe...?:WHAT! I'm in a relationship!!") == 2) {
+		if(select("－……也許吧……？:什麼！我有交往對象！！") == 2) {
 			mes "[Union Commander Cliff]";
-			mes "What? ...in a relationship?!!";
-			mes "...Not single, but a couple...";
+			mes "什麼？……有交往對象？！";
+			mes "……不是單身，而是有伴侶……";
 			mes "......";
-			mes "Damn you! Taste the wrath of the Singles Union Army!!!";
+			mes "可惡！嚐嚐 Singles Union Army 的怒火吧！！！";
 			close2;
 			specialeffect2 EF_MAGICALATTHIT;
 			specialeffect2 EF_POTION2;
@@ -118,98 +118,98 @@ xmas,150,134,3	script	Union Commander Cliff	10086,{
 			end;
 		}
 		mes "[Union Commander Cliff]";
-		mes "hihihi HAHAHA-HAK!";
-		mes "I knew it! First glance I can tell!";
-		mes "Don't underestimate me, I've been single all my life! hihihi HAHAHA-HAK!";
-		mes "My name is Union Commander Cliff!";
+		mes "嘻嘻嘻，哈哈哈！";
+		mes "我就知道！第一眼就看得出來！";
+		mes "別小看我，我這輩子一直都是單身！嘻嘻嘻，哈哈哈！";
+		mes "我的名字是 Singles Union Army 指揮官 Cliff！";
 		next;
 		mes "[Union Commander Cliff]";
-		mes "Anyway, this December, the day is coming....";
+		mes "總之，每年十二月，那一天就要來了……";
 		next;
 		mes "[Union Commander Cliff]";
-		mes "Christmas songs everywhere, bright colored lights, pouring white snow, and couples seeing each other with smile on their faces...couples...COUPPPLEEES...!!!!";
+		mes "到處播放著聖誕歌曲，五彩燈光閃爍，白雪紛飛，情侶們臉上掛著笑容相互依偎……情侶……情侶啊啊啊啊……！！！！";
 		next;
 		mes "[Union Commander Cliff]";
-		mes "In the beginning was a celebration of the birth of our Lord! Then, why...how...when did it became a day for couples??!";
+		mes "一開始，這明明是慶祝主誕生的日子！為什麼……怎麼會……從什麼時候開始變成情侶的節日了？！";
 		next;
 		mes "[Union Commander Cliff]";
-		mes "I can't stand this....";
-		mes "I will not forgive them for the happiness they bring only for themselves!!";
+		mes "我受不了這一切……";
+		mes "我絕不原諒那些只顧著享受幸福的情侶！！";
 		next;
 		mes "[Union Commander Cliff]";
-		mes "Christmas for couples?";
-		mes "No way! This Christmas will be a day for singles!!";
+		mes "聖誕節是情侶的節日？";
+		mes "不可能！今年聖誕節要成為單身者的節日！！";
 		next;
 		mes "[Union Commander Cliff]";
-		mes "However, I will need members to stand against them. Its name would be, Singles Union Army!!";
+		mes "不過，我需要成員一起對抗他們。這個組織就叫作 Singles Union Army！！";
 		next;
 		mes "[Union Commander Cliff]";
-		mes "What do you think? Would you join my Singles Union Army and make Christmas day for singles?";
+		mes "你覺得如何？願意加入我的 Singles Union Army，讓聖誕節成為單身者的節日嗎？";
 		next;
-		select("Count me in!:I'll help.:I can't say no, can I?");
+		select("算我一份！:我來幫忙。:我也不好意思拒絕，對吧？");
 		mes "[Union Commander Cliff]";
-		mes "Yeah! That's it! but we need more members to stand against couples.";
+		mes "太好了！就是這樣！不過我們還需要更多成員來對抗情侶。";
 		next;
 		mes "[Union Commander Cliff]";
-		mes "Here is your first mission!";
-		mes "Go find someone in Lutie and make them join us. 5 singles should be enough, now gogogo~!";
-		mes "hihihi HAHAHA-HAK!";
+		mes "這是你的第一項任務！";
+		mes "去 Lutie 找人加入我們。只要找到 5 位單身者就夠了，快去快去～！";
+		mes "嘻嘻嘻，哈哈哈！";
 		close2;
 		setquest 15055;
 		end;
 	} else if (isbegin_quest(15055) == 1 && .@que_allmem < 10) {
 		mes "[Union Commander Cliff]";
-		mes "No time to waste!";
-		mes "Go find 5 singles in Lutie and make them join!";
+		mes "沒有時間可以浪費了！";
+		mes "去 Lutie 找到 5 位單身者，讓他們加入！";
 		close;
 	} else if (isbegin_quest(15055) == 1 && .@que_allmem > 9) {
 		mes "[Union Commander Cliff]";
-		mes "Good job! I've met them all! They are worthy to join our cause hihihi HAHAHA-HAK!!";
+		mes "做得好！我已經見過他們了！他們都值得加入我們的行列！嘻嘻嘻，哈哈哈！！";
 		next;
 		mes "[Union Commander Cliff]";
-		mes "While you were gathering more Singles Union Army members, I've made badges..";
+		mes "你去招募更多 Singles Union Army 成員時，我已經做好徽章了……";
 		next;
 		mes "[Union Commander Cliff]";
-		mes "It might not be useful but this kind of small token can make our bonds solid and strong!";
+		mes "它或許沒什麼實際用途，但這種小小的信物能讓我們的羈絆更加堅固！";
 		next;
 		mes "[Union Commander Cliff]";
-		mes "Well, take this! Now you are the proud member of Singles Union Army!!";
+		mes "拿去吧！現在你就是 Singles Union Army 引以為傲的一員了！！";
 		set xmas2013_01,0;
 		completequest 15055;
 		getitem 6821,1; //Solo_Troops_Badge
 		next;
 		mes "[Union Commander Cliff]";
-		mes "Now it is time to show our power to couples as we've got enough members!!";
+		mes "現在我們人手充足，是時候向情侶們展現力量了！！";
 		next;
 		mes "[Union Commander Cliff]";
-		mes "On to the second mission!";
-		mes "Go to Lutie and make couples separate. Doesn't matter how you do it, just them break up!!";
-		mes "hihihi HAHAHA-HAK!";
+		mes "進行第二項任務！";
+		mes "前往 Lutie 拆散情侶。不管你用什麼方法，總之讓他們分手就對了！！";
+		mes "嘻嘻嘻，哈哈哈！";
 		next;
 		mes "[Union Commander Cliff]";
-		mes "Well there is one more thing...";
-		mes "When you disturb couple, if they broke up, you will gain 2 point, in case of just simple argument will grant you 1 point.";
-		mes "But if they become more into each others, your score will be minus 1 point. So when you got 5 points and come here for report, it means mission accomplished.";
+		mes "還有一件事……";
+		mes "當你干擾情侶時，如果成功讓他們分手，就能得到 2 點；如果只是讓他們吵架，則得到 1 點。";
+		mes "但如果他們感情變得更好，你就會被扣 1 點。因此，只要累積 5 點並回來回報，就代表任務完成。";
 		next;
 		mes "[Union Commander Cliff]";
-		mes "Surely you won't have minus score so don't worry.";
+		mes "你應該不至於拿到負分，別擔心。";
 		setquest 15056;
 		close;
 	} else if (isbegin_quest(15055) == 2) {
 		mes "[Union Commander Cliff]";
-		mes "Now it is time to show our power to couples as we've got enough troops!!";
+		mes "現在我們兵力充足，是時候向情侶們展現力量了！！";
 		next;
 		mes "[Union Commander Cliff]";
-		mes "Let's go for second mission!";
-		mes "Go to Lutie and make couples separated. Whatever they are just make them break up!! ";
+		mes "開始第二項任務吧！";
+		mes "前往 Lutie 拆散情侶。不管他們是誰，總之讓他們分手就對了！！ ";
 		next;
 		mes "[Union Commander Cliff]";
-		mes "Well there is one more thing...";
-		mes "When you disturb couple, if they broke up, you will gain 2 point, in case of just simple argument will grant you 1 point. ";
-		mes "But if they become more into each others, your score will be minus 1 point. So when you got 5 points and come here for report, it means mission accomplished.";
+		mes "還有一件事……";
+		mes "?????????????????????? 2 ??????????????? 1 ?? ";
+		mes "但如果他們感情變得更好，你就會被扣 1 點。因此，只要累積 5 點並回來回報，就代表任務完成。";
 		next;
 		mes "[Union Commander Cliff]";
-		mes "Surely you won't have minus score so don't worry.";
+		mes "你應該不至於拿到負分，別擔心。";
 		setquest 15056;
 		close;
 	}
@@ -219,37 +219,37 @@ xmas,150,134,3	script	Union Commander Cliff	10086,{
 xmas,172,126,3	script	Lonely Kwami#xmas	10089,{
 	if (isbegin_quest(15055) == 0) {
 		mes "[Kwami]";
-		mes "Haa.....breaking up right before Christmas....I'm alone...a single! ...AM I??!!";
+		mes "唉……在聖誕節前拆散情侶……我孤單一人……我是單身！……真的是嗎？！";
 		close;
 	} else if (isbegin_quest(15055) == 1 && isbegin_quest(15060) == 0) {
 		mes "[Kwami]";
-		mes "Haa.....breaking up right before Christmas....I'm alone...a single! ...AM I??!!";
+		mes "唉……在聖誕節前拆散情侶……我孤單一人……我是單身！……真的是嗎？！";
 		next;
 		mes "[Kwami]";
-		mes "Who are you!?";
-		mes "What's your business with me?";
+		mes "你是誰！？";
+		mes "你找我有什麼事？";
 		next;
-		select("- Singles Union Army has come to you. -");
+		select("－Singles Union Army 的人來找你了。－");
 		mes "[Kwami]";
-		mes "err? Singles Union Army? What is that?";
+		mes "咦？Singles Union Army？那是什麼？";
 		next;
-		select("- Explain about the club -");
+		select("－向他說明這個組織－");
 		mes "[Kwami]";
-		mes "...yeah. You're right!";
-		next;
-		mes "[Kwami]";
-		mes "As I'm single! I'd never let couples enjoy this Christmas!!";
+		mes "……嗯，你說得對！";
 		next;
 		mes "[Kwami]";
-		mes "I will join to the Singles Union Army!!";
+		mes "既然我是單身！我絕不會讓情侶們享受這個聖誕節！！";
 		next;
-		mes "- Kwami has become a member of Singles Union Army. -";
+		mes "[Kwami]";
+		mes "我要加入 Singles Union Army！！";
+		next;
+		mes "－Kwami 已經加入 Singles Union Army。－";
 		setquest 15060;
 		completequest 15060;
 		close;
 	} else {
 		mes "[Singles Union Kwami]";
-		mes "First of all, I've got to have revenge on my ex...No?";
+		mes "首先，我得向前任報仇……不是嗎？";
 		close;
 	}
 }
@@ -257,35 +257,35 @@ xmas,172,126,3	script	Lonely Kwami#xmas	10089,{
 xmas,113,161,5	script	Lonely Willer#xmas	10090,{
 	if (isbegin_quest(15055) == 0) {
 		mes "[Willer]";
-		mes "Hoooooo... it is so boring to play alone....";
+		mes "唉～～一個人玩真的好無聊……";
 		close;
 	} else if (isbegin_quest(15055) == 1 && isbegin_quest(15061) == 0) {
 		mes "[Willer]";
-		mes "Hoooooo... it is so boring to play alone....";
+		mes "唉～～一個人玩真的好無聊……";
 		next;
 		mes "[Willer]";
-		mes "Isn't there anything exciting?";
-		mes "...hey, would you play with me??";
+		mes "難道沒有什麼刺激的事情嗎？";
+		mes "……嘿，你願意陪我玩嗎？？";
 		next;
-		select("- Singles Union Army has come to you. -");
+		select("－Singles Union Army 的人來找你了。－");
 		mes "[Willer]";
-		mes "Singles Union what? Why come to me?";
+		mes "什麼 Singles Union？為什麼來找我？";
 		next;
-		select("- Explain about the club -");
+		select("－向他說明這個組織－");
 		mes "[Willer]";
-		mes "Sooo...";
-		mes "Break up couples and make Christmas party only for singles?";
+		mes "所以……";
+		mes "拆散情侶，舉辦只讓單身者參加的聖誕派對？";
 		next;
 		mes "[Willer]";
-		mes "That must be fun! I don't understand exactly but I will join, I'm in!!";
+		mes "聽起來一定很有趣！雖然我還不是很懂，但我要加入！算我一份！！";
 		next;
-		mes "- Willer has become a member of Singles Union Army. -";
+		mes "－Willer 已經加入 Singles Union Army。－";
 		setquest 15061;
 		completequest 15061;
 		close;
 	} else {
 		mes "[Singles Union Willer]";
-		mes "Break up couples...this should be fun!!";
+		mes "拆散情侶……這一定很有趣！！";
 		close;
 	}
 }
@@ -293,41 +293,41 @@ xmas,113,161,5	script	Lonely Willer#xmas	10090,{
 xmas,131,97,5	script	Lonely Rinka#xmas	10091,{
 	if (isbegin_quest(15055) == 0) {
 		mes "[Rinka]";
-		mes "Ewww! darn... what kind of friend would only boast about her boyfriend, disgusting! Does she really think that I can't have one?!?";
+		mes "噁！可惡……哪有朋友整天只會炫耀自己的男朋友，真令人作嘔！她真的以為我交不到男朋友嗎？！";
 		close;
 	} else if (isbegin_quest(15055) == 1 && isbegin_quest(15062) == 0) {
 		mes "[Rinka]";
-		mes "Ewww! Darn... what kind of friend would only boast about her boyfriend, disgusting! Does she really think that I can't have one?!?";
+		mes "噁！可惡……哪有朋友整天只會炫耀自己的男朋友，真令人作嘔！她真的以為我交不到男朋友嗎？！";
 		next;
 		mes "[Rinka]";
-		mes "- sobbing -";
+		mes "－啜泣－";
 		next;
 		mes "[Rinka]";
-		mes "I can't... in fact, there is no one... I have no one!!!!!!!!!!!!!!";
+		mes "我不行了……事實上，根本沒有人……我誰都沒有！！！！！！！！！！";
 		next;
-		select("- Singles Union Army has come to you. -");
+		select("－Singles Union Army 的人來找你了。－");
 		mes "[Rinka]";
-		mes "EEeepp! Wow!!";
-		mes "You surprised me. What are you talking about, what is that?!";
+		mes "咦咿！哇！！";
+		mes "你嚇到我了。你在說什麼？那是什麼？！";
 		next;
-		select("- Explain about the club -");
+		select("－向他說明這個組織－");
 		mes "[Rinka]";
-		mes "Hoho...there's something like that?";
-		mes "Breaking up couples...";
-		mes "Okay! Let me join!";
+		mes "呵呵……還有這種事啊？";
+		mes "拆散情侶……";
+		mes "好！讓我加入！";
 		next;
 		mes "[Rinka]";
-		mes "Is there room for another member?";
-		mes "...soon another member will join!";
-		mes "Wait for it~ my friend!! ...";
+		mes "還有位置可以讓我加入嗎？";
+		mes "……很快就會有另一位成員加入！";
+		mes "等著瞧吧～朋友！！……";
 		next;
-		mes "- Rinka has become a member of Singles Union Army. -";
+		mes "－Rinka 已經加入 Singles Union Army。－";
 		setquest 15062;
 		completequest 15062;
 		close;
 	} else {
 		mes "[Singles Union Rinka]";
-		mes "Wait for it~ my friend!! You will... join soon!!";
+		mes "等著瞧吧～朋友！！你很快就會……加入我們！！";
 		close;
 	}
 }
@@ -335,32 +335,32 @@ xmas,131,97,5	script	Lonely Rinka#xmas	10091,{
 xmas,121,127,5	script	Lonely Jee#xmas	10088,{
 	if (isbegin_quest(15055) == 0) {
 		mes "[Jee]";
-		mes "How beautiful to be single...";
+		mes "單身真是美好……";
 		close;
 	} else if ((isbegin_quest(15055) == 1) && (isbegin_quest(15063) == 0)) {
 		mes "[Jee]";
-		mes "How beautiful to be single...";
+		mes "單身真是美好……";
 		next;
 		mes "[Jee]";
-		mes "There is no one to bother you. No one to take care of. No more extra work from others. More time to spend it alone.";
+		mes "沒有人會打擾你。不必照顧任何人，也不用替別人做額外的事。你能擁有更多獨處的時間。";
 		next;
 		mes "[Jee]";
-		mes "Why are people giving up this advantage and want to be couples??";
+		mes "為什麼人們要放棄這些好處，跑去談戀愛呢？？";
 		next;
-		select("- Singles Union Army has come to you. -");
+		select("－Singles Union Army 的人來找你了。－");
 		mes "[Jee]";
-		mes "Yeah, I've heard of it recently. I knew that you would come to me.";
+		mes "嗯，我最近聽說了。我就知道你會來找我。";
 		next;
 		mes "[Jee]";
-		mes "No more words necessary. I will spread the advantage of being single!";
+		mes "不用多說了。我會向大家宣揚單身的好處！";
 		next;
-		mes "- Jee has become a member of Singles Union Army. -";
+		mes "－Jee 已經加入 Singles Union Army。－";
 		setquest 15063;
 		completequest 15063;
 		close;
 	} else {
 		mes "[Singles Union Jee]";
-		mes "I will spread the advantage of being single!";
+		mes "我要向大家宣揚單身的好處！";
 		close;
 	}
 }
@@ -368,29 +368,29 @@ xmas,121,127,5	script	Lonely Jee#xmas	10088,{
 xmas,150,169,3	script	Lonely Marty#xmas	10087,{
 	if (isbegin_quest(15055) == 0) {
 		mes "[Marty]";
-		mes "umm... Zzz ... nyam-nyam...";
+		mes "嗯……????……嚼嚼……";
 		close;
 	} else if (isbegin_quest(15055) == 1 && isbegin_quest(15064) == 0) {
 		mes "[Marty]";
-		mes "umm... Zzz ... nyamnyam...";
+		mes "???????????";
 		next;
-		select("- Singles Union Army has come to you. -");
+		select("－Singles Union Army 的人來找你了。－");
 		mes "[Marty]";
-		mes "nyam.... nyamnyam... Grrr... Zzz";
+		mes "嚼嚼……嚼嚼……咕嚕……????";
 		next;
-		select("- Explain about the club -");
+		select("－向他說明這個組織－");
 		mes "[Marty]";
-		mes "Huum... nyaaa.... Zzz";
+		mes "嗯……喵啊……????";
 		next;
-		mes "- ...you may consider him to agree to join. -";
+		mes "－……看來他可能會同意加入。－";
 		next;
-		mes "- Marty has become a member of Singles Union Army. -";
+		mes "－Marty 已經加入 Singles Union Army。－";
 		setquest 15064;
 		completequest 15064;
 		close;
 	} else {
 		mes "[Singles Union Marty]";
-		mes "nyam.... nyamnyam... Grrrr... Zzz";
+		mes "嚼嚼……嚼嚼……咕嚕咕嚕……????";
 		close;
 	}
 }
@@ -398,7 +398,7 @@ xmas,150,169,3	script	Lonely Marty#xmas	10087,{
 xmas,108,149,5	script	Drop Machine#xmas	562,{
 	if (isbegin_quest(15056) == 0) {
 		mes "[Drop Machine]";
-		mes "Dingding dong Ding!~";
+		mes "叮叮咚叮！～";
 		emotion ET_THROB;
 		next;
 		mes "[Slot Machine]";
@@ -407,53 +407,53 @@ xmas,108,149,5	script	Drop Machine#xmas	562,{
 		close;
 	} else if (isbegin_quest(15056) == 1 && xmas2013_01 < 5) {
 		mes "[Drop Machine]";
-		mes "Dingdingding ding!~";
+		mes "叮叮叮叮！～";
 		emotion ET_THROB;
 		next;
 		mes "[Slot Machine]";
-		mes "Charrrrr Sharrrrrrrr Ding!~";
+		mes "喀啦喀啦喀啦！～";
 		emotion ET_THROB, getnpcid(0, "Slot Machine#xmas");
 		next;
-		mes "- Oh no, another couple!";
-		mes "- Even though they're just machines...";
-		mes "- I cannot bear to see this!";
+		mes "－糟了，又是一對情侶！";
+		mes "－即使他們只是一對機器……";
+		mes "－我也無法忍受看到這種情景！";
 		next;
-		select("- Run the machine to full power. -");
+		select("－讓機器全速運轉。－");
 		mes "[Drop Machine]";
-		mes "Ding ding ding dong ding ding ding dong Ding ding ding dong ding ding ding dong";
+		mes "叮叮咚叮、叮叮咚叮、叮叮咚叮、叮叮咚叮！";
 		next;
 		mes "[Slot Machine]";
-		mes "Krrrrrrrrrr Dingding dong Krrrrrr Dingding Krrrrrrrrrrr ding Krrrrrrrrr";
+		mes "喀啦啦啦啦！叮叮咚！喀啦啦！叮叮！喀啦啦啦啦！叮！喀啦啦！";
 		next;
 		set .@cu_bre, rand(1,10);
 		if (.@cu_bre < 3) {
 			mes "- I...";
-			mes "- I think I broke them both!";
-			mes "- Successfully broke up a couple!";
-			mes "- 2 Points for a great job!";
+			mes "－我想我把他們兩個都拆散了！";
+			mes "－成功拆散一對情侶！";
+			mes "－做得好，獲得 2 點！";
 			set xmas2013_01, xmas2013_01 + 2;
 		} else if (.@cu_bre > 7) {
-			mes "- I ran the machine for a while";
-			mes "- But the sound of the machine";
-			mes "- seems to grow louder.";
-			mes "- Failed to break them, minus 1 point!";
+			mes "－我讓機器運轉了一會兒，";
+			mes "－但是機器的聲音";
+			mes "－似乎越來越大聲了。";
+			mes "－拆散失敗，扣 1 點！";
 			if (xmas2013_01 > 0)
 				set xmas2013_01, xmas2013_01 - 1;
 		} else {
-			mes "- After running the machine for a while";
-			mes "- I think I finally broke one of them!";
-			mes "- Here's 1 point for a good job!";
+			mes "－機器運轉了一會兒後，";
+			mes "－我想我終於拆散其中一個人了！";
+			mes "－做得好，獲得 1 點！";
 			set xmas2013_01, xmas2013_01 + 1;
 		}
-		mes "- Current couple breaking point is " + xmas2013_01 + ".";
+		mes "－目前拆散情侶點數為 " + xmas2013_01 + ".";
 		hideonnpc "Drop Machine#xmas";
 		hideonnpc "Slot Machine#xmas";
 		initnpctimer;
 		close;
 	} else if (isbegin_quest(15056) == 1 && xmas2013_01 > 4) {
-		mes "- Couple breaking point";
-		mes "- is now more than 5.";
-		mes "- I should go back to Union Commander Cliff.";
+		mes "－拆散情侶點數";
+		mes "－已經超過 5 點。";
+		mes "－我應該回去找聯合軍指揮官 Cliff 了。";
 		close;
 	}
 	end;
@@ -468,55 +468,55 @@ xmas,111,149,3	script	Slot Machine#xmas	563,{ end; }
 xmas,181,150,5	script	Frightened Man#xmas	711,{
 	if (isbegin_quest(15056) == 0) {
 		mes "[Frightened Man]";
-		mes "It's my fault, I'm sorry. Please don't be mad.";
+		mes "都是我的錯，對不起。請不要生氣。";
 		emotion ET_SORRY;
 		next;
 		mes "[Angry Woman]";
-		mes "You're sorry? Do you know what you did? Do you have any idea why I'm mad?";
+		mes "你道歉？你知道自己做了什麼嗎？你知道我為什麼生氣嗎？";
 		emotion ET_FRET, getnpcid(0, "Angry Woman#xmas");
 		close;
 	} else if (isbegin_quest(15056) == 1 && xmas2013_01 < 5) {
 		mes "[Frightened Man]";
-		mes "It's my bad, I'm sorry. Please don't be mad";
+		mes "是我的錯，對不起。請不要生氣。";
 		emotion ET_SORRY;
 		next;
 		mes "[Angry Woman]";
-		mes "You're sorry? Do you know what you did? Do you have any idea why I'm mad?";
+		mes "你道歉？你知道自己做了什麼嗎？你知道我為什麼生氣嗎？";
 		emotion ET_FRET, getnpcid(0, "Angry Woman#xmas");
 		next;
 		mes "[Frightened Man]";
-		mes "Well, I just feel like everything's my fault";
+		mes "可是，我總覺得所有事情都是我的錯。";
 		next;
 		mes "[Angry Woman]";
-		mes "You're always like this!";
-		mes "You never know what you should apologize for!!";
+		mes "你總是這樣！";
+		mes "你根本不知道自己該為什麼道歉！！";
 		next;
 		mes "[Frightened Man]";
-		mes "Ah... What should I do?";
-		mes "Hey, what do you think I should say to my girlfriend?";
+		mes "啊……我該怎麼辦？";
+		mes "嘿，你覺得我應該對女朋友說什麼？";
 		next;
-		select("- Tell her 'We should stop seeing each other'!");
+		select("－告訴她：「我們還是不要再見面了！」");
 		mes "[Frightened Man]";
-		mes "Maybe we.. should stop seeing each other?";
-		mes "Oh no, I just said it out loud!";
+		mes "也許我們……應該不要再見面了？";
+		mes "糟糕，我竟然把心裡話說出來了！";
 		next;
 		set .@cu_bre, rand(1,10);
 		if (.@cu_bre < 3) {
 			mes "[Angry Woman]";
-			mes "What? What did you just say? We should stop seeing each other? How could you say that to me?! You're the one who's done everything wrong! Okay, you know what? Let's just break up! I'm sick of all this!";
+			mes "什麼？你剛才說什麼？我們不要再見面了？你怎麼能這樣對我說？！明明做錯事的人是你！好，你知道嗎？我們分手吧！我受夠這一切了！";
 			set xmas2013_01, xmas2013_01 + 2;
 			hideonnpc "Frightened Man#xmas";
 			hideonnpc "Angry Woman#xmas";
 			initnpctimer;
 			next;
 			mes "[Frightened Man]";
-			mes "No, that's not what I... okay, that's it! I'm sick of this too, sick of you whining all the time! Let's just end this today!!";
+			mes "不，我不是那個意思……好，夠了！我也受夠了，受夠你整天抱怨！今天就做個了斷吧！！";
 			next;
-			mes "- Successfully broke up a couple!!";
-			mes "- 2 Points!";
+			mes "－成功拆散一對情侶！！";
+			mes "－獲得 2 點！";
 		} else if (.@cu_bre > 7) {
 			mes "[Angry Woman]";
-			mes "What? ...What did you just say? We should stop seeing each other?";
+			mes "什麼？……你剛才說什麼？我們不要再見面了？";
 			if (xmas2013_01 > 0)
 				set xmas2013_01, xmas2013_01 - 1;
 			hideonnpc "Frightened Man#xmas";
@@ -524,47 +524,47 @@ xmas,181,150,5	script	Frightened Man#xmas	711,{
 			initnpctimer;
 			next;
 			mes "[Angry Woman]";
-			mes "I can't believe you can be such a hot, tough guy! It's like I'm falling in love all over again!";
+			mes "真不敢相信你竟然這麼強勢又有男子氣概！我好像又重新愛上你了！";
 			next;
 			mes "[Angry Woman]";
-			mes "Honey, can you say that again, more in a rough way?";
+			mes "親愛的，你能不能再用更粗獷的語氣說一次？";
 			next;
 			mes "[Frightened Man]";
-			mes "Huh? sure... Let's... let's just end this!!!";
+			mes "咦？好啊……那我們……我們就到此為止吧！！！";
 			next;
 			mes "[Angry Woman]";
-			mes "Hahahaha! You're awesome! Awesome! Say it again! Say it!";
+			mes "哈哈哈哈！你太棒了！太棒了！再說一次！快說！";
 			next;
 			mes "[Frightened Man]";
-			mes "Let's just break up! I'm leaving you!!";
+			mes "我們分手吧！我要離開你！！";
 			next;
 			mes "[Angry Woman]";
-			mes "Hahahahahahaha! Yay! You're the best!";
+			mes "哈哈哈哈哈哈！耶！你最棒了！";
 			next;
-			mes "- ...These people aren't normal.";
-			mes "- minus 1 point for the failure!";
+			mes "－……這些人根本不正常。";
+			mes "－失敗，扣 1 點！";
 		} else {
 			set xmas2013_01, xmas2013_01 + 1;
 			hideonnpc "Frightened Man#xmas";
 			hideonnpc "Angry Woman#xmas";
 			initnpctimer;
 			mes "[Angry Woman]";
-			mes "What? ...What did you just say? We should stop seeing each other?";
+			mes "什麼？……你剛才說什麼？我們不要再見面了？";
 			next;
 			mes "[Angry Woman]";
-			mes "...I think we're both too upset now. Let's just talk about it later...";
+			mes "……我想我們現在都太激動了。晚點再談吧……";
 			next;
 			mes "[Frightened Man]";
-			mes "Hmm?... ah, yes, you're right... Goodbye, get home safely...";
+			mes "嗯……啊，是啊，你說得對……再見，回家小心……";
 			next;
-			mes "- Here's 1 point for ruining their date!";
+			mes "－成功破壞他們的約會，獲得 1 點！";
 		}
-		mes "- Current couple breaking point is " + xmas2013_01 + ".";
+		mes "－目前拆散情侶點數為 " + xmas2013_01 + ".";
 		close;
 	} else if (isbegin_quest(15056) == 1 && xmas2013_01 > 4) {
-		mes "- Couple breaking point";
-		mes "- is now more than 5.";
-		mes "- I should go back to Union Commander Cliff.";
+		mes "－拆散情侶點數";
+		mes "－已經超過 5 點。";
+		mes "－我應該回去找聯合軍指揮官 Cliff 了。";
 		close;
 	}
 	end;
@@ -579,52 +579,52 @@ xmas,183,150,3	script	Angry Woman#xmas	714,{ end; }
 xmas_in,32,99,5	script	Singles Union Kwami	10089,{
 	if (isbegin_quest(15056) == 0) {
 		mes "[Singles Union Kwami]";
-		mes "Rinka. It's a huge mystery how such a pretty girl like you ended up in this Singles Union Army.";
+		mes "Rinka。像你這麼漂亮的女孩，為什麼會加入 Singles Union Army，真是個謎。";
 		emotion ET_THROB;
 		next;
 		mes "[Singles Union Rinka]";
-		mes "You think I'm pretty? hoho... It's mystery for me too, that a handsome man like you joined the Singles Union Army.";
+		mes "你覺得我漂亮？呵呵……對我來說，你這麼帥氣的男人竟然加入 Singles Union Army，也同樣是個謎。";
 		emotion ET_THROB, getnpcid(0, "Singles Union Rinka");
 		close;
 	} else if (isbegin_quest(15056) == 1 && xmas2013_01 < 5) {
 		mes "[Singles Union Kwami]";
-		mes "Rinka. It's a huge mystery how such a pretty girl like you ended up in this Singles Union Army.";
+		mes "Rinka。像你這麼漂亮的女孩，為什麼會加入 Singles Union Army，真是個謎。";
 		emotion ET_THROB;
 		next;
 		mes "[Singles Union Rinka]";
-		mes "You think I'm pretty? hoho... It's mystery for me too, that a handsome man like you joined the Singles Union Army.";
+		mes "你覺得我漂亮？呵呵……對我來說，你這麼帥氣的男人竟然加入 Singles Union Army，也同樣是個謎。";
 		emotion ET_THROB, getnpcid(0, "Singles Union Rinka");
 		next;
 		mes "[Singles Union Kwami]";
-		mes "Well, isn't it a shame we should spend Christmas alone? What do you say, Rinka, you and me...";
+		mes "唉，我們竟然要獨自度過聖誕節，不覺得可惜嗎？Rinka，你覺得我們兩個……";
 		next;
-		select("- To be a couple is to be a betrayer! You betray us, you die!!!");
+		select("－成為情侶就是背叛！膽敢背叛我們，你就死定了！！！");
 		set xmas2013_01, xmas2013_01 + 1;
 		hideonnpc "Singles Union Kwami";
 		hideonnpc "Singles Union Rinka";
 		initnpctimer;
 		mes "[Singles Union Rinka]";
-		mes "Argh!!!!! Who is this?!";
-		mes "Isn't this the one who dragged us to the Singles Union Army?!";
+		mes "啊啊啊啊！！！這是誰？！";
+		mes "這不是那個把我們拉進 Singles Union Army 的人嗎？！";
 		next;
 		mes "[Singles Union Kwami]";
-		mes "Were you.. eavesdropping?!";
-		mes "I just wanted to say we should find more members for the Club! Hahahahaha!";
+		mes "你……你在偷聽嗎？！";
+		mes "我只是想說，我們應該再招募更多成員！哈哈哈哈！";
 		next;
 		mes "[Singles Union Kwami]";
-		mes "I'll see you later, Rinka. I am going out to hunt down more couples. Don't tell the boss!";
+		mes "回頭見，Rinka。我要出去找更多情侶了。別告訴老大！";
 		next;
 		mes "[Singles Union Rinka]";
-		mes "Hmm, I guess I should get going to. See you later Kwami, goodbye to you too~";
+		mes "嗯，我想我也該走了。Kwami，回頭見，也跟你說再見囉～";
 		next;
-		mes "- Successfully stopped a couple from forming!";
-		mes "- 1 Point for the good job!";
-		mes "- Current couple breaking point is " + xmas2013_01 + ".";
+		mes "－成功阻止一對情侶成形！";
+		mes "－做得好，獲得 1 點！";
+		mes "－目前拆散情侶點數為 " + xmas2013_01 + ".";
 		close;
 	} else if (isbegin_quest(15056) == 1 && xmas2013_01 > 4) {
-		mes "- Couple breaking point";
-		mes "- is now more than 5.";
-		mes "- I should go back to Union Commander Cliff.";
+		mes "－拆散情侶點數";
+		mes "－已經超過 5 點。";
+		mes "－我應該回去找聯合軍指揮官 Cliff 了。";
 		close;
 	}
 	end;
@@ -639,78 +639,78 @@ xmas_in,34,99,3	script	Singles Union Rinka	10091,{ end; }
 xmas,156,109,5	script	Poor Alchemist#xmas	749,{
 	if (isbegin_quest(15056) == 0) {
 		mes "[Poor Alchemist]";
-		mes "Oh, hello.";
+		mes "喔，你好。";
 		emotion ET_PROFUSELY_SWEAT;
 		next;
 		mes "[Florist]";
-		mes "Hello, Mr. Alchemist.";
-		mes "Are you working today, too?";
+		mes "你好，鍊金術師先生。";
+		mes "你今天也在工作嗎？";
 		emotion ET_DELIGHT, getnpcid(0, "Florist#xmas");
 		close;
 	} else if (isbegin_quest(15056) == 1 && xmas2013_01 < 5) {
 		mes "[Poor Alchemist]";
-		mes "Oh, hello.";
+		mes "喔，你好。";
 		emotion ET_PROFUSELY_SWEAT;
 		next;
 		mes "[Florist]";
-		mes "Hello, Mr. Alchemist.";
-		mes "Are you working today, too?";
+		mes "你好，鍊金術師先生。";
+		mes "你今天也在工作嗎？";
 		emotion ET_DELIGHT, getnpcid(0, "Florist#xmas");
 		next;
 		mes "[Poor Alchemist]";
-		mes "Actually, I have something to tell you.";
-		mes "It's very important so please listen carefully.";
+		mes "其實，我有件事想告訴你。";
+		mes "這件事非常重要，請仔細聽好。";
 		next;
 		mes "[Florist]";
-		mes "Oh, sure, please speak freely.";
+		mes "喔，當然，請儘管說。";
 		next;
 		mes "[Poor Alchemist]";
-		mes "Biologically speaking, limbic system in the cerebrum enables us to be sociable, to communicate with people, to entertain etc.";
+		mes "從生物學的角度來說，大腦中的邊緣系統讓我們能夠與人交往、溝通、娛樂等等。";
 		next;
 		mes "[Poor Alchemist]";
-		mes "So when you see a beautiful woman, the information such as her appearance, her scent, the tone of her voice etc. goes to the limbic area.";
+		mes "因此，當你看到一位美麗的女性時，她的外貌、氣味、聲音語調等資訊，都會傳送到邊緣系統。";
 		next;
 		mes "[Poor Alchemist]";
-		mes "The limbic system then evaluates the information, to see if this lady is friendly, agressive, or charming, etc.";
+		mes "接著，邊緣系統會評估這些資訊，判斷這位女性是友善、具有攻擊性，還是富有魅力等等。";
 		next;
 		mes "[Poor Alchemist]";
-		mes "When the evaluation is done, the limbic system immediately begins to secrete the chemicals.";
+		mes "評估完成後，邊緣系統便會立即開始分泌化學物質。";
 		next;
 		mes "[Poor Alchemist]";
-		mes "So if you're attracted to this lady, a hormone calls Dopamine is secreted and it makes you feel slightly happy.";
+		mes "所以，如果你被這位女性吸引，身體就會分泌一種叫作 Dopamine（多巴胺）的荷爾蒙，讓你感到些許愉悅。";
 		next;
 		mes "[Poor Alchemist]";
-		mes "When that stage ends, you get the Adrenaline pumping, then you become more direct and enthusiastic.";
+		mes "當這個階段結束後，Adrenaline（腎上腺素）便會開始作用，讓你變得更加直接、熱情。";
 		next;
 		mes "[Poor Alchemist]";
-		mes "I'm in that stage now towards you! In other word, I am very...!!";
+		mes "我現在對你正處於那個階段！換句話說，我非常……！！";
 		next;
-		select("- Very hungry, right?!");
+		select("－非常餓，對吧？！");
 		mes "[Florist]";
-		mes "Huh? Is that right?";
-		mes "Are you hungry now, Mr. Alchemist?";
+		mes "咦？是這樣嗎？";
+		mes "鍊金術師先生，你現在餓了嗎？";
 		next;
 		mes "[Poor Alchemist]";
-		mes "Ah.. yes.. I think I am...";
-		mes "...very hungry..";
+		mes "啊……是的……我想是……";
+		mes "……非常餓……";
 		next;
 		set .@cu_bre, rand(1,10);
 		if (.@cu_bre < 3) {
 			mes "[Florist]";
-			mes "There's a nice restaurant near here. Why don't you go there and have a meal?";
+			mes "這附近有一家不錯的餐廳。你要不要去那裡吃點東西？";
 			set xmas2013_01, xmas2013_01 + 2;
 			hideonnpc "Poor Alchemist#xmas";
 			hideonnpc "Florist#xmas";
 			initnpctimer;
 			next;
 			mes "[Poor Alchemist]";
-			mes "...Sure, thank you. Have a good day...";
+			mes "……好，謝謝你。祝你今天愉快……";
 			next;
-			mes "- Successfully stopped a couple from forming!";
-			mes "- 2 points for the great job!";
+			mes "－成功阻止一對情侶成形！";
+			mes "－做得好，獲得 2 點！";
 		} else if (.@cu_bre > 7) {
 			mes "[Florist]";
-			mes "I see. I understand what you mean.";
+			mes "我明白了。我懂你的意思。";
 			if (xmas2013_01 > 0)
 				set xmas2013_01, xmas2013_01 - 1;
 			hideonnpc "Poor Alchemist#xmas";
@@ -718,41 +718,41 @@ xmas,156,109,5	script	Poor Alchemist#xmas	749,{
 			initnpctimer;
 			next;
 			mes "[Florist]";
-			mes "Can I cook some nice meal for you, then?";
+			mes "那麼，我可以為你做一頓美味的料理嗎？";
 			next;
 			mes "[Florist]";
-			mes "...For the rest of my life, if you want...";
+			mes "……如果你願意，我可以為你煮一輩子……";
 			next;
 			mes "[Poor Alchemist]";
-			mes "Okay...";
+			mes "好的……";
 			mes "......";
-			mes "Wait, what?????";
+			mes "等等，什麼？？？？？";
 			next;
 			mes "[Poor Alchemist]";
 			mes "......";
-			mes "...... Yes! I want!!!!!!!!";
+			mes "……好！我願意！！！！！！";
 			next;
-			mes "- Failed to break up a couple";
-			mes "- minus 1 point for the failure!";
+			mes "－拆散情侶失敗";
+			mes "－失敗，扣 1 點！";
 		} else {
 			set xmas2013_01, xmas2013_01 + 1;
 			hideonnpc "Poor Alchemist#xmas";
 			hideonnpc "Florist#xmas";
 			initnpctimer;
 			mes "[Florist]";
-			mes "There's some food in the store, please come in.";
+			mes "店裡有一些食物，請進來看看。";
 			next;
 			mes "[Poor Alchemist]";
-			mes "Ah... yes, thank you.";
+			mes "啊……好的，謝謝。";
 			next;
-			mes "- You did interrupt the couple in a way. Here's 1 point for you!";
+			mes "－你確實打擾到這對情侶了。獲得 1 點！";
 		}
-		mes "- Current couple breaking point is " + xmas2013_01 + ".";
+		mes "－目前拆散情侶點數為 " + xmas2013_01 + ".";
 		close;
 	} else if (isbegin_quest(15056) == 1 && xmas2013_01 > 4) {
-		mes "- Couple breaking point";
-		mes "- is now more than 5.";
-		mes "- I should go back to Union Commander Cliff.";
+		mes "－拆散情侶點數";
+		mes "－已經超過 5 點。";
+		mes "－我應該回去找聯合軍指揮官 Cliff 了。";
 		close;
 	}
 	end;
@@ -767,44 +767,44 @@ xmas,158,109,3	script	Florist#xmas	91,{ end; }
 xmas,166,164,5	script	Raffini Boy#xmas	443,{
 	if (isbegin_quest(15056) == 0) {
 		mes "[Raffini Boy]";
-		mes "This is Lutie village...";
+		mes "這裡就是 Lutie 村莊……";
 		emotion ET_STARE_ABOUT;
 		next;
 		mes "[Raffini Girl]";
-		mes "So much beautiful white snow flakes.";
-		mes "But it's too cold here...";
+		mes "飄落著如此美麗的白色雪花。";
+		mes "可是這裡實在太冷了……";
 		emotion ET_CRY, getnpcid(0, "Raffini Girl#xmas");
 		close;
 	} else if (isbegin_quest(15056) == 1 && xmas2013_01 < 5) {
 		mes "[Raffini Boy]";
-		mes "This is Lutie village...";
+		mes "這裡就是 Lutie 村莊……";
 		emotion ET_STARE_ABOUT;
 		next;
 		mes "[Raffini Girl]";
-		mes "So much beautiful white snow flakes.";
-		mes "But it's too cold here...";
+		mes "飄落著如此美麗的白色雪花。";
+		mes "可是這裡實在太冷了……";
 		emotion ET_CRY, getnpcid(0, "Raffini Girl#xmas");
 		next;
 		mes "[Raffini Boy]";
-		mes "But it's you who wanted to see the snow this Christmas.";
+		mes "但不是你說今年聖誕節想看雪的嗎？";
 		next;
 		mes "[Raffini Girl]";
-		mes "Oh but I didn't know how much cold it is...oops...";
+		mes "可是我不知道這裡會這麼冷……哎呀……";
 		next;
 		mes "[Raffini Boy]";
-		mes "Well, ok I see...Just come closer to me.";
+		mes "好吧，我知道了……靠我近一點。";
 		next;
 		mes "[Raffini Girl]";
-		mes "What? I cannot hear you. What were you saying?";
+		mes "什麼？我聽不見。你剛才說什麼？";
 		next;
 		mes "[Raffini Boy]";
-		mes "...Come closer to me. To my side.";
+		mes "……靠近我一點。到我身邊來。";
 		next;
 		mes "[Raffini Girl]";
-		mes "Ohh ok...";
+		mes "喔，好……";
 		next;
-		mes "- Hmm...there is no space at all";
-		mes "- for me to interrupt...";
+		mes "－嗯……完全沒有空間，";
+		mes "－我根本無法插手……";
 		next;
 		hideonnpc "Raffini Boy#xmas";
 		hideonnpc "Raffini Girl#xmas";
@@ -813,43 +813,43 @@ xmas,166,164,5	script	Raffini Boy#xmas	443,{
 		if (.@cu_bre < 6) {
 			set xmas2013_01, xmas2013_01 + 1;
 			mes "[Raffini Girl]";
-			mes "....But it's still too cold! I don't want to be here any more.";
+			mes "……可是還是好冷！我不想再待在這裡了。";
 			next;
 			mes "[Raffini Girl]";
-			mes "I want to go back to Eclage!";
+			mes "我想回 Eclage！";
 			next;
 			mes "[Raffini Boy]";
-			mes "Oh? Hey...we finally just got here, but you will go back right now?";
+			mes "咦？嘿……我們才剛到這裡，你現在就要回去嗎？";
 			next;
 			mes "[Raffini Boy]";
-			mes "Hey! Let's go together!!";
+			mes "嘿！我們一起走吧！！";
 			next;
-			mes "- No sweat at all, but everything is going alright.";
-			mes "- Get 1 score point!";
+			mes "－完全沒費力，但一切都很順利。";
+			mes "－獲得 1 分！";
 		} else {
 			if (xmas2013_01 > 0)
 				set xmas2013_01, xmas2013_01 - 1;
 			mes "[Raffini Girl]";
-			mes "Oh! It's much warmer than before...hehe";
+			mes "喔！比剛才暖和多了……嘿嘿。";
 			next;
 			mes "[Raffini Boy]";
-			mes "D..don't be too close to me!";
+			mes "別……別靠我太近！";
 			next;
 			mes "[Raffini Girl]";
-			mes "Why not? Who cares. Let's go to grab something yummy.";
+			mes "為什麼不行？誰在乎呢。走吧，我們去吃點好吃的。";
 			next;
 			mes "[Raffini Boy]";
-			mes "You're too close too me! I, I can feel your..um..hey!";
+			mes "你靠我太近了！我、我都能感覺到你的……嗯……喂！";
 			next;
-			mes "- Oops, I was attacked by that couple even without doing anything.";
-			mes "- Failed, got -1 score point!";
+			mes "－糟糕，我什麼都沒做，卻被那對情侶攻擊了。";
+			mes "－失敗，扣 1 分！";
 		}
-		mes "- Current couple breaking point is " + xmas2013_01 + ".";
+		mes "－目前拆散情侶點數為 " + xmas2013_01 + ".";
 		close;
 	} else if (isbegin_quest(15056) == 1 && xmas2013_01 > 4) {
-		mes "- Couple breaking point";
-		mes "- is now more than 5.";
-		mes "- I should go back to Union Commander Cliff.";
+		mes "－拆散情侶點數";
+		mes "－已經超過 5 點。";
+		mes "－我應該回去找聯合軍指揮官 Cliff 了。";
 		close;
 	}
 	end;
@@ -864,33 +864,33 @@ xmas,168,164,3	script	Raffini Girl#xmas	438,{ end; }
 xmas,147,123,5	script	Angeling#xmas	948,{
 	if (isbegin_quest(15056) == 0) {
 		mes "[Angeling]";
-		mes "Kkuing~";
+		mes "Kkuing～";
 		emotion ET_THROB;
 		next;
 		mes "[Arc Angeling]";
-		mes "Kkuing Kkuing~";
+		mes "Kkuing Kkuing～";
 		emotion ET_THROB, getnpcid(0, "Arc Angeling#xmas");
 		close;
 	} else if (isbegin_quest(15056) == 1 && xmas2013_01 < 5) {
 		mes "[Angeling]";
-		mes "Kkuing~";
+		mes "Kkuing～";
 		emotion ET_THROB;
 		next;
 		mes "[Arc Angeling]";
-		mes "Kkuing Kkuing~";
+		mes "Kkuing Kkuing～";
 		emotion ET_THROB, getnpcid(0, "Arc Angeling#xmas");
 		next;
-		mes "- I cannot bother them though.";
-		mes "- Can't even talk to them,";
-		mes "- oh well.";
+		mes "－不過我沒辦法打擾他們。";
+		mes "－甚至連話都搭不上，";
+		mes "－算了。";
 		next;
-		mes "- Just hunt them?";
-		mes "- ......No way.";
+		mes "－直接追捕他們？";
+		mes "－……不可能。";
 		close;
 	} else if (isbegin_quest(15056) == 1 && xmas2013_01 > 4) {
-		mes "- Couple breaking point";
-		mes "- is now more than 5.";
-		mes "- I should go back to Union Commander Cliff.";
+		mes "－拆散情侶點數";
+		mes "－已經超過 5 點。";
+		mes "－我應該回去找聯合軍指揮官 Cliff 了。";
 		close;
 	}
 	end;
@@ -900,39 +900,39 @@ xmas,149,123,3	script	Arc Angeling#xmas	949,{ end; }
 xmas,129,115,5	script	Prenetan#xmas	783,{
 	if (isbegin_quest(15056) == 0) {
 		mes "[Prenetan]";
-		mes "Umba~ Umba Umba!";
-		mes "Umba Umumumum!";
+		mes "Umba～Umba Umba！";
+		mes "Umba Umumumum！";
 		next;
 		mes "[Prenetan]";
-		mes "Finally got you, huh? You are cheating on me until now and even made me chase after you? I'll kill you boy!";
+		mes "終於抓到你了，是吧？你到現在還在背叛我，甚至還讓我追著你跑？我要宰了你，小子！";
 		emotion ET_FRET;
 		next;
 		mes "[Umpoucoriotan]";
-		mes "Ooohh... my wife is too violent. Ohh...it hurts!";
+		mes "喔喔……我老婆太暴力了。喔……好痛！";
 		emotion ET_CRY, getnpcid(0, "Umpoucoriotan#xmas");
 		close;
 	} else if (isbegin_quest(15056) == 1 && xmas2013_01 < 5) {
 		mes "[Prenetan]";
-		mes "Umba~ Umba umba!";
-		mes "Umba umumumum!";
+		mes "Umba～Umba umba！";
+		mes "Umba umumumum！";
 		next;
 		mes "[Prenetan]";
-		mes "Finally got you, huh? You are cheating on me until now and even made me chase after you? I'll kill you boy!";
+		mes "終於抓到你了，是吧？你到現在還在背叛我，甚至還讓我追著你跑？我要宰了你，小子！";
 		emotion ET_FRET;
 		next;
 		mes "[Umpoucoriotan]";
-		mes "Ooohh... my wife is too violent. Ohh...it hurts!";
+		mes "喔喔……我老婆太暴力了。喔……好痛！";
 		emotion ET_CRY, getnpcid(0, "Umpoucoriotan#xmas");
 		next;
 		mes "[Umpoucoriotan]";
 		mes "Wenathan, berzthan, Chabimathan";
-		mes "Oooh... The girls of Umbala are here... They're waiting for me now....Arg! Don't touch me!";
+		mes "喔喔……Umbala 的女孩們在這裡……她們正在等我……啊！別碰我！";
 		next;
 		mes "[Prenetan]";
-		mes "How stupid you are!";
-		mes "Those girls never wanted to see you and that's just a lie that they would come here!!";
+		mes "你真是愚蠢！";
+		mes "那些女孩根本不想見你，說她們會來這裡只是騙你的！！";
 		next;
-		select("- No. They are all here!");
+		select("－不，她們全都在這裡！");
 		hideonnpc "Prenetan#xmas";
 		hideonnpc "Umpoucoriotan#xmas";
 		initnpctimer;
@@ -940,36 +940,36 @@ xmas,129,115,5	script	Prenetan#xmas	783,{
 		if (.@cu_bre < 6) {
 			set xmas2013_01, xmas2013_01 + 1;
 			mes "[Umpoucoriotan]";
-			mes "Umm...yeah I know..Is it true those girls are here?";
+			mes "嗯……我知道……那些女孩真的在這裡嗎？";
 			next;
 			mes "[Umpoucoriotan]";
-			mes "...Oh I got a stomachache... Did I have something wrong... Darling, just a second. I'll be right back soon to go to the restroom! Just wait for a while here!";
+			mes "……喔，我肚子痛……是不是吃壞肚子了……親愛的，等我一下。我去趟洗手間，很快就回來！你先在這裡等我！";
 			next;
 			mes "[Prenetan]";
-			mes "Hey you idiot! Stop right there! Stop! ...STOP!!!";
+			mes "喂，你這個笨蛋！給我站住！站住！……站住！！！";
 			next;
-			mes "- Well, things are quite easy. Got 1 score point!";
+			mes "－事情進展得很順利。獲得 1 分！";
 		} else {
 			set xmas2013_01, xmas2013_01 + 1;
 			mes "[Prenetan]";
-			mes "Who's there? You want to be killed, too?";
+			mes "是誰在那裡？你也想找死嗎？";
 			next;
-			mes "- Oops";
+			mes "－哎呀。";
 			next;
 			mes "[Prenetan]";
-			mes "You still don't understand anything. Come here, I'm taking you back to Umbala!";
+			mes "你還是什麼都不懂。過來，我要帶你回 Umbala！";
 			next;
 			mes "[Umpoucoriotan]";
-			mes "ARG! ....Arrrrrrrrg!! It hurts! Noooo!!! They're waiting for me!!!";
+			mes "啊！……啊啊啊啊！！好痛！不要啊！！！她們還在等我！！！";
 			next;
-			mes "- Well, he just made it harder for himself. Got 1 score point!";
+			mes "－他只是讓自己更加難堪。獲得 1 分！";
 		}
-		mes "- Current couple breaking point is " + xmas2013_01 + ".";
+		mes "－目前拆散情侶點數為 " + xmas2013_01 + ".";
 		close;
 	} else if (isbegin_quest(15056) == 1 && xmas2013_01 > 4) {
-		mes "- Couple breaking point";
-		mes "- is now more than 5.";
-		mes "- I should go back to Union Commander Cliff.";
+		mes "－拆散情侶點數";
+		mes "－已經超過 5 點。";
+		mes "－我應該回去找聯合軍指揮官 Cliff 了。";
 		close;
 	}
 	end;
@@ -984,58 +984,58 @@ xmas,131,115,3	script	Umpoucoriotan#xmas	789,{ end; }
 xmas,138,174,5	script	Dark Lord#xmas	737,{
 	if (isbegin_quest(15056) == 0) {
 		mes "[Dark Lord]";
-		mes "Whahahahaha the world will turn into darkness soon and everyone will kneel down before me!!";
+		mes "哇哈哈哈哈！世界很快就會陷入黑暗，所有人都將跪倒在我面前！！";
 		emotion ET_SURPRISE;
 		next;
 		mes "[Succubus]";
-		mes "My master. All worlds will follow your will.";
+		mes "我的主人。所有世界都將遵從您的意志。";
 		emotion ET_THROB, getnpcid(0, "Succubus#xmas");
 		close;
 	} else if (isbegin_quest(15056) == 1 && xmas2013_01 < 5) {
 		mes "[Dark Lord]";
-		mes "Whahahahaha the world will turn into darkness soon and everyone will kneel down before me!!";
+		mes "哇哈哈哈哈！世界很快就會陷入黑暗，所有人都將跪倒在我面前！！";
 		emotion ET_SURPRISE;
 		next;
 		mes "[Succubus]";
-		mes "My master. All worlds will follow your will.";
+		mes "我的主人。所有世界都將遵從您的意志。";
 		emotion ET_THROB, getnpcid(0, "Succubus#xmas");
 		next;
 		mes "[Dark Lord]";
-		mes "You've been loyal to me even though I've been giving difficult orders. You deserve a reward. What do you want for now? I'll definitely make it for you. I can even give you more power!";
+		mes "即使我不斷下達艱難的命令，你仍然忠心耿耿。你值得獲得獎賞。現在你想要什麼？我一定會替你實現，甚至能賜予你更多力量！";
 		next;
 		mes "[Succubus]";
 		mes "......";
-		mes "Could you really give me anything that I want...?";
+		mes "您真的能給我任何我想要的東西嗎……？";
 		next;
 		mes "[Succubus]";
-		mes "What I really need is...";
+		mes "我真正需要的是……";
 		mes "......";
-		mes "Only you, my master.";
+		mes "只有您，我的主人。";
 		next;
 		mes "[Dark Lord]";
 		mes "......";
 		mes "?!!!!!";
 		next;
 		mes "[Succubus]";
-		mes "I've been in love with you...";
-		mes "for a very long time...";
+		mes "我一直深愛著您……";
+		mes "已經很久很久了……";
 		next;
 		mes "[Dark Lord]";
 		mes "......";
 		next;
 		mes "[Dark Lord]";
-		mes "It's not that I didn't know about that.";
+		mes "我並不是不知道這件事。";
 		next;
 		mes "[Dark Lord]";
-		mes "I also...";
+		mes "我也……";
 		next;
 		mes "[Dark Lord]";
-		mes "...But we're demons. Demons choosing a path towards love?! Ridiculous, the dark world will never forgive us! We will be hiding for the rest of our lives!";
+		mes "……但是我們是惡魔。惡魔竟然選擇追求愛情？！太荒謬了，黑暗世界絕不會原諒我們！我們將不得不躲藏一輩子！";
 		next;
 		mes "[Succubus]";
-		mes "It doesn't matter as long as I am with you, my master...";
+		mes "只要能和您在一起，其他事情都不重要，我的主人……";
 		next;
-		select("- I'm sorry to bother you... but weren't you discussing about conquering the world?");
+		select("－不好意思打擾你們……但你們剛才不是在討論征服世界嗎？");
 		hideonnpc "Dark Lord#xmas";
 		hideonnpc "Succubus#xmas";
 		initnpctimer;
@@ -1043,51 +1043,51 @@ xmas,138,174,5	script	Dark Lord#xmas	737,{
 		if (.@cu_bre < 5) {
 			set xmas2013_01, xmas2013_01 + 2;
 			mes "[Dark Lord]";
-			mes "Ye..yes. That's right, succubus! We've already had such a high goal!";
+			mes "是……是的。沒錯，Succubus！我們早就有如此偉大的目標了！";
 			next;
 			mes "[Dark Lord]";
-			mes "I appreciated the thought but know your place! Just be my subordinate as you already are.";
+			mes "我很感謝你的心意，但要認清自己的身分！做好你原本的部下就行了。";
 			next;
 			mes "[Succubus]";
-			mes "Oh yes...my master, please forgive me. I'll try my best to make your the world yours.";
+			mes "是的……主人，請原諒我。我會盡全力讓世界成為您的所有物。";
 			next;
 			mes "[Dark Lord]";
-			mes "Yes! There is nothing better than turning this world into darkness. Everyone will kneel down before me. Hahahahahahahahah!!!";
+			mes "沒錯！沒有什麼比讓世界陷入黑暗更美妙了。所有人都將跪倒在我面前。哇哈哈哈哈哈哈！！！";
 			next;
-			mes "- Even though the world will";
-			mes "- be engulfed in darkness soon...";
-			mes "- I got a big success to break up a couple!";
-			mes "- 2 score points!";
+			mes "－即使這個世界即將";
+			mes "－被黑暗吞噬……";
+			mes "－我成功拆散了一對情侶，成果豐碩！";
+			mes "－獲得 2 分！";
 		} else {
 			if (xmas2013_01 > 0)
 				set xmas2013_01, xmas2013_01 - 1;
 			mes "[Dark Lord]";
-			mes "Conquering the world... It's useless compared to what we've feeling right now.";
-			mes "Dear Succubus, can you really overcome any kind of agony if you are with me?";
+			mes "征服世界……和我們此刻的感受相比，根本毫無意義。";
+			mes "親愛的 Succubus，只要和我在一起，你真的能承受任何痛苦嗎？";
 			next;
 			mes "[Succubus]";
-			mes "...Master!";
+			mes "……主人！";
 			next;
 			mes "[Succubus]";
-			mes "Of course, I'm prepared and will keep going... I'll follow you forever even if I shall be in any kind of agony.";
+			mes "當然，我已經做好準備，會繼續走下去……無論承受什麼痛苦，我都會永遠追隨您。";
 			next;
 			mes "[Succubus]";
-			mes "I'll be yours forever!";
+			mes "我永遠屬於您！";
 			next;
 			mes "[Dark Lord]";
-			mes "I see...I can feel your heart now. Ok, let's go together... no matter how hard it will be!!";
+			mes "我明白了……現在我能感受到你的心意。好，我們一起走下去……無論前方有多麼艱難！！";
 			next;
-			mes "- I saved this world from darkess.";
-			mes "- though a couple was formed!";
-			mes "- very sad...";
-			mes "- Failed, -1 score point!";
+			mes "－我拯救了這個世界，使它免於黑暗。";
+			mes "－雖然因此促成了一對情侶！";
+			mes "－真令人難過……";
+			mes "－失敗，扣 1 分！";
 		}
-		mes "- Current couple breaking point is " + xmas2013_01 + ".";
+		mes "－目前拆散情侶點數為 " + xmas2013_01 + ".";
 		close;
 	} else if (isbegin_quest(15056) == 1 && xmas2013_01 > 4) {
-		mes "- Couple breaking point";
-		mes "- is now more than 5.";
-		mes "- I should go back to Union Commander Cliff.";
+		mes "－拆散情侶點數";
+		mes "－已經超過 5 點。";
+		mes "－我應該回去找聯合軍指揮官 Cliff 了。";
 		close;
 	}
 	end;

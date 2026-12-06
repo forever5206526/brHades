@@ -27,7 +27,7 @@ prt_castle,80,52,0	script	Personnel Record#book1	HIDDEN_NPC,{
 		mes "I left off...";
 		next;
 		mes "["+ strcharinfo(0) +"]";
-		mes "Huh...?";
+		mes "咦……？";
 		mes "What's this mark";
 		mes "here at the bottom?";
 		mes "Some kind of secret?";
@@ -69,7 +69,7 @@ prt_castle,80,52,0	script	Personnel Record#book1	HIDDEN_NPC,{
 			next;
 			mes "[Librarian]";
 			mes "^666666*Yawn...*^000000";
-			mes "What the...?";
+			mes "什麼……？";
 			mes "who are you!";
 			mes "Get the hell";
 			mes "out of here!";
@@ -81,7 +81,7 @@ prt_castle,80,52,0	script	Personnel Record#book1	HIDDEN_NPC,{
 		else {
 			mes "[Librarian]";
 			mes "^666666*Yawn...*^000000";
-			mes "What the...?";
+			mes "什麼……？";
 			mes "who are you!";
 			mes "Get the hell";
 			mes "out of here!";
@@ -114,7 +114,7 @@ prt_castle,80,52,0	script	Personnel Record#book1	HIDDEN_NPC,{
 			mes "I left off...";
 			next;
 			mes "[" + strcharinfo(0) + "]";
-			mes "Huh...?";
+			mes "咦……？";
 			mes "What's this mark";
 			mes "here at the bottom?";
 			mes "Some kind of secret?";
@@ -154,7 +154,7 @@ prt_castle,80,52,0	script	Personnel Record#book1	HIDDEN_NPC,{
 			next;
 			mes "[Librarian]";
 			mes "^666666*Yawn...*^000000";
-			mes "What the...?";
+			mes "什麼……？";
 			mes "who are you!";
 			mes "Get the hell";
 			mes "out of here!";
@@ -166,7 +166,7 @@ prt_castle,80,52,0	script	Personnel Record#book1	HIDDEN_NPC,{
 		else {
 			mes "[Librarian]";
 			mes "^666666*Yawn...*^000000";
-			mes "What the...?";
+			mes "什麼……？";
 			mes "who are you!";
 			mes "Get the hell";
 			mes "out of here!";

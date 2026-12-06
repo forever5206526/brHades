@@ -17,152 +17,152 @@
 prontera,114,81,5	script	RWC2011 Agent#2	407,{
 	if (checkweight(1201,1) == 0 || MaxWeight - Weight < 500) {
 		mes "[New Agent]";
-		mes "You have too many items. Please make room in your inventory and come back.";
+		mes "你的背包物品太多了。請先整理背包，再回來找我。";
 		close;
 	}
 	if (oversea_event == 0) {
 		mes "[New Agent]";
-		mes "Wow~ Finally!! It's the season we've all been waiting for!";
+		mes "哇～終於來了！！大家期待已久的季節終於到來了！";
 		emotion ET_BIGTHROB;
 		next;
 		mes "[New Agent]";
-		mes "It's RWC time!";
+		mes "RWC 活動開始了！";
 		next;
 		set .@loop,1;
 		while(.@loop) {
-			switch(select("What is RWC?:Are you a New Agent?:I don't care.")) {
+			switch(select("RWC 是什麼？:你是新任特派員嗎？:我不在乎。")) {
 			case 1:
 				mes "[New Agent]";
 				if (BaseLevel < 70)
-					mes "You must be a new adventurer. I will kindly explain it to you.";
+					mes "你一定是剛踏上旅程的冒險者吧。我來為你詳細說明。";
 				else
-					mes "It seems you've traveled quite enough but you're not good with hearing the news around the world.";
+					mes "看來你已經去過不少地方，但似乎不太關心世界各地的消息。";
 				next;
 				mes "[New Agent]";
-				mes "There are few adventurers in Midgard whose lives are dedicated to battle, who never skip their training, live in seclusion, and are experts in their art.";
+				mes "在米德加爾特，有一些冒險者將一生奉獻給戰鬥，從不懈怠訓練，隱居修行，並且精通自己的戰鬥技藝。";
 				next;
 				mes "[New Agent]";
-				mes "The RWC is the festival where those adventurers can compete with each other and find out who is the best!";
+				mes "RWC 就是讓這些冒險者彼此競技、一決高下的盛會！";
 				next;
 				mes "[New Agent]";
-				mes "But this cannot be achieved all alone. Your friends will have a huge role in the competition.";
+				mes "不過，光靠自己是無法完成這件事的。你的朋友們將在比賽中扮演重要角色。";
 				next;
 				mes "[New Agent]";
-				mes "If you're interested in this festival, start looking for friends you can trust!";
+				mes "如果你對這場盛會有興趣，就開始尋找值得信賴的夥伴吧！";
 				next;
 				break;
 			case 2:
 				mes "[New Agent]";
-				mes "Many events are organized for RWC promotion every year.";
+				mes "每年都會舉辦許多活動來宣傳 RWC。";
 				next;
 				mes "[New Agent]";
-				mes "And this year, a special mission has been entrusted to a new agent... myself!";
+				mes "而今年，一項特別任務交給了一位新任特派員……也就是我！";
 				next;
 				mes "[New Agent]";
-				mes "I am supposed to attach blue cards with the letters RWC2011 all over the world to promote the event. But... but...";
+				mes "我的任務是在世界各地張貼印有 RWC2011 字樣的藍色卡片，藉此宣傳活動。但是……但是……";
 				next;
-				mes "- He thought of something and then looked at your eyes. -";
+				mes "－他似乎想到什麼，接著望向你的雙眼。－";
 				next;
 				mes "[New Agent]";
-				mes "Would you like to listen to my story?";
+				mes "你願意聽聽我的故事嗎？";
 				next;
-				if(select("Sure, let me hear it.:No, thank you.") == 2) {
+				if(select("好啊，說來聽聽。:不用了，謝謝。") == 2) {
 					mes "[New Agent]";
-					mes "Arrgg!! Are you ignoring me because I'm new? Usually people listen...";
+					mes "啊啊！！你是因為我是新人，才故意不理我嗎？大家平常都會聽我說話……";
 					next;
-					mes "- New Agent is looking at you with pitiable eyes. -";
+					mes "－新任特派員用可憐兮兮的眼神望著你。－";
 					next;
-					mes "- His brimming small eyes seem to tell you something. ^FF0000Please talk to me again...^000000 -";
+					mes "－他那雙水汪汪的小眼睛彷彿在對你說：^FF0000請再和我聊聊……^000000－";
 					close;
 				}
 				set .@loop,0;
 				break;
 			case 3:
 				mes "[New Agent]";
-				mes "This is my first mission but people's reaction is not good.";
+				mes "這是我第一次執行任務，但大家的反應似乎不太熱烈。";
 				next;
-				mes "- New Agent is looking at you with pitiable eyes. -";
+				mes "－新任特派員用可憐兮兮的眼神望著你。－";
 				next;
-				mes "- His twinkling small eyes seem to tell you something. ^FF0000Please talk to me again...^000000 -";
+				mes "－他那雙閃閃發亮的小眼睛彷彿在對你說：^FF0000請再和我聊聊……^000000－";
 				close;
 			}
 		}
 		mes "[New Agent]";
-		mes "I used to be a very normal boy in Morocc.";
-		mes "I am not an adventurer and I don't even know how to buy/sell things. Sometimes I'm just very happy to see adventurers. You know... I am just an ordinary boy.";
+		mes "我以前只是個住在夢羅克的普通男孩。";
+		mes "我不是冒險者，甚至連買賣東西都不懂。有時候，只要看到冒險者就會讓我很開心。你知道的……我只是個平凡的男孩。";
 		next;
 		mes "[New Agent]";
-		mes "People used to tell me that since I was very shy.";
-		mes "I would spend my life in a suburb.";
+		mes "大家以前常這麼說，因為我非常害羞。";
+		mes "我原本以為自己會在郊區平凡地度過一生。";
 		next;
 		mes "[New Agent]";
-		mes "But eventually, my patience and restrained personality motivated me to become an agent for RWC2011!";
-		mes "I was so happy that I couldn't sleep! I would finally have a chance to meet lots of adventurers and get to know them.";
+		mes "但最後，我的耐心與內斂的個性，竟讓我成為 RWC2011 的特派員！";
+		mes "我高興得整晚睡不著！終於有機會認識許多冒險者，和大家交流。";
 		next;
 		mes "[New Agent]";
-		mes "This mission was so important to me,";
-		mes "I was afraid of being attacked by monsters when attaching the blue cards for RWC2011 in the streets.";
+		mes "這項任務對我來說非常重要，";
+		mes "我很害怕在街上張貼 RWC2011 藍色卡片時會遭到魔物襲擊。";
 		next;
 		mes "[New Agent]";
-		mes "......";
+		mes "……";
 		next;
 		mes "[New Agent]";
-		mes "And you know what?";
-		mes "^FF0000It really happened!^000000";
+		mes "你知道後來發生什麼事嗎？";
+		mes "^FF0000那件事真的發生了！^000000";
 		next;
-		select("Are you serious!?");
+		select("你說真的嗎！？");
 		mes "[New Agent]";
-		mes "I had turned off the light and was trying to get some sleep, then I saw this bright light through the window.";
-		mes "Suddenly, the window was broken and it appeared!";
+		mes "我關了燈正準備睡覺時，突然看見窗外透進一道耀眼的光芒。";
+		mes "接著窗戶突然被打破，那個東西就出現了！";
 		next;
-		select("It?");
+		select("那個東西？");
 		mes "[New Agent]";
-		mes "It was a shining poring! And it ate all blue cards I had prepared in less than a second!";
-		next;
-		mes "[New Agent]";
-		mes "I was so shocked, I tried to calm down and think... I had neither heard about nor seen any shining poring!";
+		mes "那是一隻閃閃發光的波利！而且不到一秒鐘，就把我準備好的藍色卡片全吃光了！";
 		next;
 		mes "[New Agent]";
-		mes "^FF0000Yes! It must be a dream!^000000 That's the conclusion I came up with and went back to sleep.";
+		mes "我嚇壞了，努力讓自己冷靜下來思考……我從來沒聽說過，也沒看過會發光的波利！";
 		next;
 		mes "[New Agent]";
-		mes "But it wasn't a dream. When I woke up, I realized all the blue cards were gone...";
+		mes "^FF0000沒錯！那一定是在作夢！^000000我最後得出這個結論，便繼續睡覺了。";
 		next;
 		mes "[New Agent]";
-		mes "If I ruin this promotion, I might lose the job and have to go back to where I used to live alone...";
+		mes "但那並不是夢。醒來後，我發現所有藍色卡片都不見了……";
 		next;
 		mes "[New Agent]";
-		mes "If you see the Golden Poring, could you please find the precious blue cards for me?";
+		mes "如果我搞砸了這次宣傳，可能會失去工作，又得回到以前那個孤單生活的地方……";
+		next;
+		mes "[New Agent]";
+		mes "如果你遇見 Golden Poring，可以幫我找回那些珍貴的藍色卡片嗎？";
 		next;
 		emotion ET_CRY;
-		mes "- He looks at you with imploring eyes. -";
+		mes "－他用懇求的眼神望著你。－";
 		next;
-		if(select("Ok, I will help you!:How much money can you offer me?") == 2) {
+		if(select("好，我幫你！:你願意付我多少報酬？") == 2) {
 			mes "[New Agent]";
-			mes "Have you decided to help me? Well, I will prepare some gifts. I'm sure you'll like them.";
+			mes "你決定要幫我了嗎？那麼，我會準備一些禮物給你，相信你一定會喜歡。";
 			next;
 		}
 		mes "[New Agent]";
-		mes "What you are looking for are large cards with the letters ^FF0000RWC2011^000000. Some of them might already be digested though.";
+		mes "你要找的是印有 ^FF0000RWC2011^000000 字樣的大型卡片。不過，其中有些可能已經被消化掉了。";
 		next;
 		mes "[New Agent]";
-		mes "Try to gather remaining cards until you make the word, 'RWC2011'.";
+		mes "請盡量收集剩下的卡片，直到能拼出「RWC2011」這個字樣。";
 		next;
 		mes "[New Agent]";
-		mes "Please help me out!! My life is in your hands!";
+		mes "拜託你幫幫我！！我的未來就交到你手上了！";
 		set oversea_event,1;
 		setquest 13000;
 		close;
 	} else if (oversea_event == 1) {
 		if (countitem(6485) && countitem(6486) && countitem(6487) > 1 && countitem(7602) && countitem(7470) && countitem(6012)) {
 			mes "[RWC2011 Agent]";
-			mes "Have you gathered all the cards?";
+			mes "你已經收集齊所有卡片了嗎？";
 			next;
 			mes "[RWC2011 Agent]";
-			mes "Wow~ You bring light in my life again!";
+			mes "哇～你又為我的人生帶來希望了！";
 			next;
 			mes "[RWC2011 Agent]";
-			mes "Here are the gifts I promised... Let's see...";
+			mes "這是我答應給你的禮物……我看看……";
 			next;
 			delitem 6485,1; //BlueCard_2
 			delitem 6486,1; //BlueCard_0
@@ -189,20 +189,20 @@ prontera,114,81,5	script	RWC2011 Agent#2	407,{
 				getitem 12696,5; //RWC_Cele_Fire
 				getitem 12697,5; //RWC_Cele_Fire2
 	 		}
-	 		mes "[RWC2011 Agent]";
-	 		mes "It's not much but please keep it! Haha, we still have lots of cards to be found. I hope you can help me tomorrow as well.";
+			mes "[RWC2011 Agent]";
+			mes "雖然不算什麼貴重的東西，還是請收下吧！哈哈，我們還有很多卡片要找，希望明天也能繼續請你幫忙。";
 	 		next;
-	 		mes "[RWC2011 Agent]";
-	 		mes "Thank you!! I can continue working now. Nothing is impossible when we have great adventurers like you in this world!";
+			mes "[RWC2011 Agent]";
+			mes "謝謝你！！我現在可以繼續工作了。只要世界上有像你這麼優秀的冒險者，就沒有不可能的事！";
 	 		next;
-	 		mes "[RWC2011 Agent]";
-	 		mes "ADIOS!";
+			mes "[RWC2011 Agent]";
+			mes "再見！";
 	 		next;
-	 		mes "- Agent muttered something to himself. -";
+			mes "－特派員低聲喃喃自語。－";
 	 		close;
 		} else {
 			mes "[RWC2011 Agent]";
-			mes "Mmmm~ not yet? We're short-handed... Please help me.";
+			mes "嗯嗯～還沒收集完嗎？我們人手不足……請再幫幫我。";
 			next;
 			mes "[RWC2011 Agent]";
 			mes "I'm just saying that out of concern for you. You need TWO ^FF0000Blue 1 Card^000000. It's \"2011\"... Got it?";
@@ -212,40 +212,40 @@ prontera,114,81,5	script	RWC2011 Agent#2	407,{
 		set .@playtime, checkquest(13001,PLAYTIME);
 		if (.@playtime == 0 || .@playtime == 1) {
 			mes "[RWC2011 Agent]";
-			mes "First, I will start attaching cards you found... I'll take the rest of cards tomorrow.";
-			mes "Please come back tomorrow.";
+			mes "首先，我會先把你找到的卡片貼上去……剩下的卡片明天再收。";
+			mes "請明天再回來。";
 			close;
 		} else if (.@playtime == 2)
 			erasequest 13001;
 		mes "[RWC2011 Agent]";
-		mes "Thanks for the last time.";
-		mes "I must keep on promoting the event so I want to ask you again~!";
+		mes "上次真是謝謝你了。";
+		mes "我還得繼續宣傳這場活動，所以想再拜託你一次～！";
 		set oversea_event,3;
 		close;
 	} else if (oversea_event == 3) {
 		mes "[RWC2011 Agent]";
-		mes "You've come again~";
-		mes "Thanks for the last time! We still have lots of cards to find. Could you help me out?";
+		mes "你又來了～";
+		mes "上次真是謝謝你！我們還有很多卡片要找，你能再幫幫我嗎？";
 		next;
-		switch(select("Ok!:I'm busy now.")) {
+		switch(select("好啊！:我現在很忙。")) {
 		case 1:
 			mes "[RWC2011 Agent]";
-			mes "It's the same mission as before.";
-			mes "Try to gather blue cards and make the word, ^FF0000R W C 2 0 1 1 ^000000.";
-			mes "Good Luck!";
+			mes "任務和上次一樣。";
+			mes "請收集藍色卡片，拼出 ^FF0000R W C 2 0 1 1 ^000000。";
+			mes "祝你好運！";
 			set oversea_event,1;
 			setquest 13000;
 			close;
 		case 2:
 			mes "[RWC2011 Agent]";
-			mes "...I see...";
-			mes "I still have lots of cards to find so if you have time, please come back and help again.";
+			mes "……我知道了……";
+			mes "我還有很多卡片要找，如果你有空，請再回來幫忙。";
 			close;
 		}
 	} else {
 		mes "[RWC2011 Agent]";
-		mes "... huh...?";
-		mes "I am... a new agent.";
+		mes "……咦……？";
+		mes "我……是新任特派員。";
 		close;
 	}
 }

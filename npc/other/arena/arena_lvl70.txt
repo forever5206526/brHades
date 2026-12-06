@@ -803,8 +803,8 @@ prt_are_in,25,84,3	script	Staff#70-2	67,{
 	mes "^3131FF"+ strcharinfo(0) +"^000000, total time you spent to pass the battle..";
 	next;
 	mes "[Staff]";
-	mes "is "+@record_min70+"minutes "+@record_sec70+"seconds.";
-	mes "Congratulations!";
+	mes "is "+@record_min70+"分鐘 "+@record_sec70+"seconds.";
+	mes "恭喜你！";
 	next;
 	mes "[Staff]";
 	mes "The fastest player among people who cleared Lv70 arena time force battle is ^3131FF"+$arena_70topn$+"^000000.";

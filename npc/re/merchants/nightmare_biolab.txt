@@ -454,7 +454,7 @@ lighthalzen,319,213,4	script	Veteran Adventurer#JCv2	4_M_MELODY,2,2,{
 	mes "[Veteran Adventurer]";
 	mes "^3300661 " + getitemname(.@items[.@s]) + "^000000 is exchanged with ^CC3333" + .@items[.@s+1] + " Energy Pieces^000000.";
 	next;
-	if (select( "Exchange.", "Do not exchange." ) == 2) {
+	if (select( "兌換", "Do not exchange." ) == 2) {
 		emotion ET_OTL;
 		mes "[Veteran Adventurer]";
 		mes "What?... I thought you were going to exchange it.";
@@ -536,7 +536,7 @@ lighthalzen,312,296,4	script	Bully#JCv2	4_M_LGTPOOR,{
 	mes "[Bully]";
 	mes "Are you sure you want to exchange ^330066" + .@exchange[.@index+2] + " " + getitemname(.@exchange[.@index+1]) + "^000000 with ^CC33331 " + getitemname(.@exchange[.@index]) + "^000000?";
 	next;
-	if (select( "Exchange.", "Do not exchange." ) == 2) {
+	if (select( "兌換", "Do not exchange." ) == 2) {
 		emotion ET_HNG;
 		mes "[Bully]";
 		mes "Well... if you don't like it, never mind.";

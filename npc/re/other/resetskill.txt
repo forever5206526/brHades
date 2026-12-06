@@ -74,7 +74,7 @@ izlude,127,175,3	script	Hypnotist#novice	124,{
 		mes "want to proceed with";
 		mes "my ^FF0000"+.@str$+" Reset^000000 service?";
 		next;
-		if(select("Yes:Cancel") == 1)
+		if(select("是:取消") == 1)
 			break;
 	case 4:
 		mes "[Hypnotist]";
@@ -117,7 +117,7 @@ izlude,127,175,3	script	Hypnotist#novice	124,{
 			close;
 		}
 		mes "[Hypnotist]";
-		mes "Thank you for using";
+		mes "感謝你使用";
 		mes "my "+.@str$+" Redistribution";
 		mes "services. Oh, and best";
 		mes "of luck to you on your";

@@ -22,7 +22,7 @@ pub_cat,94,43,5	script	Yulma#rudus4	4_F_ANYA,{
 	case 0:
 		emotion ET_SMILE;
 		mes "[Yulma]";
-		mes "Oh, " + strcharinfo(0) + ". Are you here for a drink?";
+		mes "哦，" + strcharinfo(0) + ". Are you here for a drink?";
 		mes "I just had a business, and it went well.";
 		next;
 		select( "What is it for?" );
@@ -188,7 +188,7 @@ pub_cat,94,43,5	script	Yulma#rudus4	4_F_ANYA,{
 			mes "Well, I should pay you for the work you did today.";
 			next;
 			mes "[Yulma]";
-			mes "Here you are!";
+			mes "給你！";
 			mes "Then since you've finished your work, take a good rest. Please take care of me tomorrow as well~";
 			erasequest 16524;
 			setquest 16523;
@@ -257,7 +257,7 @@ pub_cat,94,43,5	script	Yulma#rudus4	4_F_ANYA,{
 			mes "Then I should pay you for the work you did today.";
 			next;
 			mes "[Yulma]";
-			mes "Here you are!";
+			mes "給你！";
 			mes "You worked hard today, so get a good rest and come back. Let's work hard tomorrow!";
 			erasequest 16526;
 			setquest 16525;
@@ -512,7 +512,7 @@ moc_para01,14,19,7	script	Old scholar#lv200	2_M_SAGE_OLD,{
 			next;
 			mes "[Old scholar]";
 			mes "No, that's it... Everyone refused, so the hanging words got stuck in my mouth.";
-			mes "Thank you for your cooperation.";
+			mes "感謝你的配合。";
 			next;
 			select( "You're still cooperating..." );
 			mes "[Old scholar]";

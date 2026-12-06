@@ -2,8 +2,11 @@
 // For more information, see LICENCE in the main folder
 
 #include "grfio.hpp"
+#include "encoding.hpp"
 
 #include <cstdlib>
+#include <sstream>
+#include <string>
 
 #include <zlib.h>
 
@@ -713,50 +716,52 @@ static bool grfio_parse_restable_row(const char* row)
 static void grfio_resourcecheck(void)
 {
 	char restable[256];
-	char *buf;
+	char* buf;
 	size_t size;
-	FILE* fp;
 	int32 i = 0;
 
-	// read resnametable from data directory and return if successful
 	grfio_localpath_create(restable, sizeof(restable), "data\\resnametable.txt");
 
-	fp = fopen(restable, "rb");
-	if( fp != nullptr )
-	{
-		char line[256];
-		while( fgets(line, sizeof(line), fp) )
-		{
-			if( grfio_parse_restable_row(line) )
+	// Prefer a local resource table, using the shared UTF-8-aware text reader.
+	std::string localText;
+	if (hadepanda_read_text_file(restable, localText)) {
+		std::istringstream stream(localText);
+		std::string rawLine;
+		while (std::getline(stream, rawLine)) {
+			if (rawLine.size() >= 256) {
+				ShowWarning("resnametable.txt 存在過長的資料行，已略過。\n");
+				continue;
+			}
+			char line[256];
+			safestrncpy(line, rawLine.c_str(), sizeof(line));
+			if (grfio_parse_restable_row(line))
 				++i;
 		}
-
-		fclose(fp);
-		ShowStatus("Concluida a leitura de '" CL_WHITE "%d" CL_RESET "' entradas em '" CL_WHITE "%s" CL_RESET "'.\n", i, "resnametable.txt");
-		return;	// we're done here!
+		ShowStatus("已完成讀取 '" CL_WHITE "%d" CL_RESET "'筆資料，來源： '" CL_WHITE "%s" CL_RESET "'。\n", i, "resnametable.txt");
+		return;
 	}
 
-	// read resnametable from loaded GRF's, only if it cannot be loaded from the data directory
-	buf = (char *)grfio_reads("data\\resnametable.txt", &size);
-	if( buf != nullptr )
-	{
-		char *ptr;
-		buf[size] = '\0';
-
-		ptr = buf;
-		while( static_cast<size_t>( ptr - buf ) < size )
-		{
-			if( grfio_parse_restable_row(ptr) )
-				++i;
-
-			ptr = strchr(ptr, '\n');
-			if( ptr == nullptr ) break;
-			ptr++;
-		}
-
+	// Fall back to the resource table stored in a GRF archive.
+	buf = (char*)grfio_reads("data\\resnametable.txt", &size);
+	if (buf != nullptr) {
+		std::string rawText(buf, size);
+		std::string resourceText;
 		aFree(buf);
-		ShowStatus("Concluida a leitura de '" CL_WHITE "%d" CL_RESET "' entradas em '" CL_WHITE "%s" CL_RESET "'.\n", i, "data\\resnametable.txt");
-		return;
+		if (!hadepanda_utf8_data_to_system_encoding(rawText, resourceText)) {
+			ShowError("GRF 內的 resnametable.txt 無法轉換為目前系統字元編碼。\n");
+			return;
+		}
+		std::istringstream stream(resourceText);
+		std::string rawLine;
+		while (std::getline(stream, rawLine)) {
+			if (rawLine.size() >= 1024) {
+				ShowWarning("GRF 內的 resnametable.txt 存在過長的資料行，已略過。\n");
+				continue;
+			}
+			if (grfio_parse_restable_row(rawLine.c_str()))
+				++i;
+		}
+		ShowStatus("已完成讀取 '" CL_WHITE "%d" CL_RESET "'筆資料，來源： '" CL_WHITE "%s" CL_RESET "'。\n", i, "data\\resnametable.txt");
 	}
 }
 
@@ -808,47 +813,44 @@ void grfio_final(void)
 /// Initializes grfio.
 void grfio_init(const char* fname)
 {
-	FILE* data_conf;
 	int32 grf_num = 0;
 
-	hashinit();	// hash table initialization
+	hashinit();
 
-	data_conf = fopen(fname, "r");
-	if( data_conf != nullptr )
-	{
-		char line[1024];
-		while( fgets(line, sizeof(line), data_conf) )
-		{
+	std::string configText;
+	if (hadepanda_read_text_file(fname, configText)) {
+		std::istringstream stream(configText);
+		std::string rawLine;
+		while (std::getline(stream, rawLine)) {
+			if (rawLine.size() >= 1024) {
+				ShowWarning("GRF 設定檔 %s 存在過長的資料行，已略過。\n", fname);
+				continue;
+			}
+			char line[1024];
+			safestrncpy(line, rawLine.c_str(), sizeof(line));
 			char w1[1024], w2[1024];
 
-			if( line[0] == '/' && line[1] == '/' )
-				continue; // skip comments
+			if (line[0] == '/' && line[1] == '/')
+				continue;
 
-			if( sscanf(line, "%1023[^:]: %1023[^\r\n]", w1, w2) != 2 )
-				continue; // skip unrecognized lines
+			if (sscanf(line, "%1023[^:]: %1023[^\r\n]", w1, w2) != 2)
+				continue;
 
-			// Entry table reading
-			if( strcmp(w1, "grf") == 0 ) // GRF file
-			{
-				if( grfio_add(w2) == 0 )
+			if (strcmp(w1, "grf") == 0) {
+				if (grfio_add(w2) == 0)
 					++grf_num;
-			}
-			else if( strcmp(w1,"data_dir") == 0 ) // Data directory
-			{
+			} else if (strcmp(w1, "data_dir") == 0) {
 				safestrncpy(data_dir, w2, sizeof(data_dir));
 			}
 		}
-
-		fclose(data_conf);
-		ShowStatus("Leitura concluida de '" CL_WHITE "%s" CL_RESET "'.\n", fname);
+		ShowStatus("已完成讀取 '%s'。\n", fname);
+	} else {
+		ShowWarning("無法讀取或辨識 GRF 設定檔 '%s'。\n", fname);
 	}
 
-	if( grf_num == 0 )
-		ShowInfo("Nenhum GRF carregado, usando diretorio de dados padrao\n");
+	if (grf_num == 0)
+		ShowInfo("未載入任何 GRF，改用預設資料目錄。\n");
 
-	// Unneccessary area release of filelist
 	filelist_compact();
-
-	// Resource check
 	grfio_resourcecheck();
 }

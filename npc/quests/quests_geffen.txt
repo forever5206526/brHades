@@ -59,7 +59,7 @@ geffen_in,144,166,4	script	Blacksmith	63,{
 			}
 			else {
 				mes "[Blacksmith]";
-				mes "Hmmm...";
+				mes "嗯……";
 				mes "You do not have the items I require.";
 				next;
 				mes "[Blacksmith]";
@@ -73,7 +73,7 @@ geffen_in,144,166,4	script	Blacksmith	63,{
 		}
 	case 2:
 		mes "[Blacksmith]";
-		mes "Ah...!";
+		mes "啊……！";
 		mes "I guess this is the first time you've met a Blacksmith as great as me, and you're just speechless with awe. Please, take your time and speak up when you are ready.";
 		next;
 		mes "^3355FFThis guy seems";
@@ -111,7 +111,7 @@ geffen_in,30,71,4	script	Eric	83,{
 		mes "It showed some instrument which looked like Ear Muffs that, when worn on the head, could transmit music or whispers to the ears through a thin wire.";
 		next;
 		mes "[Eric]";
-		mes "I guess...";
+		mes "我想也是……";
 		mes "It is my grand father's unfinished work. I met a few Alchemists and asked them to produce it, but they rejected my offer...";
 		next;
 		mes "[Eric]";
@@ -156,7 +156,7 @@ geffen_in,30,71,4	script	Eric	83,{
 	case 4:
 		mes "[Eric]";
 		mes "N-no?";
-		mes "Well...";
+		mes "嗯……";
 		mes "You have your own";
 		mes "worries, I suppose.";
 		mes "Farewell.";
@@ -391,7 +391,7 @@ geffen,122,77,4	script	Nia#yagu	700,{
 				mes "in ^ff0000" + .@total_min + " minutes, " + .@total_sec + " seconds^000000.";
 				next;
 				mes "[Nia]";
-				mes "^ff0000" + .@name_record$ + "^000000 is";
+				mes "^ff0000" + .@name_record$ + "^000000 是";
 				mes "the current Number Match";
 				mes "record holder with a time";
 				mes "of ^ff0000" + .@score_min + " minutes, " + .@score_sec + " seconds^000000.";

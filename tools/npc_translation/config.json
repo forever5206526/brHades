@@ -1,0 +1,12 @@
+{
+  "target_language": "zh-TW",
+  "provider": "google_gtx_free",
+  "npc_root": "npc",
+  "cache_file": "db/translated/database_zh-TW.lua",
+  "progress_file": "db/translated/pretranslate_state_zh-TW.json",
+  "batch_chars": 4000,
+  "max_batch_items": 100,
+  "request_interval_seconds": 15.0,
+  "max_retries": 7,
+  "timeout_seconds": 30
+}

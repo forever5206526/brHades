@@ -20,8 +20,8 @@ valkyrie,53,42,3	script	Champion#Valkyrie	52,{
 		set .@karma_d,rand(1,10);
 		if (.@karma_d > 4) {
 			mes "[Champion]";
-			mes "Congratulations.";
-			mes "Honor to the warriors!";
+			mes "恭喜你。";
+			mes "向勇士致敬！";
 			close;
 		}
 		mes "[Champion]";
@@ -32,56 +32,56 @@ valkyrie,53,42,3	script	Champion#Valkyrie	52,{
 		next;
 		mes "[Champion]";
 		mes "A Champion can";
-		mes "benefit from all";
-		mes "these things. But";
-		mes "one can only master";
-		mes "so much in life...";
+		mes "從這一切中獲益。";
+		mes "不過，";
+		mes "一個人能掌握的";
+		mes "事物終究有限……";
 		close;
 	}
 	else if (ADVJOB == Job_Champion && Class == Job_Acolyte_High && JobLevel > 39) {
 		mes "[Champion]";
 		mes "It's time.";
-		mes "Time for great heroes";
-		mes "to stand up against the";
-		mes "forces of evil which plague";
-		mes "the world of Midgard!";
+		mes "偉大的英雄們";
+		mes "是時候挺身對抗";
+		mes "那些危害";
+		mes "米德加爾特世界的邪惡勢力了！";
 		next;
 		mes "[Champion]";
-		mes "Would you like";
+		mes "你願意";
 		mes "to become a Champion?";
 		next;
-		if (select("No.:Yes.") == 1) {
+		if (select("否。:是。") == 1) {
 			mes "[Champion]";
-			mes "When you're ready,";
-			mes "feel free to come back.";
-			mes "Honor to the warriors!";
+			mes "等你準備好了，";
+			mes "隨時歡迎再回來。";
+			mes "向勇士致敬！";
 			close;
 		}
 		if (SkillPoint) {
 			mes "[Champion]";
-			mes "It is still possible for you to learn more skills. Please use";
-			mes "all of your remaining Skill Points before returning to me.";
+			mes "你仍然可以學習更多技能。請先用完";
+			mes "所有剩餘技能點，再回來找我。";
 			close;
 		}
 		jobchange Job_Champion;
 		set ADVJOB,0;
 		mes "[Champion]";
-		mes "Congratulations!";
-		mes "Live as a Champion,";
-		mes "and bring light into";
-		mes "the world through the";
-		mes "strength of your fists.";
+		mes "恭喜你！";
+		mes "以武術宗師的身分生活，";
+		mes "並將光明帶入";
+		mes "這個世界，透過";
+		mes "你雙拳的力量。";
 		close;
 	}
 	mes "[Champion]";
-	mes "Welcome";
-	mes "to Valhalla,";
-	mes "the Hall of Honor.";
+	mes "歡迎";
+	mes "前往瓦爾哈拉，";
+	mes "榮耀殿堂。";
 	next;
 	mes "[Champion]";
-	mes "Please make";
-	mes "yourself comfortable";
-	mes "while you are here.";
-	mes "Honor to the warriors!";
+	mes "請讓自己";
+	mes "放鬆自在";
+	mes "趁你還在這裡。";
+	mes "向勇士致敬！";
 	close;
 }

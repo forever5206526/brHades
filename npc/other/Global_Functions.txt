@@ -345,7 +345,7 @@ function	script	F_GetArmorType	{
 // Example:
 //    // Displays "Time left: 1 day, 1 hour, 8 minutes, 20 seconds"
 //    set .@Timer, gettimetick(2) + 90500;
-//    mes "Time left: " + callfunc("Time2Str",.@Timer);
+//    mes "剩餘時間：" + callfunc("Time2Str",.@Timer);
 //////////////////////////////////////////////////////////////////////////////////
 function	script	Time2Str	{
 	set .@Time_Left, getarg(0) - gettimetick(2);

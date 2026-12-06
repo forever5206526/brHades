@@ -37,7 +37,7 @@ prontera,160,155,4	script	Disguise Event	795,{
 				mes "The Event is currently: [^FF0000OFF^000000]";
 				mes "Would you like to turn it ON?";
 			}
-			if(select("Yes:No")==2) close;
+			if(select("是:否")==2) close;
 			if (.EventON) {
 				set .EventON,0; set .Timer,0;
 				setnpctimer 0; stopnpctimer;
@@ -107,8 +107,8 @@ prontera,160,155,4	script	Disguise Event	795,{
 	}
 	if (.EventON) end;
 	mes .@n$;
-	mes "Welcome.";
-	mes "How may I be of assistance?";
+	mes "歡迎光臨。";
+	mes "有什麼能為您效勞？";
 	if(select("Information:Nothing, just passing through.")==2) close;
 	next;
 	mes .@n$;

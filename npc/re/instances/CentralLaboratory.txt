@@ -128,7 +128,7 @@ verus01,149,155,5	script	Civilization Explorer#pa0829_01	4_LGTSCIENCE,{
 			mes "Ah. You aren't the party leader. Take me to your leader! Or perhaps take your leader to me.";
 			close;
 		}
-		if (select( "Produce a crack of time", "Cancel" ) == 2)
+		if (select( "Produce a crack of time", "取消" ) == 2)
 			close;
 		if (instance_create("Central Laboratory") < 1) {
 			mes "Party: " + getpartyname( getcharid(1) ) + "";
@@ -946,7 +946,7 @@ OnStart3:
 	mes "[Time Administrator]";
 	mes "Which time do you want to go?";
 	next;
-	switch( select( "Cancel", "1 start", "2 start", "3 start", "4 start" ) ) {
+	switch( select( "取消", "1 start", "2 start", "3 start", "4 start" ) ) {
 	case 1:
 		close;
 	case 2:

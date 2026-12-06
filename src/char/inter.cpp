@@ -4,6 +4,7 @@
 #include "inter.hpp"
 
 #include <cstdlib>
+#include <sstream>
 #include <cstring>
 #include <cstring>
 #include <memory>
@@ -12,6 +13,7 @@
 
 #include <sys/stat.h> // for stat/lstat/fstat - [Dekamaster/Ultimate GM Tool]
 
+#include <common/encoding.hpp>
 #include <common/cbasetypes.hpp>
 #include <common/database.hpp>
 #include <common/malloc.hpp>
@@ -51,7 +53,6 @@ std::string char_server_ip = "127.0.0.1";
 std::string char_server_id = "ragnarok";
 std::string char_server_pw = ""; // Allow user to send empty password (bugreport:7787)
 std::string char_server_db = "ragnarok";
-std::string default_codepage = ""; //Feature by irmin.
 uint32 party_share_level = 10;
 
 /// Received packet Lengths from map-server
@@ -410,7 +411,7 @@ void geoip_readdb(void){
 	geoip_cache = (unsigned char *) aMalloc(sizeof(unsigned char) * bufa.st_size);
 	if(fread(geoip_cache, sizeof(unsigned char), bufa.st_size, db) != bufa.st_size) { ShowError("geoip_cache reading didn't read all elements \n"); }
 	fclose(db);
-	ShowStatus("Leitura concluida " CL_GREEN "GeoIP" CL_RESET " Banco de dados.\n");
+	ShowStatus("讀取完成 " CL_GREEN "GeoIP" CL_RESET " 資料庫。\n");
 }
 /* [Dekamaster/Nightroad] */
 /* There are millions of entries in GeoIP and it has its own algorithm to go quickly through them */
@@ -834,15 +835,19 @@ int32 inter_accreg_fromsql(uint32 account_id, uint32 char_id, int32 fd, int32 ty
 int32 inter_config_read(const char* cfgName)
 {
 	char line[1024];
-	FILE* fp;
-
-	fp = fopen(cfgName, "r");
-	if(fp == nullptr) {
-		ShowError("File not found: %s\n", cfgName);
+	std::string fileText;
+	if (!hadepanda_read_text_file(cfgName, fileText)) {
+		ShowError("無法讀取或辨識資料庫連線設定檔：%s。\n", cfgName);
 		return 1;
 	}
-
-	while(fgets(line, sizeof(line), fp)) {
+	std::istringstream stream(fileText);
+	std::string rawLine;
+	while (std::getline(stream, rawLine)) {
+		if (rawLine.size() >= sizeof(line)) {
+			ShowWarning("資料庫連線設定檔 %s 存在過長的資料行，已略過。\n", cfgName);
+			continue;
+		}
+		safestrncpy(line, rawLine.c_str(), sizeof(line));
 		char w1[24], w2[1024];
 
 		if (line[0] == '/' && line[1] == '/')
@@ -851,7 +856,12 @@ int32 inter_config_read(const char* cfgName)
 		if (sscanf(line, "%23[^:]: %1023[^\r\n]", w1, w2) != 2)
 			continue;
 
-		if(!strcmpi(w1,"char_server_ip"))
+		if(!strcmpi(w1,"sql_db_id")) char_server_id = w2;
+        else if(!strcmpi(w1,"sql_db_pw")) char_server_pw = w2;
+        else if(!strcmpi(w1,"sql_db_db")) char_server_db = w2;
+        else if(!strcmpi(w1,"sql_db_ip")) char_server_ip = w2;
+        else if(!strcmpi(w1,"sql_db_port")) char_server_port = atoi(w2);
+        else if(!strcmpi(w1,"char_server_ip"))
 			char_server_ip = w2;
 		else if(!strcmpi(w1,"char_server_port"))
 			char_server_port = atoi(w2);
@@ -861,8 +871,6 @@ int32 inter_config_read(const char* cfgName)
 			char_server_pw = w2;
 		else if(!strcmpi(w1,"char_server_db"))
 			char_server_db = w2;
-		else if(!strcmpi(w1,"default_codepage"))
-			default_codepage = w2;
 		else if(!strcmpi(w1,"party_share_level"))
 			party_share_level = (uint32)atof(w2);
 		else if(!strcmpi(w1,"log_inter"))
@@ -872,9 +880,8 @@ int32 inter_config_read(const char* cfgName)
 		else if(!strcmpi(w1,"import"))
 			inter_config_read(w2);
 	}
-	fclose(fp);
 
-	ShowInfo ("Concluido Leitura de %s.\n", cfgName);
+	ShowInfo ("已完成讀取： %s.\n", cfgName);
 
 	return 0;
 }
@@ -939,7 +946,12 @@ uint64 InterServerDatabase::parseBodyNode( const ryml::NodeRef& node ){
 			return 0;
 		}
 
-		safestrncpy( storage_table->name, name.c_str(), NAME_LENGTH );
+		std::string system_name;
+		if (!hadepanda_utf8_to_system_encoding(name, system_name)) {
+			ShowError("InterServerDatabase: Name 無法轉換為系統字元編碼。\n");
+			return 0;
+		}
+		safestrncpy(storage_table->name, system_name.c_str(), NAME_LENGTH);
 	}
 
 	if( this->nodeExists( node, "Table" ) ){
@@ -949,7 +961,12 @@ uint64 InterServerDatabase::parseBodyNode( const ryml::NodeRef& node ){
 			return 0;
 		}
 
-		safestrncpy( storage_table->table, table.c_str(), DB_NAME_LEN );
+		std::string system_table;
+		if (!hadepanda_utf8_to_system_encoding(table, system_table)) {
+			ShowError("InterServerDatabase: Table 無法轉換為系統字元編碼。\n");
+			return 0;
+		}
+		safestrncpy(storage_table->table, system_table.c_str(), DB_NAME_LEN);
 	}
 
 	if( this->nodeExists( node, "Max" ) ){
@@ -980,7 +997,7 @@ int32 inter_init_sql(const char *file)
 
 	//DB connection initialized
 	sql_handle = Sql_Malloc();
-	ShowInfo("Conectar servidor de banco de dados de personagens.... (Char-Serv)\n");
+	ShowInfo("正在連線至角色資料庫伺服器……（角色伺服器）\n");
 	if( SQL_ERROR == Sql_Connect(sql_handle, char_server_id.c_str(), char_server_pw.c_str(), char_server_ip.c_str(), (uint16)char_server_port, char_server_db.c_str()))
 	{
 		ShowError("Couldn't connect with username = '%s', host = '%s', port = '%d', database = '%s'\n",
@@ -988,11 +1005,6 @@ int32 inter_init_sql(const char *file)
 		Sql_ShowDebug(sql_handle);
 		Sql_Free(sql_handle);
 		exit(EXIT_FAILURE);
-	}
-
-	if( !default_codepage.empty() ) {
-		if( SQL_ERROR == Sql_SetEncoding(sql_handle, default_codepage.c_str()) )
-			Sql_ShowDebug(sql_handle);
 	}
 
 	interServerDb.load();

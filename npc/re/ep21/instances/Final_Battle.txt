@@ -53,7 +53,7 @@ luna_sf2,260,44,4	script	Ilze#Con1	10586,{
 	mes "["+strnpcinfo(0)+"]";
 	mes "Copy reward:";
 	mes "^i[102947] ^i[1001618] ^i[1001250] ^i[1001034] ^i[1001663] ^i[1001660] ^i[1001657] ^i[1001654]";
-	mes "What do you want to do?";
+	mes "你想怎麼做？";
 	next;
 	cutin "ep21_ilse_heine01",255;
 	.@i = select(@menu$)-1;

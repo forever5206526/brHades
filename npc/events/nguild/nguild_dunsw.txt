@@ -18,25 +18,25 @@
 function	script	F_GldDunSw	{
 	set .@GID, GetCastleData(getarg(0),1);
 	if (.@GID == 0) {
-		mes "[ Echoing Voice ]";
-		mes " ' The one who can overcome an ordeal and show true bravery... will find the way... ' ";
+		mes "[ 遠方傳來的聲音 ]";
+		mes "??????????????????????????????";
 		close;
 	}
 	else {
-		mes "[ Echoing Voice ]";
-		mes " ' Only the one who can show true bravery can take this test. '";
+		mes "[ 遠方傳來的聲音 ]";
+		mes "『只有展現真正勇氣的人，才有資格接受這項考驗。』";
 		next;
 		mes " ";
-		mes "There's a small lever. Will you pull it?";
+		mes "這裡有一個小拉桿。你要拉動它嗎？";
 		next;
 
-		if (select("Pull.:Do not.") == 1) {
+		if (select("拉動。:不拉。") == 1) {
 			if (getcharid(2) == .@GID) {
 				warp "gld_dun"+getarg(1),getarg(2),getarg(3);
 				end;
 			}
 			mes " ";
-			mes " Nothing happened.";
+			mes "什麼事也沒有發生。";
 		}
 		return;
 	}

@@ -123,56 +123,56 @@ job_ko,25,115,4	script	Old Man#ko	588,{
 			end;
 		}
 		mes "["+strcharinfo(0)+"]";
-		mes "Excuse me...";
+		mes "不好意思……";
 		next;
 		mes "^1A95E6You tried to talk to the old man but there is no response. Just when you are about to turn away...^1A95E6";
 		next;
-		mes "[Old Man]";
+		mes "[老人]";
 		mes "At last, a customer! Hmm... and a live one, too!";
 		next;
 		select("Excuse me... where am I?");
-		mes "[Old Man]";
+		mes "[老人]";
 		mes "^1A95E6He keeps talking and doesn't stop to answer your question.^1A95E6";
 		next;
-		mes "[Old Man]";
+		mes "[老人]";
 		mes "There once was a quiet clan living in ancient Amatsu times that is never mentioned in history books or stories.";
 		next;
-		mes "[Old Man]";
+		mes "[老人]";
 		mes "They lived beneath shadows but always yearned for the bright sun, like a sunflower.";
 		next;
-		mes "[Old Man]";
+		mes "[老人]";
 		mes "A clan that was loyal to their lord who they served as their bright sun.";
 		next;
-		mes "[Old Man]";
+		mes "[老人]";
 		mes "...a very trustworthy clan...";
 		next;
-		mes "[Old Man]";
+		mes "[老人]";
 		mes "....loyal to their core...";
 		next;
-		mes "[Old Man]";
+		mes "[老人]";
 		mes "...a clan of integrity...";
 		next;
 		select("What happened to them?");
 		mes "^1A95E6The old man looks at you with a melancholy face.^1A95E6";
 		next;
-		mes "[Old Man]";
+		mes "[老人]";
 		mes "Why are you interested in a clan that was abandoned by their lord and disappeared from history itself?";
 		next;
 		if(select("I'm a Ninja.:I'm bored.") == 2) {
-			mes "[Old Man]";
+			mes "[老人]";
 			mes "Was nice to meet you.";
 			close2;
 			warp "amatsu",147,136;
 			end;
 		}
 		cutin "job_ko02",2;
-		mes "[Old Man]";
+		mes "[老人]";
 		mes "Ninja! There was a time when the clan was called ninjas, too.";
 		next;
 		erasequest 5131;
 		setquest 5132;
 		set job_kagero,2;
-		mes "[Old Man]";
+		mes "[老人]";
 		mes "You'll have to lend me your ear for I have so much to tell you about the clan story.";
 		close2;
 		cutin "",255;
@@ -181,37 +181,37 @@ job_ko,25,115,4	script	Old Man#ko	588,{
 		cutin "job_ko01",2;
 		mes "^1A95E6The Old Man starts the story with a very soothing tone as if he is telling his grandchild a story.^1A95E6";
 		next;
-		mes "[Old Man]";
+		mes "[老人]";
 		mes "This goes way back to ancient times and nobody in Amatsu remembers about it.";
 		next;
-		mes "[Old Man]";
+		mes "[老人]";
 		mes "The clan worked behind the scenes and basically lived their lives for their lord.";
 		next;
-		mes "[Old Man]";
+		mes "[老人]";
 		mes "They were very loyal doing whatever deed their lord asked for.";
 		next;
-		mes "[Old Man]";
+		mes "[老人]";
 		mes "Ninja, the clan was known as the dark clan but that doesn't mean they wanted to be hidden in the darkness.";
 		next;
-		mes "[Old Man]";
+		mes "[老人]";
 		mes "They were loyal enough to be satisfied as the lord's servants but their loyalty became the problem.";
 		next;
 		select("Problem?");
-		mes "[Old Man]";
+		mes "[老人]";
 		mes "They are a secret organization that even the lord didn't know much about.";
 		next;
-		mes "[Old Man]";
+		mes "[老人]";
 		mes "The few that knew about the clan's existence, tried to investigate them but nobody was able to reveal their true identity.";
 		next;
-		mes "[Old Man]";
+		mes "[老人]";
 		mes "That is why this clan has grown from loyal servants to a group feared for its secrets.";
 		next;
-		mes "[Old Man]";
+		mes "[老人]";
 		mes "The lord shunned the clan and didn't call them for their service any more but they never betrayed him.";
 		next;
 		select("They were really loyal people.");
 		cutin "job_ko03",2;
-		mes "[Old Man]";
+		mes "[老人]";
 		mes "Yes, they were. Very loyal.";
 		next;
 		erasequest 5132;
@@ -223,12 +223,12 @@ job_ko,25,115,4	script	Old Man#ko	588,{
 		end;
 	} else if (job_kagero == 3) {
 		cutin "job_ko03",2;
-		mes "[Old Man]";
+		mes "[老人]";
 		mes "The clan has been living in hiding for so long since the old days. The current lord didn't even know of their existence.";
 		next;
 		select(".........");
 		cutin "job_ko01",2;
-		mes "[Old Man]";
+		mes "[老人]";
 		mes "I'm Leader Gion, the last of the dark ninja clan.";
 		next;
 		if(select("I think your time has ended.:I need your teaching.") == 1) {
@@ -797,7 +797,7 @@ job_ko,81,124,4	script	Kuuga Gai#ko	730,{
 		mes "[Kuuga Gai]";
 		mes "I hope you haven't been lazy with your studies while focusing on getting stronger?";
 		next;
-		switch(select("Yes:No")) {
+		switch(select("是:否")) {
 		case 1:
 			setquest 5139;
 			mes "[Kuuga Gai]";
@@ -813,7 +813,7 @@ job_ko,81,124,4	script	Kuuga Gai#ko	730,{
 		mes "[Kuuga Gai]";
 		mes "I'm ready at my end. Are you ready for the test?";
 		next;
-		if(select("Yes:No") == 2) {
+		if(select("是:否") == 2) {
 			mes "[Kuuga Gai]";
 			mes "Well, what can I do but wait for you.";
 			close;
@@ -901,7 +901,7 @@ job_ko,81,124,4	script	Kuuga Gai#ko	730,{
 				case 50: callsub L_Question,"What is the name of the suspicious man you can meet during the Ninja job change quest?",3,"Red Leopard Jack:Black Leopard Jack:Red Leopard Joe:Black Leopard Joe"; break;
 				default:
 					mes "[Kuuga Gai]";
-					mes "An unknown error has occurred.";
+					mes "發生未知錯誤。";
 					mes "Please contact customer service.";
 					close;
 			}
@@ -1115,7 +1115,7 @@ function	script	F_KO_Survival_rps	{
 		mes "You Lose";
 		return -1;
 	} else {
-		mes "An unknown error has occurred.";
+		mes "發生未知錯誤。";
 		mes "Please contact customer service.";
 		close;
 	}
@@ -1247,7 +1247,7 @@ OnTouch:
 		end;
 	} else {
 		erasequest 5141;
-		mes "An unknown error has occurred.";
+		mes "發生未知錯誤。";
 		mes "Please contact customer service.";
 		close;
 	}
@@ -1504,7 +1504,7 @@ OnTouch:
 		end;
 	} else {
 		erasequest 5141;
-		mes "An unknown error has occurred.";
+		mes "發生未知錯誤。";
 		mes "Please contact customer service.";
 		close;
 	}
@@ -1606,7 +1606,7 @@ OnTouch:
 		callfunc "F_KO_Survival_warp",40;
 		end;
 	} else {
-		mes "An unknown error has occurred.";
+		mes "發生未知錯誤。";
 		mes "Please contact customer service.";
 		close;
 	}
@@ -1684,7 +1684,7 @@ OnTouch:
 		erasequest 5141;
 	} else {
 		erasequest 5141;
-		mes "An unknown error has occurred.";
+		mes "發生未知錯誤。";
 		mes "Please contact customer service.";
 		close;
 	}
@@ -2117,7 +2117,7 @@ job_ko,127,125,4	script	Red Leopard Joe#ko	730,{
 			mes "Hmm... Is this your limit?";
 			mes "You've just made it that close to passing. I will ask one more time, are you satisfied?";
 			next;
-			if(select("Yes:No") == 2) {
+			if(select("是:否") == 2) {
 				mes "[Red Leopard Joe]";
 				mes "You're still here. Why?";
 				close;
@@ -2763,7 +2763,7 @@ job_ko,3,1,4	script	Battle Test Control#ko	588,{
 		mes "This is the Battle Test Control NPC.";
 		next;
 	} else {
-		mes "Incorrect password.";
+		mes "密碼錯誤。";
 		close;
 	}
 	switch(select("Summon Target:Summon Target Disable:Summon Fake:Summon Fake Disable")) {
@@ -2795,7 +2795,7 @@ job_ko,4,1,4	script	Guide#ko_helper	588,{
 		mes "This is the Kagerou and Oboro Job Change assistant NPC.";
 		next;
 	} else {
-		mes "Incorrect password.";
+		mes "密碼錯誤。";
 		close;
 	}
 	mes "I can solve any problems in the job change quest.";

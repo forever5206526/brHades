@@ -1,16 +1,16 @@
-//===== rAthena Script =======================================
-//= Izlude Town
+//===== rAthena 腳本 =======================================
+//= 依斯魯得城
 //===== By: ==================================================
 //= kobra_k88
 //= L0ne_W0lf
-//===== Current Version: =====================================
+//===== 目前版本：==========================================
 //= 1.9a
-//===== Compatible With: =====================================
+//===== 相容專案：==========================================
 //= rAthena Project
-//===== Description: =========================================
+//===== 腳本說明：==========================================
 //= [Official Conversion]
 //= Izlude town NPCs
-//===== Additional Comments: =================================
+//===== 其他備註：==========================================
 //= Fully working
 //= 1.1 fixed 2 zeny bugs/checks [Lupus]
 //= 1.2 Fixed a lot of typos [Nexon]
@@ -32,22 +32,22 @@
 //= 1.9a A part of Kylick's dialogue is Pre-Renewal only. [Euphy]
 //============================================================
 
-// Izlude
+// 依斯魯得城
 //============================================================
 -	script	::Sailor_izlude	-1,{
 	mes "[Sailor]";
-	mes "Hey everybody!";
-	mes "Attention, attention!";
-	mes "Come and ride the wind";
-	mes "on a fascinating Ship!";
-	mes "Hurry, hurry!";
+	mes "各位注意！";
+	mes "請大家注意！";
+	mes "快來搭乘船隻，";
+	mes "乘風享受精彩旅程！";
+	mes "快來喔，快來喔！";
 	next;
-	switch(select("Byalan Island -> 150 Zeny.:Alberta Marina  -> 500 Zeny.:Cancel.")) {
+	switch(select("海底洞穴島 → 150 Zeny：艾爾貝塔港口 → 500 Zeny：取消。")) {
 	case 1:
 		if (Zeny < 150) {
 			mes "[Sailor]";
-			mes "150 Zeny!";
-			mes "Only 150 Zeny to ride!";
+			mes "150 Zeny！";
+			mes "只要 150 Zeny 就能搭乘！";
 			close;
 		}
 		set Zeny, Zeny - 150;
@@ -56,8 +56,8 @@
 	case 2:
 		if (Zeny < 500) {
 			mes "[Sailor]";
-			mes "500 Zeny!";
-			mes "Only 500 Zeny to ride!";
+			mes "500 Zeny！";
+			mes "只要 500 Zeny 就能搭乘！";
 			close;
 		}
 		set Zeny, Zeny - 500;
@@ -70,25 +70,25 @@
 
 -	script	::Bonne_izlude	-1,{
 	mes "[Bonne]";
-	mes "Greetings!";
-	mes "Izlude welcomes you.";
+	mes "您好！";
+	mes "依斯魯得歡迎您的到來。";
 	next;
 	mes "[Bonne]";
-	mes "Izlude is the satellite city of Prontera, capital of the Rune-Midgarts kingdom.";
+	mes "依斯魯得是盧恩米德加茲王國首都普隆德拉的衛星城市。";
 	next;
 	mes "[Bonne]";
-	mes "Izlude is key to our kingdom because of the Swordsman Association located here, as well as the fact that Izlude is in charge of protecting the Rune-Midgarts coastline.";
+	mes "依斯魯得對王國十分重要，因為劍士公會設於此地，而且依斯魯得也負責守護盧恩米德加茲的海岸線。";
 	next;
 	mes "[Bonne]";
-	mes "I know, this bridge might look weak and fragile, but it is actually state of the art, built with the most sophisticated technology.";
+	mes "我知道，這座橋看起來似乎脆弱不堪，但它其實採用了最先進的技術建造。";
 	next;
 	mes "[Bonne]";
-	mes "No matter how strong storms may be, or how many people may stand on it, this bridge will NEEEEVER collapse.";
+	mes "無論暴風雨有多猛烈，或橋上站了多少人，這座橋都絕對不會倒塌。";
 	next;
 	mes "[Bonne]";
-	mes "Please enjoy";
-	mes "your visit";
-	mes "here in Izlude.";
+	mes "請盡情享受";
+	mes "您在依斯魯得";
+	mes "的旅程。";
 	close;
 }
 
@@ -96,29 +96,29 @@
 	mes "[Charfri]";
 	switch(rand(2)) {
 	case 1:
-		mes "Some people may think Izlude is just a satellite city of Prontera, and not really that important...";
+		mes "有些人可能認為依斯魯得只是普隆德拉的衛星城市，並沒有那麼重要……";
 		next;
 		mes "[Charfri]";
-		mes "But Izlude is a beautiful town right next to the ocean, as well as beautiful Byalan Island.";
+		mes "但依斯魯得是座緊鄰海洋的美麗城鎮，附近還有風景優美的海底洞穴島。";
 		next;
 		mes "[Charfri]";
-		mes "You'll have to board on a ship at the port to get to Byalan Island. There are dangerous dungeons on that island, so don't go snooping around just anywhere.";
+		mes "你必須在港口搭船前往海底洞穴島。島上有危險的地下洞窟，別隨意到處亂闖。";
 		close;
 	default:
-		mes "Though it is very beautiful, Byalan Island has a mysterious dungeon that extends deep under the sea.";
+		mes "海底洞穴島雖然風景優美，卻有一座向海底深處延伸的神祕地下洞窟。";
 		next;
 		mes "[Charfri]";
-		mes "People who've actually been there have said that if you go deep enough, the dungeon actually descends underwater.";
+		mes "真正去過那裡的人說，只要深入洞窟，就會發現它竟然一路延伸到水面之下。";
 		next;
 		mes "[Charfri]";
-		mes "Surprisingly, once you're underwater, you can breathe just like a fish. Maybe some kind of supernatural force is in effect.";
+		mes "令人驚訝的是，到了水下竟然能像魚一樣呼吸。或許是某種超自然力量在發揮作用。";
 		next;
 		mes "[Charfri]";
-		mes "Ah...";
-		mes "The people who've seen the underwater view say it is so fantastic that they've kept dreaming of it ever since.";
+		mes "啊……";
+		mes "看過海底景色的人都說，那景象美得令人難以忘懷，從此總會夢見那片景色。";
 		next;
 		mes "[Charfri]";
-		mes "But unfortunately, the monsters are too strong for ordinary people to merely go sightseeing there. Still, just once, I'd like to go down there...";
+		mes "但很可惜，那裡的魔物對一般人來說太過強大，根本無法單純前往觀光。不過，我還是好想親自下去一次……";
 		close;
 	}
 }
@@ -127,22 +127,22 @@
 	mes "[Cuskoal]";
 	switch(rand(2)) {
 	case 1:
-		mes "The Arena here is THE place for capable young people from all over the Rune-Midgarts Kingdom to challenge themselves and test their skills.";
+		mes "這裡的競技場是盧恩米德加茲王國各地有志青年挑戰自我、測試實力的最佳場所。";
 		next;
 		mes "[Cuskoal]";
-		mes "You can battle with monsters of differing levels. So, the number of stages you survive will be a testament to your battle prowess.";
+		mes "你可以與不同等級的魔物戰鬥，能夠闖過多少關卡，就是實力的最佳證明。";
 		next;
 		mes "[Cuskoal]";
-		mes "So, whaddya say?";
+		mes "怎麼樣？";
 		close;
 	default:
-		mes "The pubs in Prontera are always full of people from local areas and from out-of-town. It can get pretty busy.";
+		mes "普隆德拉的酒館總是擠滿當地居民與外地來客，經常十分熱鬧。";
 		next;
 		mes "[Cuskoal]";
-		mes "It's a pretty good place to stop by for general information and to listen to rumors.";
+		mes "那裡很適合打聽各種消息與傳聞。";
 		next;
 		mes "[Cuskoal]";
-		mes "So if you listen carefully, you just might get lucky and learn some very useful information for yourself.";
+		mes "只要仔細聆聽，說不定就能幸運地得到對自己很有用的情報。";
 		close;
 	}
 }
@@ -151,71 +151,71 @@
 	mes "[Dega]";
 	switch(rand(3)) {
 	case 1:
-		mes "Mt. Mjornir, located north of Prontera, is a tough";
-		mes "and steep climb.";
+		mes "位於普隆德拉北方的妙勒尼山脈，";
+		mes "地勢險峻，攀登十分困難。";
 		next;
 		mes "[Dega]";
-		mes "Aside from the dangers of the mountain itself, insanely vicious insects live there too. I mean, they'll just attack you for no reason.";
+		mes "除了山勢本身的危險之外，那裡還棲息著極具攻擊性的昆蟲，甚至會毫無理由地攻擊路人。";
 		next;
 		mes "[Dega]";
-		mes "If you ever want to visit somewhere past Mt. Mjolnir, then you prepare yourself for the challenge.  Or you could walk around it.";
+		mes "如果你想前往妙勒尼山脈另一側的地方，就必須做好挑戰的準備；或者也可以繞路前進。";
 		close;
 	case 2:
-		mes "Some monsters in the world have the unique ability to sense mystical energy, and can detect Magic spells before they are cast.";
+		mes "世界上有些魔物具有感知神祕能量的特殊能力，能在魔法施放之前就察覺到咒文。";
 		next;
 		mes "[Dega]";
-		mes "Golem of the desert is one of them. Don't underestimate it due to its sluggishness...";
+		mes "沙漠魔像就是其中之一。別因為牠動作遲緩就小看牠……";
 		next;
 		mes "[Dega]";
-		mes "If you try to cast magic near it, it will notice and saunter over to smash you. So you better watch out for Golem.";
+		mes "如果你在牠附近施展魔法，牠就會察覺並慢慢走過來把你砸爛。所以一定要小心沙漠魔像。";
 		close;
 	default:
-		mes "There's a very delightful place where you can find every";
-		mes "type of Poring.";
+		mes "有個非常棒的地方，可以找到各種";
+		mes "不同種類的波利。";
 		next;
 		mes "[Dega]";
-		mes "It's somewhere near the bridge connecting the forest and the desert, on the way to the city of Payon which is Southeast from here.";
+		mes "那個地方就在連接森林與沙漠的橋附近，沿著通往東南方斐揚城的道路前進就能抵達。";
 		next;
 		mes "[Dega]";
-		mes "There are not only pink Porings but also Drops, which can be found at the desert, and the green Poporing.";
+		mes "那裡不只有粉紅色波利，還有沙漠中的水滴波利，以及綠色的波波利。";
 		next;
 		mes "[Dega]";
-		mes "But be careful, before you realize it, you may come face to face with Ghostring, a deadly Poring that floats around in the air like a ghost.";
+		mes "但要小心，稍不留神就可能遇上幽靈波利。牠是會像幽靈般漂浮在空中的危險波利。";
 		next;
 		mes "[Dega]";
-		mes "Well, of course, they are all very cute, but Ghostring is an EXCEPTION. It is very very dangerous.";
+		mes "當然，牠們都很可愛，但幽靈波利是個例外，牠非常、非常危險。";
 		next;
 		mes "[Dega]";
-		mes "If you are lucky enough, you might even bump into Angeling, the Poring with Angel wings.";
+		mes "如果夠幸運，甚至可能遇見長著天使翅膀的天使波利。";
 		next;
 		while(1) {
-			switch(select("Ghostring?:Angeling?:End Conversation.")) {
+			switch(select("幽靈波利？：天使波利？：結束對話。")) {
 			case 1:
 				mes "[Dega]";
-				mes "Ghostring is a grayish Poring that floats around in the air like a ghost. Just like other ghosts, physical attacks can't do any damage to it.";
+				mes "幽靈波利是灰色的波利，像幽靈一樣漂浮在空中。和其他幽靈相同，物理攻擊無法對牠造成傷害。";
 				next;
 				mes "[Dega]";
-				mes "Those whose main attack methods are physical like Swordman and Archer might have to run for their lives when facing Ghostrings.";
+				mes "以物理攻擊為主的劍士與弓箭手，遇到幽靈波利時可能只能逃命。";
 				next;
 				mes "[Dega]";
-				mes "But don't leave just yet~! There is great news for people with those jobs. Making a weapon of some elemental property is the key.";
+				mes "不過先別急著離開～！這些職業也有好消息。關鍵就在於使用帶有屬性的武器。";
 				next;
 				mes "[Dega]";
-				mes "This way, even a Swordman or an Archer can inflict damage, the way Magic does, on Ghostrings.";
+				mes "如此一來，即使是劍士或弓箭手，也能像魔法一樣對幽靈波利造成傷害。";
 				next;
 				break;
 			case 2:
 				mes "[Dega]";
-				mes "Angelings are immune to Magic attacks. If people who can only attack with Magic face an Angeling, then it's time for";
-				mes "them to run.";
+				mes "天使波利免疫魔法攻擊。如果只能使用魔法攻擊的人遇上天使波利，那麼就該";
+				mes "逃跑了。";
 				next;
 				mes "[Dega]";
-				mes "If you've got an extra knife or sword, you could give it a shot. But it will be very difficult alone, don't you think?";
+				mes "如果你有多餘的短刀或長劍，可以試著挑戰看看。不過，獨自一人應該會很困難吧？";
 				next;
 				break;
 			case 3:
 				mes "[Dega]";
-				mes "Good Luck~";
+				mes "祝你好運～";
 				close;
 			}
 		}
@@ -225,289 +225,289 @@
 -	script	::Kylick_izlude	-1,{
 	if (!checkre(0) && rand(2)) {
 		mes "[Kylick]";
-		mes "I was thinking, even though the people of Izlude live so close to the ocean...";
+		mes "我一直在想，雖然依斯魯得的居民住在海邊……";
 		next;
 		mes "[Kylick]";
-		mes "There are other cultures that have completely developed by living off of the sea. Of course, I'm talking about Amatsu.";
+		mes "但有些地方的文化完全是以海洋為中心發展的。沒錯，我說的就是天津町。";
 		next;
 		mes "[Kylick]";
-		mes "I hear the cuisine there is really good! Although the idea of eating raw fish is new to me, I would love to go there, and try it just once!";
+		mes "聽說那裡的料理非常美味！雖然生魚片對我來說很新奇，但我真的很想去一次，親自嚐嚐看！";
 		close;
 	} else {
 		mes "[Kylick]";
-		mes "Don't you think Binoculars";
-		mes "are really COOL?! You can";
-		mes "see all sorts of places...!";
+		mes "你不覺得望遠鏡";
+		mes "真的超帥氣嗎？！有了它就能";
+		mes "看見各式各樣的地方……！";
 		next;
 		mes "[Kylick]";
-		mes "Here in Izlude, we are responsible for maintaining peace not only on land but also at sea. That's why this city has a huge telescope.";
+		mes "在依斯魯得，我們不只負責維護陸地上的治安，也要維護海上的和平。這就是城裡設置大型望遠鏡的原因。";
 		next;
 		mes "[Kylick]";
-		mes "This telescope constantly watches over the sea, so that we can prevent any serious trouble from happening. You know...";
+		mes "這座望遠鏡會持續監視海面，讓我們能預防重大事故發生。你知道嗎……";
 		next;
 		mes "[Kylick]";
-		mes "An ounce of";
-		mes "prevention is worth";
-		mes "a pound of cure";
-		mes "after all, right?";
+		mes "預防勝於";
+		mes "治療，";
+		mes "這句話可不是";
+		mes "說假的，對吧？";
 		close;
 	}
 }
 
 -	script	::Red_izlude	-1,{
 	mes "[Red]";
-	mes "The only skill that's needed for a Swordman is ^FF2400Bash^000000! Bash, Bash and ONLY ^FF2400Bash^000000! No need to waste time and effort for smaller skills! Everything else is for cowards and wusses!";
+	mes "劍士只需要 ^FF2400狂擊^000000 這一招！狂擊、狂擊，而且只要 ^FF2400狂擊^000000！不必把時間和精力浪費在那些小技能上！其他技能都是膽小鬼和弱者才會用的！";
 	next;
 	mes "[Cebalis]";
-	mes "What are you talking about!? The ideal Swordman resolutely stands alone, surrounded by countless enemies and smashing them all with one awesome attack.";
+	mes "你在說什麼啊！？理想中的劍士應該孤身一人，面對成群敵人，然後用一記超強攻擊把他們全部打飛。";
 	next;
 	mes "[Cebalis]";
-	mes "^EE0000MAGNUM BREAK!^000000";
-	mes "That's right, Magnum Break";
-	mes "is the skill that does";
-	mes "the job right~!!";
+	mes "^EE0000怒爆！^000000";
+	mes "沒錯，怒爆才是";
+	mes "真正能發揮劍士實力的";
+	mes "技能～！！";
 	next;
 	mes "[Cebalis]";
-	mes "Well... Sometimes the explosive damage might accidentally hit some wandering monsters, and those guys end up coming after you, but that's a risk a Swordman should be willing to take!!";
+	mes "嗯……有時爆炸傷害可能會不小心波及附近的魔物，結果牠們全都追著你跑，但這就是劍士應該承擔的風險！！";
 	next;
 	mes "[Red]";
-	mes "That's exactly why you're dumb, you idiot! And what's this about the 'the ideal Swordman?' I still remember the last time you used Magnum Break...";
+	mes "所以才說你笨啊，笨蛋！還有什麼「理想中的劍士」？我還記得你上次使用怒爆的樣子……";
 	next;
 	mes "[Red]";
-	mes "You ended up running away from all those monsters you hit with that stupid skill! Weakling! All those Porings around you got hit and they all tried to kill you. ";
+	mes "結果你被那個笨技能打中的魔物追著跑！弱者！周圍的波利全被你打中，還一起追著你跑。";
 	next;
 	mes "[Cebalis]";
-	mes "Hmpf. As I recall, you were running away too, apparently too busy to use your precious Bash. In any case, Magnum Break is THE skill for a Swordman~!!";
+	mes "哼！我記得你當時也在逃跑，似乎忙到連你珍貴的狂擊都使不出來。無論如何，怒爆才是劍士最重要的技能～！！";
 	next;
 	mes "[Cebalis]";
-	mes "Something simplistic like Bash";
-	mes "is just one of the little steps towards Magnum Break.";
+	mes "像狂擊這種簡單的技能";
+	mes "只不過是邁向怒爆的一小步。";
 	next;
 	mes "[Red]";
-	mes "Oh man~";
-	mes "Hey, I know you just";
-	mes "heard everything.";
-	mes "So what do you think?";
+	mes "唉呀～";
+	mes "嘿，我知道你剛才";
+	mes "都聽見了。";
+	mes "那麼，你怎麼看？";
 	next;
 	mes "[Red]";
-	mes "Which one do you think is better? The critical damage skill, ^FF2400Bash^000000, or the Splash damage skill, ^EE0000Magnum Break^000000?";
+	mes "你覺得哪個比較好？是能造成暴擊傷害的 ^FF2400狂擊^000000，還是能造成範圍傷害的 ^EE0000怒爆^000000？";
 	next;
-	if (select("Bash:Magnum Break") == 1)  {
+	if (select("狂擊：怒爆") == 1)  {
 		if (BaseClass == Job_Swordman) {
 			mes "[Red]";
-			mes "Hahahaha!!! I knew you'd see things my way!! You ARE a great guy!! Undoubtedly, only ^FF2400Bash^000000 suits a Swordman. Please tell that to this BONEHEAD over here~ Hahaha!";
+			mes "哈哈哈哈！！！我就知道你會認同我！！你真是個好傢伙！！毫無疑問，只有 ^FF2400狂擊^000000 才適合劍士。拜託你告訴旁邊這個笨蛋吧～哈哈哈！";
 			next;
 			mes "[Red]";
-			mes "Hmm, let me give you a bit of advice. After you achieve level 5 'Bash', the amount of SP consumed by the skill increases greatly, so watch out for your SP.";
+			mes "嗯，讓我給你一點建議。狂擊達到 5 級後，技能消耗的 SP 會大幅增加，所以要留意自己的 SP。";
 			close;
 		}
 		mes "[Red]";
-		mes "Hahahaha!! See!? Someone who pursues a different job agrees with me~! You really are a great guy! Hahaha!! Undoubtedly, only ^FF2400Bash^000000 suits a Swordman. Please tell that to this NIMROD over here~ Hahaha!";
+		mes "哈哈哈哈！！看見了嗎！？連不同職業的人都同意我的看法～！你真是個好傢伙！哈哈哈！！毫無疑問，只有 ^FF2400狂擊^000000 才適合劍士。拜託你告訴旁邊這個笨蛋吧～哈哈哈！";
 		close;
 	}
 	if (BaseClass == Job_Swordman) {
 		mes "[Cebalis]";
-		mes "Alright!! ^EE0000Magnum Break^000000 is the BEST!! Now you're talking~!! You know the stuff~ HaHaHa!";
+		mes "好！！^EE0000怒爆^000000 才是最棒的！！這才像話嘛～！！你懂得真多～哈哈哈！";
 		next;
 		mes "[Cebalis]";
-		mes "You wanna know some useful information? Okay, okay lemme tell ya! Magnum Break has Fire Property.";
+		mes "想知道一些實用情報嗎？好吧，好吧，我告訴你！怒爆具有火屬性。";
 		next;
 		mes "[Cebalis]";
-		mes "So it won't be too effective against monsters with the Water property, but this is THE skill to use against Undead and Earth property monsters!";
+		mes "所以對水屬性魔物的效果不太好，但對不死系與地屬性魔物而言，這可是最棒的技能！";
 		next;
 		mes "[Cebalis]";
-		mes "And most importantly, look around before you use it. Otherwise you'll be in BIG trouble~ ";
+		mes "最重要的是，使用之前先看看周圍。否則你會惹上大麻煩～";
 		close;
 	}
 	mes "[Cebalis]";
-	mes "Right?! ^EE0000Magnum Break^000000 is THE BEST!!! You know what you're talking about, eh? I don't know why this jerkface is being sooooo stubborn.";
+	mes "對吧？！^EE0000怒爆^000000 才是最棒的！！！你果然很懂嘛！真不知道這個討厭鬼為什麼這麼頑固。";
 	close;
 }
 
 -	script	::Cebalis_izlude	-1,{
 	mes "[Red]";
-	mes "The only skill that's needed for a Swordman is ^FF2400Bash^000000! Bash, Bash and ONLY ^FF2400Bash^000000! No need to waste time and effort on smaller skills~~ Everything else is for cowards and wusses!";
+	mes "劍士只需要 ^FF2400狂擊^000000 這一招！狂擊、狂擊，而且只要 ^FF2400狂擊^000000！不必把時間和精力浪費在那些小技能上～～其他技能都是膽小鬼和弱者才會用的！";
 	next;
 	mes "[Cebalis]";
-	mes "What are you talking about!? The ideal Swordman resolutely stands alone, surrounded by countless foes, smashing them all with one awesome attack...";
+	mes "你在說什麼啊！？理想中的劍士應該孤身一人，面對成群敵人，然後用一記超強攻擊把他們全部打飛……";
 	next;
 	mes "[Cebalis]";
-	mes "^EE0000MAGNUM BREAK!^000000";
-	mes "That's right, Magnum Break";
-	mes "is the perfect";
-	mes "Swordman skill.";
+	mes "^EE0000怒爆！^000000";
+	mes "沒錯，怒爆才是";
+	mes "才是最完美的";
+	mes "劍士技能。";
 	next;
 	mes "[Cebalis]";
-	mes "Well...";
-	mes "Sometimes the explosion accidentally hits some monsters that are just wandering around.";
+	mes "嗯……";
+	mes "有時爆炸會不小心擊中附近四處遊蕩的魔物。";
 	next;
 	mes "[Cebalis]";
-	mes "Then they all end up coming after you, but that's a risk a true Swordman should be willing to take.";
+	mes "結果牠們全都追著你跑，但這就是真正的劍士應該承擔的風險。";
 	next;
 	mes "[Red]";
-	mes "That's exactly why you're dumb, you idiot! And what was that about the 'ideal Swordman?' You remember the last time you used Magnum Break?!";
+	mes "所以才說你笨啊，笨蛋！還有什麼「理想中的劍士」？你還記得上次使用怒爆時的情況嗎？！";
 	next;
 	mes "[Red]";
-	mes "You had to run away from all those Porings hit by that stupid skill! You weakling! All those Porings that you hit tried to kill you! ";
+	mes "你被那個笨技能打中的波利追著逃跑！你這個弱者！那些被你打中的波利全都想殺了你！";
 	next;
 	mes "[Cebalis]";
-	mes "Oh shut up. And those were Poporings. As I recall, you were running away too, apparently too busy to use your precious Bash.";
+	mes "少囉嗦，那些是波波利。我記得你當時也在逃跑，似乎忙到連你珍貴的狂擊都使不出來。";
 	next;
 	mes "[Cebalis]";
-	mes "In any case, Magnum Break is THE skill for a Swordman~!! Something simplistic like Bash is just one of those little steps towards Magnum Break.";
+	mes "無論如何，怒爆才是劍士最重要的技能～！！像狂擊這種簡單的技能，只不過是邁向怒爆的一小步。";
 	next;
 	mes "[Red]";
-	mes "Oh man~";
-	mes "Hey, I know you";
-	mes "heard everything.";
-	mes "So what do you think?";
+	mes "唉呀～";
+	mes "嘿，我知道你";
+	mes "都聽見了。";
+	mes "那麼，你怎麼看？";
 	next;
 	mes "[Red]";
-	mes "Which one do you think is better? The critical damage skill, ^FF2400Bash^000000, or the Splash damage skill, ^EE0000Magnum Break^000000?";
+	mes "你覺得哪個比較好？是能造成暴擊傷害的 ^FF2400狂擊^000000，還是能造成範圍傷害的 ^EE0000怒爆^000000？";
 	next;
-	if (select("Bash:Magnum Break") == 1) {
+	if (select("狂擊：怒爆") == 1) {
 		if (BaseClass == Job_Swordman) {
 			mes "[Red]";
-			mes "Hahahaha!!! I knew you'd see things my way!! You ARE a great guy!! Without a doubt, only ^FF2400Bash^000000 suits a Swordman. Please tell that to FUNBOY over here!! Hahaha.";
+			mes "哈哈哈哈！！！我就知道你會認同我！！你真是個好傢伙！！毫無疑問，只有 ^FF2400狂擊^000000 才適合劍士。拜託你告訴旁邊這個愛出風頭的傢伙吧！！哈哈哈。";
 			next;
 			mes "[Red]";
-			mes "Hmm, let me give you a bit of advice. After you achieve level 5 Bash, the amount of SP consumed by the skill increases greatly, so watch out for your SP.";
+			mes "嗯，讓我給你一點建議。狂擊達到 5 級後，技能消耗的 SP 會大幅增加，所以要留意自己的 SP。";
 			close;
 		}
 		mes "[Red]";
-		mes "Hahahaha!!";
-		mes "See!? Someone who pursues a different job agrees with me~! You really are a great guy! Hahaha!!";
+		mes "哈哈哈哈！！";
+		mes "看見了嗎！？連不同職業的人都同意我的看法～！你真是個好傢伙！哈哈哈！！";
 		next;
 		mes "[Red]";
-		mes "Without a doubt, only ^FF2400Bash^000000 suits a Swordman. Please tell that to this MORON over here!! Hahaha~";
+		mes "毫無疑問，只有 ^FF2400狂擊^000000 才適合劍士。拜託你告訴旁邊這個笨蛋吧！！哈哈哈～";
 		close;
 	}
 	if (BaseClass == Job_Swordman) {
 		mes "[Cebalis]";
-		mes " Alright!! ^EE0000Magnum Break^000000 is the BEST!! Now you're talking~!! You know your stuff, kid. HaHaHa~!";
+		mes "好！！^EE0000怒爆^000000 才是最棒的！！這才像話嘛～！！小子，你真懂行。哈哈哈～！";
 		next;
 		mes "[Cebalis]";
-		mes "You wanna know some useful information? Okay, okay lemme tell ya! The explosion from 'Magnum Break' has the Fire Property.";
+		mes "想知道一些實用情報嗎？好吧，好吧，我告訴你！「怒爆」的爆炸具有火屬性。";
 		next;
 		mes "[Cebalis]";
-		mes "So it won't be very effective against Water property monsters, but this is THE skill to use against Undead and Earth property monsters.!";
+		mes "所以對水屬性魔物的效果不太好，但對不死系與地屬性魔物而言，這可是最棒的技能！";
 		next;
 		mes "[Cebalis]";
-		mes "And most importantly, look around before you use it. Otherwise you'll be in BIG trouble~ ";
+		mes "最重要的是，使用之前先看看周圍。否則你會惹上大麻煩～";
 		close;
 	}
 	mes "[Cebalis]";
-	mes "I'm right, aren't I?! ^EE0000Magnum Break^000000 is THE BEST!!! You know what you're talking about, eh? I don't know why this LARDFACE is sooooo stubborn.";
+	mes "我說得沒錯吧？！^EE0000怒爆^000000 才是最棒的！！！你果然很懂嘛！真不知道這個胖子為什麼這麼頑固。";
 	close;
 }
 
 -	script	::Soldier_izlude	-1,{
 	mes "[Soldier]";
-	mes "HeHeHeHe..HaHaHaHa ";
-	mes "Huh? Why am I so happy?";
-	mes "You wanna know?";
+	mes "嘿嘿嘿嘿……哈哈哈哈！";
+	mes "咦？我為什麼這麼開心？";
+	mes "你想知道嗎？";
 	next;
-	if (select("Sure, why?:Not really, I don't care.") == 1) {
+	if (select("當然，怎麼了？：不太想聽，我不在乎。") == 1) {
 		mes "[Soldier]";
-		mes "Ah~~ There's not much for us to do these days. You see, Merchants buy items dropped by monsters. But you knew that, right? ";
+		mes "啊～～最近我們的工作量不大。你知道商人會收購魔物掉落的道具吧？";
 		next;
-		if (select("Of course:Eh? Really?") == 1) {
+		if (select("當然：咦？真的嗎？") == 1) {
 			mes "[Soldier]";
-			mes "HaHa~ In fact, that was actually part of our job. But there were more and more hunters who came to us in order to get paid and it became too much to handle.";
+			mes "哈哈～事實上，那原本就是我們工作的一部分。但後來越來越多獵人來找我們領取報酬，工作量大到難以負荷。";
 			next;
 			mes "[Soldier]";
-			mes "We had to work overtime every day. Ah, it was a nightmare...! Anyway, the government eventually made a wise decision in creating the Registration System.";
+			mes "我們每天都得加班，啊，簡直是惡夢……！不過，政府最後做了一個明智的決定，建立了登錄制度。";
 			next;
 			mes "[Soldier]";
-			mes "The Office of Prize Compensation only pays those who have the Registration. Of course, you'd have to be a merchant and stay in the same place all day long.";
+			mes "獎勵補償處只會支付給持有登錄資格的人。當然，你必須是商人，而且整天待在同一個地方。";
 			next;
 			mes "[Soldier]";
-			mes "The Office gives away the registration to any merchant who fulfills those requirements. So nowadays, the hunters sell their goods to the registered merchants.";
+			mes "只要符合條件，任何商人都能向補償處申請登錄。因此現在獵人都會把戰利品賣給已登錄的商人。";
 			next;
 			mes "[Soldier]";
-			mes "So nowadays, the hunters sell their goods to the registered merchants.  Not too many people come to us for that anymore.";
+			mes "所以現在獵人都把戰利品賣給已登錄的商人，已經很少有人為了這件事來找我們了。";
 			next;
 			mes "[Soldier]";
-			mes "I mean we are still busy, but that's nothing compared to how it was before. People who have felt suffering know how to appreciate even the slightest comfort.";
+			mes "我的意思是，我們現在還是很忙，但和以前相比已經好多了。吃過苦的人，才懂得珍惜一點點安逸。";
 			close;
 		}
 		mes "[Soldier]";
-		mes "What?! What do you mean you didn't know?! Well, you know you can get items by killing monsters. If you bring and sell those to a merchant, you can make some money. ";
+		mes "什麼？！你竟然不知道？！打倒魔物就能取得道具，再把道具拿去賣給商人，就能賺到一些錢。";
 		next;
 		mes "[Soldier]";
-		mes "HaHa, in fact, that used to be part of our job. But there were more and more hunters who come in order to get paid, so it became too much to handle.";
+		mes "哈哈，事實上，那原本就是我們工作的一部分。但後來越來越多獵人來找我們領取報酬，工作量大到難以負荷。";
 		next;
 		mes "[Soldier]";
-		mes "We had to work overtime every day. Ah, it was a nightmare...! Anyway, the government eventually made a wise decision in creating the Registration System.";
+		mes "我們每天都得加班，啊，簡直是惡夢……！不過，政府最後做了一個明智的決定，建立了登錄制度。";
 		next;
 		mes "[Soldier]";
-		mes "The Office of Prize Compensation only pays those who have the Registration. Of course, you'd have to be a merchant and stay in the same place all day long.";
+		mes "獎勵補償處只會支付給持有登錄資格的人。當然，你必須是商人，而且整天待在同一個地方。";
 		next;
 		mes "[Soldier]";
-		mes "The Office gives away the registration to any merchant who fulfills those requirements. So nowadays, the hunters sell their goods to the registered merchants.";
+		mes "只要符合條件，任何商人都能向補償處申請登錄。因此現在獵人都會把戰利品賣給已登錄的商人。";
 		next;
 		mes "[Soldier]";
-		mes "So nowadays, the hunters sell their goods to the registered merchants.  Not too many people come to us for that anymore.";
+		mes "所以現在獵人都把戰利品賣給已登錄的商人，已經很少有人為了這件事來找我們了。";
 		next;
 		mes "[Soldier]";
-		mes "I mean we are still busy, but that's nothing compared to how it was before. People who have felt suffering know how to appreciate even the slightest comfort.";
+		mes "我的意思是，我們現在還是很忙，但和以前相比已經好多了。吃過苦的人，才懂得珍惜一點點安逸。";
 		close;
 	}
 	mes "[Soldier]";
-	mes "Okay Good Bye~~";
+	mes "好啦，再見囉～～";
 	close;
 }
 
-// Inside Izlude
+// 依斯魯得城內
 //============================================================
 izlude_in,125,164,2	script	Aaron#izlude	65,{
 	mes "[Aaron]";
-	mes "Don't you think Strong VIT and training in a unique breathing method which enables quick HP recovery are the greatest advantages for a Swordman?";
+	mes "你不覺得高 VIT，以及透過特殊呼吸法快速恢復 HP，是劍士最大的優勢嗎？";
 	next;
 	mes "[Aaron]";
-	mes "If you train your skills very hard, you can even see your HP recovering. The amount";
-	mes "recovered depends";
-	mes "vitality, or VIT.";
+	mes "只要努力訓練技能，甚至能親眼看見 HP 恢復。恢復量";
+	mes "取決於你的";
+	mes "體質，也就是 VIT。";
 	next;
 	mes "[Aaron]";
-	mes "So if you invest more of your stats in VIT, you'll recover more HP overall when resting.";
+	mes "因此，如果你將更多能力點數投入 VIT，休息時就能恢復更多 HP。";
 	next;
 	mes "[Aaron]";
-	mes "But of course, it'd be good to have high Attack, wouldn't it? You can either acquire a good weapon or bring up your STR to support you Attack.";
+	mes "當然，攻擊力高也很好，對吧？你可以取得好武器，或提高 STR 來強化攻擊力。";
 	next;
 	mes "[Aaron]";
-	mes "You know you'll need some strength anyway to swing good weapons easily, anyway.";
+	mes "畢竟，想要輕鬆揮舞好武器，本來就需要一定的力量。";
 	next;
 	mes "[Aaron]";
-	mes "Another important thing is how accurate you can hit your opponents. DEX is the key here. If you train DEX, then the gap between the MIN and MAX damage will also decrease.";
+	mes "另一個重要因素是命中敵人的準確度，這就要靠 DEX。提高 DEX 也能縮小最低與最高傷害之間的差距。";
 	next;
 	mes "[Aaron]";
-	mes "Hm...";
-	mes "Are you bored by all this talk? Or do you want me to go on?";
+	mes "嗯……";
+	mes "這些話題讓你覺得無聊了嗎？還是想繼續聽我說？";
 	next;
-	if (select("Tell me more please.:End conversation.") == 1) {
+	if (select("請再多告訴我一些。：結束對話。") == 1) {
 		mes "[Aaron]";
-		mes "Hmm...";
-		mes "In that case, I'll explain about the other attributes to you briefly. In order to attack and evade quickly, you've gotta pay attention to AGI. ";
+		mes "嗯……";
+		mes "那麼，我簡單說明其他能力值。若想提高攻擊速度與閃避能力，就必須注意 AGI。";
 		next;
 		mes "[Aaron]";
-		mes "In case you want to make more critical hits, it's a good idea to invest in LUK. INT also increases Max SP, which is needed to use various skills... But it's really up to you.";
+		mes "如果想提高暴擊機率，投入 LUK 是個好選擇。INT 則能增加 Max SP，讓你使用各種技能……不過，最終還是由你決定。";
 		close;
 	}
 	mes "[Aaron]";
-	mes "Okay then,";
-	mes "train hard~~";
+	mes "那麼，";
+	mes "好好努力修練吧～～";
 	close;
 }
 
-// Izlude Dungeon
+// 依斯魯得城 Dungeon
 //============================================================
 izlu2dun,108,27,0	script	Sailor#2izlude	100,{
 	mes "[Sailor]";
-	mes "Wanna";
-	mes "head back?";
+	mes "想要";
+	mes "回去嗎？";
 	next;
-	if (select("Yeah, I'm tired to death.:Nope, I love this place!") == 1) {
+	if (select("是啊，我累壞了。：不了，我很喜歡這裡！") == 1) {
 		if(checkre(0))
 			warp "izlude",197,210;
 		else

@@ -141,7 +141,7 @@ OnAgitBreak:
 	if( agitcheck() )
 		donpcevent "Agit#"+strnpcinfo(2)+"::OnStartArena";
 	sleep 7000;
-	announce "The [" + getcastlename(strnpcinfo(2)) + "] castle has been conquered by the [" + getguildName(.@GID) + "] guild.",bc_all|bc_woe;
+	announce "公會 [" + getcastlename(strnpcinfo(2)) + "] 城堡已被 [" + getguildName(.@GID) + "] 公會。",bc_all|bc_woe;
 	end;
 
 // War of Emperium has ended.
@@ -163,7 +163,7 @@ OnGuildBreak:
 	SetCastleData strnpcinfo(2),CD_GUILD_ID,0;
 	// Wait before refreshing guild information.
 	sleep 7000;
-	Announce "Guild Base [" + GetCastleName(strnpcinfo(2)) + "] has been abandoned.",0;
+	Announce "公會城堡 [" + GetCastleName(strnpcinfo(2)) + "] 已被放棄。",0;
 	donpcevent strnpcinfo(0)+"::OnRecvCastle";
 	end;
 
@@ -343,44 +343,44 @@ OnRecvCastle:
 
 	cutin "kafra_01",2;
 	if (getcharid(2) == .@GID) {
-		mes "[Kafra Employee]";
-		mes "Welcome. ^ff0000" + GetGuildName(.@GID) + "^000000 Member.";
-		mes "The Kafra Corporation will stay with you wherever you go.";
+		mes "[ 卡普拉職員 ]";
+		mes "歡迎。^ff0000" + GetGuildName(.@GID) + "^000000 成員。";
+		mes "無論你前往何處，卡普拉公司都會一路陪伴你。";
 		next;
-		switch (select("Use Storage:Use Teleport Service:Rent a Pushcart:Cancel")) {
+		switch (select("使用倉庫:使用傳送服務:租用手推車:取消")) {
 		case 1:
 			if(!callfunc("F_CanOpenStorage")){
-				mes "[Kafra Employee]";
-				mes "I'm sorry, but you";
-				mes "need the Novice's";
-				mes "Basic Skill Level 6 to";
-				mes "use the Storage Service.";
+				mes "[ 卡普拉職員 ]";
+				mes "很抱歉，你必須";
+				mes "具備 初心者 的";
+				mes "基本技能等級 6，才能";
+				mes "使用倉庫服務。";
 				close2;
 				cutin "",255;
 				end;
 			}
-			mes "[Kafra Employee]";
-			mes "Here, let me open";
-			mes "your Storage for you.";
-			mes "Thank you for using";
-			mes "the Kafra Service.";
+			mes "[ 卡普拉職員 ]";
+			mes "來，我幫你開啟";
+			mes "倉庫。";
+			mes "感謝你使用";
+			mes "卡普拉服務。";
 			close2;
 			cutin "",255;
 			openstorage;
 			end;
 		case 2:
-			mes "[Kafra Employee]";
-			mes "Please choose";
-			mes "your destination.";
+			mes "[ 卡普拉職員 ]";
+			mes "請選擇";
+			mes "傳送目的地。";
 			next;
-			switch (select(.@destination$+" -> 200z:Cancel")) {
+			switch (select(.@destination$+" → 200 Zeny:取消")) {
 			case 1:
 				if (Zeny < 200) {
-					mes "[Kafra Employee]";
-					mes "I'm sorry, but you don't have";
-					mes "enough zeny for the Teleport";
-					mes "Service. The fee to teleport";
-					mes "to "+.@destination$+" is 200 zeny.";
+					mes "[ 卡普拉職員 ]";
+					mes "很抱歉，你沒有足夠的 Zeny，";
+					mes "無法支付傳送";
+					mes "服務費用。傳送費用為";
+					mes "前往 "+.@destination$+" 的傳送費用為 200 Zeny。";
 					close2;
 					cutin "",255;
 					end;
@@ -397,41 +397,41 @@ OnRecvCastle:
 			}
 		case 3:
 			if (BaseClass != Job_Merchant) {
-				mes "[Kafra Employee]";
-				mes "I'm sorry, but the";
-				mes "Pushcart rental service";
-				mes "is only available to Merchants,";
-				mes "Blacksmiths, Master Smiths,";
-				mes "Alchemists, Biochemists,";
-				mes "Mechanics and Geneticists.";
+				mes "[ 卡普拉職員 ]";
+				mes "很抱歉，";
+				mes "手推車租用服務";
+				mes "僅限 商人、";
+				mes "鐵匠、神工匠、";
+				mes "煉金術師、創造者、";
+				mes "機械工匠與基因學者 使用。";
 				close2;
 				cutin "",255;
 				end;
 			}
 			if (checkcart()) {
-				mes "[Kafra Employee]";
-				mes "You already have";
-				mes "a Pushcart equipped.";
-				mes "Unfortunately, we can't";
-				mes "rent more than one to";
-				mes "each customer at a time.";
+				mes "[ 卡普拉職員 ]";
+				mes "你已經";
+				mes "裝備手推車了。";
+				mes "很抱歉，我們無法";
+				mes "在同一時間租給每位顧客";
+				mes "超過一輛手推車。";
 				close2;
 				cutin "",255;
 				end;
 			}
-			mes "[Kafra Employee]";
-			mes "The Pushcart rental";
-			mes "fee is 800 zeny. Would";
-			mes "you like to rent a Pushcart?";
+			mes "[ 卡普拉職員 ]";
+			mes "手推車租用";
+			mes "費用為 800 Zeny。你想";
+			mes "租用手推車嗎？";
 			next;
-			switch (select("Rent a Pushcart.:Cancel")) {
+			switch (select("租用手推車。:取消")) {
 			case 1:
 				if (Zeny < 800) {
-					mes "[Kafra Employee]";
-					mes "I'm sorry, but you";
-					mes "don't have enough";
-					mes "zeny to pay the Pushcart";
-					mes "rental fee of 800 zeny.";
+					mes "[ 卡普拉職員 ]";
+					mes "很抱歉，你必須";
+					mes "你的 Zeny 不足，";
+					mes "無法支付手推車";
+					mes "800 Zeny 的租用費。";
 					close2;
 					cutin "",255;
 					end;
@@ -448,16 +448,16 @@ OnRecvCastle:
 				end;
 			}
 		case 4:
-			mes "[Kafra Employee]";
-			mes "We, here at Kafra Corporation,";
-			mes "are always endeavoring to provide you with the best services. We hope that we meet your adventuring needs and standards of excellence.";
+			mes "[ 卡普拉職員 ]";
+			mes "我們卡普拉公司";
+			mes "始終致力於提供最優質的服務，希望能滿足你的冒險需求與卓越標準。";
 			close2;
 			cutin "",255;
 			end;
 		}
 	}
-	mes "[Kafra Employee]";
-	mes "I am instructed to only offer my services to the ^ff0000"+GetGuildName(.@GID)+"^000000 Guild. Please try another Kafra Employee around here. Sorry for the inconvenience.";
+	mes "[ 卡普拉職員 ]";
+	mes "我接獲指示，只能向 ^ff0000"+GetGuildName(.@GID)+"^000000 公會。 Please try another Kafra Employee around here. Sorry for the inconvenience.";
 	close2;
 	cutin "",255;
 	end;
@@ -606,34 +606,34 @@ OnRecvCastle:
 
 	if (.@GID == 0) {
 		mes "["+strnpcinfo(1)+"]";
-		mes "I have been waiting for a master to fulfill my destiny.";
-		mes "Brave soul... fate will guide you towards your future...";
+		mes "我一直在等待一位主人，來實現我的命運。";
+		mes "勇敢的靈魂……命運將引領你走向未來……";
 		close;
 	}
 	if (is_guild_leader(.@GID) == false) {
 		mes "["+strnpcinfo(1)+"]";
-		mes "No matter how much you pester me, I'll still follow my master ^ff0000"+GetGuildMaster(.@GID)+"^000000. Where are the Guardians?! Send these ruffians away right now!";
+		mes "無論你如何糾纏我，我仍會追隨我的主人 ^ff0000"+GetGuildMaster(.@GID)+"^000000。守護者在哪裡？！立刻把這些流氓趕出去！";
 		close;
 	}
 	mes "["+strnpcinfo(1)+"]";
-	mes "Welcome. My honorable master, ^ff0000"+strcharinfo(0)+"^000000...";
-	mes "Your humble servent, "+strnpcinfo(1)+", is here to serve you.";
+	mes "歡迎您，我尊貴的主人 ^ff0000"+strcharinfo(0)+"^000000...";
+	mes "您謙卑的僕人，"+strnpcinfo(1)+"，隨時為您服務。";
 	next;
-	switch (select("Castle briefing:Invest in commercial growth:Invest in Castle Defenses:Summon Guardian:Hire / Fire a Kafra Employee:Go into Master's room")) {
+	switch (select("城堡簡報:投資商業發展:投資城堡防禦:召喚守護者:聘用／解雇卡普拉職員:前往會長房間")) {
 	case 1:
 		mes "["+strnpcinfo(1)+"]";
-		mes "I will report the Castle briefing, Master.";
+		mes "主人，我將向您報告城堡狀況。";
 		mes " ";
-		mes "^0000ffNow, the commercial growth level is "+GetCastleData(strnpcinfo(2),CD_CURRENT_ECONOMY)+".";
+		mes "^0000ff目前商業發展等級為 "+GetCastleData(strnpcinfo(2),CD_CURRENT_ECONOMY)+".";
 		if (GetCastleData(strnpcinfo(2),CD_INVESTED_ECONOMY)) {
-			mes " You invested "+GetCastleData(strnpcinfo(2),CD_INVESTED_ECONOMY)+" times in past 1 day.";
+			mes " 您已投資 "+GetCastleData(strnpcinfo(2),CD_INVESTED_ECONOMY)+" 次。";
 		}
-		mes " Now, the Castle Defense level is "+GetCastleData(strnpcinfo(2),CD_CURRENT_DEFENSE)+".^000000";
+		mes " 目前城堡防禦等級為 "+GetCastleData(strnpcinfo(2),CD_CURRENT_DEFENSE)+".^000000";
 		if (GetCastleData(strnpcinfo(2),CD_INVESTED_DEFENSE)) {
-			mes " ^0000ff- You invested "+GetCastleData(strnpcinfo(2),CD_INVESTED_DEFENSE)+" times in past 1 day.^000000";
+			mes " ^0000ff- 您已投資 "+GetCastleData(strnpcinfo(2),CD_INVESTED_DEFENSE)+" 次。^000000";
 		}
 		mes " ";
-		mes "That's all I have to report, Master.";
+		mes "主人，我的報告到此為止。";
 		close;
 	case 2:
 		set .@Economy,GetCastleData(strnpcinfo(2),CD_CURRENT_ECONOMY);
@@ -662,43 +662,43 @@ OnRecvCastle:
 			set .@eco_invest,.@eco_invest*4;
 		}
 		mes "["+strnpcinfo(1)+"]";
-		mes "If you invest in commercial growth, the quantity of goods made by the guild will increase. Therfore, if you consider our future, investments will be a necessity.";
+		mes "投資商業發展能增加公會商品的產量。因此，若考量公會的未來，投資是必要的。";
 		mes " ";
-		mes "Initially, you are able to invest just once but if you pay more money, you will be able to invest twice.";
+		mes "起初每天只能投資一次，但若支付更多費用，就能每天投資兩次。";
 		if (.@Economy >= 100) {
 			mes " ";
-			mes "^ff0000The commercial growth level of our Castle is at it's highest, 100%. No more investments are needed. Just as I have expected from a great economist like you, Master.^000000";
+			mes "^ff0000我們城堡的商業發展等級已達最高的 100%，不需要再投資了。主人，您果然不愧是我期待中的傑出經濟學家。^000000";
 			close;
 		}
 		if (GetCastleData(strnpcinfo(2),CD_INVESTED_ECONOMY) >= 2) {
 			mes " ";
-			mes "^ff0000You have already invested twice today. You cannot invest any more.^000000 I expect riches of the guild to grow at a high rate.";
+			mes "^ff0000您今天已經投資兩次，不能再繼續投資了。^000000我期待公會財富能快速增長。";
 			close;
 		}
 		if (GetCastleData(strnpcinfo(2),CD_INVESTED_ECONOMY) == 0) {
 			mes " ";
-			mes "The current investment amount required is ^ff0000"+.@eco_invest+"^000000 zeny. Will you invest?";
+			mes "目前所需的投資金額為 ^ff0000"+.@eco_invest+"^000000 Zeny。您要投資嗎？";
 		}
 		else {
 			mes " ";
-			mes "You've invested once today... if you wish to invest once more, ^ff0000"+.@eco_invest+"^000000 more zeny will be needed.";
+			mes "您今天已經投資過一次……若想再投資一次，請支付 ^ff0000"+.@eco_invest+"^000000 Zeny。";
 		}
 		next;
-		switch (select("Invest in commercial growth:Cancel")) {
+		switch (select("投資商業發展:取消")) {
 		case 1:
 			if (Zeny < .@eco_invest) {
 				mes "["+strnpcinfo(1)+"]";
-				mes "I'm sorry but there is not enough zeny to invest. You will have to try again when you have the funds, Master.";
+				mes "很抱歉，您的 Zeny 不足，無法進行投資。主人，請在資金充足後再試一次。";
 				close;
 			}
 			set Zeny, Zeny - .@eco_invest;
 			SetCastleData strnpcinfo(2),CD_INVESTED_ECONOMY,GetCastleData(strnpcinfo(2),CD_INVESTED_ECONOMY)+1;
 			mes "[ "+strnpcinfo(1)+"]";
-			mes "We finished the investment safely. I expect that our growth level will be increased by tomorrow.";
+			mes "投資已順利完成。我預計明天商業發展等級就會提升。";
 			close;
 		case 2:
 			mes "["+strnpcinfo(1)+"]";
-			mes "I'll do as you bid, my master... There is no hurry. We will do our best.";
+			mes "遵照您的吩咐，主人……不必著急，我們會盡力完成。";
 			close;
 		}
 	case 3:
@@ -728,49 +728,49 @@ OnRecvCastle:
 			set .@def_invest,.@def_invest*4;
 		}
 		mes "["+strnpcinfo(1)+"]";
-		mes "If you raise Castle Defenses, the durability of Guardians and the Emperium will increase. Therefore, if you consider our coming battles, some investment in this area will be required.";
+		mes "提升城堡防禦能增加守護者與 Emperium 的耐久度。因此，若考慮到未來的戰鬥，就必須在這方面投入資金。";
 		mes " ";
-		mes "Originally you can invest just once but if you pay more money, you can invest twice.";
+		mes "原本每天只能投資一次，但若支付更多費用，就能每天投資兩次。";
 		if (.@Defence >= 100) {
 			mes " ";
-			mes "^ff0000But the Castle Defense level of our Castle is at it's highest, 100%. No more investments are needed. Just as I have expected from a great strategist like you, Master.^000000";
+			mes "^ff0000我們城堡的防禦等級已達最高的 100%，不需要再投資了。主人，您果然不愧是我期待中的傑出戰略家。^000000";
 			close;
 		}
 		if (GetCastleData(strnpcinfo(2),CD_INVESTED_DEFENSE) >= 2) {
 			mes " ";
-			mes "^ff0000You have already invested twice today. You cannot invest any more.^000000 I expect the Defenses of the guild to grow at a high rate.";
+			mes "^ff0000您今天已經投資兩次，不能再繼續投資了。^000000我期待公會防禦能力能快速提升。";
 			close;
 		}
 		if (GetCastleData(strnpcinfo(2),CD_INVESTED_DEFENSE) == 0) {
 			mes " ";
-			mes "The current investment amount required is ^ff0000"+.@def_invest+"^000000 zeny. Will you invest?";
+			mes "目前所需的投資金額為 ^ff0000"+.@def_invest+"^000000 Zeny。您要投資嗎？";
 		}
 		else {
 			mes " ";
-			mes "You've invested once today... if you wish to invest once more, ^ff0000"+.@def_invest+"^000000 more zeny will be needed.";
+			mes "您今天已經投資過一次……若想再投資一次，請支付 ^ff0000"+.@def_invest+"^000000 Zeny。";
 		}
 		next;
-		switch (select("Invest in Castle Defenses.:Cancel")) {
+		switch (select("投資城堡防禦。:取消")) {
 		case 1:
 			if (Zeny < .@def_invest) {
 				mes "["+strnpcinfo(1)+"]";
-				mes "I'm sorry but there is not enough zeny to invest. You will have to try again when you have the funds, Master.";
+				mes "很抱歉，您的 Zeny 不足，無法進行投資。主人，請在資金充足後再試一次。";
 				close;
 			}
 			set Zeny, Zeny - .@def_invest;
 			SetCastleData strnpcinfo(2),CD_INVESTED_DEFENSE,GetCastleData(strnpcinfo(2),CD_INVESTED_DEFENSE)+1;
 			mes "[ "+strnpcinfo(1)+"]";
-			mes "We finished the investment safely. I expect that our Castle Defense level will be increased by tomorrow.";
+			mes "投資已順利完成。我預計明天城堡防禦等級就會提升。";
 			close;
 		case 2:
 			mes "["+strnpcinfo(1)+"]";
-			mes "I'll do as you bid, my master... There is no hurry. We will do our best.";
+			mes "遵照您的吩咐，主人……不必著急，我們會盡力完成。";
 			close;
 		}
 	case 4:
 		mes "["+strnpcinfo(1)+"]";
-		mes "Will you summon a Guardian? It'll be a protector to defend us loyally.";
-		mes "Please select a guardian to defend us.";
+		mes "要召喚守護者嗎？牠會忠實地保護我們。";
+		mes "請選擇要派來保護我們的守護者。";
 		next;
 		for( set .@i, 0; .@i <= 7 ; set .@i, .@i+1 ) {
 			if (.@guardiantype[.@i] == 1) { set .@type$,"Guardian Soldier"; }
@@ -786,23 +786,23 @@ OnRecvCastle:
 		set .@menu$,.@gname$[0]+":"+.@gname$[1]+":"+.@gname$[2]+":"+.@gname$[3]+":"+.@gname$[4]+":"+.@gname$[5]+":"+.@gname$[6]+":"+.@gname$[7];
 		set .@GDnum,select(.@menu$)+9;
 		mes "["+strnpcinfo(1)+"]";
-		mes "Will you summon the chosen guardian? 10,000 zeny are required to summon a Guardian.";
+		mes "確定要召喚選定的守護者嗎？召喚守護者需要 10,000 Zeny。";
 		next;
-		switch (select("Summon:Cancel")) {
+		switch (select("召喚:取消")) {
 		case 1:
 			if (getgdskilllv(.@GID,10002) == 0) {
 				mes "["+strnpcinfo(1)+"]";
-				mes "Master, we have not the resources to Summon the Guardian. If you want to accumulate them, you have to learn the Guild skill. We failed to summon the Guardian.";
+				mes "主人，我們沒有足夠資源召喚守護者。若想累積資源，必須先學習公會技能。守護者召喚失敗。";
 				close;
 			}
 			if (GetCastleData(strnpcinfo(2),.@GDnum) == 1) {
 				mes "["+strnpcinfo(1)+"]";
-				mes "Master, you already have summoned that Guardian. We cannot summon another.";
+				mes "主人，您已經召喚過該守護者，無法再召喚另一隻。";
 				close;
 			}
 			if (Zeny < 10000) {
 				mes "["+strnpcinfo(1)+"]";
-				mes "Well... I'm sorry but we don't have funds to summon the Guardian. We failed to summon the Guardian.";
+				mes "嗯……很抱歉，我們沒有足夠資金召喚守護者。守護者召喚失敗。";
 				close;
 			}
 			set Zeny, Zeny - 10000;
@@ -813,103 +813,103 @@ OnRecvCastle:
 			else { set .@type,1286; }
 			guardian strnpcinfo(2),.@guardianposx[.@UseGID],.@guardianposy[.@UseGID],strmobinfo(2,.@type),.@type,"Guardian#"+strnpcinfo(2)+"::OnGuardianDied",.@UseGID;
 			mes "["+strnpcinfo(1)+"]";
-			mes "We completed the summoning of the Guardian. Our defenses are now increased with it in place.";
+			mes "守護者已成功召喚。牠已就位，我們的防禦能力也因此提升。";
 			close;
 		case 2:
 			mes "["+strnpcinfo(1)+"]";
-			mes "I did as you ordered. But please remember if you the have money to spare, it'll be better to set it up.";
+			mes "我已依照您的命令完成。不過請記住，若有多餘資金，最好還是安排守護者駐守。";
 			close;
 		}
 	case 5:
 		if (GetCastleData(strnpcinfo(2),CD_ENABLED_KAFRA) == 1) {
 			mes "["+strnpcinfo(1)+"]";
-			mes "We are currently hiring a Kafra Employee... Do you want to fire the Kafra Employee?";
+			mes "目前有一位卡普拉職員受聘……您要解雇這位卡普拉職員嗎？";
 			next;
-			switch (select("Fire:Cancel")) {
+			switch (select("解雇:取消")) {
 			case 1:
 				cutin "kafra_01",2;
-				mes "[ Hired Kafra Employee ]";
-				mes "I worked so hard... How can you do that, Master?... Please... Please reconsider... Check it again, Master... Please...";
+				mes "[ 受雇卡普拉職員 ]";
+				mes "我一直如此努力工作……主人，您怎麼能這樣對我……拜託……請您重新考慮……主人，請再想一想……";
 				next;
-				switch (select("Fire:Cancel")) {
+				switch (select("解雇:取消")) {
 				case 1:
-					mes "[ Hired Kafra Employee ]";
-					mes "Oh, my goodness! This is nonsense!";
+					mes "[ 受雇卡普拉職員 ]";
+					mes "天啊！這太荒唐了！";
 					next;
 					cutin "",255;
 					break;
 				case 2:
-					mes "[ Hired Kafra Employee ]";
-					mes "I'll work hard for you... Thank you!";
+					mes "[ 受雇卡普拉職員 ]";
+					mes "我會為您努力工作……謝謝！";
 					close;
 				}
 				break;
 			case 2:
 				mes "["+strnpcinfo(1)+"]";
-				mes "She worked hard in my opinion. It was a good decision to keep her.";
+				mes "依我看，她工作很努力。留下她是個明智的決定。";
 				close;
 			}
 			disablenpc "Kafra Staff#"+strnpcinfo(2);
 			SetCastleData strnpcinfo(2),CD_ENABLED_KAFRA,0;
 			mes "["+strnpcinfo(1)+"]";
 			mes "....";
-			mes "I have discharged the Kafra Employee... But... are you unsatisfied with something?";
+			mes "我已解雇卡普拉職員……但是……您對服務有什麼不滿意嗎？";
 			close;
 		}
 		mes "["+strnpcinfo(1)+"]";
-		mes "Will you contact the kafra Main Office and Hire a Employee for our Castle?";
-		mes "^ff0000 10,000 zeny is required for their services. ";
+		mes "您要聯絡卡普拉總公司，為我們的城堡聘用一位職員嗎？";
+		mes "^ff0000 聘用費用為 10,000 Zeny。";
 		next;
-		switch (select("Hire.:Cancel")) {
+		switch (select("聘用。:取消")) {
 		case 1:
 			if (getgdskilllv(.@GID,10001) == 0) {
 				mes "["+strnpcinfo(1)+"]";
-				mes "Master, we can't hire a Kafra Employee because we don't have a contract with the Kafra Main Office. If you want to obtain a contract with the Kafra Main Office, you will need to learn the Guild skill first.";
+				mes "主人，我們尚未與卡普拉總公司簽訂合約，因此無法聘用卡普拉職員。若要取得合約，必須先學習公會技能。";
 				close;
 			}
 			if (Zeny < 10000) {
 				mes "["+strnpcinfo(1)+"]";
-				mes "Well... I'm sorry but we don't have enough funds to hire a Kafra Employee.";
+				mes "Well... I'm sorry but we 你的 Zeny 不足， funds to hire a Kafra Employee.";
 				close;
 			}
 			set Zeny, Zeny - 10000;
 			enablenpc "Kafra Staff#"+strnpcinfo(2);
 			SetCastleData strnpcinfo(2),CD_ENABLED_KAFRA,1;
 			mes "["+strnpcinfo(1)+"]";
-			mes "We obtained a contract with the kafra Main Office, and hired a Kafra Employee.";
+			mes "我們已與卡普拉總公司簽訂合約，並成功聘用一位卡普拉職員。";
 			next;
 			cutin "kafra_01",2;
-			mes "[ Hired Kafra Employee ]";
-			mes "How do you do? I was dispatched from the Main Office.";
-			mes "I'll do my best to not tarnish the reputation of the Guild.";
+			mes "[ 受雇卡普拉職員 ]";
+			mes "您好，我是由卡普拉總公司派遣來的。";
+			mes "我會盡全力維護公會的聲譽。";
 			next;
 			cutin "",255;
 			mes "["+strnpcinfo(1)+"]";
-			mes "The Contract terms of the hired Kafra Employee are for 1 month and after this term, you will need to pay an additional fee.";
-			mes "It will be useful for our members.";
+			mes "受聘卡普拉職員的合約期限為 1 個月，期滿後需要支付額外費用才能續約。";
+			mes "這對我們的公會成員很有幫助。";
 			close;
 		case 2:
 			mes "["+strnpcinfo(1)+"]";
-			mes "I did as you ordered, but some of our members will be unhappy. It will be better to hire a Kafra Employee quickly.";
+			mes "我已照您的吩咐辦理，但部分公會成員可能會感到不便。最好盡快聘用卡普拉職員。";
 			close;
 		}
 	case 6:
 		mes "["+strnpcinfo(1)+"]";
-		mes "Do you want to visit the room where our valuables are stored?";
-		mes "That room is restricted to you... you are the only one with access to it.";
+		mes "您想進入存放公會貴重物品的房間嗎？";
+		mes "那個房間僅限您進入……只有您擁有進入資格。";
 		next;
-		switch (select("Go into Master's room.:Cancel")) {
+		switch (select("前往會長房間。:取消")) {
 		case 1:
 			mes "["+strnpcinfo(1)+"]";
-			mes "I'll show you the secret path. Follow me...please.";
-			mes "When you want to return here, please press the secret switch.";
+			mes "我帶您走秘密通道。請跟我來……";
+			mes "想返回這裡時，請按下秘密開關。";
 			close2;
 			warp strnpcinfo(2),.@masterroom[0],.@masterroom[1];
 			end;
 		case 2:
 			mes "["+strnpcinfo(1)+"]";
-			mes "Goods are produced once a day... if you don't remove them in time, they will not be produced anymore.";
-			mes "Therefore, it will be better if you check up on them from time to time.";
+			mes "商品每天只會生產一次……如果沒有及時領取，就不會再生產。";
+			mes "因此，最好不時前來查看並領取。";
 			close;
 		}
 	}
@@ -922,8 +922,8 @@ OnRecvCastle:
 	set .@GID,GetCastleData(strnpcinfo(2),CD_GUILD_ID);
 
 	if (.@GID == 0) {
-		mes "[Ringing Voice]";
-		mes "'Those who overcome an ordeal shows a great deal of bravery... and will find their way to another ordeal.'";
+		mes "[ 遠方傳來的聲音 ]";
+		mes "「能克服考驗的人展現了非凡的勇氣……而他們將會走向下一場考驗。」";
 		close;
 	}
 
@@ -964,20 +964,20 @@ OnRecvCastle:
 		end;
 	}
 
-	mes "[Ringing Voice]";
-	mes "'Only the truly brave can take the test.'";
+	mes "[ 遠方傳來的聲音 ]";
+	mes "「只有真正勇敢的人，才有資格接受考驗。」";
 	next;
 	mes " ";
-	mes "There's a small lever. Will you pull it?";
+	mes "這裡有一個小拉桿。你要拉動它嗎？";
 	next;
-	if(select("Pull.:Don't pull.") == 1) {
+	if(select("拉動。:不拉動。") == 1) {
 		if (getcharid(2) == .@GID) {
 			close2;
 			warp .@destination$,.@coordinates[0],.@coordinates[1];
 			end;
 		}
 		mes " ";
-		mes "Nothing happened.";
+		mes "什麼事也沒有發生。";
 		close;
 	}
 	close;

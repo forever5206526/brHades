@@ -17,59 +17,59 @@
 //============================================================
 
 -	script	Ice Cream Maker::IceCreamer	-1,{
-	mes "[Ice Cream Maker]";
-	mes "Fresh Ice Cream made with snow from Lutie!";
-	mes "Enjoy it now, it won't be on sale for long!";
-	mes "^3355FF100 Zeny^000000 Ice Cream,";
-	mes "Ice Cream!";
+	mes "[冰淇淋販售員]";
+	mes "使用 Lutie 雪花製作的新鮮冰淇淋！";
+	mes "趁現在快來品嚐，販售時間不會太久！";
+	mes "^3355FF100 Zeny^000000 冰淇淋，";
+	mes "冰淇淋！";
 	next;
-	if(select("Gimme Ice Cream!:Cancel Trade") == 2) {
-		mes "Are you sure you don't want any?";
-		mes "I won't be selling it for long,";
-		mes "and once I run out,";
-		mes "there won't be any more!!!";
+	if(select("我要冰淇淋！:取消交易") == 2) {
+		mes "你真的不想買嗎？";
+		mes "我不會販售太久，";
+		mes "而且一旦賣完，";
+		mes "就不會再有了！！！";
 		close;
 	}
-	mes "[Ice Cream Maker]";
-	mes "Fresh Ice Cream made with snow from Lutie!";
-	mes "Everyone wants our delicious ice cream, ";
-	mes "but we have a limited amount,";
-	mes "so you can only purchase 5 at a time!!";
+	mes "[冰淇淋販售員]";
+	mes "使用 Lutie 雪花製作的新鮮冰淇淋！";
+	mes "大家都想買我們美味的冰淇淋，";
+	mes "但數量有限，";
+	mes "所以每次最多只能購買 5 個！！";
 	next;
 	while(true) {
 		input .@input;
 		if(.@input < 1) {
-			mes "[Ice Cream Maker]";
-			mes "If you don't want to buy any,";
-			mes "could you please let the next customer";
-			mes "make a purchase?";
+			mes "[冰淇淋販售員]";
+			mes "如果你不想購買，";
+			mes "可以請你讓下一位顧客";
+			mes "要購買嗎？";
 			mes "Thank you.";
 			close;
 		}
 		if(.@input > 5) {
-			mes "[Ice Cream Maker]";
+			mes "[冰淇淋販售員]";
 			mes "Ouch";
-			mes "You expect too much.";
-			mes "Dear customer,";
-			mes "If you eat more than 5 Ice creams,";
-			mes "If you might haveto make a lot of trips";
-			mes "to the bathroom tonight.";
+			mes "你要求太多了。";
+			mes "親愛的顧客，";
+			mes "如果你一次吃下超過 5 個冰淇淋，";
+			mes "如果你今晚可能得頻繁跑";
+			mes "廁所的話。";
 			next;
 			continue;
 		}
 		break;
 	}
 	if(Zeny<.@input*100) {
-		mes "[Ice Cream Maker]";
-		mes "Dear customer, your wallet seems to be light.";
-		mes "Price is ^3355FF100 Zeny^000000 per ice cream.";
+		mes "[冰淇淋販售員]";
+		mes "親愛的顧客，你的錢包似乎不太夠。";
+		mes "每個冰淇淋售價為 ^3355FF100 Zeny^000000。";
 		close;
 	}
 	if(checkweight(536,.@input) == 0) {
-		mes "[Ice Cream Maker]";
-		mes "Dear customer,you look like you're carrying a lot.";
-		mes "Ice Cream is fine,";
-		mes "but you must consider your weight";
+		mes "[冰淇淋販售員]";
+		mes "親愛的顧客，你似乎攜帶了很多物品。";
+		mes "冰淇淋本身沒問題，";
+		mes "但你也得考慮自己的負重";
 		mes "before making a purchase.";
 		close;
 	}

@@ -811,7 +811,7 @@ mal_in01,22,113,3	script	Aver De Dosh#cos_ect	4_WHITETIGER,{
 			break;
 		default:
 			mes "[Aver De Dosh]";
-			mes "Well...";
+			mes "嗯……";
 			mes "This costume is currently not available for an upgrade.";
 			close;
 		}
@@ -905,7 +905,7 @@ mal_in01,22,113,3	script	Aver De Dosh#cos_ect	4_WHITETIGER,{
 			break;
 		default:
 			mes "[Aver De Dosh]";
-			mes "Well...";
+			mes "嗯……";
 			mes "This costume is currently not available for an upgrade.";
 			close;
 		}
@@ -1029,14 +1029,14 @@ mal_in01,22,113,3	script	Aver De Dosh#cos_ect	4_WHITETIGER,{
 			break;
 		default:
 			mes "[Aver De Dosh]";
-			mes "Well...";
+			mes "嗯……";
 			mes "This costume is currently not available for an upgrade.";
 			close;
 		}
 		break;
 
 	default:
-		mes "An unknown error has occurred.";
+		mes "發生未知錯誤。";
 		close;
 	}
 
@@ -1049,9 +1049,9 @@ mal_in01,22,113,3	script	Aver De Dosh#cos_ect	4_WHITETIGER,{
 	mes "What kind of stone do you want to use for the upgrade?";
 	next;
 	if (.@part == EQI_COSTUME_HEAD_TOP)
-		.@slot = select( "Upper", "Middle", "Lower", "Cancel" ) - 1;	// the slot enchanted changes according to the location
+		.@slot = select( "Upper", "Middle", "Lower", "取消" ) - 1;	// the slot enchanted changes according to the location
 	else if (.@part == EQI_COSTUME_HEAD_MID)
-		.@slot = select( "", "Middle", "Lower", "Cancel" ) - 1;
+		.@slot = select( "", "Middle", "Lower", "取消" ) - 1;
 	else if (.@part == EQI_COSTUME_HEAD_LOW)
 		.@slot = 2;
 

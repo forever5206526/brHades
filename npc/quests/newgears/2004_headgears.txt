@@ -42,8 +42,8 @@
 payon,115,131,3	script	Neko Neko#1	725,{
 	disable_items;
 	if (checkweight(1201,1) == 0) {
-		mes "- Wait a minute! -";
-		mes "- Currently you're carrying -";
+		mes "－請等一下！－";
+		mes "－你目前攜帶的物品－";
 		mes "- too many items with you. -";
 		mes "- Please try again after -";
 		mes "- you put some items into Kafra Storage. -";
@@ -91,7 +91,7 @@ payon,115,131,3	script	Neko Neko#1	725,{
 	mes "[Neko Neko]";
 	mes "Well, I made these myself.";
 	mes "If you want, I can make one for you too for a small price.";
-	mes "Heh heh heh~";
+	mes "嘿嘿嘿～";
 	next;
 	mes "[Neko Neko]";
 	mes "Just bring me";
@@ -178,7 +178,7 @@ geffen,129,148,3	script	Argen#1	779,{
 				emotion ET_BEST;
 				mes "[Argen]";
 				mes "Alright, I'm done!";
-				mes "So what do you think?";
+				mes "那麼，你怎麼看？";
 				mes "Pretty cool, eh?";
 				delitem 2294,1; //Star_Dust
 				delitem 7220,400; //Ectoplasm
@@ -193,7 +193,7 @@ geffen,129,148,3	script	Argen#1	779,{
 		}
 		else {
 			mes "[Argen]";
-			mes "Oh~";
+			mes "哦～";
 			mes "You want a ^3131FFX Hairpin?^000000";
 			mes "That's easy!";
 			next;
@@ -300,8 +300,8 @@ geffen,129,148,3	script	Argen#1	779,{
 yuno,300,188,5	script	Zhenbolt#1	753,{
 	disable_items;
 	if (checkweight(1201,1) == 0) {
-		mes "- Wait a minute! -";
-		mes "- Currently you're carrying -";
+		mes "－請等一下！－";
+		mes "－你目前攜帶的物品－";
 		mes "- too many items with you. -";
 		mes "- Please try again after -";
 		mes "- you put some items into Kafra Storage. -";
@@ -396,8 +396,8 @@ yuno,300,188,5	script	Zhenbolt#1	753,{
 prontera,165,232,3	script	Nephia#1	744,{
 	disable_items;
 	if (checkweight(1201,1) == 0) {
-		mes "- Wait a minute! -";
-		mes "- Currently you're carrying -";
+		mes "－請等一下！－";
+		mes "－你目前攜帶的物品－";
 		mes "- too many items with you. -";
 		mes "- Please try again after -";
 		mes "- you put some items into Kafra Storage. -";
@@ -441,7 +441,7 @@ prontera,165,232,3	script	Nephia#1	744,{
 			mes "Woman, can't you that I'm a man?";
 			next;
 			mes "[Nephia]";
-			mes "Awww...";
+			mes "哎呀……";
 			mes "But you would look so ^FF66CCpretty~!^000000";
 			next;
 			mes "["+ strcharinfo(0) +"]";
@@ -452,7 +452,7 @@ prontera,165,232,3	script	Nephia#1	744,{
 			close;
 		}
 		mes "["+ strcharinfo(0) +"]";
-		mes "Oooh~!";
+		mes "喔喔～！";
 		mes "That sounds great!";
 		next;
 		mes "[Nephia]";
@@ -476,7 +476,7 @@ prontera,165,232,3	script	Nephia#1	744,{
 		if (select("No thanks.:^FF66CCOoh~! You're right!^000000") == 1) {
 			mes "["+ strcharinfo(0) +"]";
 			mes "Er...";
-			mes "No thanks.";
+			mes "不用了，謝謝。";
 			next;
 			mes "[Nephia]";
 			mes "Awwww~";
@@ -484,7 +484,7 @@ prontera,165,232,3	script	Nephia#1	744,{
 			close;
 		}
 		mes "["+ strcharinfo(0) +"]";
-		mes "Oooh~!";
+		mes "喔喔～！";
 		mes "That sounds great!";
 		next;
 		mes "[Nephia]";
@@ -510,8 +510,8 @@ prontera,165,232,3	script	Nephia#1	744,{
 //============================================================
 comodo,237,217,5	script	Meruntei#1	732,{
 	if (checkweight(1201,1) == 0) {
-		mes "- Wait a minute! -";
-		mes "- Currently you're carrying -";
+		mes "－請等一下！－";
+		mes "－你目前攜帶的物品－";
 		mes "- too many items with you. -";
 		mes "- Please try again after -";
 		mes "- you put some items into Kafra Storage. -";
@@ -564,8 +564,8 @@ comodo,237,217,5	script	Meruntei#1	732,{
 //============================================================
 geffen,67,87,3	script	Ipore#1	700,{
 	if (checkweight(1201,1) == 0) {
-		mes "- Wait a minute! -";
-		mes "- Currently you're carrying -";
+		mes "－請等一下！－";
+		mes "－你目前攜帶的物品－";
 		mes "- too many items with you. -";
 		mes "- Please try again after -";
 		mes "- you put some items into Kafra Storage. -";
@@ -590,11 +590,11 @@ geffen,67,87,3	script	Ipore#1	700,{
 		mes "I don't like the way it's tilting. It should have grown in the ^FF3333other^000000 direction.";
 		next;
 		mes "[Ipore]";
-		mes "I guess...";
+		mes "我想也是……";
 		mes "I guess we should make that mushroom into a headband so that you can adjust it to your style.";
 		next;
 		mes "[Ipore]";
-		mes "I know, I know...";
+		mes "我知道，我知道……";
 		mes "It's not as cool as having the mushroom actually attached to your skull, but it's all we can do. I'm sorry I let you down.";
 		next;
 		mes "[Ipore]";
@@ -608,7 +608,7 @@ geffen,67,87,3	script	Ipore#1	700,{
 		close;
 	}
 	mes "[Ipore]";
-	mes "Finally...";
+	mes "終於……";
 	mes "I've created a magic spell that can make mushrooms grow anywhere! Anyplace you can imagine, I can make a mushroom grow there.";
 	next;
 	mes "[Ipore]";
@@ -645,8 +645,8 @@ geffen,67,87,3	script	Ipore#1	700,{
 yuno,241,52,3	script	Old Blacksmith#hgear	813,{
 	disable_items;
 	if (checkweight(1201,1) == 0) {
-		mes "- Wait a minute! -";
-		mes "- Currently you're carrying -";
+		mes "－請等一下！－";
+		mes "－你目前攜帶的物品－";
 		mes "- too many items with you. -";
 		mes "- Please try again after -";
 		mes "- you put some items into Kafra Storage. -";
@@ -693,14 +693,14 @@ yuno,241,52,3	script	Old Blacksmith#hgear	813,{
 			if (select("I am ready.:Okay, let me go store my other items first.") == 1) {
 				if (MaxWeight - Weight < 2000) {
 					mes "[Hatbyr Mhore]";
-					mes "Ouch...!";
+					mes "好痛……！";
 					mes "Why are you carrying so many items with you? Leave all your extra baggage somewhere else and come back.";
 					close;
 				}
 				else {
 					if (countitem(2254) > 0 && countitem(2286) > 0 && Zeny > 19999) {
 						mes "[Hatbyr Mhore]";
-						mes "Alright...";
+						mes "好吧……";
 						mes "Let's get a groove on!";
 						specialeffect EF_REPAIRWEAPON;
 						next;
@@ -726,7 +726,7 @@ yuno,241,52,3	script	Old Blacksmith#hgear	813,{
 				}
 			}
 			mes "[Hatbyr Mhore]";
-			mes "No problem.";
+			mes "沒問題。";
 			mes "Come back anytime you want.";
 			mes "I'll just be here enjoying the view.";
 			close;
@@ -751,7 +751,7 @@ yuno,241,52,3	script	Old Blacksmith#hgear	813,{
 			if (select("I am ready.:Okay, let me go store my other items first.") == 1) {
 				if (MaxWeight - Weight < 2000) {
 					mes "[Hatbyr Mhore]";
-					mes "Ouch...!";
+					mes "好痛……！";
 					mes "Why are you carrying so many items with you? Leave all your extra baggage somewhere else and come back.";
 					close;
 				}
@@ -778,7 +778,7 @@ yuno,241,52,3	script	Old Blacksmith#hgear	813,{
 				}
 			}
 			mes "[Hatbyr Mhore]";
-			mes "No problem.";
+			mes "沒問題。";
 			mes "Come back anytime you want.";
 			mes "I'll just be here enjoying the view.";
 			close;
@@ -826,7 +826,7 @@ yuno,241,52,3	script	Old Blacksmith#hgear	813,{
 				else {
 					if (countitem(2255) > 0 && countitem(2286) > 0 && Zeny > 19999) {
 						mes "[Hatbyr Mhore]";
-						mes "Alright...";
+						mes "好吧……";
 						mes "Let's get a groove on!";
 						specialeffect EF_REPAIRWEAPON;
 						next;
@@ -848,7 +848,7 @@ yuno,241,52,3	script	Old Blacksmith#hgear	813,{
 				}
 			}
 			mes "[Hatbyr Mhore]";
-			mes "No problem.";
+			mes "沒問題。";
 			mes "Come back anytime you want.";
 			mes "I'll just be here enjoying the view.";
 			close;
@@ -880,7 +880,7 @@ yuno,241,52,3	script	Old Blacksmith#hgear	813,{
 				}
 				else {
 					if (countitem(2254) > 0 && countitem(2286) > 0 && Zeny > 19999) {
-						mes "Alright...";
+						mes "好吧……";
 						mes "Let's get a groove on!";
 						specialeffect EF_REPAIRWEAPON;
 						next;
@@ -905,7 +905,7 @@ yuno,241,52,3	script	Old Blacksmith#hgear	813,{
 				}
 			}
 			mes "[Hatbyr Mhore]";
-			mes "No problem.";
+			mes "沒問題。";
 			mes "Come back anytime you want.";
 			mes " ";
 			mes "I'll just be here enjoying the view.";
@@ -920,7 +920,7 @@ yuno,241,52,3	script	Old Blacksmith#hgear	813,{
 		mes "Although I really enjoy traveling more than staying in my shop, I'm still a Blacksmith at heart and I always gotta be making something. It's been a while since I've made my last creation...";
 		next;
 		mes "[Hatbyr Mhore]";
-		mes "Hmm...";
+		mes "嗯……";
 		mes "If I had some materials, I think I could put together some pretty amazing stuff.";
 		next;
 		mes "[Hatbyr Mhore]";
@@ -955,7 +955,7 @@ yuno,241,52,3	script	Old Blacksmith#hgear	813,{
 			close;
 		}
 		mes "[Hatbyr Mhore]";
-		mes "No problem.";
+		mes "沒問題。";
 		mes "I'm always here at this scenic spot so I can enjoy the view. Just come back whenever you feel like it.";
 		close;
 	}
@@ -966,8 +966,8 @@ yuno,241,52,3	script	Old Blacksmith#hgear	813,{
 xmas,183,267,3	script	Pretty Lindsay#1	793,{
 	disable_items;
 	if (checkweight(1201,1) == 0) {
-		mes "- Wait a minute! -";
-		mes "- Currently you're carrying -";
+		mes "－請等一下！－";
+		mes "－你目前攜帶的物品－";
 		mes "- too many items with you. -";
 		mes "- Please try again after -";
 		mes "- you put some items into Kafra Storage. -";
@@ -1042,8 +1042,8 @@ xmas,183,267,3	script	Pretty Lindsay#1	793,{
 		mes "That still doesn't explain anything!";
 		next;
 		mes "[" + strcharinfo(0) + "]";
-		mes "Alright...";
-		mes "Yeah...";
+		mes "好吧……";
+		mes "是啊……";
 		mes "I'll come back later, kid.";
 		close;
 	}
@@ -1081,8 +1081,8 @@ xmas,183,267,3	script	Pretty Lindsay#1	793,{
 xmas,175,156,3	script	Fuzzy Fuzz#1	712,{
 	disable_items;
 	if (checkweight(1201,1) == 0) {
-		mes "- Wait a minute! -";
-		mes "- Currently you're carrying -";
+		mes "－請等一下！－";
+		mes "－你目前攜帶的物品－";
 		mes "- too many items with you. -";
 		mes "- Please try again after -";
 		mes "- you put some items into Kafra Storage. -";
@@ -1151,7 +1151,7 @@ xmas,175,156,3	script	Fuzzy Fuzz#1	712,{
 	next;
 	mes "[Fuzzy Fuzz]";
 	mes "Let's see...";
-	mes "I'll need...";
+	mes "我需要……";
 	mes "^0000FF1 Panda Hat^000000,";
 	mes "^0000FF100 Needle Packet^000000,";
 	mes "^0000FF100 Spool^000000 and";
@@ -1168,8 +1168,8 @@ xmas,175,156,3	script	Fuzzy Fuzz#1	712,{
 payon_in03,8,193,4	script	Nanhyang#1	77,{
 	disable_items;
 	if (checkweight(1201,1) == 0) {
-		mes "- Wait a minute! -";
-		mes "- Currently you're carrying -";
+		mes "－請等一下！－";
+		mes "－你目前攜帶的物品－";
 		mes "- too many items with you. -";
 		mes "- Please try again after -";
 		mes "- you put some items into Kafra Storage. -";
@@ -1177,7 +1177,7 @@ payon_in03,8,193,4	script	Nanhyang#1	77,{
 	}
 	if ((MaxWeight-Weight) < 2430) {
 		mes "[Nanhyang]";
-		mes "Hmmm...";
+		mes "嗯……";
 		mes "You look like you're having trouble carrying all of your things. Why don't you place some of your extra items into the Kafra Storage?";
 		close;
 	}
@@ -1214,11 +1214,11 @@ payon_in03,8,193,4	script	Nanhyang#1	77,{
 			mes "[Nanhyang]";
 			mes "If you want to make a";
 			mes "'Model Training Hat' again,";
-			mes "feel free to come back.";
+			mes "隨時歡迎再回來。";
 			close;
 		}
 		mes "[Nanhyang]";
-		mes "I see.";
+		mes "我明白了。";
 		mes "I hope you will";
 		mes "continue to use that hat";
 		mes "to improve your posture";
@@ -1275,7 +1275,7 @@ payon_in03,8,193,4	script	Nanhyang#1	77,{
 			getitem 1750,1; //Arrow
 			next;
 			mes "[Nanhyang]";
-			mes "I hope you";
+			mes "希望你";
 			mes "will have a";
 			mes "good day.";
 			mes "Farewell.";
@@ -1320,7 +1320,7 @@ payon_in03,8,193,4	script	Nanhyang#1	77,{
 	mes "[Nanhyang]";
 	mes "I understand.";
 	mes "Well, have a good day.";
-	mes "Thank you~";
+	mes "謝謝你～";
 	close;
 }
 
@@ -1409,7 +1409,7 @@ geffen,83,189,5	script	Seth#1	716,{
 			mes "Boys aren't supposed to make flowers.";
 			next;
 			mes "[Seth]";
-			mes "Waaaaaaah~!";
+			mes "哇啊啊啊～！";
 			mes "But flowers are so nice and pweety!!!";
 			emotion ET_CRY;
 			close;
@@ -1421,7 +1421,7 @@ geffen,83,189,5	script	Seth#1	716,{
 		mes "I can do it you want!";
 		next;
 		mes "[Seth]";
-		mes "Uh oh...";
+		mes "哎呀……";
 		mes "But I don't have anything to make paper flowers out of.";
 		next;
 		if (select("I'll get what you need.:Too bad!") == 1) {
@@ -1449,7 +1449,7 @@ xmas_in,35,30,3	script	Hat Merchant#zero	797,{
 	disable_items;
 	if (checkweight(1201,1) == 0) {
 		mes "- Wait a minute !! -";
-		mes "- Currently you're carrying -";
+		mes "－你目前攜帶的物品－";
 		mes "- too many items with you. -";
 		mes "- Please try again -";
 		mes "- after you lose some weight. -";
@@ -1552,7 +1552,7 @@ xmas_in,35,30,3	script	Hat Merchant#zero	797,{
 			mes "[Mad Hatter]";
 			mes "It's done!";
 			mes "Now you can wear this hat, feel cool, and relax with style.";
-			mes "Please come again~";
+			mes "歡迎再次光臨～";
 			getitem 5062,1; //Straw_Hat
 			close;
 		}
@@ -1694,7 +1694,7 @@ xmas_in,35,30,3	script	Hat Merchant#zero	797,{
 			next;
 			if (select("No thanks.:Yes.") == 1) {
 				mes "[Mad Hatter]";
-				mes "Okay...";
+				mes "好的……";
 				mes "Dork. Come back When you decide to join the cool guys, word?";
 				close;
 			}
@@ -1739,8 +1739,8 @@ xmas_in,35,30,3	script	Hat Merchant#zero	797,{
 yuno_in03,20,18,6	script	Nehris#1	726,{
 	disable_items;
 	if (checkweight(1201,1) == 0) {
-		mes "- Wait a minute! -";
-		mes "- Currently you're carrying -";
+		mes "－請等一下！－";
+		mes "－你目前攜帶的物品－";
 		mes "- too many items with you. -";
 		mes "- Please try again after -";
 		mes "- you put some items into Kafra Storage. -";
@@ -1770,7 +1770,7 @@ yuno_in03,20,18,6	script	Nehris#1	726,{
 		next;
 		if (countitem(10016) > 0 && countitem(714) > 0 && countitem(969) > 2 && Zeny > 19999) {
 			mes "[Nehris]";
-			mes "Thank you for";
+			mes "感謝你";
 			mes "bringing everything.";
 			mes "Please wait one moment.";
 			next;
@@ -1808,7 +1808,7 @@ yuno_in03,20,18,6	script	Nehris#1	726,{
 		next;
 		if (countitem(10006) > 0 && countitem(714) > 0 && countitem(969) > 2 && Zeny > 19999) {
 			mes "[Nehris]";
-			mes "Thank you for";
+			mes "感謝你";
 			mes "bringing everything.";
 			mes "Please wait one moment.";
 			next;
@@ -1820,7 +1820,7 @@ yuno_in03,20,18,6	script	Nehris#1	726,{
 			set Zeny, Zeny-20000;
 			getitem 5080,1; //Headgear_Of_Queen
 			mes "[Nehris]";
-			mes "Tah dah!";
+			mes "鏘鏘！";
 			mes "Here's your Crown of Ancient Queen! I don't know if you can get anyone to bow before you while wearing this, but at least you'll look elegant.";
 			next;
 			mes "[Nehris]";
@@ -1843,7 +1843,7 @@ yuno_in03,20,18,6	script	Nehris#1	726,{
 		next;
 		if (countitem(2249) > 0 && countitem(714) > 0 && countitem(969) > 2 && Zeny > 39999) {
 			mes "[Nehris]";
-			mes "Thank you for";
+			mes "感謝你";
 			mes "bringing everything.";
 			next;
 			mes "[Nehris]";
@@ -1904,7 +1904,7 @@ yuno_in03,20,18,6	script	Nehris#1	726,{
 alde_alche,88,180,0	script	Muscle Man#Alarm Mask	748,{
 	if (checkweight(1201,1) == 0) {
 		mes "[Muscle Man]";
-		mes "Hmmm...";
+		mes "嗯……";
 		mes "It's seems you're carrying too much stuff for me to give anything to you.";
 		next;
 		mes "[Muscle Man]";
@@ -1938,7 +1938,7 @@ alde_alche,88,180,0	script	Muscle Man#Alarm Mask	748,{
 			mes "Excellent, excellent!";
 			next;
 			mes "[Muscle Man]";
-			mes "Alright...";
+			mes "好吧……";
 			mes "Now I can use this Mr.Scream and all these clock hands to continue my testing.";
 			next;
 			delitem 1095,3000; //Needle_Of_Alarm
@@ -2077,7 +2077,7 @@ OnInit:
 morocc,273,79,4	script	Educated Traveller	99,{
 	disable_items;
 	if ((MaxWeight-Weight) < 5000 || checkweight(1201,1) == 0) {
-		mes "- Wait a minute! -";
+		mes "－請等一下！－";
 		mes "- Currently you're over weight -";
 		mes "- to receive more items from this NPC. -";
 		mes "- Please try again after -";
@@ -2109,7 +2109,7 @@ morocc,273,79,4	script	Educated Traveller	99,{
 		case 1:
 			if (countitem(2233) > 0 && countitem(983) > 0 && countitem(7206) > 299) {
 				mes "[Lee Hester]";
-				mes "Ah...";
+				mes "啊……";
 				mes "You brought everything.";
 				mes "Excellent! Okay, give me some time to create the 'Drooping Cat.'";
 				next;
@@ -2179,7 +2179,7 @@ morocc,273,79,4	script	Educated Traveller	99,{
 		case 2:
 			if (countitem(945) > 599) {
 				mes "[Lee Hester]";
-				mes "Ah...";
+				mes "啊……";
 				mes "You brought everything.";
 				mes "Excellent! Okay, give me some time to put this 'Smokie Leaf' together.";
 				next;
@@ -2220,7 +2220,7 @@ morocc,273,79,4	script	Educated Traveller	99,{
 			}
 			else {
 				mes "[Lee Hester]";
-				mes "How about...";
+				mes "那麼……";
 				mes "a 'Smokie Leaf?'";
 				next;
 				mes "[Lee Hester]";
@@ -2341,7 +2341,7 @@ morocc,273,79,4	script	Educated Traveller	99,{
 		case 4:
 			if (countitem(624) > 0 && countitem(959) > 299 && countitem(551) > 49 && countitem(1023) > 0 && countitem(938) > 99) {
 				mes "[Lee Hester]";
-				mes "Ah...";
+				mes "啊……";
 				mes "You brought everything.";
 				mes "Excellent! Okay, give me some time to create the 'Blue Fish' hat out of all this fish.";
 				next;
@@ -2514,8 +2514,8 @@ OnTouch_:
 pay_dun03,48,84,4	script	Nine Tails#Kitsune Man	762,{
 	disable_items;
 	if (checkweight(1201,1) == 0) {
-		mes "- Wait a moment! -";
-		mes "- Currently you are carrying -";
+		mes "－請等一下！－";
+		mes "－你目前攜帶的物品－";
 		mes "- too many items with you. -";
 		mes "- Please come back after -";
 		mes "- you put some items into Kafra Storage. -";
@@ -2529,7 +2529,7 @@ pay_dun03,48,84,4	script	Nine Tails#Kitsune Man	762,{
 			delitem 1022,999; //Fox_Tail
 			getitem 5069,1; //Mask_Of_Fox
 			mes "[Nine Tails]";
-			mes "Now...";
+			mes "所以……";
 			mes "Take this";
 			mes "and get out";
 			mes "of my sight~!";
@@ -2637,7 +2637,7 @@ OnTouch_:
 	disable_items;
 	if (checkweight(1201,1) == 0) {
 		mes "- Wait a minute !! -";
-		mes "- Currently you're carrying -";
+		mes "－你目前攜帶的物品－";
 		mes "- too many items with you. -";
 		mes "- Please try again -";
 		mes "- after you lose some weight. -";
@@ -2708,7 +2708,7 @@ OnTouch_:
 			mes "We Orcs are a proud race and do not like to admit when we are wrong.";
 			next;
 			mes "[Orc Warrior]";
-			mes "One...";
+			mes "一……";
 			next;
 			mes "[Orc Warrior]";
 			mes "One... T-two...";
@@ -2744,7 +2744,7 @@ OnTouch_:
 			mes "[Orc Warrior]";
 			mes "Nine hundred ninety-eight...";
 			mes "Nine hundred ninety-nine...";
-			mes "One...";
+			mes "一……";
 			next;
 			mes "[Orc Warrior]";
 			mes "Nine hundred ninety-eight...";
@@ -2788,7 +2788,7 @@ OnTouch_:
 			mes "What are you doing with so much Jellopy?!";
 			next;
 			mes "[Orc Warrior]";
-			mes "Damn...!";
+			mes "可惡……！";
 			mes "I refuse to speak to you until I've finished counting all of this Jellopy.";
 			next;
 			mes "[Orc Warrior]";
@@ -2878,7 +2878,7 @@ OnTouch_:
 			mes "We Orcs have once constructed a tower for a human, but were then trapped and enslaved there. Needless to say, humans are deserving of our wrath and fury.";
 			next;
 			mes "[Orc Warrior]";
-			mes "*Sigh*";
+			mes "*唉*";
 			mes "I don't understand why I am sharing this story about my tribe.";
 			mes "That's enough for today!";
 			next;
@@ -2936,7 +2936,7 @@ OnTouch_:
 	else if (orcs_hero_hat == 5) {
 		if (countitem(909) > 999) {
 			mes "[Orc Warrior]";
-			mes "*Sigh...*";
+			mes "*唉……*";
 			mes "You're too tough to get rid of.";
 			mes "Do you really want to listen to me so much...?";
 			mes "Okay... I will tell you a little bit more then.";
@@ -2999,7 +2999,7 @@ OnTouch_:
 			delitem 909,1000; //Jellopy
 			set orcs_hero_hat,7;
 			mes "[Orc Warrior]";
-			mes "Now...";
+			mes "所以……";
 			mes "If you want to";
 			mes "listen longer,";
 			mes "go bring me";
@@ -3090,7 +3090,7 @@ OnTouch_:
 			delitem 909,1000; //Jellopy
 			set orcs_hero_hat,9;
 			mes "[Orc Warrior]";
-			mes "Now...";
+			mes "所以……";
 			mes "If you want to";
 			mes "listen longer,";
 			mes "go bring me";
@@ -3112,7 +3112,7 @@ OnTouch_:
 			mes "It's been a while I've seen such a determined human such as yourself. Just leave the Jellopy near the bed.";
 			next;
 			mes "[Orc Warrior]";
-			mes "Now...";
+			mes "所以……";
 			mes "Let me tell you";
 			mes "more about the";
 			mes "Orc Tribe.";
@@ -3136,7 +3136,7 @@ OnTouch_:
 			delitem 909,1000; //Jellopy
 			set orcs_hero_hat,10;
 			mes "[Orc Warrior]";
-			mes "Now...";
+			mes "所以……";
 			mes "If you want";
 			mes "to hear more,";
 			mes "go bring me";
@@ -3198,11 +3198,11 @@ OnTouch_:
 				mes "These Orchish Vouchers you have been collecting are the true token of Orc warriors. We recognize an Orc who won over 1,000 battles as a true Orc Warrior.";
 				next;
 				mes "[Orc Warrior]";
-				mes "Still...";
+				mes "不過……";
 				mes "You're a human, so I don't give we can give you that honor so easily...";
 				next;
 				mes "[Orc Warrior]";
-				mes "Alright...";
+				mes "好吧……";
 				mes "Go win over 10,000 battles.";
 				next;
 				mes "[Orc Warrior]";
@@ -3261,7 +3261,7 @@ OnTouch_:
 			mes "If you wish, you may rest here. " + orcs_hero_hat2 + " victories over Orc Warriors are recognized by our tribe.";
 			next;
 			mes "[Orc Warrior]";
-			mes "Do you wish to";
+			mes "你想要";
 			mes "record your current";
 			mes "victory with me?";
 			next;
@@ -3283,7 +3283,7 @@ OnTouch_:
 				}
 				else {
 					mes "[Orc Warrior]";
-					mes "Now...";
+					mes "所以……";
 					mes "You won over";
 					mes "10,000 battles";
 					mes "with Orcs.";
@@ -3403,7 +3403,7 @@ OnTouch_:
 	else if (orcs_hero_hat == 15) {
 		if (countitem(968) > 99) {
 			mes "[Orc Warrior]";
-			mes "Ah...";
+			mes "啊……";
 			mes "I knew you would succeed!";
 			next;
 			mes "[Orc Warrior]";
@@ -3467,7 +3467,7 @@ OnTouch_:
 			}
 		}
 		mes "[Orc Warrior]";
-		mes "Hm...";
+		mes "嗯……";
 		mes "Struggling, are you?";
 		next;
 		mes "[Orc Warrior]";
@@ -3507,7 +3507,7 @@ in_orcs01,162,33,1	script	Orc Hero#1	1087,2,2,{
 OnTouch_:
 	if (checkweight(1201,1) == 0) {
 		mes "- Wait a minute !! -";
-		mes "- Currently you're carrying -";
+		mes "－你目前攜帶的物品－";
 		mes "- too many items with you. -";
 		mes "- Please try again -";
 		mes "- after you lose some weight. -";
@@ -3571,7 +3571,7 @@ OnTouch_:
 					mes "Good, that's a good decision. I will give this back to him. Muhahahahaha... I didn't expect to see this thing again.";
 					next;
 					mes "[Orc Hero]";
-					mes "Okay...";
+					mes "好的……";
 					mes "Let me give you";
 					mes "something useful!";
 					next;
@@ -3610,7 +3610,7 @@ OnTouch_:
 		mes "our most basic customs!";
 		next;
 		mes "[Orc Hero]";
-		mes "Grrrr...";
+		mes "咕嚕……";
 		mes "Come on!";
 		mes "Let's meet outside west of the forest, and I'll test your strength again!";
 		close;

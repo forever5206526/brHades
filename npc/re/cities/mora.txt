@@ -115,14 +115,14 @@ mora,98,104,5	script	Moved Raffle#podo	516,{
 
 mora,102,107,5	script	Relieved Raffle#podo	517,{
 	mes "[Relieved Raffle]";
-	mes "Wow~!";
+	mes "哇～！";
 	mes "This is exciting.";
 	mes "He woke up safe and sound again!";
 	mes "Well, I'm sure he will next time!";
 	mes "...";
 	next;
 	mes "[Relieved Raffle]";
-	mes "Eh?";
+	mes "咦？";
 	close;
 }
 
@@ -130,10 +130,10 @@ mora,101,107,5	script	Excited Raffle#podo	518,{
 	mes "[Excited Raffle]";
 	mes "Wow~";
 	mes "The story is no fun at all.";
-	mes "Wow~!";
+	mes "哇～！";
 	mes "But it's as if we were singing in chorus -";
 	mes "it's really fun.";
-	mes "Wow~!";
+	mes "哇～！";
 	close;
 }
 
@@ -1112,7 +1112,7 @@ mora,43,127,3	script	Innkeeper#mora_inn	522,{
 		mes "My my, I need some rest also.";
 		mes "The rate is 5000 zeny. Do you want a room?";
 		next;
-		switch(select("Yes:No")) {
+		switch(select("是:否")) {
 		case 1:
 			if (Zeny < 5000) {
 				mes "[Innkeeper]";

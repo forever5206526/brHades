@@ -547,7 +547,7 @@ malaya,169,350,5	script	Imelda#malaya	475,{
 	} else if (malaya_hi == 20) {
 		mes "[Imelda]";
 		mes "Aren't you the hero who recently got on the villagers good side with the cheap foreign Holy Artifact?";
-		mes "What's up?";
+		mes "怎麼了？";
 		next;
 		select ("You want to make a traditional Spiritual Protection?");
 		mes "[Imelda]";
@@ -562,7 +562,7 @@ malaya,169,350,5	script	Imelda#malaya	475,{
 		case 1:
 			if (BaseLevel < 100) {
 				mes "[Imelda]";
-				mes "Of course.";
+				mes "當然。";
 				mes "And to get help from someone as... weak as you is not such a good idea.";
 				next;
 				mes "[Imelda]";
@@ -717,7 +717,7 @@ malaya,169,350,5	script	Imelda#malaya	475,{
 		close;
 	} else {
 		mes "[Imelda]";
-		mes "Hello there.";
+		mes "你好。";
 		mes "Did you enjoy the scenery of Malaya?";
 		mes "It's nice to have a chat with friends on a Jeepney.";
 		next;
@@ -1262,7 +1262,7 @@ malaya,224,267,3	script	Romel#malaya	573,{
 		close;
 	} else {
 		mes "[Romel]";
-		mes "Hello there.";
+		mes "你好。";
 		switch(rand(1, 6)) {
 		case 1:
 			mes "Ha ha, I had a dream last night, you see, and there was " + $malayaNames$[0] + " in the dream. Ha ha... Strange indeed...";
@@ -1449,7 +1449,7 @@ malaya,223,267,5	script	Talah#malaya	941,{
 			close;
 		} else {
 			mes "[Talah]";
-			mes "Umm...";
+			mes "嗯……";
 			mes "The one you gave before still keeps Talah safe.";
 			mes "I'm okay.";
 			close;
@@ -2038,7 +2038,7 @@ malaya,119,217,3	script	Blacksmith Pandoi	538,{
 						close;
 					}
 					mes "[Pandoi]";
-					mes "I knew it!";
+					mes "我就知道！";
 					mes "Teach those things at the hospital some manners...";
 					mes "And bring back 10 Silver Bracelets, please.";
 					setquest 7393;
@@ -2364,7 +2364,7 @@ malaya,326,68,2	script	Pedro the Sailor	100,{
 			close;
 		} else if (malaya_diwata == 5) {
 			mes "[Pedro the Sailor]";
-			mes "I see.";
+			mes "我明白了。";
 			mes "Perhaps the Ferry can move again...";
 			mes "Thank you for all you've done for us.";
 			next;
@@ -2393,7 +2393,7 @@ malaya,326,68,2	script	Pedro the Sailor	100,{
 				next;
 				if (select("Use.:That's a rip off!") == 2) {
 					mes "[Pedro the Sailor]";
-					mes "What?!";
+					mes "什麼？！";
 					mes "How much do you pay for the Alberta Liner to get here!?";
 					mes "Call this a rip off... You think I'm doing charity?";
 					close;
@@ -2405,7 +2405,7 @@ malaya,326,68,2	script	Pedro the Sailor	100,{
 					close;
 				}
 				mes "[Pedro the Sailor]";
-				mes "Thank you~";
+				mes "謝謝你～";
 				mes "Let's go before the ghosts come back!";
 				set Zeny, Zeny - 1000;
 				close2;
@@ -2654,7 +2654,7 @@ OnTouch:
 				}
 				cutin "malaya_diwata01", 2;
 				mes "[Diwata]";
-				mes "Get lost!";
+				mes "滾開！";
 				mes "What? Oh, it's you.";
 				mes "Those hillbillies came back again!";
 				mes "I'm going to kill them!";
@@ -2948,7 +2948,7 @@ ma_fild01,239,253,3	script	Dhong the Guard	570,{
 				next;
 				if (select("Alright.:Sorry.") == 2) {
 					mes "[Dhong the Guard]";
-					mes "I see.";
+					mes "我明白了。";
 					mes "Vantai!";
 					mes "No treat for you today..!!";
 					next;
@@ -2964,7 +2964,7 @@ ma_fild01,239,253,3	script	Dhong the Guard	570,{
 				mes "That reminds me. You'll need Holy Water for the purification ritual.";
 				next;
 				mes "[Dhong the Guard]";
-				mes "Take your time.";
+				mes "慢慢來。";
 				mes "Look here. Vantai likes it too.";
 				setquest 7406;
 				close;
@@ -2976,7 +2976,7 @@ ma_fild01,239,253,3	script	Dhong the Guard	570,{
 
 ma_fild01,238,257,2	script	Guard Dog Vantai	972,{
 	mes "[Vantai]";
-	mes "Grrrrrrr...";
+	mes "吼吼吼……";
 	mes " ";
 	mes "(He is intimidated by you.)";
 	close;
@@ -3542,7 +3542,7 @@ ma_fild01,238,198,4	script	Tikbalang Expert#malaya	582,{
 				mes "Yiiiiiiiiiiii! Yap!";
 				next;
 				specialeffect EF_SONICBLOW2;
-				select("Huh?");
+				select("咦？");
 				mes "[Tikbalang Expert]";
 				mes "The '^F80835Tikbalang Belt^000000' is already created.";
 				close;
@@ -3799,7 +3799,7 @@ ma_fild01,158,243,6	script	Tribe Blacksmith#malaya	582,{
 	mes "[Bayani]";
 	mes "^0000FFOnce your item is refined, the refinement level will be ^FF00000^0000FF and the item will be upgraded.^000000 You get this part?";
 	next;
-	if (select("No.:Yes.") == 1) {
+	if (select("否。:是。") == 1) {
 		mes "[Bayani]";
 		mes "What? You didn't know this? Then, read through my instructions and come back again.";
 		close;
@@ -3809,7 +3809,7 @@ ma_fild01,158,243,6	script	Tribe Blacksmith#malaya	582,{
 	mes "^0000FFEquipping the Kalasag, Buwaya Sack Cloth, Bakonawa Scale Armor, and Bangungot Boots of Nightmare all at once will lose the ^FF0000Set Effects^0000FF.^000000";
 	mes "Do you understand this point?";
 	next;
-	if (select("No.:Yes.") == 1) {
+	if (select("否。:是。") == 1) {
 		mes "[Bayani]";
 		mes "What? You didn't know this? Then, read through my instructions and come back again.";
 		close;
@@ -3848,50 +3848,50 @@ malaya,305,281,3	script	Guard#buwaya	570,7,7,{
 		mes "- Would there be anyone to talk to in the village? -";
 		close;
 	} else if (malaya_hi < 20) {
-		mes "[Guard]";
+		mes "[守衛]";
 		mes "There is a small area called ^3131FFBaryo Mahiwaga^000000 outside of Port Malaya.";
 		mes "The place is closer to mother nature than what we have here.";
 		next;
-		mes "[Guard]";
+		mes "[守衛]";
 		mes "On the other hand, the area is full of fierce monsters. Take care of yourself while you're traveling there.";
 		close;
 	}
 	if (malaya_buwaya == 0) {
-		mes "[Guard]";
+		mes "[守衛]";
 		mes "There are more people leaving the village secretly these days. Are you also heading for the woods to look for the mysterious treasure?";
 		next;
 		if (BaseLevel < 100) {
-			mes "[Guard]";
+			mes "[守衛]";
 			mes "I take that back. On second thought, I don't think a weakling like you would even dare to go there.";
 			next;
-			mes "[Guard]";
+			mes "[守衛]";
 			mes "You'd better hold tight to your mommy's hand if you want to go outside of Port Malaya or else the monsters will eat you alive. Ha ha.";
 			close;
 		}
-		mes "[Guard]";
+		mes "[守衛]";
 		mes "Is that why there are more outsiders here these days? Now don't be sneaky and a know-it-all. How would you know if I'd offered to take you around?";
 		next;
 		if (select("Treasure?:Ignore.") == 2) {
-			mes "[Guard]";
+			mes "[守衛]";
 			mes "Are you ignoring me? Bah.";
 			close;
 		}
-		mes "[Guard]";
+		mes "[守衛]";
 		mes "Oh, so you aren't here to look for treasure?";
 		next;
-		mes "[Guard]";
+		mes "[守衛]";
 		mes "I hear people are talking about a mysterious treasure hidden deep in the woods.";
 		set malaya_buwaya,1;
 		setquest 2271;
 		next;
 	}
 	if (malaya_buwaya == 1) {
-		mes "[Guard]";
+		mes "[守衛]";
 		mes "Do you see that group of people over there? They always gather and talk about it every day.";
 		mes "Try talking to them if you are interested, too.";
 		close;
 	}
-	mes "[Guard]";
+	mes "[守衛]";
 	mes "So the talk about treasure was just a rumor? I'm not asking because I want to be rich overnight. Ha ha.";
 	close;
 OnTouch:
@@ -4030,7 +4030,7 @@ ma_in01,47,101,3	script	Totoy#buwaya	577,7,7,{
 		mes "Who's there?";
 		next;
 		mes "[" + strcharinfo(0) + "]";
-		mes "I am " + strcharinfo(0) + ". You are Totoy, right? People say you've found a treasure. Is it true?";
+		mes "我是 " + strcharinfo(0) + ". You are Totoy, right? People say you've found a treasure. Is it true?";
 		next;
 		mes "[Totoy]";
 		mes "What treasure?";
@@ -4197,14 +4197,14 @@ ma_in01,47,101,3	script	Totoy#buwaya	577,7,7,{
 		next;
 		mes "[Totoy]";
 		mes "Did you bring Ed back?";
-		mes "Thank you so much!";
+		mes "真的非常感謝你！";
 		mes "You didn't see the monster, did you?";
 		next;
 		mes "[" + strcharinfo(0) + "]";
 		mes "The monster is called Buwaya. I told the Guard about the monster. You better not go near the place again.";
 		next;
 		mes "[Totoy]";
-		mes "Okay!";
+		mes "好！";
 		mes "He he. Ed, the woods are too dangerous so we can't go there for bugs anymore.";
 		next;
 		mes "[Dog]";
@@ -4224,7 +4224,7 @@ ma_in01,47,101,3	script	Totoy#buwaya	577,7,7,{
 		select("You are a " + ((Sex == SEX_MALE) ? "boy" : "girl") + ", aren't you?");
 		emotion ET_HUK, playerattached();
 		mes "[Totoy]";
-		mes "Huh?";
+		mes "咦？";
 		if (Sex == SEX_FEMALE) {
 			mes "Totoy is a girl, and you are a boy.";
 			mes "You're not a boy?";
@@ -4480,7 +4480,7 @@ malaya,291,152,3	script	#buwaya_soil	557,{
 			next;
 			mes "[" + strcharinfo(0) + "]";
 			mes "Ouch!";
-			mes "What is this?";
+			mes "這是什麼？";
 			next;
 			mes "[Master of Hunting]";
 			mes "Ho! This is huge! And so dense that it can easily scratch steel!";
@@ -4781,7 +4781,7 @@ ma_fild02,312,259,3	script	Dog#buwaya	81,{
 		enablenpc "Guard#buwayacave";
 		specialeffect2 EF_MVP;
 		next;
-		mes "[Guard]";
+		mes "[守衛]";
 		mes "Job well done!";
 		mes "So Buwaya lives in remote place like this. I will make sure this information goes to the Guard Leader!";
 		disablenpc "Guard#buwayacave";
@@ -6525,7 +6525,7 @@ sec_in02,10,16,5	script	Bakonawa Intro Helper	543,{
 	next;
 	switch(select("Reset all quests:Just before the end of first quest:Reset secondary quest:Distribution of lost belongings:Just after hunting")) {
 	case 1:
-		mes "Here you go!";
+		mes "拿去吧！";
 		set malaya_bakona1,0;
 		set malaya_bakona2,0;
 		for(set .@i,1174; .@i<=1193; set .@i,.@i+1) {
@@ -6535,7 +6535,7 @@ sec_in02,10,16,5	script	Bakonawa Intro Helper	543,{
 		close;
 	case 2:
 		mes "[Briquet Scheme]";
-		mes "Here you go!";
+		mes "拿去吧！";
 		set malaya_bakona1,6;
 		for(set .@i,1174; .@i<=1178; set .@i,.@i+1) {
 			if (checkquest(.@i) > -1)
@@ -6545,7 +6545,7 @@ sec_in02,10,16,5	script	Bakonawa Intro Helper	543,{
 		close;
 	case 3:
 		mes "[Briquet Scheme]";
-		mes "Here you go!";
+		mes "拿去吧！";
 		set malaya_bakona2,0;
 		for(set .@i,1180; .@i<=1193; set .@i,.@i+1) {
 			if (checkquest(.@i) > -1)
@@ -6554,12 +6554,12 @@ sec_in02,10,16,5	script	Bakonawa Intro Helper	543,{
 		close;
 	case 4:
 		mes "[Briquet Scheme]";
-		mes "Here you go!";
+		mes "拿去吧！";
 		getitem 6520,17; //Lost_Belongings
 		close;
 	case 5:
 		mes "[Briquet Scheme]";
-		mes "Here you go!";
+		mes "拿去吧！";
 		set malaya_bakona2,8;
 		setquest 1187;
 		for(set .@i,1178; .@i<=1193; set .@i,.@i+1) {
@@ -6615,7 +6615,7 @@ function	script	F_Malaya_Nurse	{
 		next;
 		select("Tell her about the talisman.");
 		mes "[Nurse Las]";
-		mes "Yes!";
+		mes "是！";
 		mes "I have an idea.";
 		mes "How about we stick that one over the one we saw on the 2nd floor door?";
 		emotion ET_AHA;
@@ -6627,7 +6627,7 @@ function	script	F_Malaya_Nurse	{
 		callsub L_Warp, getarg(0), 1;
 	} else if (malaya_bang == 35) {
 		mes "[Nurse Las]";
-		mes "Yes!";
+		mes "是！";
 		mes "I have an idea.";
 		mes "How about we stick that one over the one we saw on the 2nd floor door?";
 		emotion ET_AHA;
@@ -6702,7 +6702,7 @@ function	script	F_Malaya_Nurse	{
 				callsub L_Warp, getarg(0);
 			case 2:
 				mes "[Nurse Maenne]";
-				mes "Hmmm...";
+				mes "嗯……";
 				close2;
 				cutin "",255;
 				end;
@@ -6865,7 +6865,7 @@ malaya,55,72,4	script	Nurse#ma_n1	569,{
 		switch(select("Yes.:No.")) {
 		case 1:
 			mes "[Nurse]";
-			mes "Oh~";
+			mes "哦～";
 			mes "I'm so glad!";
 			mes "I was literally waiting all day for someone to some by.";
 			cutin "malaya_nurseA02",2;
@@ -6936,7 +6936,7 @@ malaya,55,72,4	script	Nurse#ma_n1	569,{
 			case 3:
 				mes "[Nurse]";
 				mes "Yes, you must be busy.";
-				mes "Oh, well.";
+				mes "哦，好吧。";
 				mes "I'll let you be on your way.";
 				mes "Don't mind me. *Sob*";
 				emotion ET_CRY;
@@ -6999,7 +6999,7 @@ malaya,55,72,4	script	Nurse#ma_n1	569,{
 		case 2:
 			mes "[Nurse]";
 			mes "Yes, you must be busy.";
-			mes "Oh, well.";
+			mes "哦，好吧。";
 			mes "I'll let you be on your way.";
 			mes "Don't mind me. *Sob*";
 			emotion ET_CRY;
@@ -7083,7 +7083,7 @@ malaya,55,72,4	script	Nurse#ma_n1	569,{
 		next;
 		mes "[Nurse Las]";
 		mes "Hmmm!";
-		mes "I can't stand it anymore!";
+		mes "我再也受不了了！";
 		emotion ET_FRET;
 		next;
 		mes "[Nurse Las]";
@@ -7315,7 +7315,7 @@ malaya,55,72,4	script	Nurse#ma_n1	569,{
 	} else if (malaya_bang == 15) {
 		mes "[Nurse Las]";
 		mes "Hey... ummm...";
-		mes "You know...";
+		mes "你知道嗎……";
 		mes "Could you give that old lady a visit?";
 		cutin "malaya_nurseA04",2;
 		next;
@@ -7448,7 +7448,7 @@ ma_dun01,35,108,4	script	Nurse#ma_n2	569,{
 	}
 	mes "[Nurse]";
 	mes "I want to be left alone.";
-	mes "Please leave.";
+	mes "請離開。";
 	close2;
 	warp "malaya",58,76;
 	end;
@@ -7484,7 +7484,7 @@ ma_dun01,152,23,4	script	Suspicious Wooden Stick::MalayaStick0	858,{
 		mes "The annoying talismans are gone!";
 		next;
 		mes "[Nurse Las]";
-		mes "*Giggle*";
+		mes "*咯咯笑*";
 		next;
 		mes "[Nurse Las]";
 		mes "Human's are so dumb. You show them a pretty little helpless look and they fall for it.";
@@ -7765,7 +7765,7 @@ malaya,210,200,5	script	Dr. Boon#ma	865,{
 		close;
 	} else {
 		mes "[Dr. Boon]";
-		mes "*Sigh*";
+		mes "*唉*";
 		mes "The work... It never ends...";
 		mes "How am I supposed to handle all these patients on my own?";
 		next;
@@ -8531,7 +8531,7 @@ ma_fild01,179,260,2	script	Festival Helper Boy#pin	577,{
 		close;
 	}
 	if (.@i < 3) {
-		mes "I am "+(.@total - getd("$malaya_pintados_0"+.@i))+" short of "+.@name$+". How many did you bring?";
+		mes "我是 "+(.@total - getd("$malaya_pintados_0"+.@i))+" short of "+.@name$+". How many did you bring?";
 		next;
 		switch(select("One?!:Enter quantity.")) {
 		case 1:
@@ -8558,7 +8558,7 @@ ma_fild01,179,260,2	script	Festival Helper Boy#pin	577,{
 			close;
 		}
 	} else {
-		mes "I am "+(.@total - getd("$malaya_pintados_0"+.@i))+" short of Dyestuffs. What kind of Dyestuff did you bring?";
+		mes "我是 "+(.@total - getd("$malaya_pintados_0"+.@i))+" short of Dyestuffs. What kind of Dyestuff did you bring?";
 		next;
 		for(set .@j,0; .@j<getarraysize(.@items); set .@j,.@j+1)
 			set .@menu$, .@menu$+getitemname(.@items[.@j])+" (^FF0000"+countitem(.@items[.@j])+"^000000):";

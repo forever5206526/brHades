@@ -42,7 +42,7 @@
 airplane,47,61,7	script	Crewman	4_M_ZONDAOYAJI,{
 	mes "[Kain Himere]";
 	if (kain_ticket == 4) {
-		mes "Ah...";
+		mes "啊……";
 		mes "Here it is!";
 		next;
 		mes "[Kain Himere]";
@@ -172,7 +172,7 @@ airplane,47,61,7	script	Crewman	4_M_ZONDAOYAJI,{
 			mes "[Kain Himere]";
 			mes "^666666*Sob...*^000000";
 			mes "E-excuse me...";
-			mes "^666666*Sniff*^000000";
+			mes "^666666*抽鼻子*^000000";
 			next;
 			switch(select("What the hell...?:What's wrong?")) {
 			case 1:
@@ -226,7 +226,7 @@ airplane,47,61,7	script	Crewman	4_M_ZONDAOYAJI,{
 				select("I'm sorry to hear that.");
 				next;
 				mes "[Kain Himere]";
-				mes "Yeah...";
+				mes "是啊……";
 				mes "I was really devastated";
 				mes "when it happened. Those";
 				mes "were probably the worst";
@@ -359,7 +359,7 @@ airplane,47,61,7	script	Crewman	4_M_ZONDAOYAJI,{
 			mes "*Cou--TARSHA--Cough*^000000";
 			next;
 			mes "[Kain Himere]";
-			mes "What the...?";
+			mes "什麼……？";
 			mes "Wait. T-Tarsha...";
 			mes "Why does it feel like that";
 			mes "name means something?";
@@ -367,7 +367,7 @@ airplane,47,61,7	script	Crewman	4_M_ZONDAOYAJI,{
 		}
 		next;
 		mes "["+strcharinfo(0)+"]";
-		mes "You know...";
+		mes "你知道嗎……";
 		mes "I met a little girl in Einbroch";
 		mes "who was singing the ''Miner's";
 		mes "Song.'' It seems her mother";
@@ -508,7 +508,7 @@ OnTouch_:
 	if (kain_ticket == 5) {
 		kain_ticket = 6;
 		mes "["+strcharinfo(0)+"]";
-		mes "Excuse me...?";
+		mes "不好意思……？";
 		next;
 		mes "^3355FFNo one's here!^000000";
 		next;
@@ -519,7 +519,7 @@ OnTouch_:
 		mes "here if he won't come back.";
 		next;
 		mes "["+ strcharinfo(0) +"]";
-		mes "Oh well...";
+		mes "唉……";
 		mes "I guess I can";
 		mes "just give this";
 		mes "back to Kain";
@@ -671,7 +671,7 @@ ein_in01,123,94,1	script	Theo Cherno	4_M_REPAIR,{
 		mes "I can thank you...";
 	} else {
 		mes "[Theo Cherno]";
-		mes "Hmm...";
+		mes "嗯……";
 		mes "Can we talk later?";
 		mes "I'm pretty busy trying";
 		mes "to fix this thing at";
@@ -922,7 +922,7 @@ ein_in01,125,99,3	script	Tarsha Cherno	4_F_EINWOMAN,{
 		mes "thank you, kind adventurer.";
 	} else {
 		mes "[Tarsha Cherno]";
-		mes "I'm sorry, but";
+		mes "很抱歉，";
 		mes "we're pretty busy.";
 		mes "Please excuse us~";
 	}
@@ -948,7 +948,7 @@ function	script	F_Cherno	{
 	emotion ET_SWEAT, getnpcid(0, "Tarsha Cherno");
 	next;
 	mes "[Theo Cherno]";
-	mes "Honey...";
+	mes "親愛的……";
 	mes "I think there's";
 	mes "a critical structural";
 	mes "problem with the joint.";
@@ -965,7 +965,7 @@ function	script	F_Cherno	{
 	next;
 	emotion ET_QUESTION, getnpcid(0, "Tarsha Cherno");
 	mes "[Tarsha Cherno]";
-	mes "Oh~";
+	mes "哦～";
 	mes "I didn't know we";
 	mes "had a guest. Hello,";
 	mes "how are you doing?";
@@ -1034,7 +1034,7 @@ function	script	F_Cherno	{
 		next;
 		mes "[Tarsha Cherno]";
 		mes ""+ strcharinfo(0) +",";
-		mes "I appreciate your";
+		mes "我很感謝你的";
 		mes "concern for us. Would";
 		mes "you stay for a cup of tea?";
 		next;
@@ -1053,7 +1053,7 @@ function	script	F_Cherno	{
 		mes "hoping we create a machine that could make miners' lives safer...";
 		next;
 		mes "["+ strcharinfo(0) +"]";
-		mes "Ah...";
+		mes "啊……";
 		mes "So that's why";
 		mes "there's so many";
 		mes "interesting things";
@@ -1108,7 +1108,7 @@ ein_in01,121,99,3	script	Mirror#ein	HIDDEN_NPC,{
 				break;
 			case 2:
 				mes "["+strcharinfo(0)+"]";
-				mes "Whoa...";
+				mes "哇……";
 				mes "So that's why the";
 				mes "ladies keep looking";
 				mes "at me. I'm a walking";
@@ -1176,7 +1176,7 @@ ein_in01,121,99,3	script	Mirror#ein	HIDDEN_NPC,{
 				next;
 				mes "["+strcharinfo(0)+"]";
 				mes "Well now...!";
-				mes "Are you sure?";
+				mes "你確定嗎？";
 				mes "Because my face looks";
 				mes "freakin' immaculate! And";
 				mes "it's like, I'm almost too sexy!";
@@ -1407,7 +1407,7 @@ ein_in01,117,80,5	script	Unidentified Machine#as	HIDDEN_NPC,{
 		if (select("Fix an Item", "Cancel.") == 1) {
 			if (getbrokenid(1) == 0) {
 				mes "*Beep-*";
-				mes "You have";
+				mes "你總共有";
 				mes "nothing to fix.";
 				close;
 			}
@@ -1419,7 +1419,7 @@ ein_in01,117,80,5	script	Unidentified Machine#as	HIDDEN_NPC,{
 			mes "of " + .@total + " damaged items.";
 			mes "Shall I repair them?";
 			next;
-			if (select("Yes", "No") == 1) {
+			if (select("是", "否") == 1) {
 				getinventorylist;
 				for (.@i = 0; .@i < @inventorylist_count; .@i++)
 					.@total2 = .@total2 + @inventorylist_attribute[.@i];
@@ -1876,7 +1876,7 @@ airplane_01,238,154,3	script	Airship Captain#01	4_M_REINDEER,{
 				switch (select("No, not really...:Yes, I really want to know!")) {
 				case 1:
 					mes "[Tarlock]";
-					mes "Hahahaha~";
+					mes "哈哈哈哈～";
 					mes "Maybe someday you'll";
 					mes "figure out how this Airship";
 					mes "is able to stay aloft and";
@@ -2243,7 +2243,7 @@ airplane,236,163,5	script	Airship Captain#03	4_M_REINDEER,{
 			next;
 			mes "[Ferlock]";
 			mes "^333333*Phew...*^000000";
-			mes "Would you give me";
+			mes "你能不能給我";
 			mes "a moment to catch";
 			mes "my breath before";
 			mes "I continue? Yes,";
@@ -2444,7 +2444,7 @@ airplane,236,163,5	script	Airship Captain#03	4_M_REINDEER,{
 					mes "see these things again";
 					mes "if it weren't for you~";
 					next;
-					mes "^3355FFYou have received";
+					mes "^3355FF你收到了";
 					mes "Captain Ferlock's letter";
 					mes "to deliver to his elder";
 					mes "brother, Captain Tarlock.^000000";
@@ -2889,7 +2889,7 @@ airplane,33,69,4	script	Kaci	1_F_MERCHANT_01,{
 	if (hg_ma1 == 3) {
 		mes "You must be sooo";
 		mes "bored, adventurer~";
-		mes "How would you like";
+		mes "你想不想";
 		mes "to play a game of Dice?";
 		next;
 		select("Do you know a guy named Thierry?");
@@ -2955,7 +2955,7 @@ airplane,33,69,4	script	Kaci	1_F_MERCHANT_01,{
 	else if (lhz_heart == 2) {
 		mes "You must be sooo";
 		mes "bored, adventurer~";
-		mes "How would you like";
+		mes "你想不想";
 		mes "to play a game of Dice?";
 		next;
 		select("Give her the letter from Hallen.");
@@ -3126,7 +3126,7 @@ airplane,33,69,4	script	Kaci	1_F_MERCHANT_01,{
 	} else {
 		mes "You must be sooo";
 		mes "bored, adventurer~";
-		mes "How would you like";
+		mes "你想不想";
 		mes "to play a game of Dice?";
 		next;
 		callfunc "applegamble","Kaci";
@@ -3340,7 +3340,7 @@ OnTouch_:
 			}
 			mes "[Security System]";
 			mes "Beeeeep!";
-			mes "Incorrect password.";
+			mes "密碼錯誤。";
 			mes " ";
 			switch (.@retry) {
 				case 1: mes "Initialing 2nd attempt...^000000"; break;

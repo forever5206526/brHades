@@ -97,7 +97,7 @@ moc_para01,26,95,5	script	Roel#sara	4_M_ROEL,{
 			next;
 			if (select( "No.", "Give up." ) == 1) {
 				mes "[Roel]";
-				mes "That's the spirit!";
+				mes "這才像話！";
 				close3;
 			}
 			erasequest 13181;
@@ -151,9 +151,9 @@ moc_para01,29,95,5	script	Runane#sara	4_F_RUNAIN,{
 	switch( select( .@menu$, "Enter " + .@md_name$ + ".", "Cancel." ) ) {
 	case 1:
 		if (instance_create(.@md_name$) < 0) {
-			mes "Party Name: " + getpartyname( getcharid(1) );
-			mes "Party Leader: " + strcharinfo(0);
-			mes "^0000ff" + .@md_name$ + " ^000000- Reservation Failed!";
+			mes "隊伍名稱：" + getpartyname( getcharid(1) );
+			mes "隊伍隊長：" + strcharinfo(0);
+			mes "^0000ff" + .@md_name$ + " ^000000－預約失敗！";
 			close3;
 		}
 		mes "[Runane]";
@@ -177,7 +177,7 @@ moc_para01,29,95,5	script	Runane#sara	4_F_RUNAIN,{
 			mes "^ff0000Your party leader has not yet created a Time Crack.^000000";
 			close3;
 		case IE_OTHER:
-			mes "An unknown error has occurred.";
+			mes "發生未知錯誤。";
 			close3;
 		case IE_OK:
 			setquest 13182;// Nightmarish Jitterbug: Waiting
@@ -1798,7 +1798,7 @@ OnTouch_:
 			npctalk "Mingmin: You're not reacting. Maybe the mushroom is not poisonous after all. Maybe I should try one...";
 			next;
 			mes "[Mingmin]";
-			mes "Hm...";
+			mes "嗯……";
 			npctalk "Mingmin: Hm...";
 			next;
 			mes "[Mingmin]";
@@ -1821,7 +1821,7 @@ OnTouch_:
 			npctalk "Mingmin: I should try one.";
 			next;
 			mes "[Mingmin]";
-			mes "Hm...";
+			mes "嗯……";
 			npctalk "Mingmin: Hm...";
 			next;
 			mes "[Mingmin]";
@@ -3687,7 +3687,7 @@ OnStop:
 	disablenpc .@ferre$;
 	cutin "nines01",0;
 	mes "[Newoz]";
-	mes "Bye.";
+	mes "再見。";
 	npctalk "Newoz: Bye.";
 	next;
 	cutin "rote01",2;
@@ -3905,7 +3905,7 @@ OnStop:
 	disable_items;
 	if (!checkweight(18122,1) || (MaxWeight - Weight) < 1000) {// custom - officially no check of the weight
 		mes "- Wait a minute !! -";
-		mes "- Currently you're carrying -";
+		mes "－你目前攜帶的物品－";
 		mes "- too many items with you. -";
 		mes "- Please try again -";
 		mes "- after you lose some weight. -";

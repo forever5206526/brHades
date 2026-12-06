@@ -49,46 +49,46 @@
 
 in_moc_16,19,33,1	script	Guildsman#asn	55,{
 	if (Upper == 1) {
-		mes "[Ferocious-looking guy]";
-		mes "Hm? You....?";
-		mes "I sense that you're different than most people...";
+		mes "[凶狠男子]";
+		mes "嗯？你……？";
+		mes "我感覺你和一般人不太一樣……";
 		next;
-		mes "[Ferocious-looking guy]";
-		mes "I've never met anyone as intimidating as you! For some reason, I don't like you. I think you should leave!";
+		mes "[凶狠男子]";
+		mes "我從未遇過像你這麼有威懾力的人！不知為何，我不太喜歡你。我看你還是離開吧！";
 		close;
 	}
 	if (SkillPoint) {
-		mes "[Ferocious-looking guy]";
-		mes "You can't change your job if you have any unused skill points from the 1st job. You better go and use those up first.";
+		mes "[凶狠男子]";
+		mes "如果你還有一轉時剩餘的技能點，就不能轉職。先把技能點全部用完再來吧。";
 		close;
 	}
 	if (ASSIN_Q == 4) {
-		mes "[Ferocious-looking guy]";
-		mes "Oh, stop making that face. Can you really be in that much pain?";
+		mes "[凶狠男子]";
+		mes "哦，別擺出那種表情。真的有那麼痛嗎？";
 		next;
-		mes "[Ferocious-looking guy]";
-		mes "Wah wah wah, you're hurting, I can see that. Look, I'll restore HP and SP. Happy?";
+		mes "[凶狠男子]";
+		mes "哇哇哇，看得出來你很痛。看，我幫你恢復 HP 和 SP。這樣滿意了嗎？";
 		percentheal 100,100;
 		next;
-		mes "[Ferocious-looking guy]";
-		mes "Is it that hard to stay alive?";
-		mes "Why don't you try harder next time? You can't force yourself too hard to become an Assassin...";
+		mes "[凶狠男子]";
+		mes "活下來有這麼困難嗎？";
+		mes "下次再努力一點吧。想成為刺客，也不能把自己逼得太緊……";
 		next;
-		if (select("I will become an Assassin no matter what!:Oh man, I gotta take a break.") == 1) {
-			mes "[Ferocious-looking guy]";
+		if (select("無論如何我都要成為刺客！:唉，我得休息一下。") == 1) {
+			mes "[凶狠男子]";
 			mes "Oh...";
-			mes "Well then,";
-			mes "go for it!";
+			mes "那麼，";
+			mes "放手去做吧！";
 			close2;
 			ASSIN_Q = 0;
 			warp "in_moc_16",19,76;
 			end;
 		}
-		mes "[Ferocious-looking guy]";
-		mes "Take a break? Oh alright, have it your way. When you feel like you're ready to become an Assassin, come back.";
+		mes "[凶狠男子]";
+		mes "想休息嗎？好吧，隨你。等你覺得準備好成為刺客時，再回來吧。";
 		next;
-		mes "[Ferocious-looking guy]";
-		mes "You'll have to walk if you want to get back to town. Oh, and don't forget to save your spawn point, alright?";
+		mes "[凶狠男子]";
+		mes "想回城鎮的話，就得自己走回去。對了，別忘了儲存重生地點，好嗎？";
 		close2;
 		ASSIN_Q = 0;
 		ASSIN_Q2 = 0;
@@ -99,158 +99,158 @@ in_moc_16,19,33,1	script	Guildsman#asn	55,{
 		end;
 	}
 	if (BaseJob == Job_Thief && countitem(1008) == 0 && ASSIN_Q > 7) {
-		mes "[Assassin Expert 'Huey']";
-		mes "Hey, what happened...? How come you didn't bring the ^006699Necklace of Oblivion^000000? You're supposed to carry that with you, so where is it?";
+		mes "[刺客專家「Huey」]";
+		mes "嘿，發生什麼事了……？你怎麼沒有帶來 ^006699遺忘項鍊^000000？你應該隨身帶著它才對，它在哪裡？";
 		next;
-		mes "[Assassin Expert 'Huey']";
-		mes "You get better get that ^006699Necklace of Oblivion^000000 again before the guildmaster finds out! Hurry, and do your best to get it!";
+		mes "[刺客專家「Huey」]";
+		mes "趁公會會長還沒發現，趕快重新取得那條 ^006699遺忘項鍊^000000！快去，盡全力把它找回來！";
 		next;
-		mes "[Assassin Expert 'Huey']";
-		mes "When you finally succeed in getting it, bring it to me! ^666666*Sigh...*^000000";
+		mes "[刺客專家「Huey」]";
+		mes "等你終於拿到它，就把它帶來給我！^666666*嘆氣……*^000000";
 		close;
 	}
 	if (BaseJob == Job_Thief && countitem(1008) > 0 && ASSIN_Q > 7) {
-		mes "[Assassin Expert 'Huey']";
-		mes "Well well well, you got it. Congratulations! But since it's been clearly scratched, I can't accept it. You'll never become an Assassin!";
+		mes "[刺客專家「Huey」]";
+		mes "哎呀哎呀，你拿到了。恭喜！但它上面有明顯的刮痕，我不能接受。你永遠也成不了刺客了！";
 		next;
-		mes "[Assassin Expert 'Huey']";
-		mes "Hahahah~! I'm just joking, don't take it seriously. But I do need to check this necklace with the guildmaster first.";
+		mes "[刺客專家「Huey」]";
+		mes "哈哈哈～！我只是在開玩笑，別當真。不過，我還是得先拿這條項鍊給公會會長確認。";
 		next;
-		mes "[Assassin Expert 'Huey']";
+		mes "[刺客專家「Huey」]";
 		mes "...";
 		next;
-		mes "[Assassin Expert 'Huey']";
+		mes "[刺客專家「Huey」]";
 		mes "...";
 		mes "......";
 		next;
-		mes "[Assassin Expert 'Huey']";
-		mes "Alright!";
-		mes "You've been approved!";
+		mes "[刺客專家「Huey」]";
+		mes "好！";
+		mes "你已經通過認可了！";
 		next;
 		delitem 1008,1; //Frozen_Heart
 		changequest 8007,8008;
 		completequest 8008;
 		callfunc "Job_Change",Job_Assassin;
 		callfunc "F_ClearJobVar";		// clears all job variables for the current player
-		mes "[Assassin Expert 'Huey']";
-		mes "Now! Do your best to be a great Assassin! Travel with faith and kill with dignity. Come by anytime and pay us a visit. Once again, congratulations.";
+		mes "[刺客專家「Huey」]";
+		mes "好了！努力成為一名出色的刺客吧！帶著信念旅行，以尊嚴執行任務。隨時歡迎你回來拜訪。再次恭喜你。";
 		close;
 	}
 	else if (countitem(1008) > 0 && BaseJob == Job_Thief && ASSIN_Q < 7) {
-		mes "[Ferocious-looking guy]";
-		mes "Eh?";
-		mes "What do you want?";
+		mes "[凶狠男子]";
+		mes "咦？";
+		mes "你想做什麼？";
 		next;
-		mes "[Ferocious-looking guy]";
-		mes "I see you're carrying a ^006699Necklace of Oblivion^000000... You want to become an Assassin, don't you? Let me check it...";
+		mes "[凶狠男子]";
+		mes "我看到你帶著 ^006699遺忘項鍊^000000……你想成為刺客，對吧？讓我檢查一下……";
 		next;
-		mes "[Ferocious-looking guy]";
+		mes "[凶狠男子]";
 		mes "...";
 		next;
-		mes "[Ferocious-looking guy]";
+		mes "[凶狠男子]";
 		mes "...";
 		mes "......";
 		next;
-		mes "[Ferocious-looking guy]";
-		mes "Wait a second...";
-		mes "Why you no good BASTARD! THIS IS A FAKE!";
+		mes "[凶狠男子]";
+		mes "等一下……";
+		mes "你這個混帳！這是假的！";
 		next;
-		mes "[Ferocious-looking guy]";
-		mes "How dare you think of trying to trick me with a fake! Are you stupid or what!? I should kill you...";
+		mes "[凶狠男子]";
+		mes "你竟敢拿假貨來騙我！你是笨蛋嗎！？我真該殺了你……";
 		close2;
 		warp "moc_fild16",206,229;
 		end;
 	}
 	else {
-		mes "[Ferocious-looking guy]";
-		mes "What brings you here?";
-		mes "I don't think I like the way you're looking at me... Punk.";
+		mes "[凶狠男子]";
+		mes "你來這裡有什麼事？";
+		mes "我不太喜歡你看我的眼神……小子。";
 		next;
 		if (BaseClass == Job_Novice) {
-			mes "[Ferocious-looking guy]";
-			mes "Hey Newbie. You should really get out of here as soon as you can. I can't guarantee your safety.";
+			mes "[凶狠男子]";
+			mes "嘿，新手。你最好盡快離開這裡。我可無法保證你的安全。";
 			close;
 		}
 		else if (BaseClass == Job_Swordman) {
-			mes "[Ferocious-looking guy]";
-			mes "What brings a man of the sword to this place? Why don't you try smashing stuff somewhere else, ya lunkhead.";
+			mes "[凶狠男子]";
+			mes "一個劍士跑來這裡做什麼？去別的地方砍東西吧，你這笨蛋。";
 			close;
 		}
 		else if (BaseClass == Job_Mage) {
-			mes "[Ferocious-looking guy]";
-			mes "Now what would a magic user be doing here?";
+			mes "[凶狠男子]";
+			mes "那麼，魔法師來這裡做什麼？";
 			next;
-			mes "[Ferocious-looking guy]";
-			mes "There's a library in Prontera and Juno where you're welcome, so why don't you make like a magic trick and disappear?";
+			mes "[凶狠男子]";
+			mes "普隆德拉和朱諾都有歡迎你的圖書館，何不像魔術一樣，立刻消失呢？";
 			close;
 		}
 		else if (BaseClass == Job_Archer) {
-			mes "[Ferocious-looking guy]";
-			mes "Well well well.";
-			mes "Look at that purdy bow.";
+			mes "[凶狠男子]";
+			mes "哎呀哎呀。";
+			mes "看看那把漂亮的弓。";
 			next;
-			mes "[Ferocious-looking guy]";
-			mes "There aren't many Bowmen with the gall to even come close to this place. Well, what do you think you're doin' here?!";
+			mes "[凶狠男子]";
+			mes "敢靠近這地方的弓箭手可不多。說吧，你來這裡做什麼？！";
 			close;
 		}
 		else if (BaseClass == Job_Acolyte) {
-			mes "[Ferocious-looking guy]";
-			mes "I thought something smelled funny. What's a servant of God doing in this place? You don't belong here.";
+			mes "[凶狠男子]";
+			mes "我就覺得有股奇怪的味道。侍奉神的人跑來這裡做什麼？你不屬於這裡。";
 			close;
 		}
 		else if (BaseClass == Job_Merchant) {
-			mes "[Ferocious-looking guy]";
-			mes "We don't like greedy people around these parts. You better sell your stuff somewhere else, Moneybags.";
+			mes "[凶狠男子]";
+			mes "我們這裡不歡迎貪心的人。你的東西最好去別處賣，錢袋子。";
 			close;
 		}
 		else if (BaseJob == Job_Rogue) {
-			mes "[Ferocious-looking guy]";
-			mes "You look like you don't have a care in the world. Well, I hope you enjoy your rest while you stay here. It's okay, since the Rogue and Assassin Guilds have always gotten along pretty well.";
+			mes "[凶狠男子]";
+			mes "你看起來無憂無慮。好吧，希望你在這裡休息愉快。沒關係，因為流氓公會和刺客公會一直相處得不錯。";
 			next;
-			mes "[Ferocious-looking guy]";
-			mes "By the way...";
-			mes "Have you ever seen";
-			mes "a girl named Markie?";
+			mes "[凶狠男子]";
+			mes "對了……";
+			mes "你有沒有見過";
+			mes "一個叫 Markie 的女孩？";
 			next;
-			mes "[Ferocious-looking guy]";
-			mes "Markie...";
-			mes "We promised that we'd be together forever. ^666666*Sigh...*^000000 I don't even think she remembers that promise anymore. Then again, we were pretty young back then...";
+			mes "[凶狠男子]";
+			mes "Markie……";
+			mes "我們曾經約定要永遠在一起。^666666*嘆氣……*^000000 我想她大概早就忘了那個約定。話說回來，那時我們都還很年輕……";
 			close;
 		}
 		else if (BaseJob == Job_Assassin) {
-			mes "[Assassin Expert 'Huey']";
-			mes "Hey, I remember you~";
-			mes "Wasn't your name, umm, I remember 'cause it sounded funny to me...";
+			mes "[刺客專家「Huey」]";
+			mes "嘿，我記得你～";
+			mes "你的名字是不是……嗯，我記得，因為聽起來很有趣……";
 			next;
-			mes "[Assassin Expert 'Huey']";
-			mes ":+:" + strcharinfo(0) + ":+:, right? No wait, just "+ strcharinfo(0) +". Yeah, how's it goin'?";
+			mes "[刺客專家「Huey」]";
+			mes ":+:" + strcharinfo(0) + "，對吧？不，等等，應該是 "+ strcharinfo(0) +"。最近過得如何？";
 			next;
-			mes "[Assassin Expert 'Huey']";
-			mes "Unfortunately, I don't have any requests for you at this time from the guild. Just keep focusing on your training. Till then, see ya.";
+			mes "[刺客專家「Huey」]";
+			mes "很遺憾，公會目前沒有委託你處理的事情。繼續專心訓練吧。那麼，再見。";
 			close;
 		}
 		else if (BaseJob == Job_Thief && JobLevel > 39) {
 			if (SkillPoint) {
-				mes "[Ferocious-looking guy]";
-				mes "You can't change your job if you still have unused skill points from First Job. You better use up those skill points first.";
+				mes "[凶狠男子]";
+				mes "如果你還有一轉時剩餘的技能點，就不能轉職。先把技能點全部用完再來吧。";
 				close;
 			}
 			else {
-				mes "[Ferocious-looking guy]";
-				mes "Hmm...";
-				mes "A Thief...?";
+				mes "[凶狠男子]";
+				mes "嗯……";
+				mes "盜賊……？";
 				next;
-				mes "[Ferocious-looking guy]";
-				mes "And a well-experienced Thief since I can't seem to find my wallet. We do need people like you, you know.";
+				mes "[凶狠男子]";
+				mes "而且還是個經驗豐富的盜賊，因為我的錢包似乎不見了。我們確實需要你這樣的人才。";
 				next;
-				mes "[Ferocious-looking guy]";
-				mes "So how about taking the next step and becoming an Assassin?";
+				mes "[凶狠男子]";
+				mes "那麼，何不踏出下一步，成為刺客呢？";
 				next;
-				switch(select("Yes. I've picked my last pocket.:What's the requirements?:Maybe later, I need to steal some things first.")) {
+				switch(select("是的，我已經偷夠了。:需要什麼條件？:也許晚點吧，我得先去偷點東西。")) {
 				case 1:
-					mes "[Ferocious-looking guy]";
-					mes "It's been a while since I've received a guest. I'm sending";
-					mes "you to the office.";
+					mes "[凶狠男子]";
+					mes "我已經很久沒接待新人了。現在送你";
+					mes "去辦公室。";
 					close2;
 					ASSIN_Q = 0;
 					if (checkquest(8000) != -1) {
@@ -261,260 +261,260 @@ in_moc_16,19,33,1	script	Guildsman#asn	55,{
 					warp "in_moc_16",19,76;
 					end;
 				case 2:
-					mes "[Ferocious-looking guy]";
-					mes "Requirements? Well, first you need to be a Thief. Second, you need to be at least Thief job level 40.";
+					mes "[凶狠男子]";
+					mes "條件嗎？首先，你必須是盜賊。其次，盜賊職業等級至少要達到 40。";
 					next;
-					mes "[Ferocious-looking guy]";
-					mes "And third, you need to pass a test to become an Assassin. You got";
-					mes "all that? If you're sure of your ability as a Thief, you won't have to worry.";
+					mes "[凶狠男子]";
+					mes "第三，你還必須通過刺客測驗。你明白";
+					mes "這些條件了嗎？如果你對自己的盜賊能力有信心，就不用擔心。";
 					close;
 				case 3:
-					mes "[Ferocious-looking guy]";
-					mes "Hmm...";
-					mes "Alright then.";
-					mes "But come back when";
-					mes "you think you're ready.";
+					mes "[凶狠男子]";
+					mes "嗯……";
+					mes "那麼，就這樣吧。";
+					mes "不過，等你覺得";
+					mes "準備好了再回來。";
 					close;
 				}
 			}
 		}
 		else {
-			mes "[Ferocious-looking guy]";
-			mes "Huh. You're not qualified to become an Assassin yet. There are requirements you need to meet first, you know.";
+			mes "[凶狠男子]";
+			mes "哼。你還沒有成為刺客的資格。你得先符合一些條件，知道嗎？";
 			next;
-			mes "[Ferocious-looking guy]";
-			mes "Well, keep training. You need to be at least job level 40, got it? But if you're above job level 40, that will probably be even better.";
+			mes "[凶狠男子]";
+			mes "繼續訓練吧。你的職業等級至少要達到 40，明白嗎？當然，超過 40 級會更好。";
 			close;
 		}
 	}
 }
 
 in_moc_16,25,90,1	script	Guildsman#ASN2	730,2,2,{
-	mes "[Assassin 'Khai']";
-	mes "Umm?!";
+	mes "[刺客「Khai」]";
+	mes "嗯？！";
 	emotion ET_SURPRISE;
 	next;
-	mes "[Assassin 'Khai']";
-	mes "Come closer. I prefer to talk to people face to face. It really irritates me if I have to raise my voice, just so you can hear me.";
-	mes "I feel irritated when somebody talks to me behind my back.";
+	mes "[刺客「Khai」]";
+	mes "靠近一點。我比較喜歡面對面交談。為了讓你聽見而提高音量，真的讓我很煩。";
+	mes "有人在我背後說話，我會覺得很不舒服。";
 	close;
 
 OnTouch_:
 	if (ASSIN_Q2 == 4) {
-		mes "[Assassin 'Khai']";
-		mes "Ehhh?";
-		mes "Didn't you just";
-		mes "pass me a minute ago?";
+		mes "[刺客「Khai」]";
+		mes "咦？";
+		mes "你不是剛才才";
+		mes "從我身邊經過嗎？";
 		next;
-		mes "[Assassin 'Khai']";
-		mes "Eh...?!";
-		mes "You failed?";
-		mes "Even on the";
-		mes "writing test?";
-		mes "Bwahahahahaha!";
+		mes "[刺客「Khai」]";
+		mes "咦……？！";
+		mes "你失敗了？";
+		mes "連";
+		mes "筆試也沒通過？";
+		mes "哇哈哈哈哈！";
 		next;
-		mes "[Assassin 'Khai']";
-		mes "Well...";
-		mes "It's been a long time since";
-		mes "I've met such a big failure.";
+		mes "[刺客「Khai」]";
+		mes "嗯……";
+		mes "我已經很久沒遇到";
+		mes "這麼徹底的失敗者了。";
 		next;
-		mes "[Assassin 'Khai']";
-		mes "HAH!";
-		mes "Hahahahah~!";
-		mes "Oh, you're killing me....";
+		mes "[刺客「Khai」]";
+		mes "哈！";
+		mes "哈哈哈哈～！";
+		mes "哦，你真是笑死我了……";
 		next;
-		mes "[Assassin 'Khai']";
-		mes "Sorry for laughing, but this is hilarious! Hahaha~ So do you want me to give you some hints?";
+		mes "[刺客「Khai」]";
+		mes "抱歉笑你，但這實在太好笑了！哈哈哈～那麼，你想要我給你一些提示嗎？";
 		next;
-		switch(select("I beg you, give me hints.:Don't laugh at me! Now, give me hints!:...Shut up, I don't need your help!")) {
+		switch(select("拜託，給我提示。:別笑我！快給我提示！:……閉嘴，我不需要你的幫助！")) {
 		case 1:
-			mes "[Assassin 'Khai']";
-			mes "Haaahahahaha!!!";
-			mes "Well well, aren't we honest. You're not even an Assassin yet, but you're killing me, I tell you, killing me!";
+			mes "[刺客「Khai」]";
+			mes "哈哈哈哈哈！！！";
+			mes "哎呀，你還真坦率。你甚至還不是刺客，卻已經快把我笑死了，真的笑死我了！";
 			next;
-			mes "[The Anonymous One]";
-			mes "Ho ho ho...";
+			mes "[匿名者]";
+			mes "呵呵呵……";
 			next;
-			mes "[Assassin 'Khai']";
-			mes "Did you hear that Anonymous one?! 'I beg you, give me hints.' Hahahah!";
+			mes "[刺客「Khai」]";
+			mes "你聽見那個匿名者說的話了嗎？！「拜託，給我提示。」哈哈哈哈！";
 			next;
-			mes "[The Anonymous One]";
-			mes "Yes.";
-			mes "This one is quite hilarious";
-			mes "in a pathetic sort of way.";
+			mes "[匿名者]";
+			mes "是。";
+			mes "這個人真是有趣，";
+			mes "不過也有點可憐。";
 			next;
-			mes "[Assassin 'Khai']";
+			mes "[刺客「Khai」]";
 			mes "Hahahahahahah!";
-			mes "Soooooo, you wanted";
-			mes "some hints, right?";
+			mes "所以～～你是想要";
+			mes "一些提示，對吧？";
 			next;
-			mes "[Assassin 'Khai']";
+			mes "[刺客「Khai」]";
 			mes "...";
 			next;
-			mes "[Assassin 'Khai']";
+			mes "[刺客「Khai」]";
 			mes "...";
 			mes "......";
 			next;
-			mes "[Assassin 'Khai']";
+			mes "[刺客「Khai」]";
 			mes "...";
 			mes "......";
 			mes ".........";
 			next;
-			mes "[Assassin 'Khai']";
+			mes "[刺客「Khai」]";
 			mes "...";
 			mes "......";
 			mes ".........";
 			mes "............";
 			next;
-			mes "[Assassin 'Khai']";
+			mes "[刺客「Khai」]";
 			mes "...";
 			mes "......";
 			mes ".........";
 			mes "............";
 			mes "...............";
 			next;
-			mes "[Assassin 'Khai']";
-			mes "Nah.";
-			mes "I changed my mind!";
-			mes "I'm not gonna give you any hints after all. Hee hee hee~";
+			mes "[刺客「Khai」]";
+			mes "不了。";
+			mes "我改變主意了！";
+			mes "我最後還是不打算給你任何提示。嘻嘻嘻～";
 			close;
 		case 2:
-			mes "[Assassin 'Khai']";
+			mes "[刺客「Khai」]";
 			if (Sex == SEX_MALE) {
-				mes "Huh. You must have a lot of self confidence to be a Thief nowadays.";
+				mes "哼。現在的盜賊還真是自信滿滿啊。";
 				next;
-				mes "[Assassin 'Khai']";
-				mes "Yeah yeah, I understand. Everyone messes up from time to time. Sorry for laughing at your mistakes.";
+				mes "[刺客「Khai」]";
+				mes "好啦，好啦，我明白。每個人偶爾都會犯錯。抱歉剛才嘲笑你。";
 			}
 			else
-				mes "Hmm. I like your attitude. You should keep your pride as a Thief. Sorry for laughing at your mistakes. I think you'll do better next time.";
+				mes "嗯，我欣賞你的態度。身為盜賊，應該保持自尊。抱歉剛才嘲笑你的錯誤，我相信你下次會表現得更好。";
 			next;
-			mes "[Assassin 'Khai']";
-			mes "I'm not allowed to give you hints, I can tell you more about being an Assassin...";
+			mes "[刺客「Khai」]";
+			mes "雖然我不能給你測驗提示，但可以告訴你更多關於刺客的事……";
 			next;
-			mes "[Assassin 'Khai']";
-			mes "Above all else, we value our dignity. We're Assassins, after all and people will need us.";
+			mes "[刺客「Khai」]";
+			mes "最重要的是，我們重視自己的尊嚴。畢竟我們是刺客，而且人們需要我們。";
 			next;
-			mes "[Assassin 'Khai']";
-			mes "If people are close to you in some way, they might not understand what I'm saying. We're born to be loners due to our nature.";
+			mes "[刺客「Khai」]";
+			mes "如果你身邊有親近的人，他們可能無法理解我的話。以我們的天性而言，刺客注定孤獨。";
 			next;
-			mes "[Assassin 'Khai']";
-			mes "Imagine if a lover or a friend saw the blood on your hands. There's a chance that they might not stay with you.";
+			mes "[刺客「Khai」]";
+			mes "想像一下，如果戀人或朋友看到你手上的鮮血，他們可能就不會再陪伴你了。";
 			next;
-			mes "[Assassin 'Khai']";
-			mes "Sometimes it gets lonely but it's not that bad. At least I can do what I want to do, you know, and do things my way.";
+			mes "[刺客「Khai」]";
+			mes "有時候確實很孤單，但也沒那麼糟。至少我能做自己想做的事，按照自己的方式行動。";
 			next;
-			mes "[Assassin 'Khai']";
-			mes "Well, that's all I can tell you for now. Does being an Assassin";
-			mes "seem depressing to you?";
+			mes "[刺客「Khai」]";
+			mes "好了，目前我能告訴你的就這些。成為刺客";
+			mes "會讓你覺得很沮喪嗎？";
 			close;
 		case 3:
-			mes "[Assassin 'Khai']";
+			mes "[刺客「Khai」]";
 			mes "...Hm.";
 			next;
-			mes "[Assassin 'Khai']";
-			mes "Right, that's the spirit. Don't ever let anyone else look down";
-			mes "on you. We're Assassins...";
+			mes "[刺客「Khai」]";
+			mes "沒錯，就是這種精神。絕對不要讓任何人看不起";
+			mes "你。我們可是刺客……";
 			next;
-			mes "[Assassin 'Khai']";
-			mes "I apologize for laughing at you earlier. I want you to remember to keep that sense of pride and dignity as an Assassin.";
+			mes "[刺客「Khai」]";
+			mes "我為剛才嘲笑你道歉。希望你記住，身為刺客必須保持自尊與尊嚴。";
 			next;
-			mes "[Assassin 'Khai']";
-			mes "Along with keeping your pride,";
-			mes "I want that you respect the blood that may stain your Katar or Dagger.";
+			mes "[刺客「Khai」]";
+			mes "除了保持自尊，";
+			mes "我也希望你尊重可能沾染在卡塔拳刃或短劍上的鮮血。";
 			next;
-			if (select("...Got you.:...I'm confused.") == 1) {
-				mes "[Assassin 'Khai']";
-				mes "Yeah, I can trust you now. Let me give you some important tips.";
+			if (select("……我明白了。:……我不太懂。") == 1) {
+				mes "[刺客「Khai」]";
+				mes "好，現在我可以信任你了。讓我告訴你幾個重要提示。";
 				next;
 				switch(rand(1,3)) {
 				case 1:
-					mes "[Assassin 'Khai']";
-					mes "First of all, Grimtooth is ...A skill specifically for the Katar. Therefore, it doesn't require any skills related to Dagger weapons.";
+					mes "[刺客「Khai」]";
+					mes "首先，伏擊是……專門給卡塔拳刃使用的技能。因此，它不需要任何短劍相關技能。";
 					next;
-					mes "[Assassin 'Khai']";
-					mes "Double attack ...Haven't you tried it? It allows you to attack an enemy twice at a time.";
+					mes "[刺客「Khai」]";
+					mes "二刀連擊……你沒試過嗎？它能讓你一次攻擊敵人兩次。";
 					next;
-					mes "[Assassin 'Khai']";
-					mes "Red Blood is an elemental stone, Blue Gemstone doesn't have to do the Assassin job at all!";
+					mes "[刺客「Khai」]";
+					mes "紅色魔力礦石是火屬性石，藍色魔力礦石則與刺客職業完全無關！";
 					next;
-					mes "[Assassin 'Khai']";
-					mes "Have you ever seen Mages hunt Elder willow using the Cold Bolt skill? Water overpowers Fire. Water puts Fire under control, and Wind puts water under control.";
+					mes "[刺客「Khai」]";
+					mes "你看過法師使用冰箭術狩獵長老樹精嗎？水克火，水能壓制火，而風則能壓制水。";
 					next;
-					mes "[Assassin 'Khai']";
-					mes "As long as you stick close to the shadows, by walls and things like that, Cloaking will hide you from sight perfectly! Unless some bastard uses a certain detecting skill, you know.";
+					mes "[刺客「Khai」]";
+					mes "只要靠近牆壁等陰暗處，偽裝術就能讓你完美隱形！除非有混帳使用某種偵測技能，懂嗎？";
 					next;
 					break;
 				case 2:
-					mes "[Assassin 'Khai']";
-					mes "'Sharpened Legbone of Ghoul' possesses the Undead property.";
+					mes "[刺客「Khai」]";
+					mes "「食屍鬼的尖銳腿骨」具有不死屬性。";
 					next;
-					mes "[Assassin 'Khai']";
-					mes "What kind of weapon have you used so far? Damascus? Gladius? Stiletto? Or Main Gauche? What is that you're carrying now?";
+					mes "[刺客「Khai」]";
+					mes "你到目前為止用過什麼武器？大馬士革短劍？闊刃短劍？細身劍？還是短刀？你現在拿的是哪一種？";
 					next;
-					mes "[Assassin 'Khai']";
-					mes "It's possible to get a slotted Katar from Desert Wolf. Well, just keep that in mind. You will need this information someday.";
+					mes "[刺客「Khai」]";
+					mes "沙漠之狼有機會掉落有卡槽的卡塔拳刃。記住這件事吧，總有一天你會用到這個情報。";
 					next;
-					mes "[Assassin 'Khai']";
-					mes "You can gain a slotted Jur from a buddy living in a dark and damp place under the ground. Well, I have no idea why that dude has that weapon... Maybe he needs it to dig a hole?";
+					mes "[刺客「Khai」]";
+					mes "你可以從住在地下陰暗潮濕處的傢伙身上取得有卡槽的拳刃。我也不知道那傢伙為什麼會有那種武器……也許他拿來挖洞？";
 					next;
-					mes "[Assassin 'Khai']";
+					mes "[刺客「Khai」]";
 					mes "And...";
-					mes "I've always wanted a frog as a pet. But it's impossible!";
+					mes "我一直想養一隻青蛙當寵物，但這是不可能的！";
 					next;
-					mes "[Assassin 'Khai']";
-					mes "As far as I know, a Goblin carrying a hammer possesses the Earth property. Keep in mind that Fire overcomes the Earth property.";
+					mes "[刺客「Khai」]";
+					mes "據我所知，拿著鐵鎚的哥布靈具有地屬性。記住，火屬性可以克制地屬性。";
 					next;
-					mes "[Assassin 'Khai']";
-					mes "You know elemental weapons? The names of Blacksmiths are engraved on them usually...";
+					mes "[刺客「Khai」]";
+					mes "你知道屬性武器嗎？上面通常會刻著鐵匠的名字……";
 					next;
 					break;
 				case 3:
-					mes "[Assassin 'Khai']";
-					mes "Sell an Elder Willow Card to a Mage as soon as you can. They are mad about the card for some reason. Doesn't it increase the INT of a character? Hmmm...";
+					mes "[刺客「Khai」]";
+					mes "有機會就把長老樹精卡片賣給法師。他們不知為何非常想要那張卡片。它不是能增加角色的 INT 嗎？嗯……";
 					next;
-					mes "[Assassin 'Khai']";
-					mes "For us, Dodge and Attack is more important than defense. Don't ever think about wearing a helm. It's heavy, uncomfortable and will even block your sight.";
+					mes "[刺客「Khai」]";
+					mes "對我們而言，迴避與攻擊比防禦更重要。別想著戴頭盔。它很重、不舒服，還會遮擋視線。";
 					next;
-					mes "[Assassin 'Khai']";
-					mes "'Increase Dodge' allows you to have +3% flee rate per skill lvl.";
+					mes "[刺客「Khai」]";
+					mes "「殘影」每提升一級，就能增加 3% 的迴避率。";
 					next;
-					mes "[Assassin 'Khai']";
-					mes "As I have told you repeatedly: Katar class weapons (Jamadhar/Jur/Katar etc) are two-handed!";
+					mes "[刺客「Khai」]";
+					mes "我已經說過很多次了：卡塔拳刃類武器（Jamadhar／Jur／Katar 等）都是雙手武器！";
 					next;
-					mes "[Assassin 'Khai']";
-					mes "City of desert... I miss my hometown, Morocc. I haven't been there for a long time. I feel like I became a Thief a few days ago. Time flies so fast...";
+					mes "[刺客「Khai」]";
+					mes "沙漠之城……我好想念故鄉夢羅克。我已經很久沒回去了。感覺自己才剛成為盜賊沒幾天，時間過得真快……";
 					next;
-					mes "[Assassin 'Khai']";
-					mes "Heh. I remember my Thief quest. I was so damn nervous when I broke into the farm to get Mushrooms...";
+					mes "[刺客「Khai」]";
+					mes "嘿。我還記得盜賊轉職任務。當時我闖進農場偷蘑菇時，緊張得要命……";
 					next;
-					mes "[Assassin 'Khai']";
-					mes "Insects detect hiding/cloaking skills. Their feelers never fail to find targets.";
+					mes "[刺客「Khai」]";
+					mes "昆蟲能偵測隱匿與偽裝技能。牠們的觸角從不會漏掉目標。";
 					next;
-					mes "[Assassin 'Khai']";
-					mes "I've heard that the Baphomet Jr. Card adds +3 points to Agility and +1 point on Critical Attack...";
+					mes "[刺客「Khai」]";
+					mes "我聽說小巴風特卡片能增加 AGI +3，並提升暴擊率……";
 					next;
-					mes "[Assassin 'Khai']";
-					mes "Yeah, we Assassins specialize in training Agility. We can gain a bonus of 10 Agility points even before mastering job level. The problem is it won't go up anymore after that, you know.";
+					mes "[刺客「Khai」]";
+					mes "沒錯，我們刺客專精於提升敏捷。即使尚未達到最高職業等級，也能獲得 10 點 AGI 加成。不過之後就不會再增加了。";
 					next;
 				}
-				mes "[Assassin 'Khai']";
-				mes "^666666*Phew*^000000 That's all I can tell you, though that's a lot of hints. I don't doubt that I told you almost everything.";
+				mes "[刺客「Khai」]";
+				mes "^666666*呼*^000000 我能告訴你的就這些了，雖然提示已經很多。我想我幾乎把所有事情都告訴你了。";
 				next;
-				mes "[Assassin 'Khai']";
-				mes "Well then, go ask to take the test again with 'The Anonymous.'";
+				mes "[刺客「Khai」]";
+				mes "那麼，去找「匿名者」要求重新參加測驗吧。";
 				close2;
 				warp "in_moc_16",19,144;
 				end;
 			}
-			mes "[Assassin 'Khai']";
-			mes "^666666*Sigh...*^000000";
-			mes "How can you not understand the concept of dignity? You just showed some to me just now!";
+			mes "[刺客「Khai」]";
+			mes "^666666*唉……*^000000";
+			mes "你怎麼會不懂尊嚴的概念？你剛才明明就展現了尊嚴！";
 			next;
-			mes "[Assassin 'Khai']";
-			mes "Oh, I get it. It wasn't pride you were showing, you were just being a jerk!";
+			mes "[刺客「Khai」]";
+			mes "哦，我明白了。你剛才展現的不是自尊，只是在耍脾氣！";
 			next;
-			mes "[Assassin 'Khai']";
+			mes "[刺客「Khai」]";
 			mes "Grrrrr...";
 			mes "WARP PORTAL!";
 			close2;
@@ -523,30 +523,30 @@ OnTouch_:
 		}
 	}
 	else {
-		mes "[Assassin 'Khai']";
-		mes "Oh, you must be an Assassin trainee. You are here to become";
-		mes "an Assassin, aren't you?";
+		mes "[刺客「Khai」]";
+		mes "哦，你一定是刺客見習生。你是來成為";
+		mes "刺客的，對吧？";
 		next;
-		if (select("Yes, I am. :...No, I'm not.") == 1) {
-			mes "[Assassin 'Khai']";
-			mes "Okay, good. Let's fill out the application form. Please sign your name and include your job level.";
+		if (select("是的。:……不是。") == 1) {
+			mes "[刺客「Khai」]";
+			mes "很好。來填寫申請表吧。請簽上姓名，並註明職業等級。";
 			next;
-			mes "[Assassin 'Khai']";
+			mes "[刺客「Khai」]";
 			mes "Let's see.";
-			mes "Your name is";
+			mes "你的名字是";
 			mes "" + strcharinfo(0) + "...";
 			mes "Job level " + JobLevel + "...";
 			next;
 			if (JobLevel > 48) {
-				mes "[Assassin 'Khai']";
-				mes "Wait, Job level " + JobLevel + "?! I can see you've been training pretty hard! My bosses will like this~";
+				mes "[刺客「Khai」]";
+				mes "Wait, Job level " + JobLevel + "？！看得出來你一直很努力訓練！上頭一定會喜歡～";
 				next;
-				mes "[Assassin 'Khai']";
-				mes "Did you finish the form? Alright, go ahead and give it to me. Give me a second and I'll transport you to the Test Hall.";
+				mes "[刺客「Khai」]";
+				mes "申請表填好了嗎？好，交給我吧。等我一下，我會把你傳送到測驗大廳。";
 				next;
-				mes "[Assassin 'Khai']";
+				mes "[刺客「Khai」]";
 				mes "Alright then,";
-				mes "best of luck to you!";
+				mes "祝你好運！";
 				close2;
 				if (ASSIN_Q3 < 3)
 					ASSIN_Q3 = 1;
@@ -556,20 +556,20 @@ OnTouch_:
 				end;
 			}
 			else if (JobLevel < 49) {
-				mes "[Assassin 'Khai']";
-				mes "Well, you passed";
+				mes "[刺客「Khai」]";
+				mes "嗯，你通過了";
 				mes "the requirements.";
-				mes "Not bad at all.";
+				mes "表現得不錯。";
 				next;
-				mes "[Assassin 'Khai']";
-				mes "Go ahead and give";
-				mes "me the form when you're";
-				mes "done filling it out.";
+				mes "[刺客「Khai」]";
+				mes "把表格交給我";
+				mes "等你";
+				mes "填寫完成後。";
 				mes "Alright, thanks.";
 				next;
-				mes "[Assassin 'Khai']";
-				mes "I'll transport you";
-				mes "to the Test Hall.";
+				mes "[刺客「Khai」]";
+				mes "我會把你傳送";
+				mes "到測驗大廳。";
 				mes "Best of luck~";
 				close2;
 				if (ASSIN_Q3 < 3)
@@ -580,9 +580,9 @@ OnTouch_:
 				end;
 			}
 			else {
-				mes "[Assassin 'Khai']";
+				mes "[刺客「Khai」]";
 				mes "Who the";
-				mes "hell are you?";
+				mes "你到底是誰？";
 				mes "...Guards!";
 				close2;
 				warp "moc_fild16",206,229;
@@ -590,14 +590,14 @@ OnTouch_:
 			}
 		}
 		else {
-			mes "[Assassin 'Khai']";
-			mes "Huh...?";
-			mes "What, are you trying to trick me or something? Don't you wanna be an Assassin?";
+			mes "[刺客「Khai」]";
+			mes "咦……？";
+			mes "怎麼，你想騙我嗎？你不是想成為刺客嗎？";
 			next;
-			if (select("No.:Yes, I want to be an Assassin.") == 1) {
-				mes "[Assassin 'Khai']";
-				mes "Eh, get outta here.";
-				mes "Stop wastin' my time...";
+			if (select("不。:是的，我想成為刺客。") == 1) {
+				mes "[刺客「Khai」]";
+				mes "哼，滾出去。";
+				mes "別浪費我的時間……";
 				close2;
 				ASSIN_Q = 0;
 				ASSIN_Q2 = 0;
@@ -605,26 +605,26 @@ OnTouch_:
 				warp "moc_fild16",206,229;
 				end;
 			}
-			mes "[Assassin 'Khai']";
+			mes "[刺客「Khai」]";
 			mes "...";
-			mes "What the hell?";
-			mes "Okay, then.";
+			mes "搞什麼鬼？";
+			mes "好吧。";
 			next;
-			mes "[Assassin 'Khai']";
-			mes "Fill out the application form with your name and job level.";
+			mes "[刺客「Khai」]";
+			mes "請在申請表上填寫姓名與職業等級。";
 			next;
-			mes "[Assassin 'Khai']";
+			mes "[刺客「Khai」]";
 			mes "" + strcharinfo(0) + "?";
-			mes "That's your name?";
-			mes "It sounds funny.";
+			mes "那是你的名字？";
+			mes "聽起來真有趣。";
 			mes "Let's see... Job Level " + JobLevel + "...";
 			next;
 			if (JobLevel > 48) {
-				mes "[Assassin 'Khai']";
-				mes "Ho? Job Level " + JobLevel + "?! You must have been training really hard. The bosses will like that for sure...";
+				mes "[刺客「Khai」]";
+				mes "Ho? Job Level " + JobLevel + "？！你一定非常努力訓練。上頭肯定會喜歡……";
 				next;
-				mes "[Assassin 'Khai']";
-				mes "Are you done filling out the form? Alright, give it to me so I can send you to the Test Hall. Good luck~";
+				mes "[刺客「Khai」]";
+				mes "申請表填好了嗎？好，交給我，我送你去測驗大廳。祝你好運～";
 				next;
 				if (ASSIN_Q3 < 3)
 					ASSIN_Q3 = 1;
@@ -634,11 +634,11 @@ OnTouch_:
 				end;
 			}
 			else if (JobLevel < 49) {
-				mes "[Assassin 'Khai']";
-				mes "Not bad. You fulfilled our requirements. Not bad at all. Now are you done filling out the form?";
+				mes "[刺客「Khai」]";
+				mes "不錯，你符合我們的要求。真的很不錯。現在申請表填好了嗎？";
 				next;
-				mes "[Assassin 'Khai']";
-				mes "Then give me the form so that I can send you to the Test Hall, alright?";
+				mes "[刺客「Khai」]";
+				mes "那就把表格交給我，我送你去測驗大廳，好嗎？";
 				mes "Good luck...";
 				next;
 				if (ASSIN_Q3 < 3)
@@ -649,9 +649,9 @@ OnTouch_:
 				end;
 			}
 			else {
-				mes "[Assassin 'Khai']";
-				mes "How the hell did";
-				mes "you get in here?";
+				mes "[刺客「Khai」]";
+				mes "你到底是怎麼";
+				mes "進到這裡來的？";
 				mes "Get out!";
 				close2;
 				warp "moc_fild16",206,229;
@@ -665,333 +665,333 @@ in_moc_16,19,154,0	script	nameless_one	-1,8,2,{
 OnTouch_:
 	if (ASSIN_Q2 < 5) {
 		if (ASSIN_Q2 < 3) {
-			mes "[The Anonymous One]";
+			mes "[匿名者]";
 			mes "Welcome, guest.";
-			mes "Mwahaha, it's useless";
-			mes "to try to find or see me...";
+			mes "哇哈哈，想要找到";
+			mes "或看見我是沒有用的……";
 			next;
-			mes "[The Anonymous One]";
+			mes "[匿名者]";
 			mes "I am perfectly hidden!";
-			mes "To become undetectable can only be done by the greatest Assassins!";
+			mes "只有最頂尖的刺客才能做到完全不被察覺！";
 			next;
-			mes "[The Anonymous One]";
-			mes "Aren't you scared that you can't see me? I could kill you at any time and it would be so easy...";
+			mes "[匿名者]";
+			mes "你不怕看不見我嗎？我隨時都能輕易殺了你……";
 			next;
-			if (select("I think I crapped my pants!:You're all talk. I challenge you!") == 1) {
-				mes "[The Anonymous One]";
-				mes "Now I see that";
-				mes "you're nothing";
+			if (select("我想我快嚇到失禁了！:你只會說大話。我向你挑戰！") == 1) {
+				mes "[匿名者]";
+				mes "現在我看出來了，";
+				mes "你根本";
 				mes "but a wimp.";
 				next;
-				mes "[The Anonymous One]";
-				mes "Bwahahahahahah!";
+				mes "[匿名者]";
+				mes "哇哈哈哈哈哈哈！";
 				mes "Stop cowering in fear!";
-				mes "It's making me laugh!";
+				mes "真讓我發笑！";
 				close;
 			}
-			mes "[The Anonymous One]";
+			mes "[匿名者]";
 			mes "So...";
-			mes "You wish for";
+			mes "你想要";
 			mes "a challenge?";
 			mes "From me?!";
 			next;
-			mes "[The Anonymous One]";
-			mes "A river of blood follows my every footstep. I am nameless, for the sting of my blades is all anyone needs to know.";
+			mes "[匿名者]";
+			mes "我的每一步都伴隨著血河。我沒有名字，因為只要知道刀刃的刺痛就夠了。";
 			next;
-			mes "[The Anonymous One]";
-			mes "I am here to test your knowledge, as well as your capacity for heartlessness. Those are both necessary to become an Assassin.";
+			mes "[匿名者]";
+			mes "我在此考驗你的知識，以及你冷酷無情的能力。這兩者都是成為刺客的必要條件。";
 			next;
-			mes "[The Anonymous One]";
-			mes "For your challenge, you must";
-			mes "answer my questions correctly. Very difficult questions that only an Assassin can answer.";
+			mes "[匿名者]";
+			mes "你的挑戰是必須";
+			mes "正確回答我的問題。這些問題非常困難，只有刺客才能回答。";
 			next;
-			mes "[The Anonymous One]";
+			mes "[匿名者]";
 			mes "Although I am heartless,";
-			mes "I am not necessarily cruel. Before we proceed, is there anything you wish to know?";
+			mes "我並非一定要殘酷無情。在繼續之前，你有什麼想知道的嗎？";
 			next;
 			ASSIN_Q2 = 0;
 			while(ASSIN_Q2 < 3) {
-				switch(select("...Skills?:...Stats?:Hmpf, I know it all.")) {
+				switch(select("……技能？:……能力值？:哼，我全都知道。")) {
 				case 1:
-					mes "[The Anonymous One]";
+					mes "[匿名者]";
 					mes "Skills...?";
-					mes "Although skills can have circumstantial applications, I will tell you about the basic concepts.";
+					mes "技能雖然會因情況而有不同用途，但我會先告訴你基本概念。";
 					next;
-					mes "[The Anonymous One]";
-					mes "First, ^3355FFKatar Mastery^000000. This skill increases the damage of Katar class weapons. The higher the skill level, the more damage is increased.";
+					mes "[匿名者]";
+					mes "首先是 ^3355FF拳刃修練^000000。這項技能能提高拳刃類武器的傷害。技能等級越高，傷害加成越多。";
 					next;
-					mes "[The Anonymous One]";
-					mes "^3355FFLeft Hand Mastery^000000 and ^3355FFRight Hand Mastery^000000. Assassins can equip different weapons in each hand when using Dagger class weapons.";
+					mes "[匿名者]";
+					mes "接著是 ^3355FF左手修練^000000 與 ^3355FF右手修練^000000。刺客使用短劍類武器時，可以在左右手裝備不同武器。";
 					next;
-					mes "[The Anonymous One]";
-					mes "But it is obviously more difficult to handle 2 weapons at a time than using just one. The Left and Right Hand Mastery skills increase the damage when using two Daggers.";
+					mes "[匿名者]";
+					mes "不過，同時使用兩把武器顯然比只使用一把更困難。左手與右手修練能提高雙持短劍時的傷害。";
 					next;
-					mes "[The Anonymous One]";
-					mes "However, if you don't want to use two Daggers, you won't need this skill. You will see how 'Left Hand Mastery' works as soon as you reach 'Right Hand Mastery' Level 2.";
+					mes "[匿名者]";
+					mes "不過，如果你不打算雙持短劍，就不需要這項技能。當「右手修練」達到 2 級時，就能看出「左手修練」的效果。";
 					next;
-					mes "[The Anonymous One]";
-					mes "^3355FFSonic Blow^000000 allows you to strike an enemy 8 times at once. This skill only works with Katar weapons because of the speed it requires.";
+					mes "[匿名者]";
+					mes "^3355FF音速投擲^000000 能讓你一次攻擊敵人 8 次。由於需要極高速度，這項技能只能使用拳刃。";
 					next;
-					mes "[The Anonymous One]";
-					mes "Of course, the damage is affected by STR and weapon damage. You'll understand how this skill works when you reach Level 4 Katar Mastery.";
+					mes "[匿名者]";
+					mes "當然，傷害會受到 STR 與武器攻擊力影響。當拳刃修練達到 4 級時，你就會了解這項技能的運作方式。";
 					next;
-					mes "[The Anonymous One]";
-					mes "^3355FFGrimtooth^000000 allows you to attack enemies while hiding under the ground. As you master it, you'll be able to attack foes from a distance.";
+					mes "[匿名者]";
+					mes "^3355FF伏擊^000000 能讓你在隱藏於地面時攻擊敵人。熟練後，你就能從遠處攻擊對手。";
 					next;
-					mes "[The Anonymous One]";
-					mes "Since it's a ranged attack, it can be very useful when you're surrounded by enemies.";
+					mes "[匿名者]";
+					mes "由於這是遠距離攻擊，當你被敵人包圍時會非常有用。";
 					next;
-					mes "[The Anonymous One]";
-					mes "Because you're required to perfectly hide yourself to use this skill, you must first learn Level 2 Cloaking before you can learn Grimtooth.";
+					mes "[匿名者]";
+					mes "因為使用這項技能時必須完全隱藏自己，所以你必須先將偽裝術學到 2 級，才能學習伏擊。";
 					next;
-					mes "[The Anonymous One]";
-					mes "To learn ^3355FFCloaking^000000, you must learn Level 2 Hiding. Then you will be able to move while hiding if you are close to a wall.";
+					mes "[匿名者]";
+					mes "要學習 ^3355FF偽裝術^000000，必須先將隱匿學到 2 級。之後只要靠近牆壁，就能在隱藏狀態下移動。";
 					next;
-					mes "[The Anonymous One]";
-					mes "The ^3355FFEnchant Poison^000000 skill allows you to enchant poison on the weapon you're using. This will temporarily give the weapon the Poison property.";
+					mes "[匿名者]";
+					mes "^3355FF塗毒^000000 能將毒素附著在你使用的武器上，暫時賦予武器毒屬性。";
 					next;
-					mes "[The Anonymous One]";
-					mes "This will also make your attacks poison the enemy by chance. You can also use this skill to enchant the weapons of your party members...";
+					mes "[匿名者]";
+					mes "此外，你的攻擊也有機率讓敵人中毒。你也可以使用這項技能替隊友的武器塗毒……";
 					next;
-					mes "[The Anonymous One]";
-					mes "^3355FFPoison React^000000 shields the user from attacks with the Poison property, and can be used on other people as well. However, you must learn Level 3 Enchant Poison first.";
+					mes "[匿名者]";
+					mes "^3355FF毒性感染^000000 能保護使用者免受毒屬性攻擊，也能對其他人使用。不過，你必須先將塗毒學到 3 級。";
 					next;
-					mes "[The Anonymous One]";
-					mes "^3355FFVenom Dust^000000 consumes a Red Gemstone to contaminate an area with poison. The duration of contamination increases with the level of this skill.";
+					mes "[匿名者]";
+					mes "^3355FF毒霧^000000 會消耗紅色魔力礦石，在一個區域散布毒素。技能等級越高，毒霧持續時間越長。";
 					next;
-					mes "[The Anonymous One]";
-					mes "You can learn the Venom Dust skill after you learn Level 5 Enchant Poison.";
+					mes "[匿名者]";
+					mes "將塗毒學到 5 級後，就能學習毒霧。";
 					next;
-					mes "[The Anonymous One]";
-					mes "^3355FFVenom Splasher^000000 is a skill that, after it is used on a target, will cause it to explode when its HP is less than a certain amount after three seconds.";
+					mes "[匿名者]";
+					mes "^3355FF致命塗毒^000000 是一項施放在目標身上的技能。三秒後，如果目標 HP 低於一定數值，就會引發爆炸。";
 					next;
-					mes "[The Anonymous One]";
-					mes "When the target explodes, the enemies in the vicinity are also damaged. This is an essential skill for Assassins. It requires Level 5 Poison React and Level 5 Venom Dust.";
+					mes "[匿名者]";
+					mes "目標爆炸時，附近的敵人也會受到傷害。這是刺客的重要技能，需要毒性感染 5 級與毒霧 5 級。";
 					next;
-					mes "[The Anonymous One]";
-					mes "Now...";
-					mes "That's all I have to tell you";
+					mes "[匿名者]";
+					mes "所以……";
+					mes "我能告訴你的";
 					mes "about Assassin skills.";
 					ASSIN_Q2 = 1;
 					next;
 					break;
 				case 2:
-					mes "[The Anonymous One]";
+					mes "[匿名者]";
 					mes "Hmm, Stats...";
-					mes "For Assassins, Agility, or AGI, is the most important stat.";
+					mes "對刺客而言，敏捷（AGI）是最重要的能力值。";
 					next;
-					mes "[The Anonymous One]";
-					mes "For the sake of assassination, STR is probably the second most important stat. But that is only my recommendation.";
+					mes "[匿名者]";
+					mes "以暗殺能力而言，STR 大概是第二重要的能力值。不過這只是我的建議。";
 					next;
-					mes "[The Anonymous One]";
-					mes "I cannot give you better advice than that in regards to Stats. You should research and see which stats suit you, and decide what kind of Assassin you want to be.";
+					mes "[匿名者]";
+					mes "關於能力值，我無法給你更好的建議。你應該自行研究哪些能力值適合自己，再決定想成為哪一種類型的刺客。";
 					ASSIN_Q2 = 2;
 					next;
 					break;
 				case 3:
 					if (ASSIN_Q2 == 0) {
-						mes "[The Anonymous One]";
-						mes "Know everything do you?!";
-						mes "I'll be the judge of that!";
+						mes "[匿名者]";
+						mes "你以為自己什麼都懂嗎？！";
+						mes "讓我來判斷吧！";
 						next;
 					}
 					ASSIN_Q2 = 3;
 					break;
 				}
 			}
-			mes "[The Anonymous One]";
-			mes "Hmpf. It is now time to test your knowledge. You are not allowed to miss more than one question.";
+			mes "[匿名者]";
+			mes "哼。現在是考驗你知識的時候了。你最多只能答錯一題。";
 			next;
-			mes "[The Anonymous One]";
-			mes "In other words, if you want to pass this test, you must give me 9 correct answers out of 10 questions. I won't let you know which answer you got wrong...";
+			mes "[匿名者]";
+			mes "換句話說，想通過測驗，你必須在 10 題中答對 9 題。我不會告訴你哪一題答錯……";
 			next;
-			mes "[The Anonymous One]";
-			mes "Are you ready?";
+			mes "[匿名者]";
+			mes "你準備好了嗎？";
 			mes "Prepare yourself!";
 		}
 		else if (ASSIN_Q2 < 5) {
-			mes "[The Anonymous One]";
+			mes "[匿名者]";
 			mes "Having problems";
 			mes "passing a simple test?";
-			mes "You should have";
+			mes "你應該已經";
 			mes "known better.";
 			next;
-			if (select("Help me, how do I pass?:I challenge you again!") == 1) {
-				mes "[The Anonymous One]";
-				mes "Well, that's a damn good question. But you're banished from the Assassin Guild, so it's no concern of mine...";
+			if (select("幫幫我，我該怎麼通過？:我再挑戰一次！") == 1) {
+				mes "[匿名者]";
+				mes "嗯，這真是個好問題。但你已經被刺客公會放逐了，所以與我無關……";
 				close2;
 				warp "moc_fild16",206,151;
 				end;
 			}
-			mes "[The Anonymous One]";
+			mes "[匿名者]";
 			mes "So I see...";
-			mes "Now go, but do not fear. I will be by your side as you learn the outcome of your choice...";
+			mes "現在離開吧，不必害怕。我會陪在你身旁，見證你選擇的結果……";
 			next;
-			mes "[The Anonymous One]";
-			mes "Now, we shall test you once more! Keep in mind, you must answer 9 questions out of 10 correctly. Remember I am doing you a favor...";
+			mes "[匿名者]";
+			mes "現在，我們再測驗你一次！記住，10 題中必須答對 9 題。別忘了，我是在給你機會……";
 			next;
-			mes "[The Anonymous One]";
-			mes "You must answer 9 questions out of 10 correctly. If you miss more than one question, you can never become an Assassin.";
+			mes "[匿名者]";
+			mes "你必須在 10 題中答對 9 題。如果答錯超過一題，你就永遠無法成為刺客。";
 			next;
-			mes "[The Anonymous One]";
+			mes "[匿名者]";
 			mes "Okay,";
-			mes "are you ready?";
+			mes "準備好了嗎？";
 			mes "Good luck.";
 		}
 		next;
 		switch(rand(1,3)) {
 		case 1:
-			mes "[The Anonymous One]";
-			mes "1. Choose skill that is not required to learn Grimtooth.";
+			mes "[匿名者]";
+			mes "1. 選出學習伏擊時不需要的技能。";
 			next;
 			if (select("Cloaking level 2:Sonic Blow level 5:Katar Mastery level 4:Right hand Mastery level 2") == 4)
 				.@assassin_t += 10;
-			mes "[The Anonymous One]";
-			mes "2. What property does Enchant Poison possess?";
+			mes "[匿名者]";
+			mes "2. 塗毒會賦予武器什麼屬性？";
 			next;
 			if (select("Poison:Earth:Fire:Wind") == 1)
 				.@assassin_t += 10;
-			mes "[The Anonymous One]";
-			mes "3. How does Level 4 Right Hand Mastery work?";
+			mes "[匿名者]";
+			mes "3. 右手修練 4 級的效果是什麼？";
 			next;
 			if (select("Recover 80% of damage decrease:Recover 90% of damage decrease:Increase 90% of damage:Increase 108% of damage") == 2)
 				.@assassin_t += 10;
-			mes "[The Anonymous One]";
-			mes "4. What is the item required for using Venom Dust?";
+			mes "[匿名者]";
+			mes "4. 使用毒霧需要哪一種道具？";
 			next;
 			if (select("Red Blood:Blue Gemstone:Yellow Gemstone:Red Gemstone") == 4)
 				.@assassin_t += 10;
-			mes "[The Anonymous One]";
-			mes "5. Which skill can you learn when you reach Level 5 Enchant Poison?";
+			mes "[匿名者]";
+			mes "5. 塗毒達到 5 級後，可以學習哪一項技能？";
 			next;
 			if (select("Envenom:Sonic Blow:Venom Splasher:Venom Dust") == 4)
 				.@assassin_t += 10;
-			mes "[The Anonymous One]";
-			mes "6. Among the following skills, which allows you to walk while invisible?";
+			mes "[匿名者]";
+			mes "6. 下列哪一項技能能讓你在隱形狀態下移動？";
 			next;
-			if (select("Hiding:Back Slide:Cloaking:Sand Attack") == 3)
+			if (select("隱匿:後退迴避:偽裝術:噴沙") == 3)
 				.@assassin_t += 10;
-			mes "[The Anonymous One]";
-			mes "7. Choose the condition that is unrelated to Venom Splasher.";
+			mes "[匿名者]";
+			mes "7. 選出與致命塗毒無關的條件。";
 			next;
 			if (select("Poisoned target.:Red Gemstone.:Remaing HP of Target.") == 2)
 				.@assassin_t += 10;
-			mes "[The Anonymous One]";
-			mes "8. Which monster is weak to a weapon with Vadon card (adds 20% damage on Fire property monster)?";
+			mes "[匿名者]";
+			mes "8. 哪種魔物會被插入蠍子卡（對火屬性魔物傷害 +20%）的武器有效克制？";
 			next;
 			if (select("Steel Chonchon:Deviruchi:Elder Willow:Baphomet") == 3)
 				.@assassin_t += 10;
-			mes "[The Anonymous One]";
-			mes "9. How much SP does";
-			mes "Double Attack need?";
+			mes "[匿名者]";
+			mes "9. 需要多少 SP";
+			mes "才能使用二刀連擊？";
 			next;
-			if (select("15:It's a passive skill, so SP use is 0.:It's passive skill, so SP use is 10.:54") == 2)
+			if (select("15:被動技能，因此 SP 消耗為 0。:被動技能，因此 SP 消耗為 10。:54") == 2)
 				.@assassin_t += 10;
-			mes "[The Anonymous One]";
-			mes "10. What is the best elemental Main Gauche weapon for hunting in Izlude dungeon?";
+			mes "[匿名者]";
+			mes "10. 在依斯魯得地下城狩獵時，最適合使用哪一種屬性短刀？";
 			next;
 			if (select("Wind Main Gauche:Ice Main Gauche:Earth Main Gauche:Fire Main Gauche") == 1)
 				.@assassin_t += 10;
 			break;
 		case 2:
-			mes "[The Anonymous One]";
+			mes "[匿名者]";
 			mes "1. Which monster";
 			mes "drops a slotted Katar?";
 			next;
 			if (select("Thief Bug:Peco Peco:Desert Wolf:Hammer Cobolt") == 3)
 				.@assassin_t += 10;
-			mes "[The Anonymous One]";
+			mes "[匿名者]";
 			mes "2. Which monster";
 			mes "drops a slotted Jur?";
 			next;
 			if (select("Martin:Desert Wolf:Marionette:Myst") == 1)
 				.@assassin_t += 10;
-			mes "[The Anonymous One]";
-			mes "3. Which class is allowed to craft elemental weapons?";
+			mes "[匿名者]";
+			mes "3. 哪個職業可以製作屬性武器？";
 			next;
 			if (select("Merchant:Blacksmith:Thief:Priest") == 2)
 				.@assassin_t += 10;
-			mes "[The Anonymous One]";
-			mes "4. Choose the weapon which is not in the Katar class.";
+			mes "[匿名者]";
+			mes "4. 選出不屬於拳刃類的武器。";
 			next;
 			if (select("Jamadhar:Jur:Katar:Gladius") == 4)
 				.@assassin_t += 10;
-			mes "[The Anonymous One]";
-			mes "5. What property do Izlude dungeon monsters posses?";
+			mes "[匿名者]";
+			mes "5. 依斯魯得地下城的魔物具有什麼屬性？";
 			next;
 			if (select("Water:Fire:Wind:Earth") == 1)
 				.@assassin_t += 10;
-			mes "[The Anonymous One]";
+			mes "[匿名者]";
 			mes "6. Which monster";
-			mes "cannot be a Cute Pet?";
+			mes "不能成為寵物？";
 			next;
 			if (select("Poporing:Roda Frog:Smokie:Poison Spore") == 2)
 				.@assassin_t += 10;
-			mes "[The Anonymous One]";
-			mes "7. Choose a monster that Fire property Daggers work the best on.";
+			mes "[匿名者]";
+			mes "7. 選出最適合使用火屬性短劍攻擊的魔物。";
 			next;
 			if (select("Dagger Goblin:Mace Goblin:Morning Star Goblin:Hammer Goblin") == 4)
 				.@assassin_t += 10;
-			mes "[The Anonymous One]";
-			mes "8. Choose the non-elemental Katar from the following:";
+			mes "[匿名者]";
+			mes "8. 從下列選項中選出無屬性的拳刃：";
 			next;
 			if (select("Katar of Raging Blaze:Katar of Dusty Thornbush:Sharpened Legbone of Ghoul:Infiltrator") == 4)
 				.@assassin_t += 10;
-			mes "[The Anonymous One]";
-			mes "9. Which is the uncommon monster?";
+			mes "[匿名者]";
+			mes "9. 哪一種是較少見的魔物？";
 			next;
 			if (select("Poring:Mastering:Ghostring:Spore") == 3)
 				.@assassin_t += 10;
-			mes "[The Anonymous One]";
-			mes "10. Choose the monster";
-			mes "that is not Undead.";
+			mes "[匿名者]";
+			mes "10. 選出";
+			mes "不死屬性的魔物。";
 			next;
 			if (select("Drake:Megalodon:Spore:Khalitzburg") == 3)
 				.@assassin_t += 10;
 			break;
 		case 3:
-			mes "[The Anonymous One]";
-			mes "1. Choose the correct amount of the maximum dodge rate increase from the 'Increase Dodge' skill when at level 10.";
+			mes "[匿名者]";
+			mes "1. 選出「殘影」10 級時，迴避率增加的正確數值。";
 			next;
 			if (select("30:40:160:20") == 1)
 				.@assassin_t += 10;
-			mes "[The Anonymous One]";
-			mes "2. Choose a monster which detects hiding/cloaking Thieves and Assassins.";
+			mes "[匿名者]";
+			mes "2. 選出能偵測隱匿／偽裝中的盜賊與刺客的魔物。";
 			next;
 			if (select("Worm Tail:Andre:Mummy:Soldier Skeleton") == 2)
 				.@assassin_t += 10;
-			mes "[The Anonymous One]";
-			mes "3. Choose a group of weapons that cannot be used by an Assassin at once.";
+			mes "[匿名者]";
+			mes "3. 選出刺客無法同時使用的一組武器。";
 			next;
 			if (select("Main Gaughe + Gladius:Stiletto + Main Gauche:Katar + Maingauche:Hammer + Stiletto") == 3)
 				.@assassin_t += 10;
-			mes "[The Anonymous One]";
-			mes "4. Choose the town where Thieves can change their jobs.";
+			mes "[匿名者]";
+			mes "4. 選出盜賊可以轉職的城鎮。";
 			next;
 			if (select("Prontera:Lutie:Alberta:Morocc") == 4)
 				.@assassin_t += 10;
-			mes "[The Anonymous One]";
-			mes "5. Choose a card that does not affect the AGI stat.";
+			mes "[匿名者]";
+			mes "5. 選出不會影響 AGI 能力值的卡片。";
 			next;
 			if (select("Baphomet Jr. card:Whisper Card:Female Thiefbug card:Male Thiefbug card") == 2)
 				.@assassin_t += 10;
-			mes "[The Anonymous One]";
-			mes "6. Choose the correct specialty of the Assassin class.";
+			mes "[匿名者]";
+			mes "6. 選出刺客職業的正確專長。";
 			next;
 			if (select("Excellent singing talent:Excellent reading talent:Excellent dancing talent:Excellent dodge ability") == 4)
 				.@assassin_t += 10;
-			mes "[The Anonymous One]";
-			mes "7. Choose the maximum AGI bonus an Assassin can get at job level 50.";
+			mes "[匿名者]";
+			mes "7. 選出刺客在職業等級 50 時能獲得的最大 AGI 加成。";
 			next;
 			if (select("7:8:9:10") == 4)
 				.@assassin_t += 10;
-			mes "[The Anonymous One]";
-			mes "8. Choose the item that an Assassin cannot equip.";
+			mes "[匿名者]";
+			mes "8. 選出刺客無法裝備的物品。";
 			next;
 			if (select("Dagger:Helm:Boots:Brooch") == 2)
 				.@assassin_t += 10;
-			mes "[The Anonymous One]";
-			mes "9. Choose the job change item for Thief.";
+			mes "[匿名者]";
+			mes "9. 選出盜賊轉職所需的道具。";
 			next;
 			switch(select("Orange Gooey Mushroom:Red Gooey Mushroom:Orange Net Mushroom:Orange Hair Mushroom")) {
 			case 1:
@@ -1001,8 +1001,8 @@ OnTouch_:
 			default:
 				break;
 			}
-			mes "[The Anonymous One]";
-			mes "10. Choose a card that would typically benefit an Assassin the least.";
+			mes "[匿名者]";
+			mes "10. 選出通常對刺客幫助最小的卡片。";
 			next;
 			if (select("Whisper card:Elder Willow card:Soldier Skeleton card:Cobold card") == 2)
 				.@assassin_t += 10;
@@ -1010,13 +1010,13 @@ OnTouch_:
 		}
 		if (ASSIN_Q2 == 3) {
 			next;
-			mes "[The Anonymous One]";
+			mes "[匿名者]";
 			mes "Hmpf.";
 			mes "Somehow, you";
-			mes "have shown me";
+			mes "已經向我展現";
 			mes "great effort.";
 			next;
-			mes "[The Anonymous One]";
+			mes "[匿名者]";
 			mes "Let's see...";
 			mes "You scored";
 			mes "" + .@assassin_t + " percent...";
@@ -1026,22 +1026,22 @@ OnTouch_:
 				mes "Well done.";
 				mes "You pass.";
 				next;
-				mes "[The Anonymous One]";
-				mes "However, another test awaits you. When you go inside the next area, you will receive your instructions...";
+				mes "[匿名者]";
+				mes "不過，還有另一項測驗等著你。進入下一個區域後，你就會收到指示……";
 				close;
 			}
 			else {
 				ASSIN_Q2 = 4;
-				mes "That means you fail!";
+				mes "這代表你失敗了！";
 				next;
-				mes "[The Anonymous One]";
-				mes "How could you expect to be an Assassin with this score? Keep training and come back when you're ready.";
+				mes "[匿名者]";
+				mes "以這樣的成績，你怎麼可能成為刺客？繼續訓練，準備好再回來。";
 				next;
-				mes "[The Anonymous One]";
-				mes "I would ask 'Khai,' the one who processed your application, for advice.";
+				mes "[匿名者]";
+				mes "我建議你去請教負責處理申請的「Khai」。";
 				next;
-				mes "[The Anonymous One]";
-				mes "You may also use this code: ^880000iro.ragnarokonline.com^000000. Somehow, those words are linked to a vast body of otherworldly knowledge...";
+				mes "[匿名者]";
+				mes "你也可以使用這個網址：^880000iro.ragnarokonline.com^000000。據說這些字詞與龐大的異世界知識有所連結……";
 				close2;
 				warp "in_moc_16",19,76;
 				end;
@@ -1049,11 +1049,11 @@ OnTouch_:
 		}
 		else if (ASSIN_Q2 == 4) {
 			next;
-			mes "[The Anonymous One]";
+			mes "[匿名者]";
 			mes "You showed";
 			mes "great effort...";
 			next;
-			mes "[The Anonymous One]";
+			mes "[匿名者]";
 			mes "Let's see...";
 			mes "You scored";
 			mes "" + .@assassin_t + " points...";
@@ -1061,28 +1061,28 @@ OnTouch_:
 				ASSIN_Q2 = 5;
 				changequest 8002,8003;
 				next;
-				mes "[The Anonymous One]";
-				mes "You didn't fail this time! But you're not done just yet. You have another test ahead of you. Once you proceed, you will be informed about your next trial.";
+				mes "[匿名者]";
+				mes "這次你沒有失敗！但測驗還沒結束。前方還有另一項考驗。繼續前進後，你就會收到下一項試煉的指示。";
 				close;
 			}
 			else {
 				ASSIN_Q2 = 4;
 				mes "You failed!";
 				next;
-				mes "[The Anonymous One]";
-				mes "You're too underqualified. How can you even think about becoming an Assassin?!";
+				mes "[匿名者]";
+				mes "你的資格遠遠不足。你怎麼會認為自己能成為刺客？！";
 				next;
-				mes "[The Anonymous One]";
-				mes "I'm surprised that you were even able to become a Thief. Go away, and come back only when you know what the hell you're doing.";
+				mes "[匿名者]";
+				mes "我很驚訝你竟然能成為盜賊。離開吧，等你弄清楚自己到底在做什麼再回來。";
 				next;
-				mes "[The Anonymous One]";
-				mes "Hmpf, if you really don't have a clue, I will give you a little advice.";
+				mes "[匿名者]";
+				mes "哼，如果你真的毫無頭緒，我就給你一點建議。";
 				next;
-				mes "[The Anonymous One]";
-				mes "Go ask 'Khai,' the guy who takes care of your test application, maybe he will help you.";
+				mes "[匿名者]";
+				mes "去找負責處理測驗申請的「Khai」吧，也許他能幫上你的忙。";
 				next;
-				mes "[The Anonymous One]";
-				mes "You may also wish to take advantage of the ancient code, ^3355FFiro.ragnarokonline.com^000000. Supposedly, those words are linked to a vast body of otherworldly knowledge...";
+				mes "[匿名者]";
+				mes "你也可以善用這個古老的網址：^3355FFiro.ragnarokonline.com^000000。據說這些字詞與龐大的異世界知識有所連結……";
 				close2;
 				warp "in_moc_16",19,76;
 				end;
@@ -1090,8 +1090,8 @@ OnTouch_:
 		}
 	}
 	else {
-		mes "[The Anonymous One]";
-		mes "...I will keep watching you.";
+		mes "[匿名者]";
+		mes "……我會繼續觀察你。";
 		close;
 	}
 }
@@ -1130,7 +1130,7 @@ in_moc_16,21,165,2	script	Test Guide#ASN	725,4,4,{
 OnTouch_:
 	if (ASSIN_Q2 < 5) {
 		mes "[Barcardi]";
-		mes "You can't take the next trial without passing the written test first. You better speak to the Anonymous One...";
+		mes "沒有先通過筆試，就不能參加下一項試煉。你最好先去找匿名者談談……";
 		close2;
 		warp "in_moc_16",19,76;
 		end;
@@ -1138,59 +1138,59 @@ OnTouch_:
 	if (ASSIN_Q == 1 && ASSIN_Q2 == 5) {
 		mes "[Barcardi]";
 		mes "" + strcharinfo(0) + "...";
-		mes "You passed the test..?";
+		mes "你通過測驗了……？";
 		next;
 		mes "[Barcardi]";
-		mes "To be honest, I want to grant you the job change without any other condition. Too many pathetic people don't even have the basic knowledge to be Assassins...";
+		mes "老實說，我很想直接讓你轉職，不再附加其他條件。太多人連成為刺客的基本知識都不具備……";
 		next;
 		mes "[Barcardi]";
-		mes "We must keep our dignity as Assassins and be truly great! Regrettably, there are too many idiots that don't have any pride.";
+		mes "身為刺客，我們必須維持尊嚴，成為真正出色的人！遺憾的是，太多蠢蛋連一點自尊都沒有。";
 		next;
 		mes "[Barcardi]";
-		mes "All Assassins must respect the enemies they slay, the blood that they spill, and above all, maintain their sense of dignity!";
+		mes "所有刺客都必須尊重自己斬殺的敵人、流下的鮮血，最重要的是，始終保持尊嚴！";
 		next;
 		mes "[Barcardi]";
-		mes "Alright. This next trial will test your ability to quickly find your target.";
+		mes "好。接下來的試煉將考驗你迅速找出目標的能力。";
 		next;
 		mes "[Barcardi]";
-		mes "If you're going to be an Assassin, we need to determine whether or not you can distinguish friend from foe in an instant.";
+		mes "如果你想成為刺客，我們必須確認你能否在瞬間分辨敵我。";
 		next;
 		mes "[Barcardi]";
-		mes "The main goal of this test is to find and kill as many monsters named ^008800Job change target^000000 as possible.";
+		mes "這項測驗的主要目標，是找出並盡可能擊殺名稱標示為 ^008800轉職測驗目標^000000 的魔物。";
 		next;
 		mes "[Barcardi]";
-		mes "You must kill at least";
-		mes "6 ^008800Job change target^000000 monsters. They're intermingled among similar looking monsters, so you need to be careful...";
+		mes "你至少必須擊殺";
+		mes "6 隻 ^008800轉職測驗目標^000000 魔物。牠們混在外觀相似的魔物之中，所以務必小心……";
 		next;
 		mes "[Barcardi]";
-		mes "If you fail, you'll have to restart this test. Go to the room above";
-		mes "me to be transported to the Test Hall.";
+		mes "如果失敗，你就必須重新進行測驗。請前往上方的房間，";
+		mes "我會將你傳送到測驗大廳。";
 		next;
 		mes "[Barcardi]";
-		mes "Only one person is allowed to take the test at a time, so if anyone is taking the test, you'll have to wait until that person finishes.";
+		mes "一次只允許一個人參加測驗。如果有人正在測驗，你就必須等他完成。";
 		close;
 	}
 	else {
 		mes "[Barcardi]";
-		mes "Hey, don't be too hard";
+		mes "嘿，別太勉強自己";
 		mes "on yourself. Cheer up!";
 		next;
 		mes "[Barcardi]";
-		mes "Hmm, if you're exhausted, I'm willing to bring you back. Of course, if you leave, you'll have to take the job test over again. So what do you want to do?";
+		mes "嗯，如果你已經筋疲力盡，我可以送你回去。不過離開後，你就得重新進行轉職測驗。你想怎麼做？";
 		next;
-		if (select("Continue!:Quit the job change test for now.") == 1) {
+		if (select("繼續！:暫時放棄轉職測驗。") == 1) {
 			mes "[Barcardi]";
 			mes "Good choice!";
 			mes "Remember, you";
-			mes "must find and kill";
+			mes "必須找出並擊殺";
 			mes "6 ^008800Job change target^000000 monsters!";
-			mes "Good luck!";
+			mes "祝你好運！";
 			close;
 		}
 		mes "[Barcardi]";
-		mes "Alright...";
-		mes "I guess you";
-		mes "could use a break...";
+		mes "好吧……";
+		mes "我想你";
+		mes "可以休息一下……";
 		close2;
 		ASSIN_Q = 0;
 		ASSIN_Q2 = 0;
@@ -1266,7 +1266,7 @@ OnResetmob:
 OnMyMobDead:
 	.MyMobs--;
 	if (.MyMobs < 1) {
-		mapannounce "in_moc_16","You seem to be doing quite well. Keep it up!",bc_map;
+		mapannounce "in_moc_16","你做得相當不錯，繼續保持！",bc_map;
 		ASSIN_Q = 3;
 		changequest 8003,8004;
 		donpcevent "timestopper#1::OnEnable";
@@ -1276,47 +1276,47 @@ OnMyMobDead:
 		stopnpctimer;
 	}
 	else {
-		mapannounce "in_moc_16","Okay, you're doing good! Hang in there, you're almost there!",bc_map;
+		mapannounce "in_moc_16","很好，你做得不錯！堅持下去，快完成了！",bc_map;
 	}
 	end;
 
 OnMyMobDead2:
-	mapannounce "in_moc_16",strcharinfo(0) + "! You made a mistake! I'm bringing you back!",bc_map;
+	mapannounce "in_moc_16",strcharinfo(0) + "！你犯錯了！我現在送你回去！",bc_map;
 	ASSIN_Q = 2;
 	warp "in_moc_16",19,161;
 	donpcevent "Beholder#ASNTEST::OnReset";
 	end;
 
 OnTimer1000:
-	mapannounce "in_moc_16"," Okay, let the test begin!",bc_map;
+	mapannounce "in_moc_16","好，測驗開始！",bc_map;
 	end;
 
 OnTimer2000:
-	mapannounce "in_moc_16","As you've been told before, find and only kill monsters named 'Job change target!'",bc_map;
+	mapannounce "in_moc_16","就像之前告訴你的，只能尋找並擊殺名稱為「轉職測驗目標」的魔物！",bc_map;
 	end;
 
 OnTimer3000:
-	mapannounce "in_moc_16","The purpose of this test is to examine your ability to quickly distinguish enemies from other people!",bc_map;
+	mapannounce "in_moc_16","這項測驗是為了考驗你能否迅速分辨敵人與其他人！",bc_map;
 	end;
 
 OnTimer4000:
-	mapannounce "in_moc_16","You will have 3 minutes for the test! We will inform you of every minute passed.",bc_map;
+	mapannounce "in_moc_16","測驗時間為 3 分鐘！每經過一分鐘，我們都會通知你。",bc_map;
 	end;
 
 OnTimer5000:
-	mapannounce "in_moc_16","Ok, now you've got exactly 3 minutes. Move! Move!",bc_map;
+	mapannounce "in_moc_16","好了，你現在有整整 3 分鐘。快動起來！快！",bc_map;
 	end;
 
 OnTimer65000:
-	mapannounce "in_moc_16","2 minutes left. As I've told you, get the 'Job change target' monsters!",bc_map;
+	mapannounce "in_moc_16","還剩 2 分鐘。就像我說的，找出「轉職測驗目標」魔物！",bc_map;
 	end;
 
 OnTimer125000:
-	mapannounce "in_moc_16","1 minute left.",bc_map;
+	mapannounce "in_moc_16","還剩 1 分鐘。",bc_map;
 	end;
 
 OnTimer180000:
-	mapannounce "in_moc_16","5 seconds left...",bc_map;
+	mapannounce "in_moc_16","還剩 5 秒……",bc_map;
 	end;
 
 OnTimer181000:
@@ -1332,12 +1332,12 @@ OnTimer183000:
 	end;
 
 OnTimer184000:
-	mapannounce "in_moc_16","1 second left.",bc_map;
+	mapannounce "in_moc_16","還剩 1 秒。",bc_map;
 	end;
 
 OnTimer185000:
-	mapannounce "in_moc_16","Time's up!",bc_map;
-	mapannounce "in_moc_16","Well, good job... If you wanted to waste your time. You'll have to try again!",bc_map;
+	mapannounce "in_moc_16","時間到！",bc_map;
+	mapannounce "in_moc_16","嗯，做得好……如果你的目標是浪費時間的話。你必須再試一次！",bc_map;
 	//ASSIN_Q = 2;
 	end;
 
@@ -1353,7 +1353,7 @@ OnTimer187000:
 in_moc_16,68,158,0	script	01_1::SinTrap	-1,0,0,{
 OnTouch_:
 	if (getvariableofnpc(.DisableTraps,"Beholder#ASNTEST")  < 1) {
-		mapannounce "in_moc_16",strcharinfo(0) + ", you're trapped. You will be sent back.",bc_map;
+		mapannounce "in_moc_16",strcharinfo(0) + "，你被困住了。現在送你回去。",bc_map;
 		ASSIN_Q = 2;
 		warp "in_moc_16",19,161;
 		donpcevent "Beholder#ASNTEST::OnResetmob";
@@ -1462,7 +1462,7 @@ OnTouch_:
 	end;
 
 OnEnable:
-	mapannounce "in_moc_16","The door to the next room, at coordinates 87 137, has opened.",bc_map;
+	mapannounce "in_moc_16","下一個房間的門已經開啟，位置座標為 87, 137。",bc_map;
 	enablenpc "Keeper of the Door#ASN";
 	end;
 
@@ -1486,8 +1486,8 @@ OnDisable:
 	end;
 
 OnMyMobDead:
-	mapannounce "in_moc_16","Hey, what the hell was that?! I told you: No killing monsters!",bc_map;
-	mapannounce "in_moc_16","I'm bringing you back... *Sigh...*",bc_map;
+	mapannounce "in_moc_16","嘿，你到底在做什麼？！我說過不准殺死魔物！",bc_map;
+	mapannounce "in_moc_16","現在送你回去……*嘆氣……*",bc_map;
 	ASSIN_Q = 3;
 	warp "in_moc_16",87,102;
 	killmonster "in_moc_16","timestopper#1::OnMyMobDead";
@@ -1500,28 +1500,28 @@ in_moc_16,89,98,1	script	Thomas#ASNTEST	118,5,1,{
 OnTouch_:
 	if (ASSIN_Q == 4) {
 		mes "[Thomas]";
-		mes "Damn...! You look like you're in a lot of pain. ^666666*Sigh*^000000 Give me a second, let me try to restore your HP and SP...";
+		mes "可惡……！你看起來傷得很重。^666666*嘆氣*^000000 等我一下，我試著替你恢復 HP 和 SP……";
 		percentheal 100,100;
 		next;
 		mes "[Thomas]";
-		mes "It looks like you're having a tough time. You're either trying too hard, or not trying hard";
+		mes "看來你過得很辛苦。你不是太過勉強自己，就是努力得還不夠";
 		mes "enough, kid.";
 		next;
-		switch(select("I'm gonna try it again!:I... I quit!")) {
+		switch(select("我要再試一次！:我……我放棄！")) {
 		case 1:
 			mes "[Thomas]";
 			mes "Hmm. Well, okay.";
-			mes "Good luck out there.";
+			mes "祝你接下來好運。";
 			close;
 		case 2:
 			mes "[Thomas]";
 			mes "Huh...";
-			mes "Quit the test, eh? Well, I guess you don't wanna waste any more of our time.";
+			mes "要放棄測驗嗎？好吧，我想你不想再浪費我們的時間了。";
 			next;
 			mes "[Thomas]";
-			mes "Oh hey, don't forget to save your respawn point in town.";
+			mes "對了，別忘了在城鎮儲存重生地點。";
 			close2;
-			mapannounce "in_moc_16",strcharinfo(0) + " got scared and quit the test...Who's Next?!",bc_map;
+			mapannounce "in_moc_16",strcharinfo(0) + "嚇得退出測驗了……下一位是誰？！",bc_map;
 			ASSIN_Q = 0;
 			ASSIN_Q2 = 0;
 			changequest 8004,8000;
@@ -1533,16 +1533,16 @@ OnTouch_:
 	}
 
 	mes "[Thomas]";
-	mes "Hey, I'm Thomas. I'm in charge of testing your use of the hiding skill. Think you're up to it?";
+	mes "嘿，我是 Thomas，負責測試你使用隱匿技能的能力。你覺得自己能勝任嗎？";
 	next;
 	mes "[Thomas]";
-	mes "Listen. In this test, you can't kill any monsters. Your goal is to reach 'Barcardi' at the opposite side of this room.";
+	mes "聽好，這項測驗中你不能擊殺任何魔物。你的目標是抵達房間另一端的「Barcardi」身邊。";
 	next;
 	mes "[Thomas]";
-	mes "So basically, get to the other side of this room and meet 'Barcardi' without killing a single monster. Understand?";
+	mes "簡單來說，就是不擊殺任何魔物，抵達房間另一端與「Barcardi」會合。明白了嗎？";
 	next;
 	mes "[Thomas]";
-	mes "If you run away, get a nose bleed and pass out or something like that, I'll fail ya'. Enough talk. Let's see what you got.";
+	mes "如果你逃跑、流鼻血昏倒，或發生類似情況，我就判定你失敗。廢話少說，讓我看看你的本事。";
 	close2;
 	ASSIN_Q = 4;
 
@@ -1590,7 +1590,7 @@ OnTouch_:
 	donpcevent "Thomas#ASNTEST::OnDisable";
 	mes "[Barcardi]";
 	mes "Oh! Congratulations!";
-	mes "You may now proceed to our Guildmaster's room. Good luck!!";
+	mes "你現在可以前往公會會長的房間了。祝你好運！！";
 	close2;
 	ASSIN_Q = 5;
 	changequest 8004,8005;
@@ -1618,21 +1618,21 @@ OnTouch_:
 in_moc_16,167,110,0	script	Guildmaster#ASN1	-1,3,1,{
 OnTouch_:
 	savepoint "in_moc_16",167,110,1,1;
-	mes "[Guildmaster]";
+	mes "[公會會長]";
 	mes "Welcome. ";
-	mes "This place is called the 'Guildmaster's room,' the deepest place in the Assassin guild.";
+	mes "這裡被稱為「公會會長室」，是刺客公會最深處的地方。";
 	next;
-	mes "[Guildmaster]";
-	mes "I'm going to give you a simple test. Please find your way through this maze and come to me. It is this maze that protects our guild from intruders.";
+	mes "[公會會長]";
+	mes "我要給你一項簡單的測驗。請穿過這座迷宮來到我面前。這座迷宮正是保護公會免受外人入侵的屏障。";
 	next;
-	mes "[Guildmaster]";
-	mes "I look forward";
-	mes "to meeting you";
-	mes "at the end of maze.";
+	mes "[公會會長]";
+	mes "我期待";
+	mes "在迷宮盡頭與你會合";
+	mes "。";
 	close;
 
 OnCast:
-	mapannounce "in_moc_16","...Next volunteer, please come in.",bc_map;
+	mapannounce "in_moc_16","……下一位志願者，請進。",bc_map;
 	end;
 }
 
@@ -1645,57 +1645,57 @@ OnTouch_:
 		savepoint "moc_ruins",79,99,1,1;
 	if (ASSIN_Q == 7 && BaseJob == Job_Thief) {
 		ASSIN_Q = 8;
-		mes "[Guildmaster]";
-		mes "Welcome.";
+		mes "[公會會長]";
+		mes "歡迎光臨。";
 		mes "I apologize for";
-		mes "making you go";
-		mes "through the maze.";
+		mes "讓你穿越";
+		mes "這座迷宮。";
 		next;
-		mes "[Guildmaster]";
-		mes "I saw your resume just now. You're well known as a Thief with guts. Rarely do we receive potential Assassins of your stature.";
+		mes "[公會會長]";
+		mes "我剛才看過你的履歷。你是個膽識過人的盜賊。我們很少遇到像你這樣有潛力的刺客候選人。";
 		next;
-		mes "[Guildmaster]";
-		mes "May I ask you some questions if you don't mind? You don't have to be nervous. Just remember: if you lie, I will kill you.";
+		mes "[公會會長]";
+		mes "如果你不介意，我想問你幾個問題。別緊張。只要記住：如果你說謊，我就會殺了你。";
 		next;
-		mes "[Guildmaster]";
-		mes "First off, what do you think is the priority of an Assassin?";
+		mes "[公會會長]";
+		mes "首先，你認為刺客最重要的是什麼？";
 		next;
-		switch(select("More power.:An Assassin's pride.:Endless practice.")) {
+		switch(select("更強大的力量。:刺客的自尊。:不斷練習。")) {
 		case 1:
-			mes "[Guildmaster]";
+			mes "[公會會長]";
 			mes "More power...";
-			mes "Yes, you may think";
-			mes "of Assassins as much";
-			mes "stronger than Thieves.";
+			mes "沒錯，你或許認為";
+			mes "刺客比盜賊";
+			mes "強大得多。";
 			next;
-			mes "[Guildmaster]";
-			mes "However, for what reason do you wish for more power? To show off? Personal revenge? For what purpose will you use this power?";
+			mes "[公會會長]";
+			mes "不過，你為什麼想要更強大的力量？為了炫耀？為了個人復仇？你打算用這份力量做什麼？";
 			next;
-			mes "[Guildmaster]";
-			mes "Why do you want";
-			mes "to be stronger";
-			mes "than you are now?";
+			mes "[公會會長]";
+			mes "你為什麼想要";
+			mes "變得比現在";
+			mes "更加強大？";
 			next;
-			switch(select("Revenge...!:Money~:I want to travel.")) {
+			switch(select("復仇……！:金錢～:我想旅行。")) {
 			case 1:
-				mes "[Guildmaster]";
+				mes "[公會會長]";
 				mes "Revenge...?";
-				mes "Yes, I understand. All of us hold grudges against someone else eventually.";
+				mes "是的，我明白。每個人終究都會對某個人懷有怨恨。";
 				next;
-				mes "[Guildmaster]";
-				mes "However, keep in mind that we are not allowed to be emotionally attached. Carry out your duties without question. That is our way.";
+				mes "[公會會長]";
+				mes "不過請記住，我們不能被情感牽絆。毫無疑問地完成自己的任務，這就是我們的行事方式。";
 				next;
-				mes "[Guildmaster]";
+				mes "[公會會長]";
 				mes "Being an Assassin means";
-				mes "to abandon the ego.";
+				mes "放下自我。";
 				next;
 				break;
 			case 2:
 				ASSIN_Q = 9;
-				mes "[Guildmaster]";
-				mes "Financial reasons...? I won't deny that we all need money to live. But being Assassin means living for a higher purpose.";
+				mes "[公會會長]";
+				mes "為了經濟因素……？我不否認每個人都需要錢才能生活。但成為刺客，代表你必須為更崇高的目標而活。";
 				next;
-				mes "[Guildmaster]";
+				mes "[公會會長]";
 				mes "Being an Assassin means";
 				mes "to abandon such worldly";
 				mes "attachments...";
@@ -1703,404 +1703,404 @@ OnTouch_:
 				break;
 			case 3:
 				ASSIN_Q = 10;
-				mes "[Guildmaster]";
-				mes "Good idea. Traveling around the world will allow you to broaden your experiences.";
+				mes "[公會會長]";
+				mes "好主意。環遊世界能讓你拓展閱歷。";
 				next;
-				mes "[Guildmaster]";
-				mes "Most of us tend to avoid gathering into groups though, but I'm sure you already caught that, yes?";
+				mes "[公會會長]";
+				mes "不過，我們大多數人都不喜歡聚在一起，我想你應該已經注意到了吧？";
 				next;
-				mes "[Guildmaster]";
-				mes "In a way, being an Assassin is to live life in loneliness...";
+				mes "[公會會長]";
+				mes "從某種角度來說，成為刺客就是選擇孤獨地生活……";
 				next;
 				break;
 			}
 			break;
 		case 2:
-			mes "[Guildmaster]";
+			mes "[公會會長]";
 			mes "An Assassin's pride...";
-			mes "Did other Assassins tell you that...?";
+			mes "其他刺客告訴你這些的嗎……？";
 			next;
-			mes "[Guildmaster]";
-			mes "Pride is certainly important, but pride is worth nothing if you do not have any ability.";
+			mes "[公會會長]";
+			mes "自尊固然重要，但若沒有實力，自尊就毫無價值。";
 			next;
-			mes "[Guildmaster]";
-			mes "Most of the Assassins you've met before me are brethren that have shared many difficult times together.";
+			mes "[公會會長]";
+			mes "你在我之前遇到的大多數刺客，都是一起經歷過許多艱難時刻的同伴。";
 			next;
-			mes "[Guildmaster]";
-			mes "I can understand why their pride and dignity would be so important to them. Now, for what reason do you wish to become an Assassin?";
+			mes "[公會會長]";
+			mes "我能理解為什麼自尊與尊嚴對他們如此重要。那麼，你為什麼想成為刺客？";
 			next;
-			switch(select("I like the solitude.:Making money being an Assassin.:They just look interesting.")) {
+			switch(select("我喜歡孤獨。:當刺客可以賺錢。:他們看起來很有趣。")) {
 			case 1:
 				ASSIN_Q = 11;
-				mes "[Guildmaster]";
-				mes "You got the point...";
-				mes "We are lonely. We will always be alone, even amongst each other...";
+				mes "[公會會長]";
+				mes "你說到重點了……";
+				mes "我們是孤獨的。即使身處同伴之中，也始終獨自一人……";
 				next;
-				mes "[Guildmaster]";
+				mes "[公會會長]";
 				mes "In a way, being";
 				mes "an Assassin equals";
-				mes "nothing, I would say.";
+				mes "我會說，毫無意義。";
 				next;
-				mes "[Guildmaster]";
-				mes "But, as I told you before, we have comrades. I recommend having at least one comrade to back up you when you're on a mission.";
+				mes "[公會會長]";
+				mes "不過，就像我之前說的，我們還是有同伴。我建議你至少找一位能在任務中支援你的夥伴。";
 				next;
 				break;
 			case 2:
 				ASSIN_Q = 12;
-				mes "[Guildmaster]";
-				mes "Well, I can't deny it, we do need money to make a living. But don't you think we should pursue something even more important than money?";
+				mes "[公會會長]";
+				mes "嗯，我不能否認我們確實需要錢維持生活。但你不覺得我們應該追求比金錢更重要的事物嗎？";
 				next;
 				break;
 			case 3:
 				ASSIN_Q = 13;
-				mes "[Guildmaster]";
-				mes "Style and appearance is only superficial. It is sad that many people think this way...";
+				mes "[公會會長]";
+				mes "風格與外表都只是表面功夫。令人難過的是，很多人都這麼想……";
 				next;
-				mes "[Guildmaster]";
-				mes "Such disgraceful Assassins that have lost their true focus are dealt with in our own manner...";
+				mes "[公會會長]";
+				mes "那些失去真正目標、令刺客蒙羞的人，我們會用自己的方式處理……";
 				next;
-				mes "[Guildmaster]";
+				mes "[公會會長]";
 				mes "Don't forget...";
-				mes "Assassins don't toy around. We are not into a style or trend, and we never will be.";
+				mes "刺客不會胡鬧。我們不追求流行或風格，永遠也不會。";
 				next;
 				break;
 			}
 			break;
 		case 3:
-			mes "[Guildmaster]";
+			mes "[公會會長]";
 			mes "Endless Practice...";
-			mes "I think you have what it takes. Is there a reason you want to be an Assassin?";
+			mes "我認為你具備成為刺客的條件。你為什麼想成為刺客？";
 			next;
-			mes "[Guildmaster]";
-			mes "Unlike the Thief class, the Assassin job doesn't allow self-indulgence. Tell me the";
-			mes "reason you train endlessly.";
+			mes "[公會會長]";
+			mes "與盜賊不同，刺客不允許沉溺於自我享樂。告訴我，你";
+			mes "為什麼要不斷訓練。";
 			next;
-			switch(select("To broaden my skills.:It's a goal of mine.:For spiritual improvement.")) {
+			switch(select("為了拓展技能。:這是我的目標。:為了精神上的成長。")) {
 			case 1:
 				ASSIN_Q = 14;
-				mes "[Guildmaster]";
-				mes "Learning skills comes naturally with the Assassin job. But don't think of skills as the best value of your training.";
+				mes "[公會會長]";
+				mes "成為刺客自然會學習各種技能，但別把技能視為訓練中最重要的收穫。";
 				next;
-				mes "[Guildmaster]";
-				mes "You won't be satisfied in becoming an Assassin if you think this...";
+				mes "[公會會長]";
+				mes "如果你抱持這種想法，成為刺客後也不會感到滿足……";
 				next;
 				break;
 			case 2:
 				ASSIN_Q = 15;
-				mes "[Guildmaster]";
-				mes "It's a goal of yours, eh? Well, I guess you've got to have goals...";
+				mes "[公會會長]";
+				mes "這是你的目標，是嗎？嗯，我想人總得有目標……";
 				next;
-				mes "[Guildmaster]";
-				mes "I once knew a person who had goals. Long ago, I met someone on assignment who wanted to keep from getting killed before becoming a level 54 knight.";
+				mes "[公會會長]";
+				mes "我以前認識一個很有目標的人。很久以前，我在執行任務時遇到一個人，他想在成為 54 級騎士之前避免被殺。";
 				next;
-				mes "[Guildmaster]";
-				mes "It's to bad I had to kill him before he was level 52... ^666666*Sigh*^000000 Oh well.";
+				mes "[公會會長]";
+				mes "可惜我在他升到 52 級之前就不得不殺了他……^666666*嘆氣*^000000 唉，算了。";
 				next;
-				mes "I'm a bit worried about you. I hope you realize that once you become an Assassin, there's no turning back...";
+				mes "我有點擔心你。希望你明白，一旦成為刺客，就沒有回頭路了……";
 				next;
 				break;
 			case 3:
 				ASSIN_Q = 16;
-				mes "[Guildmaster]";
+				mes "[公會會長]";
 				mes "Good idea...";
-				mes "That is a good way to improve yourself. I've seen many people who know how to be strong physically but not in their mental state.";
+				mes "這是提升自我的好方法。我見過許多人懂得鍛鍊身體，卻不懂得鍛鍊心智。";
 				next;
-				mes "[Guildmaster]";
-				mes "I hope you're not a hypocrite. Spiritual discipline is the best way for you to survive.";
+				mes "[公會會長]";
+				mes "希望你不是個偽善者。精神上的自律才是讓你生存下去的最佳方法。";
 				next;
 				break;
 			}
 			break;
 		}
-		mes "[Guildmaster]";
-		mes "Sadly, there are some nit-wits who are eager to be Assassins even though they don't know anything...";
+		mes "[公會會長]";
+		mes "可悲的是，有些笨蛋什麼都不懂，卻急著成為刺客……";
 		next;
-		mes "[Guildmaster]";
-		mes "They cause problems and bring us disgrace. Their activities often result in horrible situations.";
+		mes "[公會會長]";
+		mes "他們製造麻煩，讓我們蒙羞。他們的行動經常造成可怕的後果。";
 		next;
-		mes "[Guildmaster]";
-		mes "Be careful lest you become one of them once you become an Assassin. The responsibility rests solely on your shoulders...";
+		mes "[公會會長]";
+		mes "成為刺客後，小心別變成他們那樣的人。這份責任完全落在你肩上……";
 		next;
-		mes "[Guildmaster]";
-		mes "So if you could become an Assassin right now, what is the first thing you would do?";
+		mes "[公會會長]";
+		mes "那麼，如果你現在就能成為刺客，你第一件想做的事是什麼？";
 		next;
-		switch(select("I would go hunt right away.:There are people waiting for me.:Check how I can help as an Assassin.")) {
+		switch(select("我會立刻去狩獵。:有人正在等我。:看看成為刺客後能如何幫助他人。")) {
 		case 1:
-			mes "[Guildmaster]";
+			mes "[公會會長]";
 			mes "Hunt...";
-			mes "Is that all...?";
+			mes "就只有這樣……？";
 			next;
-			switch(select("I would level up fast.:I want to explore my Assassin skills.:I will go where I couldn't go as a Thief.")) {
+			switch(select("我要快速升級。:我想探索刺客技能。:我要去盜賊時無法前往的地方。")) {
 			case 1:
 				.@assassin_sangdam += 10;
-				mes "[Guildmaster]";
+				mes "[公會會長]";
 				mes "Don't act recklessly...";
-				mes "Being an Assassin never makes you a different person. And don't rely on chance.";
+				mes "成為刺客不會讓你變成另一個人。也不要依賴運氣。";
 				next;
 				break;
 			case 2:
 				.@assassin_sangdam += 5;
-				mes "[Guildmaster]";
-				mes "It is good for one to examine oneself. I can understand that you will be excited by the great change in your ability.";
+				mes "[公會會長]";
+				mes "自我檢視是件好事。我能理解能力大幅提升會讓你感到興奮。";
 				next;
-				mes "[Guildmaster]";
-				mes "In the meantime, I hope you won't forget the Assassin mentality.";
+				mes "[公會會長]";
+				mes "在這段期間，希望你不要忘記刺客應有的心態。";
 				next;
 				break;
 			case 3:
-				mes "[Guildmaster]";
+				mes "[公會會長]";
 				mes "Very well...";
-				mes "Exploring places you've never seen before. But know that being an Assassin never makes you a different person.";
+				mes "探索從未見過的地方。不過要知道，成為刺客不會讓你變成另一個人。";
 				next;
-				mes "[Guildmaster]";
-				mes "Don't force yourself too much.";
-				mes "Take your time and travel wisely.";
+				mes "[公會會長]";
+				mes "別太勉強自己。";
+				mes "慢慢來，謹慎地旅行。";
 				next;
 				break;
 			}
 			break;
 		case 2:
-			mes "[Guildmaster]";
-			mes "Who is waiting";
-			mes "for you, might I ask?";
+			mes "[公會會長]";
+			mes "是誰正在";
+			mes "等你呢？";
 			next;
-			switch(select("My friends.:My Guildsmen.:My lover.")) {
+			switch(select("我的朋友。:我的公會同伴。:我的戀人。")) {
 			case 1:
 				.@assassin_sangdam += 5;
-				mes "[Guildmaster]";
-				mes "I see...";
-				mes "Appreciate them for caring about you, even when you're alone.";
+				mes "[公會會長]";
+				mes "我看看……";
+				mes "即使你獨自一人，也要感謝他們對你的關心。";
 				next;
 				break;
 			case 2:
 				.@assassin_sangdam += 5;
-				mes "[Guildmaster]";
+				mes "[公會會長]";
 				mes "Great...";
-				mes "Comrades for whom you would die for...";
+				mes "那些值得你為之犧牲的同伴……";
 				next;
-				mes "[Guildmaster]";
-				mes "As an Assassin, find a job that you can do for them without them knowing..";
+				mes "[公會會長]";
+				mes "身為刺客，找一件能在他們不知情的情況下替他們完成的事吧……";
 				next;
 				break;
 			case 3:
-				mes "[Guildmaster]";
-				mes "Haha, the needs of the body are sometimes hard to ignore. It's best to accept that part of human nature.";
+				mes "[公會會長]";
+				mes "哈哈，身體的需求有時很難忽視。最好坦然接受這就是人性的一部分。";
 				next;
-				mes "[Guildmaster]";
+				mes "[公會會長]";
 				if (Sex == SEX_MALE)
-					mes "But you must never reveal to her the Assassin side of your life. No matter what it takes.";
+					mes "但無論如何，你絕不能讓她知道你身為刺客的另一面。";
 				else
-					mes "But you must never reveal to him the Assassin side of your life, no matter what it takes.";
+					mes "但無論如何，你絕不能讓他知道你身為刺客的另一面。";
 				next;
-				mes "[Guildmaster]";
-				mes "Love your beloved forever, even if you can't openly express it. Sometimes, life doesn't allow you to find true love more than once.";
+				mes "[公會會長]";
+				mes "永遠愛著你所愛的人，即使無法公開表達。有時人生不會給你第二次找到真愛的機會。";
 				next;
 				break;
 			}
 			break;
 		case 3:
-			mes "[Guildmaster]";
-			mes "That's most admirable. Is there anything that you would like to ask me about?";
+			mes "[公會會長]";
+			mes "這真令人敬佩。你還有什麼想問我的嗎？";
 			next;
-			switch(select("Places where Assassins can level up...:Main goals as an Assassin.:Financial consulting.")) {
+			switch(select("刺客適合升級的地點……:刺客的主要目標。:財務諮詢。")) {
 			case 1:
 				.@assassin_sangdam += 5;
-				mes "[Guildmaster]";
-				mes "It all depends on your mind. Any place could be the best to level up according to your mind state.";
+				mes "[公會會長]";
+				mes "一切取決於你的心態。只要心境合適，任何地方都可能是最好的練功地點。";
 				next;
-				mes "[Guildmaster]";
-				mes "You must know how to";
-				mes "survive in any situation.";
+				mes "[公會會長]";
+				mes "你必須懂得如何";
+				mes "在任何情況下生存。";
 				next;
 				break;
 			case 2:
-				mes "[Guildmaster]";
-				mes "There are many Assassins out there. Look to them as your trainers, and ask for their opinions.";
+				mes "[公會會長]";
+				mes "外面有許多刺客。把他們當作你的導師，向他們請教意見。";
 				next;
-				mes "[Guildmaster]";
-				mes "I hope you will become an excellent Assassin. And when you reach a certain level, you must guide newbies as your trainers have.";
+				mes "[公會會長]";
+				mes "希望你能成為出色的刺客。當你達到一定程度時，也要像你的導師一樣指引新人。";
 				next;
 				break;
 			case 3:
 				.@assassin_sangdam += 10;
-				mes "[Guildmaster]";
-				mes "Oh my lord...";
-				mes "Are you planning to become an Assassin in order to make money?";
+				mes "[公會會長]";
+				mes "我的天啊……";
+				mes "你打算為了賺錢而成為刺客嗎？";
 				next;
-				mes "[Guildmaster]";
-				mes "People of that nature are unwelcome. If such is your goal, you may wish to reconsider your job...";
+				mes "[公會會長]";
+				mes "我們不歡迎抱持這種想法的人。如果這就是你的目標，或許應該重新考慮職業選擇……";
 				next;
 				break;
 			}
 			break;
 		}
-		mes "[Guildmaster]";
-		mes "It was nice to meet you. You reminded me of the good ol' days.";
+		mes "[公會會長]";
+		mes "很高興認識你。你讓我想起美好的往日時光。";
 		next;
-		mes "[Guildmaster]";
-		mes "Please give me";
-		mes "one second...";
+		mes "[公會會長]";
+		mes "請給我";
+		mes "等一下……";
 		next;
-		mapannounce "in_moc_16","Those involved with the testing of " + strcharinfo(0) + ", please gather before me.",bc_map;
-		mes "[Guildmaster]";
-		mes "Those involved with the testing of " + strcharinfo(0) + ", please gather before me.";
+		mapannounce "in_moc_16","參與 " + strcharinfo(0) + "，請到我面前集合。",bc_map;
+		mes "[公會會長]";
+		mes "參與 " + strcharinfo(0) + "，請到我面前集合。";
 		next;
-		mes "[Guildmaster]";
-		mes "They will";
-		mes "be here soon.";
+		mes "[公會會長]";
+		mes "他們會";
+		mes "很快就會到。";
 		next;
 		enablenpc "[Huey]";
 		enablenpc "[Khai]";
-		enablenpc "[The Anonymous One]";
+		enablenpc "[匿名者]";
 		enablenpc "[Barcardi]";
 		enablenpc "[Beholder]";
 		enablenpc "[Thomas]";
 		enablenpc "[Gayle Maroubitz]";
-		mes "[The Anonymous One]";
+		mes "[匿名者]";
 		mes "I am here.";
 		next;
-		mes "[Guildmaster]";
-		mes "I would like to listen to your opinion of " + strcharinfo(0) + " for the job change test.";
+		mes "[公會會長]";
+		mes "我想聽聽你對 " + strcharinfo(0) + " 轉職測驗的看法。";
 		next;
-		mes "[The Anonymous One]";
+		mes "[匿名者]";
 		mes "Ah yeah...";
 		mes "I think";
 		mes ""+ strcharinfo(0) +"";
 		mes "is decent.";
 		next;
-		mes "[Guildmaster]";
-		mes "Well...";
+		mes "[公會會長]";
+		mes "嗯……";
 		mes "The Anonymous One";
-		mes "supports you. How";
-		mes "about you, Huey?";
+		mes "支持你。那麼";
+		mes "你呢，Huey？";
 		next;
 		if (ASSIN_Q3 == 1) { // player Job Level was above 48
 			mes "[Huey]";
 			mes "A rarity.";
-			mes "You can tell";
-			mes "by the job level.";
+			mes "從職業等級就能";
+			mes "看出來。";
 			next;
 			mes "[Huey]";
 			mes "I agree with";
-			mes "the Anonymous One.";
+			mes "匿名者。";
 		}
 		else { // player Job Level was below 48
 			mes "[Huey]";
-			mes "Although "+ strcharinfo(0) +" looks too mellow and gentle, kind of like a pussycat, "+ strcharinfo(0) +" has the stuff.";
+			mes "Although "+ strcharinfo(0) +"看起來太溫和、太善良，簡直像隻小貓，"+ strcharinfo(0) +"才是真正有實力的人。";
 			next;
 			mes "[Huey]";
-			mes "If it's alright with you, I'd like to get back to my job.";
+			mes "如果沒有其他事，我想回去工作了。";
 			next;
-			mes "[Guildmaster]";
-			mes "Yes...";
-			mes "That is all, Huey.";
+			mes "[公會會長]";
+			mes "是啊……";
+			mes "就這樣，Huey。";
 		}
 		next;
-		mes "[Guildmaster]";
+		mes "[公會會長]";
 		mes "So...";
 		mes "'Beholder,' what";
-		mes "is your opinion?";
+		mes "你的看法是什麼？";
 		next;
 		disablenpc "[Huey]";
 		mes "[Beholder]";
-		mes "Well, I don't like the course score. But, somehow the whole test was passed. I'm okay with this person.";
+		mes "嗯，我不喜歡他的課程成績。不過，不知為何整個測驗還是通過了。我接受這個人。";
 		next;
-		mes "[Guildmaster]";
-		mes "Hmm...";
-		mes "It seems we are all in agreement. Good. I don't have any problem with "+ strcharinfo(0) +" as well...";
+		mes "[公會會長]";
+		mes "嗯……";
+		mes "看來大家都同意。很好，我對 "+ strcharinfo(0) +" as well...";
 		next;
 		switch(ASSIN_Q) {
 		case 8:
-			mes "[Guildmaster]";
-			mes "Even though you're driven by personal revenge, I hope it will go away as you train...";
+			mes "[公會會長]";
+			mes "即使你是受個人復仇心驅使，我也希望隨著訓練，這份執念會逐漸消退……";
 			next;
 			break;
 		case 9:
-			mes "[Guildmaster]";
-			mes "Even though your main concern for now is being a rich, I'm sure you'll pursue something even greater...";
+			mes "[公會會長]";
+			mes "即使你目前最在意的是變得富有，我相信你終究會追求更崇高的目標……";
 			next;
 			break;
 		case 10:
-			mes "[Guildmaster]";
-			mes "Eager to travel all around the world, I hope your real identity is found in your journeys...";
+			mes "[公會會長]";
+			mes "你渴望環遊世界，希望你能在旅途中找到真正的自我……";
 			next;
 			break;
 		case 11:
-			mes "[Guildmaster]";
-			mes "You seem to know a lot about Assassins. I don't think frustration from being alone will be difficult for you...";
+			mes "[公會會長]";
+			mes "你似乎很了解刺客。我想孤獨帶來的挫折應該難不倒你……";
 			next;
 			break;
 		case 12:
-			mes "[Guildmaster]";
-			mes "You have an idiocy about money, but I believe that you should be able to overcome it.";
+			mes "[公會會長]";
+			mes "你對金錢有些執迷，但我相信你應該能克服這一點。";
 			next;
-			mes "[Guildmaster]";
-			mes "Although I do not trust you for now, I will give you a chance...";
+			mes "[公會會長]";
+			mes "雖然我目前還不信任你，但我願意給你一次機會……";
 			next;
 			break;
 		case 13:
-			mes "[Guildmaster]";
-			mes "Even though you're enamored with Assassins superficially, I believe you will realize the real value of the Assassin job sooner or later.";
+			mes "[公會會長]";
+			mes "即使你目前只是被刺客的外表吸引，我相信你遲早會理解刺客職業真正的價值。";
 			next;
 			break;
 		case 14:
-			mes "[Guildmaster]";
-			mes "One of the rare people who seeks better skills, I hope you will realize the importance of spiritual discipline sooner or later.";
+			mes "[公會會長]";
+			mes "你是少數追求更高技巧的人之一，希望你遲早能體會精神自律的重要性。";
 			next;
 			break;
 		case 15:
-			mes "[Guildmaster]";
-			mes "Sooner or later, you will find a new goal to which you can devote yourself...";
+			mes "[公會會長]";
+			mes "遲早你會找到一個值得全心投入的新目標……";
 			next;
 			break;
 		case 16:
-			mes "[Guildmaster]";
-			mes "I know some people care only about their physical training, but";
-			mes "I believe you stand out amongst them...";
+			mes "[公會會長]";
+			mes "我知道有些人只在乎體能訓練，但";
+			mes "我相信你與他們不同……";
 			next;
 		}
 		switch(ASSIN_Q3) {
 		case 1: // player Job Level was above 48
-			mes "[Guildmaster]";
-			mes "Well, I've said too much. Please choose a weapon as a present.";
+			mes "[公會會長]";
+			mes "好了，我說得太多了。請選一把武器作為禮物。";
 			next;
-			mes "[Guildmaster]";
-			mes "You can choose a Jur, Katar, Main Gauche, or a Gladius. As a master, I love them all.";
+			mes "[公會會長]";
+			mes "你可以選擇拳刃、卡塔拳刃、短刀或闊刃短劍。身為大師，我全都很喜歡。";
 			next;
 			switch(select("Jur:Katar:Main Gauche:Gladius")) {
 			case 1:
-				mes "[Guildmaster]";
+				mes "[公會會長]";
 				mes "A Jur...";
-				mes "Good choice. There you are. I hope it will serve you well.";
+				mes "選得好。拿去吧，希望它能好好幫助你。";
 				getitem 1251,1; //Jur_
 				break;
 			case 2:
-				mes "[Guildmaster]";
+				mes "[公會會長]";
 				mes "A Katar...";
-				mes "Here you are.";
-				mes "Although it's used,";
-				mes "I know it will";
-				mes "serve you well.";
+				mes "拿去吧。";
+				mes "雖然它已經用過，";
+				mes "但我知道它仍然";
+				mes "能好好幫助你。";
 				getitem 1253,1; //Katar_
 				break;
 			case 3:
-				mes "[Guildmaster]";
-				mes "I see. You want to use both hands. Here, take your Main Gauche.";
+				mes "[公會會長]";
+				mes "我明白了。你想使用雙手武器。來，拿著你的短刀。";
 				getitem 1208,1; //Main_Gauche_
 				break;
 			case 4:
-				mes "[Guildmaster]";
+				mes "[公會會長]";
 				mes "A Gladius...";
-				mes "It used to rule over the Assassin weapon market. Please take care of my gladius.";
+				mes "它曾經稱霸刺客武器市場。請好好保管我的闊刃短劍。";
 				getitem 1220,1; //Gladius_
 			}
 			ASSIN_Q3 = 3;
 			next;
 			break;
 		case 2: // player Job Level was below 48
-			mes "[Guildmaster]";
-			mes "Well, I talked too much.";
-			mes "Please take this first.";
+			mes "[公會會長]";
+			mes "好了，我說得太多了。";
+			mes "先收下這個。";
 			next;
 			switch(rand(1,5)) {
 			case 1:
@@ -2120,14 +2120,14 @@ OnTouch_:
 			}
 			ASSIN_Q3 = 3;
 		}
-		mes "[Guildmaster]";
-		mes "Well, I am giving you a token. Please return to the Assassin expert, the Ferocious-Looking Huey, at the entrance.";
+		mes "[公會會長]";
+		mes "好，我給你一枚信物。請回到入口處，交給刺客專家、那位面目凶狠的 Huey。";
 		next;
-		mes "[Guildmaster]";
-		mes "Upon receiving this token, Huey will promote you to an Assassin.";
+		mes "[公會會長]";
+		mes "Huey 收到這枚信物後，就會讓你轉職成為刺客。";
 		next;
-		mes "[Guildmaster]";
-		mes "You, " + strcharinfo(0) + ", have chosen to live as an Assassin. May you learn our ways and be an honorable example to others.";
+		mes "[公會會長]";
+		mes "You, " + strcharinfo(0) + "，你已選擇以刺客身分生活。願你學會我們的行事方式，成為他人的榮耀典範。";
 		if (checkre(0))
 			savepoint "morocc",100,100,1,1;
 		else
@@ -2136,11 +2136,11 @@ OnTouch_:
 		ASSIN_Q = 17;
 		changequest 8006,8007;
 		next;
-		mes "[Guildmaster]";
-		mes "Okay, all of you may go back to your positions. I will send you to the entrance as well. Let's move...";
+		mes "[公會會長]";
+		mes "好了，你們都可以回到自己的崗位。我也會把你送回入口處。走吧……";
 		disablenpc "[Huey]";
 		disablenpc "[Khai]";
-		disablenpc "[The Anonymous One]";
+		disablenpc "[匿名者]";
 		disablenpc "[Barcardi]";
 		disablenpc "[Beholder]";
 		disablenpc "[Thomas]";
@@ -2150,32 +2150,32 @@ OnTouch_:
 		end;
 	}
 	else if (ASSIN_Q == 17) {
-		mes "[Guildmaster]";
+		mes "[公會會長]";
 		mes "Umm...?";
-		mes "How come you're in here...?";
+		mes "你怎麼會在這裡……？";
 		next;
-		mes "[Guildmaster]";
-		mes "You already finished your test. Why don't you go try to get the ^006699Necklace of Oblivion^000000 so you can change your job?";
+		mes "[公會會長]";
+		mes "你已經完成測驗了。何不去取得 ^006699遺忘項鍊^000000，這樣就能轉職了？";
 		close2;
 		warp "in_moc_16",17,19;
 		end;
 	}
 	else if (ASSIN_Q > 7 && ASSIN_Q < 17) {
 		ASSIN_Q = 7;
-		mes "[Guildmaster]";
-		mes "What the hell? You pressed 'Cancel' during the process. Do you want to change your job or what?";
+		mes "[公會會長]";
+		mes "搞什麼？你在流程中按了「取消」。你到底要不要轉職？";
 		next;
-		mes "[Guildmaster]";
-		mes "^666666*Sigh...*^000000";
-		mes "Ok, let's start again. If you don't listen this time, you won't leave this room alive. You got me?";
+		mes "[公會會長]";
+		mes "^666666*唉……*^000000";
+		mes "好，我們重新開始。這次如果你不聽話，就別想活著離開這個房間。明白嗎？";
 		close;
 	}
 	else {
-		mes "[Guildmaster]";
-		mes "Umm? How come your in here?";
+		mes "[公會會長]";
+		mes "嗯？你怎麼會在這裡？";
 		next;
-		mes "[Guildmaster]";
-		mes "You already finished your test, go give your ^006699Necklace of Oblivion^000000 to the Ferocious-looking guy so you can change your job!";
+		mes "[公會會長]";
+		mes "你已經完成測驗了，把 ^006699遺忘項鍊^000000交給那位凶狠男子，就能轉職了！";
 		close2;
 		warp "in_moc_16",17,19;
 		end;
@@ -2183,68 +2183,68 @@ OnTouch_:
 }
 
 in_moc_16,186,81,1	script	Master Assist	55,1,1,{
-	mes "[Assistent Gayle Maroubitz]";
-	mes "Sorry, but I'm not in charge of job changes. Go to the Guildmaster, as he has told you.";
+	mes "[助理 Gayle Maroubitz]";
+	mes "抱歉，我不負責轉職。照公會會長的指示去找他吧。";
 	close;
 }
 
 in_moc_16,170,90,0	script	info 1	-1,{
 OnTouch_:
-	mes "[Guildmaster]";
+	mes "[公會會長]";
 	mes "Huh.";
-	mes "Now, that place is blocked. You might want to check the other side.";
+	mes "那個地方現在被擋住了。你可以去另一側看看。";
 	close;
 }
 
 in_moc_16,153,85,0	script	info 2	-1,1,1,{
 OnTouch_:
-	mes "[Guildmaster]";
-	mes "You're getting warmer. You're almost there. Just, turn around a little bit.";
+	mes "[公會會長]";
+	mes "越來越接近了。你快到了。只要稍微轉個方向。";
 	close;
 }
 
 in_moc_16,160,85,0	script	info 3	-1,1,1,{
 OnTouch_:
-	mes "[Guildmaster]";
+	mes "[公會會長]";
 	mes "Hmm.";
-	mes "Now, that place";
+	mes "那個地方現在";
 	mes "is blocked.";
 	close;
 }
 
 in_moc_16,175,89,0	script	info 4	-1,1,1,{
 OnTouch_:
-	mes "[Guildmaster]";
-	mes "Umm...";
-	mes "You're heading for my assistant. Do you still need to talk to him?";
+	mes "[公會會長]";
+	mes "嗯……";
+	mes "你正朝我的助理那裡去。你還需要和他談談嗎？";
 	close;
 }
 
 in_moc_16,164,88,0	script	info 5	-1,{
 OnTouch_:
-	mes "[Guildmaster]";
+	mes "[公會會長]";
 	mes "Well done...";
-	mes "I can feel your steps near me.";
+	mes "我能感覺到你的腳步聲就在附近。";
 	close;
 }
 
 in_moc_16,149,95,0	script	info 6	-1,1,1,{
 OnTouch_:
-	mes "[Guildmaster]";
-	mes "Hm? Not bad. You're almost here.";
+	mes "[公會會長]";
+	mes "嗯？不錯。你就快到了。";
 	close;
 }
 
 in_moc_16,180,101,0	script	info 7	-1,1,1,{
 OnTouch_:
-	mes "[Guildmaster]";
-	mes "I don't think you're going the right way.";
+	mes "[公會會長]";
+	mes "我不認為你走對方向了。";
 	close;
 }
 
 in_moc_16,186,107,0	script	info 8	-1,1,1,{
 OnTouch_:
-	mes "[Guildmaster]";
+	mes "[公會會長]";
 	mes "No sense of direction, eh?";
 	close;
 }

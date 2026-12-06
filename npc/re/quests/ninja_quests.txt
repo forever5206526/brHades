@@ -223,7 +223,7 @@ que_ng,23,70,3	script	Master Weapon Craftsman	4_DST_SOLDIER,{
 			delitem 718,1; //Dark_Red_Jewel
 			getitem 13076,1; //Raksasa_Dagger
 			mes "[Ki]";
-			mes "Ah...";
+			mes "啊……";
 			mes "What a beautiful luster...";
 			close;
 		}

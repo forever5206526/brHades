@@ -205,7 +205,7 @@ prt_monk,230,106,3	script	Asthe#tu	1_F_PRIEST,{
 		mes "calm to any heart.";
 		next;
 		mes "[Asthe]";
-		mes "Well then...";
+		mes "那麼……";
 		mes "Shall we begin";
 		mes "the lessons?";
 		next;
@@ -238,7 +238,7 @@ prt_monk,230,106,3	script	Asthe#tu	1_F_PRIEST,{
 		mes "[Asthe]";
 		mes "Now,";
 		mes ""+strcharinfo(0)+"...";
-		mes "What do you think";
+		mes "你覺得我們這座城市";
 		mes "is the most necessary";
 		mes "skill for an Acolyte?";
 		next;
@@ -319,8 +319,8 @@ prt_monk,230,106,3	script	Asthe#tu	1_F_PRIEST,{
 			mes "He takes special care in helping young Acolytes.";
 			next;
 			mes "[Asthe]";
-			mes "Well then,";
-			mes "I hope you";
+			mes "那麼，";
+			mes "希望你";
 			mes "have a safe trip.";
 			tu_acolyte01 = 4;
 			getitem 1504,1; //Mace
@@ -368,7 +368,7 @@ prt_monk,230,106,3	script	Asthe#tu	1_F_PRIEST,{
 					close;
 				}
 				mes "[Asthe]";
-				mes "Thank you so much.";
+				mes "真的非常感謝你。";
 				mes "You have returned the Mace.";
 				emotion ET_SMILE;
 				tu_acolyte01 = 5;
@@ -491,7 +491,7 @@ prt_monk,230,106,3	script	Asthe#tu	1_F_PRIEST,{
 		mes "remove a curse...";
 		next;
 		mes "[Asthe]";
-		mes "Ah...";
+		mes "啊……";
 		mes "I believe";
 		mes "this is a test";
 		mes "given to you by God.";
@@ -529,7 +529,7 @@ prt_monk,230,106,3	script	Asthe#tu	1_F_PRIEST,{
 		mes "for Divine Protection.";
 		mes "Let's take a break before";
 		mes "we proceed to the next lesson,";
-		mes "alright? I'll be right here.";
+		mes "好嗎？我會一直在這裡。";
 		tu_acolyte01 = 14;
 		close;
 	case 14:
@@ -619,7 +619,7 @@ prt_monk,230,106,3	script	Asthe#tu	1_F_PRIEST,{
 		mes "I have my home and the convent saved as Memo Points, so I simply warp back and forth between work and home.";
 		next;
 		mes "[Asthe]";
-		mes "Now...";
+		mes "所以……";
 		mes "The last skill";
 		mes "of the Ruwach tree";
 		mes "is called ^3131FFPneuma^000000.";
@@ -639,7 +639,7 @@ prt_monk,230,106,3	script	Asthe#tu	1_F_PRIEST,{
 		next;
 		if(select("Listen again.:Move to the next topic.")==1){
 			mes "[Asthe]";
-			mes "Alright,";
+			mes "好吧，";
 			mes "give me a moment";
 			mes "to catch my breath~";
 		} else {
@@ -1122,7 +1122,7 @@ prt_monk,226,257,6	script	Ill Girl#tu	4_F_04,{
 					break;
 				} else {
 					mes "["+strcharinfo(0)+"]";
-					mes "Huh...?";
+					mes "咦……？";
 					mes "It's not working...";
 					mes "Maybe it's because";
 					mes "I'm still learning?";
@@ -1177,7 +1177,7 @@ prt_monk,226,257,6	script	Ill Girl#tu	4_F_04,{
 			close;
 		}
 		mes "[Angelic]";
-		mes "Ah...";
+		mes "啊……";
 		mes "I feel...";
 		mes "So relaxed.";
 		mes "So much lighter...";
@@ -1248,13 +1248,13 @@ prt_monk,28,260,5	script	Hedrick	1_M_04,{
 	if(countitem(7148)==0 || tu_acolyte01 != 19) close;// Mother_Letter
 	next;
 	mes "[Hedrick]";
-	mes "Oh...?";
+	mes "哦……？";
 	mes "Is this letter for me?";
 	mes "I wonder who it's from.";
 	mes "Ah, it's from my mom!";
 	next;
 	mes "[Hedrick]";
-	mes "Whoa...!";
+	mes "哇……！";
 	mes "Holy cow!";
 	mes "This letter is";
 	mes "full of the energy";
@@ -1390,7 +1390,7 @@ prt_monk,219,164,3	script	Gloria#tu	4_F_SISTER,{
 			end;
 		}
 	}
-	mes "Wow...";
+	mes "哇……";
 	mes "Did you learn all that from Asthe? That's so great...";
 	mes "You must be so much better than me that I can't even brag about warping to";
 	mes "Prontera anymore. ^333333*Sniff*^000000";
@@ -1411,7 +1411,7 @@ prt_monk,153,210,3	script	Cleope Verce	4_F_SISTER,{
 				mes "that many skills?";
 				next;
 				mes "[Cleope Verce]";
-				mes "Ho ho~!";
+				mes "呵呵～！";
 				mes "In my days";
 				mes "as an Acolyte,";
 				switch(rand(1,4)){
@@ -1429,7 +1429,7 @@ prt_monk,153,210,3	script	Cleope Verce	4_F_SISTER,{
 					mes "I trained by fighting those ^3131FFdisgusting cockroaches^000000.";
 					next;
 					mes "[Cleope Verce]";
-					mes "Ugh...";
+					mes "呃……";
 					mes "Actually, that's not such a good memory when I think about it.";
 					break;
 				case 4:
@@ -1452,7 +1452,7 @@ prt_monk,153,210,3	script	Cleope Verce	4_F_SISTER,{
 				mes "started learning your skills?";
 				next;
 				mes "[Cleope Verce]";
-				mes "Ho ho~!";
+				mes "呵呵～！";
 				mes "When I was";
 				mes "around your age,";
 				switch(rand(1,5)){
@@ -1564,7 +1564,7 @@ prt_monk,153,210,3	script	Cleope Verce	4_F_SISTER,{
 		mes "call you a rookie anymore~";
 		close;
 	}
-	mes "Hello hello.";
+	mes "你好、你好。";
 	mes "The sun is very";
 	mes "warm today, don't";
 	mes "think? Very pleasant";

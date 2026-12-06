@@ -13,7 +13,7 @@
 	mes "Hi!";
 	mes "Do you want to buy arrows or exchange the quiver?";
 	next;
-	switch ( select( "Buy Arrows", "Quiver Exchange", "Sell Items", "Cancel" )) {
+	switch ( select( "Buy Arrows", "Quiver Exchange", "Sell Items", "取消" )) {
 	case 1:
 		close2;
 		callshop "Arrow_Archer", 1;
@@ -45,7 +45,7 @@ OnInit:
 	mes "Hi!";
 	mes "What did you come to see?";
 	next;
-	switch ( select( "Buy Weapons", "Buy Ammunition", "Cartridge Exchange", "Sell Items", "Cancel" )) {
+	switch ( select( "Buy Weapons", "Buy Ammunition", "Cartridge Exchange", "Sell Items", "取消" )) {
 	case 1:
 		mes "[Ammunition Merchant]";
 		mes "I will prepare the weapon.";
@@ -88,7 +88,7 @@ OnInit:
 	mes "[Ninja Tool Merchant]";
 	mes "Hi, what can I do to help you?";
 	next;
-	switch ( select( "Buy Ninjutsu Tool", "Parchment Exchange", "Sell Items", "Cancel" )) {
+	switch ( select( "Buy Ninjutsu Tool", "Parchment Exchange", "Sell Items", "取消" )) {
 	case 1:
 		close2;
 		callshop "Weapons_Ninja", 1;
@@ -117,9 +117,9 @@ OnInit:
 	mes "[Mado Gear Merchant]";
 	mes "Hi!";
 	mes "Here you will find equipment for Madogear, except those that cannot be sold!";
-	mes "How can I help you?";
+	mes "有什麼需要我幫忙的嗎？";
 	next;
-	switch ( select( "Buy Component", "Consumables and Cooling Device", "Box Exchange", "Sell Items", "Cancel" )) {
+	switch ( select( "Buy Component", "Consumables and Cooling Device", "Box Exchange", "Sell Items", "取消" )) {
 	case 1:
 		mes "[Mado Gear Merchant]";
 		mes "I will start preparing the Madogear pieces.";
@@ -162,7 +162,7 @@ OnInit:
 	mes "[Talisman Merchant]";
 	mes "Hello. Did you come to see the spirits?";
 	next;
-	switch ( select( "Buy Talisman", "Talisman Bundle Exchange", "Cancel" )) {
+	switch ( select( "Buy Talisman", "Talisman Bundle Exchange", "取消" )) {
 	case 1:
 		mes "[Talisman Merchant]";
 		mes "You'll like it.";

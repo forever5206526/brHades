@@ -21,13 +21,13 @@
 que_ng,72,29,3	script	Kunai Merchant Kashin	83,{
 	if(BaseClass == Job_Ninja) {
 		mes "[Kashin]";
-		mes "I am Kashin, distributor";
-		mes "of Kunai for Ninjas. Take";
-		mes "a look around and let me";
-		mes "know if you're interested";
-		mes "in any of my wares.";
+		mes "我是 Kashin，負責販售";
+		mes "忍者專用苦無。看看";
+		mes "四處看看，再告訴我";
+		mes "想知道你是否有興趣";
+		mes "你對哪種商品有興趣。";
 		next;
-		switch(select("10 Fell Poison Kunai:10 Icicle Kunai:10 High Wind Kunai:10 Black Earth Kunai:10 Heat Wave Kunai:Cancel")) {
+		switch(select("10 抹毒苦無:10 冰晶苦無:10 強風苦無:10 黑土苦無:10 熱浪苦無:取消")) {
 		case 1: callfunc "Kunai_Trade",13250,20,7524,1,13259; break;
 		case 2: callfunc "Kunai_Trade",13251,8,7522,2,13255; break;
 		case 3: callfunc "Kunai_Trade",13252,4,7523,2,13257; break;
@@ -35,20 +35,20 @@ que_ng,72,29,3	script	Kunai Merchant Kashin	83,{
 		case 5: callfunc "Kunai_Trade",13254,1,7521,2,13258; break;
 		case 6:
 			mes "[Kashin]";
-			mes "Well then, thank you";
-			mes "for visiting my shop.";
-			mes "Please come to me when";
-			mes "you need to buy some";
-			mes "Kunais. Goodbye for now~";
+			mes "那麼，謝謝你";
+			mes "感謝你光臨本店。";
+			mes "需要購買時，";
+			mes "歡迎隨時來找我";
+			mes "苦無。暫時再見～";
 			close;
 		}
 	}
 	mes "[Kashin]";
-	mes "I am Kashin, distributor";
-	mes "of Kunai for Ninjas. If you";
-	mes "have any friends that are";
-	mes "Ninjas, then you might";
-	mes "want to tell them about me.";
+	mes "我是 Kashin，負責販售";
+	mes "忍者專用苦無。如果你";
+	mes "有朋友也是忍者，";
+	mes "忍者的話，你或許";
+	mes "也請幫我介紹一下。";
 	close;
 }
 
@@ -58,48 +58,48 @@ function	script	Kunai_Trade	{
 	.@item_id = getarg(4);
 
 	mes "[Kashin]";
-	mes "You can exchange";
+	mes "你可以用材料兌換";
 	mes .@req_amount[0] +" "+ getitemname(.@item_req[0]) +" and";
 	mes .@req_amount[1] +" "+ getitemname(.@item_req[1]) +" for every";
 	mes "set of 10 "+ getitemname(.@item_id) +".";
 	next;
 	mes "[Kashin]";
-	mes "I can only give you a maximum of 500 sets of Kunais at a time.";
-	mes "If you want to cancel the trade, then please enter ''0.'' How many";
-	mes "Kunai sets would you like?";
+	mes "我一次最多只能給你 500 組苦無。";
+	mes "如果要取消交易，請輸入「0」。你想要幾組";
+	mes "苦無套組？";
 	next;
 	input .@amount;
 	if(.@amount < 1 || .@amount > 500) {
 		mes "[Kashin]";
-		mes "Eh? I'm sorry, but";
-		mes "I can't give you that";
-		mes "many Kunai sets. Please";
-		mes "enter a value less than 500.";
+		mes "咦？很抱歉，";
+		mes "我無法給你那麼多";
+		mes "組苦無。請";
+		mes "輸入小於 500 的數量。";
 		close;
 	}
 	if (countitem(.@item_req[0]) < .@amount*.@req_amount[0] || countitem(.@item_req[1]) < .@amount*.@req_amount[1]) {
 		mes "[Kashin]";
-		mes "Hmm, you don't have";
-		mes "enough items for this";
-		mes "Kunai exchange. Please";
-		mes "check your items again.";
+		mes "嗯，你沒有";
+		mes "有足夠的物品進行這次";
+		mes "苦無兌換。請";
+		mes "重新確認你的材料。";
 		close;
  	}
 	if (checkweight(.@item_id, .@amount*10) == 0) {
 		mes "[Kashin]";
-		mes "Hmm, it seems like your";
-		mes "Inventory doesn't have";
+		mes "嗯，看起來你的";
+		mes "物品欄裡沒有";
 		mes "enough space to store";
-		mes "more items. You better";
-		mes "free up some space first.";
+		mes "更多物品。你最好";
+		mes "先清出一些空間。";
 		close;
 	}
 	mes "[Kashin]";
-	mes "Great, everything is in";
-	mes "order, so let's go ahead";
-	mes "and complete this trade.";
-	mes "I'm sure that you'll be";
-	mes "quite satisfied with";
+	mes "太好了，所有東西都";
+	mes "準備妥當了，那我們就";
+	mes "並完成這筆交易。";
+	mes "我相信你一定會";
+	mes "對這次交易感到相當滿意";
 	mes "these Kunais.";
 	delitem .@item_req[0],.@req_amount[0]*.@amount;
 	delitem .@item_req[1],.@req_amount[1]*.@amount;

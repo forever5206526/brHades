@@ -35,7 +35,7 @@ prt_in,49,172,3	script	Marianne#juice	53,{
 		mes "[Housewife Marianne]";
 		mes "Morrison!! Eat some fruits!! You don't want to become a slobby fat pig when you grow up, do you?";
 		next;
-		if (select("Talk:Cancel") == 1) {
+		if (select("聊天:取消") == 1) {
 			mes "[Housewife Marianne]";
 			mes "Hm? ...You!";
 			mes "You're the one who gave, my little Morrison that Meat?! Did you come here thinking I wouldn't know about it?!";
@@ -65,7 +65,7 @@ prt_in,49,172,3	script	Marianne#juice	53,{
 	mes "[Housewife Marinaa]";
 	mes "Sigh~!! Like father, like son...";
 	next;
-	switch(select("Talk:Cancel")) {
+	switch(select("聊天:取消")) {
 		mes "[Housewife Marianne]";
 		mes "*Sigh*... This is Morrison...";
 		mes "My one and only son.";
@@ -124,7 +124,7 @@ prt_in,47,173,3	script	Morrison#juice	97,{
 			mes "Ooh! M-Meaaat~";
 			mes "Ah... hu...hungry...";
 			mes "The scent of Meat...";
-			mes "Excuse me...";
+			mes "不好意思……";
 			mes "C-can I please have one?";
 			next;
 			if (select("Give Meat:Don't Give Meat") == 1) {
@@ -133,7 +133,7 @@ prt_in,47,173,3	script	Morrison#juice	97,{
 				mes "[Little Morrison]";
 				mes "Wow~!!! Meat!!";
 				mes "So yummy!";
-				mes "Thank you,";
+				mes "謝謝你，";
 				mes "I think I can";
 				mes "live now.";
 				mes "*Chew chew*";
@@ -151,7 +151,7 @@ prt_in,47,173,3	script	Morrison#juice	97,{
 			close;
 		}
 	}
-	if (select("Talk:Cancel") == 1) {
+	if (select("聊天:取消") == 1) {
 		mes "[Little Morrison]";
 		mes "Aaah!! I can't eat any more fruits!";
 		next;
@@ -171,16 +171,16 @@ prt_in,47,173,3	script	Morrison#juice	97,{
 
 payon_in03,188,146,5	script	Marx Hansen#juice	86,{
 	if (checkweight(1201,1) == 0) {
-		mes "- Wait a moment! -";
-		mes "- Currently you're carrying -";
+		mes "－請等一下！－";
+		mes "－你目前攜帶的物品－";
 		mes "- too many items with you. -";
-		mes "- Please come back later -";
-		mes "- after you put some items into kafra storage. -";
+		mes "－請稍後再回來－";
+		mes "－先把部分物品存進卡普拉倉庫。－";
 		close;
 	}
 	if (MISC_QUEST&1) {
 		mes "[Merchant Marx Hansen]";
-		mes "Welcome.";
+		mes "歡迎光臨。";
 		mes "Did you come to";
 		mes "process fruits as well?";
 		next;
@@ -208,13 +208,13 @@ payon_in03,188,146,5	script	Marx Hansen#juice	86,{
 				break;
 			case 5:
 				mes "[Merchant Marx Hansen]";
-				mes "Well then...";
-				mes "See you next time.";
+				mes "那麼……";
+				mes "下次見。";
 				close;
 			}
 			if (countitem(.@fruit) == 0 || countitem(713) == 0 || Zeny < 3) {
 				mes "[Merchant Marx Hansen]";
-				mes "Oh no...";
+				mes "糟糕……";
 				mes "You don't have all the necessary materials. To make "+getitemname(.@juice)+", I need 1 "+getitemname(.@fruit)+" and 1 Empty Bottle. I will also need a 3 zeny fee.";
 				next;
 				mes "[Merchant Marx Hansen]";
@@ -239,8 +239,8 @@ payon_in03,188,146,5	script	Marx Hansen#juice	86,{
 					input .@input;
 					if (.@input == 0) {
 						mes "[Merchant Marx Hansen]";
-						mes "Well then...";
-						mes "Come again.";
+						mes "那麼……";
+						mes "歡迎再來。";
 						close;
 					}
 					else if (.@input > 100) {
@@ -256,8 +256,8 @@ payon_in03,188,146,5	script	Marx Hansen#juice	86,{
 				break;
 			case 3:
 				mes "[Merchant Marx Hansen]";
-				mes "Well then...";
-				mes "Come again.";
+				mes "那麼……";
+				mes "歡迎再來。";
 				close;
 			}
 
@@ -265,7 +265,7 @@ payon_in03,188,146,5	script	Marx Hansen#juice	86,{
 
 			if (countitem(.@fruit) < .@make || countitem(713) < .@make || Zeny < .@total_zeny) {
 				mes "[Merchant Marx Hansen]";
-				mes "Oh no...";
+				mes "糟糕……";
 				mes "You don't have all the necessary materials. I can't help a situation like this. I guess you collect what you need.";
 				close;
 			}
@@ -278,8 +278,8 @@ payon_in03,188,146,5	script	Marx Hansen#juice	86,{
 			mes "Here you go! Fresh and delicious juice as promised. It should be very refreshing and palatable.";
 			next;
 			mes "[Merchant Marx Hansen]";
-			mes "Well then...";
-			mes "Come again.";
+			mes "那麼……";
+			mes "歡迎再來。";
 			close;
 		case 2:
 			mes "[Merchant Marx Hansen]";
@@ -311,10 +311,10 @@ payon_in03,188,146,5	script	Marx Hansen#juice	86,{
 	}
 	else {
 		mes "[Merchant Marx Hansen]";
-		mes "Welcome.";
+		mes "歡迎光臨。";
 		mes "How may I help you?";
 		next;
-		if (select("Talk:Cancel") == 1) {
+		if (select("聊天:取消") == 1) {
 			mes "[Merchant Marx Hansen]";
 			mes "Before humans were able to develop such vast societies, they gathered fruit from trees to survive. Fruits may have been nature's blessing that allowed us to exist in the world.";
 			next;

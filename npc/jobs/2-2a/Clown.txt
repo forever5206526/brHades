@@ -22,62 +22,62 @@ valkyrie,53,54,3	script	Minstrel#Valkyrie	741,{
 		set .@karma_d,rand(1,10);
 		if (.@karma_d > 4) {
 			mes "[Minstrel]";
-			mes "Congratulations.";
-			mes "Honor to the warriors!";
+			mes "恭喜你。";
+			mes "向勇士致敬！";
 			close;
 		}
 		mes "[Minstrel]";
-		mes "Do you want to";
-		mes "sing a song with me?";
+		mes "你想要";
+		mes "和我一起唱首歌嗎？";
 		mes "Sha la la la la~";
 		close;
 	}
 	else if (ADVJOB == Job_Clown && Class == Job_Archer_High && JobLevel > 39) {
 		mes "[Minstrel]";
-		mes "The dreary world";
-		mes "of mortals is in need";
-		mes "of more cheerful song.";
-		mes "Will you bring it to them";
-		mes "and turn the tide in the";
+		mes "這個陰鬱的世界";
+		mes "需要有人";
+		mes "更加歡快的歌曲。";
+		mes "將它帶給世人，";
+		mes "並扭轉";
 		mes "battle against evil?";
 		next;
 		mes "[Minstrel]";
-		mes "Will you do this";
+		mes "你願意這麼做嗎？";
 		mes "for Midgard...";
 		mes "As a Minstrel?";
 		next;
-		if (select("No.:Yes.") == 1) {
+		if (select("否。:是。") == 1) {
 			mes "[Minstrel]";
-			mes "When you're ready,";
-			mes "feel free to come back.";
-			mes "Honor to the warriors!";
+			mes "等你準備好了，";
+			mes "隨時歡迎再回來。";
+			mes "向勇士致敬！";
 			close;
 		}
 		if (SkillPoint) {
 			mes "[Minstrel]";
-			mes "It is still possible for you to learn more skills. Please use";
-			mes "all of your remaining Skill Points before returning to me.";
+			mes "你仍然可以學習更多技能。請先用完";
+			mes "所有剩餘技能點，再回來找我。";
 			close;
 		}
 		jobchange Job_Clown;
 		set ADVJOB,0;
 		mes "[Minstrel]";
-		mes "Congratulations!";
-		mes "As a Minstrel, your";
-		mes "your songs will bring";
-		mes "hope to your allies, and";
-		mes "desperation to your foes.";
+		mes "恭喜你！";
+		mes "身為吟遊詩人，";
+		mes "你的歌聲將為盟友帶來";
+		mes "希望，並為敵人帶來";
+		mes "絕望。";
 		close;
 	}
 	mes "[Minstrel]";
-	mes "Welcome";
-	mes "to Valhalla,";
-	mes "the Hall of Honor.";
+	mes "歡迎";
+	mes "前往瓦爾哈拉，";
+	mes "榮耀殿堂。";
 	next;
 	mes "[Minstrel]";
-	mes "Please make";
-	mes "yourself comfortable";
-	mes "while you are here.";
-	mes "Honor to the warriors!";
+	mes "請讓自己";
+	mes "放鬆自在";
+	mes "趁你還在這裡。";
+	mes "向勇士致敬！";
 	close;
 }

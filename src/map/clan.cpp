@@ -53,7 +53,7 @@ void clan_load_clandata( int32 count, struct clan* clans ){
 		j++;
 	}
 
-	ShowStatus( "Recebido '" CL_WHITE "%d" CL_RESET "' guilds do char-server.\n", j );
+	ShowStatus( "已接收 '" CL_WHITE "%d" CL_RESET "' 筆氏族資料（來自角色伺服器）。\n", j );
 }
 
 struct clan* clan_search( int32 id ){

@@ -24,8 +24,8 @@
 
 alberta,43,244,0	script	Tourist#thai	99,{
 	if (checkweight(1201,1) == 0) {
-		mes "- Wait a moment! -";
-		mes "- Currently you're carrying -";
+		mes "－請等一下！－";
+		mes "－你目前攜帶的物品－";
 		mes "- too many items with you. -";
 		mes "- Please enlighten your weight -";
 		mes "- and try again. -";
@@ -110,7 +110,7 @@ alberta,43,244,0	script	Tourist#thai	99,{
 					mes "I knew you would help me~!";
 					next;
 					mes "[Tourist]";
-					mes "Umm...";
+					mes "嗯……";
 					mes "Before we talk about that help...";
 					mes "Er, hmmmm...";
 					mes "Well, you know I'm pretty";
@@ -161,7 +161,7 @@ alberta,43,244,0	script	Tourist#thai	99,{
 					mes "I knew you would help me~!";
 					next;
 					mes "[Tourist]";
-					mes "Umm...";
+					mes "嗯……";
 					mes "Before we talk about that help...";
 					mes "Er, hmmmm...";
 					mes "Well, you know I'm pretty";
@@ -401,7 +401,7 @@ alberta,43,244,0	script	Tourist#thai	99,{
 			close;
 		case 5:
 			mes "[Tourist]";
-			mes "Thank you so much!";
+			mes "真的非常感謝你！";
 			next;
 			mes "[Tourist]";
 			mes "Hmm...I wanna pay you back...";
@@ -412,7 +412,7 @@ alberta,43,244,0	script	Tourist#thai	99,{
 			mes "always playing with...";
 			next;
 			mes "[Tourist]";
-			mes "Hmmm...";
+			mes "嗯……";
 			mes "....I got it!";
 			mes "Sooner or later, you";
 			mes "wanna visit some sort";
@@ -1063,8 +1063,8 @@ moc_ruins,105,62,4	script	Jacob#thai	50,{
 
 comodo,68,195,0	script	Old Man#thai	120,{
 	if (checkweight(1201,1) == 0) {
-		mes "- Wait a moment! -";
-		mes "- Currently you're carrying -";
+		mes "－請等一下！－";
+		mes "－你目前攜帶的物品－";
 		mes "- too many items with you. -";
 		mes "- Please enlighten your weight -";
 		mes "- and try again. -";
@@ -1074,7 +1074,7 @@ comodo,68,195,0	script	Old Man#thai	120,{
 		switch(thai_head) {
 		case 11:
 			mes "[Elder Creek]";
-			mes "Good day, adventurer.";
+			mes "日安，冒險者。";
 			mes "What kind of business";
 			mes "do you have with me?";
 			next;

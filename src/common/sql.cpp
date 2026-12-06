@@ -1,9 +1,12 @@
 // Copyright (c) rAthena Dev Teams - Licensed under GNU GPL
 // For more information, see LICENCE in the main folder
 
+#include "encoding.hpp"
 #include "sql.hpp"
 
 #include <cstdlib>// strtoul
+#include <string>
+#include <sstream>
 
 #include "cbasetypes.hpp"
 #include "cli.hpp"
@@ -32,7 +35,49 @@ struct Sql
 	MYSQL_ROW row;
 	unsigned long* lengths;
 	int32 keepalive;
+	bool utf8_mode;
+	std::string connection_charset;
+	unsigned int connection_codepage;
 };
+
+static unsigned int Sql_CodepageFromCharset(const std::string& charset) {
+    std::string name = charset;
+    for (char& ch : name) if (ch >= 'A' && ch <= 'Z') ch = static_cast<char>(ch - 'A' + 'a');
+    if (name == "utf8" || name == "utf8mb3" || name == "utf8mb4") return 65001;
+    if (name == "big5") return 950;
+    if (name == "gbk" || name == "gb2312") return 936;
+    if (name == "sjis" || name == "cp932") return 932;
+    if (name == "euckr" || name == "cp949") return 949;
+    if (name == "tis620") return 874;
+    if (name == "latin1") return 1252;
+    if (name == "ascii") return 20127;
+    if (name == "cp1250") return 1250;
+    if (name == "cp1251") return 1251;
+    if (name == "greek") return 1253;
+    if (name == "latin5") return 1254;
+    if (name == "hebrew") return 1255;
+    if (name == "cp1256") return 1256;
+    if (name == "cp1257") return 1257;
+    if (name == "cp1258") return 1258;
+    return 0;
+}
+
+static const char* Sql_CharsetFromCodepage(unsigned int codepage) {
+    switch (codepage) {
+        case 950: return "big5"; case 936: return "gbk"; case 932: return "sjis";
+        case 949: return "euckr"; case 874: return "tis620"; case 1250: return "cp1250";
+        case 1251: return "cp1251"; case 1252: return "latin1"; case 1253: return "greek";
+        case 1254: return "latin5"; case 1255: return "hebrew"; case 1256: return "cp1256";
+        case 1257: return "cp1257"; case 1258: return "cp1258"; case 20127: return "ascii";
+        case 65001: return "utf8mb4"; default: return nullptr;
+    }
+}
+
+static bool Sql_ConvertText(const std::string& input, unsigned int sourceCodepage,
+    unsigned int targetCodepage, std::string& output) {
+    return hadepanda_convert_codepage(input, sourceCodepage, targetCodepage, output);
+}
+
 
 ///////////////////////////////////////////////////////////////////////////////
 // Sql Handle
@@ -51,6 +96,9 @@ Sql* Sql_Malloc(void)
 	self->lengths = nullptr;
 	self->result = nullptr;
 	self->keepalive = INVALID_TIMER;
+	self->utf8_mode = false;
+	self->connection_charset.clear();
+	self->connection_codepage = 0;
 	my_bool reconnect = 1;
 	mysql_options(&self->handle, MYSQL_OPT_RECONNECT, &reconnect);
 	return self;
@@ -78,7 +126,7 @@ static int32 Sql_P_Keepalive(Sql* self);
  * @param db : schema name
  * @return 
  */
-int32 Sql_Connect(Sql* self, const char* user, const char* passwd, const char* host, uint16 port, const char* db)
+int32 Sql_Connect(Sql* self, const char* user, const char* passwd, const char* host, uint16 port, const char* db, bool utf8_mode)
 {
 	if( self == nullptr )
 		return SQL_ERROR;
@@ -99,13 +147,48 @@ int32 Sql_Connect(Sql* self, const char* user, const char* passwd, const char* h
 		return SQL_ERROR;
 	}
 
-	self->keepalive = Sql_P_Keepalive(self);
-	if( self->keepalive == INVALID_TIMER )
-	{
-		ShowSQL("Failed to establish keepalive for DB connection!\n");
+	// Negotiate the database default character set; do not force MySQL to UTF-8.
+	self->utf8_mode = utf8_mode;
+	std::string database_charset;
+	if (mysql_query(&self->handle, "SELECT @@character_set_database") == 0) {
+		MYSQL_RES* charset_result = mysql_store_result(&self->handle);
+		if (charset_result != nullptr) {
+			MYSQL_ROW charset_row = mysql_fetch_row(charset_result);
+			if (charset_row != nullptr && charset_row[0] != nullptr)
+				database_charset = charset_row[0];
+			mysql_free_result(charset_result);
+		}
+	}
+	if (database_charset.empty()) {
+		const char* current_charset = mysql_character_set_name(&self->handle);
+		if (current_charset != nullptr)
+			database_charset = current_charset;
+	}
+	if (database_charset.empty() || mysql_set_character_set(&self->handle, database_charset.c_str()) != 0) {
+		ShowSQL("Unable to select database default character set: %s\n", mysql_error(&self->handle));
 		return SQL_ERROR;
 	}
-
+	self->connection_charset = database_charset;
+	self->connection_codepage = Sql_CodepageFromCharset(database_charset);
+	if (self->connection_codepage == 0) {
+		ShowSQL("Unsupported MySQL connection character set: %s\n", database_charset.c_str());
+		return SQL_ERROR;
+	}
+	const char* result_charset = utf8_mode ? "utf8mb4" : Sql_CharsetFromCodepage(GetACP());
+	if (result_charset == nullptr) {
+		ShowSQL("Unsupported Windows system code page for MySQL results: %u\n", GetACP());
+		return SQL_ERROR;
+	}
+	if (database_charset != result_charset) {
+		const std::string set_results = std::string("SET character_set_results = ") + result_charset;
+		if (mysql_query(&self->handle, set_results.c_str()) != 0) {
+			ShowSQL("Unable to set MySQL result character set to %s: %s\n",
+				result_charset, mysql_error(&self->handle));
+			return SQL_ERROR;
+		}
+	}
+	ShowInfo("[SQL] Database charset: %s; application result charset: %s%s\n",
+		database_charset.c_str(), result_charset, utf8_mode ? " (UTF-8 application)" : " (Windows system encoding)");
 	return SQL_SUCCESS;
 }
 
@@ -166,9 +249,15 @@ int32 Sql_GetColumnNames(Sql* self, const char* table, char* out_buf, size_t buf
 /// Changes the encoding of the connection.
 int32 Sql_SetEncoding(Sql* self, const char* encoding)
 {
-	if( self && Sql_Query(self, "SET NAMES %s", encoding) == 0 )
-		return SQL_SUCCESS;
-	return SQL_ERROR;
+	if (self == nullptr || encoding == nullptr || Sql_Query(self, "SET NAMES %s", encoding) != SQL_SUCCESS)
+		return SQL_ERROR;
+	self->connection_charset = encoding;
+	self->connection_codepage = Sql_CodepageFromCharset(self->connection_charset);
+	if (self->connection_codepage == 0) {
+		ShowSQL("Unsupported MySQL character set: %s\\n", encoding);
+		return SQL_ERROR;
+	}
+	return SQL_SUCCESS;
 }
 
 
@@ -223,23 +312,50 @@ static int32 Sql_P_Keepalive(Sql* self)
 /// Escapes a string.
 size_t Sql_EscapeString(Sql* self, char *out_to, const char *from)
 {
-	if( self )
-		return (size_t)mysql_real_escape_string(&self->handle, out_to, from, (unsigned long)strlen(from));
-	else
+	if (!self)
 		return (size_t)mysql_escape_string(out_to, from, (unsigned long)strlen(from));
+	const unsigned int applicationCodepage = self->utf8_mode ? 65001 : 0;
+	std::string connectionText;
+	if (!Sql_ConvertText(std::string(from, strlen(from)), applicationCodepage, self->connection_codepage, connectionText)) {
+		if (out_to) out_to[0] = '\0';
+		return 0;
+	}
+	std::string escaped(connectionText.size() * 2 + 1, '\0');
+	const unsigned long escaped_length = (unsigned long)mysql_real_escape_string(
+		&self->handle, &escaped[0], connectionText.data(), (unsigned long)connectionText.size());
+	escaped.resize(escaped_length);
+	std::string output;
+	if (!Sql_ConvertText(escaped, self->connection_codepage, applicationCodepage, output)) {
+		if (out_to) out_to[0] = '\0';
+		return 0;
+	}
+	memcpy(out_to, output.c_str(), output.size() + 1);
+	return output.size();
 }
 
-
-
-/// Escapes a string.
 size_t Sql_EscapeStringLen(Sql* self, char *out_to, const char *from, size_t from_len)
 {
-	if( self )
-		return (size_t)mysql_real_escape_string(&self->handle, out_to, from, (unsigned long)from_len);
-	else
+	if (!self)
 		return (size_t)mysql_escape_string(out_to, from, (unsigned long)from_len);
+	const unsigned int applicationCodepage = self->utf8_mode ? 65001 : 0;
+	std::string connectionText;
+	if (!Sql_ConvertText(std::string(from, from_len), applicationCodepage, self->connection_codepage, connectionText)) {
+		if (out_to) out_to[0] = '\0';
+		return 0;
+	}
+	std::string escaped(connectionText.size() * 2 + 1, '\0');
+	const unsigned long escaped_length = (unsigned long)mysql_real_escape_string(
+		&self->handle, &escaped[0], connectionText.data(), (unsigned long)connectionText.size());
+	escaped.resize(escaped_length);
+	std::string output;
+	if (!Sql_ConvertText(escaped, self->connection_codepage, applicationCodepage, output)) {
+		if (out_to) out_to[0] = '\0';
+		return 0;
+	}
+	memcpy(out_to, output.c_str(), output.size());
+	out_to[output.size()] = '\0';
+	return output.size();
 }
-
 
 
 /// Executes a query.
@@ -266,7 +382,15 @@ int32 Sql_QueryV(Sql* self, const char* query, va_list args)
 	Sql_FreeResult(self);
 	StringBuf_Clear(&self->buf);
 	StringBuf_Vprintf(&self->buf, query, args);
-	if( mysql_real_query(&self->handle, StringBuf_Value(&self->buf), (unsigned long)StringBuf_Length(&self->buf)) )
+	std::string query_connection;
+	const char* query_data = StringBuf_Value(&self->buf);
+	const unsigned int applicationCodepage = self->utf8_mode ? 65001 : 0;
+	if (!Sql_ConvertText(std::string(query_data, StringBuf_Length(&self->buf)),
+		applicationCodepage, self->connection_codepage, query_connection)) {
+		ShowSQL("SQL query cannot be converted to the database character set.\n");
+		return SQL_ERROR;
+	}
+	if( mysql_real_query(&self->handle, query_connection.data(), (unsigned long)query_connection.size()) )
 	{
 		ShowSQL("DB error - %s\n", mysql_error(&self->handle));
 		ra_mysql_error_handler(mysql_errno(&self->handle));
@@ -293,7 +417,15 @@ int32 Sql_QueryStr(Sql* self, const char* query)
 	Sql_FreeResult(self);
 	StringBuf_Clear(&self->buf);
 	StringBuf_AppendStr(&self->buf, query);
-	if( mysql_real_query(&self->handle, StringBuf_Value(&self->buf), (unsigned long)StringBuf_Length(&self->buf)) )
+	std::string query_connection;
+	const char* query_data = StringBuf_Value(&self->buf);
+	const unsigned int applicationCodepage = self->utf8_mode ? 65001 : 0;
+	if (!Sql_ConvertText(std::string(query_data, StringBuf_Length(&self->buf)),
+		applicationCodepage, self->connection_codepage, query_connection)) {
+		ShowSQL("SQL query cannot be converted to the database character set.\n");
+		return SQL_ERROR;
+	}
+	if( mysql_real_query(&self->handle, query_connection.data(), (unsigned long)query_connection.size()) )
 	{
 		ShowSQL("DB error - %s\n", mysql_error(&self->handle));
 		ra_mysql_error_handler(mysql_errno(&self->handle));
@@ -653,6 +785,8 @@ SqlStmt::SqlStmt( Sql& sql ){
 	this->max_columns = 0;
 	this->bind_params = false;
 	this->bind_columns = false;
+	this->utf8_mode = sql.utf8_mode;
+	this->connection_codepage = sql.connection_codepage;
 }
 
 
@@ -676,8 +810,15 @@ int32 SqlStmt::PrepareV(const char* query, va_list args){
 	this->FreeResult();
 	StringBuf_Clear( &this->buf );
 	StringBuf_Vprintf( &this->buf, query, args );
+	std::string query_connection;
+	const unsigned int applicationCodepage = this->utf8_mode ? 65001 : 0;
+	if (!Sql_ConvertText(std::string(StringBuf_Value(&this->buf), StringBuf_Length(&this->buf)),
+		applicationCodepage, this->connection_codepage, query_connection)) {
+		ShowSQL("Prepared SQL query cannot be converted to the database character set.\n");
+		return SQL_ERROR;
+	}
 
-	if( mysql_stmt_prepare( this->stmt, StringBuf_Value( &this->buf ), (unsigned long)StringBuf_Length( &this->buf ) ) ){
+	if( mysql_stmt_prepare( this->stmt, query_connection.data(), (unsigned long)query_connection.size() ) ){
 		ShowSQL( "DB error - %s\n", mysql_stmt_error( this->stmt ) );
 		ra_mysql_error_handler( mysql_stmt_errno( this->stmt ) );
 		return SQL_ERROR;
@@ -695,8 +836,15 @@ int32 SqlStmt::PrepareStr(const char* query){
 	this->FreeResult();
 	StringBuf_Clear( &this->buf );
 	StringBuf_AppendStr( &this->buf, query );
+	std::string query_connection;
+	const unsigned int applicationCodepage = this->utf8_mode ? 65001 : 0;
+	if (!Sql_ConvertText(std::string(StringBuf_Value(&this->buf), StringBuf_Length(&this->buf)),
+		applicationCodepage, this->connection_codepage, query_connection)) {
+		ShowSQL("Prepared SQL query cannot be converted to the database character set.\n");
+		return SQL_ERROR;
+	}
 
-	if( mysql_stmt_prepare( this->stmt, StringBuf_Value( &this->buf ), (unsigned long)StringBuf_Length( &this->buf ) ) ){
+	if( mysql_stmt_prepare( this->stmt, query_connection.data(), (unsigned long)query_connection.size() ) ){
 		ShowSQL( "DB error - %s\n", mysql_stmt_error( this->stmt ) );
 		ra_mysql_error_handler( mysql_stmt_errno( this->stmt ) );
 		return SQL_ERROR;
@@ -728,6 +876,7 @@ int32 SqlStmt::BindParam(size_t idx, enum SqlDataType buffer_type, void* buffer,
 		}
 
 		memset( this->params, 0, count * sizeof( MYSQL_BIND ) );
+		this->utf8_params.resize(this->max_params);
 
 		for( size_t i = 0; i < count; ++i ){
 			this->params[i].buffer_type = MYSQL_TYPE_NULL;
@@ -737,6 +886,18 @@ int32 SqlStmt::BindParam(size_t idx, enum SqlDataType buffer_type, void* buffer,
 	}
 
 	if( idx < this->max_params ){
+		if (buffer_type == SQLDT_STRING || buffer_type == SQLDT_ENUM) {
+			if (buffer == nullptr && buffer_len != 0)
+				return SQL_ERROR;
+			const std::string input = buffer_len == 0 ? std::string() : std::string(static_cast<const char*>(buffer), buffer_len);
+			const unsigned int applicationCodepage = this->utf8_mode ? 65001 : 0;
+			if (!Sql_ConvertText(input, applicationCodepage, this->connection_codepage, this->utf8_params[idx])) {
+				ShowSQL("Prepared SQL parameter cannot be converted to the database character set.\n");
+				return SQL_ERROR;
+			}
+			return Sql_P_BindSqlDataType(this->params + idx, buffer_type,
+				(void*)this->utf8_params[idx].c_str(), this->utf8_params[idx].size(), nullptr, nullptr);
+		}
 		return Sql_P_BindSqlDataType( this->params + idx, buffer_type, buffer, buffer_len, nullptr, nullptr );
 	}else{
 		// TODO: for real...? Check this! [Lemongrass]
@@ -989,19 +1150,23 @@ void ra_mysql_error_handler(uint32 ecode) {
 
 void Sql_inter_server_read(const char* cfgName, bool first) {
 	char line[1024], w1[1024], w2[1024];
-	FILE* fp;
-
-	fp = fopen(cfgName, "r");
-	if(fp == nullptr) {
-		if( first ) {
-			ShowFatalError("File not found: %s\n", cfgName);
+	std::string fileText;
+	if (!hadepanda_read_text_file(cfgName, fileText)) {
+		if (first) {
+			ShowFatalError("無法讀取或辨識設定檔：%s\n", cfgName);
 			exit(EXIT_FAILURE);
 		} else
-			ShowError("File not found: %s\n", cfgName);
+			ShowError("無法讀取或辨識設定檔：%s\n", cfgName);
 		return;
 	}
-
-	while(fgets(line, sizeof(line), fp)) {
+	std::istringstream stream(fileText);
+	std::string rawLine;
+	while (std::getline(stream, rawLine)) {
+		if (rawLine.size() >= sizeof(line)) {
+			ShowWarning("SQL 設定檔 %s 存在過長的資料行，已略過。\n", cfgName);
+			continue;
+		}
+		safestrncpy(line, rawLine.c_str(), sizeof(line));
 		int32 i = sscanf(line, "%1023[^:]: %1023[^\r\n]", w1, w2);
 		if(i != 2)
 			continue;
@@ -1024,8 +1189,6 @@ void Sql_inter_server_read(const char* cfgName, bool first) {
 		} else if(!strcmpi(w1,"import"))
 			Sql_inter_server_read(w2,false);
 	}
-	fclose(fp);
-
 	return;
 }
 

@@ -275,14 +275,14 @@ int32 chlogif_parse_ackconnect(int32 fd){
 
 	if (RFIFOB(fd,2)) {
 		//printf("connect login server error : %d\n", RFIFOB(fd,2));
-	ShowError("Nao e possivel conectar ao servidor de login.\n");
-	ShowError("As senhas de comunicacao do servidor (padrao s1/p1) provavelmente sao invalidas.\n");
-	ShowError("Alem disso, certifique-se de que seu banco de dados de login tenha o nome de usuario/senhas de comunicacao corretos e que o genero da conta seja S.\n");
-	ShowError("As senhas de comunicacao estao definidas em map_athena.conf e char_athena.conf\n");
+	ShowError("無法連線至登入伺服器。\n");
+	ShowError("伺服器通訊密碼（預設為 s1/p1）可能不正確。\n");
+	ShowError("此外，請確認登入資料庫中的伺服器帳號與通訊密碼正確，且帳號性別欄位為 S。\n");
+	ShowError("伺服器通訊密碼設定於 map_athena.conf 與 char_athena.conf。\n");
 	set_eof(fd);
 	return 0;
 	} else {
-		ShowStatus("Conectado ao servidor de login (conexao #%d).\n", fd);
+		ShowStatus("已連線至登入伺服器（連線編號 #%d）。\n", fd);
 		chlogif_on_ready();
 	}
 	RFIFOSKIP(fd,3);
@@ -635,7 +635,7 @@ int32 chlogif_parse_updip(int32 fd){
 	new_ip = host2ip(charserv_config.char_ip_str);
 	if (new_ip && new_ip != charserv_config.char_ip) { // Char-server IP is updated.
 		charserv_config.char_ip = new_ip;
-		ShowInfo("Atualizando IP para [%s].\n", charserv_config.char_ip_str);
+		ShowInfo("正在將 IP 位址更新為 [%s]。\n", charserv_config.char_ip_str);
 		// notify login server about the change
 		WFIFOHEAD(fd,6);
 		WFIFOW(fd,0) = 0x2736;
@@ -795,7 +795,7 @@ TIMER_FUNC(chlogif_check_connect_logserver){
 	if (chlogif_isconnected())
 		return 0;
 
-	ShowInfo("Tentativa de conexao ao servidor de login...\n");
+	ShowInfo("正在嘗試連線至登入伺服器……\n");
 	login_fd = make_connection(charserv_config.login_ip, charserv_config.login_port, false,10);
 	if (login_fd == -1)
 	{	//Try again later. [Skotlex]
@@ -850,7 +850,7 @@ void chlogif_reset(void){
 
 /// Called when the connection to Login Server is disconnected.
 void chlogif_on_disconnect(void){
-	ShowWarning("Conexao com o servidor de login perdida.\n\n");
+	ShowWarning("與登入伺服器的連線已中斷。\n\n");
 }
 
 /// Called when all the connection steps are completed.
@@ -864,7 +864,7 @@ void chlogif_on_ready(void)
 	// if no map-server already connected, display a message...
 	ARR_FIND( 0, ARRAYLENGTH(map_server), i, session_isValid(map_server[i].fd) && !map_server[i].maps.empty() );
 	if( i == ARRAYLENGTH(map_server) )
-		ShowStatus("Aguardando mapas do servidor de mapas.\n");
+		ShowStatus("正在等待地圖伺服器提供地圖資料。\n");
 }
 
 void do_final_chlogif(void)

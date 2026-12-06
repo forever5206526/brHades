@@ -98,7 +98,7 @@ glast_01,204,273,5	script	Hugin	4_M_SAGE_C,{
 		}
 		if (isbegin_quest(12318) == 0)
 			setquest 12318;// Corrupted Soul Hunt
-		switch( select( .@menu$, "Enter Old Glast Heim", "Cancel" ) ) {
+		switch( select( .@menu$, "Enter Old Glast Heim", "取消" ) ) {
 		case 1:
 			switch( instance_create(.@md_name$) ) {
 			case -3:
@@ -107,8 +107,8 @@ glast_01,204,273,5	script	Hugin	4_M_SAGE_C,{
 			case -4:
 			case -2:
 			case -1:
-				mes "Party Name: " + getpartyname( getcharid(1) );
-				mes "Party Leader: " + strcharinfo(0);
+				mes "隊伍名稱：" + getpartyname( getcharid(1) );
+				mes "隊伍隊長：" + strcharinfo(0);
 				mes "^0000ff" + .@md_name$ + "^000000 - time gap generation failed.";
 				close;
 			}
@@ -119,7 +119,7 @@ glast_01,204,273,5	script	Hugin	4_M_SAGE_C,{
 			switch( instance_enter(.@md_name$) ) {
 			case IE_OTHER:
 				mes "[Hugin]";
-				mes "An unknown error has occurred.";
+				mes "發生未知錯誤。";
 				close;
 			case IE_NOINSTANCE:
 				mes "[Hugin]";
@@ -327,7 +327,7 @@ glast_01,204,273,5	script	Hugin	4_M_SAGE_C,{
 
 1@gl_k,145,59,6	script	White Knight#19	4_WHITEKNIGHT,{
 	mes "[White Knight]";
-	mes "What can I do for you?";
+	mes "有什麼可以為你效勞的嗎？";
 	close;
 }
 1@gl_k,154,59,3	duplicate(White Knight#19)	White Knight#20	4_WHITEKNIGHT

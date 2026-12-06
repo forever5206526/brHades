@@ -3934,7 +3934,7 @@ bool itemdb_parse_roulette_db(void)
 		}
 	}
 
-	ShowStatus("Concluida a leitura de '" CL_WHITE "%u" CL_RESET "' entradas em '" CL_WHITE "%s" CL_RESET "'.\n", count, roulette_table);
+	ShowStatus("已完成讀取 '" CL_WHITE "%u" CL_RESET "' 筆資料，來源： '" CL_WHITE "%s" CL_RESET "'.\n", count, roulette_table);
 
 	return true;
 }
@@ -4278,7 +4278,7 @@ static int32 itemdb_read_sqldb(void) {
 
 	for( uint8 fi = 0; fi < ARRAYLENGTH(item_db_name); ++fi ) {
 		// retrieve all rows from the item database
-		if( SQL_ERROR == Sql_Query(mmysql_handle, "SELECT `id`,`name_aegis`,`name_english`,`type`,`subtype`,`price_buy`,`price_sell`,`weight`,`attack`,`defense`,`range`,`slots`,"
+		if( SQL_ERROR == Sql_Query(sqldb_handle, "SELECT `id`,`name_aegis`,`name_english`,`type`,`subtype`,`price_buy`,`price_sell`,`weight`,`attack`,`defense`,`range`,`slots`,"
 			"`job_all`,`job_acolyte`,`job_alchemist`,`job_archer`,`job_assassin`,`job_barddancer`,`job_blacksmith`,`job_crusader`,`job_gunslinger`,`job_hunter`,`job_knight`,`job_mage`,`job_merchant`,"
 			"`job_monk`,`job_ninja`,`job_novice`,`job_priest`,`job_rogue`,`job_sage`,`job_soullinker`,`job_stargladiator`,`job_supernovice`,`job_swordman`,`job_taekwon`,`job_thief`,`job_wizard`,"
 			"`class_all`,`class_normal`,`class_upper`,`class_baby`,`gender`,"
@@ -4292,26 +4292,26 @@ static int32 itemdb_read_sqldb(void) {
 			",`magic_attack`,`class_third`,`class_third_upper`,`class_third_baby`,`class_fourth`,`job_kagerouoboro`,`job_rebellion`,`job_summoner`,`job_spirit_handler`,`gradable`"
 #endif
 			" FROM `%s`", item_db_name[fi]) ) {
-			Sql_ShowDebug(mmysql_handle);
+			Sql_ShowDebug(sqldb_handle);
 			continue;
 		}
 
-		uint32 total_columns = Sql_NumColumns(mmysql_handle);
-		uint64 total_rows = Sql_NumRows(mmysql_handle), rows = 0, count = 0;
+		uint32 total_columns = Sql_NumColumns(sqldb_handle);
+		uint64 total_rows = Sql_NumRows(sqldb_handle), rows = 0, count = 0;
 
-		ShowStatus("Carregando '" CL_WHITE "%" PRIdPTR CL_RESET "' entradas em '" CL_WHITE "%s" CL_RESET "'\n", total_rows, item_db_name[fi]);
+		ShowStatus("正在載入 '" CL_WHITE "%" PRIdPTR CL_RESET "' 筆資料，來源： '" CL_WHITE "%s" CL_RESET "'\n", total_rows, item_db_name[fi]);
 
 		// process rows one by one
-		while( SQL_SUCCESS == Sql_NextRow(mmysql_handle) ) {
+		while( SQL_SUCCESS == Sql_NextRow(sqldb_handle) ) {
 #ifdef DETAILED_LOADING_OUTPUT
-			ShowStatus( "Carregando [%" PRIu64 "/%" PRIu64 "] entradas em '" CL_WHITE "%s" CL_RESET "'" CL_CLL "\r", ++rows, total_rows, item_db_name[fi] );
+			ShowStatus( "正在載入 [%" PRIu64 "/%" PRIu64 "]筆資料，來源： '" CL_WHITE "%s" CL_RESET "'" CL_CLL "\r", ++rows, total_rows, item_db_name[fi] );
 #endif
 			std::vector<std::string> data = {};
 
 			for( uint32 i = 0; i < total_columns; ++i ) {
 				char *str;
 
-				Sql_GetData(mmysql_handle, i, &str, nullptr);
+				Sql_GetData(sqldb_handle, i, &str, nullptr);
 				if (str == nullptr)
 					data.push_back("");
 				else
@@ -4324,9 +4324,9 @@ static int32 itemdb_read_sqldb(void) {
 		}
 
 		// free the query result
-		Sql_FreeResult(mmysql_handle);
+		Sql_FreeResult(sqldb_handle);
 
-		ShowStatus("Concluida a leitura de '" CL_WHITE "%" PRIu64 CL_RESET "' entradas em '" CL_WHITE "%s" CL_RESET "'.\n", count, item_db_name[fi]);
+		ShowStatus("已完成讀取 '" CL_WHITE "%" PRIu64 CL_RESET "' 筆資料，來源： '" CL_WHITE "%s" CL_RESET "'.\n", count, item_db_name[fi]);
 	}
 
 	item_db.loadingFinished();
@@ -4785,41 +4785,42 @@ static void itemdb_read(void) {
 		"/" DBIMPORT,
 	};
 	
-	if (db_use_sqldbs)
+	if (db_use_sqldbs) {
+		// SQL mode exclusively uses the imported item and custom item tables.
 		itemdb_read_sqldb();
-	else
+	} else {
 		item_db.load();
-	
-	for(i=0; i<ARRAYLENGTH(dbsubpath); i++){
-		uint8 n1 = (uint8)(strlen(db_path)+strlen(dbsubpath[i])+1);
-		uint8 n2 = (uint8)(strlen(db_path)+strlen(DBPATH)+strlen(dbsubpath[i])+1);
-		char* dbsubpath1 = (char*)aMalloc(n1+1);
-		char* dbsubpath2 = (char*)aMalloc(n2+1);
-		
 
-		if(i==0) {
-			safesnprintf(dbsubpath1,n1,"%s%s",db_path,dbsubpath[i]);
-			safesnprintf(dbsubpath2,n2,"%s/%s%s",db_path,DBPATH,dbsubpath[i]);
-		}
-		else {
-			safesnprintf(dbsubpath1,n1,"%s%s",db_path,dbsubpath[i]);
-			safesnprintf(dbsubpath2,n1,"%s%s",db_path,dbsubpath[i]);
+		for(i=0; i<ARRAYLENGTH(dbsubpath); i++){
+			uint8 n1 = (uint8)(strlen(db_path)+strlen(dbsubpath[i])+1);
+			uint8 n2 = (uint8)(strlen(db_path)+strlen(DBPATH)+strlen(dbsubpath[i])+1);
+			char* dbsubpath1 = (char*)aMalloc(n1+1);
+			char* dbsubpath2 = (char*)aMalloc(n2+1);
+
+			if(i==0) {
+				safesnprintf(dbsubpath1,n1,"%s%s",db_path,dbsubpath[i]);
+				safesnprintf(dbsubpath2,n2,"%s/%s%s",db_path,DBPATH,dbsubpath[i]);
+			}
+			else {
+				safesnprintf(dbsubpath1,n1,"%s%s",db_path,dbsubpath[i]);
+				safesnprintf(dbsubpath2,n1,"%s%s",db_path,dbsubpath[i]);
+			}
+
+			sv_readdb(dbsubpath2, "item_noequip.txt",       ',', 2, 2, -1, &itemdb_read_noequip, i > 0);
+			aFree(dbsubpath1);
+			aFree(dbsubpath2);
 		}
 
-		sv_readdb(dbsubpath2, "item_noequip.txt",       ',', 2, 2, -1, &itemdb_read_noequip, i > 0);
-		aFree(dbsubpath1);
-		aFree(dbsubpath2);
+		random_option_db.load();
+		random_option_group.load();
+		itemdb_group.load();
+		itemdb_combo.load();
+		laphine_synthesis_db.load();
+		laphine_upgrade_db.load();
+		item_reform_db.load();
+		item_enchant_db.load();
+		item_package_db.load();
 	}
-
-	random_option_db.load();
-	random_option_group.load();
-	itemdb_group.load();
-	itemdb_combo.load();
-	laphine_synthesis_db.load();
-	laphine_upgrade_db.load();
-	item_reform_db.load();
-	item_enchant_db.load();
-	item_package_db.load();
 
 	if (battle_config.feature_roulette)
 		itemdb_parse_roulette_db();

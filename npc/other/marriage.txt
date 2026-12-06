@@ -248,7 +248,7 @@ prt_church,97,100,4	script	Wedding Staff#w	71,{
 		mes "Now, would you like to";
 		mes "apply for marriage?";
 		next;
-		if (select("Yes:No") == 1) {
+		if (select("是:否") == 1) {
 			if (getpartnerid()) {
 				cutin "wedding_marry02",2;
 				mes "[Marry Happy]";
@@ -277,7 +277,7 @@ prt_church,97,100,4	script	Wedding Staff#w	71,{
 				mes "the one that you love before";
 				mes "you can consider marriage.";
 				mes "After you grow stronger,";
-				mes "come and talk to me again.";
+				mes "回來找我。";
 				goto L_End;
 			}
 			else if (countitem(2613) < 1) {
@@ -897,13 +897,13 @@ prt_church,28,178,4	script	The King of Rune-Midgarts	108,{
 prt_church,20,179,4	script	Divorce Staff	71,{
 	callfunc "F_GM_NPC";
 	mes "[Bad Ending]";
-	mes "Uh oh...";
+	mes "哎呀……";
 	mes "You know I can't";
 	mes "do anything for you.";
 	next;
 	if (callfunc("F_GM_NPC",1854,0) < 1) {
 		mes "[Bad Ending]";
-		mes "Hmm...";
+		mes "嗯……";
 		mes "You really";
 		mes "shouldn't be";
 		mes "in this place...";
@@ -958,7 +958,7 @@ prt_church,22,179,4	script	Remarry Staff	71,{
 	}
 	if (getpartnerid()) {
 		mes "[Wedding Again]";
-		mes "Hmm...";
+		mes "嗯……";
 		mes "I can only create";
 		mes "a Wedding Ring if the";
 		mes "character is married.";

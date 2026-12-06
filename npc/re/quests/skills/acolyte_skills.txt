@@ -262,7 +262,7 @@ prontera,225,330,4	script	Missionary Rosetta	4_F_SISTER,{
 		next;
 		clear;
 		mes .npc_name$;
-		mes "I am "+strnpcinfo(0)+", in charge of the missionary work at the Prontera Cathedral.";
+		mes "我是 "+strnpcinfo(0)+", in charge of the missionary work at the Prontera Cathedral.";
 		next;
 		clear;
 		mes .npc_name$;
@@ -436,7 +436,7 @@ nif_dun01,101,246,6	script	Jhon	-1,5,5,{
 	mes .npc_name$;
 	mes "I'm so scared here because I'm sick of it.";
 	mes "Eek. I want to get out quickly. Get it.";
-	mes "Thank you for coming.";
+	mes "感謝你的光臨。";
 	erasequest(16589); // Banquet of the Dead, Guided by the Living 1
 	if(isbegin_quest(16589) == 0 && isbegin_quest(16590) ==  0 && isbegin_quest(16591) == 0)
 		setquest(16599); // Safe return after completing the mission
@@ -562,7 +562,7 @@ einbroch,178,148,4	script	Suan	1_M_PASTOR,{
 			next;
 			clear;
 			mes .npc_name$;
-			mes "Thank you so much.";
+			mes "真的非常感謝你。";
 			mes "Now that the kids are back, we can run the study room ourselves as usual.";
 			next;
 			clear;
@@ -617,7 +617,7 @@ einbroch,178,148,4	script	Suan	1_M_PASTOR,{
 		select("I will help:It's my duty after all.");
 		clear;
 		mes .npc_name$;
-		mes "Thank you so much.";
+		mes "真的非常感謝你。";
 		mes "If you could hunt around 100 monsters on the third level of the <NAVI>[Einbech mine]<INFO>ein_dun03,148,221,0,000,0</INFO></NAVI>";
 		mes "I would feel a bit more at ease.";
 		mes "Please, save the children for us.";

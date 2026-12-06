@@ -232,7 +232,7 @@ moc_ruins,66,164,4	script	Thief Trainer#T	4_M_02,{
 		}
 		else if(tu_thief01 == 3){
 			mes "So...";
-			mes "Are there any";
+			mes "附近還有沒有";
 			mes "skills you want";
 			mes "explained or is this";
 			mes "pretty much stuff you";
@@ -312,7 +312,7 @@ moc_ruins,66,164,4	script	Thief Trainer#T	4_M_02,{
 					break;
 				case 7:
 					mes "[Yierhan]";
-					mes "Yeah...";
+					mes "是啊……";
 					mes "I'm tired of explaining these skills anyway. Let's move on to";
 					mes "the next part of Thief training...";
 					next;
@@ -405,7 +405,7 @@ moc_ruins,66,164,4	script	Thief Trainer#T	4_M_02,{
 						close;
 					case 2:
 						mes "[Yierhan]";
-						mes "Good!";
+						mes "很好！";
 						mes "Less work for me!";
 						mes "Alright, you better get stronger the next time I see you. Oh, and you can have this stuff. You know, since you're so gangster and all.";
 						tu_thief01 = 7;
@@ -432,7 +432,7 @@ moc_ruins,66,164,4	script	Thief Trainer#T	4_M_02,{
 						break;
 					case 2:
 						mes "[Yierhan]";
-						mes "Good!";
+						mes "很好！";
 						mes "Less work for me!";
 						mes "Alright, you better get stronger the next time I see you. Oh, and you can have this stuff. You know, since you're so gangster and all.";
 						getexp 50,20;
@@ -447,7 +447,7 @@ moc_ruins,66,164,4	script	Thief Trainer#T	4_M_02,{
 		}
 		else if(tu_thief01 == 7){
 			mes "[Yierhan]";
-			mes "You know...";
+			mes "你知道嗎……";
 			mes "There was this";
 			mes "fight that was in";
 			mes "the Southern part";
@@ -514,7 +514,7 @@ moc_ruins,66,164,4	script	Thief Trainer#T	4_M_02,{
 			mes "[Yierhan]";
 			mes "Crazy, isn't it?";
 			mes "Anyway, take";
-			mes "care of yourself.";
+			mes "保重。";
 			close;
 		}
 		else if(tu_thief01 == 26){
@@ -549,7 +549,7 @@ moc_ruins,66,164,4	script	Thief Trainer#T	4_M_02,{
 				mes "lemme have a looksee.";
 				next;
 				mes "[Yierhan]";
-				mes "Whoa!";
+				mes "哇！";
 				mes "You did great.";
 				mes "This is some pretty";
 				mes "important information!";
@@ -676,7 +676,7 @@ moc_ruins,66,164,4	script	Thief Trainer#T	4_M_02,{
 				mes "lemme have a looksee.";
 				next;
 				mes "[Yierhan]";
-				mes "Whoa!";
+				mes "哇！";
 				mes "You did great.";
 				mes "This is some pretty";
 				mes "important information!";

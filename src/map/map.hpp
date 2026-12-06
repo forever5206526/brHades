@@ -1281,6 +1281,7 @@ extern int32 db_use_sqldbs;
 
 extern Sql* mmysql_handle;
 extern Sql* qsmysql_handle;
+extern Sql* sqldb_handle;
 extern Sql* logmysql_handle;
 #endif
 
@@ -1300,9 +1301,8 @@ extern char partybookings_table[32];
 extern char roulette_table[32];
 extern char guild_storage_log_table[32];
 
-#ifdef TRANSLATION_API
+#ifdef HADEPANDA_NPC_TRANSLATION_CACHE
 std::string map_get_translate(const std::string& origin, const std::string& lang_type);
-void map_set_translate(const std::string& origin, const std::string& lang_type, const std::string& result);
 #endif
 
 

@@ -27,9 +27,9 @@ prontera,162,69,5	script	Gloomy Jack#06_hw	1130,2,2,{
 
 OnTouch:
 	mes "[Cool Devi]";
-	mes "If you have something to say to him,";
-	mes "just talk to me.";
-	mes "You won't even understand what stupid pumkin headed Jack is saying.";
+	mes "如果你有話想對他說，";
+	mes "直接跟我說就好。";
+	mes "你根本聽不懂那個愚蠢的南瓜頭 Jack 在說什麼。";
 	close;
 
 OnEffect:
@@ -43,134 +43,134 @@ OnEffect2:
 
 prontera,164,69,3	script	Cool Devi#06_hw	738,{
 	if (MaxWeight - Weight < 2000 || checkweight(1201,1) == 0) {
-		mes "^3355FFWait a second!";
-		mes "Right now, you're carrying";
-		mes "too many things with you.";
-		mes "Please come back after";
-		mes "using the Kafra Service";
-		mes "to store some of your items.^000000";
+		mes "^3355FF等一下！";
+		mes "你現在攜帶的物品";
+		mes "實在太多了。";
+		mes "請先使用";
+		mes "Kafra Service";
+		mes "存放部分物品後再回來。^000000";
 		close;
 	}
 	if (countitem(7609) > 0) {
 		mes "[Gloomy Jack]";
-		mes "Oh wait, is that a Pumpkin Mojo you are carrying?";
+		mes "喔，等等！你身上帶著 Pumpkin Mojo 嗎？";
 		mes " ";
 		mes "[Cool Devi]";
-		mes "Says he.";
+		mes "他說。";
 		next;
 		mes "[Gloomy Jack]";
-		mes "Give it to me. I'll pay you back.";
+		mes "把它給我，我會補償你的。";
 		mes " ";
 		mes "[Cool Devi]";
-		mes "Says he...";
-		mes "I just can guess what he will say next. So what do you say?";
+		mes "他說……";
+		mes "我大概猜得到他接下來會說什麼。那麼，你怎麼回答？";
 		next;
-		if (select("What will he say?:I also know about it.") == 1) {
+		if (select("他會說什麼？:我也知道這件事。") == 1) {
 			mes "[" + strcharinfo(0) + "]";
-			mes "What will he say?";
+			mes "他會說什麼？";
 			next;
 			mes "[Cool Devi]";
-			mes "Jack is not like others. He is halloween Jack.";
-			mes "but one day, he lost his Pumpkin Mojo and turned into depressed Jack..";
-			mes "Pumpkin Mojo was his all.";
+			mes "Jack 和其他人不一樣。他可是 Halloween Jack。";
+			mes "但有一天，他失去了 Pumpkin Mojo，變成了憂鬱的 Jack……";
+			mes "Pumpkin Mojo 就是他的一切。";
 			next;
 			mes "[Cool Devi]";
-			mes "Well, actually that's the main reason Jack came to town.";
-			mes "To find his Pumpkin Mojo. Most suspicious suspect is ^4d4dffDelightful Lude^000000, the one known as Halloween monster";
+			mes "其實，這正是 Jack 來到城鎮的主要原因。";
+			mes "為了找回他的 Pumpkin Mojo。最可疑的嫌犯就是 ^4d4dffDelightful Lude^000000，也就是那隻有名的萬聖節魔物。";
 			next;
 			mes "[Cool Devi]";
-			mes "Why don't you give him back the 'Pumpkin Mojo'.";
-			mes "Don't worry he will compensate you.";
+			mes "為什麼不把 Pumpkin Mojo 還給他呢？";
+			mes "別擔心，他會補償你的。";
 			next;
 			mes "[" + strcharinfo(0) + "]";
-			mes "Compensate?With what?";
+			mes "補償？用什麼補償？";
 			next;
 			mes "[Cool Devi]";
-			mes "If you bring ^4d4dff 1 Pumpkin Mojo^000000 and a pumpkin head that we gave out to you last year,";
-			mes "he will make it to ^00ff00the most fantastic pumpkin hat^000000.";
-			mes "Or if you don't have pumpkin head, you can just bring a ^3d3dff Pumpkin Mojo, a pumpkin, and a cap ^000000.";
+			mes "只要你帶來 ^4d4dff1 個 Pumpkin Mojo^000000，以及我們去年發給你的 Pumpkin-Head，";
+			mes "他就能把它們製作成^00ff00最棒的南瓜帽^000000。";
+			mes "如果你沒有 Pumpkin-Head，也可以改帶 ^3d3dffPumpkin Mojo、Pumpkin 和一頂帽子^000000。";
 			next;
 			mes "[Cool Devi]";
 			mes "Well, that Pumpkin Mojo is useless if you just carry it. ";
-			mes "Give it to Jack. Don't you feel pity for him?.";
+			mes "把它交給 Jack 吧。你不覺得他很可憐嗎？";
 			close;
 		}
 		mes "[Cool Devi]";
-		mes "Oh~Great.";
-		mes "Then, let me see what you got.";
+		mes "喔～太好了。";
+		mes "那麼，讓我看看你帶了什麼。";
 		next;
 		if ((countitem(7609) > 0) && (countitem(5134) > 0)) {
 			mes "[Gloomy Jack]";
-			mes "Oh, you brought the pumpkin head!";
-			mes "I'll make you to nicer one.";
+			mes "喔，你帶來 Pumpkin-Head 了！";
+			mes "我會幫你做一頂更漂亮的。";
 			mes " ";
 			mes "[Cool Devi]";
-			mes "says he.";
+			mes "他說。";
 			next;
-			if (select( "No, I'll come back later.:Oh, good. Make it now!") == 1) {
+			if (select( "不了，我晚點再來。:太好了，現在就幫我製作！") == 1) {
 				mes "[Gloomy Jack]";
-				mes "Huh?";
+				mes "咦？";
 				mes " ";
 				mes "[Cool Devi]";
-				mes "What? Look at Jack. He has got so dissapointed.";
-				mes "Promise me to give the Pumpkin Mojo back to Jack later someday, will you?";
+				mes "什麼？看看 Jack，他看起來多麼失望。";
+				mes "答應我，總有一天要把 Pumpkin Mojo 還給 Jack，好嗎？";
 				close;
 			}
 			mes "[Gloomy Jack]";
-			mes "Thanks for giving my thing back, I'll make your hat prettier.";
+			mes "謝謝你把我的東西還回來，我會把你的帽子做得更漂亮。";
 			mes " ";
 			mes "[Cool Devi]";
-			mes "says he.";
+			mes "他說。";
 			next;
 			donpcevent "Gloomy Jack#06_hw::OnEffect";
 			mes "[Excited Jack]";
-			mes "Lalala~ lalala~";
+			mes "啦啦啦～啦啦啦～";
 			mes " ";
-			mes "(He starts singing. On a sudden, Jack's aura appeared.)";
+			mes "（他開始唱歌。突然間，Jack 的氣場出現了。）";
 			delitem 7609,1; //Pumpkin_Mojo
 			delitem 5134,1; //Pumpkin_Hat
 			getitem 5202,1; //Pumpkin_Hat_
 			next;
 			donpcevent "Gloomy Jack#06_hw::OnEffect2";
 			mes "[Gloomy Jack]";
-			mes "My aura is not like it used to be. Maybe I need more Pumpkin Mojo.";
+			mes "我的氣場已經不像以前那樣了。也許我需要更多 Pumpkin Mojo。";
 			mes " ";
 			mes "[Cool Devi]";
-			mes "says he...";
+			mes "他說……";
 			next;
 			mes "[Cool Devi]";
-			mes "Oh~poor Jack.";
-			mes "Well, someday he'll get back all his Pumpkin Mojo back.";
+			mes "喔～可憐的 Jack。";
+			mes "總有一天，他會找回所有 Pumpkin Mojo 的。";
 			close;
 		}
 		else if ((countitem(7609) > 0) && (countitem(535) > 0) && (countitem(2226) > 0)) {
 			mes "[Gloomy Jack]";
-			mes "Wow!";
-			mes "I'll turn your hat to very cool one.";
+			mes "哇！";
+			mes "我會把你的帽子改造成非常帥氣的款式。";
 			mes " ";
 			mes "[Cool Devi]";
-			mes "says he...";
+			mes "他說……";
 			next;
-			if (select( "No, I'll come back later.:Oh,good. Make it now!") == 1) {
+			if (select( "不了，我晚點再來。:太好了，現在就幫我製作！") == 1) {
 				mes "[Gloomy Jack]";
-				mes "Huh?";
+				mes "咦？";
 				mes " ";
 				mes "[Cool Devi]";
-				mes "What? Look at Jack. He has got so dissapointed.";
-				mes "Promise me to give the Pumpkin Mojo back to Jack later someday,will you?";
+				mes "什麼？看看 Jack，他看起來多麼失望。";
+				mes "答應我，總有一天要把 Pumpkin Mojo 還給 Jack，好嗎？";
 				close;
 			}
 			mes "[Gloomy Jack]";
-			mes "Thanks for giving my thing back, I'll make your hat prettier.";
+			mes "謝謝你把我的東西還回來，我會把你的帽子做得更漂亮。";
 			mes " ";
 			mes "[Cool Devi]";
-			mes "says he.";
+			mes "他說。";
 			next;
 			donpcevent "Gloomy Jack#06_hw::OnEffect";
 			mes "[Excited Jack]";
-			mes "Lalala~ lalala~";
+			mes "啦啦啦～啦啦啦～";
 			mes " ";
-			mes "(He starts singing. On a sudden, Jack's aura appeared.)";
+			mes "（他開始唱歌。突然間，Jack 的氣場出現了。）";
 			delitem 7609, 1;//Pumpkin_Mojo
 			delitem 535, 1;//Pumpkin
 			delitem 2226, 1;//Cap
@@ -178,60 +178,60 @@ prontera,164,69,3	script	Cool Devi#06_hw	738,{
 			next;
 			donpcevent "Gloomy Jack#06_hw::OnEffect2";
 			mes "[Gloomy Jack]";
-			mes "My aura is not like it used to be. Maybe I need more Pumpkin Mojo.";
+			mes "我的氣場已經不像以前那樣了。也許我需要更多 Pumpkin Mojo。";
 			mes " ";
 			mes "[Cool Devi]";
-			mes "says he...";
+			mes "他說……";
 			next;
 			mes "[Cool Devi]";
-			mes "Oh~poor Jack.";
-			mes "Well, someday he'll get back all his Pumpkin Mojo back.";
+			mes "喔～可憐的 Jack。";
+			mes "總有一天，他會找回所有 Pumpkin Mojo 的。";
 			close;
 		}
 		else {
 			mes "[Cool Devi]";
-			mes "Hey,there. You don't seem to have all materials for the fantastic hat. ";
+			mes "嘿，你好像還沒有製作那頂超棒帽子所需的全部材料。";
 			close;
 		}
 	}
 	else {
 		mes "[Gloomy Jack]";
-		mes "Hey,there. Why don't you come here and listen to my story.";
+		mes "嘿，過來聽聽我的故事吧。";
 		mes " ";
 		mes "[Cool Devi]";
-		mes "Says he.";
+		mes "他說。";
 		next;
 		mes "[Gloomy Jack]";
-		mes "I used to be very famous. But now.....";
+		mes "我以前可是非常有名的。但現在……";
 		mes " ";
 		mes "[Cool Devi]";
-		mes "Says he...";
-		mes "Well, I'll just tell you without translating.";
+		mes "他說……";
+		mes "嗯，我就直接告訴你，不再拐彎抹角了。";
 		next;
 		mes "[Cool Devi]";
-		mes "Jack is not like others. He is halloween Jack.";
-		mes "but one day, he lost his Pumpkin Mojo and turned into depressed Jack..";
-		mes "Pumpkin Mojo was his all.";
+		mes "Jack 和其他人不一樣。他可是 Halloween Jack。";
+		mes "但有一天，他失去了 Pumpkin Mojo，變成了憂鬱的 Jack……";
+		mes "Pumpkin Mojo 就是他的一切。";
 		next;
 		mes "[Cool Devi]";
-		mes "Well, actually that's the main reason Jack came to town.";
-		mes "To find his Pumpkin Mojo. Most suspicious suspect is ^4d4dffDelightful Lude^000000, the one known as Halloween monster.";
+		mes "其實，這正是 Jack 來到城鎮的主要原因。";
+		mes "為了找回他的 Pumpkin Mojo。最可疑的嫌犯就是 ^4d4dffDelightful Lude^000000，也就是那隻有名的萬聖節魔物。";
 		next;
 		mes "[Cool Devi]";
-		mes "Why don't you give him back the 'Pumpkin Mojo'.";
-		mes "Don't worry he will compensate you.";
+		mes "為什麼不把 Pumpkin Mojo 還給他呢？";
+		mes "別擔心，他會補償你的。";
 		next;
 		mes "[" + strcharinfo(0) + "]";
-		mes "Compensate? With what?";
+		mes "補償？用什麼補償？";
 		next;
 		mes "[Cool Devi]";
-		mes "If you bring ^4d4dff 1 Pumpkin Mojo^000000 and a pumpkin head that we gave out to you last year,";
-		mes "he will make it to ^00ff00the most fantastic pumpkin hat^000000.";
-		mes "Or if you don't have pumpkin head, you can just bring a ^3d3dff Pumpkin Mojo, a pumpkin, and a cap ^000000.";
+		mes "只要你帶來 ^4d4dff1 個 Pumpkin Mojo^000000，以及我們去年發給你的 Pumpkin-Head，";
+		mes "他就能把它們製作成^00ff00最棒的南瓜帽^000000。";
+		mes "如果你沒有 Pumpkin-Head，也可以改帶 ^3d3dffPumpkin Mojo、Pumpkin 和一頂帽子^000000。";
 		next;
 		mes "[Cool Devi]";
 		mes "Well, that Pumpkin Mojo is useless if you just carry it. ";
-		mes "Give it to Jack. Don't you feel pity for him?.";
+		mes "把它交給 Jack 吧。你不覺得他很可憐嗎？";
 		close;
 	}
 }
@@ -239,94 +239,94 @@ prontera,164,69,3	script	Cool Devi#06_hw	738,{
 
 geffen,145,132,3	script	Hoirin#06_hw	729,{
 	if (MaxWeight - Weight < 2000 || checkweight(1201,1) == 0) {
-		mes "^3355FFWait a second!";
-		mes "Right now, you're carrying";
-		mes "too many things with you.";
-		mes "Please come back after";
-		mes "using the Kafra Service";
-		mes "to store some of your items.^000000";
+		mes "^3355FF等一下！";
+		mes "你現在攜帶的物品";
+		mes "實在太多了。";
+		mes "請先使用";
+		mes "Kafra Service";
+		mes "存放部分物品後再回來。^000000";
 		close;
 	}
 	if (halloween < 100) {
 		mes "[Hoirin]";
-		mes "Pumpkin is the gift that God had sent us.";
-		mes "It provides good nutrition and helps you to stay healthy!";
-		mes "Bravo~bravo~!";
+		mes "Pumpkin 是上天賜給我們的禮物。";
+		mes "它營養豐富，能幫助你保持健康！";
+		mes "好極了～好極了～！";
 		next;
 		mes "[Hoirin]";
-		mes "I, Hoirin have always thought about a ";
-		mes "way to eat pumpkin more deliciously.";
-		mes "But all of a sudden, I realized.";
+		mes "我，Hoirin，一直在思考如何";
+		mes "讓 Pumpkin 變得更加美味。";
+		mes "但突然之間，我想通了。";
 		next;
 		mes "[Hoirin]";
-		mes "If I have that! I can make best the Pumpkin pie!!!!!";
+		mes "只要我拿到那個！就能做出最棒的 Pumpkin Pie！！！！";
 		next;
-		if (select( "What's that?:Ignore.") == 1) {
+		if (select( "那是什麼？:不理會。") == 1) {
 			mes "[Hoirin]";
-			mes "What's the first image you see when you think of pumpkin?";
-			mes "I see Jack! I think Jack is the most evolved form of pumpkin!";
-			mes "I wonder what does Jack have something special? Can you imagine?";
+			mes "說到 Pumpkin，你第一個想到的是什麼？";
+			mes "我想到 Jack！我認為 Jack 是 Pumpkin 進化後最完美的形態！";
+			mes "你想想看，Jack 身上是不是有什麼特別的東西？能想像嗎？";
 			next;
 			mes "[Hoirin]";
-			mes "I always prefer unique pumpkin dish! Recently, I found out that there are many kinds of Jack in the world ";
-			mes "and the extreme class Jack has blue aura around his body!";
+			mes "我一直喜歡獨特的南瓜料理！最近我發現世界上有許多不同種類的 Jack，";
+			mes "而最高階的 Jack 身體周圍會散發藍色氣場！";
 			next;
 			mes "[Hoirin]";
-			mes "Guess what?! it was Halloween Jack!";
-			mes "Halloween Jack has somthing that is concentrated with pumpkin.";
-			mes "It is called ^4d4dffPumpkin Mojo^000000. Only if i have it, i can finish making my special pie.";
+			mes "你猜是什麼？！那就是 Halloween Jack！";
+			mes "Halloween Jack 身上有一種高度濃縮的 Pumpkin 精華。";
+			mes "那就是 ^4d4dffPumpkin Mojo^000000。只要拿到它，我就能完成我的特製派。";
 			next;
 			mes "[Hoirin]";
-			mes "Bring me the ingredients!";
-			mes "I'll make you a very special pie right away!";
-			mes "You'll get addicted to it.";
-			mes "Don't be surprised after trying it.";
+			mes "把材料帶來給我吧！";
+			mes "我馬上就為你製作非常特別的派！";
+			mes "你一定會愛上它。";
+			mes "吃過之後可別太驚訝。";
 			next;
 			mes "[" + strcharinfo(0) + "]";
 			mes "......................";
-			mes "You seem to be such a passionate person.";
-			mes "So, what's the ingredient anyway.?";
+			mes "你看起來真是個充滿熱情的人。";
+			mes "那麼，究竟需要哪些材料呢？";
 			next;
 			mes "[Hoirin]";
-			mes "Good question!";
-			mes "To make my special Pumpkin pie, I need";
-			mes "^4d4dff 1 Pumpkin Mojo";
-			mes "2 Pumpkin";
-			mes "2 Egg^000000";
+			mes "問得好！";
+			mes "要製作我的特製 Pumpkin Pie，我需要";
+			mes "^4d4dff1 個 Pumpkin Mojo";
+			mes "2 個 Pumpkin";
+			mes "2 個 Egg^000000";
 			next;
 			mes "[Hoirin]";
-			mes "Just Bring Pumpkin Mojo, Pumpkin, and a Egg.";
-			mes "Leave the rest for me..You'll get to try the best pumkin pie!";
+			mes "只要帶來 Pumpkin Mojo、Pumpkin 和 Egg 就可以了。";
+			mes "剩下的交給我吧……你就能品嚐到最棒的 Pumpkin Pie！";
 			set halloween, 100;
 			close;
 		}
 		mes "[Hoirin]";
-		mes "Hm..You'll regret it!";
-		mes "Hoirin's pumpkin pie is just so delicious.";
+		mes "哼……你會後悔的！";
+		mes "Hoirin 製作的 Pumpkin Pie 實在太美味了。";
 		close;
 	}
 	else {
 		mes "[Hoirin]";
-		mes "So, did you bring all materials?";
-		mes "Were there anything hard to find?";
+		mes "那麼，你把所有材料都帶來了嗎？";
+		mes "有沒有什麼材料很難找？";
 		next;
-		switch(select( "I brought all ingredients.:How can I get eggs?:No,I'm just passing by.")) {
+		switch(select( "我帶齊所有材料了。:我要怎麼取得 Egg？:不，我只是路過。")) {
 		case 1:
 			if ((countitem(7609) > 0) && (countitem(535) > 1) && (countitem(574) > 1)) {
 				mes "[Hoirin]";
-				mes "You are right!";
-				mes "You brought all things right. Give it to me!!";
+				mes "你說得沒錯！";
+				mes "你把材料都帶齊了。快交給我！！";
 				specialeffect2 EF_HIT1;
 				next;
 				specialeffect EF_PIERCESELF;
 				mes "[Hoirin]";
-				mes "Abracadabra~~";
-				mes "Abracadabra~~!";
+				mes "阿布拉卡達布拉～～";
+				mes "阿布拉卡達布拉～～！";
 				next;
 				mes "[Hoirin]";
 				mes "Ta-da(h)!";
-				mes "Here it is~ help yourself.";
-				mes "It'll be good for your health. I added extra nutrient in it.";
+				mes "做好了～請享用。";
+				mes "這對健康很有幫助，我還特別添加了營養成分。";
 				delitem 7609,1; //Pumpkin_Mojo
 				delitem 535,2; //Pumpkin
 				delitem 574,2; //Egg
@@ -335,47 +335,47 @@ geffen,145,132,3	script	Hoirin#06_hw	729,{
 			}
 			else {
 				mes "[Hoirin]";
-				mes "No!! This is not enough. I need";
-				mes "^4d4dff 1 Pumpkin Mojo";
-				mes "2 Pumpkin";
-				mes "2 Egg^000000";
-				mes " at least.";
+				mes "不！！這還不夠。我至少需要";
+				mes "^4d4dff1 個 Pumpkin Mojo";
+				mes "2 個 Pumpkin";
+				mes "2 個 Egg^000000";
+				mes "。";
 				close;
 			}
 		case 2:
 			if (halloween == 100) {
 				mes "[Hoirin]";
-				mes "Egg?";
-				mes "Well, actually I know someone who can help you.";
-				mes "There's a man who raise many chickens.";
+				mes "Egg？";
+				mes "嗯，其實我認識一個可以幫你的人。";
+				mes "有個男人養了很多雞。";
 				next;
 				mes "[Hoirin]";
-				mes "I can send you to where he is if you want.";
-				mes "^4d4dffBut only for once^000000.";
+				mes "如果你願意，我可以把你傳送到他那裡。";
+				mes "^4d4dff但只能傳送一次^000000。";
 				next;
-				if (select("Send me.:It's ok.") == 1) {
+				if (select("送我過去。:不用了。") == 1) {
 					mes "[Hoirin]";
-					mes "Ok, go get the eggs.";
+					mes "好，去拿 Egg 吧。";
 					set halloween, 101;
 					close2;
 					warp "nif_fild01", 162, 113;
 					end;
 				}
 				mes "[Hoirin]";
-				mes "Do you think you can go without my help?!";
-				mes "Ok! go ahead.";
-				mes "Do you know where it is?";
+				mes "你以為沒有我的幫忙就能去嗎？！";
+				mes "好！出發吧。";
+				mes "你知道那裡在哪裡嗎？";
 				close;
 			}
 			else {
 				mes "[Hoirin]";
-				mes "if you go to ^4d4dfffarm of Skelington Town at Neiflheim^000000, you'll meet Chicken Masta. He raises chickens.";
+				mes "前往 ^4d4dfffarm of Skelington Town at Niflheim^000000，就能找到養雞的 Chicken Masta。";
 				close;
 			}
 		case 3:
 			mes "[Hoirin]";
-			mes "Next time, don't forget to bring ";
-			mes "all the ingredients for pumpkin pie!";
+			mes "下次別忘了帶齊";
+			mes "製作 Pumpkin Pie 所需的所有材料！";
 			close;
 		}
 	}
@@ -387,53 +387,53 @@ nif_in,18,34,5	script	Loli Ruri#06_hw	1505,2,2,{
 OnTouch:
 	mes "[Deviruchi]";
 	mes "Hey there, if you have something to say to Loli Ruri, talk to me.";
-	mes "She's not used to human language.";
+	mes "她不習慣使用人類的語言。";
 	close;
 }
 
 nif_in,19,32,3	script	Deviruchi#06_hw	738,{
 	if (MaxWeight - Weight < 2000 || checkweight(1201,1) == 0) {
-		mes "^3355FFWait a second!";
-		mes "Right now, you're carrying";
-		mes "too many things with you.";
-		mes "Please come back after";
-		mes "using the Kafra Service";
-		mes "to store some of your items.^000000";
+		mes "^3355FF等一下！";
+		mes "你現在攜帶的物品";
+		mes "實在太多了。";
+		mes "請先使用";
+		mes "Kafra Service";
+		mes "存放部分物品後再回來。^000000";
 		close;
 	}
 	mes "[Loli Ruri]";
-	mes "Devi~Where's the pumpkin pie?";
-	mes "Humans make them, don't they?";
-	mes "Do you have it then?";
+	mes "Devi～南瓜派在哪裡？";
+	mes "那是人類製作的，對吧？";
+	mes "那麼，你有帶來嗎？";
 	mes " ";
 	mes "[Deviruchi]";
-	mes "Says she.";
+	mes "她說。";
 	next;
 	mes "[Deviruchi]";
-	mes "If you have a pumpinkin pie, can I have one?";
-	mes "Cause we are the victim if Loli Ruri gets mad.";
+	mes "如果你有 Pumpkin Pie，可以給我一份嗎？";
+	mes "因為要是 Loli Ruri 生氣，我們就慘了。";
 	next;
 	mes "[Deviruchi]";
-	mes "Well I'm not saying that I want it for free.";
-	mes "Don't worry, I won't let you down.";
+	mes "我可不是想要免費拿到它。";
+	mes "別擔心，我不會讓你失望的。";
 	next;
-	switch(select( "Give him the pumpkin pie.:Do not give him the pumpkin pie.:Huh? What pumkin pie?")) {
+	switch(select( "把 Pumpkin Pie 給他。:不要把 Pumpkin Pie 給他。:咦？什麼 Pumpkin Pie？")) {
 	case 1:
 		if (countitem(12192) > 0) {
 			mes "[Loli Ruri]";
-			mes "Thanks for the pumkin pie!";
-			mes "Here, take this.";
+			mes "謝謝你的 Pumpkin Pie！";
+			mes "來，拿著這個。";
 			mes " ";
 			mes "[Deviruchi]";
-			mes "Says she.";
+			mes "她說。";
 			next;
 			mes "[Deviruchi]";
-			mes "As I promised, I'll give you something worth the pie.";
-			mes "Hang on....";
+			mes "就像我答應你的，我會給你一份值得這個 Pumpkin Pie 的回禮。";
+			mes "等一下……";
 			next;
 			mes "[Deviruchi]";
-			mes "Hmm...This would be good.";
-			mes "Here take this, and thanks again~";
+			mes "嗯……這個應該不錯。";
+			mes "來，拿著這個，再次謝謝你～";
 			delitem 12192, 1;//Pumpkin_Pie
 			set @hw_temp,rand(1,3);
 			if (@hw_temp == 2) getitem 12130,1; //Cookie_Bag
@@ -442,41 +442,41 @@ nif_in,19,32,3	script	Deviruchi#06_hw	738,{
 		}
 		else {
 			mes "[Loli Ruri]";
-			mes "Are you kidding me?";
-			mes "Where's the pumpkin pie! Don't try to lie to me!";
+			mes "你在開玩笑嗎？";
+			mes "Pumpkin Pie 在哪裡！別想騙我！";
 			mes " ";
 			mes "[Deviruchi]";
-			mes "Say she..Seems like she's very angry...You are in trouble.";
+			mes "她說……看來她真的很生氣……你麻煩大了。";
 			next;
 			mes "[Loli Ruri]";
-			mes "Devi!!!!!You are the one who told me that I can get the pumpkin pie if I stand here and wait.";
-			mes "Watch your back!";
+			mes "Devi！！！！！是你告訴我，只要站在這裡等，就能拿到 Pumpkin Pie 的。";
+			mes "你給我小心點！";
 			mes " ";
 			mes "[Deviruchi]";
-			mes "Says she..Huh?!!Me?!!";
+			mes "她說……咦？！！我？！！";
 			next;
 			mes "[" + strcharinfo(0) + "]";
-			mes "Poor Devi~";
-			mes "You shouldn't have lied~";
-			mes "Wish you a luck.";
+			mes "可憐的 Devi～";
+			mes "你不該說謊的～";
+			mes "祝你好運。";
 			close;
 		}
 	case 2:
 		mes "[Loli Ruri]";
-		mes "I want to eat pumpkin pie. Can I have one?Please~~~~";
+		mes "我想吃 Pumpkin Pie。可以給我一份嗎？拜託～～～～";
 		mes " ";
 		mes "[Deviruchi]";
-		mes "Says he.....Give me if you have one.";
+		mes "他說……如果你有的話，就給我一份吧。";
 		close;
 	case 3:
 		mes "[Deviruchi]";
-		mes "There's a man who makes a very special pumpkin pie.";
-		mes "No one can forget what it taste like.";
+		mes "有個男人會製作非常特別的 Pumpkin Pie。";
+		mes "沒有人會忘記它的味道。";
 		next;
 		mes "[Deviruchi]";
-		mes "Lori Ruri is waiting here for someone who will get the pie for him.";
-		mes "Can you get her one?";
-		mes "I'll treat you back.";
+		mes "Loli Ruri 正在這裡等著有人替牠拿來 Pumpkin Pie。";
+		mes "你能幫牠拿一份嗎？";
+		mes "我會好好報答你的。";
 		close;
 	}
 }
@@ -485,39 +485,39 @@ nif_in,19,32,3	script	Deviruchi#06_hw	738,{
 //============================================================
 nif_fild01,165,115,3	script	Chicken Masta#06_hw	794,{
 	if (MaxWeight - Weight < 2000 || checkweight(1201,1) == 0) {
-		mes "^3355FFWait a second!";
-		mes "Right now, you're carrying";
-		mes "too many things with you.";
-		mes "Please come back after";
-		mes "using the Kafra Service";
-		mes "to store some of your items.^000000";
+		mes "^3355FF等一下！";
+		mes "你現在攜帶的物品";
+		mes "實在太多了。";
+		mes "請先使用";
+		mes "Kafra Service";
+		mes "存放部分物品後再回來。^000000";
 		close;
 	}
 	if (halloween == 101) {
 		mes "[Chicken Masta]";
-		mes "Where did the chicken have gone?!";
-		mes "Oh, hey stranger. How can I help you?";
+		mes "雞都跑到哪裡去了？！";
+		mes "喔，嘿，陌生人。需要我幫忙嗎？";
 		next;
 		mes "[Chicken Masta]";
-		mes "This town is too dangerous for you to hang around.";
-		mes "You'd better go back to where you came from....";
+		mes "這座城鎮太危險了，不適合你待在這裡。";
+		mes "你最好回到自己來的地方……";
 		next;
 		mes "[Chicken Masta]";
-		mes "...Are you looking for eggs?";
-		mes "Recently, people are asking me for eggs to make some kind of pie....are you one of them?";
+		mes "……你是在找 Egg 嗎？";
+		mes "最近很多人向我要 Egg，說是要拿來做某種派……你也是其中之一嗎？";
 		next;
-		if (select( "Actually, yes. I came here to get some eggs.:Nope.") == 1) {
+		if (select( "沒錯，我是來這裡拿 Egg 的。:不是。") == 1) {
 			mes "[Chicken Masta]";
-			mes "Ok. But some of my chickens ran away,";
-			mes "so I have no eggs much left.";
-			mes "1000 zeny for 2 eggs! how's that?";
+			mes "好吧。不過我的一些雞逃跑了，";
+			mes "所以剩下的 Egg 不多了。";
+			mes "2 個 Egg 售價 1,000 zeny！怎麼樣？";
 			next;
-			switch(select( "Ok,I'll take it.:I'll just buy one.:Whew~it's too expensive.")) {
+			switch(select( "好，我買。:我只買一個。:呼～太貴了。")) {
 			case 1:
 				if (Zeny > 1999) {
 					mes "[Chicken Masta]";
-					mes "Thanks.";
-					mes "Here are the eggs.";
+					mes "謝謝。";
+					mes "這是你的 Egg。";
 					set Zeny,Zeny-2000;
 					set halloween, 102;
 					getitem 574,2; //Egg
@@ -525,15 +525,15 @@ nif_fild01,165,115,3	script	Chicken Masta#06_hw	794,{
 				}
 				else {
 					mes "[Chicken Masta]";
-					mes "Hey this is not enough~";
-					mes "1000zeny per each, so if you buy two,that means 2000zeny.";
+					mes "嘿，這樣還不夠～";
+					mes "每個 1,000 zeny，買兩個就是 2,000 zeny。";
 					close;
 				}
 			case 2:
 				if (Zeny > 999) {
 					mes "[Chicken Masta]";
-					mes "Thanks.";
-					mes "Here are the eggs.";
+					mes "謝謝。";
+					mes "這是你的 Egg。";
 					set Zeny,Zeny-1000;
 					set halloween, 102;
 					getitem 574,1; //Egg
@@ -541,75 +541,75 @@ nif_fild01,165,115,3	script	Chicken Masta#06_hw	794,{
 				}
 				else {
 					mes "[Chicken Masta]";
-					mes "You don't seem to have enough money...";
-					mes "It's 1000 zeny per each.";
+					mes "看來你的錢不夠……";
+					mes "每個售價 1,000 zeny。";
 					close;
 				}
 			case 3:
 				mes "[Chicken Masta]";
-				mes "Well...I know it's liitle bit expensive but as I told you, my chickens ran away.";
-				mes "You have to understand.";
+				mes "嗯……我知道價格有點貴，但就像我說的，我的雞都逃跑了。";
+				mes "希望你能體諒。";
 				close;
 			}
 		}
 		mes "[Chicken Masta]";
-		mes "Let me tell you just one thing!";
-		mes "If you don't want to die,";
-		mes "you'd better run away. It's too dangerous in here.";
+		mes "我只告訴你一件事！";
+		mes "如果你不想死，";
+		mes "最好趕快逃走。這裡實在太危險了。";
 		close;
 	}
 	else if (halloween == 102) {
 		mes "[Chicken Masta]";
-		mes "Do you need eggs?...";
-		mes "Then, help me first.";
-		mes "8 of my chickens ran away.";
-		mes "I just don't know where they are.";
+		mes "你需要 Egg 嗎……？";
+		mes "那麼，先幫我一個忙。";
+		mes "我的 8 隻雞逃跑了。";
+		mes "我完全不知道牠們跑到哪裡去了。";
 		next;
 		mes "[Chicken Masta]";
-		mes "I don't expect all chickens to come back home.";
-		mes "Only if you find me one of them, I'll sell three eggs for you.";
+		mes "我不指望所有的雞都能回家。";
+		mes "只要你幫我找到其中一隻，我就賣給你 3 個 Egg。";
 		next;
 		mes "[Chicken Masta]";
-		mes "Isn't it a great deal?";
-		mes "Chickens must be around here somewhere.";
+		mes "這筆交易很划算吧？";
+		mes "那些雞一定就在這附近。";
 		next;
 		mes "[Chicken Masta]";
-		mes "You don't have to bring back chickens to me if you find one,";
-		mes "Just insert the word ^4d4dff'Return'^000000.";
+		mes "如果你找到其中一隻，不必把雞帶回來給我，";
+		mes "只要輸入魔法咒語 ^4d4dff「Return」^000000。";
 		mes ".........";
 		next;
 		mes "[Chicken Masta]";
-		mes "It's a spell to make chickens to go back home.";
+		mes "這是讓雞自行回家的咒語。";
 		mes ".........";
-		mes "Don't forget the word 'Return'!";
+		mes "別忘了咒語「Return」！";
 		next;
 		mes "[Chicken Masta]";
-		mes "I hope you can find my chickens.";
+		mes "希望你能找到我的雞。";
 		close;
 	}
 	else if (halloween == 103) {
 		mes "[Chicken Masta]";
-		mes "Oh, you came back. I've been waiting for you.";
-		mes "And thanks for the chickens you sent me.";
-		mes "They are saftly kept in the henhouse, in case of running away again.";
+		mes "喔，你回來了。我一直在等你。";
+		mes "也謝謝你把雞送回來。";
+		mes "牠們現在安全地待在雞舍裡，以免再次逃跑。";
 		next;
 		mes "[Chicken Masta]";
-		mes "I didn't forget what we have promised.";
-		mes "Tell me how many eggs you want.";
-		mes "It's 1000zeny per each.";
-		mes "And maximum 3 is all you can get.";
+		mes "我沒有忘記我們的約定。";
+		mes "告訴我你想買幾個 Egg。";
+		mes "每個售價 1,000 zeny。";
+		mes "最多只能買 3 個。";
 		next;
 		while(1) {
 			input .@input;
 			if (.@input == 0) {
 				mes "[Chicken Masta]";
-				mes "You don't have to buy it, if you don't need it.";
+				mes "如果你不需要，也不一定要買。";
 				close;
 			}
 			else if (@input > 3) {
 				mes "[Chicken Masta]";
-				mes "What did I tell you.";
-				mes "I'm going to sell only three eggs.";
+				mes "我不是告訴過你了嗎？";
+				mes "我只會賣給你三個 Egg。";
 				next;
 			}
 			else
@@ -618,13 +618,13 @@ nif_fild01,165,115,3	script	Chicken Masta#06_hw	794,{
 		set .@hw_egg, .@input * 1000;
 		if (Zeny < @hw_egg) {
 			mes "[Chicken Masta]";
-			mes "You don't seem to have enough zeny.";
+			mes "看來你的 zeny 不夠。";
 			close;
 		}
 		mes "[Chicken Masta]";
-		mes "Here you are.";
-		mes "But no more.";
-		mes "If you want more eggs, find me more chickens.";
+		mes "給你。";
+		mes "但不能再多了。";
+		mes "如果你還想要更多 Egg，就再幫我找一些雞回來。";
 		set Zeny,Zeny-@hw_egg;
 		getitem 574, @input;//Egg
 		set halloween, 102;
@@ -632,31 +632,31 @@ nif_fild01,165,115,3	script	Chicken Masta#06_hw	794,{
 	}
 	else {
 		mes "[Chicken Masta]";
-		mes "Where did the chicken have gone?!";
-		mes "Oh, hey stranger. How can I help you?";
+		mes "雞都跑到哪裡去了？！";
+		mes "喔，嘿，陌生人。需要我幫忙嗎？";
 		next;
 		mes "[Chicken Masta]";
-		mes "This town is too dangerous for you to hang around.";
-		mes "You'd better go back to where you came from....";
+		mes "這座城鎮太危險了，不適合你待在這裡。";
+		mes "你最好回到自己來的地方……";
 		close;
 	}
 }
 
 nif_fild01,167,113,3	script	Masta's chicken#06_hw01	800,{
-	mes "Drowsing chicken.";
+	mes "正在打盹的雞。";
 	close;
 }
 
 -	script	HwChicken::HwChicken	-1,{
 	if ((halloween == 102) || (halloween == 103)) {
-		mes "Oh, this must be Chicken Masta's chicken.";
-		mes "I should insert the magic word.";
+		mes "喔，這一定是 Chicken Masta 的雞。";
+		mes "我應該輸入那個魔法咒語。";
 		next;
 		input .@inputstr$;
 		if( .@inputstr$ == "Return" ) {
 			emotion ET_HUK;
 			specialeffect EF_TELEPORTATION;
-			mes "The magic spell has been casted.";
+			mes "魔法咒語已經施展。";
 			set halloween, 103;
 			disablenpc "Masta's chicken#"+strnpcinfo(1);
 			close2;
@@ -666,12 +666,12 @@ nif_fild01,167,113,3	script	Masta's chicken#06_hw01	800,{
 		}
 		else {
 			mes "[" + strcharinfo(0) + "]";
-			mes "Hm...I must have misspelled.";
+			mes "嗯……我一定是拼錯了。";
 			close;
 		}
 	}
 	else {
-		mes "Drowsing chicken.";
+		mes "正在打盹的雞。";
 		close;
 	}
 }
@@ -679,14 +679,14 @@ nif_fild01,167,113,3	script	Masta's chicken#06_hw01	800,{
 -	script	HwChicken2::HwChicken2	-1,{
 	set @egg_temp,rand(1,4);
 	if( @egg_temp == 3) {
-		mes "As soon as you got close to the chicken and touched it, it disappeared completely.";
-		mes "You got an 'egg' in the place where the chicken disappeared.";
+		mes "你一靠近並碰觸那隻雞，牠就完全消失了。";
+		mes "雞消失的地方留下了一個 Egg。";
 		disablenpc "Chicken#"+strnpcinfo(1);
 		getitem 574,1; //Egg
 		close;
 	}
 	else {
-		mes "As soon as you got close to the chicken and touched it, it disappeared completely.";
+		mes "你一靠近並碰觸那隻雞，牠就完全消失了。";
 		disablenpc "Chicken#"+strnpcinfo(1);
 		close;
 	}
@@ -695,14 +695,14 @@ nif_fild01,167,113,3	script	Masta's chicken#06_hw01	800,{
 -	script	HwChicken3::HwChicken3	-1,{
 	set @egg_temp,rand(1,4);
 	if( @egg_temp == 3) {
-		mes "As soon as you got close to the chicken and touched it, it disappeared completely.";
-		mes "You got an 'egg' in the place where the chicken disappeared.";
+		mes "你一靠近並碰觸那隻雞，牠就完全消失了。";
+		mes "雞消失的地方留下了一個 Egg。";
 		disablenpc "Chicken#"+strnpcinfo(1);
 		getitem 574,1; //Egg
 		close;
 	}
 	else {
-		mes "As soon as you got close to the chicken and touched it, it disappeared completely.";
+		mes "你一靠近並碰觸那隻雞，牠就完全消失了。";
 		disablenpc "Chicken#"+strnpcinfo(1);
 		close;
 	}
@@ -1032,21 +1032,21 @@ pay_fild08,155,358,3	duplicate(HwChicken3)	Chicken#06_hw_pf27	800
 
 prontera,155,285,3	script	Familiar#06_hw01::HWFamiDup	799,{
 	mes "[Familiar]";
-	mes "Hello.";
-	mes "I'm Loli Ruri's faithful and cute Familiar.";
-	mes "Do you have an invitation from Loli Ruri?";
-	mes "That's a kind of^4d4dffa special ticket to Niflheim^000000..";
+	mes "你好。";
+	mes "我是 Loli Ruri 忠誠又可愛的使魔。";
+	mes "你有 Loli Ruri 的邀請函嗎？";
+	mes "那是一種^4d4dff前往 Niflheim 的特別通行證^000000。";
 	next;
-	if (select( "Yes, I do.:No, I don't.") == 1) {
+	if (select( "有。:沒有。") == 1) {
 		mes "[Familiar]";
-		mes "Do you want to go to Niflheim?";
-		mes "It's available during Halloween.";
+		mes "你想前往 Niflheim 嗎？";
+		mes "這項服務只在萬聖節期間開放。";
 		next;
-		if (select( "Yes, I do:No, I don't.") == 1) {
+		if (select( "是的。:不了。") == 1) {
 			if (countitem(7460) > 0) {
 				mes "[Familiar]";
-				mes "I checked your ticket.";
-				mes "You can go there now";
+				mes "我已經檢查過你的通行證了。";
+				mes "你現在可以前往了。";
 				delitem 7460,1; //Nifl_Express_Ticket
 				close2;
 				warp "nif_in", 18, 20;
@@ -1054,9 +1054,9 @@ prontera,155,285,3	script	Familiar#06_hw01::HWFamiDup	799,{
 			}
 			else {
 				mes "[Familiar]";
-				mes "You're a liar.";
-				mes "You don't have the ticket!";
-				mes "I'll suck up all your blood, you liar!";
+				mes "你這個騙子。";
+				mes "你根本沒有通行證！";
+				mes "我要吸乾你所有的血，你這個騙子！";
 				percentheal -20,0;
 				emotion ET_HUK, playerattached();
 				close;
@@ -1064,13 +1064,13 @@ prontera,155,285,3	script	Familiar#06_hw01::HWFamiDup	799,{
 		}
 		mes "[Familiar]";
 		mes "Ok.";
-		mes "Actually, it's useless to have a special ticket to Niflheim.";
+		mes "其實，就算持有 Niflheim 特別通行證也沒有用。";
 		close;
 	}
 	mes "[Familiar]";
 	mes "Ok.";
-	mes "If you want to ask something, give a piece of pumpkin pie to Loli Ruri.";
-	mes "He likes it.";
+	mes "如果你有事情想問，就送一份 Pumpkin Pie 給 Loli Ruri。";
+	mes "牠很喜歡 Pumpkin Pie。";
 	close;
 }
 payon,156,231,3	duplicate(HWFamiDup)	Familiar#06_hw02	799

@@ -186,7 +186,7 @@ moc_para01,41,169,3	script	Reno#2012hat	64,{
 					mes "[Reno]";
 					mes "You are currently under the request of the "+.@type$[.@i]+" collection. If you give up now, all your history will be lost. Do you really want to give up?";
 					next;
-					set .@erase_quest, select("Yes:No");
+					set .@erase_quest, select("是:否");
 					switch (.@erase_quest) {
 					case 1:
 						for (set .@quest,.@quest_index[.@i]+1; .@quest<=.@quest_index[.@i]+.@quest_count[.@i]; set.@quest,.@quest+1) {

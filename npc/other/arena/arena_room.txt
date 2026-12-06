@@ -66,9 +66,9 @@ arena_room,94,93,5	script	Vendigos	97,{
 			break;
 		case 4:
 			mes "[Vendigos]";
-			mes "Okay then,";
+			mes "那麼，";
 			mes "please have";
-			mes "a good time.";
+			mes "玩得愉快。";
 			close;
 		}
 		next;
@@ -171,7 +171,7 @@ arena_room,68,135,3	script	Helper Pat	726,{
 	mes "If you stay over 1 minute inside the ending waiting room, you will be forced outside and will not receive any arena points. Please remember that.";
 	next;
 	mes "[Pat]";
-	mes "I hope you will have a good time.";
+	mes "希望你玩得愉快。";
 	close;
 }
 
@@ -210,7 +210,7 @@ arena_room,41,93,5	script	Helper Ben	750,{
 	mes "If you stay over 1 minute inside the ending waiting room, you will be forced outside and will not receive any arena points. Please remember that.";
 	next;
 	mes "[Ben]";
-	mes "I hope you will have a good time.";
+	mes "希望你玩得愉快。";
 	close;
 }
 
@@ -262,7 +262,7 @@ arena_room,147,49,3	script	Helper Epin	727,{
 	next;
 	emotion ET_CRY;
 	mes "[Epin]";
-	mes "Okay...";
+	mes "好的……";
 	next;
 	mes "[Epin]";
 	mes "This ^3131FFLv 80 arena stage^000000";
@@ -294,7 +294,7 @@ arena_room,147,49,3	script	Helper Epin	727,{
 	mes "If you stay over 1 minute inside the ending waiting room, you will be forced outside and will not receive any arena points. Please remember that.";
 	next;
 	mes "[Epin]";
-	mes "I hope you will have a good time.";
+	mes "希望你玩得愉快。";
 	close;
 }
 
@@ -363,7 +363,7 @@ arena_room,158,93,5	script	Helper Lunic	828,{
 	next;
 	mes "[Lunic]";
 	mes "Thank you for listening and";
-	mes "I hope you will have a good time.";
+	mes "希望你玩得愉快。";
 	close;
 }
 
@@ -380,7 +380,7 @@ arena_room,158,82,1	script	Helper Lonik	828,{
 	mes ".............";
 	if (getmapusers("force_1-2")) {
 		emotion ET_O;
-		mes "Yes!";
+		mes "是！";
 		mes "There is someone inside.";
 		next;
 		mes "[Lonik]";
@@ -427,7 +427,7 @@ sec_in02,72,180,3	script	Arena Manager#arena	802,{
 				mes "You have chosen to restart party arena stage.";
 				mes "Do you wish to proceed?";
 				next;
-				switch(select("Yes:No")) {
+				switch(select("是:否")) {
 				case 1:
 					donpcevent "Ponox::OnStart";
 					mes "[Arena Manager]";
@@ -445,7 +445,7 @@ sec_in02,72,180,3	script	Arena Manager#arena	802,{
 			mes "You have chosen to restart Lv "+.@arena+" arena stage.";
 			mes "Do you wish to proceed?";
 			next;
-			switch(select("Yes:No")) {
+			switch(select("是:否")) {
 			case 1:
 				donpcevent "Lv"+.@arena+" Waiting Room::OnStart";
 				mes "[Arena Manager]";
@@ -464,7 +464,7 @@ sec_in02,72,180,3	script	Arena Manager#arena	802,{
 			mes "[Arena Manager]";
 			mes "Are you sure you want to rearrange the ranking time?";
 			next;
-			switch(select("No:Yes")) {
+			switch(select("否:是")) {
 			case 1:
 				mes "[Arena Manager]";
 				mes "Phew~ :)";
@@ -569,8 +569,8 @@ arena_room,105,93,5	script	Teleporter#arena	55,{
 
 prt_are_in,98,14,3	script	Givu#arena	728,{
 	if (checkweight(526,5) == 0) {
-		mes "- Wait a moment! -";
-		mes "- Currently you're carrying -";
+		mes "－請等一下！－";
+		mes "－你目前攜帶的物品－";
 		mes "- too many items with you. -";
 		mes "- Please lighten your weight -";
 		mes "- and try again. -";
@@ -688,7 +688,7 @@ prt_are_in,98,14,3	script	Givu#arena	728,{
 			else
 				mes "Would you like to take a picture with a "+getmonsterinfo($@arena_picture_id,0)+"?";
 			next;
-			switch(select("Yes:No")) {
+			switch(select("是:否")) {
 			case 1:
 				set arena_point, arena_point-10;
 				set $@arena_picture,1;

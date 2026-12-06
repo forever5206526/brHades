@@ -72,23 +72,23 @@ function	script	refinenew	{
 	}
 	if (.@equipped == 0) {
 		mes "["+ .@npc_name$ +"]";
-		mes "I don't think I can refine any items you have...";
+		mes "我想你身上沒有任何可以精鍊的物品……";
 		close;
 	}
 	.@part = .@indices[ select(.@menu$) ];
 
 	if (!getequipisequiped(.@part)) { //custom check
 		mes "["+ .@npc_name$ +"]";
-		mes "You're not wearing";
-		mes "anything there that";
+		mes "你沒有穿戴";
+		mes "有任何東西可以";
 		mes "I can refine.";
 		emotion ET_FRET;
 		close;
 	}
 	if (!getequipisenableref(.@part)) {
 		mes "["+ .@npc_name$ +"]";
-		mes "I don't think I can";
-		mes "refine this item at all...";
+		mes "我想我無法";
+		mes "精鍊這件物品……";
 		close;
 	}
 	.@refinerycnt = getequiprefinerycnt(.@part); //save refinery count
@@ -99,9 +99,9 @@ function	script	refinenew	{
 	}
 	if (.@refinerycnt >= 20) { //custom check
 		mes "["+ .@npc_name$ +"]";
-		mes "I can't refine this";
-		mes "any more. This is as";
-		mes "refined as it gets!";
+		mes "這件裝備已經";
+		mes "再多了。這已經是";
+		mes "精鍊到極限了！";
 		close;
 	}
 	.@refineitemid = getequipid(.@part); // save id of the item
@@ -125,10 +125,10 @@ function	script	refinenew	{
 	mes "["+ .@npc_name$ +"]";
 	mes "Hmm " + .@article$ + " " + .@type$ + ", is that ok?";
 	mes "If you want to refine this " + .@type$ + ",";
-	mes "I will need 1 ^003366" + getitemname(.@material) + "^000000 and " + callfunc("F_InsertComma",.@price) + " zeny.";
+	mes "I will need 1 ^003366" + getitemname(.@material) + "^000000，以及 " + callfunc("F_InsertComma",.@price) + " zeny.";
 	mes "Are you sure you want to continue?";
 	next;
-	if (select("Yes:No") == 2) {
+	if (select("是:否") == 2) {
 		mes "["+ .@npc_name$ +"]";
 		mes "Hm... if you mind... never mind...";
 		close;
@@ -170,8 +170,8 @@ function	script	refinenew	{
 			mes "["+ .@npc_name$ +"]";
 			emotion ET_FRET;
 			mes "Wait a second...";
-			mes "Do you think I'm stupid?!";
-			mes "You switched the item while I wasn't looking! Get out of here!";
+			mes "你以為我傻嗎？！";
+			mes "你趁我沒注意時偷偷換了物品！給我滾出去！";
 			close;
 		}
 
@@ -199,7 +199,7 @@ function	script	refinenew	{
 				mes "The upgrade level has dropped...";
 			} else {
 				mes "["+ .@npc_name$ +"]";
-				mes "Clang! Clang! Clang!";
+				mes "鏗！鏗！鏗！";
 				failedrefitem .@part;
 				next;
 				emotion (!rand(5))?ET_MONEY:ET_HUK;
@@ -221,9 +221,9 @@ function	script	refinenew	{
 // New +11 and above Refining Functions ========================
 	if (.@refinerycnt < .@safe) {
 		mes "["+ .@npc_name$ +"]";
-		mes "I can refine this to the safe limit or a desired number of times. It's your choice.";
+		mes "我可以將裝備精鍊到安全上限，或依照你指定的次數精鍊。由你決定。";
 		next;
-		.@menu2 = select("To the safe limit, please.","I'll decide how many times.","I've changed my mind...");
+		.@menu2 = select("請精鍊到安全上限。","我要自行決定精鍊次數。","我改變主意了……");
 	} else
 		.@menu2 = 2;
 	switch(.@menu2){
@@ -232,39 +232,39 @@ function	script	refinenew	{
 		break;
 	case 2:
 		mes "["+ .@npc_name$ +"]";
-		mes "How many times would you like me to refine your item?";
+		mes "你希望我替這件物品精鍊幾次？";
 		next;
 		input .@refinecnt;
 		.@refinecheck = .@refinecnt + .@refinerycnt;
 		if (.@refinecnt < 1 || .@refinecheck > 20) {
 			mes "["+ .@npc_name$ +"]";
-			mes "I can't refine this item that many times.";
+			mes "這件物品無法精鍊那麼多次。";
 			close;
 		}
 		if (.@refinecheck > .@safe) {
 			.@refinecheck = .@refinecheck - .@safe;
 			mes "["+ .@npc_name$ +"]";
-			mes "This will try to refine the equipment " + .@refinecheck + " times past the safe limit. Your equipment may be destroyed... is that ok?";
+			mes "這將嘗試精鍊裝備 " + .@refinecheck + " 次，超過安全上限。你的裝備可能會損毀……你確定嗎？";
 			next;
-			if(select("Yes...","No...") == 2){
+			if(select("是啊……","不……") == 2){
 				mes "["+ .@npc_name$ +"]";
-				mes "You said so... So be it.";
+				mes "既然你這麼說……那就照辦。";
 				close;
 			}
 		}
 		break;
 	case 3:
 		mes "["+ .@npc_name$ +"]";
-		mes "You said so... So be it.";
+		mes "既然你這麼說……那就照辦。";
 		close;
 	}
 	.@fullprice = .@price * .@refinecnt;
 	mes "["+ .@npc_name$ +"]";
-	mes "That will cost you " + .@refinecnt + " " + getitemname(.@material) + " and " + .@fullprice + " Zeny. Is that ok?";
+	mes "這次需要花費 " + .@refinecnt + " " + getitemname(.@material) + " and " + .@fullprice + " Zeny。你確定嗎？";
 	next;
 	if(select("Yes:No...") == 2){
 		mes "["+ .@npc_name$ +"]";
-		mes "You said so... So be it.";
+		mes "既然你這麼說……那就照辦。";
 		close;
 	}
 	if (countitem(.@material) < .@refinecnt || Zeny < .@fullprice) {
@@ -278,7 +278,7 @@ function	script	refinenew	{
 	while(.@refinecnt){
 		if (getequipisequiped(.@part) == 0) {
 			mes "["+ .@npc_name$ +"]";
-			mes "Look here... you don't have any items on...";
+			mes "看看……你身上根本沒有裝備……";
 			close;
 		}
 		// anti-hack
@@ -288,9 +288,9 @@ function	script	refinenew	{
 
 		if (getequipid(.@part) != .@refineitemid || (.@menu2 == 1 && getequippercentrefinery(.@part) < 100)) {
 			mes "["+ .@npc_name$ +"]";
-			mes "Clang... No, but did you imagine I could be so stupid?!";
-			mes "You changed it...";
-			mes "Get out before I stun you with my Hammer!!";
+			mes "鏗……不，你以為我會笨到這種程度嗎？！";
+			mes "你把裝備換掉了……";
+			mes "趁我還沒用鐵鎚把你敲暈之前，快滾！！";
 			close;
 		}
 		if (getequippercentrefinery(.@part) > rand(100)) {
@@ -313,7 +313,7 @@ function	script	refinenew	{
 				mes "The upgrade level has dropped...";
 			} else {
 				mes "["+ .@npc_name$ +"]";
-				mes "Clang! Clang! Clang!";
+				mes "鏗！鏗！鏗！";
 				failedrefitem .@part;
 				next;
 				emotion (!rand(5))?ET_MONEY:ET_HUK;
@@ -345,7 +345,7 @@ function	script	refinenew	{
 -	script	Austri#ref	-1,{
 	if (checkweight(1201,1) == 0) {
 		mes "- Wait a minute !! -";
-		mes "- Currently you're carrying -";
+		mes "－你目前攜帶的物品－";
 		mes "- too many items with you. -";
 		mes "- Please try again -";
 		mes "- after you lose some weight. -";
@@ -370,7 +370,7 @@ function	script	refinenew	{
 		break;
 	case 4:
 		mes "[Austri]";
-		mes "Hmm...";
+		mes "嗯……";
 		close;
 	}
 	if (countitem(.@i[0]) >= .@i[1] && Zeny >= 50000) {
@@ -509,7 +509,7 @@ malangdo,224,172,6	script	Clink#mal_normal	544,{
 	}
 	if (getequippercentrefinery(.@part) < 100) {
 		mes "[Clink]";
-		mes "Wow!!";
+		mes "哇！！";
 		mes "This "+.@type$+" has been refined quite a bit, huh?";
 		mes "You do know that this might break, right?";
 		next;
@@ -541,8 +541,8 @@ malangdo,224,172,6	script	Clink#mal_normal	544,{
 		mes "[Clink]";
 		emotion ET_FRET;
 		mes "Wait a second...";
-		mes "Do you think I'm stupid?!";
-		mes "You switched the item while I wasn't looking! Get out of here!";
+		mes "你以為我傻嗎？！";
+		mes "你趁我沒注意時偷偷換了物品！給我滾出去！";
 		close;
 	}
 
@@ -646,7 +646,7 @@ prt_in,63,69,3	script	Dietrich#ns_prt	4_M_02,{
 	mes "[" + strnpcinfo(1) + "]";
 	mes "We sell and exchange various ores used in smelting.";
 	next;
-	switch( select( "View basic smelting ores", "View advanced smelting ores", "View Ether smelting ores", "Cancel" ) ) {
+	switch( select( "View basic smelting ores", "View advanced smelting ores", "View Ether smelting ores", "取消" ) ) {
 	case 1:
 		mes "[" + strnpcinfo(1) + "]";
 		mes "Phracon and Emveretarcon are available for use in smelting low-level weapons.";

@@ -86,6 +86,12 @@ void login_log(uint32 ip, const char* username, int32 rcode, const char* message
  * @return true if successful, false if config not complete or server already running
  */
 bool loginlog_config_read(const char* key, const char* value) {
+    if (strcmpi(key, "sql_db_id") == 0) log_db_username = value;
+    else if (strcmpi(key, "sql_db_pw") == 0) log_db_password = value;
+    else if (strcmpi(key, "sql_db_db") == 0) log_db_database = value;
+    else if (strcmpi(key, "sql_db_ip") == 0) log_db_hostname = value;
+    else if (strcmpi(key, "sql_db_port") == 0) log_db_port = (uint16)strtoul(value, nullptr, 10);
+    else
 	if( strcmpi(key, "log_db_ip") == 0 )
 		log_db_hostname = value;
 	else

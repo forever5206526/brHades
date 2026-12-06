@@ -9,6 +9,7 @@
 #include <unordered_map>
 #include <vector>
 
+#include <common/encoding.hpp>
 #include <common/cbasetypes.hpp>
 #include <common/malloc.hpp>
 #include <common/mmo.hpp>
@@ -92,8 +93,11 @@ std::shared_ptr<struct clan> inter_clan_fromsql(int32 clan_id){
 
 	clan_db[clan->id] = clan;
 
-	if (charserv_config.save_log)
-		ShowInfo("Clan loaded (%d - %s)\n", clan_id, clan->name);
+	if (charserv_config.save_log) {
+		std::string clan_name_utf8;
+		if (!hadepanda_codepage_to_utf8(clan->name, 0, clan_name_utf8)) clan_name_utf8 = clan->name;
+		ShowInfo("已載入氏族（ID：%d，名稱：%s）。\n", clan_id, clan_name_utf8.c_str());
+	}
 
 	return clan;
 }

@@ -52,11 +52,11 @@ prt_are_in,76,87,3	script	Helper#party	67,4,4,{
 		mes "Only one person at a time is allowed to stay in this waiting room.";
 		mes "Would you like to start a battle now?";
 		next;
-		switch( select( "No","Yes" ) ) {
+		switch( select( "否","是" ) ) {
 		case 1:
 			set $arn_partywait,0;
 			mes "[Helper Iriff]";
-			mes "I see.";
+			mes "我明白了。";
 			mes "However, please remember you have only a limited amount of time.";
 			close;
 		case 2:
@@ -997,8 +997,8 @@ prt_are_in,77,135,3	script	Staff#party-2	67,{
 	mes "^3131FF"+ strcharinfo(0) +"^000000, total time you spent to pass the battle..";
 	next;
 	mes "[Staff]";
-	mes "is "+@record_minpt+"minutes "+@record_secpt+"seconds.";
-	mes "Congratulations!";
+	mes "is "+@record_minpt+"分鐘 "+@record_secpt+"seconds.";
+	mes "恭喜你！";
 	next;
 	mes "[Staff]";
 	mes "The fastest party among people who cleared party arena time force battle is ^3131FF"+$arena_pttopn$+"^000000.";
@@ -1062,7 +1062,7 @@ prt_are_in,77,135,3	script	Staff#party-2	67,{
 				mes "[Staff]";
 				mes "You have entered ^3131FF"+.@arnparty$+"^000000. Is it correct?";
 				next;
-				switch( select( "Yes","No" ) ) {
+				switch( select( "是","否" ) ) {
 				case 1:
 					set $top_ptmin, @record_minpt;
 					set $top_ptsec, @record_secpt;

@@ -16,7 +16,7 @@ job3_rune01,88,62,5	script	Dragon Breeder	105,{
 	if ((eaclass()&EAJ_THIRDMASK)==EAJ_RUNE_KNIGHT) {
 		mes "Welcome. Would you like to rent a Dragon?";
 		next;
-		switch(select("Yes:No")) {
+		switch(select("是:否")) {
 		case 1:
 			//if (!getskilllv("RK_DRAGONTRAINING")) {
 			if (!getskilllv("KN_RIDING")) {
@@ -31,7 +31,7 @@ job3_rune01,88,62,5	script	Dragon Breeder	105,{
 			}
 			else if (ismounting()) {
 				mes "[Dragon Breeder]";
-				mes "Please remove your cash mount.";
+				mes "請先解除你的商城坐騎。";
 				close;
 			}
 			setdragon;
@@ -54,7 +54,7 @@ prontera,130,213,5	script	Riding Creature Master	105,{
 	if ((eaclass()&EAJ_THIRDMASK)==EAJ_RUNE_KNIGHT) {
 		mes "Welcome. Would you like to rent a Dragon?";
 		next;
-		switch(select("Yes:No")) {
+		switch(select("是:否")) {
 		case 1:
 			//if (!getskilllv("RK_DRAGONTRAINING")) {
 			if (!getskilllv("KN_RIDING")) {
@@ -69,7 +69,7 @@ prontera,130,213,5	script	Riding Creature Master	105,{
 			}
 			else if (ismounting()) {
 				mes "[Riding Creature Master]";
-				mes "Please remove your cash mount.";
+				mes "請先解除你的商城坐騎。";
 				close;
 			}
 			setdragon;
@@ -83,7 +83,7 @@ prontera,130,213,5	script	Riding Creature Master	105,{
 	if ((eaclass()&EAJ_THIRDMASK)==EAJ_ROYAL_GUARD) {
 		mes "Welcome. Would you like to rent a Gryphon?";
 		next;
-		switch(select("Yes:No")) {
+		switch(select("是:否")) {
 		case 1:
 			if (!getskilllv("KN_RIDING")) {
 				mes "[Riding Creature Master]";
@@ -97,7 +97,7 @@ prontera,130,213,5	script	Riding Creature Master	105,{
 			}
 			else if (ismounting()) {
 				mes "[Riding Creature Master]";
-				mes "Please remove your cash mount.";
+				mes "請先解除你的商城坐騎。";
 				close;
 			}
 			setriding;
@@ -130,7 +130,7 @@ prontera,125,208,5	script	Peco Peco Remover	105,{
 		mes "You're riding a Peco Peco.";
 		mes "Would you like to dismount?";
 		next;
-		switch(select("Yes:No")) {
+		switch(select("是:否")) {
 		case 1:
 			setriding 0;
 			mes "[Soldier]";
@@ -141,7 +141,7 @@ prontera,125,208,5	script	Peco Peco Remover	105,{
 		case 2:
 			mes "[Soldier]";
 			mes "I see. Please feel free to ask me";
-			mes "if you change your mind.";
+			mes "記得再回來找我。";
 			close;
 		}
 	}
@@ -183,7 +183,7 @@ prontera,125,208,5	script	Peco Peco Remover	105,{
 			}
 			else if(ismounting()) {
 				mes "[Mado Gear Armorer]";
-				mes "Please remove your cash mount.";
+				mes "請先解除你的商城坐騎。";
 				close;
 			}
 			setmadogear;
@@ -197,7 +197,7 @@ prontera,125,208,5	script	Peco Peco Remover	105,{
 			if (select("Purchase:Cancel") == 2) {
 				mes "[Mado Gear Armorer]";
 				mes "I see. Please feel free to ask me";
-				mes "if you change your mind.";
+				mes "記得再回來找我。";
 				close;
 			}
 			if (countitem(23277) > 0) {
@@ -235,7 +235,7 @@ prontera,125,208,5	script	Peco Peco Remover	105,{
 			if (select("Upgrade:Cancel") == 2) {
 				mes "[Mado Gear Armorer]";
 				mes "I see. Please feel free to ask me";
-				mes "if you change your mind.";
+				mes "記得再回來找我。";
 				close;
 			}
 			if (!countitem(.@itemid)) {

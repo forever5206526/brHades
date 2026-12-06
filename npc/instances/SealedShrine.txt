@@ -33,64 +33,64 @@
 //============================================================
 monk_test,309,146,3	script	Friar Patrick#edq	412,{
 	cutin "ins_cata_pri_n",2;
-	mes "[Friar Patrick]";
-	mes "The peace of this world cannot last forever... The hands of Evil are reaching into the world again...";
+	mes "[修士 Patrick]";
+	mes "這個世界的和平不可能永遠持續……邪惡之手再次伸向這個世界……";
 	next;
-	mes "[Friar Patrick]";
-	mes "What brought you to this place?";
+	mes "[修士 Patrick]";
+	mes "是什麼讓你來到這裡？";
 	next;
 	if (countitem(6004) > 0) {
 		set .@doll,1;
-		set .@selection,select("What is this place?:I want to enter.:About the Cursed Baphomet Doll.:Cancel.");
+		set .@selection,select("這裡是什麼地方？:我要進去。:關於詛咒巴風特娃娃。:取消。");
 	}
 	else {
-		set .@selection,select("What is this place?:I want to enter.:Cancel.");
+		set .@selection,select("這裡是什麼地方？:我要進去。:取消。");
 	}
 	switch(.@selection) {
 	case 1:
-		mes "[Friar Patrick]";
-		mes "Huh... Don't you know? This is St. Capitolina Monastery where the Brothers who wish to become monks train and pray.";
+		mes "[修士 Patrick]";
+		mes "嗯……你不知道嗎？這裡是聖卡皮托利納修道院，想成為僧侶的修士都會在此訓練與祈禱。";
 		next;
-		mes "[Friar Patrick]";
-		mes "And this place is... What can I say... Yes. It's the grave of the Devil. Grave...";
+		mes "[修士 Patrick]";
+		mes "而這個地方……該怎麼說呢……沒錯，這裡是惡魔的墳墓。墳墓……";
 		next;
-		mes "[Friar Patrick]";
-		mes "The very place where the great Devil who once demolished this world is sleeping.";
+		mes "[修士 Patrick]";
+		mes "曾經摧毀世界的巨大惡魔，就沉睡在這個地方。";
 		next;
-		switch(select("Tell me more.:Stop talking.")) {
+		switch(select("再多告訴我一些。:不要再說了。")) {
 		case 1:
 			cutin "ins_cata_pri_n",2;
-			mes "[Friar Patrick]";
-			mes "Baphomet... is the name of the Devil... I think you have heard of his name.";
+			mes "[修士 Patrick]";
+			mes "巴風特……就是那個惡魔的名字……我想你應該聽過。";
 			next;
-			mes "[Friar Patrick]";
-			mes "Numerous brave men and brothers have trained in this monastery...";
+			mes "[修士 Patrick]";
+			mes "許多勇敢的人與修士都曾在這座修道院接受訓練……";
 			next;
-			mes "[Friar Patrick]";
-			mes "Under this gravestone in front of you... Baphomet is sealed.";
+			mes "[修士 Patrick]";
+			mes "巴風特就被封印在你眼前這座墓碑下方……";
 			next;
-			mes "[Friar Patrick]";
-			mes "But... As we speak Satan Morocc is marshalling his powerful magic in order to affect all life on this continent.";
+			mes "[修士 Patrick]";
+			mes "但是……就在我們說話的同時，撒旦夢羅克正集結強大的魔力，企圖影響這片大陸上的所有生命。";
 			next;
-			mes "[Friar Patrick]";
-			mes "Baphomet also... has awakened and is preparing for his revival, into this world, by weakening the power of the seal through the power of Satan Morocc...";
+			mes "[修士 Patrick]";
+			mes "巴風特也……已經甦醒，並藉由撒旦夢羅克的力量削弱封印，準備重返這個世界……";
 			next;
-			mes "[Friar Patrick]";
-			mes "Now... I'm looking for someone brave enough to reseal Baphomet in its shrine... as we once did many years ago...";
+			mes "[修士 Patrick]";
+			mes "現在……我正在尋找一位足夠勇敢的人，重新將巴風特封印在神殿裡……就像多年前我們曾經做過的那樣……";
 			next;
-			mes "[Friar Patrick]";
-			mes "Anyone who fights for good will know, deep inside, that evil is threatening to conquer this world...";
+			mes "[修士 Patrick]";
+			mes "任何為正義而戰的人，內心深處都會明白，邪惡正威脅著要征服這個世界……";
 			next;
-			mes "[Friar Patrick]";
-			mes "Train more and use your skills to protect the world from evil's looming presence...";
+			mes "[修士 Patrick]";
+			mes "繼續磨練自己，運用你的技能保護世界，抵禦逐漸逼近的邪惡……";
 			break;
 		case 2:
 			cutin "ins_cata_pri_n",2;
-			mes "[Friar Patrick]";
-			mes "Anyone who fights for good will know, deep inside, that evil is threatening to conquer this world...";
+			mes "[修士 Patrick]";
+			mes "任何為正義而戰的人，內心深處都會明白，邪惡正威脅著要征服這個世界……";
 			next;
-			mes "[Friar Patrick]";
-			mes "Train more and use your skills to protect the world from evil's looming presence...";
+			mes "[修士 Patrick]";
+			mes "繼續磨練自己，運用你的技能保護世界，抵禦逐漸逼近的邪惡……";
 			break;
 		}
 		break;
@@ -99,8 +99,8 @@ monk_test,309,146,3	script	Friar Patrick#edq	412,{
 
 			set .@party_id,getcharid(1);
 
-			mes "[Friar Patrick]";
-			mes "Do you mean you'll go to the shrine and reseal Baphomet?";
+			mes "[修士 Patrick]";
+			mes "你的意思是，你願意前往神殿重新封印巴風特嗎？";
 			next;
 
 			// 12 hour cooldown
@@ -110,90 +110,90 @@ monk_test,309,146,3	script	Friar Patrick#edq	412,{
 
 			if (.@ins_bapho_check == -1) {
 				if (is_party_leader(.@party_id) == true && instance_check_party(.@party_id,2,75)) {
-					mes "[Friar Patrick]";
-					mes "Party name is "+getpartyname(.@party_id)+"...";
-					mes "Name of the leader is "+strcharinfo(0)+"...";
+					mes "[修士 Patrick]";
+					mes "隊伍名稱是 "+getpartyname(.@party_id)+"……";
+					mes "隊長名稱是 "+strcharinfo(0)+"……";
 					if (instance_create("Sealed Catacomb") < 0) {
-						mes "Umm... But it seems that there is a problem here... I'll check quickly. Please wait.";
+						mes "嗯……不過這裡似乎出了點問題……我會立刻確認，請稍候。";
 					}
 					else {
-						mes "Okay... I'll adjust the shrine's seal so that you and your group can enter.";
+						mes "好吧……我會調整神殿的封印，讓你和隊伍成員能夠進入。";
 						next;
-						mes "[Friar Patrick]";
-						mes "You will see a sign when the seal has broken. Please wait until the sign appears...";
+						mes "[修士 Patrick]";
+						mes "封印解除時，你會看到一個徵兆。請等到徵兆出現……";
 						next;
-						mes "[Friar Patrick]";
-						mes "When you see the sign, put your hands on the gravestone... Then you can move inside.";
+						mes "[修士 Patrick]";
+						mes "看到徵兆後，將雙手放在墓碑上……接著就能進入裡面。";
 						next;
-						mes "[Friar Patrick]";
-						mes "One thing that you should remember is... Anyone who enters this shrine will be cursed by Baphomet and cannot enter or leave while they are cursed.";
+						mes "[修士 Patrick]";
+						mes "有件事你必須記住……任何進入這座神殿的人都會受到巴風特詛咒，在詛咒尚未消退前，無法進出神殿。";
 						next;
-						mes "[Friar Patrick]";
-						mes "And one more thing... In this cursed area, some skills, which are protected by outer physical power are prohibited by the effect of the seal.";
+						mes "[修士 Patrick]";
+						mes "還有一件事……在這個受詛咒的區域裡，某些受到外部力量保護的技能會受到封印影響而無法使用。";
 						next;
-						mes "[Friar Patrick]";
-						mes "For example, the skills like ^0000FFSafety Wall and Assumptio^000000... So you'd better prepare before entering the shrine.";
+						mes "[修士 Patrick]";
+						mes "例如 ^0000FF安全之壁與聖母之祈福^000000……所以最好在進入神殿前做好準備。";
 					}
 				}
 				else {
-					mes "[Friar Patrick]";
-					mes "Umm... I recognize your courage, but... I can't permit anyone to enter this place. I can only permit the leader of a party to enter first.";
+					mes "[修士 Patrick]";
+					mes "嗯……我很佩服你的勇氣，但是……我不能允許任何人直接進入這裡。我只能先允許隊伍隊長進入。";
 					next;
-					mes "[Friar Patrick]";
-					mes "Once the party leader is permitted, the rest of the party can enter. This is a rule of this monastery, so please understand.";
+					mes "[修士 Patrick]";
+					mes "隊伍隊長獲准進入後，其他隊員才能跟著進入。這是修道院的規定，請你諒解。";
 				}
 			}
 			else if (.@ins_bapho_check == 0 || .@ins_bapho_check == 1) {
-				mes "[Friar Patrick]";
-				mes "It seems you have entered this shrine recently... You cannot reenter because Baphomet's Curse still remains. Baphomet's Curse disappears only after a certain amount of time has passed.";
+				mes "[修士 Patrick]";
+				mes "看來你最近才進入過這座神殿……由於巴風特的詛咒仍然存在，你目前無法再次進入。必須經過一段時間，詛咒才會消失。";
 			}
 			else if (.@ins_bapho_check == 2) {
-				mes "[Friar Patrick]";
-				mes "Umm... It seems that Baphomet's Curse has weakened. I can remove it now.";
+				mes "[修士 Patrick]";
+				mes "嗯……看來巴風特的詛咒已經減弱，我現在可以替你解除。";
 				next;
-				mes "[Friar Patrick]";
-				mes "Haaaaaaap... Hocus Pocus Wingardium Abracadabra!!!!!";
+				mes "[修士 Patrick]";
+				mes "哈啊啊啊……Hocus Pocus Wingardium Abracadabra！！！！！";
 				next;
 				erasequest 3040;
 				if (checkquest(3041)>=0) erasequest 3041;
 				if (checkquest(3045)>=0) erasequest 3045;
-				mes "[Friar Patrick]";
-				mes "Huu... It's over. Now that I've released Baphomet's Curse, you can enter again.";
+				mes "[修士 Patrick]";
+				mes "呼……結束了。現在我已經解除巴風特的詛咒，你可以再次進入。";
 			}
 		}
 		else {
-			mes "[Friar Patrick]";
-			mes "Umm... You should train more to enter this dangerous place... You should reach at least Lv 75 to enter here.";
+			mes "[修士 Patrick]";
+			mes "嗯……你應該再多加訓練，才能進入這個危險的地方……至少要達到 Lv.75 才能進入。";
 			next;
-			mes "[Friar Patrick]";
-			mes "Please train more and come again.";
+			mes "[修士 Patrick]";
+			mes "請繼續訓練，之後再來吧。";
 		}
 		break;
 	case 3:
 		if (.@doll == 1) {
-			mes "[Friar Patrick]";
-			mes "That is... the villainous doll that you are holding... Let me see it.";
+			mes "[修士 Patrick]";
+			mes "那個是……你手上拿著的邪惡娃娃……讓我看看。";
 			next;
-			mes "[Friar Patrick]";
-			mes "... ... ...";
+			mes "[修士 Patrick]";
+			mes "…… …… ……";
 			next;
-			mes "[Friar Patrick]";
-			mes "That's correct... I can feel Baphomet's evil inside... So, what will you do with the doll?";
+			mes "[修士 Patrick]";
+			mes "沒錯……我能感受到娃娃裡的巴風特邪惡力量……那麼，你打算怎麼處理它？";
 			next;
-			mes "[Friar Patrick]";
-			mes "It is just a dangerous and useless thing if you do nothing with it... I'll introduce someone who can help you... Do you want to see him?";
+			mes "[修士 Patrick]";
+			mes "如果什麼都不做，它就只是一件危險又無用的東西……我可以介紹一個能幫助你的人……你想見見他嗎？";
 			next;
-			mes "[Friar Patrick]";
-			mes "Go to see ^0000FFRust Blackhand^000000 who is near the main building of the monastery... He will make this doll helpful to you.";
+			mes "[修士 Patrick]";
+			mes "去找修道院主建築附近的 ^0000FFRust Blackhand^000000……他能讓這個娃娃派上用場。";
 			setquest 3042;
 			break;
 		}
 	case 4:
-		mes "[Friar Patrick]";
-		mes "Anyone who fights for good will know, deep inside, that evil is threatening to conquer this world...";
+		mes "[修士 Patrick]";
+		mes "任何為正義而戰的人，內心深處都會明白，邪惡正威脅著要征服這個世界……";
 		next;
-		mes "[Friar Patrick]";
-		mes "Train more and use your skills to protect the world from evil's looming presence...";
+		mes "[修士 Patrick]";
+		mes "繼續磨練自己，運用你的技能保護世界，抵禦逐漸逼近的邪惡……";
 		break;
 	}
 	close2;
@@ -203,9 +203,9 @@ monk_test,309,146,3	script	Friar Patrick#edq	412,{
 
 monk_test,306,151,3	script	Grave of Baphomet#edq	111,{
 	if (countitem(6002)) delitem 6002,countitem(6002); //Token_Of_Apostle
-	mes "This gravestone has a carving of a wicked devil with large horns. It arouses an ominous feeling.";
+	mes "這座墓碑上刻著一個長有巨大犄角的邪惡惡魔，令人感到不祥。";
 	next;
-	if(select("Touch the stone.:Step back.") == 2)
+	if(select("觸摸石碑。:往後退。") == 2)
 		close;
 
 	// 12 hour cooldown
@@ -217,11 +217,11 @@ monk_test,306,151,3	script	Grave of Baphomet#edq	111,{
 		switch(instance_enter("Sealed Catacomb")) {
 		case IE_OTHER:
 		case IE_NOINSTANCE:
-			mes "It's cold to the touch. It doesn't respond.";
+			mes "摸起來冰冷，沒有任何反應。";
 			close;
 		case IE_NOMEMBER:
-			mes "[Friar Patrick]";
-			mes "To enter this dangerous place, you can't go alone. Come again after you join a party.";
+			mes "[修士 Patrick]";
+			mes "要進入這個危險的地方，你不能獨自行動。加入隊伍後再來吧。";
 			close;
 		case IE_OK:
 			mapannounce "monk_test","[" + strcharinfo(0) + "] member of the [" + getpartyname(.@party_id) + "] party has entered the Sealed Shrine.",bc_map,"0x00ff99";
@@ -230,23 +230,23 @@ monk_test,306,151,3	script	Grave of Baphomet#edq	111,{
 			close;
 		}
 	} else if (.@ins_bapho_check == 0 || .@ins_bapho_check == 1) {
-		mes "[Friar Patrick]";
-		mes "It seems you have entered this shrine recently... You cannot reenter because the curse of Baphomet still remains.";
-		mes "The curse of Baphomet disappears after a certain amount of time after you entered.";
+		mes "[修士 Patrick]";
+		mes "看來你最近才進入過這座神殿……由於巴風特的詛咒仍然存在，你目前無法再次進入。";
+		mes "進入後經過一段時間，巴風特的詛咒就會消失。";
 		close;
 	} else if (.@ins_bapho_check == 2) {
-		mes "[Friar Patrick]";
-		mes "Umm... It seems the curse of Baphomet weakened. I'll clear the bad curse.";
+		mes "[修士 Patrick]";
+		mes "嗯……看來巴風特的詛咒已經減弱，我來替你清除這股邪惡詛咒。";
 		next;
-		mes "[Friar Patrick]";
-		mes "Haaaaaaap... Wingardium Leviosa Expecto Patronum !!!!!";
+		mes "[修士 Patrick]";
+		mes "哈啊啊啊……Wingardium Leviosa Expecto Patronum！！！！！";
 		specialeffect2 EF_HOLYHIT;
 		erasequest 3040;
 		if (checkquest(3041)>=0) erasequest 3041;
 		if (checkquest(3045)>=0) erasequest 3045;
 		next;
-		mes "[Friar Patrick]";
-		mes "Huu... It's over. Now I released all of the curses on you. You can enter again.";
+		mes "[修士 Patrick]";
+		mes "呼……結束了。現在我已經解除你身上的所有詛咒，你可以再次進入。";
 		close;
 	}
 }
@@ -254,27 +254,27 @@ monk_test,306,151,3	script	Grave of Baphomet#edq	111,{
 prt_monk,261,91,3	script	Rust Blackhand#edq	826,{
 	set .@new_maje,checkquest(3043);
 	mes "[Rust Blackhand]";
-	mes "Who are you? What do you want me for?";
+	mes "你是誰？找我有什麼事？";
 	next;
 	mes "[Rust Blackhand]";
-	mes "You're not a monk, then what do you want?";
+	mes "你不是修士，那你想做什麼？";
 	next;
 	if (.@new_maje == 0 || .@new_maje == 1) {
 		mes "[Rust Blackhand]";
-		mes "Did you bring all of the ingredients?";
+		mes "你把所有材料都帶來了嗎？";
 		next;
 		if ((countitem(6004) > 0) && (countitem(2256) > 0) && (countitem(7799) > 29) && (countitem(7798) > 49) && (Zeny > 990000)) {
 			mes "[Rust Blackhand]";
-			mes "kkk... You prepared the ingredients well. Why don't you leave it there and wait?";
+			mes "呵呵……材料準備得很齊全嘛。把它們放在那裡，等著就好。";
 			next;
 			mes "[Rust Blackhand]";
-			mes "Hmm... It's been such a long time since I last saw these wicked horns... kkk... Let me start...";
+			mes "嗯……我已經很久沒見過這些邪惡的角了……呵呵……讓我開始吧……";
 			next;
-			mes "...";
+			mes "……";
 			next;
 			mes "... ...";
 			next;
-			mes "... ... ...";
+			mes "…… …… ……";
 			next;
 			delitem 6004,1; //Bapho_Doll
 			delitem 2256,1; //Magestic_Goat
@@ -284,61 +284,61 @@ prt_monk,261,91,3	script	Rust Blackhand#edq	826,{
 			completequest 3043;
 			getitem 5374,1; //L_Magestic_Goat
 			mes "[Rust Blackhand]";
-			mes "It's done. You may be excited, of course. I understand...";
+			mes "完成了。你當然會很興奮，我能理解……";
 			next;
 			mes "[Rust Blackhand]";
-			mes "I don't accept complaints or A/S requests, so use it with care. I must go...";
+			mes "我不接受抱怨或售後服務要求，所以請小心使用。我得走了……";
 			close;
 		}
 		else {
 			mes "[Rust Blackhand]";
-			mes "Huu... You don't understand what I said. You cannot make anything with these ingredients.";
+			mes "呼……你根本沒聽懂我的話。這些材料不足以製作任何東西。";
 			next;
 			mes "[Rust Blackhand]";
-			mes "I'll tell you the ingredients one more time, so please gather them correctly.";
+			mes "我再告訴你一次所需材料，請正確收集。";
 			next;
 			mes "[Rust Blackhand]";
-			mes "^0000FFCursed Baphomet Doll, Magestic Goat, 30 Crystal of Darkness, 50 Fragment of Darkness^000000, and the most important, production cost is ^0000FF990000^000000 Zeny.";
+			mes "^0000FF詛咒巴風特娃娃、Magestic Goat、30 個黑暗結晶、50 個黑暗碎片^000000，最重要的是，製作費用為 ^0000FF990000^000000 Zeny。";
 			close;
 		}
 	}
 	else if ((.@new_maje == -1) && (countitem(6004) > 0)) {
-		switch(select("About the Cursed Baphomet Doll:Stop talking.")) {
+		switch(select("關於詛咒巴風特娃娃:不要再說了。")) {
 		case 1:
 			mes "[Rust Blackhand]";
-			mes "What?... Hmmm... Did you get the doll? You're pretty good, unlike your appearance...";
+			mes "什麼……？嗯……你拿到那個娃娃了？看起來你比外表能幹多了……";
 			next;
 			mes "[Rust Blackhand]";
-			mes "Let me see... Needless to say, Patric must have sent you here to deal with the doll, right?";
+			mes "讓我看看……不用說，一定是 Patric 派你來處理這個娃娃的，對吧？";
 			next;
 			mes "[Rust Blackhand]";
-			mes "Cool... I'll help you make the evil doll useful. What? What can I do?";
+			mes "很好……我會幫你讓這個邪惡娃娃發揮用途。什麼？我能做什麼？";
 			next;
 			mes "[Rust Blackhand]";
-			mes "I can make the strong and large horns of the wicked devil Baphomet for you. A helm that has his immense power.";
+			mes "我可以替你製作邪惡惡魔巴風特那強大而巨大的角，做成一頂蘊含他龐大力量的頭盔。";
 			next;
 			mes "[Rust Blackhand]";
-			mes "It is called the ^4d4dffGigantic Magestic Goat^000000. You'll realize that the Magestic Goat you're familiar with is nothing in comparison.";
+			mes "它的名字是 ^4d4dffGigantic Magestic Goat^000000。你會發現，和你熟悉的 Magestic Goat 相比，兩者根本不能相提並論。";
 			next;
 			mes "[Rust Blackhand]";
-			mes "The Cursed Baphomet Doll is the most important ingredient... I'll make you if you want. What would you like to do?";
+			mes "詛咒巴風特娃娃是最重要的材料……如果你想要，我可以替你製作。你想怎麼做？";
 			next;
-			switch(select("I want to make one!:I don't need one.")) {
+			switch(select("我要製作一頂！:我不需要。")) {
 			case 1:
 				mes "[Rust Blackhand]";
-				mes "kkk... Yes, wise men take their chances when the opportunity comes. I'll tell you the ingredients. Don't forget, and bring them all.";
+				mes "呵呵……沒錯，聰明人會把握機會。我來告訴你所需材料，別忘了全部帶來。";
 				next;
 				mes "[Rust Blackhand]";
-				mes "^0000FFCursed Baphomet Doll, Magestic Goat, 30 Crystal of Darkness, 50 Fragment of Darkness^000000, and the most important, production cost is ^0000FF990000^000000 Zeny.";
+				mes "^0000FF詛咒巴風特娃娃、Magestic Goat、30 個黑暗結晶、50 個黑暗碎片^000000，最重要的是，製作費用為 ^0000FF990000^000000 Zeny。";
 				next;
 				mes "[Rust Blackhand]";
-				mes "You can get the Magestic Goat from the weak Baphomet in the Labyrinth Forest. Crystal of Darkness and Fragment of Darkness are from the Incarnation of Morocc.";
+				mes "Magestic Goat 可以從迷宮森林裡較弱的巴風特身上取得。黑暗結晶與黑暗碎片則由夢羅克化身掉落。";
 				next;
 				mes "[Rust Blackhand]";
-				mes "I'm sure that you can get the ingredients because you sealed the real Baphomet. Can't you? kkk...";
+				mes "我相信你既然封印過真正的巴風特，就一定能取得這些材料。對吧？呵呵……";
 				next;
 				mes "[Rust Blackhand]";
-				mes "You'll never know how great this hat is until you get one. If you understood, go and get the ingredients.";
+				mes "不親自擁有一頂，你永遠不會知道這頂帽子有多棒。明白的話，就去收集材料吧。";
 				if (isbegin_quest(3042))
 					changequest 3042,3043;
 				else
@@ -346,57 +346,57 @@ prt_monk,261,91,3	script	Rust Blackhand#edq	826,{
 				close;
 			case 2:
 				mes "[Rust Blackhand]";
-				mes "Huh... Do you? Do whatever you want... Do you really want to let this opportunity go to waste?";
+				mes "哼……是嗎？隨便你……你真的想白白放棄這個機會嗎？";
 				next;
 				mes "[Rust Blackhand]";
-				mes "Tut, tut... I don't care if the wicked doll threatens your life all the time!";
+				mes "嘖、嘖……就算那個邪惡娃娃一直威脅你的性命，我也不在乎！";
 				close;
 			}
 		case 2:
 			mes "[Rust Blackhand]";
-			mes "What a dull boy he is... huh...";
+			mes "真是個無趣的小子……哼……";
 			close;
 		}
 	}
 	else if ((.@new_maje == -1) && (countitem(6004) == 0)) {
 		mes "[Rust Blackhand]";
-		mes "If you don't have business with me, go away! As you see, I make equipment for the Brothers at the monastery, not for adventurers like you. Do you understand?";
+		mes "如果沒事找我，就快走！你也看到了，我是替修道院的修士製作裝備，不是替你這種冒險者服務。懂嗎？";
 		close;
 	}
 	else if ((.@new_maje == 2) && (countitem(6004) > 0)) {
-		switch(select("About the Cursed Baphomet Doll:Stop talking.")) {
+		switch(select("關於詛咒巴風特娃娃:不要再說了。")) {
 		case 1:
 			mes "[Rust Blackhand]";
-			mes "What?... You again? What do you want this time?";
+			mes "什麼……？又是你？這次又想做什麼？";
 			next;
 			mes "[Rust Blackhand]";
-			mes "What? You got another doll from the wicked devil? Umm... You're much better than I thought...";
+			mes "什麼？你又從邪惡惡魔那裡拿到一個娃娃？嗯……你比我想像中厲害多了……";
 			next;
 			mes "[Rust Blackhand]";
-			mes "Alright... I'll help you again.";
+			mes "好吧……我再幫你一次。";
 			next;
 			mes "[Rust Blackhand]";
-			mes "If you want to make the doll into a ^4d4dffGigantic Magestic Goat^000000 again, I can make you another.";
+			mes "如果你想再次把娃娃製作成 ^4d4dffGigantic Magestic Goat^000000，我可以再替你做一頂。";
 			next;
 			mes "[Rust Blackhand]";
-			mes "I'll tell you the ingredients again. So, do you want to make?";
+			mes "我再告訴你一次材料。那麼，你想製作嗎？";
 			next;
-			switch(select("I want.:No, I don't want.")) {
+			switch(select("我想要。:不，我不要。")) {
 			case 1:
 				mes "[Rust Blackhand]";
-				mes "kkk... Yes, wise men take their chances when the opportunity comes. I'll tell you the ingredients. Don't forget, and bring them all.";
+				mes "呵呵……沒錯，聰明人會把握機會。我來告訴你所需材料，別忘了全部帶來。";
 				next;
 				mes "[Rust Blackhand]";
-				mes "^0000FFCursed Baphomet Doll, Magestic Goat, 30 Crystal of Darkness, 50 Fragment of Darkness^000000, and the most important, production cost is ^0000FF990000^000000 Zeny.";
+				mes "^0000FF詛咒巴風特娃娃、Magestic Goat、30 個黑暗結晶、50 個黑暗碎片^000000，最重要的是，製作費用為 ^0000FF990000^000000 Zeny。";
 				next;
 				mes "[Rust Blackhand]";
-				mes "You can get the Magestic Goat from the weak Baphomet in the Labyrinth Forest. Crystal of Darkness and Fragment of Darkness are from the Incarnation of Morocc.";
+				mes "Magestic Goat 可以從迷宮森林裡較弱的巴風特身上取得。黑暗結晶與黑暗碎片則由夢羅克化身掉落。";
 				next;
 				mes "[Rust Blackhand]";
-				mes "I'm sure that you can get the ingredients because you sealed the real Baphomet. Can't you? kkk...";
+				mes "我相信你既然封印過真正的巴風特，就一定能取得這些材料。對吧？呵呵……";
 				next;
 				mes "[Rust Blackhand]";
-				mes "You'll never know how great this hat is until you get one. If you understood, go and get the ingredients.";
+				mes "不親自擁有一頂，你永遠不會知道這頂帽子有多棒。明白的話，就去收集材料吧。";
 				//recall_completequest 3043
 				if (isbegin_quest(3042))
 					changequest 3042,3043;
@@ -407,21 +407,21 @@ prt_monk,261,91,3	script	Rust Blackhand#edq	826,{
 				close;
 			case 2:
 				mes "[Rust Blackhand]";
-				mes "Huh... Do you? Do whatever you want... Do you really want to let this opportunity go to waste?";
+				mes "哼……是嗎？隨便你……你真的想白白放棄這個機會嗎？";
 				next;
 				mes "[Rust Blackhand]";
-				mes "Tut, tut... I don't care if the wicked doll threatens your life all the time!";
+				mes "嘖、嘖……就算那個邪惡娃娃一直威脅你的性命，我也不在乎！";
 				close;
 			}
 		case 2:
 			mes "[Rust Blackhand]";
-			mes "What a dull boy he is... huh...";
+			mes "真是個無趣的小子……哼……";
 			close;
 		}
 	}
 	else if ((.@new_maje == 2) && (countitem(6004) == 0)) {
 		mes "[Rust Blackhand]";
-		mes "Why are you hanging around here? If you don't want a ^4d4dffGigantic Magestic Goat^000000, go away.";
+		mes "你還在這裡閒晃做什麼？如果你不想要 ^4d4dffGigantic Magestic Goat^000000，就快走。";
 		close;
 	}
 }
@@ -485,101 +485,101 @@ OnMyMobDead:
 1@cata,141,221,0	script	Gravestone#	844,3,3,{
 	set .@party_id,getcharid(1);
 	if ('ins_baphomet == 0) {
-		mes "The gravestone is trembling...";
+		mes "墓碑正在震動……";
 		next;
-		mes "When touching the gravestone, I hear a voice.";
+		mes "觸摸墓碑時，我聽見一道聲音。";
 		next;
 		specialeffect2 EF_CONE;
-		mes "[Voice of the Gravestone]";
-		mes "I have waited and waited for a brave adventurer like you who will come back here again...";
+		mes "[墓碑之聲]";
+		mes "我一直在等待像你這樣勇敢的冒險者再次回到這裡……";
 		next;
 		while(1) {
-			switch(select("Who are you?:Waited for me?:Cancel.")) {
+			switch(select("你是誰？:你一直在等我？:取消。")) {
 			case 1:
-				mes "[Voice of the Gravestone]";
-				mes "I was one of the warriors to stop Baphomet like you. Now, I'm dead and only my soul remains...";
+				mes "[墓碑之聲]";
+				mes "我曾經和你一樣，是阻止巴風特的戰士之一。如今我已經死去，只剩下靈魂……";
 				next;
-				mes "[Voice of the Gravestone]";
-				mes "As you know... We don't have much time. You can't stop Baphomet by yourselves. The power of the devil has strengthened over the years.";
+				mes "[墓碑之聲]";
+				mes "如你所知……我們沒有太多時間。你們無法單靠自己阻止巴風特。多年來，惡魔的力量已經變得更加強大。";
 				next;
-				mes "[Voice of the Gravestone]";
-				mes "In the past, my companions and I sealed Baphomet at the altar located on the 2nd basement and blocked the entrance.";
+				mes "[墓碑之聲]";
+				mes "過去，我和同伴曾在地下二樓的祭壇封印巴風特，並封鎖入口。";
 				next;
-				mes "[Voice of the Gravestone]";
-				mes "I moved my soul's essence to my pendant, so that I could remain in this world. That's when I became this grave's guardian.";
+				mes "[墓碑之聲]";
+				mes "我將靈魂精華轉移到自己的墜飾中，才能繼續留在這個世界。從那時起，我便成為這座墓地的守護者。";
 				next;
 				break;
 			case 2:
-				mes "[Voice of the Gravestone]";
-				mes "Baphomet's power is about to break the seal that we made. If you don't reactivate them... Baphomet's revival will only be a matter of time.";
+				mes "[墓碑之聲]";
+				mes "巴風特的力量即將突破我們設下的封印。如果你不重新啟動封印……巴風特復活只是時間問題。";
 				next;
-				mes "[Voice of the Gravestone]";
-				mes "To open the entrance, you must substantialize my soul. I'll open the entrance and reactivate the weakened seals after I am substantilized.";
+				mes "[墓碑之聲]";
+				mes "要開啟入口，你必須讓我的靈魂實體化。等我實體化後，就能開啟入口並重新啟動已經減弱的封印。";
 				next;
-				mes "[Voice of the Gravestone]";
-				mes "To substantialize my soul, you should find my pendant. You can find my body near a grave here.";
+				mes "[墓碑之聲]";
+				mes "若要讓我的靈魂實體化，你必須找到我的墜飾。我的遺體就在附近的墓穴旁。";
 				next;
-				mes "[Voice of the Gravestone]";
-				mes "If your ^0000FFparty leader^000000 brings me the pendant, my soul can be substantialized. So, hurry up.";
+				mes "[墓碑之聲]";
+				mes "只要你的^0000FF隊伍隊長^000000把墜飾帶來，我的靈魂就能實體化。所以快一點。";
 				set 'ins_baphomet,1;
 				close;
 			case 3:
-				mes "I can feel the voice becoming faint.";
+				mes "我感覺那道聲音逐漸微弱。";
 				close;
 			}
 		}
 	}
 	else if ('ins_baphomet == 1) {
-		mes "[Voice of the Gravestone]";
-		mes "To open the entrance, you must substantialize my soul. I'll open the entrance and reactivate the weakened seals after I am substantilized.";
+		mes "[墓碑之聲]";
+		mes "要開啟入口，你必須讓我的靈魂實體化。等我實體化後，就能開啟入口並重新啟動已經減弱的封印。";
 		next;
-		mes "[Voice of the Gravestone]";
-		mes "To substantialize my soul, you should find my pendant. You can find my body near a grave here.";
+		mes "[墓碑之聲]";
+		mes "若要讓我的靈魂實體化，你必須找到我的墜飾。我的遺體就在附近的墓穴旁。";
 		next;
-		mes "[Voice of the Gravestone]";
-		mes "If your ^0000FFparty leader^000000 brings me the pendant, my soul can be substantialized. So, hurry up.";
+		mes "[墓碑之聲]";
+		mes "只要你的^0000FF隊伍隊長^000000把墜飾帶來，我的靈魂就能實體化。所以快一點。";
 		close;
 	}
 	else if (('ins_baphomet == 2) && is_party_leader(.@party_id) == true) {
-		mes "[Voice of the Gravestone]";
-		mes "Did you find the pendant?";
+		mes "[墓碑之聲]";
+		mes "你找到墜飾了嗎？";
 		next;
 		if (countitem(6003) > 0) {
 			specialeffect EF_MAPPILLAR;
-			mes "[Voice of the Gravestone]";
-			mes "Yes... This is... My pendant...";
+			mes "[墓碑之聲]";
+			mes "是的……這就是……我的墜飾……";
 			next;
 			delitem 6003,1; //Soul_Pendant
 			enablenpc instance_npcname("Ancient Hero's Soul#1F");
 			disablenpc instance_npcname("Gravestone#");
-			mes "[Voice of the Gravestone]";
-			mes "Now I can substantialize my soul. I'll wait for you in front of the altar of fire located at the center of this grave. Let's meet there.";
+			mes "[墓碑之聲]";
+			mes "現在我可以讓靈魂實體化了。我會在這座墓地中央的火焰祭壇前等你，我們在那裡碰面。";
 			next;
 			mapannounce instance_mapname("1@cata"), "Ancient Hero's Soul : I'll wait for you in front of the altar of fire located at the center",bc_map,"0xFFFF00";
-			mes "I can feel the voice becoming faint.";
+			mes "我感覺那道聲音逐漸微弱。";
 			close;
 		}
 		else {
-			mes "[Voice of the Gravestone]";
-			mes "Are you still there? Bring back my pendant as soon as possible.";
+			mes "[墓碑之聲]";
+			mes "你還在嗎？請盡快把我的墜飾帶回來。";
 			next;
-			mes "[Voice of the Gravestone]";
-			mes "You can find my body near a grave here. Go and get my pendant there.";
+			mes "[墓碑之聲]";
+			mes "我的遺體就在附近的墓穴旁。去那裡找回我的墜飾。";
 			close;
 		}
 	}
 	else {
-		mes "[Voice of the Gravestone]";
-		mes "I want to talk to ^0000FFa representative among your party^000000. Everyone else, wait here.";
+		mes "[墓碑之聲]";
+		mes "我想和你們隊伍中的^0000FF代表^000000談話。其他人請在這裡等候。";
 		close;
 	}
 	end;
 
 OnTouch:
 	if ('ins_baphomet == 0) {
-		mes "'Krrrr... Krrrr...'";
+		mes "「喀啦……喀啦……」";
 		next;
-		mes "I can feel something odd at the grave. It's like someone is calling out silently...";
+		mes "我感覺墓地附近有些異樣，彷彿有人正無聲地呼喚……";
 		close;
 	}
 	end;
@@ -593,111 +593,111 @@ OnInstanceInit: // Temporary fix for @reloadscript.
 	set .@party_id,getcharid(1);
 	cutin "ins_cata_champ_n",2;
 	if ('ins_baphomet == 2) {
-		mes "[Ancient Hero's Soul]";
-		mes "With your help, my soul can be substantialized. I want to talk more, but we do not have enough time...";
+		mes "[古代英雄之魂]";
+		mes "多虧你的幫助，我的靈魂才能實體化。我還想多說一些，但我們沒有足夠的時間……";
 		next;
-		mes "[Ancient Hero's Soul]";
-		mes "I must be substantialized within the next hour. To reach the Main Altar underground, you must help me perform the ceremony for opening each seal.";
+		mes "[古代英雄之魂]";
+		mes "我必須在一小時內完成實體化。若要抵達地下的主祭壇，你必須協助我完成逐一解除封印的儀式。";
 		next;
-		mes "[Ancient Hero's Soul]";
-		mes "Now I'll tell you what should you do. First, collect ^0000FFEssence of Fire^000000 from the torches on the graves...";
+		mes "[古代英雄之魂]";
+		mes "現在我來告訴你該怎麼做。首先，從墓地的火把收集 ^0000FF火焰精華^000000……";
 		next;
-		mes "[Ancient Hero's Soul]";
-		mes "Second, all members who will enter the underground must carry a symbol, called the Token of Apostle.";
+		mes "[古代英雄之魂]";
+		mes "其次，所有要進入地下區域的隊員，都必須攜帶一種名為使徒之證的標記。";
 		next;
 		while(1) {
 			cutin "ins_cata_champ_n",2;
-			switch(select("What is Essence of Fire?:What is a Token of Apostle?:What should I do?:I am ready.")) {
+			switch(select("什麼是火焰精華？:什麼是使徒之證？:我該怎麼做？:我準備好了。")) {
 			case 1:
 				set .@ins_baphomet_1f_1,.@ins_baphomet_1f_1+1;
-				mes "[Ancient Hero's Soul]";
-				mes "You can see the torches here and there. These torches are the essence of Thor, the god of Thunder. They are inherited from our predecessors to stop the darkness of Baphomet...";
+				mes "[古代英雄之魂]";
+				mes "你可以看到四處都有火把。這些火把蘊含雷神 Thor 的精華，是先人留下來對抗巴風特黑暗力量的遺產……";
 				next;
-				mes "[Ancient Hero's Soul]";
-				mes "To open the sealed underground gate, I must be purified by the ^0000FFEssence of Fire^000000 which has the power of Thor. Collect ^0000FF10 Essence of Fire^000000 from the torches.";
+				mes "[古代英雄之魂]";
+				mes "要開啟地下封印之門，我必須藉由蘊含 Thor 力量的 ^0000FF火焰精華^000000淨化。請從火把收集 ^0000FF10 個火焰精華^000000。";
 				next;
-				mes "[Ancient Hero's Soul]";
-				mes "One thing you must remember is... ^0000FFEssence of Fire^000000 can only be collected by the Inheritor of Faith.";
+				mes "[古代英雄之魂]";
+				mes "你必須記住……只有信仰繼承者才能收集 ^0000FF火焰精華^000000。";
 				next;
-				mes "[Ancient Hero's Soul]";
-				mes "I'll give the token of the Inheritor of Faith to the party leader. Only the party leader can collect the ^0000FFEssence of Fire^000000.";
+				mes "[古代英雄之魂]";
+				mes "我會把信仰繼承者之證交給隊伍隊長。只有隊伍隊長能收集 ^0000FF火焰精華^000000。";
 				next;
 				break;
 			case 2:
 				set .@ins_baphomet_1f_2,.@ins_baphomet_1f_2+1;
-				mes "[Ancient Hero's Soul]";
-				mes "At that time, it was impossible to get rid of Devil Baphomet by ourselves. After numerous heroes sacrificed their lives, we could barely seal him under this Abbey.";
+				mes "[古代英雄之魂]";
+				mes "當時我們根本無法單靠自己消滅惡魔巴風特。許多英雄犧牲性命後，才勉強將他封印在這座修道院地下。";
 				next;
-				mes "[Ancient Hero's Soul]";
-				mes "However, Baphomet never gave up. He continuously strengthened his power. And his power has brought new life to this shrine.";
+				mes "[古代英雄之魂]";
+				mes "然而巴風特從未放棄。他不斷增強自己的力量，而這股力量也讓神殿中的魔物再度活躍。";
 				next;
-				mes "[Ancient Hero's Soul]";
-				mes "Some of these monsters have magical powers. Baphomet calls them his 'Apostles'.";
+				mes "[古代英雄之魂]";
+				mes "這些魔物之中，有些擁有魔法力量。巴風特稱牠們為「使徒」。";
 				next;
-				mes "[Ancient Hero's Soul]";
-				mes "The apostles are cloning themselves to fill the shrine with their evil energy. They are the monsters here in this catacomb.";
+				mes "[古代英雄之魂]";
+				mes "使徒不斷複製自己，讓邪惡能量充滿整座神殿。這些就是地下墓穴裡的魔物。";
 				next;
-				mes "[Ancient Hero's Soul]";
-				mes "Kill the Apostles. They can only be distinguished from their clones because they will possess a ^0000FFToken of Apostle^000000...";
+				mes "[古代英雄之魂]";
+				mes "擊敗使徒。牠們與分身唯一的區別，就是身上會持有 ^0000FF使徒之證^000000……";
 				next;
-				mes "[Ancient Hero's Soul]";
-				mes "If each party member possesses a ^0000FFToken of Apostle^000000, Baphomet will not be able to perceive your entrance to the Main Altar underground.";
+				mes "[古代英雄之魂]";
+				mes "只要每位隊員都持有 ^0000FF使徒之證^000000，巴風特就無法察覺你們進入地下主祭壇。";
 				next;
-				mes "[Ancient Hero's Soul]";
-				mes "If Baphomet perceives you when you pass through the sealed gate, he may release his tremendous magical power. Then, this abbey will be demolished.";
+				mes "[古代英雄之魂]";
+				mes "如果你們通過封印之門時被巴風特察覺，他可能會釋放龐大的魔力，整座修道院都會因此被摧毀。";
 				next;
-				mes "[Ancient Hero's Soul]";
-				mes "Kill the apostles and get the ^0000FFToken of Apostle^000000.";
+				mes "[古代英雄之魂]";
+				mes "擊敗使徒並取得 ^0000FF使徒之證^000000。";
 				next;
 				break;
 			case 3:
 				set .@ins_baphomet_1f_3,.@ins_baphomet_1f_3+1;
 				if (is_party_leader(.@party_id) == true) {
-					mes "[Ancient Hero's Soul]";
-					mes "You look like the leader of this party. You need to go and get ^0000FF10 Essence of Fire^000000 from the torches.";
+					mes "[古代英雄之魂]";
+					mes "看來你是這支隊伍的隊長。你必須去火把那裡收集 ^0000FF10 個火焰精華^000000。";
 					next;
-					mes "[Ancient Hero's Soul]";
-					mes "Now I'll carve you the symbol which shows you're a inheritor of faith. Be aware that no one in your party but you can collect the Essence of Fire.";
+					mes "[古代英雄之魂]";
+					mes "現在我會替你刻上信仰繼承者的標記。請注意，隊伍中只有你能收集火焰精華。";
 					next;
 					specialeffect2 EF_HOLYHIT;
-					mes "[Ancient Hero's Soul]";
-					mes "You should also carry a ^0000FFToken of Apostle^000000, so find one for yourself too.";
+					mes "[古代英雄之魂]";
+					mes "你也必須攜帶 ^0000FF使徒之證^000000，所以也替自己找一個。";
 					next;
-					mes "[Ancient Hero's Soul]";
-					mes "When all of you are ready to go, let me know. I'll open the sealed gate when you're ready.";
+					mes "[古代英雄之魂]";
+					mes "等你們所有人都準備好了，再告訴我。我會在你們準備就緒時開啟封印之門。";
 					next;
 				}
 				else {
-					mes "[Ancient Hero's Soul]";
-					mes "Make sure that your party leader has listened to my explanation of what you and your companions must do.";
+					mes "[古代英雄之魂]";
+					mes "請確認你的隊伍隊長已經聽過我對你和同伴所做的說明。";
 					next;
-					mes "[Ancient Hero's Soul]";
-					mes "Kill the Apostles of Baphomet and find their ^0000FFToken of Apostle^000000.";
+					mes "[古代英雄之魂]";
+					mes "擊敗巴風特的使徒，並找出牠們的 ^0000FF使徒之證^000000。";
 					next;
-					mes "[Ancient Hero's Soul]";
-					mes "It might be better to kill all of them because there is no way to differentiate them from their clones.";
+					mes "[古代英雄之魂]";
+					mes "最好把牠們全部擊敗，因為根本無法分辨本體與分身。";
 					next;
-					mes "[Ancient Hero's Soul]";
-					mes "Are you ready?";
-					mes "Make sure that you have listened to all that I have to say before saying that you are ready.";
+					mes "[古代英雄之魂]";
+					mes "你準備好了嗎？";
+					mes "在回答準備好了之前，請先確認你已經聽完我所有的說明。";
 					next;
 				}
 				break;
 			case 4:
 				if ((.@ins_baphomet_1f_1 > 0) && (.@ins_baphomet_1f_2 > 0) && (.@ins_baphomet_1f_3 > 0)) {
 					cutin "ins_cata_champ_n",2;
-					mes "[Ancient Hero's Soul]";
-					mes "Are you ready to go? Then I'll open this sealed gate now.";
+					mes "[古代英雄之魂]";
+					mes "你準備出發了嗎？那我現在就開啟這扇封印之門。";
 					next;
 					set .@exitloop,1;
 				}
 				else {
 					cutin "ins_cata_champ_a",2;
-					mes "[Ancient Hero's Soul]";
-					mes "It may be difficult but I wish you luck braving the perils of this catacomb.";
+					mes "[古代英雄之魂]";
+					mes "這趟旅程或許很艱難，但祝你能勇敢克服地下墓穴中的危險。";
 					next;
-					mes "[Ancient Hero's Soul]";
-					mes "Remember, you need to collect ^0000FF10 Essence of Fire^000000 from the torches and the ^0000FFToken of Apostle^000000 from the Apostles of Baphomet.";
+					mes "[古代英雄之魂]";
+					mes "記住，你必須從火把收集 ^0000FF10 個火焰精華^000000，並從巴風特的使徒身上取得 ^0000FF使徒之證^000000。";
 					next;
 				}
 				break;
@@ -705,16 +705,16 @@ OnInstanceInit: // Temporary fix for @reloadscript.
 			if (.@exitloop) break;
 		}
 		if (is_party_leader(.@party_id) == true) {
-			mes "[Ancient Hero's Soul]";
-			mes "To remind you again, I must be substantialized within the next hour. So everyone, finish your work within that time!";
+			mes "[古代英雄之魂]";
+			mes "再提醒你一次，我必須在一小時內完成實體化。各位，請在時間內完成任務！";
 			set 'ins_baphomet,3;
 			donpcevent instance_npcname("ins_baphomet_1f_timer")+"::OnEnable";
 			donpcevent instance_npcname("ins_baphomet_lotto2")+"::OnEnable";
 			donpcevent instance_npcname("ins_baphomet_lotto3")+"::OnEnable";
 		}
 		else {
-			mes "[Ancient Hero's Soul]";
-			mes "To remind you again, I can be substantialized for the next hour. So everyone, finish your work within that time.";
+			mes "[古代英雄之魂]";
+			mes "再提醒你一次，我的實體化只能維持一小時。各位，請在時間內完成任務。";
 			//set 'ins_baphomet,3;
 		}
 		close2;
@@ -723,18 +723,18 @@ OnInstanceInit: // Temporary fix for @reloadscript.
 	}
 	else if (('ins_baphomet == 3) && is_party_leader(.@party_id) == true) {
 		cutin "ins_cata_champ_n",2;
-		mes "[Ancient Hero's Soul]";
-		mes "Did you get 10 ^0000FFEssence of Fire^000000 and ^0000FFToken of Apostle^000000?";
+		mes "[古代英雄之魂]";
+		mes "你取得了 10 個 ^0000FF火焰精華^000000和 ^0000FF使徒之證^000000嗎？";
 		next;
 		if ((countitem(6001) > 9) && (countitem(6002) > 0)) {
 			delitem 6001,countitem(6001); //Essence_Of_Fire
 			set 'ins_baphomet,4;
-			mes "[Ancient Hero's Soul]";
-			mes "Okay. You've done your work. Now check your companions and tell me when everyone has finished their work.";
+			mes "[古代英雄之魂]";
+			mes "很好，你已經完成自己的工作。現在確認同伴的進度，等所有人都完成後再告訴我。";
 		}
 		else {
-			mes "[Ancient Hero's Soul]";
-			mes "Not ready yet? You should prepare 10 ^0000FFEssence of Fire^000000 and ^0000FFToken of Apostle^000000.";
+			mes "[古代英雄之魂]";
+			mes "還沒準備好嗎？你應該準備 10 個 ^0000FF火焰精華^000000和 ^0000FF使徒之證^000000。";
 		}
 		close2;
 		cutin "",255;
@@ -742,17 +742,17 @@ OnInstanceInit: // Temporary fix for @reloadscript.
 	}
 	else if ('ins_baphomet == 3) {
 		cutin "ins_cata_champ_n",2;
-		mes "[Ancient Hero's Soul]";
-		mes "Do you have a ^0000FFToken of Apostle^000000?";
+		mes "[古代英雄之魂]";
+		mes "你有 ^0000FF使徒之證^000000嗎？";
 		next;
 		if (countitem(6002) > 0) {
 			set 'ins_baphomet,4;
-			mes "[Ancient Hero's Soul]";
-			mes "Okay. You've done your work. Tell your representative to check your companions and come to me when everyone has finished their work.";
+			mes "[古代英雄之魂]";
+			mes "很好，你已經完成自己的工作。請代表確認同伴的進度，等所有人都完成後再來找我。";
 		}
 		else {
-			mes "[Ancient Hero's Soul]";
-			mes "Not ready yet? You should prepare ^0000FFToken of Apostle^000000.";
+			mes "[古代英雄之魂]";
+			mes "還沒準備好嗎？你應該先準備 ^0000FF使徒之證^000000。";
 		}
 		close2;
 		cutin "",255;
@@ -760,46 +760,46 @@ OnInstanceInit: // Temporary fix for @reloadscript.
 	}
 	else if (('ins_baphomet == 4) && is_party_leader(.@party_id) == true) {
 		cutin "ins_cata_champ_n",2;
-		mes "[Ancient Hero's Soul]";
-		mes "Are you ready? I opened the sealed gate. To pass the gate, you should carry a ^0000FFToken of Apostle^000000.";
+		mes "[古代英雄之魂]";
+		mes "你準備好了嗎？封印之門已經開啟。要通過大門，你必須攜帶 ^0000FF使徒之證^000000。";
 		next;
 		set 'ins_baphomet,5;
 		specialeffect EF_TELEPORTATION;
 		enablenpc instance_npcname("ins_bapho_to_2f");
 		donpcevent instance_npcname("ins_baphomet_1f_timer")+"::OnDisable";
-		mes "[Ancient Hero's Soul]";
-		mes "Now you can go to the main altar. It is located in the bottom right corner of this floor.";
+		mes "[古代英雄之魂]";
+		mes "現在你可以前往主祭壇，它位於這一層的右下角。";
 		next;
-		mes "[Ancient Hero's Soul]";
-		mes "Your real battle will begin... I'll follow you soon and find a way to help you.";
+		mes "[古代英雄之魂]";
+		mes "真正的戰鬥即將開始……我很快就會跟上，並設法協助你。";
 		next;
-		mes "[Ancient Hero's Soul]";
-		mes "Go ahead, warriors.";
+		mes "[古代英雄之魂]";
+		mes "前進吧，勇士們。";
 		cutin "",255;
 		mapannounce instance_mapname("1@cata"), "Ancient Hero's Soul : Now you can go to the Main Altar's gate. It is located in the Southeast",bc_map,"0xFFFF00";
 		close;
 	}
 	else if ('ins_baphomet == 4) {
 		cutin "ins_cata_champ_n",2;
-		mes "[Ancient Hero's Soul]";
-		mes "Are you ready? I opened the sealed gate. To pass the gate, you should carry a ^0000FFToken of Apostle^000000.";
+		mes "[古代英雄之魂]";
+		mes "你準備好了嗎？封印之門已經開啟。要通過大門，你必須攜帶 ^0000FF使徒之證^000000。";
 		next;
-		mes "[Ancient Hero's Soul]";
-		mes "I'll complete opening the sealed gate when your representative tells me that you're ready.";
+		mes "[古代英雄之魂]";
+		mes "等你們的代表告訴我已經準備好，我就會完成封印之門的開啟。";
 		cutin "",255;
 		close;
 	}
 	else if ('ins_baphomet == 5) {
 		cutin "ins_cata_champ_n",2;
-		mes "[Ancient Hero's Soul]";
-		mes "What are you doing? The entrance of the main altar is opened now, go and fight! The entrance is near the bottom right side of this floor.";
+		mes "[古代英雄之魂]";
+		mes "你還在做什麼？主祭壇的入口已經開啟，快去戰鬥！入口就在這一層的右下方。";
 		cutin "",255;
 		close;
 	}
 	else {
 		cutin "ins_cata_champ_n",2;
-		mes "[Ancient Hero's Soul]";
-		mes "I have nothing to say to you...";
+		mes "[古代英雄之魂]";
+		mes "我沒什麼話要對你說……";
 		cutin "",255;
 		close;
 	}
@@ -820,8 +820,8 @@ OnTouch:
 		end;
 	}
 	else {
-		mes "[Ancient Hero's Soul]";
-		mes "Where is your Token of Apostle? I said you should carry the Token of Apostle to pass this gate.";
+		mes "[古代英雄之魂]";
+		mes "你的使徒之證在哪裡？我說過，必須攜帶使徒之證才能通過這扇門。";
 		close;
 	}
 
@@ -836,14 +836,14 @@ OnInstanceInit:
 	if ('ins_baphomet == 1) {
 		getitem 6003,1; //Soul_Pendant
 		set 'ins_baphomet,2;
-		mes "A small object is shining under a leaning grave.";
+		mes "一件小物品在傾斜的墓碑下閃閃發光。";
 		next;
 		mes "[" + strcharinfo(0) + "]";
-		mes "I think this is the pendant...";
+		mes "我想這就是那個墜飾……";
 		close;
 	}
 	else {
-		mes "I can only feel gloom from this Gravestone.";
+		mes "我只能從這座墓碑感受到陰鬱的氣息。";
 		close;
 	}
 }
@@ -862,7 +862,7 @@ OnInstanceInit:
 1@cata,267,30,0	duplicate(Gravestone#SS1)	Gravestone#1F_13T	844
 
 -	script	Gravestone#SS2	-1,{
-	mes "I can only feel gloom from this Gravestone.";
+	mes "我只能從這座墓碑感受到陰鬱的氣息。";
 	close;
 }
 1@cata,86,214,0	duplicate(Gravestone#SS2)	Gravestone#1F_1F	844
@@ -884,30 +884,30 @@ OnInstanceInit:
 -	script	Bobbing Torch#SS	-1,{
 	if (is_party_leader() == true) {
 		if (('ins_baphomet == 3) && (countitem(6001) < 11)) {
-			mes "A huge torch appearing as if it can burn everything is bobbing up and down in front of me.";
+			mes "一支彷彿能燃盡一切的巨大火把，在我面前上下飄動。";
 			next;
-			mes "The grand appearance and heat of the fire makes me step back... But I pluck up my courage and reach out to pick up the torch.";
+			mes "火焰壯麗的外觀與熱度讓我不禁後退……但我鼓起勇氣，伸手拿起火把。";
 			next;
 			specialeffect2 EF_HOLYHIT;
 			getitem 6001,1; //Essence_Of_Fire
-			mes "The symbol of inheritor shines. Then a small crystal falls into my hand from the torch.";
+			mes "繼承者的印記發出光芒。接著，一顆小水晶從火把中落入我的手中。";
 			disablenpc();
 			close;
 		}
 		else if (('ins_baphomet == 3) && (countitem(6001) > 10)) {
-			mes "You have 10 Essence of Fire already, so you don't need to collect any more.";
+			mes "你已經有 10 個火焰精華，不需要再收集了。";
 			close;
 		}
 		else {
-			mes "You don't need to collect Essence of Fire anymore.";
+			mes "你不需要再收集火焰精華了。";
 			close;
 		}
 	}
 	else {
-		mes "A huge torch appearing as if it can burn everything is bobbing up and down in front of me..";
+		mes "一支彷彿能燃盡一切的巨大火把，在我面前上下飄動……";
 		next;
-		mes "[Unknown Voice]";
-		mes "You are not a inheritor of faith. Do not desecrate the Essence of Fire with your disrespectful hands.";
+		mes "[未知的聲音]";
+		mes "你不是信仰繼承者。不要用你那不敬的雙手褻瀆火焰精華。";
 		specialeffect2 EF_FIRESPLASHHIT;
 		percentheal -50,0;
 		close;
@@ -1088,7 +1088,7 @@ OnTouch_:
 		specialeffect2 EF_SILENCEATTACK;
 		percentheal -50,0;
 		sc_start SC_Stone,30000,0;
-		mes "Your SP has not recovered yet. You lost your SP on the altar, but it seems the power of the seal has returned.";
+		mes "你的 SP 尚未恢復。你在祭壇上失去了 SP，不過封印的力量似乎已經恢復。";
 		close;
 	}
 	if (.@seal_check == 2) erasequest 3041;
@@ -1104,9 +1104,9 @@ OnTouch_:
 	sc_start SC_Stone,20000,0;
 	setquest 3041;
 	mapannounce .@map$, "The seal activated by putting magical power into the altar.",bc_map,"0x87ceeb";
-	mes "I can feel the power of the altar came back by adding magical power.";
+	mes "我感覺到祭壇的力量已透過補充魔力恢復。";
 	next;
-	mes "But you can't use your magic for 3 minutes because you used your SP on the altar.";
+	mes "但因為你在祭壇上耗用了 SP，接下來 3 分鐘內無法使用魔法。";
 	close;
 
 OnInstanceInit:
@@ -1121,25 +1121,25 @@ OnInstanceInit:
 
 2@cata,79,65,0	script	The Main Altar#ss	844,{
 	if (('ins_baphomet == 5) && is_party_leader() == true) {
-		mes "An evil power, too terrible to describe, lies under the great altar radiating a violet color.";
+		mes "一股難以形容的邪惡力量，藏在散發紫色光芒的巨大祭壇下方。";
 		next;
-		mes "Complicated Magical Rune letters blink rapidly, attempting to suppress the dreadful power within.";
+		mes "複雜的魔法符文快速閃爍，試圖壓制其中可怕的力量。";
 		next;
-		mes "The bottom of the Main Altar trembles furiously.";
+		mes "主祭壇的底部劇烈震動。";
 		next;
 		specialeffect EF_METEORSTORM;
 		specialeffect EF_METEORSTORM;
 		mes "[" + strcharinfo(0) + "]";
-		mes "Watch out! Something... Something is coming.";
+		mes "小心！有什麼東西……有什麼東西要來了。";
 		set 'ins_baphomet,6;
 		donpcevent instance_npcname("ins_2f_hero_broad")+"::OnEnable";
 		disablenpc instance_npcname("The Main Altar#ss");
 		close;
 	}
 	else {
-		mes "An evil power, too terrible to describe, lies under the great altar radiating a violet color.";
+		mes "一股難以形容的邪惡力量，藏在散發紫色光芒的巨大祭壇下方。";
 		next;
-		mes "Complicated Magical Rune letters blink rapidly, attempting to suppress the dreadful power within.";
+		mes "複雜的魔法符文快速閃爍，試圖壓制其中可怕的力量。";
 		close;
 	}
 	end;
@@ -1148,30 +1148,30 @@ OnInstanceInit:
 2@cata,80,63,4	script	Ancient Hero's Soul#2F	411,{
 	cutin "ins_cata_champ_s",2;
 	if (checkquest(3041)>=0) erasequest 3041;
-	mes "[Ancient Hero's Soul]";
-	mes "Good job, my descendants... You've finished the long-cherished task that me and my bretheren could not complete.";
+	mes "[古代英雄之魂]";
+	mes "做得好，我的後代……你們完成了我和同伴們一直未能完成的夙願。";
 	next;
-	mes "[Ancient Hero's Soul]";
-	mes "I really appreciate your help.";
-	mes "Our souls can finally rest in peace...";
+	mes "[古代英雄之魂]";
+	mes "我真的非常感謝你們的幫助。";
+	mes "我們的靈魂終於可以安息了……";
 	next;
-	mes "[Ancient Hero's Soul]";
-	mes "The struggle for peace on this world will never end. But... my role here is finally over because there are brave heroes like you.";
+	mes "[古代英雄之魂]";
+	mes "這個世界追求和平的戰鬥永遠不會結束。但……因為有你們這樣勇敢的英雄，我在這裡的使命終於結束了。";
 	next;
-	switch(select("Let me leave the shrine.:Stop talking.")) {
+	switch(select("讓我離開神殿。:不要再說了。")) {
 	case 1:
-		mes "[Ancient Hero's Soul]";
-		mes "Okay. I'll let you and your group leave here safely.";
+		mes "[古代英雄之魂]";
+		mes "好吧，我會讓你和隊伍成員安全離開這裡。";
 		next;
-		mes "[Ancient Hero's Soul]";
-		mes "If you leave, please say hello to Patrick for me.";
+		mes "[古代英雄之魂]";
+		mes "離開時，請代我向 Patrick 問好。";
 		cutin "",255;
 		set 'ins_baphomet,0;
 		warp "monk_test",310,150;
 		close;
 	case 2:
-		mes "[Ancient Hero's Soul]";
-		mes "Do you still have something to do here? If you're done I'll let you leave safely...";
+		mes "[古代英雄之魂]";
+		mes "你還有事情要在這裡處理嗎？如果已經完成，我就讓你安全離開……";
 		cutin "",255;
 		close;
 	}

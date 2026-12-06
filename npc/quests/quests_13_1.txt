@@ -441,7 +441,7 @@ aldebaran,127,138,3	script	Promotional Staff#alde	100,{
 		mes "[Promotional Staff]";
 		mes "I will accept you if you bring me ^FF0000300 Jellopy^000000.";
 		mes "I believe that you can bring them to me.";
-		mes "Are you ready?";
+		mes "你準備好了嗎？";
 		next;
 		changequest 10057,10058;
 		set ep13_ryu,2;
@@ -504,7 +504,7 @@ geffen,90,67,3	script	Promotional Staff#gef	100,{
 		set ep13_ryu,6;
 		mes "[Promotional Staff]";
 		mes "I hope you can do it!";
-		mes "Good luck!";
+		mes "祝你好運！";
 		close;
 	}
 	if (ep13_ryu == 4) {
@@ -556,7 +556,7 @@ geffen,90,67,3	script	Promotional Staff#gef	100,{
 		next;
 		mes "[Promotional Staff]";
 		mes "I will accept you if you bring ^FF00001 Emerald^000000.";
-		mes "Are you ready?";
+		mes "你準備好了嗎？";
 		next;
 		changequest 10059,10060;
 		set ep13_ryu,4;
@@ -604,7 +604,7 @@ geffen,90,67,3	script	Promotional Staff#gef	100,{
 		mes "You look different!";
 		next;
 		mes "[Promotional Staff]";
-		mes "Um...";
+		mes "嗯……";
 		next;
 		mes "[Promotional Staff]";
 		mes "Ok, it's done!";
@@ -682,7 +682,7 @@ geffen,90,67,3	script	Promotional Staff#gef	100,{
 		}
 		else {
 			mes "[Promotional Staff]";
-			mes "Hmm...";
+			mes "嗯……";
 			next;
 			mes "[Promotional Staff]";
 			mes "You don't look that strong.";
@@ -1101,12 +1101,12 @@ lhz_in01,132,259,5	script	Sikaiz#1	868,{
 }
 
 function	script	Guard_13_1	{
-	mes "[Guard]";
+	mes "[守衛]";
 	if (ep13_ryu > 19) {
 		mes "You're not allowed to enter.";
 		mes "All of you are instructed to go to the Time-Gap of Dimension on Rune-Midgarts!";
 		next;
-		mes "[Guard]";
+		mes "[守衛]";
 		mes "Just go there.";
 		mes "This is a restricted area.";
 		close2;
@@ -1117,7 +1117,7 @@ function	script	Guard_13_1	{
 		mes "You've come here";
 		mes "to register as a member of the three kingdoms?";
 		next;
-		mes "[Guard]";
+		mes "[守衛]";
 		mes "Enter.";
 		close;
 	}
@@ -1162,48 +1162,48 @@ lhz_in01,140,234,5	duplicate(Guard#ep13_1-7)	Guard#ep13_1-8	899,2,2
 
 lhz_in01,130,232,5	script	Guard#ep13_1-9	899,{
 	if (ep13_ryu > 19) {
-		mes "[Guard]";
+		mes "[守衛]";
 		mes "You're not allowed to enter.";
 		mes "All of you are instructed to go to the Time-Gap of Dimension on Rune-Midgarts!";
 		next;
-		mes "[Guard]";
+		mes "[守衛]";
 		mes "Just go there.";
 		mes "This is a restricted area.";
 		next;
-		mes "[Guard]";
+		mes "[守衛]";
 		mes "Will you go to the dimensional rift right now?";
 		next;
-		mes "[Guard]";
+		mes "[守衛]";
 		mes "If you want,";
 		mes "I can send you to the Time-Gap of Dimension.";
 		next;
 		switch(select("Send me there.:I will go there myself.")) {
 		case 1:
-			mes "[Guard]";
+			mes "[守衛]";
 			mes "Ok, I will send you to the dimensional rift. Once you get there, just find the head of the alliance.";
 			close2;
 			warp "moc_fild20",342,179;
 			end;
 		case 2:
-			mes "[Guard]";
+			mes "[守衛]";
 			mes "You are something of an adventurer... Ok. I got it...";
 			next;
-			mes "[Guard]";
+			mes "[守衛]";
 			mes "Once you get there, just find the head of the alliance.";
 			close;
 		}
 	}
 	if (ep13_ryu > 8) {
-		mes "[Guard]";
+		mes "[守衛]";
 		mes "You've come here";
 		mes "to register as a member of the three kingdoms?";
 		next;
-		mes "[Guard]";
+		mes "[守衛]";
 		mes "Enter.";
 		close;
 	}
 	else {
-		mes "[Guard]";
+		mes "[守衛]";
 		mes "You are not allowed";
 		mes "to enter.";
 		close;
@@ -1261,10 +1261,10 @@ lhz_in01,136,249,1	script	Member of Alliance#4	865,{
 		close;
 	}
 	mes "[Member of Alliance]";
-	mes "Hm...";
+	mes "嗯……";
 	next;
 	mes "[Member of Alliance]";
-	mes "Hm...";
+	mes "嗯……";
 	next;
 	mes "[Member of Alliance]";
 	mes "Whoosh...";
@@ -1387,13 +1387,13 @@ lhz_in01,32,22,3	script	Officer A	109,{
 		mes "Your allies are there together.";
 		mes "Khkhkh!";
 		mes "Nevermind.";
-		mes "Bye.";
+		mes "再見。";
 		close;
 	}
 	if (ep13_ryu == 19) {
 		mes "[Officer A]";
 		mes "So why do you come to me?";
-		mes "What's wrong?";
+		mes "怎麼了？";
 		next;
 		mes "[Officer B]";
 		mes "Got any business?";
@@ -1405,7 +1405,7 @@ lhz_in01,32,22,3	script	Officer A	109,{
 		next;
 		mes "[Officer B]";
 		mes "You were sent by Sikaiz...";
-		mes "Right?";
+		mes "對吧？";
 		next;
 		mes "[Officer A]";
 		mes "Ok, I got your report.";
@@ -1468,7 +1468,7 @@ lhz_in01,32,22,3	script	Officer A	109,{
 		mes "[Officer A]";
 		mes "Oh!!";
 		mes "That's a good idea.";
-		mes "Anyway...";
+		mes "總之……";
 		mes "Some visitors are coming.";
 		mes "Let's talk about it later.";
 		next;
@@ -1496,13 +1496,13 @@ lhz_in01,30,24,5	script	Officer B	109,{
 		mes "Your allies are there together.";
 		mes "Khkhkh!";
 		mes "Nevermind.";
-		mes "Bye.";
+		mes "再見。";
 		close;
 	}
 	if (ep13_ryu == 19) {
 		mes "[Officer A]";
 		mes "So why do you come to me?";
-		mes "What's wrong?";
+		mes "怎麼了？";
 		next;
 		mes "[Officer B]";
 		mes "Got any business?";
@@ -1514,7 +1514,7 @@ lhz_in01,30,24,5	script	Officer B	109,{
 		next;
 		mes "[Officer B]";
 		mes "You were sent by Sikaiz...";
-		mes "Right?";
+		mes "對吧？";
 		next;
 		mes "[Officer A]";
 		mes "Ok, I got your report.";
@@ -1577,7 +1577,7 @@ lhz_in01,30,24,5	script	Officer B	109,{
 		mes "[Officer A]";
 		mes "Oh!!";
 		mes "That's a good idea.";
-		mes "Anyway...";
+		mes "總之……";
 		mes "Some visitors are coming.";
 		mes "Let's talk about it later.";
 		next;
@@ -1594,67 +1594,67 @@ lhz_in01,30,24,5	script	Officer B	109,{
 
 moc_fild20,349,179,3	script	Rift Guard#1	707,{
 	if (ep13_ryu > 19) {
-		mes "[Guard]";
+		mes "[守衛]";
 		mes "Ah, you are a member of the alliance that discovered the dimensional rift? Welcome. Everything is prepared. Just enter and find the camp when you pass through the rift.";
 		next;
-		mes "[Guard]";
+		mes "[守衛]";
 		mes "The new head of the alliance, Munkenro, will direct all of us.";
 		next;
-		mes "[Guard]";
+		mes "[守衛]";
 		mes "Then you will pass.";
-		mes "Are you ready?";
+		mes "你準備好了嗎？";
 		next;
 		switch(select("Yes, sure.:Please wait.")) {
 		case 1:
-			mes "[Guard]";
+			mes "[守衛]";
 			mes "Good luck.";
 			close2;
 			warp "moc_fild22b",38,195;
 			end;
 		case 2:
-			mes "[Guard]";
+			mes "[守衛]";
 			mes "Just tell me once you are ready. I will let you pass right away.";
 			close;
 		}
 	}
-	mes "[Guard]";
+	mes "[守衛]";
 	mes "You're not allowed to enter here.";
 	mes "If you have any business, just ask the guard behind me, or just leave.";
 	close;
 }
 
 moc_fild22b,37,196,5	script	Rift Guard#2	707,{
-	mes "[Guard]";
+	mes "[守衛]";
 	mes "Are you the new adventurer?";
 	mes "If you're going to the other side of the rift, the head of the alliance will guide you there.";
 	next;
-	mes "[Guard]";
+	mes "[守衛]";
 	mes "He should be near the center of the Gorge. He is stronger than the former one, so be careful with your words.";
 	next;
-	mes "[Guard]";
+	mes "[守衛]";
 	mes "If you want to run away from here, just let me know, I will guide you.";
 	next;
 	switch(select("Escape.:Nah.")) {
 	case 1:
-		mes "[Guard]";
+		mes "[守衛]";
 		mes "Ok.";
 		mes "Follow me, I will let you out of here.";
 		close2;
 		warp "moc_fild20",342,179;
 		end;
 	case 2:
-		mes "[Guard]";
+		mes "[守衛]";
 		mes "Ok, just go ahead for yourself.";
 		close;
 	}
 }
 
 moc_fild22b,330,154,3	script	Rift Guard#3	707,{
-	mes "[Guard]";
+	mes "[守衛]";
 	mes "Are you new here?";
 	mes "You look like you need to find the head of the alliance. You can find him near the center of the dimensional rift.";
 	next;
-	mes "[Guard]";
+	mes "[守衛]";
 	mes "Just right there.";
 	mes "There's a pillar of stone.";
 	mes "Very close!";
@@ -1839,26 +1839,26 @@ OnTimer900000:
 }
 
 mid_camp,213,286,3	script	Rift Guard#4	707,{
-	mes "[Guard]";
+	mes "[守衛]";
 	mes "Are you the new adventurer?";
 	mes "If you're going to the other side of the rift, the head of the alliance will guide you there.";
 	next;
-	mes "[Guard]";
+	mes "[守衛]";
 	mes "He should be near the center of the Gorge. He is stronger than the former one, so be careful with your words.";
 	next;
-	mes "[Guard]";
+	mes "[守衛]";
 	mes "If you want to run away from here, just let me know, I will guide you.";
 	next;
 	switch(select("Escape.:Nah.")) {
 	case 1:
-		mes "[Guard]";
+		mes "[守衛]";
 		mes "Ok.";
 		mes "Follow me, I will let you out of here.";
 		close2;
 		warp "moc_fild20",342,179;
 		end;
 	case 2:
-		mes "[Guard]";
+		mes "[守衛]";
 		mes "Ok, just go ahead for yourself.";
 		close;
 	}
@@ -1866,58 +1866,58 @@ mid_camp,213,286,3	script	Rift Guard#4	707,{
 
 moc_ruins,137,89,5	script	Time-Space Gap Guard	707,{
 	if (ep13_ryu == 100) {
-		mes "[Guard]";
+		mes "[守衛]";
 		mes "- Trembling in fear. -";
 		next;
-		mes "[Guard]";
+		mes "[守衛]";
 		mes "- Trembling in fear. -";
 		next;
-		mes "[Guard]";
+		mes "[守衛]";
 		mes "Honestly, I should keep";
 		mes "to the dimensional rift,";
 		mes "but it's quite scary.";
 		mes "I ran away from it.";
 		next;
-		mes "[Guard]";
+		mes "[守衛]";
 		mes "Ah?";
 		mes "You're quite brave!";
 		mes "And not scared about things around you. I envy you...";
 		next;
-		mes "[Guard]";
+		mes "[守衛]";
 		mes "I am a coward but,";
 		mes "I can send you through the dimensional rift. That's the only thing I can do for you.";
 		next;
-		mes "[Guard]";
+		mes "[守衛]";
 		mes "I send you there easily,";
 		mes "but don't tell others about me. Ok??";
 		next;
-		mes "[Guard]";
+		mes "[守衛]";
 		mes "Then, do you want to go through the Time-Space Gap now??";
 		next;
 		switch(select("Yes.:No, thanks.")) {
 		case 1:
-			mes "[Guard]";
+			mes "[守衛]";
 			mes "Ok, then I will send you there. As I already said, don't tell anybody about me. Anyway... good luck!!";
 			close2;
 			warp "moc_fild22b",49,195;
 			end;
 		case 2:
-			mes "[Guard]";
+			mes "[守衛]";
 			mes "It's ok.";
 			mes "Just don't tell anybody about me. Please.";
 			close;
 		}
 	}
-	mes "[Guard]";
+	mes "[守衛]";
 	mes "- Trembling in fear. -";
 	next;
-	mes "[Guard]";
+	mes "[守衛]";
 	mes "onestly, I should keep";
 	mes "to the dimensional rift,";
 	mes "but it's quite scary.";
 	mes "I ran away from it.";
 	next;
-	mes "[Guard]";
+	mes "[守衛]";
 	mes "- Trembling. -";
 	mes "Please keep the secret";
 	mes "about me being here.";
@@ -1928,12 +1928,12 @@ moc_ruins,137,89,5	script	Time-Space Gap Guard	707,{
 moc_fild22b,370,370,3	script	Allied Manager#gm	100,{
 	callfunc "F_GM_NPC";
 	mes "[Manager]";
-	mes "Please enter the password.";
+	mes "請輸入密碼。";
 	next;
 	set .@i, callfunc("F_GM_NPC",8028,0,0,9000);
 	if (.@i == -2) {
 		mes "[Manager]";
-		mes "Incorrect password.";
+		mes "密碼錯誤。";
 		close;
 	} else if (.@i == -1) {
 		mes "[Manager]";
@@ -2107,7 +2107,7 @@ mid_camp,222,283,4	script	Marian#ep13bs	727,{
 		next;
 		mes "[Marian]";
 		mes "The supplies from the motherland are...";
-		mes "Ah...";
+		mes "啊……";
 		mes "Nothing, do not care...";
 		mes "Hohoho...";
 		emotion ET_HUK;
@@ -2134,7 +2134,7 @@ mid_camp,261,284,4	script	Instructor#ep13bs	405,{
 		mes "When re-enforcements come.";
 		next;
 		mes "["+ strcharinfo(0) +"]";
-		mes "Excuse me.";
+		mes "不好意思。";
 		next;
 		mes "[Instructor Lugen]";
 		mes "Hi!";
@@ -2305,7 +2305,7 @@ mid_camp,261,284,4	script	Instructor#ep13bs	405,{
 			mes "Can you show them to me, please?";
 			next;
 			mes "[Instructor Lugen]";
-			mes "Hmm...";
+			mes "嗯……";
 			next;
 			mes "[Instructor Lugen]";
 			mes "Ok, then, please deliver";
@@ -2611,7 +2611,7 @@ mid_camp,261,284,4	script	Instructor#ep13bs	405,{
 			close;
 		case 2:
 			mes "["+ strcharinfo(0) +"]";
-			mes "Hmm...";
+			mes "嗯……";
 			close;
 		}
 	}
@@ -2671,7 +2671,7 @@ mid_camp,261,284,4	script	Instructor#ep13bs	405,{
 			next;
 			mes "[Instructor Lugen]";
 			mes "Did he?";
-			mes "It's been so long";
+			mes "已經過了好久！";
 			mes "since we last met.";
 			next;
 			mes "[Instructor Lugen]";
@@ -2717,7 +2717,7 @@ mid_camp,261,284,4	script	Instructor#ep13bs	405,{
 mid_camp,123,290,4	script	Otto#ep13bs	967,{
 	if (checkweight(1201,1) == 0) {
 		mes "- Wait a minute !! -";
-		mes "- Currently you're carrying -";
+		mes "－你目前攜帶的物品－";
 		mes "- too many items with you. -";
 		mes "- Please try again -";
 		mes "- after you lose some weight. -";
@@ -2831,7 +2831,7 @@ mid_campin,106,122,4	script	Receptionist Brink#ep13b	89,{
 		mes "[Brink]";
 		mes "Hmm... Hey...";
 		mes "...I mean...";
-		mes "Hmm...";
+		mes "嗯……";
 		mes "...I would...";
 		emotion ET_PROFUSELY_SWEAT;
 		close;
@@ -2840,7 +2840,7 @@ mid_campin,106,122,4	script	Receptionist Brink#ep13b	89,{
 		mes "[Brink]";
 		mes "Hmm... Hey...";
 		mes "...What makes...";
-		mes "Hmm...";
+		mes "嗯……";
 		mes "...I would...";
 		emotion ET_PROFUSELY_SWEAT;
 		next;
@@ -2853,7 +2853,7 @@ mid_campin,106,122,4	script	Receptionist Brink#ep13b	89,{
 		case 1:
 			mes "[Brink]";
 			mes "Ah... I mean...";
-			mes "Hmm...";
+			mes "嗯……";
 			mes "...Hey...";
 			mes "What...your name...";
 			emotion ET_PROFUSELY_SWEAT;
@@ -2864,18 +2864,18 @@ mid_campin,106,122,4	script	Receptionist Brink#ep13b	89,{
 			mes "[Brink]";
 			mes "...Ah...";
 			mes ""+ strcharinfo(0) +"...";
-			mes "You...";
+			mes "你……";
 			mes "...registered...Hmm...";
 			mes "...";
 			emotion ET_PROFUSELY_SWEAT;
 			next;
 			mes "[Brink]";
 			mes "Here...";
-			mes "Hmm...";
+			mes "嗯……";
 			mes "sign...";
 			next;
 			mes "[Brink]";
-			mes "Hmmm...";
+			mes "嗯……";
 			mes "and...";
 			mes "I mean...";
 			emotion ET_PROFUSELY_SWEAT;
@@ -2884,7 +2884,7 @@ mid_campin,106,122,4	script	Receptionist Brink#ep13b	89,{
 			mes "Is it finished?";
 			next;
 			mes "[Brink]";
-			mes "Hm...";
+			mes "嗯……";
 			mes "...Yes...";
 			mes "Then...";
 			next;
@@ -2942,10 +2942,10 @@ mid_campin,106,122,4	script	Receptionist Brink#ep13b	89,{
 			emotion ET_THANKS;
 			next;
 			mes "["+ strcharinfo(0) +"]";
-			mes "What do you need?";
+			mes "你需要什麼？";
 			next;
 			mes "[Diego]";
-			mes "Ah...";
+			mes "啊……";
 			mes "When I passed by here...";
 			mes "I kicked the post by mistake";
 			mes "and now it's broken.";
@@ -3046,7 +3046,7 @@ mid_campin,106,122,4	script	Receptionist Brink#ep13b	89,{
 	if (ep13_newbs == 9) {
 		if (checkweight(1201,1) == 0) {
 			mes "- Wait a minute !! -";
-			mes "- Currently you're carrying -";
+			mes "－你目前攜帶的物品－";
 			mes "- too many items with you. -";
 			mes "- Please try again -";
 			mes "- after you lose some weight. -";
@@ -3054,7 +3054,7 @@ mid_campin,106,122,4	script	Receptionist Brink#ep13b	89,{
 		}
 		else {
 			mes "[Diego]";
-			mes "Thanks to your help,";
+			mes "多虧你的幫忙，";
 			mes "I can protect the barracks.";
 			mes "When I was in trouble,";
 			mes "you came along.";
@@ -3202,7 +3202,7 @@ mid_camp,160,298,4	script	Jan#ep13bs	865,{
 			mes "Hey, is that for me?";
 			next;
 			mes "["+ strcharinfo(0) +"]";
-			mes "Yes...";
+			mes "是啊……";
 			emotion ET_SWEAT, playerattached();
 			next;
 			mes "[Jan]";
@@ -3445,7 +3445,7 @@ mid_camp,166,248,4	script	Sorcerer#ep13bs	937,{
 spl_fild02,348,76,0	script	Tree#ep13bs1::ep13tree	111,{
 	if (checkweight(1201,1) == 0) {
 		mes "- Wait a minute !! -";
-		mes "- Currently you're carrying -";
+		mes "－你目前攜帶的物品－";
 		mes "- too many items with you. -";
 		mes "- Please try again -";
 		mes "- after you lose some weight. -";
@@ -3688,7 +3688,7 @@ mid_camp,188,254,3	script	Monster Scholar#ep13	883,{
 			mes "Oh, me? Don't worry.";
 			mes "I'm fine by myself.";
 			next;
-			select("Who are you?");
+			select("你是誰？");
 			mes "[Monster Scholar]";
 			mes "I'm Rumis Block, and";
 			mes "I'm working here on behalf of";
@@ -4249,7 +4249,7 @@ mid_camp,188,254,3	script	Monster Scholar#ep13	883,{
 				mes "Uhmm...";
 				next;
 				mes "[Rumis Block]";
-				mes "Huh...?";
+				mes "咦……？";
 				next;
 				mes "[Rumis Block]";
 				mes "...This is remarkable.";
@@ -4282,7 +4282,7 @@ mid_camp,188,254,3	script	Monster Scholar#ep13	883,{
 				mes "I have no idea. Haha!";
 				next;
 				mes "[Rumis Block]";
-				mes "I see...";
+				mes "我看看……";
 				mes "Mutants caused by a man-made device... Then there might be more mutated creatures in addition to Tendrillion.";
 				next;
 				mes "[Rumis Block]";
@@ -4438,7 +4438,7 @@ mid_camp,240,270,3	script	Botanist#ep13	750,{
 			case 1:
 				emotion ET_SMILE;
 				mes "[Botanist]";
-				mes "Hahaha!";
+				mes "哈哈哈！";
 				mes "Muhahaha!";
 				mes "Let me guess, you want to go check Rumis to see if I'm telling the truth. Am I wrong?";
 				mes "Hahahaha! Sorry, but I lied. I mean, remote vision? Because we're twins?";
@@ -4482,7 +4482,7 @@ mid_camp,240,270,3	script	Botanist#ep13	750,{
 			next;
 			select("What are you talking about?");
 			mes "[Botanist]";
-			mes "Well...";
+			mes "嗯……";
 			mes "I suppose I don't have the words to really describe such an amazing scene.";
 			next;
 			mes "[Botanist]";
@@ -5323,7 +5323,7 @@ OnTouch_:
 		}
 		else if (ep13_1_rhea == 21) {
 			mes "["+ strcharinfo(0) +"]";
-			mes "Ah...";
+			mes "啊……";
 			next;
 			mes "[United Research Official]";
 			mes "Ugh, I've got nothing to say.";
@@ -5935,7 +5935,7 @@ mid_camp,165,245,0	script	Ryosen#ep131_rhea01	748,{
 			mes "I... think I should prepare for the meeting again.";
 			next;
 			mes "[Ryosen]";
-			mes "Thank you so much.";
+			mes "真的非常感謝你。";
 			close;
 		}
 		else if (ep13_1_rhea > 99) {
@@ -5964,7 +5964,7 @@ mid_camp,165,245,0	script	Ryosen#ep131_rhea01	748,{
 			case 2:
 				if (countitem(12319) > 4) {
 					mes "[Ryosen]";
-					mes "Huh?";
+					mes "咦？";
 					next;
 					mes "[Ryosen]";
 					mes "You have Rune-Midgarts' Strawberry Cake?";
@@ -6139,7 +6139,7 @@ mid_camp,247,255,1	script	Hue#ep131_rhea02	868,{
 				next;
 				mes "[Hue]";
 				mes "You'll experience some hard time talking to Hansenne... It'll be like testing your patience.";
-				mes "Good luck!";
+				mes "祝你好運！";
 				set ep13_1_rhea,6;
 				getitem 6036,1; //Invite_To_Meeting
 				close;
@@ -6391,7 +6391,7 @@ mid_camp,247,255,1	script	Hue#ep131_rhea02	868,{
 					close;
 				}
 				mes "[Hue]";
-				mes "Thank you so much.";
+				mes "真的非常感謝你。";
 				next;
 				mes "[Hue]";
 				mes "I always needed this because the weather here is colder then I expected. I'm sure this will keep me warm.";
@@ -6560,7 +6560,7 @@ mid_camp,222,218,3	script	Hansenne#ep131_rhea03	931,{
 				mes "[Hansenne]";
 				mes "Phew! Excuse me!";
 				mes "I can't help it! I can't stand this! What the heck!!! What do we have to know about each other???";
-				mes "Hahaha!";
+				mes "哈哈哈！";
 				next;
 				mes "- Hansenne signs the paper -";
 				mes "- with a shaking hand -";
@@ -6952,7 +6952,7 @@ OnTimer300000:
 //============================================================ 
 mid_camp,1,1,0	script	#timer_alba01	844,{
 	callfunc "F_GM_NPC";
-	mes "Please enter the password";
+	mes "請輸入密碼";
 	next;
 	if (callfunc("F_GM_NPC",1854,0) < 1) {
 		mes "Wrong password.";
@@ -6966,7 +6966,7 @@ mid_camp,1,1,0	script	#timer_alba01	844,{
 			mes "Not Recruiting.";
 		}
 		mes "Recruited " + $@PartTimeSlots + " part-timers.";
-		mes "What do you want to do?";
+		mes "你想怎麼做？";
 		next;
 		switch(select("Reset the recruiting.:Cancel.")) {
 		case 1:
@@ -7062,7 +7062,7 @@ mid_camp,143,306,5	script	Breeder Taab#ep13_alba	946,{
 					if ($@PartTimeSlots < 5) {
 						set $@PartTimeSlots,$@PartTimeSlots+1;
 						mes "[Taab]";
-						mes "Welcome.";
+						mes "歡迎光臨。";
 						mes "Your job is simple:";
 						mes "help me out by gathering";
 						mes "the animals' feed or by";
@@ -7401,7 +7401,7 @@ mid_camp,143,306,5	script	Breeder Taab#ep13_alba	946,{
 			set .@alba_check,checkquest(7047,PLAYTIME);
 			if (.@alba_check == -1) {
 				mes "[Taab]";
-				mes "Thank you for";
+				mes "感謝你";
 				mes "helping me last time.";
 				mes "We have a constant";
 				mes "flow of part-time work.";
@@ -7415,7 +7415,7 @@ mid_camp,143,306,5	script	Breeder Taab#ep13_alba	946,{
 				mes "[Taab]";
 				mes "I've got enough feed";
 				mes "and supplies to last a while.";
-				mes "Thank you for your";
+				mes "感謝你";
 				mes "help last time.";
 				next;
 				mes "[Taab]";
@@ -7427,7 +7427,7 @@ mid_camp,143,306,5	script	Breeder Taab#ep13_alba	946,{
 			}
 			else if (.@alba_check == 2) {
 				mes "[Taab]";
-				mes "Thank you for";
+				mes "感謝你";
 				mes "helping me last time.";
 				mes "We have a constant";
 				mes "flow of part-time work.";
@@ -7658,8 +7658,8 @@ function Catwarp;
 				mes "[Cat Paw Agent]";
 				mes "I'm sorry, but you";
 				mes "need the Novice's";
-				mes "Basic Skill Level 6 to";
-				mes "use the Storage Service.";
+				mes "基本技能等級 6，才能";
+				mes "使用倉庫服務。";
 				close;
 			}
 			else if (Zeny >= 60) {
@@ -7705,8 +7705,8 @@ function Catwarp;
 				mes "[Cat Paw Agent]";
 				mes "I'm sorry, but you";
 				mes "need the Novice's";
-				mes "Basic Skill Level 6 to";
-				mes "use the Storage Service.";
+				mes "基本技能等級 6，才能";
+				mes "使用倉庫服務。";
 				close;
 			}
 			else if (Zeny >= 60) {
@@ -7827,8 +7827,8 @@ function Catwarp;
 				mes "[Cat Paw Agent]";
 				mes "I'm sorry, but you";
 				mes "need the Novice's";
-				mes "Basic Skill Level 6 to";
-				mes "use the Storage Service.";
+				mes "基本技能等級 6，才能";
+				mes "使用倉庫服務。";
 				close;
 			}
 			else if (Zeny >= 60) {
@@ -8060,7 +8060,7 @@ mid_camp,72,94,4	script	Fluffy Gyaruk	421,{
 			close;
 		case 2:
 			mes "[Fluffy Gyaruk]";
-			mes "No problem.";
+			mes "沒問題。";
 			mes "Please take your time.";
 			close;
 		}
@@ -8611,7 +8611,7 @@ mid_campin,90,121,5	script	Hibba Agip	459,{
 	}
 	else if (ep13_1_edq == 4) {
 		mes "[Hibba Agip]";
-		mes "Hmm...";
+		mes "嗯……";
 		next;
 		mes "[Staff Officer Abidal]";
 		mes "......";
@@ -8694,7 +8694,7 @@ mid_campin,90,121,5	script	Hibba Agip	459,{
 	}
 	else if (ep13_1_edq == 5) {
 		mes "[Hibba Agip]";
-		mes "Hmm...";
+		mes "嗯……";
 		next;
 		mes "[Staff Officer Abidal]";
 		mes "......";
@@ -8760,7 +8760,7 @@ mid_campin,90,121,5	script	Hibba Agip	459,{
 		mes "Ah, and... I've received a report that you fought hard against the enemy to protect the report from them.";
 		next;
 		mes "[Instructor Igrid]";
-		mes "Umm...";
+		mes "嗯……";
 		next;
 		mes "[Hibba Agip]";
 		mes "Hahaha, you're fearless and I can make good use of a soldier like you at any time of the day.";
@@ -8894,7 +8894,7 @@ mid_campin,90,121,5	script	Hibba Agip	459,{
 		completequest 3094;
 		mes "[Hibba Agip]";
 		mes "Then I'll see you next time. Keep yourself in one piece, alright?";
-		mes "Hahaha!";
+		mes "哈哈哈！";
 		cutin "ep13_captin_edq",255;
 		close;
 	}
@@ -9851,7 +9851,7 @@ mid_camp,206,286,3	script	Expedition Messenger	997,{
 		case 1:
 			mes "[Expedition Messenger]";
 			mes "Wha... What are you doing? You can't give up the report...";
-			mes "Awww...";
+			mes "哎呀……";
 			next;
 			mes "[???]";
 			mes "Give it to me, now!";
@@ -10238,7 +10238,7 @@ ra_temple,122,174,3	script	Nuria	918,{
 lhz_in01,110,174,5	script	Gerhart	903,{
 	mes "[Gerhart]";
 	if (ep13_1_edq == 9 || ep13_1_edq == 101 || ep13_1_edq == 111 || ep13_1_edq == 102 || ep13_1_edq == 112) {
-		mes "Welcome, " + strcharinfo(0) + ". What took you so long?";
+		mes "歡迎光臨，" + strcharinfo(0) + ". What took you so long?";
 		next;
 		mes "[Gerhart]";
 		mes "Oh, who am I? Let's say... That you can make ends meet because of me.";
@@ -10552,7 +10552,7 @@ mid_campin,68,185,3	script	Pursuit Party Leader#1	803,{
 		if (mao_morocc2 < 26) {
 			mes "[Echinacea]";
 			mes "Oh, welcome back.";
-			mes "How can I help you?";
+			mes "有什麼需要我幫忙的嗎？";
 			mes "Oh... You've brought the journal..";
 			next;
 			mes "[Echinacea]";
@@ -10561,7 +10561,7 @@ mid_campin,68,185,3	script	Pursuit Party Leader#1	803,{
 			mes "...";
 			next;
 			mes "[Echinacea]";
-			mes "I see...";
+			mes "我看看……";
 			mes "...Basically it all comes down to Rayan.";
 			mes "He's been abducted by Satan Morocc.";
 			mes "If we find Rayan using this location-tracing spell.";
@@ -10755,7 +10755,7 @@ mid_campin,68,185,3	script	Pursuit Party Leader#1	803,{
 			mes "[Echinacea]";
 			mes "What do you not understand?";
 			mes "Nothing good can come out of this if it's released to the public.";
-			mes "Can't you see?";
+			mes "你沒看到嗎？";
 			next;
 			mes "[Echinacea]";
 			mes "Arunafeltz has replaced their leaders with the moderates just recently.";
@@ -11002,7 +11002,7 @@ mid_camp,199,311,7	script	Mr. Kidd#ep13_dan01	884,{
 			next;
 			mes "[Mr. Kidd]";
 			mes "...A journal? I see. Hopefully this'll help me understand the situation..";
-			mes "Hmm...";
+			mes "嗯……";
 			next;
 			mes "......";
 			next;
@@ -11016,7 +11016,7 @@ mid_camp,199,311,7	script	Mr. Kidd#ep13_dan01	884,{
 			mes "There was a skirmish at the mountain, and.. a raid...";
 			mes "..So, how is she?";
 			next;
-			select("Huh?");
+			select("咦？");
 			cutin "mocseal_kid01",2;
 			mes "[Mr. Kidd]";
 			mes "I mean Rin. How is she?";
@@ -11182,7 +11182,7 @@ mid_camp,199,311,7	script	Mr. Kidd#ep13_dan01	884,{
 		next;
 		cutin "moc2_kid03",2;
 		mes "[Mr. Kidd]";
-		mes "I see...";
+		mes "我看看……";
 		next;
 		mes "- Kidd is lost in thought. -";
 		mes "- Let's bring Defaria the items to unseal the spell scroll. -";
@@ -11439,7 +11439,7 @@ mid_camp,199,311,7	script	Mr. Kidd#ep13_dan01	884,{
 		if (countitem(549) > 1) {
 			cutin "mocseal_kid01",2;
 			mes "[Mr. Kidd]";
-			mes "What's up?";
+			mes "怎麼了？";
 			mes "I told you that I won't have any more work available for you. Well, for a good while, anyway..";
 			next;
 			select("Want a snack?:Mr. Defaria has sent me.");
@@ -12009,7 +12009,7 @@ que_job01,82,95,3	script	Bar Master#moc2_01	46,{
 	}
 	if (BaseClass == Job_Assassin) {
 		mes "[Karred]";
-		mes "Welcome.";
+		mes "歡迎光臨。";
 		mes "Care for a drink?";
 	}
 	else {
@@ -12224,7 +12224,7 @@ OnTouch_:
 			mes "know that? Hey master,";
 			mes "what do I do with this guy?";
 			next;
-			mes "[Master]";
+			mes "[主持人]";
 			mes "Hmm. I sense no ill intent";
 			mes "from this adventurer. I've";
 			mes "also heard a rumor that the";
@@ -12232,7 +12232,7 @@ OnTouch_:
 			mes "investigate poison for";
 			mes "some reason.";
 			next;
-			mes "[Master]";
+			mes "[主持人]";
 			mes "However, there is no";
 			mes "way to tell if this person";
 			mes "has been sent by Prontera";
@@ -12376,7 +12376,7 @@ que_job01,49,49,5	script	Tao#dan_09	877,{
 		case 2:
 			mes "[Tao]";
 			mes "Are you making fun of me being a door keeper, meow?!";
-			mes "Grrr...";
+			mes "可惡……";
 			next;
 			mes "[Tao]";
 			mes "You make me mad, meow. Get lost!!";
@@ -13170,7 +13170,7 @@ que_job01,144,54,3	script	Rin#moc_room2_2	885,{
 		else {
 			cutin "moc2_rin01",2;
 			mes "[Rin]";
-			mes "What's up?";
+			mes "怎麼了？";
 			mes "I'm kind of busy right now.";
 			next;
 			mes "[" + strcharinfo(0) + "]";
@@ -13840,7 +13840,7 @@ que_dan02,115,53,3	script	Man#moc2_crazyR01	456,{
 		mes "...From somewhere.";
 		mes "Anyways...";
 		mes "What happened?";
-		mes "Who are you?";
+		mes "你是誰？";
 		next;
 		cutin "moc2_dan01",2;
 		mes "[Man]";

@@ -33,7 +33,7 @@ yuno,153,47,4	script	Juno Guide#yuno	700,{
 		mes "Please look";
 		mes "at the mini map.";
 		mes "^FF3355+^000000 -> Armory";
-		mes "Thank you,";
+		mes "謝謝你，";
 		mes "have a good day.";
 		close;
 	case 2:
@@ -42,7 +42,7 @@ yuno,153,47,4	script	Juno Guide#yuno	700,{
 		mes "Please look";
 		mes "at the mini map.";
 		mes "^3355FF+^000000 -> Tool Shop";
-		mes "Thank you,";
+		mes "謝謝你，";
 		mes "have a good day.";
 		close;
 	case 3:
@@ -68,7 +68,7 @@ yuno,153,47,4	script	Juno Guide#yuno	700,{
 		mes "Please look";
 		mes "at the mini map.";
 		mes "^3355FF+^000000 -> Juphero Plaza";
-		mes "Thank you,";
+		mes "謝謝你，";
 		mes "have a good day.";
 		close;
 	case 6:

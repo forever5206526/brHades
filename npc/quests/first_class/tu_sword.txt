@@ -137,7 +137,7 @@ izlude_in,82,163,3	script	Shurank	733,{
 			mes "You've done very well. Continue training and if you reach ^5D478BJob Level 40^000000, you can be promoted to a Knight or a Crusader.";
 			next;
 			mes "[Shurank]";
-			mes "Well...";
+			mes "嗯……";
 			mes "We Swordmen typically aren't prone to being sentimental, but I'm glad to have met you. Do your best and become a splendid Swordman.";
 			close;
 		}
@@ -161,7 +161,7 @@ izlude_in,82,163,3	script	Shurank	733,{
 		mes "You've done very well. Continue training and if you reach ^5D478BJob Level 40^000000, you can be promoted to a Knight or a Crusader.";
 		next;
 		mes "[Shurank]";
-		mes "Well...";
+		mes "嗯……";
 		mes "We Swordmen typically aren't prone to being sentimental, but I'm glad to have met you. Do your best and become a splendid Swordman.";
 		next;
 		mes "[Shurank]";
@@ -246,7 +246,7 @@ izlude_in,82,163,3	script	Shurank	733,{
 			close;
 		} else {
 			mes "[Shurank]";
-			mes "Hmm...";
+			mes "嗯……";
 			mes "You're not quite";
 			mes "there yet. In the";
 			mes "meantime, I encourage";
@@ -433,7 +433,7 @@ izlude_in,82,163,3	script	Shurank	733,{
 			close;
 		}
 	case 8:
-		mes "Ah, you've returned.";
+		mes "啊，你回來了。";
 		mes "So how has your training";
 		mes "in the use of the Provoke";
 		mes "skill been progressing?";
@@ -504,7 +504,7 @@ izlude_in,82,163,3	script	Shurank	733,{
 		mes "from Dequ'ee?";
 		next;
 		mes "[Shurank]";
-		mes "I see...";
+		mes "我看看……";
 		mes "Well, now that we taken care";
 		mes "of that, let me continue your instruction on Swordman skills. This time, we'll cover Provoke.";
 		next;
@@ -829,7 +829,7 @@ izlude_in,82,163,3	script	Shurank	733,{
 			close;
 		} else if((.@chk_bash > 4) && (.@chk_bash < 10)){
 			mes "[Shurank]";
-			mes "Hmm...";
+			mes "嗯……";
 			mes "Still haven't mastered Bash, eh? Well, in any case, I think you've made some progress.";
 			next;
 			mes "[Shurank]";
@@ -1020,7 +1020,7 @@ geffen,154,143,3	script	Dequ'ee	734,{
 	}
 	if(BaseClass == Job_Swordman && (eaclass()&(EAJL_2|EAJL_UPPER))){
 		mes "[Dequ'ee]";
-		mes "Ah...";
+		mes "啊……";
 		mes "A fellow sword wielder!";
 		mes "How have you been doing?";
 		next;
@@ -1031,7 +1031,7 @@ geffen,154,143,3	script	Dequ'ee	734,{
 	}
 	if(BaseClass != Job_Swordman){
 		mes "[Dequ'ee]";
-		mes "Hello there.";
+		mes "你好。";
 		mes "Not a fan of swords, are you?";
 		mes "Well, if you were, we'd have";
 		mes "something to talk about.";
@@ -1055,7 +1055,7 @@ geffen,154,143,3	script	Dequ'ee	734,{
 	}
 	if(tu_swordman == 20){
 		mes "[Dequ'ee]";
-		mes "Huh...?";
+		mes "咦……？";
 		mes "Aren't you supposed";
 		mes "to keep an eye on Bankley?";
 		mes "What happened?";
@@ -1208,7 +1208,7 @@ geffen,154,143,3	script	Dequ'ee	734,{
 					mes "hekdlfiDrindkelsd";
 					next;
 					mes "[Dequ'ee]";
-					mes "No...";
+					mes "不……";
 					mes "There's no way";
 					mes "I can decode it the";
 					mes "way it is now. Let's";
@@ -1229,7 +1229,7 @@ geffen,154,143,3	script	Dequ'ee	734,{
 					mes "TheisWesomeof";
 					next;
 					mes "[Dequ'ee]";
-					mes "No...";
+					mes "不……";
 					mes "There's no way";
 					mes "I can decode it the";
 					mes "way it is now. Let's";
@@ -1260,7 +1260,7 @@ geffen,154,143,3	script	Dequ'ee	734,{
 					mes "hekdlfiDrindkelsd";
 					next;
 					mes "[Dequ'ee]";
-					mes "No...";
+					mes "不……";
 					mes "There's no way";
 					mes "I can decode it the";
 					mes "way it is now. Let's";
@@ -1281,7 +1281,7 @@ geffen,154,143,3	script	Dequ'ee	734,{
 					mes "victkleyundncem";
 					next;
 					mes "[Dequ'ee]";
-					mes "No...";
+					mes "不……";
 					mes "There's no way";
 					mes "I can decode it the";
 					mes "way it is now. Let's";
@@ -1312,7 +1312,7 @@ geffen,154,143,3	script	Dequ'ee	734,{
 					mes "TheisWesomeof";
 					next;
 					mes "[Dequ'ee]";
-					mes "No...";
+					mes "不……";
 					mes "There's no way";
 					mes "I can decode it the";
 					mes "way it is now. Let's";
@@ -1333,7 +1333,7 @@ geffen,154,143,3	script	Dequ'ee	734,{
 					mes "victkleyundncem";
 					next;
 					mes "[Dequ'ee]";
-					mes "No...";
+					mes "不……";
 					mes "There's no way";
 					mes "I can decode it the";
 					mes "way it is now. Let's";
@@ -1375,7 +1375,7 @@ geffen,154,143,3	script	Dequ'ee	734,{
 					mes "hekdlfiDrindkelsd";
 					next;
 					mes "[Dequ'ee]";
-					mes "No...";
+					mes "不……";
 					mes "There's no way";
 					mes "I can decode it the";
 					mes "way it is now. Let's";
@@ -1396,7 +1396,7 @@ geffen,154,143,3	script	Dequ'ee	734,{
 					mes "TheisWesomeof";
 					next;
 					mes "[Dequ'ee]";
-					mes "No...";
+					mes "不……";
 					mes "There's no way";
 					mes "I can decode it the";
 					mes "way it is now. Let's";
@@ -1427,7 +1427,7 @@ geffen,154,143,3	script	Dequ'ee	734,{
 					mes "hekdlfiDrindkelsd";
 					next;
 					mes "[Dequ'ee]";
-					mes "No...";
+					mes "不……";
 					mes "There's no way";
 					mes "I can decode it the";
 					mes "way it is now. Let's";
@@ -1448,7 +1448,7 @@ geffen,154,143,3	script	Dequ'ee	734,{
 					mes "ConBanfoevidehi";
 					next;
 					mes "[Dequ'ee]";
-					mes "No...";
+					mes "不……";
 					mes "There's no way";
 					mes "I can decode it the";
 					mes "way it is now. Let's";
@@ -1479,7 +1479,7 @@ geffen,154,143,3	script	Dequ'ee	734,{
 					mes "TheisWesomeof";
 					next;
 					mes "[Dequ'ee]";
-					mes "No...";
+					mes "不……";
 					mes "There's no way";
 					mes "I can decode it the";
 					mes "way it is now. Let's";
@@ -1500,7 +1500,7 @@ geffen,154,143,3	script	Dequ'ee	734,{
 					mes "ConBanfoevidehi";
 					next;
 					mes "[Dequ'ee]";
-					mes "No...";
+					mes "不……";
 					mes "There's no way";
 					mes "I can decode it the";
 					mes "way it is now. Let's";
@@ -1542,7 +1542,7 @@ geffen,154,143,3	script	Dequ'ee	734,{
 					mes "hekdlfiDrindkelsd";
 					next;
 					mes "[Dequ'ee]";
-					mes "No...";
+					mes "不……";
 					mes "There's no way";
 					mes "I can decode it the";
 					mes "way it is now. Let's";
@@ -1570,7 +1570,7 @@ geffen,154,143,3	script	Dequ'ee	734,{
 					mes "victkleyundncem";
 					next;
 					mes "[Dequ'ee]";
-					mes "No...";
+					mes "不……";
 					mes "There's no way";
 					mes "I can decode it the";
 					mes "way it is now. Let's";
@@ -1601,7 +1601,7 @@ geffen,154,143,3	script	Dequ'ee	734,{
 					mes "hekdlfiDrindkelsd";
 					next;
 					mes "[Dequ'ee]";
-					mes "No...";
+					mes "不……";
 					mes "There's no way";
 					mes "I can decode it the";
 					mes "way it is now. Let's";
@@ -1622,7 +1622,7 @@ geffen,154,143,3	script	Dequ'ee	734,{
 					mes "ConBanfoevidehi";
 					next;
 					mes "[Dequ'ee]";
-					mes "No...";
+					mes "不……";
 					mes "There's no way";
 					mes "I can decode it the";
 					mes "way it is now. Let's";
@@ -1653,7 +1653,7 @@ geffen,154,143,3	script	Dequ'ee	734,{
 					mes "victkleyundncem";
 					next;
 					mes "[Dequ'ee]";
-					mes "No...";
+					mes "不……";
 					mes "There's no way";
 					mes "I can decode it the";
 					mes "way it is now. Let's";
@@ -1674,7 +1674,7 @@ geffen,154,143,3	script	Dequ'ee	734,{
 					mes "ConBanfoevidehi";
 					next;
 					mes "[Dequ'ee]";
-					mes "No...";
+					mes "不……";
 					mes "There's no way";
 					mes "I can decode it the";
 					mes "way it is now. Let's";
@@ -1716,7 +1716,7 @@ geffen,154,143,3	script	Dequ'ee	734,{
 					mes "TheisWesomeof";
 					next;
 					mes "[Dequ'ee]";
-					mes "No...";
+					mes "不……";
 					mes "There's no way";
 					mes "I can decode it the";
 					mes "way it is now. Let's";
@@ -1737,7 +1737,7 @@ geffen,154,143,3	script	Dequ'ee	734,{
 					mes "victkleyundncem";
 					next;
 					mes "[Dequ'ee]";
-					mes "No...";
+					mes "不……";
 					mes "There's no way";
 					mes "I can decode it the";
 					mes "way it is now. Let's";
@@ -1768,7 +1768,7 @@ geffen,154,143,3	script	Dequ'ee	734,{
 					mes "TheisWesomeof";
 					next;
 					mes "[Dequ'ee]";
-					mes "No...";
+					mes "不……";
 					mes "There's no way";
 					mes "I can decode it the";
 					mes "way it is now. Let's";
@@ -1787,7 +1787,7 @@ geffen,154,143,3	script	Dequ'ee	734,{
 					mes "ConBanfoevidehi";
 					next;
 					mes "[Dequ'ee]";
-					mes "No...";
+					mes "不……";
 					mes "There's no way";
 					mes "I can decode it the";
 					mes "way it is now. Let's";
@@ -1818,7 +1818,7 @@ geffen,154,143,3	script	Dequ'ee	734,{
 					mes "victkleyundncem";
 					next;
 					mes "[Dequ'ee]";
-					mes "No...";
+					mes "不……";
 					mes "There's no way";
 					mes "I can decode it the";
 					mes "way it is now. Let's";
@@ -1846,7 +1846,7 @@ geffen,154,143,3	script	Dequ'ee	734,{
 					mes "ConBanfoevidehi";
 					next;
 					mes "[Dequ'ee]";
-					mes "No...";
+					mes "不……";
 					mes "There's no way";
 					mes "I can decode it the";
 					mes "way it is now. Let's";
@@ -1990,7 +1990,7 @@ geffen,154,143,3	script	Dequ'ee	734,{
 		mes "Now go and see if you can learn anything from Muetro, Geil, Hans and Bankley. We've got to figure out the killer's identity as soon as we can!";
 		next;
 		mes "[Dequ'ee]";
-		mes "Oh wait...";
+		mes "啊，等等……";
 		mes "Morocc is a little far. Alright, I'll drop you off somewhere";
 		mes "near that city.";
 		next;
@@ -2001,7 +2001,7 @@ geffen,154,143,3	script	Dequ'ee	734,{
 	}
 	if((tu_swordman > 7) && (tu_swordman < 13)){
 		mes "[Dequ'ee]";
-		mes "Hmm...";
+		mes "嗯……";
 		mes "Still receiving";
 		mes "special training";
 		mes "from Shurank?";
@@ -2028,7 +2028,7 @@ geffen,154,143,3	script	Dequ'ee	734,{
 	}
 	if(tu_swordman == 6){
 		mes "[Dequ'ee]";
-		mes "Ah...!";
+		mes "啊……！";
 		mes "Are you the Swordman";
 		mes "sent by Shurank? Good,";
 		mes "I've been waiting...";
@@ -2063,7 +2063,7 @@ geffen,154,143,3	script	Dequ'ee	734,{
 					mes "Did you find out who he is? If you did, why are we sitting around, doing nothing?'";
 					next;
 					mes "[Dequ'ee]";
-					mes "Hmm...";
+					mes "嗯……";
 					mes "That doesn't seem to";
 					mes "be the message I'm supposed to receive from Shurack. I need his exact message or I can't send";
 					mes "a response...";
@@ -2079,7 +2079,7 @@ geffen,154,143,3	script	Dequ'ee	734,{
 					mes "Did you find out who he is? If you did, what are we supposed to do now?'";
 					next;
 					mes "[Dequ'ee]";
-					mes "Hmm...";
+					mes "嗯……";
 					mes "That doesn't seem to";
 					mes "be the message I'm supposed to receive from Shurack. I need his exact message or I can't send";
 					mes "a response...";
@@ -2103,7 +2103,7 @@ geffen,154,143,3	script	Dequ'ee	734,{
 					mes "Did you figure out who's behind all this? If you did, why are we sitting around, doing nothing?'";
 					next;
 					mes "[Dequ'ee]";
-					mes "Hmm...";
+					mes "嗯……";
 					mes "That doesn't seem to";
 					mes "be the message I'm supposed to receive from Shurack. I need his exact message or I can't send";
 					mes "a response...";
@@ -2119,7 +2119,7 @@ geffen,154,143,3	script	Dequ'ee	734,{
 					mes "Did you figure out who's behind all this? If you did, what are we supposed to do now?'";
 					next;
 					mes "[Dequ'ee]";
-					mes "Hmm...";
+					mes "嗯……";
 					mes "That doesn't seem to";
 					mes "be the message I'm supposed to receive from Shurack. I need his exact message or I can't send";
 					mes "a response...";
@@ -2154,7 +2154,7 @@ geffen,154,143,3	script	Dequ'ee	734,{
 					mes "doing nothing?'";
 					next;
 					mes "[Dequ'ee]";
-					mes "Hmm...";
+					mes "嗯……";
 					mes "That doesn't seem to";
 					mes "be the message I'm supposed to receive from Shurack. I need his exact message or I can't send";
 					mes "a response...";
@@ -2172,7 +2172,7 @@ geffen,154,143,3	script	Dequ'ee	734,{
 					mes "what are we supposed to do now?'";
 					next;
 					mes "[Dequ'ee]";
-					mes "Hmm...";
+					mes "嗯……";
 					mes "I understand";
 					mes "his concerns.";
 					mes "Alright, now please";
@@ -2225,7 +2225,7 @@ geffen,154,143,3	script	Dequ'ee	734,{
 					mes "If you did, why are we sitting around, doing nothing?'";
 					next;
 					mes "[Dequ'ee]";
-					mes "Hmm...";
+					mes "嗯……";
 					mes "That doesn't seem to";
 					mes "be the message I'm supposed to receive from Shurack. I need his exact message or I can't send";
 					mes "a response...";
@@ -2244,7 +2244,7 @@ geffen,154,143,3	script	Dequ'ee	734,{
 					mes "supposed to do now?";
 					next;
 					mes "[Dequ'ee]";
-					mes "Hmm...";
+					mes "嗯……";
 					mes "That doesn't seem to";
 					mes "be the message I'm supposed to receive from Shurack. I need his exact message or I can't send";
 					mes "a response...";

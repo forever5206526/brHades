@@ -50,8 +50,8 @@
 //============================================================
 -	script	::WincingOldMan_veins	-1,{
 	if ((MaxWeight - Weight) < 2000 || checkweight(1201,1) == 0) {
-		mes "- Wait a moment! -";
-		mes "- Currently you are carrying -";
+		mes "－請等一下！－";
+		mes "－你目前攜帶的物品－";
 		mes "- too many items with you. -";
 		mes "- Please come back after -";
 		mes "- you put some items into Kafra Storage. -";
@@ -423,7 +423,7 @@ ve_in,169,310,6	script	Strange Old Man#ve	121,{
 		}
 		mes "[Absar]";
 		mes "What the hell?";
-		mes "Hurry and bring";
+		mes "快把";
 		mes "^4D4DFF5 Maneater Roots^000000,";
 		mes "^4D4DFF2 Glacial Hearts^000000, and";
 		mes "^4D4DFF5 Steel^000000! Do you think";
@@ -792,7 +792,7 @@ prt_church,89,108,6	script	Bard#sch	741,{
 		}
 		mes "[Lasda]";
 		mes "Oh? Oh, yes, that's me.";
-		mes "How can I help you?";
+		mes "有什麼需要我幫忙的嗎？";
 		next;
 		select("I'm here to deliver this to you.");
 		mes "[Lasda]";
@@ -804,7 +804,7 @@ prt_church,89,108,6	script	Bard#sch	741,{
 		mes "and started reading it.^000000";
 		next;
 		mes "[Lasda]";
-		mes "Umm...";
+		mes "嗯……";
 		mes "Oh, no...";
 		next;
 		mes "[Lasda]";
@@ -856,7 +856,7 @@ prt_church,89,108,6	script	Bard#sch	741,{
 			next;
 			if (select("Sure.:No.") == 1) {
 				mes "[Lasda]";
-				mes "Thank you so much!";
+				mes "真的非常感謝你！";
 				mes "I guess the best thing";
 				mes "to do for now is to find";
 				mes "my friend in a prison in";
@@ -1082,7 +1082,7 @@ morocc,53,87,7	script	Prison Ward#sch	707,{
 			end;
 		}
 		mes "[Jesse]";
-		mes "Take your time.";
+		mes "慢慢來。";
 		mes "If you're not mentally";
 		mes "prepared, then it's not";
 		mes "a good idea to talk";
@@ -1204,7 +1204,7 @@ ra_in01,50,387,4	script	Upset Looking Bard#sch	51,{
 		mes "...............................";
 		mes "Damn, what should I do?";
 		next;
-		select("Excuse me...");
+		select("不好意思……");
 		mes "[Vitre]";
 		mes "Hm? I'm Vitre Bizlita.";
 		mes "As you can see, I'm not in";
@@ -1215,7 +1215,7 @@ ra_in01,50,387,4	script	Upset Looking Bard#sch	51,{
 		switch(select("Nothing.:I'm here on behalf of Mr. Lasda.")) {
 		case 1:
 			mes "[Vitre]";
-			mes "Well...";
+			mes "嗯……";
 			mes "It's nice to";
 			mes "receive visitors.";
 			mes "Jail can be lonely....";
@@ -1406,7 +1406,7 @@ ra_in01,58,389,0	script	Guant Prisoner#sch	929,{
 		mes "even with a Megaphone.";
 		next;
 		mes "["+strcharinfo(0)+"]";
-		mes "What...?!";
+		mes "什麼……？！";
 		next;
 		select("Where I can find that Megaphone?");
 		mes "[Ruan]";
@@ -1564,7 +1564,7 @@ job_duncer,93,106,6	script	Dance Instructor#sch	892,{
 		mes "job escorting them. Now...";
 		mes "Do you have the money?";
 		next;
-		if (select("Yes:No") == 1) {
+		if (select("是:否") == 1) {
 			if (Zeny < 500000) {
 				mes "[Hianna]";
 				mes "What's this? Hmm...";
@@ -1608,10 +1608,10 @@ job_duncer,93,106,6	script	Dance Instructor#sch	892,{
 			mes "You sure you want to pay";
 			mes "the money for a Megaphone?";
 			next;
-			if (select("Yes:No") == 1) {
+			if (select("是:否") == 1) {
 				if (Zeny < 500000) {
 					mes "[Hianna]";
-					mes "I'm sorry, but this";
+					mes "很抱歉，這些";
 					mes "isn't enough money for";
 					mes "a Megaphone. Be sure";
 					mes "to bring me 500,000 zeny.";
@@ -1663,7 +1663,7 @@ job_duncer,85,49,0	script	Young Dancer#sch1	724,{
 		mes "bodyguard. So are you";
 		mes "ready to go now?";
 		next;
-		if (select("Yes:No") == 1) {
+		if (select("是:否") == 1) {
 			mes "[Dancer]";
 			mes "Alright, then.";
 			mes "Here we go~";
@@ -1701,7 +1701,7 @@ job_duncer,83,52,6	script	Cheerful Dancer#sch1	724,{
 		mes "bodyguard. So are you";
 		mes "ready to go now?";
 		next;
-		if (select("Yes:No") == 1) {
+		if (select("是:否") == 1) {
 			mes "[Dancer]";
 			mes "Alright, then.";
 			mes "Here we go~";
@@ -1738,7 +1738,7 @@ job_duncer,87,50,2	script	Mature Looking Dancer#s1	724,{
 		mes "bodyguard. So are you";
 		mes "ready to go now?";
 		next;
-		if (select("Yes:No") == 1) {
+		if (select("是:否") == 1) {
 			mes "[Dancer]";
 			mes "Alright, then.";
 			mes "Here we go~";
@@ -1798,7 +1798,7 @@ airplane,75,53,0	script	Cheerful Dancer#sch2	724,{
 		mes "I've performed at many";
 		mes "venues, but this is the";
 		mes "frist time I'll be dancing";
-		mes "in the Schwarzwald Republic.";
+		mes "提供傳送服務。";
 		mes "This is also my first time on";
 		mes "an airship. How exciting!";
 		close;
@@ -2005,7 +2005,7 @@ ein_in01,166,282,4	script	Employee#sch	904,{
 			close;
 		}
 		mes "[Employee]";
-		mes "How can I help you?";
+		mes "有什麼需要我幫忙的嗎？";
 		mes "Oh, would you like another";
 		mes "drink? There you go! Please";
 		mes "enjoy the dinner party~";
@@ -2224,7 +2224,7 @@ morocc,297,154,0	script	Thin-Faced Bard#sch	51,{
 		mes "So did you listen";
 		mes "to all of their songs?";
 		next;
-		if (select("Yes:No") == 1) {
+		if (select("是:否") == 1) {
 			mes "[Vitre]";
 			mes "Perfect~ Here's a little";
 			mes "something to show my";
@@ -2269,7 +2269,7 @@ morocc,297,154,0	script	Thin-Faced Bard#sch	51,{
 			mes "for life. Happy now?";
 			next;
 			mes "[Vitre]";
-			mes "You're bluffing.";
+			mes "你在虛張聲勢。";
 			next;
 			mes "[????]";
 			mes "You shouldn't have sent";
@@ -2347,7 +2347,7 @@ morocc,297,154,0	script	Thin-Faced Bard#sch	51,{
 		mes "for life. Happy now?";
 		next;
 		mes "[Vitre]";
-		mes "You're bluffing.";
+		mes "你在虛張聲勢。";
 		next;
 		mes "[????]";
 		mes "You shouldn't have sent";
@@ -2673,7 +2673,7 @@ veins,327,185,3	script	Kid#camelcamel	944,{
 			mes "["+strcharinfo(0)+"]";
 			mes "Hey, why are you";
 			mes "crying? Are you lost?";
-			mes "Where's your mommy?";
+			mes "你的媽媽在哪裡？";
 			next;
 			mes "[Kid Karyn]";
 			mes "My... Mom's";
@@ -2696,7 +2696,7 @@ veins,327,185,3	script	Kid#camelcamel	944,{
 			mes "^333333*Sniff sniff*^000000 Uuuuuuweeeh~";
 			next;
 			mes "["+strcharinfo(0)+"]";
-			mes "Well...";
+			mes "嗯……";
 			next;
 			mes "["+strcharinfo(0)+"]";
 			mes "Can you tell me";
@@ -2762,7 +2762,7 @@ veins,327,185,3	script	Kid#camelcamel	944,{
 			mes "mean to leave my sister!";
 			next;
 			mes "["+strcharinfo(0)+"]";
-			mes "Hmmm...";
+			mes "嗯……";
 			mes "Maybe your sister was";
 			mes "kidnapped by bandits...";
 			next;
@@ -2784,7 +2784,7 @@ veins,327,185,3	script	Kid#camelcamel	944,{
 				mes "to find your sister.";
 				next;
 				mes "[Kid Karyn]";
-				mes "Thank you so much!";
+				mes "真的非常感謝你！";
 				mes "Please find my sister";
 				mes "Curdie soon! Oh, I hope";
 				mes "she's okay! If she's not...";
@@ -2792,7 +2792,7 @@ veins,327,185,3	script	Kid#camelcamel	944,{
 				mes "I'll do! Waaaaaaaah~";
 				next;
 				mes "["+strcharinfo(0)+"]";
-				mes "Alright...";
+				mes "好吧……";
 				mes "Wish me luck.";
 				mes "I'll go search Thor";
 				mes "Volcano to find your";
@@ -2994,7 +2994,7 @@ veins,327,185,3	script	Kid#camelcamel	944,{
 			mes "gonna go save her now.";
 			next;
 			mes "[Kid Karyn]";
-			mes "Thank you so much!";
+			mes "真的非常感謝你！";
 			mes "Please bring back Curdie";
 			mes "as soon as you can! ^333333*Sob*^000000";
 			close;
@@ -3220,7 +3220,7 @@ que_thor,36,66,5	script	Little Curdie	941,{
 		mes "those scary men come back!";
 		next;
 		mes "["+strcharinfo(0)+"]";
-		mes "What...?!";
+		mes "什麼……？！";
 		mes "Those bastards!";
 		mes "Tying up a little";
 		mes "girl like this...";
@@ -3524,12 +3524,12 @@ veins,181,166,3	script	Lockenlock	900,{
 	else if (rachel_camel == 4) {
 		if (countitem(503) > 0) {
 			mes "["+strcharinfo(0)+"]";
-			mes "Excuse me...?";
+			mes "不好意思……？";
 			next;
 			mes "[Locksmith Lockenlock]";
 			mes "Huh? Arrrgh...";
 			mes "My head... What";
-			mes "do you want?";
+			mes "你想要幾個？";
 			next;
 			mes "["+strcharinfo(0)+"]";
 			mes "Oh, I'd like";
@@ -3552,7 +3552,7 @@ veins,181,166,3	script	Lockenlock	900,{
 			mes "Sure, I guess.";
 			mes "I can part with just";
 			mes "1 Yellow Potion.";
-			mes "Here you go.";
+			mes "拿去吧。";
 			next;
 			mes "[Locksmith Lockenlock]";
 			mes "Ah, that hit the spot!";
@@ -3902,7 +3902,7 @@ veins,181,166,3	script	Lockenlock	900,{
 			mes "are you using this key for?";
 			next;
 			mes "["+strcharinfo(0)+"]";
-			mes "Huh...?";
+			mes "咦……？";
 			mes "What are you...?";
 			next;
 			mes "[Locksmith Lockenlock]";
@@ -3935,7 +3935,7 @@ veins,181,166,3	script	Lockenlock	900,{
 			mes "Thor Volcano...";
 			next;
 			mes "[Locksmith Lockenlock]";
-			mes "What...?!";
+			mes "什麼……？！";
 			mes "Are you serious?";
 			mes "Y-you're... No way.";
 			mes "You're not lying. This...";
@@ -4082,7 +4082,7 @@ veins,227,127,5	script	Ivory	940,{
 	}
 	else if (rachel_camel == 5) {
 		mes "["+strcharinfo(0)+"]";
-		mes "Excuse me...?";
+		mes "不好意思……？";
 		next;
 		mes "[Organic Soap Maker Ivory]";
 		mes "Oh, I'm sorry, but I'm";
@@ -5015,7 +5015,7 @@ veins,221,120,5	script	Young Town Native	943,{
 		mes "fails with that guy!";
 		next;
 		mes "["+strcharinfo(0)+"]";
-		mes "I see.";
+		mes "我明白了。";
 		mes "Thanks for";
 		mes "the advice.";
 		next;
@@ -5099,7 +5099,7 @@ ra_temin,87,133,1	script	Rachel Guard#vol1	934,5,2,{
 		next;
 		if (.@input$ != "Lamir") {
 			mes "["+strcharinfo(0)+"]";
-			mes "What the...?";
+			mes "什麼……？";
 			mes "Where did I think of that?";
 			mes "That doesn't make any sense...";
 			close;
@@ -5752,7 +5752,7 @@ ve_in,233,116,3	script	Drunken Man#vol	901,{
 		mes "Welcome to the team, friend!";
 		next;
 		mes "["+strcharinfo(0)+"]";
-		mes "Huh...?";
+		mes "咦……？";
 		mes "I don't understand";
 		mes "what you're talking about!";
 		next;
@@ -5896,7 +5896,7 @@ ve_in,233,116,3	script	Drunken Man#vol	901,{
 		mes "I broke it on purpose.";
 		next;
 		mes "["+strcharinfo(0)+"]";
-		mes "What?!";
+		mes "什麼？！";
 		next;
 		mes "[Geologist Gio]";
 		mes "You know, it's hard for";
@@ -6229,7 +6229,7 @@ thor_v02,170,100,3	script	Hot Land Surface#3	111,{
 
 que_thor,145,66,3	script	Guard#vol::VeinsGuard	939,{
 	if (aru_vol == 11) {
-		mes "[Guard]";
+		mes "[守衛]";
 		mes "Only authorized";
 		mes "personnel can enter this";
 		mes "area. Identify yourself!";
@@ -6242,7 +6242,7 @@ que_thor,145,66,3	script	Guard#vol::VeinsGuard	939,{
 		mes "stamp this temperature";
 		mes "report for me?";
 		next;
-		mes "[Guard]";
+		mes "[守衛]";
 		mes "Oh, I see. Well, I'm";
 		mes "not the one that stamps";
 		mes "reports. Go inside and";
@@ -6256,7 +6256,7 @@ que_thor,145,66,3	script	Guard#vol::VeinsGuard	939,{
 		end;
 	}
 	else if ((aru_vol > 11) && (aru_vol < 24)) {
-		mes "[Guard]";
+		mes "[守衛]";
 		mes "Oh, you're that student";
 		mes "from the institute. I don't";
 		mes "think we're expecting";
@@ -6268,7 +6268,7 @@ que_thor,145,66,3	script	Guard#vol::VeinsGuard	939,{
 		mes "used were faulty, so we";
 		mes "had to revise our report.";
 		next;
-		mes "[Guard]";
+		mes "[守衛]";
 		mes "Your tools were broken";
 		mes "the first time? Okay, okay,";
 		mes "I can understand that.";
@@ -6277,7 +6277,7 @@ que_thor,145,66,3	script	Guard#vol::VeinsGuard	939,{
 		warp "thor_camp",248,190;
 		end;
 	}
-	mes "[Guard]";
+	mes "[守衛]";
 	mes "Who are you?!";
 	close;
 }
@@ -6297,11 +6297,11 @@ thor_camp,250,104,3	script	Sahedi#vol	934,{
 	}
 	if (aru_vol == 12) {
 		mes "[Sahedi]";
-		mes "I'm sorry, but I don't";
+		mes "很抱歉，我想你";
 		mes "think I know you. Only";
 		mes "authorized personnel is";
 		mes "allowed in this area, so";
-		mes "if you don't have any";
+		mes "如果你沒有任何";
 		mes "reason to be here...";
 		next;
 		mes "["+strcharinfo(0)+"]";
@@ -6358,7 +6358,7 @@ thor_camp,250,104,3	script	Sahedi#vol	934,{
 		mes "make anyone else panic for now.";
 		next;
 		mes "[Sahedi]";
-		mes "Okay...";
+		mes "好的……";
 		mes "Please go ahead, and";
 		mes "see if this camp will be";
 		mes "safe from any disaster.";
@@ -6394,7 +6394,7 @@ thor_camp,250,104,3	script	Sahedi#vol	934,{
 		mes "erupt anytime soon?";
 		next;
 		while(1) {
-			if (select("Yes:No") == 1) {
+			if (select("是:否") == 1) {
 				mes "["+strcharinfo(0)+"]";
 				mes "I guess I can't hide it";
 				mes "from you... The recent";
@@ -6466,7 +6466,7 @@ thor_camp,250,104,3	script	Sahedi#vol	934,{
 		mes "things before you leave.";
 		next;
 		mes "[Aitra]";
-		mes "Huh?";
+		mes "咦？";
 		mes " ...Yes, sir.";
 		next;
 		disablenpc "Aitra#vol";
@@ -7047,7 +7047,7 @@ thor_camp,150,65,3	script	Dummy#1::VeinsDummy	111,{
 		mes "of the Rune-Midgarts Kingdom.^000000";
 		next;
 		mes "["+strcharinfo(0)+"]";
-		mes "Wow...";
+		mes "哇……";
 		mes "They really hate the";
 		mes "Rune-Midgarts Kingdom...";
 		mes "(^333333Technically, I shouldn't";
@@ -7112,7 +7112,7 @@ thor_camp,150,65,3	script	Dummy#1::VeinsDummy	111,{
 		next;
 		mes "[Colonel Vito]";
 		mes "Soldier...";
-		mes "How many times";
+		mes "你想要轉動";
 		mes "did I order you to";
 		mes "chop the dummy?";
 		next;
@@ -7287,18 +7287,18 @@ OnTouch:
 }
 
 thor_camp,246,191,3	script	Guard#goto	939,{
-	mes "[Guard]";
+	mes "[守衛]";
 	mes "What now?";
 	mes "Can't you see I'm busy?";
 	next;
 	if (select("Let me go out.:I'm sorry.") == 1) {
-		mes "[Guard]";
+		mes "[守衛]";
 		mes "Hurry up, and get out!";
 		close2;
 		warp "que_thor",145,60;
 		end;
 	}
-	mes "[Guard]";
+	mes "[守衛]";
 	mes "If you're sorry,";
 	mes "stop bugging me!";
 	close;
@@ -7319,7 +7319,7 @@ OnTouch_:
 }
 
 ve_in,235,135,5	script	Bartender#ve	947,{
-	mes "[Bartender]";
+	mes "[酒保]";
 	mes "Welcome to our tavern.";
 	mes "Please, have a seat.";
 	mes "Let me bring you a";
@@ -7335,23 +7335,23 @@ ve_in,237,131,1	script	Female Customer#ve1	940,{
 	mes "pretty lonely lately...";
 	next;
 	if (Sex == SEX_FEMALE) {
-		mes "[Bartender]";
+		mes "[酒保]";
 		mes "Haha, well,";
 		mes "I'm not so sure..";
 		next;
-		mes "[Bartender]";
+		mes "[酒保]";
 		mes "How about... me?";
 		next;
 		mes "[Female Customer]";
 		mes "Hmpf...";
 		next;
-		mes "[Bartender]";
+		mes "[酒保]";
 		mes "Oh, come on!";
 		mes "I was kidding~";
 		emotion ET_CRY;
 		close;
 	}
-	mes "[Bartender]";
+	mes "[酒保]";
 	mes "Haha, well,";
 	mes "I'm not so sure..";
 	mes "What about this nice";

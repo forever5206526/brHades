@@ -520,7 +520,7 @@ OnTouch_:
 	mes "Welcome to Christopher's Workshop.";
 	mes "Ye can get all yer stuff for";
 	mes "forging here. What business";
-	mes "brings ye to me?";
+	mes "要找我呢？";
 	next;
 	mes "[ Christopher ]";
 	mes "We are taking a break from our forges in honor of the festival.";
@@ -531,7 +531,7 @@ OnTouch_:
 1@gef,129,65,4	script	Point Merchant#gef_m	8_F_GIRL,{
 	if (checkweight(1201,1) == 0 || MaxWeight - Weight < 2000) {
 		mes "- Wait a minute !! -";
-		mes "- Currently you're carrying -";
+		mes "－你目前攜帶的物品－";
 		mes "- too many items with you. -";
 		mes "- Please try again -";
 		mes "- after you lose some weight. -";
@@ -578,12 +578,12 @@ OnTouch_:
 		end;
 	} else if ((eaclass()&EAJ_THIRDMASK==EAJ_RANGER) && !countitem(6124)) {
 		if (!checkfalcon() && getskilllv("HT_FALCON") && !checkwug()) {
-			if(select(" ~ Falcon: ~ Warg")==1) setfalcon;
+			if(select(" ~ 獵鷹： ~ 狼")==1) setfalcon;
 			else getitem 6124,1; //Wolf's_Flute
 		} else getitem 6124,1; //Wolf's_Flute
 	} else if ((eaclass()&EAJ_THIRDMASK==EAJ_MECHANIC) && !checkcart() && getskilllv("MC_PUSHCART")) {
 		if (!checkmadogear() && getskilllv("NC_MADOLICENCE")) {
-			if(select(" ~ Cart: ~ Mado")==1) setcart;
+			if(select(" ~ 手推車: ~ 魔導機甲")==1) setcart;
 			else setmadogear;
 		} else setcart;
 	} else if (!checkcart() && getskilllv("MC_PUSHCART")) setcart;
@@ -605,8 +605,8 @@ OnTouch_:
 	mes "[Kafra Employee]";
 	mes "Welcome~!";
 	mes "The Kafra Services.";
-	mes "are always on your side.";
-	mes "So how can I help you?";
+	mes "永遠與您同在。";
+	mes "今天有什麼能幫助您？";
 	callfunc "F_Kafra",5,5,1,50,0;
 }
 
@@ -652,7 +652,7 @@ dali,100,147,3	script	Dimensional Device#gefma	PORTAL,{
 					}
 						switch(instance_enter(.@md_name$)) {
 							case 3:
-								mes "An unknown error has occurred.";
+								mes "發生未知錯誤。";
 								end;
 							case 2:
 								mes "The Geffen Magic Tournament instance has not been created. Please go to talk to Emmitt White first.";
@@ -780,7 +780,7 @@ dali,98,141,3	script	Emmitt White	4_M_KHKYEL,{
 			mes "The portal is unstable so you have to go solo.";
 			mes "Are you ready to enter?";
 			next;
-				switch(select("No:Yes")){
+				switch(select("否:是")){
 					case 1:
 						mes .@n$;
 						mes "Come back if you change your mind~!";
@@ -793,9 +793,9 @@ dali,98,141,3	script	Emmitt White	4_M_KHKYEL,{
 						}
 						
 						if (instance_create(.@md_name$) < 0) {
-							mes "Party Name: "+.@p_name$;
-							mes "Party Leader: "+strcharinfo(0);
-							mes "^0000ff"+.@md_name$+" ^000000- Reservation Failed!";
+							mes "隊伍名稱："+.@p_name$;
+							mes "隊伍隊長："+strcharinfo(0);
+							mes "^0000ff"+.@md_name$+" ^000000－預約失敗！";
 							end;
 						}
 						mes .@n$; 
@@ -948,7 +948,7 @@ OnEnable:
 		mes "If you fail, you will automatically be eliminated from the list. You can try again as many times as you want.";
 		mes "Will you take the test again?";
 		next;
-		switch(select("No:Yes")){
+		switch(select("否:是")){
 			case 1:
 				mes .@n$;
 				mes "Come back if you change your mind.";
@@ -963,9 +963,9 @@ OnEnable:
 				next;
 				mes .@n$;
 				mes "If you fail you will automatically be eliminated from the list but you can try again as many times as you wish.";
-				mes "Are you ready?";
+				mes "你準備好了嗎？";
 				next;
-				switch(select("No:Yes")){
+				switch(select("否:是")){
 					case 1:
 						mes .@n$;
 						mes "Come back if you change your mind.";
@@ -995,7 +995,7 @@ OnEnable:
 			mes "Enter the portal to the south and you can join in.";
 			next;
 			mes .@n$;
-			mes "Good luck!";
+			mes "祝你好運！";
 			end;
 		}
 		
@@ -1036,7 +1036,7 @@ OnEnable:
 		
 		mes .@n$;
 		mes "Thank you for visiting the Geffen Magic Tournament.";
-		mes "What can I do for you?";
+		mes "有什麼可以為你效勞的嗎？";
 		next;
 	L_Menu:
 		switch(select("About Geffen Magic Tournament:How do I Register?:Collecting Rewards.:Can I get a Spectator Pass?:End Conversation")){
@@ -1068,7 +1068,7 @@ OnEnable:
 				mes "If you fail you will automatically be eliminated from the list but you can try again as many times as you wish.";
 				mes "Do you want to take the test?";
 				next;
-				switch(select("No:Yes")){
+				switch(select("否:是")){
 					case 1:
 						mes .@n$;
 						mes "Come back if you change your mind.";
@@ -1405,7 +1405,7 @@ OnInstanceInit:
 		switch(select("Leave the Arena and receive your reward:End Conversation")) {
 			case 1:
 				mes .@n$;
-				mes "You won the competition!","Congratulations!";
+				mes "You won the competition!","恭喜你！";
 				next;
 				mes .@n$;
 				mes "By the way, the Academy Master has","something to tell you!";
@@ -1586,7 +1586,7 @@ OnStart:
 			sleep 3000;
 			donpcevent instance_npcname("Dio Anemos#1")+"::OnActivate";
 			sleep 500;
-			npctalk "And "+('sex ? "his" : "her")+" opponent...";
+			npctalk "以及 "+('sex ? "his" : "her")+" opponent...";
 			sleep 3000;
 			npctalk "Despite his skipping classes at the Magic Academy...";
 			sleep 3000;
@@ -1599,7 +1599,7 @@ OnStart:
 			sleep 2000;
 			npctalk "Welcome back our unlikely competitor, "+'charname$+"!";
 			sleep 3000;
-			npctalk "And "+('sex ? "his" : "her")+" opponent...";
+			npctalk "以及 "+('sex ? "his" : "her")+" opponent...";
 			sleep 2000;
 			if ('GMTQuest == 1) {
 				donpcevent instance_npcname("Geffen Gangster#n1")+"::OnActivate";
@@ -1629,7 +1629,7 @@ OnStart:
 			npctalk "The unrivaled warrior! "+'charname$+"!";
 			sleep 3000;
 			donpcevent instance_npcname("Faymont#1")+"::OnActivate";
-			npctalk "And "+('sex ? "his" : "her")+" opponent~!!!";
+			npctalk "以及 "+('sex ? "his" : "her")+" opponent~!!!";
 			sleep 3000;
 			npctalk "Entering the ring with pomp and circumstance.";
 			sleep 3000;
@@ -1645,7 +1645,7 @@ OnStart:
 			sleep 3000;
 			npctalk "The remarkable rookie! "+'charname$+"!";
 			sleep 3000;
-			npctalk "And "+('sex ? "his" : "her")+" opponent~!!!";
+			npctalk "以及 "+('sex ? "his" : "her")+" opponent~!!!";
 			sleep 500;
 			donpcevent instance_npcname("Ordre#1")+"::OnActivate";
 			sleep 3000;
@@ -1660,7 +1660,7 @@ OnStart:
 			sleep 3000;
 			npctalk "Super rookie of this year's tournament~! "+'charname$+"!";
 			sleep 3000;
-			npctalk "And "+('sex ? "his" : "her")+" opponent~!!!";
+			npctalk "以及 "+('sex ? "his" : "her")+" opponent~!!!";
 			sleep 500;
 			donpcevent instance_npcname("Blut Hase#1")+"::OnActivate";
 			sleep 3000;
@@ -1675,7 +1675,7 @@ OnStart:
 			sleep 3000;
 			npctalk "Welcome back "+'charname$+"!";
 			sleep 3000;
-			npctalk "And "+('sex ? "his" : "her")+" opponent~!!!";
+			npctalk "以及 "+('sex ? "his" : "her")+" opponent~!!!";
 			sleep 2000;
 			donpcevent instance_npcname("#Talkcontrol")+"::OnRndtalk";
 			npctalk "A competitor more evil than any we've seen before!";
@@ -1694,7 +1694,7 @@ OnStart:
 			sleep 3000;
 			npctalk "Rune-Midgarts newest star, "+'charname$+"!";
 			sleep 2000;
-			npctalk "And "+('sex ? "his" : "her")+" opponent~!!!";
+			npctalk "以及 "+('sex ? "his" : "her")+" opponent~!!!";
 			sleep 2000;
 			npctalk "They look very strong!", instance_npcname("Payon Spectator#a1");
 			sleep 250;
@@ -1716,7 +1716,7 @@ OnStart:
 			sleep 3000;
 			npctalk ""+('sex ? "His" : "Her")+" strength has been recognized by the people! "+'charname$;
 			sleep 2000;
-			npctalk "And "+('sex ? "his" : "her")+" opponent~!!!";
+			npctalk "以及 "+('sex ? "his" : "her")+" opponent~!!!";
 			sleep 500;
 			donpcevent instance_npcname("Licheniyes#1")+"::OnActivate";
 			sleep 500;
@@ -1740,7 +1740,7 @@ OnStart:
 			sleep 1000;
 			donpcevent instance_npcname("#Talkcontrol")+"::OnRndtalk";
 			sleep 1000;
-			npctalk "And "+('sex ? "his" : "her")+" opponent~!!!";
+			npctalk "以及 "+('sex ? "his" : "her")+" opponent~!!!";
 			sleep 1000;
 			npctalk "Seductress of Rune-Midgarts...";
 			sleep 500;
@@ -1760,7 +1760,7 @@ OnStart:
 			sleep 2000;
 			donpcevent instance_npcname("#Talkcontrol")+"::OnRndtalk";
 			sleep 1000;
-			npctalk "And "+('sex ? "his" : "her")+" opponent~!!!";
+			npctalk "以及 "+('sex ? "his" : "her")+" opponent~!!!";
 			sleep 500;
 			donpcevent instance_npcname("Ju#1")+"::OnActivate";
 			sleep 250;
@@ -1780,7 +1780,7 @@ OnStart:
 			sleep 3000;
 			npctalk "Winning against all odds, Group A's Dark Horse, "+'charname$+"!";
 			sleep 3000;
-			npctalk "And "+('sex ? "his" : "her")+" opponent~!!!";
+			npctalk "以及 "+('sex ? "his" : "her")+" opponent~!!!";
 			if ('half) {
 				sleep 500;
 				donpcevent instance_npcname("Dwigh#1")+"::OnActivate";
@@ -2290,7 +2290,7 @@ OnEnd:
 	mes "[ Tournament Healer ]";
 	mes "The previous round's winner can receive a heal from me.";
 	next;
-		if (select ("Heal", "Cancel") == 2) {
+		if (select ("Heal", "取消") == 2) {
 			mes "[ Tournament Healer ]";
 			mes "Guess you don't need to be healed.";
 			close;
@@ -2668,7 +2668,7 @@ OnActivate:
 	sleep 3000;
 	npctalk "I will make you experience my 20 years of bullying.";
 	sleep 3000;
-	npctalk "You're dead!";
+	npctalk "你死定了！";
 	sleep 2000;
 	donpcevent instance_npcname("#GMTcontroller")+"::OnStart";
 	end;
@@ -4197,7 +4197,7 @@ OnTimer1000:
 				cutin "hero_iris_01.bmp", 2;
 				mes "[Iris]", "Are you okay?", "There have been so many jerks everywhere we go..."; next;
 				cutin "", 255;
-				mes "[Kafra]", "Thanks for helping me out.", "Who are you?"; next;
+				mes "[Kafra]", "Thanks for helping me out.", "你是誰？"; next;
 				cutin "hero_iris_01.bmp", 2;
 				mes "[Iris]", "I am Iris~", "I am travelling with my good friend Chaos~!"; next;
 				mes "[Iris]", "I am not the one you should thank.", "Thank that adventurer, " + strcharinfo(0) + ".", "It could have been much worse."; next;
@@ -4484,7 +4484,7 @@ OnMobKilled:
 					cutin "fenrir_a.bmp", 2;
 					mes "[Fenrir]", "Are you okay?", "Where are all these punks coming from anyways?"; next;
 					cutin "", 255;
-					mes "[Magic Academy Student]", "Thanks for helping me.", "Who are you?"; next;
+					mes "[Magic Academy Student]", "Thanks for helping me.", "你是誰？"; next;
 					cutin "fenrir_a.bmp", 2;
 					mes "[Fenrir]", "I am Fenris Fenrir."; next;
 					mes "[Fenrir]", "Thank " + strcharinfo(0) + ".", "It would have been much worse if "+('sex?"he":"she")+" hadn't shown up."; next;

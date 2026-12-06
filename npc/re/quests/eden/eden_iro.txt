@@ -41,7 +41,7 @@ moc_para01,14,32,5	script	Aperture#acolytewarp	90,{
 	mes "I am willing to warp you to the many locations that I have memorized for a small fee.";
 	mes "Would you like to use this service?";
 	next;
-	switch(select("Yes:No")) {
+	switch(select("是:否")) {
 	case 1:
 		mes "[Aperture]";
 		mes "Where would you like to go to?";
@@ -54,7 +54,7 @@ moc_para01,14,32,5	script	Aperture#acolytewarp	90,{
 		set .@size, getarraysize(.@towns$);
 		for(set .@i,0; .@i<.@size; set .@i,.@i+1)
 			set .@menu$, .@menu$+.@towns$[.@i]+" -> "+.@cost[.@i]+"z:";
-		set .@i, select(.@menu$+"Cancel")-1;
+		set .@i, select(.@menu$+"取消")-1;
 		if (.@i == .@size) {
 			mes "[Aperture]";
 			mes "Come back when you need a warp.";
@@ -63,9 +63,9 @@ moc_para01,14,32,5	script	Aperture#acolytewarp	90,{
 		if (Zeny < .@cost[.@i]) {
 			mes "[Aperture]";
 			mes "I'm sorry, but you don't have";
-			mes "enough zeny for the Teleport";
-			mes "Service. The fee to teleport";
-			mes "to "+.@towns$[.@i]+" is "+.@cost[.@i]+" zeny.";
+			mes "無法支付傳送";
+			mes "服務費用。傳送費用為";
+			mes "前往 "+.@towns$[.@i]+" is "+.@cost[.@i]+" zeny.";
 			close;
 		}
 		specialeffect2 EF_READYPORTAL;
@@ -108,9 +108,9 @@ function	script	VIP_iRO_Acolyte	{
 			if (Zeny < 1800) {
 				mes getarg(0);
 				mes "I'm sorry, but you don't have";
-				mes "enough zeny for the Teleport";
-				mes "Service. The fee to teleport";
-				mes "to "+getarg(1)+" is 1,800 zeny.";
+				mes "無法支付傳送";
+				mes "服務費用。傳送費用為";
+				mes "前往 "+getarg(1)+" is 1,800 zeny.";
 				close;
 			}
 			specialeffect2 EF_READYPORTAL;
@@ -231,24 +231,24 @@ moc_para01,53,30,3	script	Clearchus	470,{
 // Carrot & Red Potion Traders
 //============================================================
 moc_para01,166,51,3	script	Phelix#edco	85,{
-	mes "[Phelix]";
+	mes "[菲利克斯]";
 	mes "Oh... I see from that look that you want me to work and give you Meat and Carrots...";
 	mes "Well my friend Izaac here has some Red Potions with him, but I only have some Carrots.";
 	mes "So I can trade you ^0000CC1 Carrot for 3 Jellopy^000000.";
 	next;
-	mes "[Phelix]";
+	mes "[菲利克斯]";
 	mes "If you're interested in my offer, get me the Jellopies I mentioned.";
 	next;
-	select("Carrots please.");
-	mes "[Phelix]";
-	mes "Alright, let's see what ya got...";
+	select("我要胡蘿蔔。");
+	mes "[菲利克斯]";
+	mes "好吧，讓我看看你帶了什麼……";
 	next;
 	if (countitem(909) < 3) {
-		mes "[Phelix]";
+		mes "[菲利克斯]";
 		mes "Hmm, look dude, I said 3 Jellopies for 1 Carrot... got it?";
 		close;
 	}
-	mes "[Phelix]";
+	mes "[菲利克斯]";
 	mes "Not too bad...";
 	mes "How many do you want?";
 	next;
@@ -258,34 +258,34 @@ moc_para01,166,51,3	script	Phelix#edco	85,{
 		break;
 	case 2:
 		set .@available, countitem(909) / 3;
-		mes "[Phelix]";
+		mes "[菲利克斯]";
 		mes "How many do you want?";
 		mes "^ff0000You have enough for up to " + .@available + " Carrots.^000000";
 		input .@input;
 		next;
 		if (.@input < 1 || .@input > 10000) {
-			mes "[Phelix]";
+			mes "[菲利克斯]";
 			mes "Don't want to deal? Fair enough...";
 			close;
 		}
 		if (.@input > .@available) {
-			mes "[Phelix]";
+			mes "[菲利克斯]";
 			mes "Dude, I said for every 3 Jellopy I'll give you 1 Carrot.";
 			close;
 		}
 		set .@amount, .@input;
 		break;
 	case 3:
-		mes "[Phelix]";
+		mes "[菲利克斯]";
 		mes "Don't bother me if you don't want to trade.";
 		close;
 	}
 	if (checkweight(515,.@amount) == 0) {
-		mes "[Phelix]";
+		mes "[菲利克斯]";
 		mes "You are overweight.";
 		close;
 	}
-	mes "[Phelix]";
+	mes "[菲利克斯]";
 	mes "There you go~! As I promised.";
 	mes "Try not to stuff yer face.";
 	delitem 909,.@amount*3; //Jellopy
@@ -295,10 +295,10 @@ moc_para01,166,51,3	script	Phelix#edco	85,{
 
 moc_para01,163,51,7	script	Izaac#edco	86,{
 	mes "[Izaac]";
-	mes "Good day!";
+	mes "你好！";
 	mes "Have you collected any weird stuff from monsters?";
 	mes "I want things like Jellopy, Fluff, Shell, Feather of Birds, Tree Root, Worm Peelings, and Chrysalis.";
-	mes "I need those for something.";
+	mes "我正好有用途。";
 	next;
 	mes "[Izaac]";
 	mes "Of course, I won't ask you to give me that stuff for free. What if I traded the following for ^CC00001 Red Potion^000000:";
@@ -310,11 +310,11 @@ moc_para01,163,51,7	script	Izaac#edco	86,{
 	mes "^0000CC7 Feather of Birds^000000";
 	mes "^00CC006 Chrysalis^000000";
 	next;
-	switch(select("Sure!:I think it's a rip-off!:No, thanks.")) {
+	switch(select("好啊！:我覺得這太坑人了！:不用了，謝謝。")) {
 	case 1:
 		mes "[Izaac]";
 		mes "So which items do";
-		mes "you want to bring me?";
+		mes "物品來交換？";
 		next;
 
 		setarray .@items[0], 935, 914, 909, 902, 955, 916, 915;
@@ -323,11 +323,11 @@ moc_para01,163,51,7	script	Izaac#edco	86,{
 		set .@size, getarraysize(.@items);
 		for(set .@i,0; .@i<.@size; set .@i,.@i+1)
 			set .@menu$, .@menu$+getitemname(.@items[.@i])+":";
-		set .@select, select(.@menu$+"Cancel")-1;
+		set .@select, select(.@menu$+"取消")-1;
 		if (.@select == .@size) {
 			mes "[Izaac]";
-			mes "Sure~";
-			mes "No problem.";
+			mes "好啊～";
+			mes "沒問題。";
 			close;
 		}
 		set .@item, .@items[.@select];
@@ -339,34 +339,34 @@ moc_para01,163,51,7	script	Izaac#edco	86,{
 			mes "Hey, where's all";
 			mes "that "+.@item$+" that";
 			mes "you promised me?";
-			mes "Give me "+.@item$+"!";
+			mes "把"+.@item$+"!";
 			close;
 		}
 		mes "[Izaac]";
-		mes "Okay, let me check";
+		mes "好，讓我確認一下";
 		mes "how much "+.@item$;
 		mes "you have on you.";
-		mes "Hmm...";
+		mes "嗯……";
 		next;
 		set .@amount, countitem(.@item) / .@price;
 		set .@trade_amount, .@amount * .@price;
 		mes "[Izaac]";
-		mes "You have";
-		mes "a total of "+countitem(.@item)+" "+.@item$+"...";
+		mes "你總共有";
+		mes "總計 "+countitem(.@item)+" "+.@item$+"...";
 		mes "For all those, I can give you";
-		mes "a total of "+.@amount+" Red Potion(s).";
+		mes "總計 "+.@amount+" Red Potion(s).";
 		next;
 		mes "[Izaac]";
-		mes "What do you say?";
-		mes "Do we have a deal?";
+		mes "你覺得如何？";
+		mes "我們成交嗎？";
 		next;
-		if(select("Deal.:No deal.") == 2) {
+		if(select("成交。:不成交。") == 2) {
 			mes "[Izaac]";
-			mes "Huh~";
+			mes "嗯～";
 			mes "Alright.";
 			mes "Though are";
 			mes .@item$ + " more useful";
-			mes "to an adventurer like you?";
+			mes "不是更有用嗎？";
 			close;
 		}
 		if (checkweight(501,.@amount) == 0) { //custom check
@@ -384,10 +384,10 @@ moc_para01,163,51,7	script	Izaac#edco	86,{
 		close;
 	case 2:
 		mes "[Izaac]";
-		mes "A rip-off...?";
-		mes "If you check the market value";
-		mes "of the items being traded, I'm actually the one getting";
-		mes "ripped off here.";
+		mes "坑人……？";
+		mes "如果你查過這些物品的";
+		mes "市場價格，就會知道其實是我";
+		mes "吃虧了。";
 		close;
 	case 3:
 		mes "[Izaac]";
@@ -541,7 +541,7 @@ L_Exchange:
 	input .@amount;
 	if (.@amount == 0) {
 		mes "[Trader Machine]";
-		mes "Cancelled.";
+		mes "已取消。";
 		close;
 	} else if (.@amount < 0 || .@amount > 60) {
 		mes "[Trader Machine]";
@@ -645,7 +645,7 @@ moc_para01,13,22,4	script	Merry Badger#xch	882,{
 				mes "Ok, I can give you ^ff0000" + getitemname(.@item_id) + "^000000 for ^0066CC5 of your Eden Merit Badge(s)^000000.";
 				mes "Do you want to?";
 				next;
-				if (select("Yes", "No") == 2) {
+				if (select("是", "否") == 2) {
 					mes "[Merry Badger]";
 					mes "I understand, let's see if you'd like something different!";
 					break;
@@ -669,7 +669,7 @@ moc_para01,13,22,4	script	Merry Badger#xch	882,{
 				mes "Ok, I can give you ^ff0000" + getitemname(.@item_id) + "^000000 for ^0066CC5 of your Eden Merit Badge(s)^000000.";
 				mes "Do you want to?";
 				next;
-				if (select("Yes", "No") == 2) {
+				if (select("是", "否") == 2) {
 					mes "[Merry Badger]";
 					mes "I understand, let's see if you'd like something different!";
 					break;
@@ -715,7 +715,7 @@ moc_para01,13,22,4	script	Merry Badger#xch	882,{
 		mes "[Merry Badger]";
 		mes "I have a limited selection as of right now, but here is what I can offer to get 1 Eden Merit Badge!";
 		next;
-		switch( select( "Etc Items", "Equipments", "Cancel" ) ) {
+		switch( select( "Etc Items", "Equipments", "取消" ) ) {
 		case 1:
 			while(1) {
 				if (select( "5x Old Purple Box", "Nothing" ) == 2) {
@@ -733,7 +733,7 @@ moc_para01,13,22,4	script	Merry Badger#xch	882,{
 					mes "[Merry Badger]";
 					mes "Ok, I can give you ^CC00001 Eden Merit Badge^000000 for ^0000CC5 of your Old Purple Boxes^000000. Do you want to?";
 					next;
-					if (select( "Yes", "No" ) == 2) {
+					if (select( "是", "否" ) == 2) {
 						mes "[Merry Badger]";
 						mes "I understand, lets see if you'd like something different!";
 						break;
@@ -782,7 +782,7 @@ moc_para01,13,22,4	script	Merry Badger#xch	882,{
 					mes "[Merry Badger]";
 					mes "Ok, I can give you ^ff0000" + .@amount_reward + " Eden Merit Badge^000000 for ^00ff00" + .@item_name$ + "^000000. Do you want to?";
 					next;
-					if (select( "Yes", "No" ) == 2) {
+					if (select( "是", "否" ) == 2) {
 						mes "[Merry Badger]";
 						mes "I understand, lets see if you'd like something different!";
 						break;
@@ -829,7 +829,7 @@ moc_para01,13,22,4	script	Merry Badger#xch	882,{
 			close;
 		}
 		// custom dialogue below
-		if (select("Yes", "No") == 2) {
+		if (select("是", "否") == 2) {
 			mes "[Merry Badger]";
 			mes "Wonderful!";
 			mes "I'll be here if you ever want to exchange for Eden Merit Badges!";
@@ -845,7 +845,7 @@ moc_para01,13,22,4	script	Merry Badger#xch	882,{
 		mes "I don't really understand why but I have this stack of coupons to sell.";
 		mes "Do you want to exchange 25 Eden Merit Badges for 1 dungeon ticket? If you are VIP your ticket will last much longer!";
 		next;
-		if (select( "Yes", "No" ) == 2) {
+		if (select( "是", "否" ) == 2) {
 			mes "[Merry Badger]";
 			mes "I understand, lets see if you'd like something different!";
 			close;
@@ -872,7 +872,7 @@ moc_para01,13,22,4	script	Merry Badger#xch	882,{
 			mes "Ok, I have a special for 3 Merit Badge or 1,000,000 zeny.  This week I'll give you ^00CC0040 Light Granule^000000, 40 Gun Powder^000000, ^0000CC3 Izidor^000000";
 			mes "^00CC0010 Prickly Fruit^000000, ^0000CC1 Mandragora Flowerpot^000000, and ^00CC003 Elder Branch^000000.";
 			next;
-			switch( select( "Badges", "Zeny", "No" ) ) {
+			switch( select( "Badges", "Zeny", "否" ) ) {
 			case 1:
 				if (countitem(6495) < 3) {
 					mes "[Merry Badger]";
@@ -921,7 +921,7 @@ L_Exchange:
 				callfunc("F_InsertPlural",getarg(2),getitemname(getarg(1))), getarg(0));
 	mes "Do you want to?";
 	next;
-	if (select("Yes", "No") == 2) {
+	if (select("是", "否") == 2) {
 		mes "[Merry Badger]";
 		mes "I understand, let's see if you'd like something different!";
 		return;
@@ -937,10 +937,10 @@ L_Exchange:
 //============================================================
 moc_para01,41,169,2	script	Kafra Stacker#eden	749,{
 	if (checkweight(1201,1) == 0 || MaxWeight - Weight < 2000) {
-		mes "- Wait a moment! -";
-		mes "- Currently you're carrying -";
+		mes "－請等一下！－";
+		mes "－你目前攜帶的物品－";
 		mes "- too much weight in items. -";
-		mes "- Please come back later -";
+		mes "－請稍後再回來－";
 		mes "- after you put some into Kafra storage. -";
 		close;
 	}
@@ -977,7 +977,7 @@ moc_para01,38,162,2	script	Code the Redeemer#Give1	405,{
 		close;
 	}
 	mes "[Code the Redeemer]";
-	mes "Welcome, "+strcharinfo(0)+"!";
+	mes "歡迎光臨，"+strcharinfo(0)+"!";
 	mes "I've been expecting you.";
 	next;
 	mes "[Code the Redeemer]";
@@ -1138,7 +1138,7 @@ auction_03,152,42,4	script	Kafra Employee#annex	117,{
 	case 1:
 		if (Zeny < 130) {
 			mes "[Kafra Employee]";
-			mes "I am sorry, but you do not have enough money.";
+			mes "很抱歉，你的金錢不足。";
 			mes "To use the mailbox service,";
 			mes "you are required to pay 130 zeny.";
 			close;
@@ -1175,7 +1175,7 @@ moc_para01,179,27,3	script	Dark Luhir#new10	4_F_VALKYRIE2,{
 		mes "Please ^0000ffwear your Fallen Angel Wing item first^000000, and then I will give you extra stats.";
 		close;
 	}
-	switch( select( "Cancel", "Enchant Fallen Angel Wing", "Reset Fallen Angel Wing Stats" ) ) {
+	switch( select( "取消", "Enchant Fallen Angel Wing", "Reset Fallen Angel Wing Stats" ) ) {
 	case 1:
 		mes "[Dark Luhir]";
 		mes "Later then...";
@@ -1300,7 +1300,7 @@ moc_para01,179,27,3	script	Dark Luhir#new10	4_F_VALKYRIE2,{
 		mes "Stat reset of the Fallen Angel Wing will cost you 1,000,000 zeny?";
 		mes "Do you wish to proceed?";
 		next;
-		if (select( "Yes", "No thanks!" ) == 2)
+		if (select( "是", "No thanks!" ) == 2)
 			close;
 		if (Zeny < 1000000) {
 			mes "[Dark Luhir]";

@@ -19,43 +19,43 @@
 
 hu_fild05,168,304,0	script	Column#abyss1	111,{
 
-	mes "^3355FFThere are 3 oddly";
-	mes "shaped grooves on";
-	mes "the surface of this";
-	mes "column. It seems that";
-	mes "certain dragon body parts";
-	mes "would fit perfectly into";
-	mes "the column grooves.^000000";
+	mes "^3355FF這根柱子表面有三道";
+	mes "形狀奇特的凹槽。";
+	mes "";
+	mes "看起來某些";
+	mes "龍類身體部位";
+	mes "正好可以";
+	mes "嵌入柱子的凹槽中。^000000";
 	if((countitem(1035)) && (countitem(1036)) && (countitem(1037)))
 	{
 		next;
 		switch( select( "Insert Dragon Body Parts","Eat Dragon Body Parts" ) )
 		{
 			case 1:
-				mes "^3355FFYou carefully place a";
-				mes "Dragon Canine into one of";
-				mes "the grooves, and then you";
-				mes "hear a powerful rumbling";
-				mes "from within the column.^000000";
+				mes "^3355FF你小心翼翼地將一個";
+				mes "Dragon Canine 放入其中一道";
+				mes "凹槽，接著你";
+				mes "聽見柱子內部傳來";
+				mes "強烈的轟隆聲。^000000";
 				specialeffect EF_WINDHIT;
 				next;
-				mes "^3355FFYou slowly insert a";
-				mes "Dragon Scale into another";
-				mes "of the column's grooves,";
-				mes "trigerring another small";
-				mes "tremor from the column.^000000";
+				mes "^3355FF你緩緩地將一片";
+				mes "Dragon Scale 放入另一道";
+				mes "柱子凹槽，";
+				mes "柱子隨即再次發出";
+				mes "輕微震動。^000000";
 				specialeffect EF_WINDHIT;
 				next;
-				mes "^3355FFYou cautiously insert";
-				mes "a Dragon Tail into the";
-				mes "final groove. Lights shine";
-				mes "forth from cracks in the";
-				mes "column's surface...^000000";
+				mes "^3355FF你謹慎地將一條";
+				mes "Dragon Tail 放入";
+				mes "最後一道凹槽。光芒從";
+				mes "柱子表面的裂縫中";
+				mes "透出……^000000";
 				specialeffect EF_WINDHIT;
 				next;
-				mes "^3355FFThe ground beneath";
-				mes "your feet begins to";
-				mes "violently shake.^000000";
+				mes "^3355FF你腳下的地面";
+				mes "開始";
+				mes "劇烈震動。^000000";
 				specialeffect EF_BOWLINGBASH;
 				donpcevent "AbyssWarp::OnWarp";
 				specialeffect2 EF_PORTAL;
@@ -67,13 +67,13 @@ hu_fild05,168,304,0	script	Column#abyss1	111,{
 				end;
 
 			case 2:
-				mes "^3355FFYou gingerly place a";
-				mes "Dragon's Canine, a Dragon";
-				mes "Scale, and a Dragon Tail into";
-				mes "your mouth and slowly begin";
-				mes "to chew. Nothing happens";
-				mes "and the taste of these items";
-				mes "is surprisingly putrid.^000000";
+				mes "^3355FF你小心翼翼地將";
+				mes "Dragon Canine、Dragon";
+				mes "Scale 與 Dragon Tail";
+				mes "放進嘴裡，慢慢地";
+				mes "開始咀嚼。什麼事也沒發生，";
+				mes "而這些道具的味道";
+				mes "出乎意料地難吃。^000000";
 				next;
 				emotion ET_HUNGRY, playerattached();
 				delitem 1035,1;
@@ -88,33 +88,33 @@ hu_fild05,168,304,0	script	Column#abyss1	111,{
 
 hu_fild05,171,211,0	script	Column#abyss2	111,1,1,{
 
-	mes "^3355FFThis column looks";
-	mes "very similar to the";
-	mes "one you've seen in";
-	mes "the lake. There is";
-	mes "a conspicious blue";
-	mes "groove on its surface.^000000";
+	mes "^3355FF這根柱子看起來";
+	mes "和你在湖中";
+	mes "見過的那根";
+	mes "非常相似。它的表面有一道";
+	mes "顯眼的藍色";
+	mes "凹槽。^000000";
 	next;
 	switch( select( "Touch the Groove","Remove Item from Groove" ) )
 	{
 		case 1:
-			mes "^3355FF*Clatter Clatter*^000000";
+			mes "^3355FF*喀啦喀啦*^000000";
 			next;
-			mes "^3355FFThe light emanating from";
-			mes "the groove distorts and";
-			mes "the column starts to shake.";
-			mes "You hear a faint rumbling";
-			mes "from inside the column.^000000";
+			mes "^3355FF從凹槽散發出的光芒";
+			mes "開始扭曲，";
+			mes "柱子也開始震動。";
+			mes "你聽見柱子內部傳來";
+			mes "微弱的轟隆聲。^000000";
 			specialeffect EF_WINDHIT;
 			next;
-			mes "*Ggghhhhhzzzz!*";
-			mes "*BAM!*";
+			mes "*嘎啊啊啊……！*";
+			mes "*砰！*";
 			next;
-			mes "^3355FFThe light shining from";
-			mes "the column's groove grows";
-			mes "brighter as you feel the";
-			mes "ground beneath your feet";
-			mes "begin to slowly sink away...^000000";
+			mes "^3355FF從柱子凹槽中";
+			mes "射出的光芒越來越";
+			mes "明亮，同時你感覺到";
+			mes "腳下的地面";
+			mes "開始慢慢下陷……^000000";
 			next;
 			specialeffect EF_BOWLINGBASH;
 			specialeffect2 EF_PORTAL;
@@ -123,20 +123,20 @@ hu_fild05,171,211,0	script	Column#abyss2	111,1,1,{
 			end;
 
 		case 2:
-			mes "^3355FF*Ppppsssh!*";
-			mes "You accidentally";
-			mes "broke the item.^000000";
+			mes "^3355FF*噗嗤！*^000000";
+			mes "你不小心";
+			mes "弄壞了道具。^000000";
 			specialeffect EF_WINDHIT;
 			next;
-			mes "^3355FF*Gggggggghhhhhhhhzzzzzzjjjjhh!*^000000";
+			mes "^3355FF*轟隆隆隆隆隆！*^000000";
 			next;
-			mes "^3355FFThe light emanating from";
-			mes "the groove distorts and";
-			mes "the column starts to shake.";
-			mes "The tremors in the ground";
-			mes "make it difficult to stand";
-			mes "steadily, but suddently you";
-			mes "are warped somewhere else...^000000";
+			mes "^3355FF從凹槽散發出的光芒";
+			mes "開始扭曲，";
+			mes "柱子也開始震動。";
+			mes "地面的震動";
+			mes "讓你難以";
+			mes "站穩腳步，但突然間你";
+			mes "被傳送到其他地方……^000000";
 			next;
 			specialeffect EF_BOWLINGBASH;
 			specialeffect2 EF_PORTAL;

@@ -65,8 +65,6 @@ Thumbs.db
 /db/import
 
 # /conf/
-/conf/import
-/conf/msg_conf/import
 
 # /lib
 /lib
@@ -150,3 +148,22 @@ Thumbs.db
 
 # generated files
 generated
+
+# Python NPC translation runtime files
+**/__pycache__/
+*.py[cod]
+/db/translated/.npc_translation.lock
+/db/translated/database_zh-TW.lua
+/db/translated/pretranslate_state_zh-TW.json
+/db/translated/review_queue_zh-TW.jsonl
+
+# Visual Studio / MSBuild generated intermediates
+*.obj
+*.pch
+*.idb
+*.res
+*.exp
+*.recipe
+*.lastbuildstate
+*.tlog/
+*.vcxproj.FileListAbsolute.txt

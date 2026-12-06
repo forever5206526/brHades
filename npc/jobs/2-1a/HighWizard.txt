@@ -20,67 +20,67 @@ valkyrie,44,47,5	script	High Wizard#Valkyrie	735,{
 		set .@karma_d,rand(1,10);
 		if (.@karma_d > 4) {
 			mes "[High Wizard]";
-			mes "Congratulations.";
-			mes "Honor to the warriors!";
+			mes "恭喜你。";
+			mes "向勇士致敬！";
 			close;
 		}
 		mes "[High Wizard]";
-		mes "We High Wizards have";
-		mes "the responsibility of";
-		mes "using our destructive magic";
-		mes "for the right purposes.";
+		mes "我們高階魔法師有";
+		mes "責任";
+		mes "將破壞性的魔法";
+		mes "用於正途。";
 		next;
 		mes "[High Wizard]";
 		mes "A lifetime of training";
-		mes "is required before becoming";
-		mes "a High Wizard. Can you imagine";
-		mes "what would happen if our power";
-		mes "was placed in the wrong hands?!";
+		mes "這是成為";
+		mes "高階魔法師的必要條件。你能想像";
+		mes "如果我們的力量";
+		mes "落入錯誤的人手中，會發生什麼事嗎？！";
 		close;
 	}
 	else if (ADVJOB == Job_High_Wizard && Class == Job_Mage_High && JobLevel > 39) {
 		mes "[High Wizard]";
-		mes "It is time.";
-		mes "And Midgard has";
-		mes "need of those who can";
-		mes "wield the strongest of magic...";
+		mes "時候到了。";
+		mes "而米德加爾特需要";
+		mes "能夠";
+		mes "駕馭最強大魔法的人……";
 		next;
 		mes "[High Wizard]";
-		mes "Would you like to";
+		mes "你願意";
 		mes "become a High Wizard?";
 		next;
-		if (select("No.:Yes.") == 1) {
+		if (select("否。:是。") == 1) {
 			mes "[High Wizard]";
-			mes "When you're ready,";
-			mes "feel free to come back.";
-			mes "Honors to the warriors!";
+			mes "等你準備好了，";
+			mes "隨時歡迎再回來。";
+			mes "榮耀歸於勇士！";
 			close;
 		}
 		if (SkillPoint) {
 			mes "[High Wizard]";
-			mes "It is still possible for you to learn more skills. Please use";
-			mes "all of your remaining Skill Points before returning to me.";
+			mes "你仍然可以學習更多技能。請先用完";
+			mes "所有剩餘技能點，再回來找我。";
 			close;
 		}
 		jobchange Job_high_Wizard;
 		set ADVJOB,0;
 		mes "[High Wizard]";
-		mes "Congratulations.";
-		mes "As a High Wizard,";
-		mes "I hope use you use";
-		mes "your powers to bring";
-		mes "peace to the oppressed.";
+		mes "恭喜你。";
+		mes "身為超魔導師，";
+		mes "希望你能運用";
+		mes "自己的力量帶來";
+		mes "和平，讓受壓迫者獲得解脫。";
 		close;
 	}
 	mes "[High Wizard]";
-	mes "Welcome";
-	mes "to Valhalla,";
-	mes "the Hall of Honor.";
+	mes "歡迎";
+	mes "前往瓦爾哈拉，";
+	mes "榮耀殿堂。";
 	next;
 	mes "[High Wizard]";
-	mes "Please make";
-	mes "yourself comfortable";
-	mes "while you are here.";
-	mes "Honor to the warriors!";
+	mes "請讓自己";
+	mes "放鬆自在";
+	mes "趁你還在這裡。";
+	mes "向勇士致敬！";
 	close;
 }

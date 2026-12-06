@@ -175,7 +175,7 @@ prt_church,184,41,4	script	Cleric#aco	60,{
 			mes "May the grace of God brighten your path and guide you on your journey of penance.";
 			close;
 		}
-		mes "Hmm...";
+		mes "嗯……";
 		mes "Your name is on the list and you've proven your qualification.";
 		next;
 		mes "[Father Mareusis]";
@@ -352,7 +352,7 @@ moc_fild07,41,355,4	script	Ascetic#2aco	95,{
 				end;
 			}
 			else {
-				mes "Ah...!";
+				mes "啊……！";
 				mes "You must be one";
 				mes "of the Acolyte applicants.";
 				mes "I sincerely welcome you.";
@@ -362,7 +362,7 @@ moc_fild07,41,355,4	script	Ascetic#2aco	95,{
 				mes "" + strcharinfo(0) + "? Let's see...";
 				next;
 				mes "[Mother Mathilda]";
-				mes "Hmm...";
+				mes "嗯……";
 				mes "It seems your name";
 				mes "is not on my list...";
 				next;
@@ -379,7 +379,7 @@ moc_fild07,41,355,4	script	Ascetic#2aco	95,{
 	else if (BaseJob == Job_Acolyte) callfunc "F_MotherMart";
 	else {
 		if (BaseJob == Job_Priest) {
-			mes "Hello there~";
+			mes "你好呀～";
 			next;
 			mes "[Mother Mathilda]";
 			mes "How is your practice coming along? I certainly hope you're enjoying living in the grace of God.";
@@ -409,7 +409,7 @@ prt_fild00,208,218,6	script	Ascetic#3aco	98,{
 				mes "Whatever you are,";
 				mes "you look like an";
 				mes "Acolyte applicant.";
-				mes "Right?";
+				mes "對吧？";
 				next;
 				mes "[Father Yosuke]";
 				mes "Not bad, not bad. You withstood the penance trial pretty well.";
@@ -444,7 +444,7 @@ prt_fild00,208,218,6	script	Ascetic#3aco	98,{
 			}
 		}
 		else {
-			mes "You...";
+			mes "你……";
 			mes "Novice.";
 			mes "There something";
 			mes "you wanna tell me?";

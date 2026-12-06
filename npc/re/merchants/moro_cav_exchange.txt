@@ -102,7 +102,7 @@ moro_cav,34,65,5	script	Expert Enchanter Byrnes	1_M_03,{
 	disable_items;
 	mes "[Byrnes]";
 	mes "Have you heard of Hero Ring? Only true heroes deserve to possess that magnificent ring, and I've been waiting for one.";
-	mes "What can I do for you?";
+	mes "有什麼可以為你效勞的嗎？";
 	next;
 	switch( select( "Enchant Hero Ring.", "Reset Enchantments on Hero Ring.", "Cancel." ) ) {
 	case 1:

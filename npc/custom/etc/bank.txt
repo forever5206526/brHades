@@ -18,29 +18,29 @@
 prontera,132,217,5	script	Banker	109,{
 	set @cost,500;
 	mes "[Banker]";
-	mes "Welcome to the First Bank of Prontera. How can I help you today?";
+	mes "歡迎來到 Prontera 第一銀行。今天有什麼能為你效勞？";
 	next;
-	switch(select("I'd like to make a deposit.:I'd like to make a withdrawal.:What's my current balance?:Cancel")) {
+	switch(select("我要存款:我要提款:查詢目前餘額:取消")) {
 	case 1:
 		mes "[Banker]";
-		mes "Very well... How much would you like to deposit? The maximum you can deposit at once is 999,999 Zeny.";
+		mes "好的……你想存入多少 Zeny？單次最高存款額為 999,999 Zeny。";
 		next;
 		if (@cost > 0) {
 			mes "[Banker]";
-			mes "Oh, and do realize there is a " +@cost + " Zeny charge on all transactions!";
+			mes "另外請注意，每筆交易都會收取 " +@cost + " Zeny 的手續費！";
 			next;
 		}
 		input @deposit;
 		if (@deposit < 1) {
-			mes "Make sure you ask me to deposit a real amount.";
+			mes "請輸入有效的存款金額。";
 			close;
 		}
 		else if (@deposit > Zeny) {
-			mes "It does not appear like you have the amount of zeny you're trying to deposit!";
+			mes "你的 Zeny 似乎不足，無法存入指定金額！";
 			close;
 		}
 		else if (@deposit > (Zeny - @cost)) {
-			mes "You need " + @cost + " Zeny to cover the transaction fee!";
+			mes "你還需要 " + @cost + " Zeny 才能支付交易手續費！";
 			close;
 		}
 		else {
@@ -48,35 +48,35 @@ prontera,132,217,5	script	Banker	109,{
 			set Zeny,Zeny - @cost;
 			set #bankstorage,#bankstorage + @deposit;
 			mes "[Banker]";
-			mes "Thank you very much... Your zeny is in good hands.";
+			mes "非常感謝……你的 Zeny 交給我保管，請放心。";
 			close;
 		}
 	case 2:
 		mes "[Banker]";
-		mes "Very well... How much would you like to withdraw? The maximum you can withdraw at one time is 999,999 Zeny";
+		mes "好的……你想提領多少 Zeny？單次最高提款額為 999,999 Zeny。";
 		next;
 		if (@cost > 0) {
 			mes "[Banker]";
-			mes "Oh, and do realize there is a " +@cost + " Zeny charge on all transactions!";
+			mes "另外請注意，每筆交易都會收取 " +@cost + " Zeny 的手續費！";
 			next;
 		}
 		input @withdrawl;
 		if (@withdrawl < 1) {
-			mes "Please don't play games. I need a real amount to withdraw.";
+			mes "請不要開玩笑，請輸入有效的提款金額。";
 			close;
 		}
 		else if (@withdrawl > #bankstorage) {
-			mes "You only have ^00FF00" + callfunc("F_InsertComma",#bankstorage) +"^000000 zeny in your account!";
+			mes "你的帳戶目前只有 ^00FF00" + callfunc("F_InsertComma",#bankstorage) +"^000000 Zeny！";
 			close;
 		}
 		else if ((@cost > Zeny) && ((Zeny + @withdrawl) > @cost)) {
 			mes "[Banker]";
-			mes "You don't have the Zeny for the transaction fee right now. Would you like me to take the fee directly from your withdrawal?";
+			mes "你目前沒有足夠的 Zeny 支付手續費。要不要直接從提款金額中扣除手續費？";
 			next;
-			switch(select("Yes please.:No, Thanks")){
+			switch(select("是，請扣除。:不用了，謝謝。")){
 			case 1:
 				mes "[Banker]";
-				mes "Removing " + @cost + " from your withdrawal to cover the deposit fee...";
+				mes "正在從你的提款金額中扣除 " + @cost + " 以支付交易手續費……";
 				set @withdrawl,@withdrawl - @cost;
 				set #bankstorage,#bankstorage - @cost;
 				set @cost,0;
@@ -85,11 +85,11 @@ prontera,132,217,5	script	Banker	109,{
 				set Zeny,Zeny + @withdrawl;
 				set #bankstorage,#bankstorage - @withdrawl;
 				mes "[Banker]";
-				mes "There's your Zeny. Have a good day.";
+				mes "這是你的 Zeny。祝你有美好的一天。";
 				close;
 			case 2:
 				mes "[Banker]";
-				mes "Very well... come again soon.";
+				mes "好的……歡迎下次再來。";
 				close;
 			}
 		}
@@ -98,21 +98,21 @@ prontera,132,217,5	script	Banker	109,{
 			set Zeny,Zeny + @withdrawl;
 			set #bankstorage,#bankstorage - @withdrawl;
 			mes "[Banker]";
-			mes "There's your Zeny. Have a good day.";
+			mes "這是你的 Zeny。祝你有美好的一天。";
 			close;
 		}
 	case 3:
 		mes "[Banker]";
-		mes "Hmmmm... let me check some paper work.";
+		mes "嗯……讓我查一下帳目。";
 		next;
-		mes "*Rustle, Rustle*";
+		mes "*沙沙、沙沙*";
 		next;
 		mes "[Banker]";
-		mes "You currently have " + callfunc("F_InsertComma",#bankstorage) + " Zeny in your account.";
+		mes "你目前的帳戶餘額為 " + callfunc("F_InsertComma",#bankstorage) + " Zeny in your account.";
 		close;
 	case 4:
 		mes "[Banker]";
-		mes "Very well... come again soon.";
+		mes "好的……歡迎下次再來。";
 		close;
 	}
 }

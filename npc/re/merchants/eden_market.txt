@@ -405,7 +405,7 @@ paramk,103,17,3	script	Market Guard#1	4_M_YOUNGKNIGHT,{
 	callfunc("F_CoolDown", 5);
 	switch (atoi(strnpcinfo(2))) {
 	default:
-		npctalk "Welcome.";
+		npctalk "歡迎光臨。";
 		break;
 	case 3:
 		npctalk "Welcome to the Eden Market Group.";
@@ -546,7 +546,7 @@ paramk,71,15,3	script	Heimhunter#hei	4_GEFFEN_11,{
 			end;
 		}
 		mes "[Heimhunter]";
-		mes "As you wish.";
+		mes "隨你所願。";
 		close;
 	} else { // holiday
 		mes "[Heimhunter]";
@@ -632,7 +632,7 @@ paramk,65,30,3	script	Miffy#wp01	4_F_LGTGIRL,{
 // Nelsha
 paramk,70,31,3	script	Nelsha#wp02	4_M_SITDOWN,{
 	mes "[Nelsha]";
-	mes "Hello.";
+	mes "你好。";
 	mes "This is 'Strong Friends', where a range of basic weapons are available for your perusal.";
 	next;
 	setarray .@shopname$[0], "para_wp01", "para_wp02", "para_wp03", "para_wp04", "para_wp05";
@@ -681,7 +681,7 @@ paramk,78,31,3	script	Coco#arm01	4_F_SITDOWN,{
 		end;
 	case 3:
 		mes "[Coco]";
-		mes "Come again.";
+		mes "歡迎再來。";
 		close;
 	}
 }
@@ -752,7 +752,7 @@ paramk,94,32,3	script	Lapelt#hat01	4_M_LGTMAN,{
 		end;
 	case 3:
 		mes "[Lapelt]";
-		mes "Goodbye.";
+		mes "再見。";
 		close;
 	}
 }
@@ -807,7 +807,7 @@ paramk,100,30,3	script	Head Pharmacist#ptn01	4_F_SCIENCE,{
 paramk,106,32,3	script	Johanna#ptn02	4_M_BRZ_JACI,{
 	mes "[Johanna]";
 	mes "Welcome to 'Meds for Pharmacists'.";
-	mes "What do you need?";
+	mes "你需要什麼？";
 	next;
 	switch (select("Look at items.:Sell items.:Days of Operation.:Cancel.")) {
 	case 1:
@@ -835,7 +835,7 @@ paramk,106,32,3	script	Johanna#ptn02	4_M_BRZ_JACI,{
 		close;
 	case 4:
 		mes "[Johanna]";
-		mes "Goodbye.";
+		mes "再見。";
 		close;
 	}
 }
@@ -941,14 +941,14 @@ paramk,118,31,3	script	Manager Parayo#itm02	4_F_KHELLISIA,{
 		case 3:
 			mes "[Parayo]";
 			mes "Thank you for being a loyal customer of 'We-Have-Everything'.";
-			mes "Come again.";
+			mes "歡迎再來。";
 			close;
 		}
 	} else { // holiday
 		mes "[Parayo]";
 		mes "Hello, this is 'We-Have-Everything'.";
 		mes "Wednesdays are Eden Market Group official holidays, so we are not open during this time.";
-		mes "Goodbye.";
+		mes "再見。";
 		close;
 	}
 }
@@ -1253,7 +1253,7 @@ paramk,127,88,3	script	Sobok the Cook#fd01	4_M_CHNCOOK,{
 	mes "[Sobok]";
 	mes .@talk$;
 	next;
-	if (select("Yes:No") == 2)
+	if (select("是:否") == 2)
 		close;
 	if (Zeny < .@zeny) {
 		mes "[Sobok]";
@@ -1553,7 +1553,7 @@ paramk,83,98,3	script	[Manbok Groceries]#fod00	HIDDEN_NPC,{
 paramk,87,101,3	script	Manbok#fod01	1_M_03,{
 	if ($event_paramk > 0) {
 		mes "[Manbok]";
-		mes "Welcome.";
+		mes "歡迎光臨。";
 		mes "If you need cooking ingredients, you have come to the right place.";
 		next;
 		switch (select("Advanced cooking ingredients.:Sauces and spies.:Sell items.:Cancel.")) {
@@ -1614,7 +1614,7 @@ paramk,93,98,3	script	Ma-Ma-Ma-Ma#mag	HIDDEN_NPC,{
 paramk,95,102,3	script	Madoha#mag01	4_M_SAGE_A,{
 	if ($event_paramk > 0) {
 		mes "[Madoha]";
-		mes "Welcome.";
+		mes "歡迎光臨。";
 		mes "This is Ma-Ma-Ma-Ma the Magical Store, run by the Ma brothers, helping non-Mages use magic.";
 		next;
 		mes "[Madoha]";
@@ -1743,7 +1743,7 @@ paramk,124,97,3	script	Gecko the Trainer#unm01	4_M_DESERT,{
 	case Job_Baby_Rune_Knight:
 		mes "Welcome. Would you like to rent a Dragon?";
 		next;
-		if (select("Yes:No") == 2) {
+		if (select("是:否") == 2) {
 			mes "[Gecko the Trainer]";
 			mes "I see. Then have a great day.";
 			close;
@@ -1759,7 +1759,7 @@ paramk,124,97,3	script	Gecko the Trainer#unm01	4_M_DESERT,{
 			close;
 		} else if (ismounting()) {
 			mes "[Gecko the Trainer]";
-			mes "Please remove your cash mount.";
+			mes "請先解除你的商城坐騎。";
 			close;
 		}
 		setdragon;
@@ -1770,7 +1770,7 @@ paramk,124,97,3	script	Gecko the Trainer#unm01	4_M_DESERT,{
 	case Job_Baby_Royal_Guard:
 		mes "Welcome. Would you like to rent a Gryphon?";
 		next;
-		if (select("Yes:No") == 2) {
+		if (select("是:否") == 2) {
 			mes "[Gecko the Trainer]";
 			mes "I see. Then have a great day.";
 			close;
@@ -1787,7 +1787,7 @@ paramk,124,97,3	script	Gecko the Trainer#unm01	4_M_DESERT,{
 		}
 		if (ismounting()) {
 			mes "[Gecko the Trainer]";
-			mes "Please remove your cash mount.";
+			mes "請先解除你的商城坐騎。";
 			close;
 		}
 		setriding;
@@ -1827,51 +1827,51 @@ paramk,130,98,3	script	Mist the Hunter#unm03	4_M_JOB_HUNTER,{
 	mes "[Mist, the Hunter]";
 	if (BaseJob == Job_Hunter) {
 		if (checkoption(Option_Wug) || checkoption(Option_Wugrider)) {
-			mes "Um...";
-			mes "You can't rent a Falcon";
-			mes "until you dismiss your warg first!";
+			mes "嗯……";
+			mes "你不能租用獵鷹";
+			mes "必須先解除狼的召喚！";
 			close;
 		}
-		mes "Do you need a Falcon?";
-		mes "You can rent your own";
-		mes "trusty bird of prey for a";
-		mes "fee of just " + .@price + " zeny~";
+		mes "你需要獵鷹嗎？";
+		mes "你可以租用一隻";
+		mes "可靠的猛禽夥伴，租金";
+		mes "只要 " + .@price + " zeny~";
 		next;
 		switch (select("Rent Falcon.:Buy a Falcon Flute.:Cancel.")) {
 		case 1:
 			if (checkwug()) {
 				mes "[Mist, the Hunter]";
-				mes "Um...";
-				mes "You can't rent a Falcon";
-				mes "until you dismiss your warg first!";
+				mes "嗯……";
+				mes "你不能租用獵鷹";
+				mes "必須先解除狼的召喚！";
 				close;
 			}
 			if (Zeny < .@price) {
 				mes "[Mist, the Hunter]";
-				mes "What is this?";
+				mes "這是什麼？";
 				mes "You don't have";
-				mes "enough zeny?!";
-				mes "You better start";
-				mes "hunting money";
-				mes "instead of monsters~";
+				mes "足夠的 Zeny？！";
+				mes "你最好開始";
+				mes "賺錢，";
+				mes "而不是魔物～";
 				close;
 			}
 			if (getskilllv("HT_FALCON") == 0) {
 				mes "[Mist, the Hunter]";
-				mes "Gosh~";
-				mes "Go learn how to";
-				mes "manage a Falcon";
-				mes "first! I can't rent one";
-				mes "to you if you can't";
-				mes "handle it, you know.";
+				mes "天啊～";
+				mes "先去學習如何";
+				mes "管理獵鷹，";
+				mes "否則我現在無法租給你。";
+				mes "如果你無法";
+				mes "應付，就別勉強。";
 				close;
 			}
 			if (checkfalcon()) {
 				mes "[Mist, the Hunter]";
-				mes "Um...";
+				mes "嗯……";
 				mes "You already have";
-				mes "a Falcon. It's right";
-				mes "there, can't you see it?";
+				mes "一隻獵鷹了。牠就在";
+				mes "那裡，你沒看到嗎？";
 				close;
 			}
 			Zeny -= .@price;
@@ -1944,11 +1944,11 @@ paramk,130,98,3	script	Mist the Hunter#unm03	4_M_JOB_HUNTER,{
 			close;
 		}
 	} else {
-		mes "Young fool!";
-		mes "Falcons can only";
-		mes "be used by Hunters";
-		mes "and Snipers, capish?";
-		mes "...Heh heh, jealous?";
+		mes "小傻瓜！";
+		mes "獵鷹只能";
+		mes "由獵人";
+		mes "與神射手使用，懂了嗎？";
+		mes "……嘿嘿，嫉妒了嗎？";
 		close;
 	}
 }

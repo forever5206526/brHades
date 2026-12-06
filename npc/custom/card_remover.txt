@@ -22,12 +22,12 @@ prt_in,28,73,4	script	Wise Old Woman#eAcustom	78,{
 
 	disable_items;
 	mes "[Wise Old Woman]";
-	mes "Good day, young one. I have the power to remove cards that you have compounded onto your equipment. Does this idea please you?";
+	mes "日安，年輕人。我有能力將你鑲嵌在裝備上的卡片取出。你有興趣嗎？";
 	next;
-	switch(select("Yes, it does.:What do you charge?:No thanks.")) {
+	switch(select("是的，我有興趣。:你的收費是多少？:不用了，謝謝。")) {
 	case 1:
 		mes "[Wise Old Woman]";
-		mes "Very well. Which item shall I examine for you?";
+		mes "很好。你想讓我檢查哪件道具？";
 		next;
 
 		setarray .@indices[1], EQI_HEAD_TOP, EQI_ARMOR, EQI_HAND_L, EQI_HAND_R, EQI_GARMENT, EQI_SHOES, EQI_ACC_L, EQI_ACC_R, EQI_HEAD_MID, EQI_HEAD_LOW;
@@ -39,45 +39,45 @@ prt_in,28,73,4	script	Wise Old Woman#eAcustom	78,{
 		set .@part, .@indices[ select(.@menu$) ];
 		if(!getequipisequiped(.@part)) {
 			mes "[Wise Old Woman]";
-			mes "Young one... Your not wearing anything there that I can remove cards from.";
+			mes "年輕人……你身上沒有任何可以取出卡片的裝備。";
 			close;
 		}
 		if(getequipcardcnt(.@part) == 0) {
 			mes "[Wise Old Woman]";
-			mes "Young one... There are no cards compounded on this item. I can do nothing with it, I'm afraid.";
+			mes "年輕人……這件道具沒有鑲嵌卡片。恐怕我無能為力。";
 			close;
 		}
 		set .@cardcount,getequipcardcnt(.@part);
 		
 		if (!checkweight(1202,(.@cardcount+1))) { 
-			mes "^3355FFJust a minute!";
-			mes "I can't offer any of my";
-			mes "services to you because";
-			mes "you're carrying too much";
-			mes "stuff. Put your extra items in";
-			mes "Kafra Storage and come again~";
+			mes "^3355FF等一下！";
+			mes "我無法為你提供任何";
+			mes "服務，因為你目前";
+			mes "攜帶的物品";
+			mes "太多了。請將多餘物品存入";
+			mes "卡普拉倉庫後再來找我～";
 			close;
 		}
 		mes "[Wise Old Woman]";
-		mes "This item has " + .@cardcount + " cards compounded on it. To perform my magic, I will need " + (.zenycost+(.@cardcount * .percardcost)) + " zeny, a ^0000FFStar Crumb^000000, and a ^0000FFYellow Gemstone^000000.";
+		mes "這件道具上有 " + .@cardcount + " cards compounded on it. To perform my magic, I will need " + (.zenycost+(.@cardcount * .percardcost)) + " zeny, a ^0000FFStar Crumb^000000, and a ^0000FFYellow Gemstone^000000.";
 		next;
-		if(select("Very well. Do it.:Never mind.") == 2) {
+		if(select("好，請開始。:算了。") == 2) {
 			mes "[Wise Old Woman]";
-			mes "Very well. Return at once if you seek my services.";
+			mes "很好。若還需要我的服務，隨時可以再來。";
 			close;
 		}
 		if((zeny < (.zenycost+(.@cardcount * .percardcost))) || (countitem(1000) < 1) || (countitem(715) < 1)) {
 			mes "[Wise Old Woman]";
-			mes "You do not have all the items I require to work my magic, child. Come again when you do.";
+			mes "孩子，你沒有帶齊施展魔法所需的材料。準備好後再來吧。";
 			close;
 		}
 		mes "[Wise Old Woman]";
-		mes "Before I begin, I must warn you--I may fail. If I do, I may destroy the cards, the item, or both. I do not give refunds. That being said, which is more important to you: The cards, or the item?";
+		mes "開始之前，我必須先提醒你：我有可能失敗。若失敗，卡片、道具，或兩者都有可能被摧毀。我不提供退款。那麼，對你來說哪個比較重要？卡片還是道具？";
 		next;
-		switch(select("I changed my mind about this.:The item.:The cards.")) {
+		switch(select("我改變主意了。:道具。:卡片。")) {
 		case 1:
 			mes "[Wise Old Woman]";
-			mes "Very well. Return at once if you seek my services.";
+			mes "很好。若還需要我的服務，隨時可以再來。";
 			close;
 		case 2:
 			set .@failtype,1;
@@ -86,7 +86,7 @@ prt_in,28,73,4	script	Wise Old Woman#eAcustom	78,{
 			set .@failtype,2;
 		}
 		mes "[Wise Old Woman]";
-		mes "Very well. I shall begin.";
+		mes "很好。那我開始了。";
 		set Zeny, Zeny - (.zenycost+(.@cardcount * .percardcost));
 		delitem 1000,1; //Star_Crumb
 		delitem 715,1; //Yellow_Gemstone
@@ -102,7 +102,7 @@ prt_in,28,73,4	script	Wise Old Woman#eAcustom	78,{
 				next;
 				failedremovecards .@part,0;
 				mes "[Wise Old Woman]";
-				mes "The process was a total failure. I am afraid the item and the cards were destroyed.";
+				mes "整個過程完全失敗了。很遺憾，道具和卡片都被摧毀了。";
 				close;
 			}
 
@@ -111,7 +111,7 @@ prt_in,28,73,4	script	Wise Old Woman#eAcustom	78,{
 					next;
 					failedremovecards .@part,1;
 					mes "[Wise Old Woman]";
-					mes "While I have managed to remove the cards from the item, they were destroyed in the process. The item, however, is okay.";
+					mes "我成功將卡片從道具上取下，但卡片在過程中被摧毀了。不過，道具本身完好無損。";
 					close;
 				}
 
@@ -119,7 +119,7 @@ prt_in,28,73,4	script	Wise Old Woman#eAcustom	78,{
 					next;
 					failedremovecards .@part,2;
 					mes "[Wise Old Woman]";
-					mes "Most unfortunate. I succeeded at removing the cards, but the item itself was destroyed in the process.";
+					mes "真是不幸。我成功取出了卡片，但道具本身卻在過程中被摧毀了。";
 					close;
 				}
 			}
@@ -129,21 +129,21 @@ prt_in,28,73,4	script	Wise Old Woman#eAcustom	78,{
 			next;
 			failedremovecards .@part,3;
 			mes "[Wise Old Woman]";
-			mes "I have failed to remove the cards. Luckily, however, both the item and the cards are still okay.";
+			mes "我未能取出卡片。幸運的是，道具和卡片都仍然完好。";
 			close;
 		}
 		next;
 		successremovecards .@part;
 		mes "[Wise Old Woman]";
-		mes "The process was a success. Here are your cards and your item. Farewell.";
+		mes "作業成功了。這是你的卡片和道具，再見。";
 		close;
 	case 2:
 		mes "[Wise Old Woman]";
-		mes "I charge a flat fee of "+callfunc("F_InsertComma",.zenycost)+" zeny, plus "+callfunc("F_InsertComma",.percardcost)+" zeny for each card I remove from the item. In addition, I need a star crumb and a yellow gemstone to work my magic.";
+		mes "我的服務固定收費為 "+callfunc("F_InsertComma",.zenycost)+" zeny, plus "+callfunc("F_InsertComma",.percardcost)+" zeny for each card I remove from the item. In addition, I need a star crumb and a yellow gemstone to work my magic.";
 		close;
 	case 3:
 		mes "[Wise Old Woman]";
-		mes "Very well. Return at once if you seek my services.";
+		mes "很好。若還需要我的服務，隨時可以再來。";
 		close;
 	}
 }

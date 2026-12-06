@@ -46,7 +46,7 @@ dali02,142,81,3	script	Dimensional Device#air1	PORTAL,{
 		mes "^ff0000This Memorial Dungeon is only for 1 person. Only the party leader can enter.^000000";
 		close;
 	}
-	.@s = select( "Power Up the Device", "Use the Device", "Cancel" );
+	.@s = select( "Power Up the Device", "Use the Device", "取消" );
 	if (is_party_leader(.@party_id) == false) {
 		mes "^ff0000This Memorial Dungeon is only for 1 person. Only the party leader can enter.^000000";
 		close;
@@ -80,7 +80,7 @@ dali02,142,81,3	script	Dimensional Device#air1	PORTAL,{
 			mes "^ff0000The party leader has not used the device.^000000";
 			close;
 		case IE_OTHER:
-			mes "An unknown error has occurred.";// Custom
+			mes "發生未知錯誤。";// Custom
 			close;
 		}
 	case 3:
@@ -219,15 +219,15 @@ dali02,142,81,3	script	Dimensional Device#air1	PORTAL,{
 		mes "Something is coming this way...";
 		next;
 		cutin "",255;
-		mes "[Guard]";
+		mes "[守衛]";
 		mes "Alert!! Alert!! A large Wyvern unit at 7 o'clock!!";
 		next;
 		cutin "fly_felrock2",2;
 		mes "[Captain Ferlock]";
-		mes "What?!";
+		mes "什麼？！";
 		next;
 		cutin "",255;
-		mes "[Guard]";
+		mes "[守衛]";
 		mes "Gre...Gremlins!! Gremlins have landed from the Wyvern!!";
 		for ( .@i = 1; .@i <= 8; .@i++ )
 			enablenpc instance_npcname("Gremlin#" + .@i + "air1");
@@ -259,7 +259,7 @@ dali02,142,81,3	script	Dimensional Device#air1	PORTAL,{
 		mes "It's PARTY TIME~!!";
 		next;
 		cutin "",255;
-		mes "[Guard]";
+		mes "[守衛]";
 		mes "Cap..Captain! This is serious!";
 		mes "Gremlins are all over the ship!!";
 		next;
@@ -279,7 +279,7 @@ dali02,142,81,3	script	Dimensional Device#air1	PORTAL,{
 		mes "We're at an altitude of 8000!! Even a minor malfunction could lead to a deadly crash!";
 		next;
 		cutin "",255;
-		mes "[Guard]";
+		mes "[守衛]";
 		mes "Argh!! Rear engine number 1!!";
 		mes "...This is serious! They are heading towards the engine room! We have to protect the Rune Engine!!";
 		next;
@@ -508,13 +508,13 @@ OnMyMobDead:
 }
 
 1@air1,93,193,3	script	Airship Crew#1air1	4_M_EIN_SOLDIER,{
-	mes "[Airship Crew]";
+	mes "[飛空艇組員]";
 	mes "This is the entrance to the engine room. Stop them from getting in!";
 	close;
 }
 
 1@air1,22,182,7	script	Airship Crew#2air1	4_M_EIN_SOLDIER,{
-	mes "[Airship Crew]";
+	mes "[飛空艇組員]";
 	mes "Damn... There are too many of them! The engine room could get overrun!!";
 	close;
 }
@@ -868,7 +868,7 @@ OnExplosion2:
 	next;
 	cutin "ep14_roki02",2;
 	mes "[Loki]";
-	mes "Hm...";
+	mes "嗯……";
 	mes "My new clothes are ruined...";
 	next;
 	cutin "h_arcana02",2;
@@ -962,7 +962,7 @@ OnMyMobDead:
 	cutin "",255;
 	mes "- Bang! Babang! Bang!";
 	next;
-	mes "[Guard]";
+	mes "[守衛]";
 	mes "Arrgh... the en..engine!";
 	next;
 	cutin "fly_felrock2",2;
@@ -1085,7 +1085,7 @@ OnTimer6000:
 	mes "What are you looking at? Here, come up...";
 	next;
 	cutin "",255;
-	mes "[Guard]";
+	mes "[守衛]";
 	mes "All engines confirmed halted!!";
 	mes "We have to quickly escape!";
 	next;

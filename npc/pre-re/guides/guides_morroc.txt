@@ -33,7 +33,7 @@ morocc,153,286,6	script	Guide#moc::MocGuide	707,{
 		switch(select("City Guide:Remove Marks from Mini-Map:Notice:Cancel")) {
 		case 1:
 			mes "[Morocc Guide]";
-			mes "Please select";
+			mes "請選擇";
 			mes "a location from";
 			mes "the following menu.";
 			if (.@compass_check == 0) {

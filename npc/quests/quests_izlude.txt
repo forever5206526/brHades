@@ -22,14 +22,14 @@
 	if (MISC_QUEST & 16) {
 		mes "[Edgar]";
 		mes "So are you heading to Alberta again? Let me give you the same discount and only charge 250 Zeny, just like the last time.";
-		mes "How's that sound?";
+		mes "你覺得如何？";
 		next;
 		if (select("Alrighty~!:Why are you being so nice to me?!") == 1) {
 			if (Zeny < 250) {
 				mes "[Edgar]";
-				mes "Um...";
+				mes "嗯……";
 				mes "This isn't";
-				mes "enough money.";
+				mes "足夠的錢。";
 				mes "Why don't you go";
 				mes "get some more cash?";
 				close ;
@@ -64,7 +64,7 @@
 			close;
 		}
 		mes "[Edgar]";
-		mes "Okay...";
+		mes "好的……";
 		mes "You don't want to walk AND you've got no cash, but you still want to go there? Oh geez...";
 		next;
 		mes "[Edgar]";
@@ -74,9 +74,9 @@
 			set MISC_QUEST,MISC_QUEST | 16;
 			if (Zeny < 250) {
 				mes "[Edgar]";
-				mes "Um...";
+				mes "嗯……";
 				mes "This isn't";
-				mes "enough money.";
+				mes "足夠的錢。";
 				mes "Go and get";
 				mes "some more.";
 				close;

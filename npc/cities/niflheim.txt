@@ -1,15 +1,15 @@
 //===== rAthena Script =======================================
-//= Niflheim Script
+//= 尼芙菲姆 NPC 腳本
 //===== By: ==================================================
 //= Fyrien, Dizzy, PKGINGO
-//= Official NPCs translated and re-edited by Celest
+//= 官方 NPC 由 Celest 翻譯並重新編輯
 //===== Current Version: =====================================
 //= 1.5
 //===== Compatible With: =====================================
-//= rAthena Project
+//= rAthena 專案
 //===== Description: =========================================
-//= [Official Conversion]
-//= Official NPC's for Niflheim
+//= [官方版本轉換]
+//= 尼芙菲姆官方 NPC
 //= 1.01 Splitted file(guides, shops). Fixed rand() bugs,
 //=      missing labels bugs, optimization [Lupus]
 //= 1.03 fixed end; -> close;
@@ -30,41 +30,41 @@
 
 niflheim,52,147,3	script	Keedz#nif	796,{
 	mes "[Keedz]";
-	mes "I don't allow any living person";
-	mes "to come in this place!";
+	mes "我不允許任何活人";
+	mes "踏入這個地方！";
 	close;
 }
 
 niflheim,195,211,6	script	Gigantia#nif	796,3,3,{
 	if (isequipped(5038) || isequipped(2257) || isequipped(2256)) {
 		mes "[" + strcharinfo(0) + "]";
-		mes "What's up?";
+		mes "怎麼了？";
 		next;
 		mes "[Gigantia]";
-		mes "Just...";
-		mes "Come over here.";
-		mes "I have something";
-		mes "I must do for you.";
+		mes "只是……";
+		mes "過來這裡。";
+		mes "我有件事";
+		mes "要替你處理。";
 		next;
 		mes "[Gigantia]";
-		mes "Your horn is crooked.";
-		mes "Always make sure your horn";
-		mes "is worn straight and neat.";
-		mes "The Lord of Death is always";
-		mes "looking at you.";
+		mes "你的角歪了。";
+		mes "記得隨時確認你的角";
+		mes "有端正整齊地戴好。";
+		mes "死亡之主一直都在";
+		mes "注視著你。";
 		close;
 	}
 	mes "[Gigantia]";
-	mes "The Lord of Death knows";
-	mes "and sees all. It's useless";
-	mes "to hide, and escape from";
-	mes "Death's sweet embrace.";
+	mes "死亡之主無所不知，";
+	mes "也看得見一切。想要躲藏";
+	mes "或逃離死亡那甜美的";
+	mes "懷抱都是徒勞。";
 	close;
 
 OnTouch_:
 	if (isequipped(5038) || isequipped(2257) || isequipped(2256)) {
 		mes "[Gigantia]";
-		mes "Hey, wait!";
+		mes "喂，等等！";
 		close;
 	}
 	end;
@@ -73,94 +73,94 @@ OnTouch_:
 nif_in,16,27,1	script	Undead Chicken#nif	800,{
 	percentheal -5,0;
 	mes "[Undead Chicken]";
-	mes "I lived a peaceful life as a normal chicken. But then came the day I was tragically killed and eaten by humans. Well... Heh heh~! Now it's my turn! *Cackles*";
+	mes "我原本只是一隻過著平靜生活的普通雞。直到有一天，我悲慘地被人類殺死並吃掉了。哼哼～！現在輪到我了！*狂笑*";
 	next;
 	mes "["+ strcharinfo(0) +"]";
-	mes "Ouch...!";
-	mes "A chicken...";
-	mes "It bit me!";
+	mes "好痛……！";
+	mes "一隻雞……";
+	mes "牠咬我！";
 	next;
 	mes "[Undead Chicken]";
-	mes "Ho ho~!";
-	mes "I can talk AND feast";
-	mes "on living humans!";
-	mes "Being a zombie is great!";
-	mes "*Cackles*";
+	mes "呵呵～！";
+	mes "我不但能說話，還能";
+	mes "大口吃掉活生生的人類！";
+	mes "變成殭屍真是太棒了！";
+	mes "*狂笑*";
 	close;
 }
 
 nif_in,16,30,4	script	Undead Familiar#nif	799,{
 	percentheal -5,0;
 	mes "[Vatoman]";
-	mes "Oooh, how handy, a living";
-	mes "human~! Fresh blood is";
-	mes "always tasty...! I think I'll just";
-	mes "take a liiittle sip.";
+	mes "喔喔，真方便，居然有個";
+	mes "活人送上門～！新鮮的血液";
+	mes "總是特別美味……我想我只要";
+	mes "稍微喝一小口就好。";
 	next;
 	mes "[" + strcharinfo(0) + "]";
-	mes "Ow! My vein!";
-	mes "Did you just";
-	mes "suck my blood?!";
+	mes "啊！我的血管！";
+	mes "你剛才是不是";
+	mes "吸了我的血？！";
 	next;
 	mes "[Vatoman]";
-	mes "Mwahahaha~";
-	mes "Foolish mortal!";
-	mes "Beware my powers!";
+	mes "哇哈哈哈～";
+	mes "愚蠢的凡人！";
+	mes "小心我的力量！";
 	close;
 }
 
 nif_in,156,93,5	script	Child#niflheim	793,{
 	mes "[Alakina Ann]";
-	mes "Where...where am I...?";
-	mes "I remember I was sleeping";
-	mes "and when I woke up, I was here...";
-	mes "Mommy, have you seen my mommy?";
-	mes "I wanna go home...*Sob*";
+	mes "這裡……這裡是哪裡……？";
+	mes "我記得我當時正在睡覺，";
+	mes "醒來時卻已經在這裡了……";
+	mes "媽媽，你有看到我的媽媽嗎？";
+	mes "我想回家……*啜泣*";
 	next;
-	switch(select("About the witch:About the curse:Cancel.")) {
+	switch(select("關於女巫:關於詛咒:取消。")) {
 	case 1:
 		mes "[Alakina Ann]";
-		mes "Witch...? I've never seen a witch, but I've read about them in books. I'm not sure if they exist or not, but it would be so horrifying if they did...";
+		mes "女巫……？我從來沒看過女巫，只在書上讀過相關故事。我不知道她們是不是真的存在，但如果是真的，那就太可怕了……";
 		next;
 		mes "[Alakina Ann]";
-		mes "Why is it so cold in here...?";
-		mes "A-aren't you cold, or even scared? I wanna go home... It's warm over there. Could you help me get back... Please...? H-help me...";
+		mes "這裡為什麼這麼冷……？";
+		mes "你、你不覺得冷，也不會害怕嗎？我想回家……那裡很溫暖。你能幫我回去嗎……拜託……？救、救救我……";
 		close;
 	case 2:
 		mes "[Alakina Ann]";
-		mes "A c-curse...?";
-		mes "My grandma says that there are lots of curses in the world. Some of them, you can tell it's a curse. But there are other curses that follow you throughout life...";
+		mes "詛、詛咒……？";
+		mes "奶奶說這個世界上有很多詛咒。有些詛咒一眼就能看出來，但也有些詛咒會跟隨你一生……";
 		next;
 		mes "[Alakina Ann]";
-		mes "Grandma says curses can take other forms... Like if someone's always mad at you, and won't forgive you, you can see that as a curse too.";
+		mes "奶奶說，詛咒也可能以其他形式出現……例如有人總是對你生氣，無論如何都不肯原諒你，也可以視為一種詛咒。";
 		next;
 		mes "[Alakina Ann]";
-		mes "My grandma told me there's only one spell that can break a strong curse that you can't lift with Blessings...";
+		mes "奶奶告訴我，有一種強大的詛咒，即使用天賜祝福也無法解除，只有一個咒語能破解……";
 		next;
 		mes "[Alakina Ann]";
 		mes "Klaatu...";
 		mes "Verata.....";
 		mes "Ne...ni...umm...?";
-		mes "What was the last part?";
-		mes "I-I can't remember";
-		mes "the last part of the spell!";
+		mes "最後一段是什麼？";
+		mes "我、我想不起來";
+		mes "咒語的最後一段了！";
 		next;
 		mes "[Alakina Ann]";
-		mes "If you repeat the spell in that order, it will release you from someone's anger and hate. And if you do it near a bad spirit, they might get the curse instead.";
+		mes "只要依照順序念出咒語，就能讓你擺脫他人的憤怒與怨恨。如果在邪靈附近施展，詛咒甚至可能轉移到邪靈身上。";
 		next;
 		mes "[Alakina Ann]";
-		mes "Why are you asking me about these scary kind of things...? I just wanna go home...";
+		mes "你為什麼要問我這麼可怕的事情……？我只想回家……";
 		close;
 	case 3:
 		mes "[Alakina Ann]";
-		mes "It's so cold in here...";
-		mes "I'm freezing...";
-		mes "And I wanna go home and";
-		mes "get away from this scary place...";
+		mes "這裡真的好冷……";
+		mes "我快凍僵了……";
+		mes "我想回家，";
+		mes "離開這個可怕的地方……";
 		next;
 		mes "[Alakina Ann]";
-		mes "Please... help me.";
-		mes "Could you take me with you...?";
+		mes "拜託……幫幫我。";
+		mes "你可以帶我一起走嗎……？";
 		close;
 	}
 }
@@ -168,71 +168,71 @@ nif_in,156,93,5	script	Child#niflheim	793,{
 niflheim,350,258,1	script	Cursed Spirit#nif	802,{
 	killmonster "niflheim","Cursed Spirit#nif::OnMyMobDead";
 	mes "[Ashe Bruce]";
-	mes "I sense you're cursed";
-	mes "by a powerful spell...";
-	mes "Hmm... It's clear what";
-	mes "you must be up to....";
+	mes "我感覺到你受到了";
+	mes "強大咒語的詛咒……";
+	mes "嗯……很明顯，你是想";
+	mes "要做什麼了……";
 	next;
 	mes "[Ashe Bruce]";
-	mes "You wish to get";
-	mes "rid of your curse....";
-	mes "By giving it to me!!";
+	mes "你想要";
+	mes "擺脫身上的詛咒……";
+	mes "然後把它轉嫁給我！！";
 	next;
 	mes "[Ashe Bruce]";
-	mes "Just because I'm a cursed spirit, you adventurers think you can just dump your curses on me?!";
+	mes "難道就因為我是受詛咒的靈魂，你們這些冒險者就能把詛咒全丟給我？！";
 	emotion ET_FRET;
 	next;
 	mes "[Ashe Bruce]";
-	mes "I refuse to let";
-	mes "you remain here.....";
-	mes "Leave now, or I will";
-	mes "remove you by force....";
+	mes "我不會讓";
+	mes "你繼續待在這裡……";
+	mes "現在立刻離開，否則我就會";
+	mes "用武力把你趕出去……";
 	next;
 	mes "[Ashe Bruce]";
-	mes "....And...";
-	mes "....Whatever you do...";
-	mes "....Do NOT touch my books...";
+	mes "……還有……";
+	mes "……無論如何……";
+	mes "……絕對不准碰我的書……";
 	next;
-	switch(select("Touch the first book.:Touch the second book.:Touch the third book.:Okay, I am leaving.")) {
+	switch(select("觸摸第一本書。:觸摸第二本書。:觸摸第三本書。:好，我要離開了。")) {
 	case 1:
 		monster "niflheim",349,259,"Rideword",1478,1,"Cursed Spirit#nif::OnMyMobDead";
 		mes "[Ashe Bruce]";
 		mes "...!...";
-		mes "How dare you touch my books";
-		mes "when I specifically said";
-		mes "'Don't touch my books!'";
+		mes "你竟敢碰我的書，";
+		mes "我明明特別警告過你";
+		mes "「不准碰我的書！」";
 		next;
 		mes "[Ashe Bruce]";
 		mes "....!...Grrrrr!";
-		mes "I shall tear you apart...!";
-		mes "Be bound by an eternal curse...!";
+		mes "我要把你撕成碎片……！";
+		mes "讓你永遠受到詛咒……！";
 		close;
 	case 2:
 		mes "[Ashe Bruce]";
 		mes "...!...";
-		mes "You dare touch my books?!";
-		mes "Right after I said not";
-		mes "to touch them...?!";
-		mes "Foolish mortal!";
-		mes "...BEGONE!";
+		mes "你竟敢碰我的書？！";
+		mes "我才剛說過不准";
+		mes "碰它們，你就敢……？！";
+		mes "愚蠢的凡人！";
+		mes "……給我消失！";
 		close2;
 		warp "niflheim",34,162;
 		end;
 	case 3:
 		mes "[Ashe Bruce]";
-		mes "Muhahahaha....";
-		mes "Stubborn mortal~!";
-		mes "Fine! I will give you";
-		mes "a fighting chance and let";
-		mes "you cast a spell.";
+		mes "哇哈哈哈哈……";
+		mes "頑固的凡人～！";
+		mes "好吧！我就給你";
+		mes "一個反擊的機會，讓你";
+		mes "施展咒語。";
 		next;
 		mes "[Ashe Bruce]";
-		mes "But Blessings won't";
-		mes "work with the curse";
-		mes "that you have...";
-		mes "And the spell to lift";
-		mes "your curse has been";
-		mes "lost to the ages~!";
+		mes "但是天賜祝福";
+		mes "對你身上的詛咒";
+		mes "不起作用……";
+		mes "而解除你身上詛咒的";
+		mes "咒語早已";
+		mes "失傳多年了～！";
 		emotion ET_KIK;
 		next;
 		if (select("Clover:Klaatu:Klaytos") == 2)
@@ -247,79 +247,79 @@ niflheim,350,258,1	script	Cursed Spirit#nif	802,{
 				if (morison_meat < 15) {
 					set morrison_meat,15;
 					mes "[Ashe Bruce]";
-					mes "You... You broke the curse!";
-					mes "How did you know that spell?!";
+					mes "你……你破解了詛咒！";
+					mes "你怎麼會知道那個咒語？！";
 					next;
 					mes "[Ashe Bruce]";
-					mes "I suppose you expect for me to";
-					mes "melt in agony about now, don't";
-					mes "you? Well... Sorry to disappoint";
-					mes "you, mortal, but I can never die!";
+					mes "我想你現在期待著我";
+					mes "痛苦地融化，對吧？";
+					mes "哼……很抱歉讓你失望了，";
+					mes "凡人，我是永遠不會死的！";
 					close;
 				}
 				mes "[Ashe Bruce]";
-				mes "...! You cast the correct spell?!";
+				mes "...! You 施展了正確的咒語？！";
 				mes "...!...";
-				mes "But...You're still cursed...";
-				mes "Umhaaaaaaaaaaaaaaaaa.....!";
+				mes "但是……你仍然受到詛咒……";
+				mes "嗚啊啊啊啊啊啊……！";
 				close;
 			case 2:
 				if (thai_head == 1) {
 					set thai_head,2;
 					mes "[Ashe Bruce]";
-					mes "What's...";
-					mes "this feeling?";
+					mes "這是……";
+					mes "什麼感覺？";
 					next;
 					mes "[Ashe Bruce]";
-					mes "No...!";
-					mes "NOOOOOOOOOOOOOOOO!";
+					mes "不……！";
+					mes "不——！！";
 					next;
 					mes "[Ashe Bruce]";
-					mes "Why did your spell have to work?!";
+					mes "為什麼你的咒語真的生效了？！";
 					close;
 				}
 				mes "[Ashe Bruce]";
-				mes "You...";
-				mes "cast the correct spell?!";
+				mes "你……";
+				mes "施展了正確的咒語？！";
 				next;
 				mes "[Ashe Bruce]";
-				mes "Hoho~";
-				mes "But you're still cursed...";
+				mes "呵呵～";
+				mes "但是你仍然受到詛咒……";
 				close;
 			case 3:
 				if (thai_head == 8) {
 					set thai_head,7;
 					mes "[Ashe Bruce]";
-					mes "You... You broke the curse!";
-					mes "Who taught you that spell?!";
+					mes "你……你破解了詛咒！";
+					mes "是誰教你那個咒語的？！";
 					next;
 					mes "[Ashe Bruce]";
-					mes "I suppose you expect for me to";
-					mes "melt in agony about now, don't";
-					mes "you? Well... Sorry to disappoint";
-					mes "you, mortal, but I can never die!";
+					mes "我想你現在期待著我";
+					mes "痛苦地融化，對吧？";
+					mes "哼……很抱歉讓你失望了，";
+					mes "凡人，我是永遠不會死的！";
 					next;
 					mes "[Ashe Bruce]";
-					mes "So long as I'm...";
-					mes "still...";
-					mes "cursed.";
+					mes "只要我仍然……";
+					mes "繼續……";
+					mes "受到詛咒。";
 					next;
 					mes "[Ashe Bruce]";
-					mes "NOOOOOOOOOO!";
+					mes "不——！！";
 					close;
 				}
 				mes "[Ashe Bruce]";
-				mes "...! You cast the correct spell?!";
+				mes "...! You 施展了正確的咒語？！";
 				mes "...!...";
-				mes "But...You're still cursed...";
-				mes "Umhaaaaaaaaaaaaaaaaa.....!";
+				mes "但是……你仍然受到詛咒……";
+				mes "嗚啊啊啊啊啊啊……！";
 				close;
 			case 4:
 				mes "[Ashe Bruce]";
-				mes "...! You cast the correct spell?!";
+				mes "...! You 施展了正確的咒語？！";
 				mes "...!...";
-				mes "But...You're still cursed...";
-				mes "Mwahahahaaaa.....!";
+				mes "但是……你仍然受到詛咒……";
+				mes "哇哈哈哈哈……！";
 				close;
 			}
 		}
@@ -331,11 +331,11 @@ niflheim,350,258,1	script	Cursed Spirit#nif	802,{
 		monster "niflheim",350,260,"Orc Skeleton",1462,1,"Cursed Spirit#nif::OnMyMobDead";
 		monster "niflheim",353,256,"Orc Skeleton",1462,1,"Cursed Spirit#nif::OnMyMobDead";
 		mes "[Ashe Bruce]";
-		mes "Muhahahahahaha!";
-		mes "That's not the right spell!";
-		mes "Now, death awaits you!";
-		mes "You're eternally bound";
-		mes "to the curse...!";
+		mes "哇哈哈哈哈！";
+		mes "那不是正確的咒語！";
+		mes "現在，死亡正在等著你！";
+		mes "你將永遠被";
+		mes "詛咒束縛……！";
 		close;
 	case 4:
 		mes "[Ashe Bruce]";
@@ -343,10 +343,10 @@ niflheim,350,258,1	script	Cursed Spirit#nif	802,{
 		mes ".....";
 		next;
 		mes "[Ashe Bruce]";
-		mes "Well then.";
-		mes "Try not to trip on";
-		mes "your feet in your";
-		mes "rush to leave.";
+		mes "那麼。";
+		mes "離開時可別";
+		mes "因為太急著走而";
+		mes "自己絆倒了。";
 		close;
 	}
 

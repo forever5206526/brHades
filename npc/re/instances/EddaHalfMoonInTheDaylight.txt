@@ -247,7 +247,7 @@ rachel,174,138,6	script	High Priestess Niren#HM	4_F_MADAME,{
 		mes "[Niren]";
 		mes "Maybe by entering her dream, we could identify the cause behind it and resolve it safely.";
 		next;
-		if (select( "I will enter the Pope's dreams. ", "Cancel" ) == 2)
+		if (select( "I will enter the Pope's dreams. ", "取消" ) == 2)
 			close3;
 		if (isbegin_quest(14594) == 1)
 			completequest 14594;
@@ -292,7 +292,7 @@ rachel,176,145,6	script	Dream#poent	PORTAL,{
 	mes "[Dream Path]";
 	mes "Hello, I am a pathway to dreams. How can I help you?";
 	next;
-	if (select( "Let me enter your dreams.", "Cancel" ) == 2) {
+	if (select( "Let me enter your dreams.", "取消" ) == 2) {
 		mes "[Dream Path]";
 		mes "Okay, I got it. Please come back again if you change your mind.";
 		close;
@@ -311,7 +311,7 @@ rachel,176,145,6	script	Dream#poent	PORTAL,{
 		mes "The passage is not activated yet.";
 		close;
 	case IE_OTHER:
-		mes "An unknown error has occurred.";
+		mes "發生未知錯誤。";
 		close;
 	case IE_OK:
 		mes "[Dream Path]";
@@ -1410,7 +1410,7 @@ OnMyMobDead:
 		end;
 	'progress = 8;
 	setpcblock PCBLOCK_NPC, true;
-	npctalk "Thank you so much.", instance_npcname("Pope#2hmoon03");
+	npctalk "真的非常感謝你。", instance_npcname("Pope#2hmoon03");
 	sleep2 1000;
 	unittalk getcharid(3), "It's nothing. I've seen worse.";
 	sleep2 1000;
@@ -2032,7 +2032,7 @@ OnMyMobDead:
 	next;
 	cutin "pops_sim", 2;
 	mes "[Pope]";
-	mes "Yes!";
+	mes "是！";
 	next;
 	cutin "loo_smi", 0;
 	mes "[Luwmin]";
@@ -2911,7 +2911,7 @@ OnTouch:
 	next;
 	cutin "pops_sim", 2;
 	mes "[Pope]";
-	mes "Who are you?";
+	mes "你是誰？";
 	next;
 	cutin "pops_sim", 255;
 	mes "[Ktullanux]";
@@ -3068,7 +3068,7 @@ OnTouch:
 	cutin "pop_nor", 0;
 	mes "[Pope]";
 	mes "Do you know who you are?";
-	npctalk "Who are you?", instance_npcname("Pope#3hmoon03");
+	npctalk "你是誰？", instance_npcname("Pope#3hmoon03");
 	next;
 	cutin "pops_sim", 2;
 	mes "[Pope]";
@@ -3134,7 +3134,7 @@ OnTouch:
 	next;
 	cutin "pop_nor", 0;
 	mes "[Pope]";
-	mes "Who are you?";
+	mes "你是誰？";
 	next;
 	cutin "pops_smi", 2;
 	mes "[Pope]";
@@ -3201,7 +3201,7 @@ OnTouch:
 	mes "... But I was happy to meet my brother like this.";
 	next;
 	mes "[Pope]";
-	mes "It's been a long time";
+	mes "我已經很久沒有";
 	next;
 	mes "[Pope]";
 	mes "If I can have this dream again, I want to save my brother.";

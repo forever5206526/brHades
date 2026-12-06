@@ -62,7 +62,7 @@ payon_in02,64,71,4	script	Archer Guildsman#archer	85,{
 		}
 		else {
 			mes "[Archer Guildsman]";
-			mes "Oh...?";
+			mes "哦……？";
 			mes "Hey, what are";
 			mes "you doing here...?";
 			next;
@@ -84,7 +84,7 @@ payon_in02,64,71,4	script	Archer Guildsman#archer	85,{
 		}
 		else if (BaseJob != Job_Archer && BaseJob != Job_Novice) {
 			mes "[Archer Guildsman]";
-			mes "Hmm...";
+			mes "嗯……";
 			mes "You don't look much like a Novice at all...";
 			next;
 			mes "[Archer Guildsman]";
@@ -104,7 +104,7 @@ payon_in02,64,71,4	script	Archer Guildsman#archer	85,{
 				next;
 				mes "[Archer Guildsman]";
 				mes "If you think you've met them already, we can check that now.";
-				mes "Are you ready?";
+				mes "你準備好了嗎？";
 				next;
 				if (select("Yes, I am.:No, not yet.") == 1) {
 					mes "[Archer Guildsman]";
@@ -120,12 +120,12 @@ payon_in02,64,71,4	script	Archer Guildsman#archer	85,{
 			else {
 				mes "[Archer Guildsman]";
 				mes "Well, alright.";
-				mes "See you next time.";
+				mes "下次見。";
 				close;
 			}
 		}
 		mes "[Archer Guildsman]";
-		mes "Are you..." + strcharinfo(0) + "?";
+		mes "你是……" + strcharinfo(0) + "?";
 		next;
 		if (!callfunc("F_CanChangeJob")) {
 			mes "[Archer Guildsman]";
@@ -143,7 +143,7 @@ payon_in02,64,71,4	script	Archer Guildsman#archer	85,{
 			set .@total_archer,.@archer_item1 + .@archer_item2 + .@archer_item3 + .@archer_item4;
 			set .@total_archer2,(((.@archer_item2 + .@archer_item3) * 2) + .@archer_item4);
 			mes "[Archer Guildsman]";
-			mes "Excellent!";
+			mes "太好了！";
 			mes "Now then,";
 			mes "let's see...";
 			next;
@@ -152,7 +152,7 @@ payon_in02,64,71,4	script	Archer Guildsman#archer	85,{
 			next;
 			if (countitem(1066) == 0 && countitem(1067) == 0 && countitem(1068) == 0 && countitem(1019) == 0) {
 				mes "[Archer Guildsman]";
-				mes "Um...";
+				mes "嗯……";
 				mes "Unfortunately you didn't bring any of the required items. There's nothing for me to appraise.";
 				close;
 			}
@@ -178,7 +178,7 @@ payon_in02,64,71,4	script	Archer Guildsman#archer	85,{
 				}
 				else if (.@total_archer > 30) {
 					mes "More than 30! Nice job!";
-					mes "Congratulations!";
+					mes "恭喜你！";
 				}
 				else {
 					mes "*Sigh* Well, you just barely passed... Anyway, well done.";
@@ -197,7 +197,7 @@ payon_in02,64,71,4	script	Archer Guildsman#archer	85,{
 		callfunc "F_ClearJobVar";
 		completequest 1004;
 		mes "[Archer Guildsman]";
-		mes "Congratulations!";
+		mes "恭喜你！";
 		mes "You are now an Archer!";
 		next;
 		mes "[Archer Guildsman]";

@@ -169,7 +169,7 @@ payon,161,50,1	script	Strong Looking Man#pa829	4_M_ORIENT01,{
 	}
 	if (BaseLevel < 140) {
 		mes "[Dol-Seoi]";
-		mes "What can I do for you?";
+		mes "有什麼可以為你效勞的嗎？";
 		next;
 		mes "[Dol-Seoi]";
 		mes "Are you at least level 140 yet?";
@@ -188,7 +188,7 @@ payon,161,50,1	script	Strong Looking Man#pa829	4_M_ORIENT01,{
 		next;
 		select("Do you want to revenge?");
 		mes "[Dol-Seoi]";
-		mes "Well...";
+		mes "嗯……";
 		next;
 		mes "[Dol-Seoi]";
 		mes "Yes... But, I have nothing to do with that snake. I am just a worthless servant who once served for my lady.";
@@ -335,7 +335,7 @@ dali,80,60,4	script	Magic Scholar	4_M_SAGE_C,{
 	case -1:
 		if (is_party_leader() == true) {
 			mes "[Magic Scholar]";
-			mes "What can I do for you?";
+			mes "有什麼可以為你效勞的嗎？";
 			next;
 			switch( select("Reserve Faceworm's Nest:What are you doing here?:Stop Talking.") ) {
 			case 1:
@@ -407,7 +407,7 @@ dali,72,55,4	script	Interdimensional Device	CLEAR_NPC,{
 		switch( instance_enter(.@md_name$) ) {
 		case IE_OTHER:
 			mes "[Interdimensional Device]";
-			mes "An unknown error has occurred.";
+			mes "發生未知錯誤。";
 			close;
 		case IE_NOINSTANCE:
 			mes "[Interdimensional Device]";

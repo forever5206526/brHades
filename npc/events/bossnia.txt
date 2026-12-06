@@ -19,73 +19,73 @@
 //============================================================
 prontera,132,125,4	script	Bossnia Staff#1	908,{
 	mes "[Riss]";
-	mes "Hello?";
-	mes "I found some beautiful places";
-	mes "while I travelled all over the world.";
-	mes "I am an adventurer.";
-	mes "Haha~";
+	mes "你好？";
+	mes "我在世界各地旅行時，";
+	mes "發現了許多美麗的地方。";
+	mes "我是一名冒險者。";
+	mes "哈哈～";
 	next;
 	mes "[Riss]";
-	mes "What? My name is...";
-	mes "'Bossnia Staff'?? No no...";
-	mes "Well, my name is not so important.";
-	mes "Sometimes you should be generous.";
-	mes "No time for considering that kind of small stuff";
-	mes "when you have to concentrate on more important things.";
+	mes "什麼？我的名字是……";
+	mes "「Bossnia 工作人員」？？不不……";
+	mes "嗯，我的名字並不重要。";
+	mes "有時候，你應該慷慨一點。";
+	mes "現在可沒時間考慮那種小事，";
+	mes "你應該把注意力放在更重要的事情上。";
 	next;
 	mes "[Riss]";
-	mes "Hum... anyway I want to say... something..";
-	mes "While I was travelling through some places,";
-	mes "I found a really fearful place.";
+	mes "嗯……總之，我想告訴你一件事……";
+	mes "我在某些地方旅行時，";
+	mes "發現了一個非常可怕的地方。";
 	next;
 	mes "[Riss]";
-	mes "Most of the time when you come to a place,";
-	mes "there is one strong and fearful monster.";
-	mes "Isn't it?";
+	mes "通常當你來到一個地方時，";
+	mes "那裡都會有一隻強大又可怕的魔物。";
+	mes "不是嗎？";
 	next;
 	mes "[Riss]";
-	mes "But... but... in there...";
-	mes "There are lots of fearful and strong monsters in there...";
-	mes "That was really frightful.";
+	mes "可是……可是……那裡……";
+	mes "裡面竟然有一大群強大又可怕的魔物……";
+	mes "那真是太恐怖了。";
 	next;
 	mes "[Riss]";
-	mes "If I had reacted a bit later... a few seconds...";
-	mes "I might have been killed.";
+	mes "如果我當時反應再慢一點……哪怕只有幾秒……";
+	mes "我可能就沒命了。";
 	next;
 	mes "[Riss]";
-	mes "What?";
-	mes "You want to go in there?";
-	mes "Oh~ Boy~ you didn't get me.";
-	mes "In there.......";
+	mes "什麼？";
+	mes "你想進去那裡？";
+	mes "喔～天啊～你根本沒聽懂我的意思。";
+	mes "那個地方……";
 	next;
 	mes "[Riss]";
-	mes "Uh... you already know?";
-	mes "Although you know the place, you want to go in...";
-	mes "Good, I will send you there.";
-	mes "But after you went there, don't hold";
+	mes "呃……你已經知道了？";
+	mes "既然你知道那個地方，還是想進去……";
+	mes "好吧，我送你過去。";
+	mes "不過，等你進去之後，可別";
 
 	// If the VIP system is enabled, players pay a Reset Stone for 5 entrances (with a choice of warps).
 	// If it's disabled, players pay 5,000z per entrance.
 	if (VIP_SCRIPT) {
-		mes "a grudge against me. It'll cost you 1 Reset Stone for 5 access.";
+		mes "怪我沒提醒你。使用 1 顆重置石即可獲得 5 次進入機會。";
 		next;
 		mes "[Riss]";
 		if (bossnia_event > 0) {
 			set .@type,1;
-			mes "Remaining access: "+bossnia_event;
+			mes "剩餘進入次數："+bossnia_event;
 		} else if (countitem(6320)) {
 			set .@type,2;
-			mes "Do you want to go?";
+			mes "你想前往嗎？";
 		} else {
-			mes "You don't have a ticket now.....";
-			mes "So come to me again with a Reset Stone later.";
+			mes "你現在沒有入場券……";
+			mes "之後帶著重置石再來找我吧。";
 			close;
 		}
 		next;
-		if(select("Enter:Leave") == 2)
+		if(select("進入:離開") == 2)
 			close;
-		set .@i, select("First:Second:Third:Fourth");
-		switch(select("Warp 1:Warp 2:Warp 3:Warp 4")) {
+		set .@i, select("第一區:第二區:第三區:第四區");
+		switch(select("傳送點 1:傳送點 2:傳送點 3:傳送點 4")) {
 			case 1: set .@x,31; set .@y,208; break;
 			case 2: set .@x,31; set .@y,31; break;
 			case 3: set .@x,208; set .@y,31; break;
@@ -101,25 +101,25 @@ prontera,132,125,4	script	Bossnia Staff#1	908,{
 		warp "bossnia_0"+.@i,.@x,.@y;
 		close;
 	} else {
-		mes "a grudge against me. Also it costs 5,000 zeny.";
+		mes "怪我沒提醒你。另外，這需要 5,000 Zeny。";
 		next;
 		if (Zeny > 4999) {
 			mes "[Riss]";
-			mes "Would you really like to take the challenge?";
-			mes "Ok, just choose the course.";
+			mes "你真的想接受這項挑戰嗎？";
+			mes "好，那就選擇你要前往的路線吧。";
 			next;
-			set .@i, select("First:Second:Third:Fourth");
+			set .@i, select("第一區:第二區:第三區:第四區");
 			mes "[Riss]";
-			mes "Take care, boy~";
-			mes "Don't hold a grudge against me.";
+			mes "小心一點，年輕人～";
+			mes "可別怪我沒提醒你。";
 			close2;
 			set Zeny, Zeny - 5000;
 			warp "bossnia_0"+.@i,rand(202,204),rand(202,204);
 			end;
 		} else {
 			mes "[Riss]";
-			mes "You don't have enough money...";
-			mes "Come back when you have at least 5,000 zeny.";
+			mes "你的金錢不足……";
+			mes "至少準備 5,000 Zeny 再回來吧。";
 			close;
 		}
 	}

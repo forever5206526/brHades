@@ -1,211 +1,211 @@
-//===== rAthena Script =======================================
-//= Alberta Town
-//===== By: ==================================================
+//===== rAthena 腳本 =======================================
+//= 艾爾帕蘭城鎮
+//===== 作者： ==================================================
 //= DZeroX
-//===== Current Version: =====================================
+//===== 目前版本： =====================================
 //= 1.6
-//===== Compatible With: =====================================
-//= rAthena Project
-//===== Description: =========================================
-//= Town-specific Alberta NPCs
-//===== Additional Comments: =================================
-//= 1.0 Converted from Aegis 10.4 [DZeroX]
-//= 1.1 Optimized, missing next, REMOVED .GATs! again [Lupus]
-//= 1.2 Implemented progression fixes provided by $ephiroth. [L0ne_W0lf]
-//= 1.2b More pregression clean up provided by Barron-Monster. [L0ne_W0lf]
-//= 1.3 Removed npc "Tourist#al" as it's a quest NPC. [L0ne_W0lf]
-//= 1.4 Removed "Fastidious Old Man" duplicate. [L0ne_W0lf]
-//= 1.5 Updated to match AEGIS script. [Kisuka]
-//= 1.6 Added Izlude RE coordinates. [Euphy]
-//= 1.7 Bug fixes and syntax. [Capuche]
+//===== 相容於： =====================================
+//= rAthena 專案
+//===== 說明： =========================================
+//= 艾爾帕蘭城鎮專屬 NPC
+//===== 其他註記： =================================
+//= 1.0 從 Aegis 10.4 轉換 [DZeroX]
+//= 1.1 進行最佳化、補上遺漏的 next，並再次移除 .GAT 檔案！ [Lupus]
+//= 1.2 套用 $ephiroth 提供的流程修正。 [L0ne_W0lf]
+//= 1.2b 套用 Barron-Monster 提供的更多流程整理。 [L0ne_W0lf]
+//= 1.3 移除 NPC「Tourist#al」，因為它屬於任務 NPC。 [L0ne_W0lf]
+//= 1.4 移除重複的「挑剔老人」NPC。 [L0ne_W0lf]
+//= 1.5 更新以符合 AEGIS 腳本。 [Kisuka]
+//= 1.6 加入依斯魯得 RE 座標。 [Euphy]
+//= 1.7 修正錯誤與語法。 [Capuche]
 //============================================================
 
 alberta,97,51,0	script	Fabian	84,{
-	mes "[Fabian]";
-	mes "Man... When you travel all around the world, you'll hear of some crazy things.";
+	mes "[法比安]";
+	mes "唉……當你走遍世界各地時，總會聽到一些不可思議的傳聞。";
 	next;
-	mes "[Fabian]";
-	mes "Once, I heard that there are Cards which contain the power of monsters. If someone happens to get their hands on a card, they'll be able to use that monster's power.";
+	mes "[法比安]";
+	mes "有一次，我聽說有些卡片蘊含著魔物的力量。只要有人取得那種卡片，就能使用該魔物的力量。";
 	next;
-	mes "[Fabian]";
-	mes "I'm guessing it's some sort of fad or scam, where they make you collect all the cards or whatever. I mean, how can a card really hold the power of a monster?!";
+	mes "[法比安]";
+	mes "我猜那只是某種流行噱頭或騙局，叫人收集各種卡片之類的。我的意思是，一張卡片怎麼可能真的蘊含魔物的力量？！";
 	next;
-	mes "[Fabian]";
-	mes "Seriously...";
+	mes "[法比安]";
+	mes "真是令人難以置信……";
 	close;
 }
 
 alberta,53,39,0	script	Steiner	100,{
-	mes "[Steiner]";
-	mes "Oh...!";
-	mes "Welcome to Alberta,";
-	mes "young adventurer!";
+	mes "[施泰納]";
+	mes "喔……！";
+	mes "歡迎來到艾爾帕蘭，";
+	mes "年輕的冒險者！";
 	next;
-	mes "[Steiner]";
-	mes "Pardon me if I seem distracted. I'm milling about, trying to make a plan. You see, I hear that there is a store in Geffen that sells armor that is resistant to magic.";
+	mes "[施泰納]";
+	mes "如果我看起來有些心不在焉，請見諒。我正在四處思考，想擬定一個計畫。聽說吉芬有一家商店販售能抵抗魔法的盔甲。";
 	next;
-	mes "[Steiner]";
-	mes "If I buy a lot of them in bulk, and then resell them here for a higher price...";
+	mes "[施泰納]";
+	mes "如果我大量進貨，再拿到這裡以更高的價格轉賣……";
 	close;
 }
 
 alberta_in,20,183,0	script	Chad	1_M_03,{
-	mes "[Chad]";
-	mes "People say the legendary weapon Gungnir never misses its target. I wonder if it's possibly true...";
+	mes "[查德]";
+	mes "人們都說傳說武器「岡格尼爾」從不失手。我真想知道這是不是真的……";
 	next;
-	mes "[Chad]";
-	mes "People also say that babies are assembled by the storks before delivery, girls dig guys who act like jerks, and that Santa Claus exists! But only in Lutie.";
+	mes "[查德]";
+	mes "人們還說，嬰兒是由鸛鳥組裝好再送來的、女生喜歡態度惡劣的男生，而且聖誕老人真的存在！不過他只住在玩具工廠。";
 	next;
-	mes "[Chad]";
-	mes "I wonder...";
-	mes "If any of that";
-	mes "is possibly";
-	mes "true...";
+	mes "[查德]";
+	mes "真不知道……";
+	mes "這些說法";
+	mes "到底有沒有";
+	mes "可能是真的……";
 	close;
 }
 
 alberta,131,139,2	script	Drunken Old Man	1_M_JOBGUIDER,{
-	mes "[Deagle]";
-	mes "^666666*Hiccup*^000000";
-	mes "Wh-what are you";
-	mes "staring at? Get lost!!";
+	mes "[迪格爾]";
+	mes "^666666*打嗝*^000000";
+	mes "你、你在";
+	mes "看什麼？快滾！！";
 	next;
-	switch(select("Say nothing.","Leave him alone.")) {
+	switch(select("什麼也不說。","別理他。")) {
 	case 1:
-		mes "[Deagle]";
-		mes "Hahahaha ^666666*hiccup*^000000... You've got some nerve. I may look worthless now, but I used to be a sailor on the 'Going Mary.'";
+		mes "[迪格爾]";
+		mes "哈哈哈哈 ^666666*打嗝*^000000……你膽子倒不小。我現在看起來也許一文不值，但以前可是「前進瑪莉號」的水手。";
 		next;
-		switch(select("Never heard of it.","Really? No kidding!")) {
+		switch(select("沒聽過。","真的嗎？別開玩笑了！")) {
 		case 1:
-			mes "[Deagle]";
-			mes "Never heard of it?! Everybody knows th'notorious pirate ship 'Going Mary!' ^666666*Hiccup~*^000000";
+			mes "[迪格爾]";
+			mes "沒聽過？！那艘惡名昭彰的海盜船「前進瑪莉號」可是無人不知！^666666*打嗝～*^000000";
 			next;
-			mes "[Deagle]";
-			mes "Ah~ The ol'days. If only... If only we hadn't run into that STORM...^666666*hiccup*^000000";
+			mes "[迪格爾]";
+			mes "啊～那些往日的時光。要是……要是我們當初沒有遇上那場暴風雨就好了……^666666*打嗝*^000000";
 			next;
-			mes "[Deagle]";
-			mes "AH~ Captain. I miss our cap'n more than anything... No foe survived before cap'n's sword.";
+			mes "[迪格爾]";
+			mes "啊～船長。我最想念我們的船長了……在船長的劍下，沒有敵人能倖存。";
 			close;
 		case 2:
-			mes "[Deagle]";
-			mes "That's right! NOBODY meshes with the crew of the 'Going Mary!' And nobody can beat out cap'n in a sword fight!";
+			mes "[迪格爾]";
+			mes "沒錯！沒有人敢招惹「前進瑪莉號」的船員！也沒有人能在劍術對決中打敗船長！";
 			next;
-			mes "[Deagle]";
-			mes "CAPTAIN~!!! ^666666*HICCUP~*^000000 He would swing his sword like this, then... THEN!!";
+			mes "[迪格爾]";
+			mes "船長～！！！^666666*打嗝～*^000000 他會像這樣揮舞長劍，接著……然後！！";
 			next;
-			mes "[Deagle]";
-			mes "The bastard the captain was fighting, and anyone of his friends near him, were surrounded in flame!";
+			mes "[迪格爾]";
+			mes "船長的敵人，連同附近的同夥，全都被火焰包圍了！";
 			next;
-			mes "[Deagle]";
-			mes "Man, that sword must have had some sort of mysterious power, or the captain was just that good...!";
+			mes "[迪格爾]";
+			mes "天啊，那把劍一定擁有某種神祕力量，不然就是船長的實力真的強得驚人……！";
 			next;
-			mes "[Deagle]";
-			mes "Phew~~ ^666666*Sob* *Sob...*^000000 God, I miss everyone! Now I'm depressed! Please, go away now.";
+			mes "[迪格爾]";
+			mes "呼～～^666666*啜泣* *啜泣……*^000000 天啊，我好想念大家！現在心情都低落了！拜託，你先走開吧。";
 			close;
 		}
 	case 2:
-		mes "[Deagle]";
-		mes "That's right!";
-		mes "Go AWAY~";
+		mes "[迪格爾]";
+		mes "就是這樣！";
+		mes "快走開～";
 		close;
 	}
 }
 
 alberta,58,80,2	script	Shakir	99,{
-	mes "[Shakir]";
+	mes "[夏奇爾]";
 	if (rand(2)) {
-		mes "We Merchants have our own negotiating skill when we sell goods. This skill can get us more money than when other people sell goods.";
+		mes "我們商人販售商品時有專屬的談判技巧。運用這項技能，能比其他人賣出更好的價格。";
 		next;
-		mes "[Shakir]";
-		mes "It's more than just yelling 'You'll have to give more money please!' You need to have charisma, and master rhetoric!";
+		mes "[夏奇爾]";
+		mes "這可不只是大喊「麻煩再多付一點錢！」而已。你必須具備魅力，還要精通說話的技巧！";
 		next;
-		mes "[Shakir]";
-		mes "We can get up to 24 % more zeny with this incredible skill. But remember to train hard to acquire it!!";
+		mes "[夏奇爾]";
+		mes "運用這項驚人的技能，最多能讓售價提高 24%。不過，記得要努力訓練才能學會喔！！";
 	} else {
-		mes "We Merchants can";
-		mes "open roadside stands";
-		mes "to do business.";
+		mes "我們商人可以";
+		mes "在路邊開設攤位";
+		mes "做生意。";
 		next;
-		mes "[Shakir]";
-		mes "With the Discount skill, we can buy goods really cheap from the stores in towns and load them into the cart we rent.";
+		mes "[夏奇爾]";
+		mes "透過低價購買技能，我們能以非常便宜的價格向城鎮商店購買商品，再把貨物裝進租來的手推車。";
 		next;
-		mes "[Shakir]";
-		mes "Then afterwards, we can travel anywhere, and sells our goods to make a profit!";
+		mes "[夏奇爾]";
+		mes "之後就能前往各地販售商品，賺取利潤！";
 		next;
-		mes "[Shakir]";
-		mes "This way, business is more convenient and safe. Don't fall asleep, although it's too easy to do that.";
+		mes "[夏奇爾]";
+		mes "這樣做生意既方便又安全。不過可別睡著了，雖然真的很容易打瞌睡。";
 	}
 	close;
 }
 
 alberta,62,156,2	script	Sonya	102,{
-	mes "[Sonya]";
+	mes "[索妮雅]";
 	switch(rand(3)){
 	case 0:
-		mes "Hey, you know, this one time I was walking through the forest and I saw this little green stem moving around.";
+		mes "嘿，你知道嗎？有一次我走在森林裡，看到一根小小的綠色莖在四處移動。";
 		next;
-		mes "[Sonya]";
-		mes "I went to see what it was and when I went to touch it. The stem actually slapped my hand!";
+		mes "[索妮雅]";
+		mes "我走過去想看看那是什麼，伸手一碰，結果那根莖竟然打了我的手一下！";
 		next;
-		mes "[Sonya]";
-		mes "It startled me, so I jumped back a bit and then I realized it wasn't a stem, but a very small animal.";
+		mes "[索妮雅]";
+		mes "我嚇了一跳，往後跳開了一點，這才發現那根本不是莖，而是一隻非常小的動物。";
 		next;
-		mes "[Sonya]";
-		mes "I was lucky I didn't upset it. Even the smallest animal can be dangerous if angered.";
+		mes "[索妮雅]";
+		mes "幸好我沒有惹怒牠。即使是最小的動物，生氣起來也可能很危險。";
 		close;
 	case 1:
-		mes "You know those lazy looking bears that live in the forest on the way to Payon?";
+		mes "你知道前往斐揚路上，那些看起來懶洋洋的熊嗎？";
 		next;
-		mes "[Sonya]";
-		mes "Just for fun, I threw a rock at it and all of sudden it rushed at me! I was sooooo scared, I started to run away, then BAM!!!";
+		mes "[索妮雅]";
+		mes "我只是想好玩，朝牠丟了一顆石頭，沒想到牠突然朝我衝過來！我嚇得要命，立刻拔腿就跑，接著砰的一聲！！！";
 		next;
-		mes "[Sonya]";
-		mes "It ran into a low tree branch and knocked itself out! I swear, I'll never provoke an animal for fun again!";
+		mes "[索妮雅]";
+		mes "結果牠撞上低矮的樹枝，把自己撞昏了！我發誓，再也不會為了好玩去招惹動物了！";
 		close;
 	case 2:
-		mes "I once saw a pack of wolves take on one of those huge, lazy bears!";
+		mes "我曾經看過一群狼圍攻那種巨大又懶散的熊！";
 		next;
-		mes "[Sonya]";
-		mes "Wolves are much more cooperative than they may seem. If one of them is attacked, then any nearby wolves will run to help.";
+		mes "[索妮雅]";
+		mes "狼群其實比看起來更團結。只要其中一隻受到攻擊，附近的狼就會立刻趕來幫忙。";
 		next;
-		mes "[Sonya]";
-		mes "I'd think twice if you ever want to fight one when others of its kind are around. Be careful: don't get ganged up on!";
+		mes "[索妮雅]";
+		mes "如果附近還有其他同伴，可要三思而後行，別輕易和牠們交手。小心別被群起圍攻！";
 		close;
 	}
 }
 
 alberta,93,174,2	script	Grandmother Alma	103,{
-	mes "[Grandmother Alma]";
-	mes "Some time ago,";
-	mes "a derelict ship";
-	mes "drifted into";
-	mes "Alberta harbour.";
+	mes "[阿爾瑪奶奶]";
+	mes "前一陣子，";
+	mes "有一艘廢棄船隻";
+	mes "漂流進了";
+	mes "艾爾帕蘭港口。";
 	next;
-	mes "[Grandmother Alma]";
-	mes "Hoping to save any survivors, some of the townspeople ventured into the ship. However, they all ran out terrified, saying that corpses were walking around inside the ship.";
+	mes "[阿爾瑪奶奶]";
+	mes "為了救出可能的生還者，一些鎮民冒險進入船內。然而，他們全都嚇得逃了出來，聲稱船裡竟然有屍體在四處走動。";
 	next;
-	mes "[Grandmother Alma]";
-	mes "The ship was also packed with dangerous marine organisms, and they couldn't get inside, even if they wanted to.";
+	mes "[阿爾瑪奶奶]";
+	mes "船裡還充滿了危險的海洋生物，就算想再次進去，也根本無法靠近。";
 	next;
-	mes "[Grandmother Alma]";
-	mes "We couldn't do anything about that ominous looking ship, and just left it as it was. Nowadays, exploration teams try to enter that ship and wipe out its monsters.";
+	mes "[阿爾瑪奶奶]";
+	mes "我們對那艘看起來不祥的船束手無策，只能任由它停在那裡。如今，已有探險隊嘗試進入船內，消滅裡面的魔物。";
 	next;
-	mes "[Grandmother Alma]";
-	mes "So it might be a good experience for a young person like yourself to be a recruit. But, it's still not worth risking your life if you're not strong enough.";
+	mes "[阿爾瑪奶奶]";
+	mes "所以，像你這樣的年輕人或許可以加入探險隊，累積一些經驗。不過，如果實力還不夠，可別拿自己的性命冒險。";
 	close;
 }
 
 alberta,189,151,5	script	Fisk	4W_SAILOR,{
-	mes "[Fisk]";
-	mes "Ahoy mate,";
-	mes "where'd ya";
-	mes "wanna go?";
+	mes "[菲斯克]";
+	mes "喂，夥伴，";
+	mes "你想";
+	mes "去哪裡？";
 	next;
-	switch(select("Sunken Ship -> 250 zeny.","Izlude Marina -> 500 zeny.","Never mind.")) {
+	switch(select("沉船 → 250 Zeny。","依斯魯得碼頭 → 500 Zeny。","算了。")) {
 	case 1:
 		if (Zeny < 250) {
-			mes "[Fisk]";
-			mes "Hey now, don't try to cheat me! I said 250 zeny!";
+			mes "[菲斯克]";
+			mes "喂，可別想騙我！我說的是 250 Zeny！";
 			close;
 		}
 		Zeny = Zeny - 250;
@@ -213,8 +213,8 @@ alberta,189,151,5	script	Fisk	4W_SAILOR,{
 		end;
 	case 2:
 		if (Zeny < 500) {
-			mes "[Fisk]";
-			mes "Ain't no way yer getting there without the 500 zeny first!";
+			mes "[菲斯克]";
+			mes "沒先付 500 Zeny，你就別想去那裡！";
 			close;
 		}
 		Zeny = Zeny - 500;
@@ -224,185 +224,185 @@ alberta,189,151,5	script	Fisk	4W_SAILOR,{
 			warp "izlude",176,182;
 		end;
 	case 3:
-		mes "[Fisk]";
-		mes "Alright...";
-		mes "Landlubber.";
+		mes "[菲斯克]";
+		mes "好吧……";
+		mes "旱鴨子。";
 		close;
 	}
 }
 
 alb2trea,39,50,6	script	Fisk#a2t	4W_SAILOR,{
-	mes "[Fisk]";
-	mes "So you wanna head back to the mainland in Alberta, eh?";
+	mes "[菲斯克]";
+	mes "所以你想搭船回艾爾帕蘭本島，是吧？";
 	next;
-	if (select("Yes please.","I changed my mind.") == 1)
+	if (select("好，麻煩你。","我改變主意了。") == 1)
 		warp "alberta",192,169;
 	close;
 }
 
 alberta,195,151,2	script	Paul	4_M_04,{
-	mes "[Paul]";
-	mes "Good day~";
-	mes "Would you like";
-	mes "to join the";
-	mes "exploration team";
-	mes "of the Sunken Ship?";
+	mes "[保羅]";
+	mes "日安～";
+	mes "你想不想";
+	mes "加入";
+	mes "探險隊，";
+	mes "一起探索沉船呢？";
 	next;
-	mes "[Paul]";
-	mes "Oh! Before you join, I must warn you. If you're not that strong, you may not want to go.";
+	mes "[保羅]";
+	mes "喔！在你加入之前，我必須先提醒你。如果你的實力還不夠強，最好不要前往。";
 	next;
-	mes "[Paul]";
-	mes "So, want";
-	mes "to sign up?";
-	mes "The admission";
-	mes "fee is only";
+	mes "[保羅]";
+	mes "那麼，你想";
+	mes "報名嗎？";
+	mes "入場";
+	mes "費用只要";
 	mes "200 Zeny.";
 	next;
-	switch(select("Sign me up!","Uh, no thanks.")) {
+	switch(select("幫我報名！","呃，不用了。")) {
 	case 1:
 		if (Zeny < 200) {
-			mes "[Paul]";
-			mes "It seems you don't have the money, my friend. But please come back when you're able to pay.";
+			mes "[保羅]";
+			mes "朋友，看來你的錢不夠。等你準備好費用後再回來吧。";
 			close;
 		}
 		Zeny = Zeny - 200;
 		warp "alb2trea",62,69;
 		close;
 	case 2:
-		mes "[Paul]";
-		mes "Alright, well...";
-		mes "I'll be around";
-		mes "if you change";
-		mes "your mind.";
+		mes "[保羅]";
+		mes "好吧，那麼……";
+		mes "我會一直在這裡，";
+		mes "如果你改變";
+		mes "主意的話再來找我。";
 		close;
 	}
 }
 
 alberta,190,173,4	script	Phelix	4_M_03,{
-	mes "[Phelix]";
+	mes "[菲利克斯]";
 	if ((MaxWeight - Weight) < 10000) {
-		mes "Wait a moment!!";
-		mes "You have brought too many things!";
-		mes "You cannot accept any more items!";
-		mes "Please reduce the amount of items,";
-		mes "then come see me again.";
+		mes "等一下！！";
+		mes "你帶了太多東西！";
+		mes "已經無法再持有更多道具了！";
+		mes "請先減少身上的道具數量，";
+		mes "再回來找我。";
 		close;
 	}
 	if (@event_zelopy == 0) {
-		mes "The hell are you doing here?";
-		mes "There is nothing you can get for free on this ship, if you want somethin', work for it!!";
+		mes "你到底來這裡做什麼？";
+		mes "這艘船上沒有免費的東西，想要什麼就自己去努力！！";
 		next;
-		mes "[Phelix]";
-		mes "Hmm, so why don't you bring me 10 Jellopies and I will give 1 potion. How's that sound?";
-		mes "Or if that's too hard for your pansy ass, 3 Jellopies for 1 Carrot.";
+		mes "[菲利克斯]";
+		mes "嗯，不如你拿 10 個傑勒比結晶來，我就給你 1 瓶藥水。怎麼樣？";
+		mes "如果你這個膽小鬼覺得太難，那就拿 3 個傑勒比結晶換 1 根胡蘿蔔。";
 		next;
-		mes "[Phelix]";
-		mes "If you're interested in my offer, get me the stuff I mentioned.";
+		mes "[菲利克斯]";
+		mes "如果你對我的提議有興趣，就把我剛才說的東西拿來。";
 		@event_zelopy = 1;
 		close;
 	}
-	mes "Hmm.. you want to exchange Jellopies for Red Potions or some Carrots eh? Well.. which one?";
+	mes "嗯……你想拿傑勒比結晶換紅色藥水或胡蘿蔔，是吧？那麼……你要哪一種？";
 	next;
-	switch(select("Red Potions please.","Carrots please.")) {
+	switch(select("我要紅色藥水。","我要胡蘿蔔。")) {
 	case 1:
-		mes "[Phelix]";
-		mes "Alright...";
-		mes "Let's see";
-		mes "what'cha got...";
+		mes "[菲利克斯]";
+		mes "好吧……";
+		mes "讓我看看";
+		mes "你帶了什麼……";
 		next;
-		mes "[Phelix]";
+		mes "[菲利克斯]";
 		if (countitem(909) < 10) {
-			mes "Hey! Weren't you listening? I said 10 Jellopies for 1 Red Potion.. are ya deaf?";
+			mes "喂！你有沒有在聽？我說的是 10 個傑勒比結晶換 1 瓶紅色藥水……你聾了嗎？";
 			close;
 		} else {
 			.@max = countitem(909)/10;
-			mes "Hmm, not bad...";
-			mes "How many potions";
-			mes "do you want to get?";
+			mes "嗯，不錯嘛……";
+			mes "你想要";
+			mes "換幾瓶藥水？";
 			next;
-			switch(select("As many as I can, please.","I want this many.","Never mind, I like my jellopy.")) {
+			switch(select("請盡可能多給我一些。","我要指定數量。","算了，我還是留著傑勒比結晶。")) {
 			case 1:
 				delitem 909,.@max*10;// Jellopy
 				getitem 501,.@max;// Red_Potion
 				break;
 			case 2:
-				mes "[Phelix]";
-				mes "I'm not giving you more than 100 at a time so don't bother, OK? If you don't want any, just say '0'.";
-				mes "Right now, the most you can get is " + .@max + " but remember, 100 at most, you want to break my back?.";
+				mes "[菲利克斯]";
+				mes "一次最多只給你 100 個，別再囉嗦了，好嗎？如果不想換，就輸入「0」。";
+				mes "目前你最多可以換到 " + .@max + "，但記住最多就是 100 個，你是想累死我嗎？";
 				input .@amount;
 				next;
-				mes "[Phelix]";
+				mes "[菲利克斯]";
 				if (.@amount <= 0) {
-					mes "Much obliged, come again anytime.";
+					mes "謝啦，歡迎隨時再來。";
 					close;
 				}
 				if (.@amount > 100) {
-					mes "Hey, what'd I say? 100 at a time at most, you're trying to kill me aren't you!";
+					mes "喂，我說過什麼？一次最多 100 個，你是想累死我嗎！";
 					close;
 				}
 				if (countitem(909) < .@amount*10) {
-					mes "Hmm, it looks like you don't have enough. Go get more Jellopies if you want anything else from me.";
+					mes "嗯，看來你的傑勒比結晶不夠。如果還想跟我換東西，就再多收集一些吧。";
 					close;
 				}
 				delitem 909,.@amount*10;// Jellopy
 				getitem 501,.@amount;// Red_Potion
 				break;
 			case 3:
-				mes "[Phelix]";
-				mes "No problem,";
-				mes "see you next time.";
+				mes "[菲利克斯]";
+				mes "沒問題，";
+				mes "下次再見。";
 				close;
 			}
-			mes "[Phelix]";
-			mes "There you go! As I promised. Don't go suckin' them all down at once.";
+			mes "[菲利克斯]";
+			mes "拿去吧！我說到做到。可別一次把它們全喝光了。";
 			close;
 		}
 	case 2:
-		mes "[Phelix]";
-		mes "Alright, let's see what ya got...";
+		mes "[菲利克斯]";
+		mes "好吧，讓我看看你帶了什麼……";
 		next;
-		mes "[Phelix]";
+		mes "[菲利克斯]";
 		if (countitem(909) < 3) {
-			mes "Hmm, look pansy ass, I said 3 Jellopies for 1 Carrot.. got it?";
+			mes "聽著，膽小鬼，我說的是 3 個傑勒比結晶換 1 根胡蘿蔔……懂了嗎？";
 			close;
 		}
 		.@max = countitem(909)/3;
-		mes "Not too bad pansy...";
-		mes "How many do you want?";
+		mes "還不賴嘛，膽小鬼……";
+		mes "你想要幾根？";
 		next;
-		switch(select("As many as I can get, please","I want this many.","Never mind, I like my jellopy.")) {
+		switch(select("請盡可能多給我一些","我要指定數量。","算了，我還是留著傑勒比結晶。")) {
 		case 1:
 			delitem 909,.@max*3;// Jellopy
 			getitem 515,.@max;// Carrot
 			break;
 		case 2:
-			mes "[Phelix]";
-			mes "Right I'm not giving you more than 100 at a time so don't bother, okay? If you don't want any, just say '0'.";
+			mes "[菲利克斯]";
+			mes "聽好了，一次最多只給你 100 根，別再囉嗦，好嗎？如果不想換，就輸入「0」。";
 			input .@amount;
 			next;
-			mes "[Phelix]";
+			mes "[菲利克斯]";
 			if (.@amount == 0) {
-				mes "Alright then, see you next time.";
+				mes "好吧，那就下次再見。";
 				close;
 			}
 			if (.@amount > 100) {
-				mes "Hey pansy ass, I said 100 at most, no more than that! I'm not going to break my back for the likes of you!";
+				mes "喂，膽小鬼，我說最多 100 根，不准再多！我可不會為了你這種人累壞自己！";
 				close;
 			}
 			if (countitem(909) < .@amount*3) {
-				mes "Seems you don't have enough. Go get some more if you want anything else.";
+				mes "看來你的數量不夠。還想換其他東西的話，就再多收集一些吧。";
 				close;
 			}
 			delitem 909,.@amount*3;// Jellopy
 			getitem 515,.@amount;// Carrot
 			break;
 		case 3:
-			mes "[Phelix]";
-			mes "Catch'ya later.";
+			mes "[菲利克斯]";
+			mes "回頭見。";
 			close;
 		}
-		mes "[Phelix]";
-		mes "There you go~! As I promised. Try not to stuff yer face.";
+		mes "[菲利克斯]";
+		mes "拿去吧～！我說到做到。可別一次把它們全塞進嘴裡。";
 		close;
 	}
 }

@@ -204,7 +204,7 @@ geffen_in,164,124,4	script	Mage Guildsman	123,{
 		next;
 		mes "[Mage Guildsman]";
 		mes "*Ahem*";
-		mes "Congratulations!";
+		mes "恭喜你！";
 		mes "You are now a Mage!";
 		next;
 		for ( .@quest_id = 1005; .@quest_id <= 1008; .@quest_id++ ) {

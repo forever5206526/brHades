@@ -96,7 +96,7 @@ ayothaya,203,169,3	script	Noi#ayo	839,{
 		viewpoint 2,208,283,5,0x00FF00;
 		viewpoint 2,253,99,6,0x00FF00;
 		mes "[Noi]";
-		mes "Alright...";
+		mes "好吧……";
 		mes "I've removed all the";
 		mes "location marks from";
 		mes "your mini-map.";

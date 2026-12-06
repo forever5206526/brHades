@@ -41,12 +41,12 @@ alberta_in,53,43,6	script	Merchant#mer	86,{
 			mes "What happened?";
 			next;
 			mes "[Chief Mahnsoo]";
-			mes "Whoa...";
+			mes "哇……";
 			mes "You've actually been to Valhalla?! Wow, you've come a long way...";
 			next;
 			if (!callfunc("F_CanChangeJob")) {
 				mes "[Chief Mahnsoo]";
-				mes "Hmmm...";
+				mes "嗯……";
 				mes "It seems that you're not ready to become a Merchant again. Go finish learning the Basic Novice Skills first.";
 				next;
 				mes "[Chief Mahnsoo]";
@@ -123,13 +123,13 @@ alberta_in,53,43,6	script	Merchant#mer	86,{
 			next;
 			mes "[Chief Mahnsoo]";
 			mes "The only thing to take care of is your Membership Fee.";
-			mes "Are you ready?";
+			mes "你準備好了嗎？";
 			next;
 			switch(select("Pay the rest of the 500 Zeny:Quit")) {
 			case 1:
 				mes "[Chief Mahnsoo]";
 				if (Zeny < 500) {
-					mes "Hmmm...";
+					mes "嗯……";
 					mes "I suppose you currently don't have enough zeny to pay the rest of your Membership fee right now.";
 					next;
 					mes "[Chief Mahnsoo]";
@@ -151,7 +151,7 @@ alberta_in,53,43,6	script	Merchant#mer	86,{
 		}
 		next;
 		mes "[Chief Mahnsoo]";
-		mes "Congratulations!";
+		mes "恭喜你！";
 		callfunc "Job_Change",Job_Merchant;
 		callfunc "F_ClearJobVar";
 		for ( .@quest_id = 1009; .@quest_id <= 1012; .@quest_id++ ) {
@@ -263,7 +263,7 @@ alberta_in,53,43,6	script	Merchant#mer	86,{
 		mes "Is that clear?";
 		mes "Alright, that's";
 		mes "the spirit.";
-		mes "Take care!";
+		mes "保重！";
 		close;
 	}
 	else {
@@ -276,9 +276,9 @@ alberta_in,53,43,6	script	Merchant#mer	86,{
 		switch(select("I want to be a Merchant.:Tell me about Merchants.:Tell me the requirements.:Nope.")) {
 		case 1:
 			mes "[Chief Mahnsoo]";
-			mes "Do you want to";
+			mes "你想要";
 			mes "be a Merchant?";
-			mes "Well...";
+			mes "嗯……";
 			next;
 			if (!callfunc("F_CanChangeJob")) {
 				mes "[Chief Mahnsoo]";
@@ -302,7 +302,7 @@ alberta_in,53,43,6	script	Merchant#mer	86,{
 			mes "Merchant Guild License.";
 			next;
 			mes "[Chief Mahnsoo]";
-			mes "So what do you think?";
+			mes "那麼，你怎麼看？";
 			mes "Are you ready to join now?";
 			next;
 			if (select("Yes, I will.:Ummm, maybe later...") ==1 ) {
@@ -347,7 +347,7 @@ alberta_in,53,43,6	script	Merchant#mer	86,{
 						mes "That's 500 Zeny. Although I don't think splitting payment is a good idea for any Merchant, it's alright since you're still learning.";
 					}
 					else {
-						mes "Hmm...";
+						mes "嗯……";
 						mes "It seems you don't have the funds to pay half of the membership fee. Please come back once you collect the zeny that you need.";
 						close;
 					}
@@ -374,7 +374,7 @@ alberta_in,53,43,6	script	Merchant#mer	86,{
 			mes "I hope you won't turn out to be like them, will you?";
 			next;
 			mes "[Chief Mahnsoo]";
-			mes "Now, let me";
+			mes "現在，讓我";
 			mes "explain what you";
 			mes "need to do for the";
 			mes "Merchant License Test.";
@@ -405,7 +405,7 @@ alberta_in,53,43,6	script	Merchant#mer	86,{
 				callsub S_GiveSerial,3318702,7,3543625,8,1012;
 				next;
 				mes "[Chief Mahnsoo]";
-				mes "Ummmm...";
+				mes "嗯……";
 				mes "And I also have";
 				mes "a bit of a personal";
 				mes "request for you.";
@@ -426,7 +426,7 @@ alberta_in,53,43,6	script	Merchant#mer	86,{
 			mes "Is that clear?";
 			mes "Alright, that's";
 			mes "the spirit.";
-			mes "Take care!";
+			mes "保重！";
 			close;
 		case 2:
 			mes "[Chief Mahnsoo]";
@@ -455,7 +455,7 @@ alberta_in,53,43,6	script	Merchant#mer	86,{
 			mes "weapons except Bows, Rods, and Two-Handed Swords. But we can always sell those.";
 			next;
 			mes "[Chief Mahnsoo]";
-			mes "Yes...";
+			mes "是啊……";
 			mes "We Merchants generally";
 			mes "have money on our minds...";
 			close;
@@ -572,7 +572,7 @@ alberta_in,28,29,2	script	Merchant Guildsman#mer	83,{
 	}
 	else if (job_merchant_q == 4 || job_merchant_q == 3 && countitem(1081) == 0 && countitem(1082) == 0 && countitem(1091) == 0) {
 		mes " [Union Staff Kay] ";
-		mes "Huh?";
+		mes "咦？";
 		mes "You're back?";
 		mes "So how did";
 		mes "the delivery go?";
@@ -588,7 +588,7 @@ alberta_in,28,29,2	script	Merchant Guildsman#mer	83,{
 		}
 		mes "[Union Staff Kay]";
 		mes "Huh...";
-		mes "Okay...";
+		mes "好的……";
 		close;
 	}
 	else if (job_merchant_q == 4 || job_merchant_q == 3 && countitem(1081) != 0 || countitem(1082) != 0 || countitem(1091) != 0) {
@@ -598,7 +598,7 @@ alberta_in,28,29,2	script	Merchant Guildsman#mer	83,{
 		if (select("I need a new package.:Oh, yeah. You're right!") == 1) {
 			if (countitem(1081) == 0 && countitem(1082) == 0 && countitem(1083) == 0 && countitem(1091) == 0) {
 				mes "[Union Staff Kay]";
-				mes "Wha--?";
+				mes "什……？";
 				mes "So where did";
 				mes "the package go?";
 				mes "Where is it?!";
@@ -606,7 +606,7 @@ alberta_in,28,29,2	script	Merchant Guildsman#mer	83,{
 				if (select("*Sob* I lost it!:I have it right here.") == 1) {
 					set job_merchant_q,9;
 					mes "[Union Staff Kay]";
-					mes "You...";
+					mes "你……";
 					mes "Lost it?!";
 					mes "You failed the test!";
 					next;
@@ -618,7 +618,7 @@ alberta_in,28,29,2	script	Merchant Guildsman#mer	83,{
 				mes "Huh.";
 				mes "I thought";
 				mes "you lost it.";
-				mes "You don't";
+				mes "你沒有";
 				mes "need a new one.";
 				close;
 			}
@@ -653,7 +653,7 @@ alberta_in,28,29,2	script	Merchant Guildsman#mer	83,{
 		switch(select("My Merchant License test.:I'm looking for part time work.:Nothing.")) {
 		case 1:
 			mes "[Union Staff Kay]";
-			mes "I see.";
+			mes "我明白了。";
 			mes "Alright.";
 			mes "So what's";
 			mes "your name?";
@@ -782,7 +782,7 @@ morocc_in,140,102,4	script	Student#mer	86,{
 		next;
 		mes "[Dyer's Student]";
 		if (countitem(1081) == 1 || countitem(1082) == 1 || countitem(1091) == 1) {
-			mes "Okay~";
+			mes "好喔～";
 			mes "Please set the";
 			mes "package down";
 			mes "over there.";
@@ -919,14 +919,14 @@ geffen_in,155,122,4	script	Guild Staff#mer	47,{
 			set job_merchant_q,5;
 		next;
 		mes "[Guild Staff]";
-		mes "Heh heh~";
+		mes "嘿嘿～";
 		mes "Thank you!";
-		mes "Bye bye!";
+		mes "再見！";
 		close;
 	}
 	else if (job_merchant_q == 6 || job_merchant_q == 5 && job_merchant_q2 == 4 || job_merchant_q2 == 3) {
 		mes "[Guild Staff]";
-		mes "Hello,";
+		mes "你好，";
 		mes "Merchant Guildsman~";
 		mes "I give you my thanks.";
 		close;

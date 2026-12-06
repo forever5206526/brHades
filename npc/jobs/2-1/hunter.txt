@@ -58,19 +58,19 @@
 // Notices in the old Hunter Guild.
 //============================================================
 in_hunter,99,99,4	script	Hunter Info#hnt::HntNotice	727,{
-	mes "============ Notice ============";
-	mes "We would like to inform that the Hunter Job Change Location";
-	mes "has been moved to ^ff0000Hugel^000000 in the Schwarzwald Republic.";
+	mes "============ 公告 ============";
+	mes "特此通知，獵人轉職地點";
+	mes "已遷移至 Schwarzwald Republic 的 ^ff0000Hugel^000000。";
 	next;
-	mes "You can now use the Hugel airline, so please use the airship to visit Hugel.";
+	mes "現在可以搭乘飛空艇前往 Hugel，請利用飛空艇前往。";
 	next;
-	mes "You will find the new Job Change Location at ^ff0000 Hugel 208 222 ^000000.";
+	mes "新的轉職地點位於 ^ff0000Hugel 208 222^000000。";
 	next;
-	mes "^804000(You found a tiny line written at the end of the notice.)^000000";
+	mes "^804000（你發現公告末尾還寫著一行小字。）^000000";
 	mes " ";
 	mes " ";
 	mes " ";
-	mes "I, the Falcon breeder have moved out as well.";
+	mes "我這位獵鷹飼育員也已經搬走了。";
 	close;
 }
 
@@ -81,112 +81,112 @@ pay_fild10,148,252,3	duplicate(HntNotice)	Job Change Location#hu	857
 hu_in01,386,373,4	script	Hunter Guildsman#hnt	727,{
 	if (Upper == 1) {
 		mes "[Hunter Sherin]";
-		mes "Oh, how have you been? It's been a long time, hasn't it?";
+		mes "哦，你最近過得如何？好久不見了，對吧？";
 		next;
 		mes "[Hunter Sherin]";
-		mes "...Wait.";
-		mes "Oops! I'm sorry, I could have sworn that we've met before. Huh. How weird.";
+		mes "……等等。";
+		mes "哎呀！抱歉，我還以為我們以前見過面。咦，真奇怪。";
 		close;
 	}
 	if (BaseJob == Job_Archer && JobLevel < 40) {
 		mes "[Hunter Guildsman]";
-		mes "Eh? You haven't had enough training as an Archer yet. To become a Hunter, you must gain a certain level of experience as an Archer first.";
+		mes "咦？你身為弓箭手的訓練還不夠。想成為獵人，必須先累積一定程度的弓箭手經驗。";
 		next;
 		mes "[Hunter Guildsman]";
-		mes "Go out and train yourself a bit more. You'll need to be at least Job Level 40 before you'll be ready to become a Hunter. Of course, you can train more than that if you want.";
+		mes "再到外面多加訓練吧。你的職業等級至少要達到 40 級，才有資格成為獵人。當然，如果你願意，也可以繼續提升等級。";
 		next;
 		mes "[Hunter Guildsman]";
-		mes "See you next time~";
+		mes "下次見～";
 		close;
 	}
 	if (SkillPoint) {
 		mes "[Hunter Sherin]";
-		mes "You can't change jobs without using all your skill points. Please use all of your skill points before applying to change jobs~";
+		mes "你必須先用完所有技能點數才能轉職。請分配完所有技能點數後，再提出轉職申請～";
 		close;
 	}
 	if (BaseClass == Job_Novice) {
 		mes "[Hunter Guildsman]";
-		mes "You must be...";
-		mes "a Novice? Wow, you've got a long way ahead of you. I don't think there's much you can do here.";
+		mes "你一定是……";
+		mes "初學者吧？哇，你還有很長的路要走呢。我想這裡暫時沒什麼能幫上你的。";
 		close;
 	}
 	else if (BaseClass == Job_Swordman) {
 		mes "[Hunter Guildsman]";
-		mes "You have chosen the path of the sword. I can respect the strength of your blade. Of course, from far away, you can't really afford to throw your sword at enemies, can you?";
+		mes "你選擇了劍士之路。我很敬佩你手中刀劍的力量。不過，面對遠處的敵人，你總不能把劍丟出去吧？";
 		close;
 	}
 	else if (BaseClass == Job_Mage) {
 		mes "[Hunter Guildsman]";
-		mes "You deal with magic? It must feel great to be able to wield mystic power.";
+		mes "你是使用魔法的人嗎？能夠運用神秘力量，一定很棒吧。";
 		close;
 	}
 	else if (BaseClass == Job_Acolyte) {
 		mes "[Hunter Guildsman]";
-		mes "Oh, a person who serves God! Nice to meet you. There aren't many people like you that visit this place~ Hehe.";
+		mes "哦，是侍奉上帝的人！很高興認識你。像你這樣的人很少會來這裡呢～呵呵。";
 		close;
 	}
 	else if (BaseClass == Job_Merchant) {
 		mes "[Hunter Guildsman]";
-		mes "Oh...";
-		mes "How's your business coming along?";
+		mes "哦……";
+		mes "你的生意最近如何？";
 		close;
 	}
 	else if (BaseClass == Job_Thief) {
 		mes "[Hunter Guildsman]";
-		mes "Agh?!";
-		mes "This place doesn't have anything worth stealing or anyone worth killing!!";
+		mes "啊？！";
+		mes "這裡沒有任何值得偷的東西，也沒有值得殺的人！！";
 		close;
 	}
 	else if (BaseJob == Job_Dancer || BaseJob == Job_Bard) {
 		mes "[Hunter Guildsman]";
-		mes "Phew...sometimes it is really hard for being a hunter, you know...";
-		mes "So how do you like your bohemian life? Yeah, I am envious of you for having so much freedom...";
+		mes "呼……有時候，當獵人真的很辛苦，你知道嗎……";
+		mes "那麼，你喜歡這種自由奔放的生活嗎？我真的很羨慕你能擁有這麼多自由……";
 		close;
 	}
 	else if (BaseJob == Job_Hunter) {
 		mes "[Hunter Sherin]";
-		mes "Oh~ " + strcharinfo(0) + "!!";
-		mes "Long time no see~ What brings you here? Did your Falcon run away or something?";
+		mes "哦～ " + strcharinfo(0) + "!!";
+		mes "好久不見～今天怎麼有空來這裡？你的獵鷹逃跑了嗎？";
 		next;
 		mes "[Hunter Sherin]";
-		mes "I don't really have any official notices from the guild at the moment, so I hope you didn't come here just for that...";
+		mes "目前公會沒有什麼正式公告，希望你不是專程為了這件事而來……";
 		close;
 	}
 	else if (BaseJob == Job_Archer) {
 		if (HNTR_Q == 17 && countitem(1007) == 0) {
 			mes "[Hunter Sherin]";
-			mes "Hmm... I've been informed that you passed the test. But you don't have the necessary 'Necklace of Wisdom (Penetration)' that proves your accomplishment.";
+			mes "嗯……我已經收到你通過測驗的消息。不過，你還沒有取得證明你完成試煉的必要道具「Necklace of Wisdom (Penetration)」。";
 			next;
 			mes "[Hunter Sherin]";
-			mes "I'll let you change your job, but you must bring back a 'Necklace of Wisdom (Penetration),' no matter what it takes.";
+			mes "我可以讓你轉職，但無論如何，你都必須帶回「Necklace of Wisdom (Penetration)」。";
 			close;
 		}
 		else if (HNTR_Q == 17 && countitem(1007) > 0) {
 			mes "[Hunter Sherin]";
-			mes "Oh...?";
-			mes "You passed";
-			mes "the job test?!";
-			mes "Congratulations~!!";
+			mes "哦……？";
+			mes "你通過了";
+			mes "轉職測驗嗎？！";
+			mes "恭喜～！！";
 			next;
 			mes "[Hunter Sherin]";
-			mes "Well then,";
-			mes "I will now change";
-			mes "your job to a Hunter~";
+			mes "那麼，";
+			mes "現在就讓我把你的職業";
+			mes "轉變為獵人吧～";
 			next;
 			delitem 1007,1; // Penetration
 			mes "[Hunter Sherin]";
-			mes "Tada~ Congratulations!";
-			mes "You look great as a Hunter!!";
+			mes "登登～恭喜！";
+			mes "你成為獵人後看起來真棒！！";
 			.@joblvl = JobLevel;
 			completequest 4013;
 			callfunc "Job_Change",Job_Hunter;
 			callfunc "F_ClearJobVar";		// clears all job variables for the current player
 			next;
 			mes "[Hunter Sherin]";
-			mes "Become a noble person and become a worthy representative of our Hunter Guild. Show your love of nature as a Hunter~";
+			mes "成為一位高尚的人，做個足以代表獵人公會的優秀成員。以獵人的身分展現你對自然的熱愛吧～";
 			next;
 			mes "[Hunter Sherin]";
-			mes "And also, here is a little reward for all the effort you put in. It's from me, of course~";
+			mes "另外，這是給你努力付出的一點獎勵。當然，是我送給你的～";
 			if (.@joblvl > 49)
 				getitem 1718,1; //Hunter_Bow
 			else
@@ -196,85 +196,85 @@ hu_in01,386,373,4	script	Hunter Guildsman#hnt	727,{
 		else if (HNTR_Q == 0 || HNTR_Q == 1) {
 			if (HNTR_Q == 0) {
 				mes "[Hunter Guildsman]";
-				mes "Oh, you're an Archer! It seems as if you've trained enough as an Archer... You came here to become a Hunter, right?";
+				mes "哦，你是弓箭手！看來你已經接受了足夠的弓箭手訓練……你是來這裡轉職成為獵人的，對吧？";
 				next;
-				switch( select( "Yes. That's what I'm here for.", "What are the requirements to change jobs?", "....I don't want to change yet." ) ) {
+				switch( select( "是的，我就是為此而來。", "轉職需要哪些條件？", "……我還不想轉職。" ) ) {
 				case 1:
 					mes "[Hunter Guildsman]";
-					mes "Hehe~";
-					mes "I was right! Let me put you on the candidate list. Let's see~*";
+					mes "嘿嘿～";
+					mes "我猜對了！讓我把你列入候選名單。讓我看看～*";
 					next;
 					mes "[Hunter Guildsman]";
-					mes "Hmm... Let's start with the interview. Wait and relax a moment. No need to worry, I'll prepare everything~";
+					mes "嗯……我們先從面談開始。請稍等，放輕鬆。不必擔心，我會準備好一切～";
 					next;
-					mes "^3355FF*Gathers and flips through papers*^000000";
+					mes "^3355FF*收集並翻閱文件*^000000";
 					next;
-					mes "^3355FF*Rummage rummage*^000000";
+					mes "^3355FF*翻找文件聲*^000000";
 					next;
 					mes "[Hunter Guildsman]";
-					mes "Ah!";
-					mes "Here they are: the interview questions~ First of all, my name is 'Sherin.' Nice to meet you!";
+					mes "啊！";
+					mes "找到了：這些就是面談題目～首先，我叫 Sherin。很高興認識你！";
 					next;
 					mes "[Hunter Sherin]";
-					mes "Well then,";
-					mes "shall we begin?";
+					mes "那麼，";
+					mes "我們開始吧？";
 					next;
-					if (select( "Yes~ Let's start now.", "No, I'll be back later.") == 2) {
+					if (select( "好～現在就開始吧。", "不了，我晚點再回來。") == 2) {
 						mes "[Hunter Sherin]";
-						mes "Okay...";
-						mes "Come back";
-						mes "when you're ready~";
+						mes "好的……";
+						mes "準備好後再回來";
+						mes "等你準備好再開始～";
 						close;
 					}
 					if (isbegin_quest(4000) == 0)
 						setquest 4000;
 					mes "[Hunter Sherin]";
-					mes "Listen carefully to the scenarios I describe. When I ask a question, you choose an answer. Pretty simple, don't you think?";
+					mes "仔細聽我描述的情境。當我提出問題時，你只要選擇一個答案。很簡單，對吧？";
 					next;
 					mes "[Hunter Sherin]";
-					mes "I just want to know how you think about life, and why you want to become a Hunter, so there's no need to be nervous.";
+					mes "我只是想了解你對人生的看法，以及你為什麼想成為獵人，所以不必緊張。";
 					break;
 				case 2:
 					mes "[Hunter Guildsman]";
-					mes "Job change";
-					mes "requirements?";
-					mes "First...";
-					mes "You must be an Archer.";
+					mes "轉職";
+					mes "條件？";
+					mes "第一項……";
+					mes "你必須是弓箭手。";
 					next;
 					mes "[Hunter Guildsman]";
-					mes "Second...";
-					mes "You must be";
-					mes "at least Job Level 40.";
+					mes "第二項……";
+					mes "你一定是";
+					mes "職業等級至少要達到 40 級。";
 					next;
 					mes "[Hunter Guildsman]";
-					mes "Third...";
-					mes "You must bring all of the items that will be requested by the guild. You can worry about that later.";
+					mes "第三項……";
+					mes "你必須帶齊公會要求的所有道具。這件事之後再處理就好。";
 					next;
 					mes "[Hunter Guildsman]";
-					mes "Fourth...";
-					mes "You've gotta pass the test administered by the guild. If you have had enough training as an Archer, you should be able to pass the test~";
+					mes "第四項……";
+					mes "你還必須通過公會安排的測驗。如果你已經接受足夠的弓箭手訓練，應該就能順利通過～";
 					close;
 				case 3:
 					mes "[Hunter Guildsman]";
-					mes "Okay then,";
-					mes "see you next time~";
+					mes "那麼，";
+					mes "下次見～";
 					close;
 				}
 			}
 			else if (HNTR_Q == 1) {
 				mes "[Hunter Sherin]";
-				mes "Welcome back...!";
-				mes "Well, let's start with the interview. This time, carefully think about the answers to each question.";
+				mes "歡迎回來……！";
+				mes "好，那我們開始面談吧。這次請仔細思考每一道問題的答案。";
 			}
 			next;
 			mes "[Hunter Sherin]";
-			mes "Well then,";
-			mes "let's begin.";
+			mes "那麼，";
+			mes "我們開始吧。";
 			next;
 			mes "[Hunter Sherin]";
-			mes "You are an Archer, and you don't know where you should go to hunt. What do you do?";
+			mes "你是一名弓箭手，卻不知道該去哪裡狩獵。你會怎麼做？";
 			next;
-			switch( select( "Scream out loud asking where you should go.", "Quietly ask a person passing by.", "Wander around alone and search for a place." ) ) {
+			switch( select( "大聲喊叫，詢問自己該去哪裡。", "悄悄詢問路過的人。", "獨自四處走走，尋找適合的地點。" ) ) {
 			case 2:
 			case 3:
 				.@hunter_t += 10;
@@ -282,13 +282,13 @@ hu_in01,386,373,4	script	Hunter Guildsman#hnt	727,{
 				break;
 			}
 			mes "[Hunter Sherin]";
-			mes "So you've decided on a place to hunt. You're going to hunt the monsters known as Hodes in the Sograt Desert.";
+			mes "你已經決定好狩獵地點，要前往 Sograt Desert 狩獵 Hodes。";
 			next;
 			mes "[Hunter Sherin]";
-			mes "But you are in Payon!!";
-			mes "How do you go to the desert?";
+			mes "但是你現在人在 Payon！！";
+			mes "你要怎麼前往沙漠？";
 			next;
-			switch( select( "Ask a Priest to open a free warp portal.", "Use the Kafra service.", "Walk with a friend." ) ) {
+			switch( select( "請神父開啟免費傳送門。", "使用卡普拉服務。", "和朋友一起走過去。" ) ) {
 			case 2:
 			case 3:
 				.@hunter_t += 10;
@@ -296,14 +296,14 @@ hu_in01,386,373,4	script	Hunter Guildsman#hnt	727,{
 				break;
 			}
 			mes "[Hunter Sherin]";
-			mes "There is no Priest to ask for a warp, and no friend is around to walk with you. You must use the Kafra service, but you have no Zeny!";
+			mes "附近沒有神父可以幫你開傳送門，也沒有朋友能陪你走過去。你只能使用卡普拉服務，但你身上沒有 Zeny！";
 			next;
 			mes "[Hunter Sherin]";
-			mes "How would you go";
-			mes "about to make the";
-			mes "Zeny that you need?";
+			mes "你會如何";
+			mes "賺取所需的";
+			mes "Zeny？";
 			next;
-			switch( select( "Beg here and there.", "Sell items I do not need.", "Hunt at a nearby field." ) ) {
+			switch( select( "到處乞討。", "賣掉自己不需要的物品。", "到附近的原野狩獵。" ) ) {
 			case 2:
 			case 3:
 				.@hunter_t += 10;
@@ -311,29 +311,29 @@ hu_in01,386,373,4	script	Hunter Guildsman#hnt	727,{
 				break;
 			}
 			mes "[Hunter Sherin]";
-			mes "So you finally arrive at the Sograt Desert. But you realize that Hodes are a bit too strong for you to hunt alone.";
+			mes "你終於抵達 Sograt Desert，卻發現 Hodes 對你來說有點太強，無法獨自狩獵。";
 			next;
 			mes "[Hunter Sherin]";
-			mes "What is your";
-			mes "solution to this";
-			mes "situation?";
+			mes "你會如何";
+			mes "解決這個";
+			mes "情況？";
 			next;
-			if (select( "Attack a Hode from the top of a hill.", "Go back to town.", "Attack someone else's Hode." ) == 2)
+			if (select( "從山丘上攻擊 Hode。", "返回城鎮。", "攻擊別人正在打的 Hode。" ) == 2)
 				.@hunter_t += 10;
 			mes "[Hunter Sherin]";
-			mes "Let's say you were having too much trouble hunting Hodes and returned to town. Now you are out of HP and a Priest happens to be around. How would you ask for a Heal?";
+			mes "假設你狩獵 Hodes 時遇到太多困難，只好返回城鎮。現在你的 HP 已經耗盡，剛好附近有一位神父。你會如何請他施展 Heal？";
 			next;
-			if (select( "Would it be possible to get a Heal, please?", "Heal, please.", "Heal me." ) == 1)
+			if (select( "請問可以幫我施展 Heal 嗎？", "請幫我施展 Heal。", "對我施展 Heal。" ) == 1)
 				.@hunter_t += 10;
 			mes "[Hunter Sherin]";
-			mes "This time, you found a rare item while you were going through your inventory. You go out to sell the item, and there are many people with stores and chatrooms open.";
+			mes "這次，你整理背包時發現了一件稀有物品。你打算把它賣掉，卻發現外面有許多人開設商店與聊天室。";
 			next;
 			mes "[Hunter Sherin]";
-			mes "What is the";
-			mes "best way to";
-			mes "sell your item?";
+			mes "你認為";
+			mes "最好的販售";
+			mes "方式是什麼？";
 			next;
-			switch( select( "Scream out loud to everyone in sight.", "Open a chatroom and wait.", "Look to see if anyone already wants it." ) ) {
+			switch( select( "對著所有看得到的人大聲叫賣。", "開設聊天室等待買家。", "看看是否有人正在尋找這件物品。" ) ) {
 			case 2:
 			case 3:
 				.@hunter_t += 10;
@@ -341,19 +341,19 @@ hu_in01,386,373,4	script	Hunter Guildsman#hnt	727,{
 				break;
 			}
 			mes "[Hunter Sherin]";
-			mes "While you are waiting, someone is begging for items and Zeny. What should you do?";
+			mes "等待期間，有人向你乞求物品與 Zeny。你應該怎麼做？";
 			next;
-			if (select("Give some of my items and Zeny.", "Ignore and walk away.", "Tell the person about a good place to hunt.") == 1)
+			if (select("送給他一些物品與 Zeny。", "不予理會，直接離開。", "告訴對方一個適合狩獵的好地方。") == 1)
 				.@hunter_t += 10;
 			mes "[Hunter Sherin]";
-			mes "By now, you decide to go to the Maze by yourself.";
+			mes "接著，你決定獨自前往 Maze。";
 			next;
 			mes "[Hunter Sherin]";
-			mes "But on your way, you run";
-			mes "into someone that is lost.";
-			mes "What should you do?";
+			mes "但是途中，你遇到";
+			mes "一個迷路的人。";
+			mes "你應該怎麼做？";
 			next;
-			switch( select( "Tell them which way to go.", "Guide them to their destination.", "Ignore." ) ) {
+			switch( select( "告訴他應該往哪個方向走。", "親自帶他前往目的地。", "不予理會。" ) ) {
 			case 1:
 			case 2:
 				.@hunter_t += 10;
@@ -361,20 +361,20 @@ hu_in01,386,373,4	script	Hunter Guildsman#hnt	727,{
 				break;
 			}
 			mes "[Hunter Sherin]";
-			mes "After meeting this lost person, you decide to get back to hunting. Just then, you find that someone is attacking a boss!";
+			mes "幫助迷路的人後，你決定繼續狩獵。就在這時，你發現有人正在攻擊一隻 Boss！";
 			next;
 			mes "[Hunter Sherin]";
-			mes "What should you do?";
+			mes "你應該怎麼做？";
 			next;
-			if (select( "Watch, then attack when asked for help.", "Attack and see what happens.", "Just go back to town." ) == 1)
+			if (select( "先在旁觀察，等對方求助時再出手。", "直接攻擊，看看會發生什麼事。", "直接返回城鎮。" ) == 1)
 				.@hunter_t += 10;
 			mes "[Hunter Sherin]";
-			mes "You are now very exhausted after your day of hunting. It's time to go back to town.";
+			mes "經過一整天的狩獵，你現在已經筋疲力盡。是時候返回城鎮了。";
 			next;
 			mes "[Hunter Sherin]";
-			mes "But what's this!? You find an expensive item lying on the floor! What should you do with it?";
+			mes "但是，這是什麼！？你發現地上有一件昂貴的物品！你會怎麼處理？";
 			next;
-			switch( select( "Pick it up and keep it.", "Try to find the owner.", "Just walk by." ) ) {
+			switch( select( "撿起來據為己有。", "試著尋找失主。", "直接走過去。" ) ) {
 			case 2:
 			case 3:
 				.@hunter_t += 10;
@@ -382,48 +382,48 @@ hu_in01,386,373,4	script	Hunter Guildsman#hnt	727,{
 				break;
 			}
 			mes "[Hunter Sherin]";
-			mes "Okay, this is the end of the test!";
+			mes "好了，測驗到此結束！";
 			next;
 			if (.@hunter_t == 100) {
 				HNTR_Q = 2;
 				changequest 4000,4001;
 				mes "[Hunter Sherin]";
-				mes "Well done! Your answers show you've got the right outlook on life. You definitely have the right qualities to become a Hunter~";
+				mes "做得好！從你的回答可以看出，你對人生有正確的態度。你確實具備成為獵人的特質～";
 				next;
 				mes "[Hunter Sherin]";
-				mes "I'm glad to say you've passed the interview~ Now, go to that person in the corner and confirm which item is necessary for your job change test~";
+				mes "很高興告訴你，你已經通過面談了～現在去找角落那個人，確認轉職測驗需要哪一件道具～";
 				close;
 			}
 			else if (.@hunter_t == 90) {
 				HNTR_Q = 2;
 				changequest 4000,4001;
 				mes "[Hunter Sherin]";
-				mes "Well, I'm looking at your answers and your score isn't perfect. But I'll let you pass anyway. I don't know what our Guildmaster will think, though.";
+				mes "嗯，我看過你的回答了。你的分數並不完美，不過我還是讓你通過吧。只是我不知道公會會長會怎麼想。";
 				next;
 				mes "[Hunter Sherin]";
-				mes "Just remember to always keep basic etiquette in mind. Try harder in the following tests and make me happy, okay?";
+				mes "記住，隨時都要遵守基本禮儀。接下來的測驗請再努力一點，讓我開心，好嗎？";
 				close;
 			}
 			HNTR_Q = 1;
 			mes "[Hunter Sherin]";
-			mes "Hmm... I don't think this'll work out. You can't become a Hunter without knowing basic etiquette.";
+			mes "嗯……我想這樣不行。連基本禮儀都不懂，是無法成為獵人的。";
 			next;
 			mes "[Hunter Sherin]";
-			mes "Think about how you answered the questions one more time. In order to value nature, you must first value your relationship with others.";
+			mes "再仔細想想你對這些問題的回答。想要珍惜自然，首先必須重視自己與他人的關係。";
 			next;
 			mes "[Hunter Sherin]";
-			mes "Then, you'll be more in tune with nature and with other people. It's this kind of harmony that makes the best Hunters.";
+			mes "如此一來，你就能與自然及他人更加和諧相處。正是這種和諧，造就了最優秀的獵人。";
 			close;
 		}
 		else if (HNTR_Q > 2 && HNTR_Q < 10) {
 			mes "[Hunter Sherin]";
-			mes "Just give the item to the Demon Hunter, the guy who's all the way to the left in this area~";
+			mes "只要把道具交給惡魔獵人，也就是這個區域最左邊的那個人～";
 			next;
 			mes "[Hunter Sherin]";
 			if (Sex == SEX_MALE)
-				mes "If you decide to become a Hunter, promise to come visit me. I want to see you as a Hunter. You would look great!!";
+				mes "如果你決定成為獵人，答應我一定要回來看看。我很想看看你成為獵人的模樣，一定很帥氣！！";
 			else
-				mes "If you decide to become a Hunter, come and visit me, okay? You're pretty, but... You'd be even prettier as a Hunter. Hehe~";
+				mes "如果你決定成為獵人，記得來找我，好嗎？你現在就很漂亮了……成為獵人後一定會更加迷人。嘿嘿～";
 			close;
 		}
 		else if (HNTR_Q == 2) {
@@ -431,50 +431,50 @@ hu_in01,386,373,4	script	Hunter Guildsman#hnt	727,{
 			mes "????";
 			next;
 			mes "[Hunter Sherin]";
-			mes "You weren't able to find the Demon Hunter? That guy is just to the left! Hehe~";
+			mes "你找不到惡魔獵人嗎？那個人就在左邊啊！嘿嘿～";
 			next;
 			mes "[Hunter Sherin]";
-			mes "I want to see you become a Hunter...! Waaah~ I think you'd look great, so please hurry!";
+			mes "我好想看到你成為獵人……！哇啊～我覺得你一定會很帥氣，所以快一點吧！";
 			close;
 		}
 		mes "[Hunter Sherin]";
-		mes "Hmm, I think you're supposed to visit someone else, not me. Like our Guildmaster who's out for business, you know?";
+		mes "嗯，我想你應該去找別人，而不是我。像是正在外出辦事的公會會長，你知道吧？";
 		next;
 		mes "[Hunter Sherin]";
-		mes "I heard he's at the Payon Central Palace... Or in the Archer Village, one of those two places. Try visiting those places and find him, okay?";
+		mes "聽說他人在 Payon Central Palace……或者 Archer Village，應該就在這兩個地方之一。去那裡找找他，好嗎？";
 		close;
 	}
 	mes "[Hunter Guildsman]";
-	mes "Eh? You haven't trained enough as an Archer. To become a Hunter, you need to gain more experience as an Archer first.";
+	mes "咦？你身為弓箭手的訓練還不夠。想成為獵人，必須先累積更多弓箭手的經驗。";
 	next;
 	mes "[Hunter Guildsman]";
-	mes "Well then, go train some more. You must be at least Job Level 40 to be exact. Of course, you can always go higher. See you next time~";
+	mes "那麼，再去多加訓練吧。你的職業等級至少必須達到 40 級。當然，想繼續提升也可以。下次見～";
 	close;
 }
 
 hu_in01,382,382,4	script	Guild Receptionist#hnt	732,{
 	if (HNTR_Q == 2) {
 		mes "[Guild Receptionist]";
-		mes "Greetings. They call me... ^660000The Demon Hunter^000000. I am the one in charge of processing applications. Your name is ... " + strcharinfo(0) + ", correct?";
+		mes "你好。人們稱我為……^660000惡魔獵人^000000。我負責處理轉職申請。你的名字是……" + strcharinfo(0) + "，對吧？";
 		next;
-		if (select( "Yes, that is correct.", "Nope~~(heeheehee)" ) == 2) {
+		if (select( "是的，沒錯。", "才不是呢～～（嘿嘿嘿）" ) == 2) {
 			mes "[Demon Hunter]";
-			mes "Hey, stop messing around.";
-			mes "Your name is " + strcharinfo(0) + ", right?";
+			mes "喂，別胡鬧了。";
+			mes "你的名字是 " + strcharinfo(0) + "，對吧？";
 			next;
-			if (select("Yes...", "Hehehe. I keep telling you, it's not~~") == 2) {
+			if (select("是啊……", "呵呵呵。我一直告訴你，不是這樣啦～～") == 2) {
 				mes "[Demon Hunter]";
-				mes "Leave if you plan to trifle me your petty tricks. Do you not realize that you are toying with ^660000The Demon Hunter^000000?!'";
+				mes "如果你打算用這種小把戲戲弄我，就給我離開。你難道不知道自己正在戲弄^660000惡魔獵人^000000嗎？！'";
 				close2;
 				warp "hugel",208,223;
 				end;
 			}
 		}
 		mes "[Demon Hunter]";
-		mes "Okay. These are the items you need for the test. Since we provide all the arrows you will be using for this test, we need you to get the materials to make them.";
+		mes "好。這些就是測驗所需的道具。由於測驗使用的箭矢將由我們提供，因此你必須自行收集製作箭矢的材料。";
 		next;
 		mes "[Demon Hunter]";
-		mes "You see, we're having some financial problems. Let's see, we're short on these items...";
+		mes "你知道，我們最近遇到一些財務問題。讓我看看，目前還缺少這些物品……";
 		next;
 		if (checkre(0) == true)
 			.@i = 1;
@@ -516,19 +516,19 @@ hu_in01,382,382,4	script	Guild Receptionist#hnt	732,{
 			break;
 		}
 		mes "[Demon Hunter]";
-		mes "Hmm. ^660000" + .@items[1] + " " + getitemname(.@items[0]) + "^000000 to use for arrow tips. ^660000" + .@items[3] + " " + getitemname(.@items[2]) + "^000000 to use here and there. And ^660000" + .@items[5] + " " + getitemname(.@items[4]) + "^000000 please.";
+		mes "嗯。^660000" + .@items[1] + " " + getitemname(.@items[0]) + "^000000，用來製作箭頭。^660000" + .@items[3] + " " + getitemname(.@items[2]) + "^000000，用於各種用途。另外還需要 ^660000" + .@items[5] + " " + getitemname(.@items[4]) + "^000000，麻煩了。";
 		HNTR_Q = .@items[6];
 		next;
 		mes "[Demon Hunter]";
 		if (HNTR_Q >= 5)
-			mes "By the way, a member of our Hunter Guild is at the Archer Guild on official business. I believe you have to go visit this person since he is in charge of the testing.";
+			mes "另外，我們獵人公會有一位成員正在弓箭手公會處理公務。我想你必須去拜訪他，因為他負責這次測驗。";
 		else {
-			mes "Oh right. Our Guildmaster has gone on an official trip to the Payon Central Palace. You have to go visit him because the one that administers the test.";
-			mes "You can find him in a building east of the Payon Central Palace.";
+			mes "對了，我們的公會會長因公前往 Payon Central Palace。你必須去拜訪他，因為他負責主持這項測驗。";
+			mes "你可以在 Payon Central Palace 東邊的一棟建築物裡找到他。";
 		}
 		next;
 		mes "[Demon Hunter]";
-		mes "Alright then, come back to me when you have everything ready~";
+		mes "好吧，等你把所有東西準備好，再回來找我～";
 		close;
 	}
 	else if (HNTR_Q >= 3 && HNTR_Q <= 9) {
@@ -565,7 +565,7 @@ hu_in01,382,382,4	script	Guild Receptionist#hnt	732,{
 			break;
 		}
 		mes "[Demon Hunter]";
-		mes "Hmm?";
+		mes "嗯？";
 		next;
 		if (countitem(.@items[0]) >= .@items[1] && countitem(.@items[2]) >= .@items[3] && countitem(.@items[4]) >= .@items[5]) {
 			HNTR_Q = .@items[6];
@@ -588,37 +588,37 @@ hu_in01,382,382,4	script	Guild Receptionist#hnt	732,{
 			delitem .@items[4],.@items[5];
 			mes "[Demon Hunter]";
 			if (HNTR_Q == 10)
-				mes "You brought all of the necessary materials... You can get directions to the testing area from our Guildmaster who is currently in the Payon Central Palace.";
+				mes "你已經帶齊所有必要材料了……你可以向目前在 Payon Central Palace 的公會會長詢問前往測驗場地的路線。";
 			else
-				mes "You brought all of the necessary materials... To get directions to the testing area, go talk to our Guildmaster who is at the Archer Guild.";
+				mes "你已經帶齊所有必要材料了……想知道如何前往測驗場地，就去找弓箭手公會的公會會長交談。";
 			close;
 		}
 		mes "[Demon Hunter]";
-		mes "You don't have all";
-		mes "of the required materials...";
+		mes "你還沒有帶齊";
+		mes "所有必要的材料……";
 		next;
 		mes "[Demon Hunter]";
-		mes "The items you need are";
+		mes "你需要的道具有";
 		mes "^660000" + .@items[1] + " " + getitemname(.@items[0]) + "^000000,";
-		mes "^660000" + .@items[3] + " " + getitemname(.@items[2]) + "^000000 and";
+		mes "^660000" + .@items[3] + " " + getitemname(.@items[2]) + "^000000，以及";
 		mes "^660000" + .@items[5] + " " + getitemname(.@items[4]) + "^000000.";
-		mes "Come back once you have";
-		mes "gathered all the items.";
+		mes "等你收集好所有道具後，";
+		mes "再回來找我。";
 		close;
 	}
 	else if (HNTR_Q > 9 && HNTR_Q < 17) {
 		mes "[Demon Hunter]";
-		mes "Hmm? You didn't go to the Guildmaster either in Payon Central Palace or at the Archer Guild? He should be at one of the two places, so go look for him.";
+		mes "嗯？你沒有去 Payon Central Palace 或弓箭手公會找公會會長嗎？他應該就在這兩個地方之一，快去找找他。";
 		close;
 	}
 	else if (HNTR_Q == 17) {
 		mes "[Demon Hunter]";
-		mes "Ooh. You passed the test. Congratulations~ You should go talk to Sherin now.";
+		mes "哦，你通過測驗了。恭喜～現在去和 Sherin 交談吧。";
 		close;
 	}
 	else {
 		mes "[Guild Receptionist]";
-		mes "If you wish to change your job to a Hunter, you must register first.";
+		mes "如果你想轉職為獵人，必須先完成登記。";
 		close;
 	}
 }
@@ -626,50 +626,50 @@ hu_in01,382,382,4	script	Guild Receptionist#hnt	732,{
 payon_in03,131,7,3	script	Hunter#htnGM	59,{
 	if (HNTR_Q == 10) {
 		mes "[Hunter Guildmaster]";
-		mes "Hmpf. You must be here for the Hunter job test. Let me tell you about the testing process. What would you like to know?";
+		mes "哼。你一定是來參加獵人轉職測驗的。讓我告訴你測驗流程。你想知道什麼？";
 		next;
-		switch( select( "What is the test?", "What are the passing requirements?", "Any warnings?", "Begin test." ) ) {
+		switch( select( "測驗內容是什麼？", "通過測驗需要什麼條件？", "有什麼注意事項？", "開始測驗。" ) ) {
 		case 1:
 			mes "[Hunter Guildmaster]";
-			mes "You have to hunt down certain monsters with a particular name. But you must avoid all the traps while you're at it.";
+			mes "你必須狩獵指定名稱的魔物，同時還要避開所有陷阱。";
 			next;
 			mes "[Hunter Guildmaster]";
-			mes "This is to test your ability to move swiftly and locate targets in various situations.";
+			mes "這是為了測試你在各種情況下迅速移動及尋找目標的能力。";
 			close;
 		case 2:
 			mes "[Hunter Guildmaster]";
-			mes "Within the time limit, starting in the 6 o'clock direction of the map, you must hunt the target monsters and then hit the escape switch that will appear in the center of the map.";
+			mes "你必須在時間限制內，從地圖的 6 點鐘方向出發，狩獵指定魔物，接著按下地圖中央出現的逃脫開關。";
 			next;
 			mes "[Hunter Guildmaster]";
-			mes "You will pass if you are able to escape in the 12 o'clock direction of the map after you hit the switch.";
+			mes "按下開關後，只要能從地圖的 12 點鐘方向逃出，就算通過測驗。";
 			close;
 		case 3:
 			mes "[Hunter Guildmaster]";
-			mes "Hmm. Warnings... Well, if you fall into a trap, you have to start from the beginning. Also, only one person can take the test at a time.";
+			mes "嗯，注意事項……如果你掉進陷阱，就必須從頭開始。另外，一次只能有一個人參加測驗。";
 			next;
 			mes "[Hunter Guildmaster]";
-			mes "I will send you to the testing place. There will be a waiting room, but if someone else is taking the test, you must wait in the chatroom.";
+			mes "我會送你前往測驗場地。那裡設有等候室，如果有人正在測驗，你就必須在聊天室等候。";
 			next;
 			mes "[Hunter Guildmaster]";
-			mes "If the person in front succeeds, resigns or fails, the next person waiting in the chatroom is sent to the testing area. If nobody is waiting, the test will begin as soon as you enter the chatroom.";
+			mes "前一位考生通過、放棄或失敗後，聊天室裡下一位等候者就會被送往測驗區。如果沒有人等候，你一進入聊天室，測驗就會開始。";
 			close;
 		case 4:
 			// Note: aegis typo
 			// if (.@a0) {
 			// 	mes "[Hunter Guildmaster]";
-			// 	mes "Okay. I'll send you to the testing area right now. Don't blame me if you get lost or confused because you didn't listen to my explanation.";
+			// 	mes "好，我現在就送你前往測驗區。如果你沒有聽清楚我的說明而迷路或搞不清楚狀況，可別怪我。";
 			// }
 			// else {
 			// 	mes "[Hunter Guildmaster]";
-			// 	mes "Okay. Best of luck.";
-			// 	mes "I'll send you right now.";
+			// 	mes "好，祝你好運。";
+			// 	mes "我現在就送你過去。";
 			// }
 			mes "[Hunter Guildmaster]";
-			mes "Okay. I'll send you to the testing area right now. Don't blame me if you get lost or confused because you didn't listen to my explanation.";
+			mes "好，我現在就送你前往測驗區。如果你沒有聽清楚我的說明而迷路或搞不清楚狀況，可別怪我。";
 			next;
 		}
 		mes "[Hunter Guildmaster]";
-		mes "Well, then. Your arrows are probably still being made, so you can use mine to take the test.";
+		mes "那麼，你的箭矢可能還在製作中，測驗時可以先使用我的箭矢。";
 		HNTR_Q = 12;
 		changequest 4009,4011;
 		getitem 1751,200; // Silver_Arrow
@@ -679,103 +679,103 @@ payon_in03,131,7,3	script	Hunter#htnGM	59,{
 	}
 	else if (HNTR_Q > 1 && HNTR_Q < 10) {
 		mes "[Hunter Guildmaster]";
-		mes "Mmm...?";
-		mes "What is an Archer";
-		mes "visiting me for?";
+		mes "嗯……？";
+		mes "弓箭手來找我";
+		mes "有什麼事嗎？";
 		next;
 		mes "[Hunter Guildmaster]";
-		mes "I wasn't notified about anything in particular from the Hunter Guild. You're not trying to skip the middle part of the Hunter test, are you?";
+		mes "我沒有收到獵人公會的任何特別通知。你該不會想跳過獵人測驗的中間流程吧？";
 		next;
 		mes "[Hunter Guildmaster]";
-		mes "Go gather the items for the test, and come back after you've visited the Hunter Guild.";
+		mes "先收集測驗所需的道具，並拜訪獵人公會後再回來。";
 		close;
 	}
 	else if (HNTR_Q == 11) {
 		mes "[Hunter]";
-		mes "Hmm? Can I help you? If you wish to change jobs, you should visit the person at the Archer Guild, not me.";
+		mes "嗯？我能幫你什麼嗎？如果你想轉職，應該去找弓箭手公會的那個人，而不是我。";
 		close;
 	}
 	else if (HNTR_Q > 11 && HNTR_Q < 16) {
 		mes "[Hunter Guildmaster]";
-		mes "Hmm. You're the Archer that almost gave up on changing jobs. You do have everything ready, right? Then I'll send you to take the test right away.";
+		mes "嗯，你就是那位差點放棄轉職的弓箭手。你已經把所有東西準備好了吧？那我現在就送你去參加測驗。";
 		next;
 		mes "[Hunter Guildmaster]";
-		mes "If you have any";
-		mes "questions, ask now.";
+		mes "如果你有任何";
+		mes "問題，現在就提出來。";
 		next;
-		switch( select( "What is the test?", "What are the passing requirements?", "Any warnings?", "Begin test." ) ) {
+		switch( select( "測驗內容是什麼？", "通過測驗需要什麼條件？", "有什麼注意事項？", "開始測驗。" ) ) {
 		case 1:
 			mes "[Hunter Guildmaster]";
-			mes "You have to hunt down certain monsters with a particular name, but you also avoid all the traps at the same time. This is to test your ability to move swiftly and locate targets in various situations.";
+			mes "你必須狩獵指定名稱的魔物，同時避開所有陷阱。這是為了測試你在各種情況下迅速移動及尋找目標的能力。";
 			close;
 		case 2:
 			mes "[Hunter Guildmaster]";
-			mes "Within the given time, you will start at the 6 o'clock direction of the map, hunt the target monsters, and then hit the escape switch that will appear in the center of the map.";
+			mes "你必須在指定時間內，從地圖的 6 點鐘方向出發，狩獵指定魔物，再按下地圖中央出現的逃脫開關。";
 			next;
 			mes "[Hunter Guildmaster]";
-			mes "You will pass if you are able to escape in the 12 o'clock direction of the map after you hit the switch.";
+			mes "按下開關後，只要能從地圖的 12 點鐘方向逃出，就算通過測驗。";
 			close;
 		case 3:
 			mes "[Hunter Guildmaster]";
-			mes "Hmm. Warnings... Well, if you fall into a trap, you have to start from the beginning. Also, only one person can take the test at a time.";
+			mes "嗯，注意事項……如果你掉進陷阱，就必須從頭開始。另外，一次只能有一個人參加測驗。";
 			next;
 			mes "[Hunter Guildmaster]";
-			mes "I'll send you to the testing place. There is a waiting room, but if someone else is taking the test, you must wait in the chatroom.";
+			mes "我會送你前往測驗場地。那裡有等候室，如果有人正在測驗，你就必須在聊天室等候。";
 			next;
 			mes "[Hunter Guildmaster]";
-			mes "If the person in front succeeds, resigns or fails, the next person waiting in the chatroom is sent to the testing area. If nobody is waiting, the test will begin as soon as you enter the chatroom.";
+			mes "前一位考生通過、放棄或失敗後，聊天室裡下一位等候者就會被送往測驗區。如果沒有人等候，你一進入聊天室，測驗就會開始。";
 			close;
 		case 4:
 			mes "[Hunter Guildmaster]";
-			mes "Okay. Good luck.";
-			mes "I'll send you right now.";
+			mes "好，祝你好運。";
+			mes "我現在就送你過去。";
 			next;
 		}
 		mes "[Hunter Guildmaster]";
-		mes "Eh? Why won't I give you Silver Arrows? Don't expect anything when you don't bring any materials.";
+		mes "咦？你問我為什麼不給你 Silver Arrows？你沒有帶來任何材料，就別指望能拿到東西。";
 		next;
 		mes "[Hunter Guildmaster]";
-		mes "Anyway, I believe you've prepared it yourself. Let's begin now.";
+		mes "總之，我相信你已經自行準備好了。現在開始吧。";
 		next;
-		if (select( "Okay. Let's start...", "Ah, wait a sec." ) == 1) {
+		if (select( "好，開始吧……", "啊，等一下。" ) == 1) {
 			mes "[Hunter Guildmaster]";
-			mes "Okay!! I hope";
-			mes "you will pass this time!";
+			mes "好！！希望";
+			mes "這次你一定會通過！";
 			close2;
 			HNTR_Q = 12;
 			warp "job_hunte",176,22;
 			end;
 		}
 		mes "[Hunter Guildmaster]";
-		mes "Then hurry and finish";
-		mes "all of your preparations.";
+		mes "那就趕快完成";
+		mes "所有準備工作。";
 		close;
 	}
 	else if (HNTR_Q == 16) {
 		mes "[Hunter Guildmaster]";
-		mes "Wow, you came back in one piece!";
-		mes "I mean, good job. I'll give you the item which proves that you have passed the test.";
+		mes "哇，你平安回來了！";
+		mes "我是說，做得好。我會把證明你通過測驗的道具交給你。";
 		HNTR_Q = 17;
 		savepoint "payon",104,99,1,1;
 		getitem 1007,1; // Penetration
 		changequest 4012,4013;
 		next;
 		mes "[Hunter Guildmaster]";
-		mes "Okay, here it is. Now, go back to the Hunter Guild. I have some more business left to do here, but I hope you can become a Hunter soon.";
+		mes "好，這就是你的道具。現在回獵人公會吧。我還有一些事情要處理，希望你很快就能成為獵人。";
 		close;
 	}
 	else if (HNTR_Q == 17) {
 		mes "[Hunter Guildmaster]";
-		mes "I see you aren't in a hurry to become a Hunter? When I first became a Hunter, I ran around for a month wildly brandishing my bow because I was so happy. Hehe~";
+		mes "看來你並不急著成為獵人呢？我剛成為獵人時，因為太高興，整整一個月都拿著弓到處揮舞。嘿嘿～";
 		next;
 		mes "[Hunter Guildmaster]";
-		mes "Now, you should go back to the Hunter Guild~";
+		mes "現在，你該回獵人公會了～";
 		close;
 	}
 	else {
 		mes "[Hunter]";
-		mes "...Can I help you?";
-		mes "I'm here for official business and am busy at the moment. If you'll excuse me...";
+		mes "……有什麼事嗎？";
+		mes "我正在這裡處理公務，目前很忙。恕我失陪……";
 		close;
 	}
 }
@@ -784,56 +784,56 @@ payon_in02,21,31,1	script	Hunter#htnGM2	59,{
 	cutin "job_huntermaster",2;
 	if (HNTR_Q == 11) {
 		mes "[Hunter Guildmaster]";
-		mes "Mmm. I see you're here for the Hunter job test. Let me explain the testing process. What would you like to know?";
+		mes "嗯，我知道你是來參加獵人轉職測驗的。讓我說明測驗流程。你想知道什麼？";
 		next;
-		switch( select( "What is the test?", "What are the passing requirements?", "Any warnings?", "Begin test." ) ) {
+		switch( select( "測驗內容是什麼？", "通過測驗需要什麼條件？", "有什麼注意事項？", "開始測驗。" ) ) {
 		case 1:
 			mes "[Hunter Guildmaster]";
-			mes "You have to hunt down certain monsters with a particular name, but you must avoid all of the traps here at the same time.";
+			mes "你必須狩獵指定名稱的魔物，同時避開這裡所有陷阱。";
 			next;
 			mes "[Hunter Guildmaster]";
-			mes "This is to test your ability to move swiftly and locate targets in various situations.";
+			mes "這是為了測試你在各種情況下迅速移動及尋找目標的能力。";
 			close3;
 		case 2:
 			mes "[Hunter Guildmaster]";
-			mes "Within the given time, you will start in the 6 o'clock direction of the map, hunt the target monsters, and hit the escape switch that will appear in the center of the map.";
+			mes "你必須在指定時間內，從地圖的 6 點鐘方向出發，狩獵指定魔物，並按下地圖中央出現的逃脫開關。";
 			next;
 			mes "[Hunter Guildmaster]";
-			mes "You will pass if you are able to escape in the 12 o'clock direction of the map when the switch is activated.";
+			mes "啟動開關後，只要能從地圖的 12 點鐘方向逃出，就算通過測驗。";
 			close3;
 		case 3:
 			mes "[Hunter Guildmaster]";
-			mes "Mmm. Warnings... Well, if you fall into a trap, you have to start the test over from the beginning. And only one person can take the test at a time.";
+			mes "嗯，注意事項……如果你掉進陷阱，就必須從頭重新測驗。而且一次只能有一個人參加。";
 			next;
 			mes "[Hunter Guildmaster]";
-			mes "I'll send you to the testing place. There is a waiting room, but if someone else is taking the test, you must wait in the chatroom.";
+			mes "我會送你前往測驗場地。那裡有等候室，如果有人正在測驗，你就必須在聊天室等候。";
 			next;
 			mes "[Hunter Guildmaster]";
-			mes "If the person currently taking the test passes or fails, the next person waiting in the chatroom is sent to the testing area. If nobody is waiting, the test will begin as soon as you enter the chatroom.";
+			mes "目前的考生通過或失敗後，聊天室裡下一位等候者就會被送往測驗區。如果沒有人等候，你一進入聊天室，測驗就會開始。";
 			close3;
 		case 4:
 			// Note: aegis typo
 			// if (.@a0) {
 			// 	mes "[Hunter Guildmaster]";
-			// 	mes "...Okay. I'll send you to the testing area right now. Don't blame me if you get lost or confused because you didn't listen to the explanation.";
+			// 	mes "……好，我現在就送你前往測驗區。如果你沒有聽清楚我的說明而迷路或搞不清楚狀況，可別怪我。";
 			// 	next;
 			// }
 			// else {
 			// 	mes "[Hunter Guildmaster]";
-			// 	mes "Okay, best of luck.";
-			// 	mes "I'll send you right now.";
+			// 	mes "好，祝你好運。";
+			// 	mes "我現在就送你過去。";
 			// }
 			// next;
 			mes "[Hunter Guildmaster]";
-			mes "...Okay. I'll send you to the testing area right now. Don't blame me if you get lost or confused because you didn't listen to the explanation.";
+			mes "……好，我現在就送你前往測驗區。如果你沒有聽清楚我的說明而迷路或搞不清楚狀況，可別怪我。";
 			next;
 		}
 		mes "[Hunter Guildmaster]";
-		mes "Well, your arrows are probably still being made, so you can use mine to take the test.";
+		mes "你的箭矢可能還在製作中，測驗時可以先使用我的箭矢。";
 		getitem 1751,200; // Silver_Arrow
 		next;
 		mes "[Hunter Guildmaster]";
-		mes "Good luck.";
+		mes "祝你好運。";
 		HNTR_Q = 12;
 		changequest 4010,4011;
 		warp "job_hunte",176,22;
@@ -841,82 +841,82 @@ payon_in02,21,31,1	script	Hunter#htnGM2	59,{
 	}
 	else if (HNTR_Q > 1 && HNTR_Q < 10) {
 		mes "[Hunter Guildmaster]";
-		mes "Mmm...?";
-		mes "Why is an Archer";
-		mes "visiting me?";
+		mes "嗯……？";
+		mes "弓箭手為什麼";
+		mes "來找我嗎？";
 		next;
 		mes "[Hunter Guildmaster]";
-		mes "I wasn't notified by the Hunter Guild about anything. You're not trying to skip the middle part of the Hunter test, are you?";
+		mes "我沒有收到獵人公會的任何通知。你該不會想跳過獵人測驗的中間流程吧？";
 		next;
 		mes "[Hunter Guildmaster]";
-		mes "Stop by once you have gathered all the items needed for the test.";
+		mes "收集齊測驗所需的所有道具後，再過來找我。";
 		close3;
 	}
 	else if (HNTR_Q == 10) {
 		mes "[Hunter]";
-		mes "Mmm?";
-		mes "Can I help you";
-		mes "with something?";
-		mes "Oh, you must be";
-		mes "a Hunter applicant.";
+		mes "嗯？";
+		mes "有什麼我能";
+		mes "有什麼事嗎？";
+		mes "哦，你一定是";
+		mes "一位獵人申請者。";
 		next;
 		mes "[Hunter]";
-		mes "If you wish to change jobs, I think you need to go visit the person at Payon Central Palace.";
+		mes "如果你想轉職，我想你應該去拜訪 Payon Central Palace 的那個人。";
 		close3;
 	}
 	else if (HNTR_Q > 11 && HNTR_Q < 16) {
 		mes "[Hunter Guildmaster]";
-		mes "Mmm? Aren't you the Archer who gave up last time? Now you're ready, right? Then I'll send you to the job change area right now.";
+		mes "嗯？你不是上次放棄測驗的那位弓箭手嗎？現在準備好了吧？那我立刻送你前往轉職測驗區。";
 		next;
 		mes "[Hunter Guildmaster]";
-		mes "If you still";
-		mes "have questions,";
-		mes "feel free to ask.";
+		mes "如果你還有";
+		mes "有問題，";
+		mes "疑問，儘管提出來。";
 		next;
-		switch( select( "What is the test?", "What are the requirements to pass the test?", "Any warnings?", "Begin test." ) ) {
+		switch( select( "測驗內容是什麼？", "通過測驗需要什麼條件？", "有什麼注意事項？", "開始測驗。" ) ) {
 		case 1:
 			mes "[Hunter Guildmaster]";
-			mes "You have to hunt down certain monsters with a particular name, but you must avoid all of the traps here at the same time.";
+			mes "你必須狩獵指定名稱的魔物，同時避開這裡所有陷阱。";
 			next;
 			mes "[Hunter Guildmaster]";
-			mes "This is to test your ability to move swiftly and locate targets in various situations.";
+			mes "這是為了測試你在各種情況下迅速移動及尋找目標的能力。";
 			close3;
 		case 2:
 			mes "[Hunter Guildmaster]";
-			mes "Within the given time, you will start in the 6 o'clock direction of the map, hunt the target monsters, and hit the escape switch that will appear in the center of the map.";
+			mes "你必須在指定時間內，從地圖的 6 點鐘方向出發，狩獵指定魔物，並按下地圖中央出現的逃脫開關。";
 			next;
 			mes "[Hunter Guildmaster]";
-			mes "You will pass if you are able to escape in the 12 o'clock direction of the map when the switch is activated.";
+			mes "啟動開關後，只要能從地圖的 12 點鐘方向逃出，就算通過測驗。";
 			close3;
 		case 3:
 			mes "[Hunter Guildmaster]";
-			mes "Mmm. Warnings... Well, if you fall into a trap, you have to start the test over from the beginning. And only one person can take the test at a time.";
+			mes "嗯，注意事項……如果你掉進陷阱，就必須從頭重新測驗。而且一次只能有一個人參加。";
 			next;
 			mes "[Hunter Guildmaster]";
-			mes "I'll send you to the testing place. There is a waiting room, but if someone else is taking the test, you must wait in the chatroom.";
+			mes "我會送你前往測驗場地。那裡有等候室，如果有人正在測驗，你就必須在聊天室等候。";
 			next;
 			mes "[Hunter Guildmaster]";
-			mes "If the person currently taking the test passes or fails, the next person waiting in the chatroom is sent to the testing area. If nobody is waiting, the test will begin as soon as you enter the chatroom.";
+			mes "目前的考生通過或失敗後，聊天室裡下一位等候者就會被送往測驗區。如果沒有人等候，你一進入聊天室，測驗就會開始。";
 			close3;
 		case 4:
 			mes "[Hunter Guildmaster]";
-			mes "Okay, good luck.";
-			mes "I'll send you right now...";
+			mes "好，祝你好運。";
+			mes "我現在就送你過去……";
 			next;
 		}
 		mes "[Hunter Guildmaster]";
-		mes "Eh? Why don't I give you any Silver Arrows? Well, you shouldn't expect to get anything when you didn't even bring the materials.";
+		mes "咦？你問我為什麼不給你 Silver Arrows？你連材料都沒帶來，就別期待能拿到任何東西。";
 		next;
 		mes "[Hunter Guildmaster]";
-		mes "Well...";
-		mes "I believe";
-		mes "you're ready.";
-		mes "Let's begin.";
+		mes "嗯……";
+		mes "我相信";
+		mes "你準備好了。";
+		mes "開始吧。";
 		next;
-		if (select( "Yes, let's start.", "Ah, wait a moment." ) == 1) {
+		if (select( "好，開始吧。", "啊，等一下。" ) == 1) {
 			mes "[Hunter Guildmaster]";
-			mes "Okay!! Now...";
-			mes "Pass this time!";
+			mes "好！！現在……";
+			mes "這次一定要通過！";
 			close2;
 			cutin "",255;
 			HNTR_Q = 12;
@@ -924,41 +924,41 @@ payon_in02,21,31,1	script	Hunter#htnGM2	59,{
 			end;
 		}
 		mes "[Hunter Guildmaster]";
-		mes "*Sigh...*";
-		mes "Come back when";
-		mes "you're done with";
-		mes "your preparations.";
+		mes "*唉……*";
+		mes "等你完成後";
+		mes "再回來找我";
+		mes "你的準備工作。";
 		close3;
 	}
 	else if (HNTR_Q == 16) {
 		mes "[Hunter Guildmaster]";
-		mes "Wow. You're back in one piece!";
-		mes "I mean, good job. Well then, I'll give you the item which serves as proof that you passed the test.";
+		mes "哇，你平安回來了！";
+		mes "我是說，做得好。那麼，我把證明你通過測驗的道具交給你。";
 		HNTR_Q = 17;
 		savepoint "payon",104,99,1,1;
 		getitem 1007,1; //Penetration
 		changequest 4012,4013;
 		next;
 		mes "[Hunter Guildmaster]";
-		mes "Well...";
-		mes "There you go.";
-		mes "Now hurry back to the Hunter Guild, and join us~";
+		mes "嗯……";
+		mes "拿去吧。";
+		mes "現在快回獵人公會，加入我們吧～";
 		close3;
 	}
 	else if (HNTR_Q == 17) {
 		mes "[Hunter Guildmaster]";
-		mes "I see you're not in a hurry to become a Hunter. I was running around with joy, wildly brandishing my bow the first month I became a Hunter. Hehe~";
+		mes "看來你並不急著成為獵人。我剛成為獵人時，因為太高興，整整第一個月都拿著弓到處揮舞。嘿嘿～";
 		next;
 		mes "[Hunter Guildmaster]";
-		mes "Now hurry~";
-		mes "They're waiting";
-		mes "for you back";
-		mes "at the Hunter Guild.";
+		mes "現在快點～";
+		mes "他們正在";
+		mes "獵人公會等著";
+		mes "你回去呢。";
 		close3;
 	}
 	else {
 		mes "[Hunter]";
-		mes "What do you want? I'm on an official trip and am busy at the moment. Now if you'll excuse me.";
+		mes "你有什麼事？我正在外地處理公務，目前很忙。恕我失陪。";
 		close3;
 	}
 }
@@ -967,41 +967,41 @@ job_hunte,178,32,1	script	Guide#hnt	107,5,2,{
 OnTouch_:
 	if (HNTR_Q == 12) {
 		mes "[Guide]";
-		mes "Good day. Welcome to the Hunter testing site. The test begins when you enter the next room.";
+		mes "你好，歡迎來到獵人測驗場地。你進入下一個房間後，測驗就會開始。";
 		next;
 		mes "[Guide]";
-		mes "As explained before, hunt 4 or more of the monsters named ^3355FFJob change monster^000000. Upon doing so, a switch in the center of the map will then appear.";
+		mes "如同先前說明，請狩獵至少 4 隻名為 ^3355FFJob change monster^000000 的魔物。完成後，地圖中央就會出現一個開關。";
 		next;
 		mes "[Guide]";
-		mes "When you destroy the switch, the exit will appear in the 12 o'clock direction of the map. Complete everything within the given time and escape.";
+		mes "破壞開關後，地圖的 12 點鐘方向就會出現出口。請在指定時間內完成所有事項並逃出去。";
 		next;
 		mes "[Guide]";
-		mes "If you faint in the middle, fall into a trap, or go over the time limit, you'll fail. Then you must then retake the test.";
+		mes "如果你在途中昏倒、掉進陷阱，或超過時間限制，就會失敗，必須重新參加測驗。";
 		next;
 		mes "[Guide]";
-		mes "We will provide the arrows, so just make sure that you bring a bow. Well, then. Please enter when you are ready.";
+		mes "箭矢由我們提供，所以你只要記得帶弓就好。那麼，準備好後請進入測驗場地。";
 		savepoint "job_hunte",176,22,1,1;
 		close;
 	}
 	else if (HNTR_Q > 12 && HNTR_Q < 16) {
 		mes "[Guide]";
-		mes "Hmm...";
-		mes "Did you mess up?";
-		mes "I'll recover some";
-		mes "of your HP and SP for now.";
+		mes "嗯……";
+		mes "你搞砸了嗎？";
+		mes "我先幫你恢復一些";
+		mes "HP 和 SP。";
 		percentheal 100,100;
 		next;
 		mes "[Guide]";
-		mes "If it's too hard, it wouldn't hurt to try again next time. Would you like to resign for now?";
+		mes "如果覺得太困難，下次再試也無妨。你現在想先放棄嗎？";
 		next;
-		if (select( "Keep trying.", "Resign." ) == 1) {
+		if (select( "繼續嘗試。", "放棄測驗。" ) == 1) {
 			mes "[Guide]";
-			mes "Okay. Do your best and become a great Hunter. Please enter the waiting room. If someone is already taking the test, you must wait until that person is done.";
+			mes "好，盡全力成為一名出色的獵人吧。請進入等候室。如果有人正在測驗，你必須等他完成。";
 			close;
 		}
 		mapannounce "job_hunte",strcharinfo(0)+ " has resigned. Next person, please enter.",bc_map;
 		mes "[Guide]";
-		mes "Very well. I'll send you to Payon. Hope to see you next time. Don't forget to save when you leave.";
+		mes "很好。我會送你前往 Payon。希望下次還能見到你。離開前別忘了儲存位置。";
 		// donpcevent "Waiting Room#hnt::OnStart";
 		close2;
 		HNTR_Q = 13;
@@ -1010,7 +1010,7 @@ OnTouch_:
 	}
 	else if (HNTR_Q > 15) {
 		mes "[Guide]";
-		mes "You shouldn't be here. How about finding the required job change item first?";
+		mes "你不應該待在這裡。先去找出轉職所需的道具吧？";
 		close2;
 		savepoint "payon",104,99,1,1;
 		warp "payon_in02",21,27;
@@ -1200,29 +1200,29 @@ OnTimer197000:
 
 job_hunte,93,101,1	script	Switch#hnt	723,1,1,{
 OnTouch_:
-	mes "^3355FFThere are 3 buttons";
-	mes "on the escape switch.^000000";
+	mes "^3355FF逃脫開關上有 3 個按鈕";
+	mes "。^000000";
 	HNTR_Q = 15;
 	next;
-	switch( select( "Escape", "Cancel", "Re-test" ) ) {
+	switch( select( "逃脫", "取消", "重新測驗" ) ) {
 	case 1:
-		mes "^3355FFThe Escape Warp Portal";
-		mes "has now been activated.^000000";
+		mes "^3355FF逃脫傳送門";
+		mes "已經啟動。^000000";
 		close2;
-		mapannounce "job_hunte"," !! Escape Warp Portal activation complete. !! ",bc_map;
+		mapannounce "job_hunte","！！逃脫傳送門已啟動！！",bc_map;
 		enablenpc "exit#hnttest";
 		end;
 	case 2:
-		mes "^3355FFCanceling";
-		mes "Operation.^000000";
+		mes "^3355FF正在取消";
+		mes "操作。^000000";
 		close2;
-		mapannounce "job_hunte"," !! Operation has been cancelled. !! ",bc_map;
+		mapannounce "job_hunte","！！操作已取消！！",bc_map;
 		end;
 	case 3:
-		mapannounce "job_hunte"," !! Cancellation warp activating... !! ",bc_map;
-		mes "^3355FFYou will soon be";
-		mes "returned to the";
-		mes "waiting room.^000000";
+		mapannounce "job_hunte","！！取消傳送即將啟動……！！",bc_map;
+		mes "^3355FF你即將";
+		mes "被送回";
+		mes "等候室。^000000";
 		close2;
 		HNTR_Q = 13;
 		warp "job_hunte",176,22;

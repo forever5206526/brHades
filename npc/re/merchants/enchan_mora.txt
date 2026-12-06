@@ -426,7 +426,7 @@ mora,99,93,5	script	Artifact Crafter#pa0829	495,{
 	switch(.@select) {
 	case 1:
 		mes "[Artifact Crafter]";
-		mes "As you wish.";
+		mes "隨你所願。";
 		close;
 	case 2:
 	case 3:
@@ -606,7 +606,7 @@ mora,148,98,3	script	Artifact Researcher#new	521,{
 	}
 	disable_items;
 	mes "[Artifact Researcher]";
-	mes "Nice to meet you.";
+	mes "很高興認識你。";
 	mes "I'm here in Mora studying ancient relics and artifacts. The new discoveries of Adventurers has made this village very exciting for me.";
 	next;
 	switch(select("Tell me more...:Give abilities to artifacts.:Reset Enhanced abilities.")) {
@@ -784,7 +784,7 @@ L_Socket:
 			else if (.@slot == 2) set .@i, rand(451,750);
 			else {
 				mes "[Artifact Researcher]";
-				mes "An unknown error has occurred.";
+				mes "發生未知錯誤。";
 				close;
 			}
 			     if (.@i < 101) set .@enchant,4700; //Strength1
@@ -811,7 +811,7 @@ L_Socket:
 			else if (.@slot == 2) set .@i, rand(381,750);
 			else {
 				mes "[Artifact Researcher]";
-				mes "An unknown error has occurred.";
+				mes "發生未知錯誤。";
 				close;
 			}
 			     if (.@i < 101) set .@enchant,4750; //Luck1
@@ -838,7 +838,7 @@ L_Socket:
 			else if (.@slot == 2) set .@i, rand(451,800);
 			else {
 				mes "[Artifact Researcher]";
-				mes "An unknown error has occurred.";
+				mes "發生未知錯誤。";
 				close;
 			}
 			     if (.@i < 101) set .@enchant,4859; //Evasion1
@@ -865,7 +865,7 @@ L_Socket:
 			else if (.@slot == 2) set .@i, rand(301,650);
 			else {
 				mes "[Artifact Researcher]";
-				mes "An unknown error has occurred.";
+				mes "發生未知錯誤。";
 				close;
 			}
 			     if (.@i < 101) set .@enchant,4710; //Inteligence1
@@ -892,7 +892,7 @@ L_Socket:
 			else if (.@slot == 2) set .@i, rand(401,766);
 			else {
 				mes "[Artifact Researcher]";
-				mes "An unknown error has occurred.";
+				mes "發生未知錯誤。";
 				close;
 			}
 			     if (.@i < 101) set .@enchant,4710; //Inteligence1
@@ -919,7 +919,7 @@ L_Socket:
 			else if (.@slot == 2) set .@i, rand(521,850);
 			else {
 				mes "[Artifact Researcher]";
-				mes "An unknown error has occurred.";
+				mes "發生未知錯誤。";
 				close;
 			}
 			     if (.@i < 81)  set .@enchant,4792; //Def6
@@ -946,7 +946,7 @@ L_Socket:
 			else if (.@slot == 2) set .@i, rand(521,850);
 			else {
 				mes "[Artifact Researcher]";
-				mes "An unknown error has occurred.";
+				mes "發生未知錯誤。";
 				close;
 			}
 			     if (.@i < 81)  set .@enchant,4792; //Def6
@@ -973,7 +973,7 @@ L_Socket:
 			else if (.@slot == 2) set .@i, rand(451,800);
 			else {
 				mes "[Artifact Researcher]";
-				mes "An unknown error has occurred.";
+				mes "發生未知錯誤。";
 				close;
 			}
 			     if (.@i < 101) set .@enchant,4740; //Vitality1
@@ -1000,7 +1000,7 @@ L_Socket:
 			else if (.@slot == 2) set .@i, rand(321,750);
 			else {
 				mes "[Artifact Researcher]";
-				mes "An unknown error has occurred.";
+				mes "發生未知錯誤。";
 				close;
 			}
 			     if (.@i < 101) set .@enchant,4750; //Luck1
@@ -1027,7 +1027,7 @@ L_Socket:
 			else if (.@slot == 2) set .@i, rand(601,930);
 			else {
 				mes "[Artifact Researcher]";
-				mes "An unknown error has occurred.";
+				mes "發生未知錯誤。";
 				close;
 			}
 			     if (.@i < 101) set .@enchant,4791; //Def3
@@ -1054,7 +1054,7 @@ L_Socket:
 			else if (.@slot == 2) set .@i, rand(401,766);
 			else {
 				mes "[Artifact Researcher]";
-				mes "An unknown error has occurred.";
+				mes "發生未知錯誤。";
 				close;
 			}
 			     if (.@i < 101) set .@enchant,4711; //Inteligence2

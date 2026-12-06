@@ -16,95 +16,95 @@
 //============================================================
 
 prt_church,173,23,4	script	Cleric	79,{
-	mes "[Acolyte Klift]";
-	mes "Ahh . Brothers ! Does the task of";
-	mes "caring for out lost sheep burden";
-	mes "and tire you ?";
-	mes "I am here to assist you.";
+	mes "[服事 Klift]";
+	mes "啊……弟兄們！照料";
+	mes "我們迷失的羔羊，這份工作是否";
+	mes "讓你感到沉重又疲累？";
+	mes "我在這裡為你提供協助。";
 	next;
-	switch (select("^3355FF' About acolyte's hidden ability '^000000 ..:^3355FF' Holy light '^000000 training:End conversation")) {
+	switch (select("^3355FF關於服事的隱藏能力^000000：^3355FFHoly Light 修練^000000：結束對話")) {
 	case 1:
-		mes "[Acolyte Klift]";
-		mes "Our members of the clergy";
-		mes "naturally learn a skill as";
-		mes "as they mature. As they approach ";
-		mes "their senior years as an acolyte";
-		mes "this special skill.";
+		mes "[服事 Klift]";
+		mes "我們的神職人員";
+		mes "會隨著年歲增長，自然而然地";
+		mes "學會一項技能。當他們逐漸接近";
+		mes "服事職涯的後期";
+		mes "便能習得這項特殊技能。";
 		next;
-		mes "[Acolyte Klift]";
-		mes "Faced with great danger and";
-		mes "an endless struggle with evil,";
-		mes "our brethren are much in need of assistance.";
-		mes "^3355FF' Holy Light '^000000 is that skill.";
-		mes "To gain this ability for yourself,";
-		mes "takes some work.";
+		mes "[服事 Klift]";
+		mes "面對巨大的危險，以及";
+		mes "與邪惡永無止境的戰鬥，";
+		mes "我們的弟兄姊妹非常需要援助。";
+		mes "^3355FF「Holy Light」^000000 就是那項技能。";
+		mes "若想讓自己也獲得這項能力，";
+		mes "還得付出一些努力。";
 		next;
-		mes "[Acolyte Klift]";
-		mes "To gain the skill, you must find these items.";
-		mes "^FF33551 Opal^000000";
-		mes "^FF33551 Crystal Blue^000000";
-		mes "^FF33551 Rosary^000000 ";
+		mes "[服事 Klift]";
+		mes "想要習得這項技能，你必須先找到以下物品。";
+		mes "^FF33551 個 Opal^000000";
+		mes "^FF33551 個 Crystal Blue^000000";
+		mes "^FF33551 個 Rosary^000000 ";
 		next;
-		mes "[Acolyte Klift]";
-		mes "In order to be able to even use this skill,";
-		mes "one must be have sufficient experience.";
-		mes "^FF3355 Job Level 30^000000";
-		mes "is required to learn this skill.";
+		mes "[服事 Klift]";
+		mes "若要使用這項技能，";
+		mes "必須具備足夠的經驗。";
+		mes "^FF3355職業等級 30^000000";
+		mes "才能學習這項技能。";
 		next;
-		mes "[Acolyte Klift]";
-		mes "As for a priest, because of their";
-		mes "already vast amount of experience,";
-		mes "they are able to gain this skill at any";
-		mes "job level.";
+		mes "[服事 Klift]";
+		mes "至於 Priest，由於他們";
+		mes "已經累積了豐富的經驗，";
+		mes "因此無論職業等級為何，";
+		mes "都能學習這項技能。";
 		close;
 	case 2:
 		if (getskilllv("AL_HOLYLIGHT") == 1) {
-			mes "[Acolyte Klift]";
-			mes "Brother, you already possess";
-			mes "the skill of ` Holy Light '.";
-			mes "You cannot gain a skill you";
-			mes "already possess ..";
-			mes "I pray that you are using";
-			mes "this skill for the work of good . .";
+			mes "[服事 Klift]";
+			mes "兄弟，你已經擁有";
+			mes "「Holy Light」這項技能了。";
+			mes "你不能再次學習";
+			mes "自己已經擁有的技能……";
+			mes "我祈願你能將";
+			mes "這項技能用於行善……";
 			close;
 		}
 		if ((countitem(727) > 0) && (countitem(991) > 0) && (countitem(2608) > 0) && (JobLevel > 29 || (BaseJob == Job_Priest || BaseJob == Job_Monk)) && (BaseClass == Job_Acolyte)) {
-			mes "[Acolyte Klift]";
-			mes "Your faith has proven worthy";
-			mes "for you to gain the ' Holy Light ' skill.";
-			mes "Your skill is adequate";
-			mes "to use this skill.";
-			mes "Use it wisely. . .";
+			mes "[服事 Klift]";
+			mes "你的信仰已證明";
+			mes "你有資格習得「Holy Light」技能。";
+			mes "你的能力已足以";
+			mes "使用這項技能。";
+			mes "請明智地運用它……";
 			next;
 			delitem 727,1; //White_Jewel
 			delitem 991,1; //Crystal_Blue
 			delitem 2608,1; //Rosary
 			skill "AL_HOLYLIGHT",1,SKILL_PERM;
-			mes "[Acolyte Klift]";
-			mes "You now know ' Holy Light '";
-			mes "May you use this skill only in the";
-			mes "best conduct . . . . .";
+			mes "[服事 Klift]";
+			mes "你現在已經學會「Holy Light」了";
+			mes "願你只在正當的情況下使用這項技能，";
+			mes "並始終秉持良善……";
 			close;
 		}
-		mes "[Acolyte Klift]";
-		mes "Oh, it is clear. . .";
-		mes "You are not yet ready to";
-		mes "receive the ' Holy Light ' skill.";
+		mes "[服事 Klift]";
+		mes "喀，我明白了……";
+		mes "你還沒有準備好";
+		mes "接受「Holy Light」技能。";
 		next;
-		mes "[Acolyte Klift]";
-		mes "You should listen carefully to what";
-		mes "is necessary for this skill.";
-		mes "If you listen closely,";
-		mes "you may learn what you lack.";
-		mes "So that you may improve upon yourself.";
+		mes "[服事 Klift]";
+		mes "你應該仔細聽聽";
+		mes "學習這項技能所需的條件。";
+		mes "只要專心聽，";
+		mes "你就能知道自己還缺少什麼。";
+		mes "進而讓自己更加精進。";
 		close;
 	case 3:
-		mes "[Acolyte Klift]";
+		mes "[服事 Klift]";
 		mes ". . . . .";
-		mes "I understand your zeal.";
-		mes "You have much time yet to";
-		mes "practice and gain experience.";
-		mes "Blessings upon you . . . . .";
+		mes "我理解你的熱忱。";
+		mes "你還有很多時間可以";
+		mes "繼續練習並累積經驗。";
+		mes "願祝福與你同在……";
 		close;
 	}
 }

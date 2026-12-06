@@ -13,20 +13,20 @@
 //============================================================ 
 
 lhz_airport,143,43,5	script	Airport Staff#lhz_air1a::lhz_airport1	90,{
-	mes "[Airport Staff]";
-	mes "Welcome to the";
-	mes "Lighthalzen Airport,";
-	mes "where we offer nonstop";
-	mes "flights to Einbroch, Juno and Hugel.";
+	mes "[機場職員]";
+	mes "歡迎來到";
+	mes "萊特哈樂茲機場，";
+	mes "本機場提供直達";
+	mes "艾音布羅克、朱諾與胡格爾的航班。";
 	next;
-	if (select("Board the Airship.:Cancel.") == 1) {
-		mes "[Airport Staff]";
-		mes "The boarding fee is";
-		mes "1,200 zeny, but you can";
-		mes "waive the fee if you redeem";
-		mes "a Free Ticket for Airship.";
+	if (select("搭乘飛空艇。:取消。") == 1) {
+		mes "[機場職員]";
+		mes "登機費為";
+		mes "1,200 Zeny，但如果你使用";
+		mes "飛空艇免費乘船券，就能";
+		mes "免除這筆費用。";
 		next;
-		if (select("Yes:No") == 1) {
+		if (select("是:否") == 1) {
 			if (countitem(7311) > 0) {
 				delitem 7311,1; //Free_Flying_Ship_Ticket
 				warp "lhz_airport",148,51;
@@ -37,17 +37,17 @@ lhz_airport,143,43,5	script	Airport Staff#lhz_air1a::lhz_airport1	90,{
 				warp "lhz_airport",148,51;
 				end;
 			}
-			mes "[Airship Staff]";
-			mes "I'm sorry, but you don't";
-			mes "have 1,200 zeny to pay";
-			mes "for the boarding fee.";
+			mes "[飛空艇職員]";
+			mes "很抱歉，你沒有";
+			mes "足夠的 Zeny 支付";
+			mes "登機費。";
 			close;
 		}
 	}
-	mes "[Airport Staff]";
-	mes "Thank you and";
-	mes "please come again.";
-	mes "Have a good day~";
+	mes "[機場職員]";
+	mes "謝謝你，";
+	mes "歡迎再次光臨。";
+	mes "祝你有美好的一天～";
 	close;
 }
 
@@ -55,29 +55,29 @@ lhz_airport,158,43,5	duplicate(lhz_airport1)	Airship Staff#lhz_air1b	90
 lhz_airport,126,43,5	duplicate(lhz_airport1)	Airship Staff#lhz_air1c	90
 
 lhz_airport,143,49,3	script	Arrival Staff#lhz_air2a::lhz_airport2	90,{
-	mes "[Arrival Staff]";
-	mes "Welcome to Lighthalzen Airport.";
-	mes "Please let me guide you to the";
-	mes "main terminal if you are arriving from your flight. Otherwise, please";
-	mes "board the departing Airship to reach your intended destination.";
+	mes "[抵達區職員]";
+	mes "歡迎來到萊特哈樂茲機場。";
+	mes "請讓我帶你前往";
+	mes "主要航廈。如果你剛抵達，請從這裡進入；否則，請";
+	mes "搭乘出發的飛空艇前往你的目的地。";
 	next;
-	if (select("Exit to main terminal.:Cancel.") == 1) {
-		mes "[Arrival Staff]";
-		mes "Once you're in the main terminal, you will need to pay the fee again";
-		mes "to board an Airship. You should";
-		mes "only exit if Lighthalzen is your intended destination. Shall we";
-		mes "proceed to the main terminal?";
+	if (select("前往主要航廈。:取消。") == 1) {
+		mes "[抵達區職員]";
+		mes "進入主要航廈後，若要再次搭乘飛空艇，";
+		mes "就必須重新支付費用。只有在";
+		mes "萊特哈樂茲是你的目的地時，才需要從此出口離開。要";
+		mes "前往主要航廈嗎？";
 		next;
-		if (select("Yes:No") == 1) {
+		if (select("是:否") == 1) {
 			warp "lhz_airport",142,40;
 			end;
 		}
 	}
-	mes "[Arrival Staff]";
-	mes "Alright, thank you";
-	mes "for your patronage";
-	mes "and I hope you have";
-	mes "a pleasant flight~";
+	mes "[抵達區職員]";
+	mes "好的，謝謝你";
+	mes "選擇搭乘本公司的航班，";
+	mes "希望你有一趟";
+	mes "愉快的飛行～";
 	close;
 }
 

@@ -1224,7 +1224,7 @@ OnTouch_:
 			mes "^4d4dff[Karkatan]";
 			mes "My land suffered from poor customer service...until Kafra came along!";
 			mes " ";
-			mes "[Curator Guiss]";
+			mes "[圖書館管理員 吉斯]";
 			mes "Oh, Kafra is simply the best!^000000";
 		}			
 		next;
@@ -2066,7 +2066,7 @@ turbo_n_1,114,190,0	duplicate(Flasher#tt_main)	Flasher_Exit_2#n1	45,1,1
 	function	RName;
 	if (tt_rank < 29999) {
 		mes "[Guide]";
-		mes "Congratulations!";
+		mes "恭喜你！";
 		set .@w$,callfunc("F_tt");
 		if (compare(.@w$,"4")) {
 			if (tt_point < 28961) {
@@ -2099,7 +2099,7 @@ turbo_n_1,114,190,0	duplicate(Flasher#tt_main)	Flasher_Exit_2#n1	45,1,1
 			setarray $ttranks[0],$ttranks[0],tt_rank,$ttranks[1],$ttranks[2],$ttranks[3],$ttranks[4];
 			setarray $ttnames$[9],strcharinfo(0);
 			mes "[Guide]";
-			mes "Congratulations!";
+			mes "恭喜你！";
 			mes "You are ranked as";
 			mes "the top player for";
 			mes "winning the most games!";
@@ -2123,7 +2123,7 @@ turbo_n_1,114,190,0	duplicate(Flasher#tt_main)	Flasher_Exit_2#n1	45,1,1
 			setarray $ttranks[0],$ttranks[0],$ttranks[1],tt_rank,$ttranks[3],$ttranks[4],$ttranks[5];
 			setarray $ttnames$[10],strcharinfo(0);
 			mes "[Guide]";
-			mes "Congratulations!";
+			mes "恭喜你！";
 			mes "You've ranked Second";
 			mes "among the Top Five Players";
 			mes "who've won the most games!";
@@ -2147,7 +2147,7 @@ turbo_n_1,114,190,0	duplicate(Flasher#tt_main)	Flasher_Exit_2#n1	45,1,1
 			setarray $ttranks[0],$ttranks[0],$ttranks[1],$ttranks[2],tt_rank,$ttranks[4],$ttranks[5];
 			setarray $ttnames$[11],strcharinfo(0);
 			mes "[Guide]";
-			mes "Congratulations!";
+			mes "恭喜你！";
 			mes "You've ranked Third";
 			mes "among the Top Five Players";
 			mes "who've won the most games!";
@@ -2171,7 +2171,7 @@ turbo_n_1,114,190,0	duplicate(Flasher#tt_main)	Flasher_Exit_2#n1	45,1,1
 			setarray $ttranks[0],$ttranks[0],$ttranks[1],$ttranks[2],$ttranks[3],tt_rank,$ttranks[5];
 			setarray $ttnames$[12],strcharinfo(0);
 			mes "[Guide]";
-			mes "Congratulations!";
+			mes "恭喜你！";
 			mes "You've ranked Fourth";
 			mes "among the Top Five Players";
 			mes "who've won the most games!";
@@ -2195,7 +2195,7 @@ turbo_n_1,114,190,0	duplicate(Flasher#tt_main)	Flasher_Exit_2#n1	45,1,1
 			setarray $ttranks[0],$ttranks[0],$ttranks[1],$ttranks[2],$ttranks[3],$ttranks[4],tt_rank;
 			setarray $ttnames$[13],strcharinfo(0);
 			mes "[Guide]";
-			mes "Congratulations!";
+			mes "恭喜你！";
 			mes "You've ranked Fifth";
 			mes "among the Top Five Players";
 			mes "who've won the most games!";
@@ -2230,7 +2230,7 @@ turbo_n_1,114,190,0	duplicate(Flasher#tt_main)	Flasher_Exit_2#n1	45,1,1
 		}
 		next;
 		mes "[Guide]";
-		mes "Thank you for";
+		mes "感謝你";
 		mes "participating in";
 		mes "the Turbo Track.";
 		mes "You will be transported";
@@ -2354,7 +2354,7 @@ turbo_n_1,114,190,0	duplicate(Flasher#tt_main)	Flasher_Exit_2#n1	45,1,1
 			}
 			next;
 			mes "[Guide]";
-			mes "Thank you for";
+			mes "感謝你";
 			mes "participating in";
 			mes "the Turbo Track.";
 			mes "You will be transported";
@@ -2588,7 +2588,7 @@ turbo_n_1,384,167,1	script	Guide#TBT_n1	47,{
 		}
 		next;
 		mes "[Guide]";
-		mes "Thank you for";
+		mes "感謝你";
 		mes "participating in";
 		mes "in Turbo Track.";
 		mes "You will be guided";
@@ -2627,7 +2627,7 @@ turbo_n_1,384,167,1	script	Guide#TBT_n1	47,{
 			}
 			next;
 			mes "[Guide]";
-			mes "Thank you for";
+			mes "感謝你";
 			mes "participating in";
 			mes "in Turbo Track.";
 			mes "You will be guided";
@@ -2638,7 +2638,7 @@ turbo_n_1,384,167,1	script	Guide#TBT_n1	47,{
 		}
 		else {
 			mes "[Guide]";
-			mes "Congratulations!";
+			mes "恭喜你！";
 			mes "You ranked as the";
 			mes "top player in Solo Mode!";
 			mes "Your name will be entered";
@@ -2666,7 +2666,7 @@ turbo_n_1,384,167,1	script	Guide#TBT_n1	47,{
 			}
 			next;
 			mes "[Guide]";
-			mes "Thank you for";
+			mes "感謝你";
 			mes "participating in";
 			mes "in Turbo Track.";
 			mes "You will be guided";
@@ -3668,7 +3668,7 @@ turbo_room,99,120,4	script	Turbo Track Guide	124,{
 	mes "Is there anything that";
 	mes "you would like to know";
 	mes "about the Turbo Track?";
-	mes "Feel free to ask me";
+	mes "如果你對礦坑地下城的";
 	mes "any questions.";
 	next;
 	while(1) {
@@ -3808,8 +3808,8 @@ turbo_room,99,120,4	script	Turbo Track Guide	124,{
 					break;
 				case 5:
 					mes "[Turbo Track Guide]";
-					mes "I see.";
-					mes "Okay then,";
+					mes "我明白了。";
+					mes "那麼，";
 					mes "best of luck to";
 					mes "you in the races!";
 					next;
@@ -3866,7 +3866,7 @@ turbo_room,99,120,4	script	Turbo Track Guide	124,{
 			//this appears supposed to fall through.
 		case 5:
 			mes "[Turbo Track Guide]";
-			mes "Please enjoy your";
+			mes "希望你在";
 			mes "time in the Al De Baran";
 			mes "Turbo Track. Thank you~";
 			close;
@@ -4113,7 +4113,7 @@ turbo_room,93,117,5	script	Point Exchange Helper	125,{
 				input .@input;
 				if (.@input == 0) {
 					mes "[Item Exchange Helper]";
-					mes "You have";
+					mes "你總共有";
 					mes "canceled";
 					mes "your request.";
 					close;
@@ -4130,7 +4130,7 @@ turbo_room,93,117,5	script	Point Exchange Helper	125,{
 					set .@total_point,10 * .@input;
 					if (.@total_point > tt_point) {
 						mes "[Item Exchange Helper]";
-						mes "I'm sorry, but you do";
+						mes "抱歉，你似乎 do";
 						mes "not have enough Turbo";
 						mes "Track Points. Please check";
 						mes "the amount of Turbo Track";
@@ -4141,8 +4141,8 @@ turbo_room,93,117,5	script	Point Exchange Helper	125,{
 					set tt_point,tt_point-.@total_point;
 					getitem 7060,.@input; //Warp_Free_Ticket
 					mes "[Item Exchange Helper]";
-					mes "Thank you for";
-					mes "your patronage.";
+					mes "感謝你";
+					mes "的惠顧。";
 					mes "We hope you enjoy";
 					mes "your time here in";
 					mes "the Turbo Track~";
@@ -4201,7 +4201,7 @@ turbo_room,93,117,5	script	Point Exchange Helper	125,{
 				input .@input;
 				if (.@input == 0) {
 					mes "[Item Exchange Helper]";
-					mes "You have";
+					mes "你總共有";
 					mes "canceled";
 					mes "your request.";
 					close;
@@ -4218,7 +4218,7 @@ turbo_room,93,117,5	script	Point Exchange Helper	125,{
 					set .@total_point,12 * .@input;
 					if (.@total_point > tt_point) {
 						mes "[Item Exchange Helper]";
-						mes "I'm sorry, but you do";
+						mes "抱歉，你似乎 do";
 						mes "not have enough Turbo";
 						mes "Track Points. Please check";
 						mes "the amount of Turbo Track";
@@ -4229,8 +4229,8 @@ turbo_room,93,117,5	script	Point Exchange Helper	125,{
 					set tt_point,tt_point-.@total_point;
 					getitem .@scroll,.@input;
 					mes "[Item Exchange Helper]";
-					mes "Thank you for";
-					mes "your patronage.";
+					mes "感謝你";
+					mes "的惠顧。";
 					mes "We hope you enjoy";
 					mes "your time here in";
 					mes "the Turbo Track~";
@@ -4238,17 +4238,17 @@ turbo_room,93,117,5	script	Point Exchange Helper	125,{
 				}
 			case 3:
 				mes "[Item Exchange Helper]";
-				mes "You can exchange";
+				mes "你可以用材料兌換";
 				mes "40 Turbo Track Points";
 				mes "to receive Base Level";
 				mes "Experience. Would you";
 				mes "like to exchange your Turbo";
 				mes "Track Points for Experience?";
 				next;
-				if (select("No:Yes") == 2) {
+				if (select("否:是") == 2) {
 					if (tt_point < 40) {
 						mes "[Item Exchange Helper]";
-						mes "I'm sorry, but you do";
+						mes "抱歉，你似乎 do";
 						mes "not have enough Turbo";
 						mes "Track Points. Please check";
 						mes "the amount of Turbo Track";
@@ -4263,20 +4263,20 @@ turbo_room,93,117,5	script	Point Exchange Helper	125,{
 					else if (BaseLevel < 90) getexp (checkre(3))?1000:10000,0;
 					else if (BaseLevel < MAX_LEVEL) getexp (checkre(3))?3000:30000,0;
 					mes "[Item Exchange Helper]";
-					mes "Thank you, your";
+					mes "謝謝你，你的";
 					mes "Turbo Track Points";
 					mes "have been converted into";
 					mes "Base Level Experience.";
 					close;
 				}
 				mes "[Item Exchange Helper]";
-				mes "You have";
+				mes "你總共有";
 				mes "canceled";
 				mes "your request.";
 				close;
 			case 4:
 				mes "[Item Exchange Helper]";
-				mes "You can exchange";
+				mes "你可以用材料兌換";
 				mes "150 Turbo Track Points";
 				mes "for ^3131FF1 3 Carat Diamond^000000.";
 				mes "Please enter the number of";
@@ -4286,7 +4286,7 @@ turbo_room,93,117,5	script	Point Exchange Helper	125,{
 				input .@input;
 				if (.@input == 0) {
 					mes "[Item Exchange Helper]";
-					mes "You have";
+					mes "你總共有";
 					mes "canceled";
 					mes "your request.";
 					close;
@@ -4303,7 +4303,7 @@ turbo_room,93,117,5	script	Point Exchange Helper	125,{
 					set .@total_point,150 * .@input;
 					if (.@total_point > tt_point) {
 						mes "[Item Exchange Helper]";
-						mes "I'm sorry, but you do";
+						mes "抱歉，你似乎 do";
 						mes "not have enough Turbo";
 						mes "Track Points. Please check";
 						mes "the amount of Turbo Track";
@@ -4314,8 +4314,8 @@ turbo_room,93,117,5	script	Point Exchange Helper	125,{
 					set tt_point,tt_point-.@total_point;
 					getitem 732,.@input; //Crystal_Jewel__
 					mes "[Item Exchange Helper]";
-					mes "Thank you for";
-					mes "your patronage.";
+					mes "感謝你";
+					mes "的惠顧。";
 					mes "We hope you enjoy";
 					mes "your time here in";
 					mes "the Turbo Track~";
@@ -4323,7 +4323,7 @@ turbo_room,93,117,5	script	Point Exchange Helper	125,{
 				}
 			case 5:
 				mes "[Item Exchange Helper]";
-				mes "You can exchange";
+				mes "你可以用材料兌換";
 				mes "300 Turbo Track Points";
 				mes "for ^3131FF1 Gift Box^000000. Please enter";
 				mes "the number of Gift Boxes";
@@ -4333,7 +4333,7 @@ turbo_room,93,117,5	script	Point Exchange Helper	125,{
 				input .@input;
 				if (.@input == 0) {
 					mes "[Item Exchange Helper]";
-					mes "You have";
+					mes "你總共有";
 					mes "canceled";
 					mes "your request.";
 					close;
@@ -4350,7 +4350,7 @@ turbo_room,93,117,5	script	Point Exchange Helper	125,{
 					set .@total_point,300 * .@input;
 					if (.@total_point > tt_point) {
 						mes "[Item Exchange Helper]";
-						mes "I'm sorry, but you do";
+						mes "抱歉，你似乎 do";
 						mes "not have enough Turbo";
 						mes "Track Points. Please check";
 						mes "the amount of Turbo Track";
@@ -4361,8 +4361,8 @@ turbo_room,93,117,5	script	Point Exchange Helper	125,{
 					set tt_point,tt_point-.@total_point;
 					getitem 644,.@input; //Gift_Box
 					mes "[Item Exchange Helper]";
-					mes "Thank you for";
-					mes "your patronage.";
+					mes "感謝你";
+					mes "的惠顧。";
 					mes "We hope you enjoy";
 					mes "your time here in";
 					mes "the Turbo Track~";
@@ -4370,7 +4370,7 @@ turbo_room,93,117,5	script	Point Exchange Helper	125,{
 				}
 			case 6:
 				mes "[Item Exchange Helper]";
-				mes "You can exchange";
+				mes "你可以用材料兌換";
 				mes "400 Turbo Track Points";
 				mes "for ^3131FF1 Speed Potion^000000. Please";
 				mes "enter the number of potions";
@@ -4380,7 +4380,7 @@ turbo_room,93,117,5	script	Point Exchange Helper	125,{
 				input .@input;
 				if (.@input == 0) {
 					mes "[Item Exchange Helper]";
-					mes "You have";
+					mes "你總共有";
 					mes "canceled";
 					mes "your request.";
 					close;
@@ -4397,7 +4397,7 @@ turbo_room,93,117,5	script	Point Exchange Helper	125,{
 					set .@total_point,400 * .@input;
 					if (.@total_point > tt_point) {
 						mes "[Item Exchange Helper]";
-						mes "I'm sorry, but you do";
+						mes "抱歉，你似乎 do";
 						mes "not have enough Turbo";
 						mes "Track Points. Please check";
 						mes "the amount of Turbo Track";
@@ -4408,8 +4408,8 @@ turbo_room,93,117,5	script	Point Exchange Helper	125,{
 					set tt_point,tt_point-.@total_point;
 					getitem 12016,.@input; //Speed_Up_Potion
 					mes "[Item Exchange Helper]";
-					mes "Thank you for";
-					mes "your patronage.";
+					mes "感謝你";
+					mes "的惠顧。";
 					mes "We hope you enjoy";
 					mes "your time here in";
 					mes "the Turbo Track~";
@@ -4494,7 +4494,7 @@ turbo_room,106,117,3	script	Point Manager#tt	833,{
 			input .@input;
 			if (.@input <= 0) {
 				mes "[Turbo Track Point Manager]";
-				mes "You have";
+				mes "你總共有";
 				mes "canceled";
 				mes "your request.";
 				close;
@@ -4547,7 +4547,7 @@ turbo_room,106,117,3	script	Point Manager#tt	833,{
 			}
 		case 6:
 			mes "[Turbo Track Point Manager]";
-			mes "You have";
+			mes "你總共有";
 			mes "canceled";
 			mes "your request.";
 			close;
@@ -4674,7 +4674,7 @@ OnTouch_:
 
 alde_gld,186,199,3	script	Turbo Track Guide#Entran	845,{
 	mes "[Guide]";
-	mes "Welcome to";
+	mes "歡迎來到";
 	mes "the Al De Baran";
 	mes "Turbo Track~";
 	next;
@@ -4686,8 +4686,8 @@ alde_gld,186,199,3	script	Turbo Track Guide#Entran	845,{
 	mes "But anyone riding on a Peco Peco will receive a Free Peco Peco Mount Ticket at the Turbo Track Entrance and automatically dismount.";
 	next;
 	mes "[Guide]";
-	mes "Well then,";
-	mes "enjoy your time";
+	mes "那麼，";
+	mes "在艾音布羅克塔";
 	mes "in Turbo Track~!";
 	close;
 }
@@ -4737,7 +4737,7 @@ alde_gld,186,199,3	script	Turbo Track Guide#Entran	845,{
 		set .@riding, checkmadogear();
 		set .@i,3;
 	} else {
-		mes "Thank you for";
+		mes "感謝你";
 		mes "visiting Al De Baran's";
 		mes "Turbo Track~";
 		close;
@@ -4751,22 +4751,22 @@ alde_gld,186,199,3	script	Turbo Track Guide#Entran	845,{
 		mes "of "+.@zeny$+" zeny.";
 	}
 	next;
-	switch(select("Yes:Cancel")) {
+	switch(select("是:取消")) {
 	case 1:
 		if (getskilllv(.@skill) == 0) {
 			mes .@n$;
-			mes "I'm sorry, but you're";
-			mes "not eligible for this";
-			mes "service. Please go learn";
+			mes "很抱歉，你已經";
+			mes "不符合這項";
+			mes "服務資格。請先學會";
 			mes "the "+.@skill$+" skill first.";
 			close;
 		} else {
 			if (.@riding) {
 				mes .@n$;
-				mes "You're already";
-				mes "mounted on a";
+				mes "你已經";
+				mes "已經騎乘";
 				mes .@mount$+".";
-				mes "Thank you~";
+				mes "謝謝你～";
 				close;
 			} else {
 				if (.@zeny) {
@@ -4790,7 +4790,7 @@ alde_gld,186,199,3	script	Turbo Track Guide#Entran	845,{
 					case 3: setmadogear; break;
 				}
 				mes .@n$;
-				mes "Thank you for";
+				mes "感謝你";
 				mes "your patronage~";
 				close;
 			}
@@ -4800,7 +4800,7 @@ alde_gld,186,199,3	script	Turbo Track Guide#Entran	845,{
 		mes "Are you going";
 		mes "back to race in";
 		mes "the Turbo Track?";
-		mes "Good luck!";
+		mes "祝你好運！";
 		close;
 	}
 }

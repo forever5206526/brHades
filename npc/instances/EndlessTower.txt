@@ -40,120 +40,120 @@
 
 alberta,214,77,6	script	Captain Janssen	709,{
 	if (checkweight(1201,1) == 0) {
-		mes "^008800Wait here!!";
-		mes "You're carrying too much stuff. Why don't you put some of it away, and then come back.^000000";
+		mes "^008800請在此等候！！";
+		mes "你攜帶的物品太多了。請先存放部分物品，再回來。^000000";
 		close;
 	}
 	if (BaseLevel < 50) {
-		mes "[Captain Janssen]";
-		mes "Sigh... I don't know if I can ever go back to sailing the sea...";
+		mes "[船長 Janssen]";
+		mes "唉……我不知道自己還有沒有機會再次出海……";
 		close;
 	}
 	set .@name$,strcharinfo(0);
 	if (in_102tower == 1) {
-		mes "^0000ffLooking incredibly excited, the old man ran into the marine shop hurriedly ordering goods. You don't have anything better to do, so you decide to ask him why he is in such a rush.^000000";
+		mes "^0000ff老人看起來興奮不已，急忙跑進船舶用品店訂購物資。你正好無事可做，便決定問問他為何如此匆忙。^000000";
 		next;
-		mes "^0000ffThe old man, after finishing his orders, walks towards you.^000000";
+		mes "^0000ff老人完成訂購後，朝你走了過來。^000000";
 		next;
-		mes "[Captain Janssen]";
-		mes "I was touched when you accepted a request from me, a stranger, so easily. You must truly be one of those good, heroic adventurers. Are you interested in setting out on an ocean voyage?";
+		mes "[船長 Janssen]";
+		mes "你如此爽快地接受一個陌生人的請求，讓我十分感動。你一定是那種善良又英勇的冒險者。你有興趣出海旅行嗎？";
 		next;
 		mes "["+.@name$+"]";
-		mes "I've sailed a few times... But now that I think about it, I've never gone across the continent.";
+		mes "我曾經出海幾次……不過仔細想想，我還沒有航行到大陸另一端過。";
 		next;
-		mes "[Captain Janssen]";
-		mes "No, that's good enough. I may just have one small fishing vessel, but I used to be a captain that commanded a fleet.";
+		mes "[船長 Janssen]";
+		mes "不，這樣就足夠了。我現在雖然只有一艘小漁船，但以前可是指揮整支船隊的船長。";
 		next;
-		mes "[Captain Janssen]";
-		mes "As you may know after a few sea voyages, not many people have gone across the ocean beyond the continent. I too have failed to conquer the ocean.";
+		mes "[船長 Janssen]";
+		mes "你可能知道，真正越過大陸、航向遠洋的人並不多。我也曾經挑戰大海，但最後失敗了。";
 		next;
-		mes "^0000ffMr. Janssen talked about his perilous ocean journeys for quite a while. You have enough time on your hands, so you sit down, quietly listening to his story.^000000";
+		mes "^0000ffJanssen 先生談起自己危險的遠洋旅程，說了好一會兒。你時間充裕，便坐下來靜靜聆聽他的故事。^000000";
 		next;
-		mes "^0000ffAt least half of his story sounded grossly exaggerated, but something caught your ear: he insists that a humongous tower exists on the ocean, and that it's so tall, it scrapes across the sky.^000000";
+		mes "^0000ff他的故事至少有一半聽起來誇大其詞，但有件事引起了你的注意：他堅稱海上存在一座巨大高塔，高聳得彷彿直達天際。^000000";
 		set in_102tower,2;
 		close;
 	} else if (in_102tower == 2) {
-		mes "[Captain Janssen]";
-		mes "So all I could do was cast anchor at that humongous tower after my fleet was wrecked. At first, we were only going to stay there until the rainstorm was over, but it didn't end as soon as we had hoped.";
+		mes "[船長 Janssen]";
+		mes "船隊遭到摧毀後，我只能在那座巨大高塔旁下錨。起初我們只打算待到暴風雨結束，沒想到雨勢遲遲沒有停歇。";
 		next;
-		mes "[Captain Janssen]";
-		mes "My crew was starving, and a few of them walked into the tower in order to find food... They never came back.";
-		next;
-		mes "["+.@name$+"]";
-		mes "Why didn't you go in there with them?";
-		next;
-		mes "[Captain Janssen]";
-		mes "My instincts told me that tower was dangerous. I was curious, but I wasn't going to risk my life. We waited for them to come back for 7 days until the rainstorm was finally over, but no one returned.";
-		next;
-		mes "[Captain Janssen]";
-		mes "In our desperation to survive, we abandoned all our goods, and left the tower only with a little bit of the water and edible plants we'd found around the tower. When we finally reached land, I was the only one alive...";
-		next;
-		mes "^0000ffYou could imagine the heartwretching scene of the dying fleet on their last voyage, even if he didn't explain it any further. A look of somber regret swept over his face as he remained silent a while, and then he said:^000000";
-		next;
-		mes "[Captain Janssen]";
-		mes "I have something I must do before I die. I must retrieve the remains of my crew that died in the tower, and give them a proper burial.";
-		next;
-		mes "[Captain Janssen]";
-		mes "I feel so lucky to meet a warm-hearted adventurer like you. With the money you've given me, I can finally go sailing to the tower again.";
+		mes "[船長 Janssen]";
+		mes "我的船員餓壞了，有幾個人走進高塔尋找食物……但他們再也沒有回來。";
 		next;
 		mes "["+.@name$+"]";
-		mes "How about hiring me as your first mate?";
+		mes "你為什麼不和他們一起進去？";
 		next;
-		mes "[Captain Janssen]";
-		mes "Thank you, but it is an extremely dangerous place. I have my duty to fulfill, but you don't have any obligation to me or them. I don't wish to sacrifice someone as young as you to such a dangerous place.";
+		mes "[船長 Janssen]";
+		mes "我的直覺告訴我，那座高塔很危險。我雖然好奇，卻不打算拿性命冒險。我們等了七天，直到暴風雨終於停歇，卻始終沒有人回來。";
+		next;
+		mes "[船長 Janssen]";
+		mes "為了活下去，我們拋棄所有貨物，只帶著在高塔附近找到的一點水和可食用植物離開。等我們終於抵達陸地時，只剩我一個人活著……";
+		next;
+		mes "^0000ff即使他沒有繼續描述，你也能想像船隊在最後航程中覆滅的悲慘景象。他沉默了一會兒，臉上浮現深沉的悔恨，接著開口說道：^000000";
+		next;
+		mes "[船長 Janssen]";
+		mes "在我死之前，還有一件事必須完成。我一定要找回那些死在高塔裡的船員遺骸，讓他們得到妥善安葬。";
+		next;
+		mes "[船長 Janssen]";
+		mes "能遇見你這樣熱心的冒險者，我真的很幸運。有了你給我的錢，我終於能再次航向那座高塔。";
 		next;
 		mes "["+.@name$+"]";
-		mes "No...";
+		mes "不如雇用我當你的大副如何？";
+		next;
+		mes "[船長 Janssen]";
+		mes "謝謝你，但那裡極度危險。我有必須完成的責任，你卻對我和他們沒有任何義務。我不希望把你這麼年輕的人犧牲在那種危險的地方。";
+		next;
+		mes "["+.@name$+"]";
+		mes "不……";
 		mes ".";
 		mes ".";
-		mes "As an adventurer, there's my obligation to those in need. I'm also very curious about that place...";
+		mes "身為冒險者，我有義務幫助需要幫助的人。而且我也對那個地方非常好奇……";
 		next;
-		mes "[Captain Janssen]";
-		mes "I was going to leave right away, but since you've joined me, I should give you time to prepare. I'll be waiting here until you're ready to go.";
+		mes "[船長 Janssen]";
+		mes "我原本打算立刻出發，但既然你加入了，就該給你一些準備時間。我會在這裡等你準備好。";
 		next;
-		mes "[Captain Janssen]";
-		mes "...Okay then...";
-		mes "Welcome aboard, first mate.";
+		mes "[船長 Janssen]";
+		mes "……好吧……";
+		mes "歡迎上船，大副。";
 		set in_102tower,3;
 		close;
 	} else if (in_102tower == 3) {
-		mes "[Captain Janssen]";
-		mes "Shall we leave now?";
+		mes "[船長 Janssen]";
+		mes "我們現在出發嗎？";
 		next;
-		switch(select("Yes, let's go!:No, I'm not quite ready...")) {
+		switch(select("好，我們出發吧！:不，我還沒準備好……")) {
 		case 1:
-			mes "[Captain Janssen]";
-			mes "Then pull up the anchor, first mate!";
+			mes "[船長 Janssen]";
+			mes "那就起錨吧，大副！";
 			close2;
 			set in_102tower,4;
 			warp "e_tower",70,114;
 			end;
 		case 2:
-			mes "[Captain Janssen]";
-			mes "Sure, no problem. Come back when you're ready.";
+			mes "[船長 Janssen]";
+			mes "當然沒問題。準備好再回來吧。";
 			close;
 		}
 	} else if (in_102tower > 3) {
-		mes "[Captain Janssen]";
-		mes "Well, to travel the ocean again, we need to restock on goods. If you give me 10,000 Zeny, I'll take care of the rest.";
+		mes "[船長 Janssen]";
+		mes "要再次出海，我們得重新補充物資。只要給我 10,000 Zeny，剩下的事情就交給我處理。";
 		next;
-		switch(select("I'll come back later.:Let's go, now!")) {
+		switch(select("我晚點再回來。:我們現在就出發！")) {
 		case 1:
 			mes "["+.@name$+"]";
-			mes "I'm sorry, but I don't have that much money. I'll come back when I save enough.";
+			mes "抱歉，我沒有那麼多錢。等我存夠了再回來。";
 			next;
-			mes "[Captain Janssen]";
-			mes "Sure, no problem. I'll be waiting for your return.";
+			mes "[船長 Janssen]";
+			mes "當然沒問題。我會等你回來。";
 			close;
 		case 2:
 			if (Zeny < 10000) {
-				mes "[Captain Janssen]";
-				mes "I'm sorry, but you don't have enough money. I need at least 10,000 Zeny to restock our supplies...";
+				mes "[船長 Janssen]";
+				mes "很抱歉，你的錢不夠。我至少需要 10,000 Zeny 才能補充物資……";
 				close;
 			}
 			else {
-				mes "[Captain Janssen]";
-				mes "Excellent! Now we're good to go. Let's pull up the anchor again!";
+				mes "[船長 Janssen]";
+				mes "太好了！現在一切就緒。讓我們再次起錨出發！";
 				set Zeny, Zeny-10000;
 				close2;
 				warp "e_tower",70,114;
@@ -161,39 +161,39 @@ alberta,214,77,6	script	Captain Janssen	709,{
 			}
 		}
 	} else {
-		mes "[Captain Janssen]";
-		mes "Excuse me, are you an adventurer?";
+		mes "[船長 Janssen]";
+		mes "不好意思，請問你是冒險者嗎？";
 		next;
-		mes "[Captain Janssen]";
-		mes "I'm sorry to ask you this, especially when this is the first time we've ever met, but can you do me a favor? I'll make it short.";
+		mes "[船長 Janssen]";
+		mes "很抱歉向你提出這個請求，尤其我們才第一次見面。你能幫我一個忙嗎？我長話短說。";
 		next;
-		mes "[Captain Janssen]";
-		mes "Can you donate ^0000ff10,000 Zeny^000000 to me? It's for a cause that's important to me...";
+		mes "[船長 Janssen]";
+		mes "你能捐給我 ^0000ff10,000 Zeny^000000 嗎？這筆錢對我正在做的事情非常重要……";
 		next;
-		switch(select("No!:Sure thing.")) {
+		switch(select("不！:當然可以。")) {
 		case 1:
 			mes "["+.@name$+"]";
-			mes "I'm sorry, but you've got the wrong person to ask that.";
+			mes "抱歉，你找錯人了。";
 			next;
-			mes "[Captain Janssen]";
-			mes "I see... Sorry to bother you. I understand it was too rude to ask something like that to begin with.";
+			mes "[船長 Janssen]";
+			mes "我明白了……抱歉打擾你。我知道一開始就提出這種請求確實太唐突了。";
 			close;
 		case 2:
-			mes "[Captain Janssen]";
-			mes "Huh? Are you sure that you don't mind giving me that much money? Wow, thank you so much!";
+			mes "[船長 Janssen]";
+			mes "咦？你真的願意給我這麼多錢嗎？哇，真的非常感謝你！";
 			next;
 			if (Zeny < 10000) {
-				mes "[Captain Janssen]";
-				mes "...I'm sorry, but I don't think you have 10,000 Zeny. Thank you for your kindness, but I need more than that.";
+				mes "[船長 Janssen]";
+				mes "……很抱歉，我想你沒有 10,000 Zeny。謝謝你的好意，但我需要更多。";
 				close;
 			} else {
 				mes "["+.@name$+"]";
-				mes "I don't know why you'd need so much money, but here. You can take it.";
+				mes "我不知道你為什麼需要這麼多錢，不過拿去吧。";
 				next;
-				mes "^0000ffYou have donated 10,000 Zeny to Captain Janssen^000000.";
+				mes "^0000ff你捐贈了 10,000 Zeny 給船長 Janssen。^000000";
 				next;
-				mes "[Captain Janssen]";
-				mes "Thank you so much! Now I can stock up on food and materials for my ship. You're kind, very kind!";
+				mes "[船長 Janssen]";
+				mes "非常感謝你！現在我可以替船準備食物與物資了。你真是太善良了！";
 				set Zeny, Zeny-10000;
 				set in_102tower,1;
 				close;
@@ -211,29 +211,29 @@ e_tower,81,105,0	script	Tower Protection Stone	406,{
 	set .@etower_timer2,checkquest(60201,PLAYTIME); // 4 hours
 
 	if (!instance_check_party(.@party_id,2)) {
-		mes "Make or join a party with more than 1 member and try again.";
+		mes "請建立或加入至少有 2 名成員的隊伍，再試一次。";
 		close;
 	}
 	switch(.@etower_timer) {
 	case -1:
 		if (is_party_leader() == true) {
-			mes "Confirmed the party has been made. Would you like to reserve entrance to the Endless Tower?";
+			mes "已確認隊伍成立。你要預約進入無限之塔嗎？";
 			next;
-			switch(select("Generate dungeon "+.@md_name$+":Enter the dungeon:Return to Alberta:Cancel")) {
+			switch(select("建立副本 "+.@md_name$+":進入副本:返回艾爾貝塔:取消")) {
 			case 1:
 				if (instance_create(.@md_name$) < 0) {
-					mes "Party Name: "+ getpartyname(.@party_id);
-					mes "Party Leader: "+strcharinfo(0);
-					mes "^0000ff"+.@md_name$+" ^000000- Reservation Failed!";
+					mes "隊伍名稱："+ getpartyname(.@party_id);
+					mes "隊伍隊長："+strcharinfo(0);
+					mes "^0000ff"+.@md_name$+" ^000000－預約失敗！";
 					close;
 				}
-				mes "^0000ff"+.@md_name$+"^000000 - Try to reserve";
-				mes "After making a reservation, you have to talk to NPC behind and select the menu 'Enter the Dungeon' to enter the dungeon.";
+				mes "^0000ff"+.@md_name$+"^000000－嘗試預約";
+				mes "預約完成後，必須與後方的 NPC 對話，並在選單中選擇「進入副本」才能進入。";
 				close;
 			case 2:
 				callsub L_Enter,0,1;
 			case 3:
-				mes "I will move you to Alberta.";
+				mes "我會將你傳送到艾爾貝塔。";
 				close2;
 				warp "alberta",223,36;
 				end;
@@ -241,11 +241,11 @@ e_tower,81,105,0	script	Tower Protection Stone	406,{
 				close;
 			}
 		}
-		switch(select("Enter the "+.@md_name$+":Return to Alberta:Cancel")) {
+		switch(select("進入"+.@md_name$+":返回艾爾貝塔:取消")) {
 		case 1:
 			callsub L_Enter,1,1;
 		case 2:
-			mes "I will move you to Alberta.";
+			mes "我會將你傳送到艾爾貝塔。";
 			close2;
 			warp "alberta",223,36;
 			end;
@@ -255,13 +255,13 @@ e_tower,81,105,0	script	Tower Protection Stone	406,{
 	case 0:
 	case 1:
 		if (.@etower_timer2 < 2 && getcharid(1) == etower_partyid) {
-			mes "If you have the dungeon generated already, you can enter it. ";
+			mes "如果副本已經建立，你就可以進入。";
 			next;
-			switch(select("Enter the "+.@md_name$+":Return to Alberta:Cancel")) {
+			switch(select("進入"+.@md_name$+":返回艾爾貝塔:取消")) {
 			case 1:
 				callsub L_Enter,0,0;
 			case 2:
-				mes "I will move you to Alberta.";
+				mes "我會將你傳送到艾爾貝塔。";
 				close2;
 				warp "alberta",223,36;
 				end;
@@ -277,9 +277,9 @@ e_tower,81,105,0	script	Tower Protection Stone	406,{
 			set .@dun_m,(.@dun_ent_t - (.@dun_h * 3600)) / 60;
 			set .@dun_s,.@dun_ent_t - ((.@dun_h * 3600) + (.@dun_m * 60));
 
-			mes "Due to the tower's aftereffects, you cannot enter the dungeon right now, " + .@dun_h + "hours " + .@dun_m + "minutes " + .@dun_s + "seconds left to enter the next dungeon.";
+			mes "由於無限之塔的後續影響，你目前無法進入副本， " + .@dun_h + "小時 " + .@dun_m + "分鐘 " + .@dun_s + "秒後才能進入下一個副本。";
 			next;
-			mes "It is dangerous here. Let me move you to Alberta.";
+			mes "這裡很危險，讓我把你傳送到艾爾貝塔。";
 			close2;
 			warp "alberta",223,36;
 			end;
@@ -288,21 +288,21 @@ e_tower,81,105,0	script	Tower Protection Stone	406,{
 		set etower_timer,0;
 		erasequest 60200;
 		erasequest 60201;
-		mes "^0000ffThe records and after effects related to the Endless Tower have been removed. You can generate and enter the Endless Tower again.^000000";
+		mes "^0000ff與無限之塔相關的紀錄及後續效果已清除。你現在可以重新建立並進入無限之塔。^000000";
 		close;
 	}
 
 L_Enter:
 	switch(instance_enter("Endless Tower")) {
 	case IE_OTHER:
-		mes "An unknown error has occurred.";
+		mes "發生未知錯誤。";
 		close;
 	case IE_NOINSTANCE:
-		mes "The memorial dungeon Endless Tower does not exist.";
-		mes "The party leader did not generate the dungeon yet.";
+		mes "紀念副本「無限之塔」不存在。";
+		mes "隊伍隊長尚未建立副本。";
 		close;
 	case IE_NOMEMBER:
-		mes "You can enter the dungeon after making the party.";
+		mes "建立隊伍後即可進入副本。";
 		close;
 	case IE_OK:
 		mapannounce "e_tower", strcharinfo(0) +" of the party, "+ getpartyname( getcharid(1) ) +", is entering the dungeon, Endless Tower.",bc_map,"0x00ff99",FW_NORMAL,12;
@@ -329,33 +329,33 @@ OnTouch:
 // Original name: "#102Administrator Mode104"
 e_tower,1,1,2	script	#102Administrator Mode	844,{
 	callfunc "F_GM_NPC";
-	mes "Please enter the password";
+	mes "請輸入密碼";
 	set .@i, callfunc("F_GM_NPC","dmc2008",1);
 	next;
 	if (.@i == 1) {
-		switch(select("Generate Purification Stone:Remove Purification Stone:Cancel")) {
+		switch(select("生成淨化石:移除淨化石:取消")) {
 		case 1:
-			mes "Create the Purification Stone that stays for 30 minutes.";
+			mes "建立一顆可維持 30 分鐘的淨化石。";
 			donpcevent "Purification Stone#et1::OnEnable";
 			break;
 		case 2:
-			mes "Destroy the Purification Stone immediately";
+			mes "立即摧毀淨化石";
 			donpcevent "Purification Stone#et1::OnDisable";
 			break;
 		case 3:
-			mes "You have canceled it.";
+			mes "你已取消。";
 			break;
 		}
 		close;
 	} else {
-		mes "Enter the password exactly.";
+		mes "請正確輸入密碼。";
 		close;
 	}
 }
 
 e_tower,69,117,4	script	Purification Stone#et1	406,{
 	set etower_timer,0;
-	mes "^0000ffThe records and aftereffects related to the Endless Tower have been removed. You can generate and enter the Endless Tower again.^000000";
+	mes "^0000ff與無限之塔相關的紀錄及後續效果已清除。你現在可以重新建立並進入無限之塔。^000000";
 	close;
 
 OnInit:
@@ -387,7 +387,7 @@ OnTimer1800000:
 e_tower,151,185,4	script	Purification Stone#et2	844,{
 	callfunc "F_GM_NPC";
 	set etower_timer,0;
-	mes "^0000ffThe records and aftereffects related to the Endless Tower have been removed. You can generate and enter the Endless Tower again.^000000";
+	mes "^0000ff與無限之塔相關的紀錄及後續效果已清除。你現在可以重新建立並進入無限之塔。^000000";
 	close2;
 	warp "e_tower",75,108;
 	end;
@@ -1189,17 +1189,17 @@ function	script	F_Tower_Warp	{
 // Levels 1-25
 //============================================================
 1@tower,50,360,0	script	Immortal Brazier#	844,{
-	mes "- A Message is Engraved on the Brazier -";
-	mes "The one who scatters the ashes of the darkness in this place shall become one step closer to Nacht Sieger, the Hegemon King of the Darkness...";
+	mes "－火盆上刻著一段文字－";
+	mes "在此處散播黑暗灰燼的人，將更接近黑暗霸主 Nacht Sieger……";
 	next;
 
 	setarray .@level$[1],"26th","51st","76th";
 	setarray .@map$[1],"2@tower","3@tower","4@tower";
-	set .@i, select("26th Level:51st Level:76th Level");
+	set .@i, select("第 26 層:第 51 層:第 76 層");
 
 	if (countitem(6000) < .@i) {
-		mes "-Warning-";
-		mes "To warp to the "+.@level$[.@i]+" Level, you need "+.@i+" Ashes of the Darkness.";
+		mes "－警告－";
+		mes "傳送至第 "+.@level$[.@i]+" 層需要 "+.@i+" Ashes of the Darkness.";
 		close;
 	}
 	delitem 6000,.@i; //Dark_Ashes
@@ -1366,20 +1366,20 @@ OnTimer120000:
 
 1@tower,71,1,0	script	#Manager Mode1	844,{
 	callfunc "F_GM_NPC";
-	mes "Please enter the password.";
+	mes "請輸入密碼。";
 	set .@i, callfunc("F_GM_NPC","dmc2008",1);
 	next;
 	if (.@i == 1) {
-		mes "This NPC manages the tower from the 1st to the 25th Level.";
-		mes "Please enter the Level number to open.";
-		mes "(i.g.: 1F->1, 25F->25)";
+		mes "此 NPC 負責管理第 1 層至第 25 層的塔層。";
+		mes "請輸入要開啟的樓層編號。";
+		mes "（例如：1F→1，25F→25）";
 		input .@input,1,25;
 		next;
 		if (.@input < 1 || .@input > 25)
-			mes "You can only enter a number from 1 to 25.";
+			mes "只能輸入 1 至 25 之間的數字。";
 		else {
 			donpcevent instance_npcname(.@input+"FGate102tower")+"::OnEnable";
-			mes "*** Level "+ .@input + " is now being opened. ***";
+			mes "*** 第 "+ .@input + " 層已開啟。***";
 		}
 	}
 	close;
@@ -1482,20 +1482,20 @@ OnTouch_:
 
 2@tower,71,1,0	script	#Manager Mode2	844,{
 	callfunc "F_GM_NPC";
-	mes "Please enter the password.";
+	mes "請輸入密碼。";
 	set .@i, callfunc("F_GM_NPC","dmc2008",1);
 	next;
 	if (.@i == 1) {
-		mes "This NPC manages the tower from the 26st to the 50th Level.";
-		mes "Please enter the Level number to open.";
-		mes "(i.g.: 26F->26, 50F->50)";
+		mes "此 NPC 負責管理第 26 層至第 50 層的塔層。";
+		mes "請輸入要開啟的樓層編號。";
+		mes "（例如：26F→26，50F→50）";
 		input .@input,26,50;
 		next;
 		if (.@onput < 26 || .@input > 50)
-			mes "You can only enter a number from 26 to 50.";
+			mes "只能輸入 26 至 50 之間的數字。";
 		else {
 			donpcevent instance_npcname(.@input+"FGate102tower")+"::OnEnable";
-			mes "*** Level "+ .@input + " is now being opened. ***";
+			mes "*** 第 "+ .@input + " 層已開啟。***";
 		}
 	}
 	close;
@@ -1598,20 +1598,20 @@ OnTouch_:
 
 3@tower,71,1,0	script	#Manager Mode3	844,{
 	callfunc "F_GM_NPC";
-	mes "Please enter the password.";
+	mes "請輸入密碼。";
 	set .@i, callfunc("F_GM_NPC","dmc2008",1);
 	next;
 	if (.@i == 1) {
-		mes "This NPC manages the tower from the 51st to the 75th Level.";
-		mes "Please enter the Level number to open.";
-		mes "(i.g.: 51F->51, 75F->75)";
+		mes "此 NPC 負責管理第 51 層至第 75 層的塔層。";
+		mes "請輸入要開啟的樓層編號。";
+		mes "（例如：51F→51，75F→75）";
 		input .@input,51,75;
 		next;
 		if (.@input < 51 || .@input > 75)
-			mes "You can only enter a number from 51 to 75.";
+			mes "只能輸入 51 至 75 之間的數字。";
 		else {
 			donpcevent instance_npcname(.@input+"FGate102tower")+"::OnEnable";
-			mes "*** Level "+ .@input + " is now being opened. ***";
+			mes "*** 第 "+ .@input + " 層已開啟。***";
 		}
 	}
 	close;
@@ -1713,20 +1713,20 @@ OnTouch_:
 
 4@tower,71,1,0	script	#Manager Mode4	844,{
 	callfunc "F_GM_NPC";
-	mes "Please enter the password.";
+	mes "請輸入密碼。";
 	set .@i, callfunc("F_GM_NPC","dmc2008",1);
 	next;
 	if (.@i == 1) {
-		mes "This NPC manages the tower from the 76th to the 99th Level.";
-		mes "Please enter the Level number to open.";
-		mes "(i.g.: 76F->76, 99F->99)";
+		mes "此 NPC 負責管理第 76 層至第 99 層的塔層。";
+		mes "請輸入要開啟的樓層編號。";
+		mes "（例如：76F→76，99F→99）";
 		input .@input,76,99;
 		next;
 		if (.@input < 76 || .@input > 99)
-			mes "You can only enter a number from 76 to 99.";
+			mes "只能輸入 76 至 99 之間的數字。";
 		else {
 			donpcevent instance_npcname(.@input+"FGate102tower")+"::OnEnable";
-			mes "*** Level "+ .@input + " is now being opened. ***";
+			mes "*** 第 "+ .@input + " 層已開啟。***";
 		}
 	}
 	close;
@@ -1736,40 +1736,40 @@ OnTouch_:
 //============================================================
 5@tower,106,109,2	script	Lucid Crystal#102	844,{
 	if (in_102tower < 10) {
-		mes "^0000ffA mysterious voice echoes through the room as you touch the lucid crystal radiating a strong light.^000000";
+		mes "^0000ff當你觸摸散發強烈光芒的透明水晶時，一道神祕的聲音在房間裡迴盪。^000000";
 		next;
-		mes "[Mysterious Voice]";
-		mes "Welcome to my place, intruders. I've had fun watching you endure all the difficulties I've set before you.";
+		mes "[神祕聲音]";
+		mes "歡迎來到我的領域，入侵者們。看著你們承受我設下的種種考驗，真是有趣。";
 		next;
-		mes "[Mysterious Voice]";
-		mes "Unfortunately, the time has come to end the show.";
+		mes "[神祕聲音]";
+		mes "可惜，表演該結束了。";
 		next;
-		mes "[Mysterious Voice]";
-		mes "It's still too early to celebrate your victory against my right-hand man Knothen because he isn't completely destroyed!";
+		mes "[神祕聲音]";
+		mes "現在還不能慶祝你們擊敗我的左右手 Knothen，因為他還沒有被徹底消滅！";
 		next;
-		mes "[Mysterious Voice]";
-		mes "I shall resurrect him for your next show. Defeat him again, and then I'll gladly accept your challenge.";
+		mes "[神祕聲音]";
+		mes "我會在下一場表演中讓他復活。再次擊敗他之後，我就樂意接受你們的挑戰。";
 		next;
-		mes "[Mysterious Voice]";
-		mes "Good-bye for now.";
-		mes "Once again, I had such a great time, humans. I look forward to seeing you again.";
+		mes "[神祕聲音]";
+		mes "暫時再見了。";
+		mes "人類們，這次我又度過了一段愉快時光。期待再次見到你們。";
 		next;
-		mes "^0000ffAs soon as the voice stopped talking, an irresistible force lifted and moved you somewhere else.";
+		mes "^0000ff聲音一停止，一股無法抗拒的力量便將你抬起，帶往其他地方。^000000";
 		close2;
 		set in_102tower,10;
 		warp "alberta",223,36;
 	}
 	else {
-		mes "^0000ffThe radiating crystal piece seems to beckon you, just like last time.^000000";
+		mes "^0000ff散發光芒的水晶碎片似乎又像上次一樣在呼喚你。^000000";
 		next;
-		mes "[Mysterious Voice]";
-		mes "I must have underestimated you... I didn't expect to see you again.";
+		mes "[神祕聲音]";
+		mes "我一定是低估你們了……沒想到你們還會再次出現。";
 		next;
-		mes "[Mysterious Voice]";
-		mes "I can smell your sweat, hear the gasps of your exhaustion in combat. Ah~ The human desire for victory always excites me.";
+		mes "[神祕聲音]";
+		mes "我聞得到你們的汗水，也聽得見你們戰鬥時疲憊的喘息。啊～人類對勝利的渴望總是令我興奮。";
 		next;
-		mes "[Mysterious Voice]";
-		mes "I now allow you to come receive an audience from me. Come to me, to Nacht Sieger the Hegemon-King of the Darkness!";
+		mes "[神祕聲音]";
+		mes "現在，我允許你們前來覲見我。來吧，來到我面前——黑暗霸主 Nacht Sieger！";
 		close2;
 		warp instance_mapname("6@tower"),32,12;
 	}
@@ -1905,21 +1905,21 @@ OnEnable:
 
 5@tower,71,1,0	script	#Manager Mode5	844,{
 	callfunc "F_GM_NPC";
-	mes "This NPC manages the crystal on the 100th Level. Please enter the password.";
+	mes "此 NPC 負責管理第 100 層的水晶。請輸入密碼。";
 	set .@i, callfunc("F_GM_NPC","dmc2008",1);
 	next;
 	if (.@i == 1) {
 		donpcevent instance_npcname("Lucid Crystal#102")+"::OnEnable";
-		mes "The 100th Level's crystal has been activated.";
+		mes "第 100 層的水晶已啟動。";
 	} else
-		mes "Please enter the correct password.";
+		mes "請輸入正確的密碼。";
 	close;
 }
 
 // Level 101
 //============================================================
 6@tower,45,89,2	script	Life Spring#1	844,{
-	mes "^0066ffYou took a sip of the spring's clear water, and you feel invigorated.^000000";
+	mes "^0066ff你啜飲了一口清澈的泉水，頓時感到精神煥發。^000000";
 	heal (MaxHp-Hp),(MaxSp-Sp);
 	close;
 
@@ -2116,55 +2116,55 @@ OnMyMobDead:
 
 6@tower,169,127,2	script	Lost Soul#102	796,{
 	if (checkweight(1201,1) == 0) {
-		mes "You're carrying too much stuff. Why don't you put some of it away, and then come back?";
+		mes "你攜帶的物品太多了。請先存放部分物品，再回來。";
 		close;
 	}
-	mes "[Lost Souls]";
-	mes "It's you that have liberated us from the evil Nacht Sieger.";
+	mes "[迷失的靈魂]";
+	mes "是你把我們從邪惡的 Nacht Sieger 手中解放出來。";
 	next;
-	mes "[Lost Souls]";
-	mes "Thank you so much. Now we can escape from this cold and dark place... to heaven.";
+	mes "[迷失的靈魂]";
+	mes "非常感謝你。現在我們終於能離開這個寒冷黑暗的地方……前往天堂。";
 	next;
 	if ((countitem(13412) > 0) && (countitem(13413) > 0)) {
-		mes "[Lost Souls]";
-		mes "Hey, you have the remnants of Nacht Sieger with you.";
+		mes "[迷失的靈魂]";
+		mes "嘿，你身上帶著 Nacht Sieger 的殘骸。";
 		next;
-		mes "[Lost Souls]";
-		mes "They may appear to be one-handed swords, but I can put them together to make a two-handed one if you want. That's the only way I can repay you for freeing me.";
+		mes "[迷失的靈魂]";
+		mes "它們看起來像單手劍，但如果你願意，我可以把它們組合成一把雙手劍。這是我唯一能報答你解放我的方式。";
 		next;
-		switch(select("Make a Two-Handed Sword.:No, thanks.")) {
+		switch(select("製作雙手劍。:不用了，謝謝。")) {
 		case 1:
-			mes "[Lost Souls]";
-			mes "If it is already upgraded or has a card inside, those effects will be disappear. Is this ok with you?";
+			mes "[迷失的靈魂]";
+			mes "如果武器已經強化或插入卡片，原有的效果都會消失。你能接受嗎？";
 			next;
-			switch(select("It's fine with me. Please make one.:No way!")) {
+			switch(select("我可以接受，請幫我製作。:絕對不行！")) {
 			case 1:
-				mes "[Lost Souls]";
-				mes "Good, then I'll combine these to create a two-handed sword.";
+				mes "[迷失的靈魂]";
+				mes "很好，那我就把這些材料組合成一把雙手劍。";
 				next;
 				delitem 13412,1; //Twin_Edge_B
 				delitem 13413,1; //Twin_Edge_R
 				getitem 1185,1; //Violet_Fear
 				break;
 			case 2:
-				mes "[Lost Souls]";
-				mes "I see. I guess you aren't as greedy or ambitious as those other adventurers.";
+				mes "[迷失的靈魂]";
+				mes "我明白了。看來你不像其他冒險者那樣貪婪或野心勃勃。";
 				next;
 				break;
 			}
 			break;
 		case 2:
-			mes "[Lost Souls]";
-			mes "I see. I guess you aren't as greedy or ambitious as those other adventurers.";
+			mes "[迷失的靈魂]";
+			mes "我明白了。看來你不像其他冒險者那樣貪婪或野心勃勃。";
 			next;
 			break;
 		}
 	}
-	mes "[Lost Souls]";
-	mes "I'd like to talk to you more, but I've... I've got to go now.";
+	mes "[迷失的靈魂]";
+	mes "我還想和你多聊一會兒，但我……我現在得走了。";
 	next;
-	mes "[Lost Souls]";
-	mes "Farewell, young adventurer. I wish you good luck.";
+	mes "[迷失的靈魂]";
+	mes "再見了，年輕的冒險者。祝你好運。";
 	close2;
 	warp "alberta",223,36;
 	end;

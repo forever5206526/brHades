@@ -102,7 +102,7 @@ izlude,103,106,3	script	Guildsman#1	48,3,3,{
 			mes "Why, what's going on?";
 			next;
 			mes "[Guildsman]";
-			mes "I don't know all the details,";
+			mes "我不清楚所有細節，";
 			mes "but the Assassin Guild is";
 			mes "working on some missing";
 			mes "children's case, and they've";
@@ -162,7 +162,7 @@ izlude,103,106,3	script	Guildsman#1	48,3,3,{
 		else if((Class == Job_Crusader) || (Class == Job_Paladin))
 		{
 			mes "[Guildsman]";
-			mes "Excuse me...?";
+			mes "不好意思……？";
 			mes ""+strcharinfo(0)+"...?";
 			mes "I'm sorry to bother you, but";
 			mes "I've got an urgent communique";
@@ -350,7 +350,7 @@ OnTouch:
 				mes "Why, what's going on?";
 				next;
 				mes "[Guildsman]";
-				mes "I don't know all the details,";
+				mes "我不清楚所有細節，";
 				mes "but the Assassin Guild is";
 				mes "working on some missing";
 				mes "children's case, and they've";
@@ -410,7 +410,7 @@ OnTouch:
 			else if((Class == Job_Crusader) || (Class == Job_Paladin))
 			{
 				mes "[Guildsman]";
-				mes "Excuse me...?";
+				mes "不好意思……？";
 				mes ""+strcharinfo(0)+"...?";
 				mes "I'm sorry to bother you, but";
 				mes "I've got an urgent communique";
@@ -488,7 +488,7 @@ prontera,237,313,3	script	Nun#moc	79,3,3,{
 	if(!mao_request)
 	{
 		mes "[Nun]";
-		mes "Oh, " + strcharinfo(0) + "!";
+		mes "哦，" + strcharinfo(0) + "!";
 		mes "It must be an act of";
 		mes "divine providence that";
 		mes "we finally meet. Actually,";
@@ -594,7 +594,7 @@ OnTouch:
 			if(BaseClass == Job_Acolyte)
 			{
 				mes "[Nun]";
-				mes "Oh, " + strcharinfo(0) + "!";
+				mes "哦，" + strcharinfo(0) + "!";
 				mes "It must be an act of";
 				mes "divine providence that";
 				mes "we finally meet. Actually,";
@@ -769,7 +769,7 @@ alberta,129,59,3	script	Guildsman#2	49,3,3,{
 		else if((Class == Job_Blacksmith) || (Class == Job_Whitesmith))
 		{
 			mes "[Guildsman]";
-			mes "Oh, "+ strcharinfo(0) +"...!";
+			mes "哦，"+ strcharinfo(0) +"...!";
 			mes "I'm so glad that I finally";
 			mes "ran into you. I know this is";
 			mes "sudden, but the Blacksmith";
@@ -1109,7 +1109,7 @@ OnTouch:
 			else if((Class == Job_Blacksmith) || (Class == Job_Whitesmith))
 			{
 				mes "[Guildsman]";
-				mes "Oh, "+ strcharinfo(0) +"...!";
+				mes "哦，"+ strcharinfo(0) +"...!";
 				mes "I'm so glad that I finally";
 				mes "ran into you. I know this is";
 				mes "sudden, but the Blacksmith";
@@ -1260,7 +1260,7 @@ geffen,123,109,3	script	Academy Staff	742,3,3,{
 	else if((mao_request > 2 && mao_request < 27) || (mao_request > 102 && mao_request < 125))
 	{
 		mes "[Academy Staff]";
-		mes "I've heard that the";
+		mes "我聽說";
 		mes "Assassins are very";
 		mes "impressed with your use";
 		mes "of magic. Cooperate with";
@@ -1393,7 +1393,7 @@ morocc,155,56,3	script	Miya	93,3,3,{
 			mes "it's pretty serious business.";
 			next;
 			mes "[Miya]";
-			mes "If you're interested in";
+			mes "如果您有興趣";
 			mes "assisting the Assassins,";
 			mes "then meet with your contact to";
 			mes "the west, somewhere around";
@@ -1461,7 +1461,7 @@ morocc,155,56,3	script	Miya	93,3,3,{
 		if (Class == Job_Star_Gladiator)
 		{
 			mes "[Miya]";
-			mes "If you're interested in";
+			mes "如果您有興趣";
 			mes "assisting the Assassins,";
 			mes "then meet with your contact to";
 			mes "the west, somewhere around";
@@ -1558,7 +1558,7 @@ OnTouch:
 				mes "it's pretty serious business.";
 				next;
 				mes "[Miya]";
-				mes "If you're interested in";
+				mes "如果您有興趣";
 				mes "assisting the Assassins,";
 				mes "then meet with your contact to";
 				mes "the west, somewhere around";
@@ -1676,7 +1676,7 @@ payon,231,323,3	script	Guildsman#3	59,3,3,{
 			mes "they need aid for a mission...";
 			next;
 			mes "[Guildsman]";
-			mes "If you are interested in";
+			mes "如果您對前往這些地點的";
 			mes "assisting them, please take";
 			mes "this Letter of Recommendation";
 			mes "and bring it to the contact from the Assassin Guild in Morocc.";
@@ -1949,7 +1949,7 @@ OnTouch:
 				mes "they need aid for a mission...";
 				next;
 				mes "[Guildsman]";
-				mes "If you are interested in";
+				mes "如果您對前往這些地點的";
 				mes "assisting them, please take";
 				mes "this Letter of Recommendation";
 				mes "and bring it to the contact from the Assassin Guild in Morocc.";
@@ -2115,7 +2115,7 @@ morocc,43,108,5	script	Sharp-Looking Kid	82,{
 		else
 		{
 			mes "[Jack]";
-			mes "Whoa, whoa...";
+			mes "喂、喂……";
 			mes "Wait. I dunno if I can";
 			mes "let you in just yet. Ah,";
 			mes "whatever, you're one of";
@@ -2182,7 +2182,7 @@ OnTouch_:
 			mes "want to go in, maybe you";
 			mes "could, I dunno... distract me.";
 			next;
-			switch( select( "Pay 1,000 Zeny","Cancel" ) )
+			switch( select( "Pay 1,000 Zeny","取消" ) )
 			{
 				case 1:
 					if(Zeny > 999)
@@ -2198,7 +2198,7 @@ OnTouch_:
 						end;
 					}
 					mes "[Jack]";
-					mes "What the...?";
+					mes "什麼……？";
 					mes "That's not a lot of";
 					mes "money at all. I doubt";
 					mes "you can even afford just";
@@ -2208,7 +2208,7 @@ OnTouch_:
 					
 				case 2:
 					mes "[Jack]";
-					mes "Hmm...";
+					mes "嗯……";
 					mes "You... You didn't know";
 					mes "what I meant, did you?";
 					mes "Oh well. You better scram.";
@@ -2260,7 +2260,7 @@ OnTouch_:
 			mes "know that? Hey master,";
 			mes "what do I do with this guy?";
 			next;
-			mes "[Master]";
+			mes "[主持人]";
 			mes "Hmm. I sense no ill intent";
 			mes "from this adventurer. I've";
 			mes "also heard a rumor that the";
@@ -2268,7 +2268,7 @@ OnTouch_:
 			mes "investigate poison for";
 			mes "some reason.";
 			next;
-			mes "[Master]";
+			mes "[主持人]";
 			mes "However, there is no";
 			mes "way to tell if this person";
 			mes "has been sent by Prontera";
@@ -2328,7 +2328,7 @@ OnTouch_:
 					end;
 			}
 		}
-		mes "[Master]";
+		mes "[主持人]";
 		mes "Not at all.";
 		mes "Make sure that this";
 		mes "one isn't allowed";
@@ -2381,14 +2381,14 @@ que_job01,82,95,3	script	Bar Master	46,{
 	}
 	if(Class == Job_Assassin || Class == Job_Assassin_Cross)
 	{
-		mes "[Master]";
+		mes "[主持人]";
 		mes "Welcome to my";
 		mes "little pub. What";
 		mes "will you be having?";
 	}
 	else if(BaseJob == Job_Thief || BaseJob == Job_Thief_High || Class == Job_Rogue || Class == Job_Stalker)
 	{
-		mes "[Master]";
+		mes "[主持人]";
 		mes "Huh. How did";
 		mes "a ruffian like you";
 		mes "get in here? Well, if";
@@ -2398,7 +2398,7 @@ que_job01,82,95,3	script	Bar Master	46,{
 	}
 	else
 	{
-		mes "[Master]";
+		mes "[主持人]";
 		mes "This place is supposed";
 		mes "to be Assassins only, but";
 		mes "I guess I'll make an exception";
@@ -2407,10 +2407,10 @@ que_job01,82,95,3	script	Bar Master	46,{
 		mes "in. So what are you drinking?";
 	}
 	next;
-	switch( select( "Order a Drink","Ask about Mission","Cancel" ) )
+	switch( select( "Order a Drink","Ask about Mission","取消" ) )
 	{
 		case 1:
-			mes "[Master]";
+			mes "[主持人]";
 			mes "In this place, I only";
 			mes "serve two drinks. You";
 			mes "want a Tropical Sograt or";
@@ -2424,7 +2424,7 @@ que_job01,82,95,3	script	Bar Master	46,{
 				case 2:
 					if(checkweight(12112,1) != 1)
 					{
-						mes "[Master]";
+						mes "[主持人]";
 						mes "Hey, why did you bring";
 						mes "so much stuff with you?";
 						mes "I can't give you anything";
@@ -2437,8 +2437,8 @@ que_job01,82,95,3	script	Bar Master	46,{
 					{
 						if (Zeny < 800)
 						{
-							mes "[Master]";
-							mes "You know...";
+							mes "[主持人]";
+							mes "你知道嗎……";
 							mes "I was going to charge you";
 							mes "800 zeny for this drink, but";
 							mes "it looks like you can't afford";
@@ -2446,7 +2446,7 @@ que_job01,82,95,3	script	Bar Master	46,{
 							mes "you have the zeny, alright?";
 							close;
 						}
-						mes "[Master]";
+						mes "[主持人]";
 						mes "Most bartenders would";
 						mes "usually charge 1,000 zeny";
 						mes "for this stuff, but I'll only";
@@ -2460,7 +2460,7 @@ que_job01,82,95,3	script	Bar Master	46,{
 					}
 					if (Zeny < 1000)
 					{
-						mes "[Master]";
+						mes "[主持人]";
 						mes "Hey, you don't have";
 						mes "the zeny for this drink.";
 						mes "Make sure you come back";
@@ -2468,7 +2468,7 @@ que_job01,82,95,3	script	Bar Master	46,{
 						mes "me to fix you something, okay?";
 						close;
 					}
-					mes "[Master]";
+					mes "[主持人]";
 					mes "For Assassins, I charge";
 					mes "800 zeny, but for you, I'm";
 					mes "gonna charge 1,000. No";
@@ -2481,7 +2481,7 @@ que_job01,82,95,3	script	Bar Master	46,{
 					close;
 				
 				case 3:
-					mes "[Master]";
+					mes "[主持人]";
 					mes "What are you...?";
 					mes "I just told you";
 					mes "I only serve two";
@@ -2496,7 +2496,7 @@ que_job01,82,95,3	script	Bar Master	46,{
 			{
 				if(Class == Job_Assassin || Class == Job_Assassin_Cross)
 				{
-					mes "[Master]";
+					mes "[主持人]";
 					mes "Ah, you must be here on";
 					mes "the orders of the guildmaster.";
 					mes "Alright, just go inside. Hey,";
@@ -2505,7 +2505,7 @@ que_job01,82,95,3	script	Bar Master	46,{
 					set mao_request,2;
 					close;
 				}
-				mes "[Master]";
+				mes "[主持人]";
 				mes "Mission...?";
 				mes "Come on, what are";
 				mes "you talking about?";
@@ -2519,7 +2519,7 @@ que_job01,82,95,3	script	Bar Master	46,{
 				}
 				if (countitem(7416))
 				{
-					mes "[Master]";
+					mes "[主持人]";
 					mes "Ah, I see you that you";
 					mes "came prepared. Sorry about";
 					mes "that, but we've got protocols";
@@ -2527,7 +2527,7 @@ que_job01,82,95,3	script	Bar Master	46,{
 					mes "to upkeep. Alright, do see that";
 					mes "Knight over there? Litheron!";
 					next;
-					mes "[Master]";
+					mes "[主持人]";
 					mes "Hey Litheron! Let this";
 					mes "guy go through, willya?";
 					mes "Yeah, just talk to Litheron,";
@@ -2543,8 +2543,8 @@ que_job01,82,95,3	script	Bar Master	46,{
 				mes "^3355FFYou forgot to bring your";
 				mes "Letter of Recommendation.^000000";
 				next;
-				mes "[Master]";
-				mes "Alright...";
+				mes "[主持人]";
+				mes "好吧……";
 				mes "You're looking way";
 				mes "too suspicious now.";
 				mes "Maybe I'm wrong, but";
@@ -2558,14 +2558,14 @@ que_job01,82,95,3	script	Bar Master	46,{
 			{
 				if(Class == Job_Assassin || Class == Job_Assassin_Cross)
 				{
-					mes "[Master]";
+					mes "[主持人]";
 					mes "Just go through the";
 					mes "door behind Litheron.";
 					mes "You know the drill, so";
 					mes "hurry it up, willya?";
 					close;
 				}
-				mes "[Master]";
+				mes "[主持人]";
 				mes "Go through the door";
 				mes "behind Litheron if you";
 				mes "wanna learn more about";
@@ -2576,7 +2576,7 @@ que_job01,82,95,3	script	Bar Master	46,{
 			{
 				if(Class == Job_Assassin || Class == Job_Assassin_Cross)
 				{
-					mes "[Master]";
+					mes "[主持人]";
 					mes "How's your assignment";
 					mes "coming along? Sometimes,";
 					mes "you need to relax and take a";
@@ -2584,7 +2584,7 @@ que_job01,82,95,3	script	Bar Master	46,{
 					mes "I'll have a drink ready for you.";
 					close;
 				}
-				mes "[Master]";
+				mes "[主持人]";
 				mes "How are you doing";
 				mes "with the mission? It's";
 				mes "good to see you getting";
@@ -2596,13 +2596,13 @@ que_job01,82,95,3	script	Bar Master	46,{
 			{
 				if(Class == Job_Assassin || Class == Job_Assassin_Cross)
 				{
-					mes "[Master]";
+					mes "[主持人]";
 					mes "Hey, thanks for all";
 					mes "of your hard work, pal.";
 					mes "I'll see you around.";
 					close;
 				}
-				mes "[Master]";
+				mes "[主持人]";
 				mes "Thanks for all of your";
 				mes "help, even if you did go";
 				mes "through a little more trouble";
@@ -2614,7 +2614,7 @@ que_job01,82,95,3	script	Bar Master	46,{
 			{
 				if(Class == Job_Assassin || Class == Job_Assassin_Cross)
 				{
-					mes "[Master]";
+					mes "[主持人]";
 					mes "So you haven't been";
 					mes "assigned any missions";
 					mes "from this joint, eh? By the";
@@ -2622,7 +2622,7 @@ que_job01,82,95,3	script	Bar Master	46,{
 					mes "I happen to really love";
 					mes "this little pub of mine.";
 					next;
-					mes "[Master]";
+					mes "[主持人]";
 					mes "If you want, I'll recommend";
 					mes "you to the guildmaster for";
 					mes "a mission. Until then, you've";
@@ -2631,7 +2631,7 @@ que_job01,82,95,3	script	Bar Master	46,{
 					mes "don't you enjoy a drink?";
 					close;
 				}
-				mes "[Master]";
+				mes "[主持人]";
 				mes "Mission...?";
 				mes "Come on, what are";
 				mes "you talking about?";
@@ -2641,7 +2641,7 @@ que_job01,82,95,3	script	Bar Master	46,{
 			}
 		
 		case 3:
-			mes "[Master]";
+			mes "[主持人]";
 			mes "...";
 			close;
 	}
@@ -2751,7 +2751,7 @@ OnTouch_:
 	}
 	mes "[Tao]";
 	mes "Wh-who are you?";
-	mes "This is a restricted";
+	mes "這裡是管制";
 	mes "area, meow! If you don't";
 	mes "have permission, then get";
 	mes "out of there right meow!";
@@ -3075,9 +3075,9 @@ que_job01,16,21,5	script	Valdes#1	55,{
 				mes "I trust the two of you will work well together to finish this.";
 				next;
 				mes "[Kidd]";
-				mes "Hey there~";
+				mes "嗨～";
 				mes "I'm Kidd.";
-				mes "Nice to meet you.";
+				mes "很高興認識你。";
 				emotion ET_OK, getnpcid(0, "Kidd#1");
 				cutin "mocseal_kid01.bmp",2;
 				next;
@@ -3187,7 +3187,7 @@ que_job01,16,21,5	script	Valdes#1	55,{
 		mes "Raiyan Moore escaped?";
 		next;
 		mes "[Lin]";
-		mes "Yeah...";
+		mes "是啊……";
 		mes "That snake managed";
 		mes "to get away in all of";
 		mes "that confusion.";
@@ -3589,7 +3589,7 @@ que_job01,84,17,3	script	Lin#2-1	885,{
 	{
 		cutin "mocseal_rin01.bmp",2;
 		mes "[Lin]";
-		mes "What...?";
+		mes "什麼……？";
 		mes "I thought we're";
 		mes "only supposed to";
 		mes "protect you? What";
@@ -3630,7 +3630,7 @@ que_job01,84,17,3	script	Lin#2-1	885,{
 	else if(mao_request == 104)
 	{
 		mes "[" + strcharinfo(0) + "]";
-		mes "Um...";
+		mes "嗯……";
 		mes "What was that?";
 		mes "Mr. R just took out";
 		mes "that strange pendant";
@@ -3756,7 +3756,7 @@ que_job01,84,17,3	script	Lin#2-1	885,{
 		mes "girl named ^4D4DFFYunia^000000. She'll";
 		mes "help make your job a lot";
 		mes "easier. Okay then, good luck~";
-		mes "Good luck!";
+		mes "祝你好運！";
 		set mao_request,105;
 		close2;
 	}
@@ -3788,7 +3788,7 @@ que_job01,84,17,3	script	Lin#2-1	885,{
 		mes "did you bring the documents?";
 		next;
 		mes "[" + strcharinfo(0) + "]";
-		mes "Uh oh...";
+		mes "哎呀……";
 		mes "I guess I better";
 		mes "go back and talk";
 		mes "to Yunia once again!";
@@ -4037,7 +4037,7 @@ que_job01,84,17,3	script	Lin#2-1	885,{
 		next;
 		cutin "mocseal_dan01.bmp",0;
 		mes "[R. Moore]";
-		mes "Of course.";
+		mes "當然。";
 		mes "What is it that";
 		mes "you want to ask me?";
 		next;
@@ -4134,7 +4134,7 @@ que_job01,79,15,1	script	R	880,{
 		next;
 		cutin "mocseal_rin01.bmp",2;
 		mes "[Lin]";
-		mes "What...?";
+		mes "什麼……？";
 		mes "I thought we're";
 		mes "only supposed to";
 		mes "protect you? What";
@@ -4293,7 +4293,7 @@ que_job01,79,15,1	script	R	880,{
 		next;
 		cutin "mocseal_dan01.bmp",0;
 		mes "[R. Moore]";
-		mes "I know, I know...";
+		mes "我知道，我知道……";
 		mes "But whatever force has";
 		mes "been tampering with these";
 		mes "artifacts is probably responsible for kidnapping those children.";
@@ -4394,14 +4394,14 @@ que_job01,79,15,1	script	R	880,{
 	{
 		cutin "mocseal_dan01.bmp",1;
 		mes "[R. Moore]";
-		mes "Thank you so much";
+		mes "非常感謝你";
 		mes "for all of your hard";
 		mes "work. Future generations";
 		mes "will praise what you have";
 		mes "done. Rest assured...";
 		next;
 		mes "[Lin]";
-		mes "What...?";
+		mes "什麼……？";
 		mes "What did you";
 		mes "say just now?";
 		next;
@@ -4618,7 +4618,7 @@ que_job01,13,17,5	script	Kidd#1	884,{
 		mes "you really came back.";
 		next;
 		mes "[Valdes]";
-		mes "Excuse me...";
+		mes "不好意思……";
 		mes "But can we";
 		mes "talk for a second?";
 		close2;
@@ -4631,7 +4631,7 @@ que_job01,13,17,5	script	Kidd#1	884,{
 		mes "you really came back.";
 		next;
 		mes "[Valdes]";
-		mes "Excuse me...";
+		mes "不好意思……";
 		mes "But can we";
 		mes "talk for a second?";
 		close2;
@@ -4915,7 +4915,7 @@ que_job01,91,83,3	script	Kidd#hall	884,{
 	{
 		cutin "mocseal_kid01.bmp",2;
 		mes "[Kidd]";
-		mes "Ah, you've returned.";
+		mes "啊，你回來了。";
 		mes "I found some sort of";
 		mes "elemental crest over in";
 		mes "the south part of Morocc.";
@@ -5041,14 +5041,14 @@ que_job01,91,83,3	script	Kidd#hall	884,{
 	{
 		cutin "mocseal_kid01.bmp",2;
 		mes "[Kidd]";
-		mes "Alright...";
+		mes "好吧……";
 		mes "So you know how";
 		mes "I was supposed to";
 		mes "visit our historian?";
 		mes "He, um, refused to see me...";
 		next;
 		mes "[" + strcharinfo(0) + "]";
-		mes "What...?!";
+		mes "什麼……？！";
 		mes "Why would he do";
 		mes "something like that?";
 		next;
@@ -5074,7 +5074,7 @@ que_job01,91,83,3	script	Kidd#hall	884,{
 			mes "those cute hats or whatever.";
 			next;
 			mes "[" + strcharinfo(0) + "]";
-			mes "Alright, alright.";
+			mes "好吧，好吧。";
 			mes "I'll try talking";
 			mes "to him for you...";
 			set mao_request,18;
@@ -5083,7 +5083,7 @@ que_job01,91,83,3	script	Kidd#hall	884,{
 		else
 		{
 			mes "[" + strcharinfo(0) + "]";
-			mes "Alright, alright.";
+			mes "好吧，好吧。";
 			mes "I'll try talking";
 			mes "to him for you...";
 			set mao_request,18;
@@ -5129,7 +5129,7 @@ que_job01,91,83,3	script	Kidd#hall	884,{
 		mes "Master! Let me have another";
 		mes "glass of Tropical Sograt!";
 		next;
-		mes "[Master]";
+		mes "[主持人]";
 		mes "Alright, alright~";
 		mes "Coming right up.";
 		mes "Here you are, enjoy.";
@@ -5187,7 +5187,7 @@ que_job01,91,83,3	script	Kidd#hall	884,{
 		mes "or whatever inhabit that tower.";
 		next;
 		mes "[Kidd]";
-		mes "Alright...";
+		mes "好吧……";
 		mes "But what does all";
 		mes "this have to do with";
 		mes "the missing children?";
@@ -5301,7 +5301,7 @@ que_job01,91,83,3	script	Kidd#hall	884,{
 					next;
 					cutin "mocseal_kid01.bmp",2;
 					mes "[Kidd]";
-					mes "Damn it!";
+					mes "可惡！";
 					mes "We have to find";
 					mes "Raiyan Moore now!";
 					mes "We're running out of";
@@ -5401,7 +5401,7 @@ que_job01,91,83,3	script	Kidd#hall	884,{
 		{
 			case 1:
 				mes "[Kidd]";
-				mes "Damn it!";
+				mes "可惡！";
 				mes "I don't remember";
 				mes "it either! But I've got";
 				mes "a bad feeling about this!";
@@ -5423,7 +5423,7 @@ que_job01,91,83,3	script	Kidd#hall	884,{
 		}
 		next;
 		mes "[Litheron]";
-		mes "Hey, hey...";
+		mes "嘿，嘿……";
 		mes "What's going on?";
 		mes "Was I not supposed to";
 		mes "tell that to you guys?";
@@ -5559,7 +5559,7 @@ que_job01,89,85,5	script	Dandelion Member	880,{
 		mes "Have you ever heard of";
 		mes "the Dandelion organization?";
 		next;
-		switch( select( "Yes","No" ) )
+		switch( select( "是","否" ) )
 		{
 			case 1:
 				mes "[Dandelion Member]";
@@ -5833,7 +5833,7 @@ que_job01,89,85,5	script	Dandelion Member	880,{
 		mes "Master! Let me have another";
 		mes "glass of Tropical Sograt!";
 		next;
-		mes "[Master]";
+		mes "[主持人]";
 		mes "Alright, alright~";
 		mes "Coming right up.";
 		mes "Here you are, enjoy.";
@@ -6161,7 +6161,7 @@ yuno_in04,180,106,3	script	Reading Girl	73,{
 		next;
 		mes "[Yunia]";
 		mes "Oh, that's me!";
-		mes "So how can I help you?";
+		mes "今天有什麼能幫助您？";
 		next;
 		switch( select( "Mr. R's Documents","What are you reading?" ) )
 		{
@@ -6265,7 +6265,7 @@ yuno_in04,180,106,3	script	Reading Girl	73,{
 	else
 	{
 		mes "["+ strcharinfo(0) +"]";
-		mes "Excuse me...";
+		mes "不好意思……";
 		mes "But what are";
 		mes "you reading?";
 		next;
@@ -6690,7 +6690,7 @@ moc_fild10,281,148,1	script	Upturned Spot#water	111,{
 			set mao_request,15;
 			next;
 			mes "[" + strcharinfo(0) + "]";
-			mes "Alright...";
+			mes "好吧……";
 			mes "Now I should look for";
 			mes "the crest hidden in the";
 			mes "field north of Morocc.";
@@ -6735,7 +6735,7 @@ moc_fild10,281,148,1	script	Upturned Spot#water	111,{
 			set mao_request,114;
 			next;
 			mes "[" + strcharinfo(0) + "]";
-			mes "Alright...";
+			mes "好吧……";
 			mes "Now I should look for";
 			mes "the crest hidden in the";
 			mes "field north of Morocc.";
@@ -7568,12 +7568,12 @@ OnTouch:
 		mapannounce "que_job01","...Blood... is the currency... of the soul...",1,0x7B68EE;
 		next;
 		mes "[Lin]";
-		mes "Oh no...";
+		mes "糟糕……";
 		mes "This is what";
 		mes "I feared the most...";
 		next;
 		mes "[" + strcharinfo(0) + "]";
-		mes "What's...";
+		mes "這是……";
 		mes "What's going on?";
 		mapannounce "que_job01","...We... need... blood... of... innocence...",1,0x7B68EE;
 		next;
@@ -8019,7 +8019,7 @@ OnTouch:
 	mes "full moon?";
 	next;
 	mes "[???????]";
-	mes "Well...";
+	mes "嗯……";
 	mes "Who's to say?";
 	next;
 	mes "[????]";
@@ -8521,8 +8521,8 @@ OnTouch:
 	mes "Holy crap, m-monsters!";
 	next;
 	mes "[Lin]";
-	mes "Damn it!";
-	mes "Let me go!";
+	mes "可惡！";
+	mes "放開我！";
 	mes "I'm gonna chase";
 	mes "Moore myself!";
 	set mao_request,28;
@@ -9002,7 +9002,7 @@ OnTouch:
 	mes "full moon?";
 	next;
 	mes "[???????]";
-	mes "Well...";
+	mes "嗯……";
 	mes "Who's to say?";
 	next;
 	mes "[????]";
@@ -9514,8 +9514,8 @@ OnTouch:
 	mes "Holy crap, m-monsters!";
 	next;
 	mes "[Lin]";
-	mes "Damn it!";
-	mes "Let me go!";
+	mes "可惡！";
+	mes "放開我！";
 	mes "I'm gonna chase";
 	mes "Moore myself!";
 	set mao_request,126;
@@ -9761,13 +9761,13 @@ morocc,30,29,5	script	Member#mao1	880,10,15,{
 	mes "that everyone can make it.";
 	next;
 	mes "[Members]";
-	mes "Sure, no problem.";
+	mes "當然，沒問題。";
 	mes "When are we planning";
 	mes "on reconstructing the";
 	mes "daycare facilities?";
 	next;
 	mes "[Chairman]";
-	mes "Hmmm...";
+	mes "嗯……";
 	mes "I guess that's an";
 	mes "issue that we can";
 	mes "save for tomorrow's";
@@ -9844,13 +9844,13 @@ morocc,29,26,0	script	Member#mao2	880,{
 	mes "that everyone can make it.";
 	next;
 	mes "[Members]";
-	mes "Sure, no problem.";
+	mes "當然，沒問題。";
 	mes "When are we planning";
 	mes "on reconstructing the";
 	mes "daycare facilities?";
 	next;
 	mes "[Chairman]";
-	mes "Hmmm...";
+	mes "嗯……";
 	mes "I guess that's an";
 	mes "issue that we can";
 	mes "save for tomorrow's";
@@ -9881,13 +9881,13 @@ morocc,33,27,1	script	Member#mao3	880,{
 	mes "that everyone can make it.";
 	next;
 	mes "[Members]";
-	mes "Sure, no problem.";
+	mes "當然，沒問題。";
 	mes "When are we planning";
 	mes "on reconstructing the";
 	mes "daycare facilities?";
 	next;
 	mes "[Chairman]";
-	mes "Hmmm...";
+	mes "嗯……";
 	mes "I guess that's an";
 	mes "issue that we can";
 	mes "save for tomorrow's";
@@ -9918,13 +9918,13 @@ morocc,34,30,3	script	Member#mao4	880,{
 	mes "that everyone can make it.";
 	next;
 	mes "[Members]";
-	mes "Sure, no problem.";
+	mes "當然，沒問題。";
 	mes "When are we planning";
 	mes "on reconstructing the";
 	mes "daycare facilities?";
 	next;
 	mes "[Chairman]";
-	mes "Hmmm...";
+	mes "嗯……";
 	mes "I guess that's an";
 	mes "issue that we can";
 	mes "save for tomorrow's";
@@ -10212,7 +10212,7 @@ sec_in02,38,162,0	script	Morocc Invasion Manager	882,{
 	mes "NPCs at the outskirts of Morocc to trigger the monster invasion.";
 	mes "Change the GlobalVar to affect status of Satan Morocc invasion?";
 	next;
-	switch( select( "Set Globalvar","Cancel" ) )
+	switch( select( "Set Globalvar","取消" ) )
 	{
 		case 1:
 			mes "Please choose the number";

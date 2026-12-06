@@ -20,55 +20,55 @@
 prontera,123,102,5	script	Merchant#pron	85,{
 	if (MaxWeight - Weight < 6301 || checkweight(1201,1) == 0) {
 		mes "[Merchant]";
-		mes "Haha!";
-		mes "What are you, superhuman?";
-		mes "You're carrying so much stuff!";
-		mes "You better put some of that";
-		mes "into Kafra Storage~";
+		mes "哈哈！";
+		mes "你是超人嗎？";
+		mes "你帶了這麼多東西！";
+		mes "最好把其中一些";
+		mes "存進卡普拉倉庫～";
 		close;
 	}
 	mes "[Merchant]";
-	mes "Good day!";
-	mes "Have you collected any";
-	mes "items like Shells or Fluff?";
-	mes "What about Jellopies? Oh yeah,";
-	mes "I need those for something.";
+	mes "你好！";
+	mes "你有收集到";
+	mes "貝殼或柔毛之類的物品嗎？";
+	mes "那麼波利的黏液呢？哦，對了，";
+	mes "我正好有用途。";
 	next;
 	mes "[Merchant]";
-	mes "Of course, I won't ask you";
-	mes "to give me that stuff for free. What about if I trade a Red Potion for 5 Shells, 10 Fluff,";
-	mes "or 10 Jellopies?";
+	mes "當然，我不會要求你";
+	mes "免費交給我。不如用 1 瓶紅色藥水交換 5 個貝殼、10 個柔毛，";
+	mes "或 10 個波利的黏液，如何？";
 	next;
-	switch(select("Sure!:I think it's a rip-off!:No, thanks.")) {
+	switch(select("好啊！:我覺得這太坑人了！:不用了，謝謝。")) {
 	case 1:
 		mes "[Merchant]";
-		mes "So which item do";
-		mes "you want to bring me?";
-		mes "Shells, Fluffs, or Jellopies?";
+		mes "那麼，你想拿哪種";
+		mes "物品來交換？";
+		mes "貝殼、柔毛，還是波利的黏液？";
 		next;
-		switch(select("Shells:Jellopies:Fluff:Cancel")) {
+		switch(select("貝殼:波利的黏液:柔毛:取消")) {
 		case 1: callfunc "F_PotExchange",935,5;
 		case 2: callfunc "F_PotExchange",909,10;
 		case 3: callfunc "F_PotExchange",914,10;
 		case 4:
 			mes "[Merchant]";
-			mes "Sure~";
-			mes "No problem.";
+			mes "好啊～";
+			mes "沒問題。";
 			close;
 		}
 	case 2:
 		mes "[Merchant]";
-		mes "A rip-off...?";
-		mes "If you check the market value";
-		mes "of the items being traded, I'm actually the one getting";
-		mes "ripped off here.";
+		mes "坑人……？";
+		mes "如果你查過這些物品的";
+		mes "市場價格，就會知道其實是我";
+		mes "吃虧了。";
 		close;
 	case 3:
 		mes "[Merchant]";
-		mes "Alright,";
-		mes "no problem.";
-		mes "But come back to me";
-		mes "if you change your mind.";
+		mes "好吧，";
+		mes "沒問題。";
+		mes "但如果你改變主意，";
+		mes "記得再回來找我。";
 		close;
 	}
 }
@@ -76,56 +76,56 @@ prontera,123,102,5	script	Merchant#pron	85,{
 morocc,180,259,3	script	Merchant#Morocc	85,{
 	if (MaxWeight - Weight < 6301 || checkweight(1201,1) == 0) {
 		mes "[Merchant]";
-		mes "Haha!";
-		mes "What are you, superhuman?";
-		mes "You're carrying so much stuff!";
-		mes "You better put some of that";
-		mes "into Kafra Storage~";
+		mes "哈哈！";
+		mes "你是超人嗎？";
+		mes "你帶了這麼多東西！";
+		mes "最好把其中一些";
+		mes "存進卡普拉倉庫～";
 		close;
 	}
 	mes "[Merchant]";
-	mes "Good day!";
-	mes "Have you collected any";
-	mes "Shells or Feathers of Bird?";
-	mes "What about Jellopies? Oh yeah,";
-	mes "I need those for something.";
+	mes "你好！";
+	mes "你有收集到";
+	mes "貝殼或鳥羽毛嗎？";
+	mes "那麼波利的黏液呢？哦，對了，";
+	mes "我正好有用途。";
 	next;
 	mes "[Merchant]";
-	mes "Of course, I won't ask you";
-	mes "to give me that stuff for free. What about if I trade a Red Potion for 5 Shells, 7 Feathers of Bird";
-	mes "or 10 Jellopies?";
+	mes "當然，我不會要求你";
+	mes "免費交給我。不如用 1 瓶紅色藥水交換 5 個貝殼、7 根鳥羽毛";
+	mes "或 10 個波利的黏液，如何？";
 	next;
-	switch(select("Sure!:I think it's a rip-off!:No, thanks.")) {
+	switch(select("好啊！:我覺得這太坑人了！:不用了，謝謝。")) {
 	case 1:
 		mes "[Merchant]";
-		mes "So which item do";
-		mes "you want to bring me?";
-		mes "Shells, Feathers of Birds,";
-		mes "or Jellopies?";
+		mes "那麼，你想拿哪種";
+		mes "物品來交換？";
+		mes "貝殼、鳥羽毛，";
+		mes "還是波利的黏液？";
 		next;
-		switch(select("Shells:Feathers of Birds:Jellopies:Cancel")) {
+		switch(select("貝殼:鳥羽毛:波利的黏液:取消")) {
 		case 1: callfunc "F_PotExchange",935,5;
 		case 2: callfunc "F_PotExchange",916,7;
 		case 3: callfunc "F_PotExchange",909,10;
 		case 4:
 			mes "[Merchant]";
-			mes "Sure~";
-			mes "No problem.";
+			mes "好啊～";
+			mes "沒問題。";
 			close;
 		}
 	case 2:
 		mes "[Merchant]";
-		mes "A rip-off...?";
-		mes "If you check the market value";
-		mes "of the items being traded, I'm actually the one getting";
-		mes "ripped off here.";
+		mes "坑人……？";
+		mes "如果你查過這些物品的";
+		mes "市場價格，就會知道其實是我";
+		mes "吃虧了。";
 		close;
 	case 3:
 		mes "[Merchant]";
-		mes "Alright,";
-		mes "no problem.";
-		mes "But come back to me";
-		mes "if you change your mind.";
+		mes "好吧，";
+		mes "沒問題。";
+		mes "但如果你改變主意，";
+		mes "記得再回來找我。";
 		close;
 	}
 }
@@ -133,53 +133,53 @@ morocc,180,259,3	script	Merchant#Morocc	85,{
 payon,200,134,5	script	Merchant#pay	85,{
 	if (MaxWeight - Weight < 6301 || checkweight(1201,1) == 0) {
 		mes "[Merchant]";
-		mes "Haha!";
-		mes "What are you, superhuman?";
-		mes "You're carrying so much stuff!";
-		mes "You better put some of that";
-		mes "into Kafra Storage~";
+		mes "哈哈！";
+		mes "你是超人嗎？";
+		mes "你帶了這麼多東西！";
+		mes "最好把其中一些";
+		mes "存進卡普拉倉庫～";
 		close;
 	}
 	mes "[Merchant]";
-	mes "Good day!";
-	mes "Have you collected";
-	mes "items like Tree Roots?";
-	mes "What about Jellopies? Oh yeah,";
-	mes "I need those for something.";
+	mes "你好！";
+	mes "你有收集到";
+	mes "樹根之類的物品嗎？";
+	mes "那麼波利的黏液呢？哦，對了，";
+	mes "我正好有用途。";
 	next;
 	mes "[Merchant]";
-	mes "Of course, I won't ask you";
-	mes "to give me that stuff for free. What about if I trade a Red Potion for 6 Tree Roots or 10 Jellopies?";
+	mes "當然，我不會要求你";
+	mes "免費交給我。不如用 1 瓶紅色藥水交換 6 個樹根或 10 個波利的黏液，如何？";
 	next;
-	switch(select("Sure!:I think it's a rip-off!:No, thanks.")) {
+	switch(select("好啊！:我覺得這太坑人了！:不用了，謝謝。")) {
 	case 1:
 		mes "[Merchant]";
-		mes "So which item do";
-		mes "you want to bring me?";
-		mes "Tree Roots, or Jellopies?";
+		mes "那麼，你想拿哪種";
+		mes "物品來交換？";
+		mes "樹根，還是波利的黏液？";
 		next;
-		switch(select("Tree Roots:Jellopies:Cancel")) {
+		switch(select("樹根:波利的黏液:取消")) {
 		case 1: callfunc "F_PotExchange",902,6;
 		case 2: callfunc "F_PotExchange",909,10;
 		case 3:
 			mes "[Merchant]";
-			mes "Sure~";
-			mes "No problem.";
+			mes "好啊～";
+			mes "沒問題。";
 			close;
 		}
 	case 2:
 		mes "[Merchant]";
-		mes "A rip-off...?";
-		mes "If you check the market value";
-		mes "of the items being traded, I'm actually the one getting";
-		mes "ripped off here.";
+		mes "坑人……？";
+		mes "如果你查過這些物品的";
+		mes "市場價格，就會知道其實是我";
+		mes "吃虧了。";
 		close;
 	case 3:
 		mes "[Merchant]";
-		mes "Alright,";
-		mes "no problem.";
-		mes "But come back to me";
-		mes "if you change your mind.";
+		mes "好吧，";
+		mes "沒問題。";
+		mes "但如果你改變主意，";
+		mes "記得再回來找我。";
 		close;
 	}
 }
@@ -187,56 +187,56 @@ payon,200,134,5	script	Merchant#pay	85,{
 aldebaran,152,63,5	script	Merchant#alde	85,{
 	if (MaxWeight - Weight < 6301 || checkweight(1201,1) == 0) {
 		mes "[Merchant]";
-		mes "Haha!";
-		mes "What are you, superhuman?";
-		mes "You're carrying so much stuff!";
-		mes "You better put some of that";
-		mes "into Kafra Storage~";
+		mes "哈哈！";
+		mes "你是超人嗎？";
+		mes "你帶了這麼多東西！";
+		mes "最好把其中一些";
+		mes "存進卡普拉倉庫～";
 		close;
 	}
 	mes "[Merchant]";
-	mes "Good day!";
-	mes "Have you collected any";
-	mes "Worm Peelings or Feather of Birds?";
-	mes "How about Jellopies? Oh yeah,";
-	mes "I need those for something.";
+	mes "你好！";
+	mes "你有收集到";
+	mes "蚯蚓皮或鳥羽毛嗎？";
+	mes "那麼波利的黏液呢？哦，對了，";
+	mes "我正好有用途。";
 	next;
 	mes "[Merchant]";
-	mes "Of course, I won't ask you";
-	mes "to give me that stuff for free. What about if I trade a Red Potion for 1 Worm Peeling, 7 Feather of Birds, or 10 Jellopies?";
+	mes "當然，我不會要求你";
+	mes "免費交給我。不如用 1 瓶紅色藥水交換 1 片蚯蚓皮、7 根鳥羽毛或 10 個波利的黏液，如何？";
 	next;
-	switch(select("Sure!:I think it's a rip-off!:No, thanks.")) {
+	switch(select("好啊！:我覺得這太坑人了！:不用了，謝謝。")) {
 	case 1:
 		mes "[Merchant]";
-		mes "So which item do";
-		mes "you want to bring me?";
-		mes "Feathers of Birds?";
-		mes "Worm Peelings?";
-		mes "Or Jellopies?";
+		mes "那麼，你想拿哪種";
+		mes "物品來交換？";
+		mes "鳥羽毛？";
+		mes "蚯蚓皮？";
+		mes "還是波利的黏液？";
 		next;
-		switch(select("Worm Peelings:Feathers of Birds:Jellopies:Cancel")) {
+		switch(select("蚯蚓皮:鳥羽毛:波利的黏液:取消")) {
 		case 1: callfunc "F_PotExchange",955,1;
 		case 2: callfunc "F_PotExchange",916,7;
 		case 3: callfunc "F_PotExchange",909,10;
 		case 4:
 			mes "[Merchant]";
-			mes "Sure~";
-			mes "No problem.";
+			mes "好啊～";
+			mes "沒問題。";
 			close;
 		}
 	case 2:
 		mes "[Merchant]";
-		mes "A rip-off...?";
-		mes "If you check the market value";
-		mes "of the items being traded, I'm actually the one getting";
-		mes "ripped off here.";
+		mes "坑人……？";
+		mes "如果你查過這些物品的";
+		mes "市場價格，就會知道其實是我";
+		mes "吃虧了。";
 		close;
 	case 3:
 		mes "[Merchant]";
-		mes "Alright,";
-		mes "no problem.";
-		mes "But come back to me";
-		mes "if you change your mind.";
+		mes "好吧，";
+		mes "沒問題。";
+		mes "但如果你改變主意，";
+		mes "記得再回來找我。";
 		close;
 	}
 }
@@ -244,54 +244,54 @@ aldebaran,152,63,5	script	Merchant#alde	85,{
 geffen,173,88,5	script	Merchant#geff	85,{
 	if (MaxWeight - Weight < 6301 || checkweight(1201,1) == 0) {
 		mes "[Merchant]";
-		mes "Haha!";
-		mes "What are you, superhuman?";
-		mes "You're carrying so much stuff!";
-		mes "You better put some of that";
-		mes "into Kafra Storage~";
+		mes "哈哈！";
+		mes "你是超人嗎？";
+		mes "你帶了這麼多東西！";
+		mes "最好把其中一些";
+		mes "存進卡普拉倉庫～";
 		close;
 	}
 	mes "[Merchant]";
-	mes "Good day!";
-	mes "Have you collected any";
-	mes "items like Shells or Chrysalises?";
-	mes "What about Jellopies? Oh yeah,";
-	mes "I need those for something.";
+	mes "你好！";
+	mes "你有收集到";
+	mes "貝殼或蛹之類的物品嗎？";
+	mes "那麼波利的黏液呢？哦，對了，";
+	mes "我正好有用途。";
 	next;
 	mes "[Merchant]";
-	mes "Of course, I won't ask you";
-	mes "to give me that stuff for free. What about if I trade a Red Potion for 5 Shells or 6 Chrysalises, or 10 Jellopies?";
+	mes "當然，我不會要求你";
+	mes "免費交給我。不如用 1 瓶紅色藥水交換 5 個貝殼、6 個蛹或 10 個波利的黏液，如何？";
 	next;
-	switch(select("Sure!:I think it's a rip-off!:No, thanks.")) {
+	switch(select("好啊！:我覺得這太坑人了！:不用了，謝謝。")) {
 	case 1:
 		mes "[Merchant]";
-		mes "So which item do";
-		mes "you want to bring me?";
-		mes "Shells, Chrysalises, or Jellopies?";
+		mes "那麼，你想拿哪種";
+		mes "物品來交換？";
+		mes "貝殼、蛹，還是波利的黏液？";
 		next;
-		switch(select("Shells:Chrysalises:Jellopies:Cancel")) {
+		switch(select("貝殼:蛹:波利的黏液:取消")) {
 		case 1: callfunc "F_PotExchange",935,5;
 		case 2: callfunc "F_PotExchange",915,6;
 		case 3: callfunc "F_PotExchange",909,10;
 		case 4:
 			mes "[Merchant]";
-			mes "Sure~";
-			mes "No problem.";
+			mes "好啊～";
+			mes "沒問題。";
 			close;
 		}
 	case 2:
 		mes "[Merchant]";
-		mes "A rip-off...?";
-		mes "If you check the market value";
-		mes "of the items being traded, I'm actually the one getting";
-		mes "ripped off here.";
+		mes "坑人……？";
+		mes "如果你查過這些物品的";
+		mes "市場價格，就會知道其實是我";
+		mes "吃虧了。";
 		close;
 	case 3:
 		mes "[Merchant]";
-		mes "Alright,";
-		mes "no problem.";
-		mes "But come back to me";
-		mes "if you change your mind.";
+		mes "好吧，";
+		mes "沒問題。";
+		mes "但如果你改變主意，";
+		mes "記得再回來找我。";
 		close;
 	}
 }
@@ -302,58 +302,58 @@ function	script	F_PotExchange	{
 
 	if (countitem(.@item_req) < .@req_amount) {
 		mes "[Merchant]";
-		mes "Hey, where are";
-		mes "all those "+ getitemname(.@item_req) +"";
-		mes "that you promised?";
-		mes "Give me "+ getitemname(.@item_req) +"!";
+		mes "嘿，你答應要給我的";
+		mes "那些"+ getitemname(.@item_req) +"";
+		mes "東西在哪裡？";
+		mes "把"+ getitemname(.@item_req) +"交給我！";
 		close;
 	}
 	else {
 		mes "[Merchant]";
-		mes "Okay, let me check";
-		mes "how many "+ getitemname(.@item_req) +" you";
-		mes "have on you. Hmm...";
+		mes "好，讓我確認一下";
+		mes "你帶了多少"+ getitemname(.@item_req) +"。嗯……";
+		mes "在身上。";
 		next;
 		mes "[Merchant]";
-		mes "You have";
-		mes "a total of "+ countitem(.@item_req) +" "+ getitemname(.@item_req) +".";
-		mes "I can give you a total";
-		mes "of "+ (countitem(.@item_req)/.@req_amount) +" Red Potions for those.";
+		mes "你總共有";
+		mes ""+ countitem(.@item_req) +" "+ getitemname(.@item_req) +".";
+		mes "我可以用這些物品交換";
+		mes ""+ (countitem(.@item_req)/.@req_amount) +"瓶紅色藥水。";
 		next;
 		mes "[Merchant]";
-		mes "What do you say?";
-		mes "Do we have a deal?";
+		mes "你覺得如何？";
+		mes "我們成交嗎？";
 		next;
-		if (select("Deal.:No deal.") == 1) {
+		if (select("成交。:不成交。") == 1) {
 			mes "[Merchant]";
-			mes "You know the exact";
-			mes "number of Red Potions";
-			mes "you want to receive for";
-			mes "those "+ getitemname(.@item_req) +", don't you?";
+			mes "你知道自己想要";
+			mes "兌換多少瓶紅色藥水，";
+			mes "來交換這些";
+			mes ""+ getitemname(.@item_req) +"，對吧？";
 			next;
 			mes "[Merchant]";
-			mes "Now, I can trade you";
-			mes "a minimum of 1 Red Potion";
-			mes "and a maximum of 100 Red Potions";
-			mes "at one time. If you change your";
-			mes "mind, just enter '0' to cancel.";
+			mes "現在，我每次最多能和你交換";
+			mes "至少 1 瓶紅色藥水，";
+			mes "最多 100 瓶紅色藥水，";
+			mes "如果你改變主意，";
+			mes "只要輸入「0」就能取消。";
 			next;
 			while(1) {
 				input .@input,0,101;
 				if (.@input == 0) {
 					mes "[Merchant]";
-					mes "What...?";
-					mes "Why the hell do you";
-					mes "even bother to talk to me?";
-					mes "Pretty indecisive, aren't you?";
+					mes "什麼……？";
+					mes "你到底為什麼";
+					mes "還要來找我？";
+					mes "你還真是優柔寡斷，對吧？";
 					close;
 				}
 				else if (.@input > 100) {
 					mes "[Merchant]";
-					mes "I can't give you more";
-					mes "than 100 Red Potions";
-					mes "at once. Let's try";
-					mes "this again.";
+					mes "我一次不能給你";
+					mes "超過 100 瓶紅色藥水，";
+					mes "我們再";
+					mes "試一次。";
 					next;
 				}
 				else {
@@ -363,23 +363,23 @@ function	script	F_PotExchange	{
 			.@put_out_item = .@input * .@req_amount;
 			if (countitem(.@item_req) < .@put_out_item) {
 				mes "[Merchant]";
-				mes "Uh oh, the number you entered doesn't seem right. You better check the number of Red Potions that you can trade for again.";
+				mes "糟糕，你輸入的數量似乎不正確。請重新確認你能交換多少瓶紅色藥水。";
 				close;
 			}
 			mes "[Merchant]";
-			mes "There you go!";
-			mes "Check how many Red Potions";
-			mes "I've given you, it should be good. Thanks, that was a good deal~";
+			mes "拿去吧！";
+			mes "確認一下我給你的";
+			mes "紅色藥水數量，應該沒問題。謝謝，這筆交易很划算～";
 			delitem .@item_req,.@put_out_item; //Shell
 			getitem 501,.@input; //Red_Potion
 			close;
 		}
 		mes "[Merchant]";
-		mes "Huh~";
-		mes "Alright.";
-		mes "Though aren't";
-		mes "Red Potions more useful";
-		mes "to an adventurer like you?";
+		mes "嗯～";
+		mes "好吧。";
+		mes "不過，";
+		mes "紅色藥水對你這樣的冒險者";
+		mes "不是更有用嗎？";
 		close;
 	}
 }

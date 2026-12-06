@@ -19,53 +19,53 @@ alberta,188,64,4	script	Sugar	91,{
 	set @maplePrice,0;
 	set @maplePriceT,0;
 	mes "[Sugar]";
-	mes "Welcome!";
-	mes "How delicious are sweets?";
-	mes "My teacher.........";
-	mes "The sweets craftsman of ARUBERUTA";
-	mes "There are sweets that is built hard.";
+	mes "歡迎！";
+	mes "甜點有多美味呢？";
+	mes "我的老師……";
+	mes "阿爾貝塔的甜點師傅";
+	mes "有些甜點的製作過程相當繁複。";
 	next;
 	mes "[Sugar]";
-	mes "It was given by the darling person.";
-	mes "In return of the present ....";
-	mes "heartfelt like";
-	mes "the sweetness of the present some how.";
+	mes "這是心愛的人送給我的禮物。";
+	mes "作為回禮……";
+	mes "我想送上一份";
+	mes "能傳達心意的甜蜜禮物。";
 	next;
-	menu "Please give me!",-,"I don't need it.",M_END,"The teacher.",M_L1;
+	menu "請給我！",-,"我不需要。",M_END,"老師。",M_L1;
 
 	mes "[Sugar]";
-	mes "Yes!";
-	mes "Select from menu here.";
-	mes "Since there is a limitation in numbers";
-	mes "Not more than ^ff0000 5 pieces^000000.";
-	mes "are allowed to carry out?";
+	mes "是！";
+	mes "請從這裡的選單中選擇。";
+	mes "由於購買數量有限制，";
+	mes "每次最多只能購買 ^ff00005 個^000000。";
+	mes "請留意數量限制。";
 	next;
 	menu "Candy",-,"Candy Cane",L0_2,"Well baked cookie",L0_3;
 
 	set @maplePrice,3000;
 	set @mapleItemID,529;
 	mes "[Sugar]";
-	mes "It is a candy, and the price is";
-	mes "3000 Zeny each.";
-	mes "How many do you like to purchase?";
+	mes "這是糖果，每個售價";
+	mes "3,000 Zeny。";
+	mes "你想購買幾個？";
 	next;
 	goto L_INPUT;
 L0_2:
 	set @maplePrice,4000;
 	set @mapleItemID,530;
 	mes "[Sugar]";
-	mes "It is a candy cane, and the price is";
-	mes "4000 Zeny each.";
-	mes "How many do you like to purchase?";
+	mes "這是 Candy Cane，每個售價";
+	mes "4,000 Zeny。";
+	mes "你想購買幾個？";
 	next;
 	goto L_INPUT;
 L0_3:
 	set @maplePrice,2000;
 	set @mapleItemID,538; 
 	mes "[Sugar]";
-	mes "It is a well baked cookie, and the price is";
-	mes "2000 Zeny each.";
-	mes "How many do you like to purchase?";
+	mes "這是 Well Baked Cookie，每個售價";
+	mes "2,000 Zeny。";
+	mes "你想購買幾個？";
 	next;
 
 L_INPUT:
@@ -77,51 +77,51 @@ L_INPUT:
 	set Zeny,Zeny- @maplePriceT;
 	getitem @mapleItemID,@maplenum;
 	mes "[Sugar]";
-	mes "Thank you!!!";
-	mes "These sweets are really delicious.";
-	mes "Since my teacher of sweet is the No.1 teacher's in world!";
-	mes "Although you may eat by yourself";
-	mes "don't eat so much or you'll grow fat.";
-	mes "Please take care!!!";
+	mes "非常感謝！！！";
+	mes "這些甜點真的非常美味。";
+	mes "因為我的甜點老師可是世界第一的師傅！";
+	mes "雖然你可以自己享用，";
+	mes "但別吃得太多，否則會變胖喔。";
+	mes "請多保重！！！";
 	close;
 
 M_L1:
 	mes "[Sugar]";
-	mes "Yes";
-	mes "The teacher of mine";
-	mes "is Mr. Kuberu, a sweets craftsman.";
-	mes "Making sweets under two persons.";
-	mes "which is allowed to self-train.";
+	mes "是";
+	mes "我的老師";
+	mes "是甜點師傅 Kuberu 先生。";
+	mes "他和另一位師傅一起製作甜點，";
+	mes "並且也會親自傳授製作技巧。";
 	next;
 	mes "[Sugar]";
-	mes "Although selling is seemingly to carried out ....";
-	mes "Where he is now?";
-	mes "Which I don't know.";
+	mes "雖然他似乎已經開始販售甜點……";
+	mes "但他現在究竟在哪裡呢？";
+	mes "我也不清楚。";
 	close;
 
 L_ERROR:
 	mes "[Sugar]";
-	mes "???";
-	mes "You seem to have a failure on hearing.";
-	mes "I will tell you once again?";
-	mes "You can only purchase";
-	mes "^ff0000 5 pieces^000000 at once.";
+	mes "？？？";
+	mes "看來你的聽力似乎不太好。";
+	mes "要我再說一次嗎？";
+	mes "你每次最多只能購買";
+	mes "^ff00005 個^000000。";
 	next;
 	goto L_INPUT;
 
 L_ERROR2:
 	mes "[Sugar]";
-	mes "???";
-	mes "Hmmm it seems you don't have enough money";
-	mes "to make that purchase.";
-	mes "I will ask you to check your money first.";
+	mes "？？？";
+	mes "嗯……看來你的金錢不足，";
+	mes "無法完成這筆購買。";
+	mes "請先確認自己的金錢是否足夠。";
 	close;
 
 M_END:
 	mes "[Sugar]";
-	mes "Really .... You might regret it..";
-	mes "If you change your mind.";
-	mes "I am just here ok.";
-	mes "Have a nice day!";
+	mes "真的嗎……你可能會後悔喔……";
+	mes "如果你改變心意，";
+	mes "我會一直在這裡等你。";
+	mes "祝你今天愉快！";
 	close;
 }

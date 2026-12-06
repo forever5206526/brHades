@@ -874,7 +874,7 @@ OnAgitInvest:
 		}
 	case 3:
 		if (checkweight(1201,1) == 0 || MaxWeight - Weight < 1000) {
-			mes "- Currently you're carrying -";
+			mes "－你目前攜帶的物品－";
 			mes "- too many items with you. -";
 			mes "- Please try again after you -";
 			mes "- lose some weight. -";
@@ -909,7 +909,7 @@ OnAgitInvest:
 		mes "If there is a castle occupied already, you will invest in the castle and the guild that is occupying it.";
 		next;
 		if (.@castles_owned) {
-			set .@i, select(.@menu$+"Cancel");
+			set .@i, select(.@menu$+"取消");
 			if (.@i == 6) {
 				mes .@n$;
 				mes "Canceled.";
@@ -1323,7 +1323,7 @@ malangdo,218,126,4	script	Cat Paw Merchants Notice	857,{
 
 malangdo,218,123,1	script	Namis#invest	545,4,4,{
 	if (checkweight(1201,1) == 0 || MaxWeight - Weight < 1000) {
-		mes "- Currently you're carrying -";
+		mes "－你目前攜帶的物品－";
 		mes "- too many items with you. -";
 		mes "- Please try again after you -";
 		mes "- lose some weight. -";
@@ -1463,7 +1463,7 @@ OnTouch:
 //============================================================
 malangdo,215,119,4	script	Thanks Ticket Machine	564,{
 	if (MaxWeight - Weight < 4500 || checkweight(1201,1) == 0) {
-		mes "- Currently you're carrying -";
+		mes "－你目前攜帶的物品－";
 		mes "- too many items with you. -";
 		mes "- Please try again after you -";
 		mes "- lose some weight. -";

@@ -30,7 +30,7 @@
 
 comodo,219,158,6	script	Kachua	4_F_02,{
 	if (checkweight(1201,1) == 0) {
-		mes "^3355FFWait a second! Right now, you're carrying too many items with you. Please come back after putting some of your things into Kafra Storage.^000000";
+		mes "^3355FF等一下！你目前攜帶的物品太多了。請先將部分物品存入卡普拉倉庫，再回來找我。^000000";
 		close;
 	}
 	cutin "katsua01.bmp",2;
@@ -482,7 +482,7 @@ comodo,210,154,2	script	Suspicious Guy#cmd	2_M_THIEFMASTER,{
 
 mjolnir_02,85,362,3	script	Blacksmith Miner	4_F_JOB_BLACKSMITH,{
 	if (checkweight(1201,1) == 0) {
-		mes "^3355FFWait a second! Right now, you're carrying too many items with you. Please come back after putting some of your things into Kafra Storage.^000000";
+		mes "^3355FF等一下！你目前攜帶的物品太多了。請先將部分物品存入卡普拉倉庫，再回來找我。^000000";
 		close;
 	}
 	mes "[Dwayne]";
@@ -517,7 +517,7 @@ mjolnir_02,85,362,3	script	Blacksmith Miner	4_F_JOB_BLACKSMITH,{
 			mes "[Dwayne]";
 			mes "Alright, you've";
 			mes "canceled the trade.";
-			mes "Take care!";
+			mes "保重！";
 			close;
 		}else if (.@amount < 1 || .@amount > 500){
 			mes "[Dwayne]";
@@ -547,7 +547,7 @@ mjolnir_02,85,362,3	script	Blacksmith Miner	4_F_JOB_BLACKSMITH,{
 		Zeny = Zeny - .@cost;
 		getitem 732,.@amount;
 		mes "[Dwayne]";
-		mes "Thank you for";
+		mes "感謝你";
 		mes "buying my diamonds!";
 		mes "You're welcome to";
 		mes "come back anytime.";

@@ -56,7 +56,7 @@ dali,130,107,6	script	Adventurer Leon	945,{
 		mes "[Adventurer Leon]";
 		mes "You wish to relive the past again?";
 		next;
-		switch(select("Yes:No")) {
+		switch(select("是:否")) {
 		case 1:
 			mes "[Adventurer Leon]";
 			mes "Please venture through the dimensional device and report to me what you find within.";
@@ -187,9 +187,9 @@ dali,139,118,4	script	Dimensional Device#sara	10007,{
 		switch(select(.@menu$)) {
 		case 1:
 			if (instance_create(.@md_name$) < 0) {
-				mes "Party Name: "+.@p_name$;
-				mes "Party Leader: "+strcharinfo(0);
-				mes "^0000ff"+.@md_name$+" ^000000- Reservation Failed!";
+				mes "隊伍名稱："+.@p_name$;
+				mes "隊伍隊長："+strcharinfo(0);
+				mes "^0000ff"+.@md_name$+" ^000000－預約失敗！";
 				close;
 			}
 			mes "^FF0000The dimensional device boots up cleanly. Use the device to enter the crack in space and time.^000000";
@@ -197,11 +197,11 @@ dali,139,118,4	script	Dimensional Device#sara	10007,{
 		case 2:
 			switch(instance_enter(.@md_name$)) {
 			case IE_OTHER:
-				mes "An unknown error has occurred.";
+				mes "發生未知錯誤。";
 				close;
 			case IE_NOINSTANCE:
 				mes "The memorial dungeon "+.@md_name$+" does not exist.";
-				mes "The party leader did not generate the dungeon yet.";
+				mes "隊伍隊長尚未建立副本。";
 				close;
 			case IE_NOMEMBER:
 				mes "Only the registered members can enter the instance "+.@md_name$+".";

@@ -20,27 +20,27 @@ bat_room,164,178,5	script	KVM Mercenary Officer#1	418,{
 	/*
 	set .@kvm,checkquest(6026,PLAYTIME);
 	if ((.@kvm == 0) || (.@kvm == 1)) {
-		mes "[Croix Mercenary Officer]";
-		mes "I know that you've already signed with the Croix. Go back and join their team. We will not accept traitors to fight for us.";
+		mes "[Croix 傭兵軍官]";
+		mes "我知道你已經和 Croix 簽約了。回去加入他們的隊伍吧。我們不接受背叛者加入我方作戰。";
 		close;
 	}
 	else if (.@kvm == 2) erasequest 6026;
 	*/
 	set .@permit,checkquest(6025,PLAYTIME);
 	if ((.@permit == 0) || (.@permit == 1)) {
-		mes "[Guillaume Mercenary Officer]";
-		mes "It seems you have recently participated in a KVM battle. You must wait 5 minutes before signing up again.";
+		mes "[Guillaume 傭兵軍官]";
+		mes "看來你最近參加過 KVM 戰鬥。你必須等待 5 分鐘才能再次報名。";
 		close;
 	}
 	else if (.@permit == 2) erasequest 6025;
-	mes "[Guillaume Mercenary Officer]";
-	mes "Let them know the real might of Guillaume!";
+	mes "[Guillaume 傭兵軍官]";
+	mes "讓他們見識 Guillaume 真正的實力！";
 	next;
-	switch(select("I will fight with you.:End Conversation.")) {
+	switch(select("我要和你並肩作戰。:結束對話。")) {
 	case 1:
-		mes "[Guillaume Mercenary Officer]";
-		mes "Show them how strong we are.";
-		mes "Today, everyone will hear the shout of triumph from Guillaume!";
+		mes "[Guillaume 傭兵軍官]";
+		mes "讓他們看看我們有多強！";
+		mes "今天，所有人都將聽見 Guillaume 的勝利吶喊！";
 		close2;
 		//setquest 6025;
 		if (BaseLevel > 79)  warp "bat_room",169,223;
@@ -48,8 +48,8 @@ bat_room,164,178,5	script	KVM Mercenary Officer#1	418,{
 		else warp "bat_room",225,223;
 		end;
 	case 2:
-		mes "[Guillaume Mercenary Officer]";
-		mes "We will win!";
+		mes "[Guillaume 傭兵軍官]";
+		mes "我們一定會贏！";
 		close;
 	}
 }
@@ -57,74 +57,74 @@ bat_room,164,178,5	script	KVM Mercenary Officer#1	418,{
 // Guillaume Knight - KvM
 //============================================================
 bat_room,167,178,5	script	Guillaume Knight#kvm	417,{
-	mes "[Guillaume Knight]";
-	mes "Hello.";
-	mes "What do you want to know?";
+	mes "[Guillaume 騎士]";
+	mes "你好。";
+	mes "你想知道什麼？";
 	next;
-	switch(select("Apply for KVM.:What is KVM?:How do I participate in KVM?:I want to know my Kreiger Points.")) {
+	switch(select("報名參加 KVM:什麼是 KVM？:如何參加 KVM？:我想查詢 Kreiger 點數。")) {
 	case 1:
-		mes "[Guillaume Knight]";
+		mes "[Guillaume 騎士]";
 		if (getbattleflag("feature.bgqueue"))
-			mes "If you are ready for battle, click the ^0000FFbattle button from the interface^000000 to apply for KVM battle!";
+			mes "如果你已經準備好戰鬥，請點選介面中的^0000FF戰鬥按鈕^000000報名參加 KVM 戰鬥！";
 		else {
-			mes "Applications are not available yet.";
-			mes "To apply, you need to go to a KVM Mercenary Officer.";
+			mes "目前尚未開放報名。";
+			mes "如要報名，請前往 KVM 傭兵軍官處。";
 		}
 		close;
 	case 2:
-		mes "[Guillaume Knight]";
-		mes "KVM is the abbreviation of Kreiger Von Midgard.";
-		mes "Adventurer, are you aware that the way to the new world has been opened?";
+		mes "[Guillaume 騎士]";
+		mes "KVM 是 Kreiger Von Midgard 的縮寫。";
+		mes "冒險者，你知道通往新世界的道路已經開啟了嗎？";
 		next;
-		mes "[Guillaume Knight]";
-		mes "We, the Guillaume Administration, have several plans to advance to the new world.";
-		mes "And KVM is one of them.";
+		mes "[Guillaume 騎士]";
+		mes "我們 Guillaume 政府制定了幾項前往新世界的計畫。";
+		mes "KVM 就是其中之一。";
 		next;
-		mes "[Guillaume Knight]";
-		mes "It means that we, one of many countries in the Midgard continent,";
-		mes "have decided to employ many adventurers for the immediate advance to the new world.";
+		mes "[Guillaume 騎士]";
+		mes "這代表我們這個米德加爾特大陸上的國家之一，";
+		mes "決定招募大量冒險者，立即向新世界進發。";
 		next;
-		mes "[Guillaume Knight]";
-		mes "Therefore, to select the best adventurers, we are holding the KVM.";
-		mes "We exspect responses from many adventurers.";
+		mes "[Guillaume 騎士]";
+		mes "因此，我們舉辦 KVM 競賽，藉此選拔最優秀的冒險者。";
+		mes "我們期待許多冒險者踴躍參加。";
 		next;
-		mes "[Guillaume Knight]";
-		mes "And we will give them rewards for their participation!";
-		mes "As for the rewards, please contact a KVM Logistic Officer.";
+		mes "[Guillaume 騎士]";
+		mes "我們也會提供獎勵，感謝他們的參與！";
+		mes "關於獎勵內容，請洽詢 KVM 後勤官。";
 		close;
 	case 3:
-		mes "[Guillaume Knight]";
+		mes "[Guillaume 騎士]";
 		if (getbattleflag("feature.bgqueue")) {
-			mes "Basically, KVM is a 3 on 3 battle.";
-			mes "Apply by clicking on the ^0000FFbattle button from the interface^000000, as a group or individually.";
+			mes "基本上，KVM 是 3 對 3 的戰鬥。";
+			mes "你可以組隊或個人報名，只要點選介面中的^0000FF戰鬥按鈕^000000即可。";
 		} else {
-			mes "Basically, KVM is a 5 on 5 battle.";
-			mes "First, you apply with a KVM receptionist, in a group or individually.";
+			mes "基本上，KVM 是 5 對 5 的戰鬥。";
+			mes "首先，你必須向 KVM 接待員報名，可以組隊或個人報名。";
 		}
 		next;
-		mes "[Guillaume Knight]";
+		mes "[Guillaume 騎士]";
 		if (getbattleflag("feature.bgqueue"))
-			mes "Group applications are for when you intend to enter the KVM with your party or guild members,";
+			mes "團體報名適用於你打算與隊伍或公會成員一起參加 KVM 的情況，";
 		else
-			mes "Group applications are for when you intend to enter the KVM with your party members,";
-		mes "and a personal application is for when you intend to enter the KVM individually.";
+			mes "團體報名適用於你打算與隊伍成員一起參加 KVM 的情況，";
+		mes "個人報名則是獨自參加 KVM。";
 		next;
-		mes "[Guillaume Knight]";
+		mes "[Guillaume 騎士]";
 		if (getbattleflag("feature.bgqueue"))
-			mes "Please be noted, once you cancel you ^0000FFcannot apply again for 1 minute^000000.";
+			mes "請注意，一旦取消報名，^0000FF一分鐘內無法再次報名^000000。";
 		else {
-			mes "Please apply with a KVM officer, and he will contact you later when you are in Prontera.";
+			mes "請向 KVM 軍官報名，之後你抵達普隆德拉時，他會再與你聯絡。";
 			next;
-			mes "[Guillaume Knight]";
-			mes "Then you enter and follow the instructions in the battlefield.";
+			mes "[Guillaume 騎士]";
+			mes "接著進入戰場，並依照戰場內的指示行動。";
 			next;
-			mes "[Guillaume Knight]";
-			mes "However, please be advised that unless you are in the KVM office, he cannot contact you.";
+			mes "[Guillaume 騎士]";
+			mes "但請注意，除非你人在 KVM 辦公室，否則他無法聯絡你。";
 		}
 		close;
 	case 4:
-		mes "[Guillaume Knight]";
-		mes "Your Kreiger Points are:";
+		mes "[Guillaume 騎士]";
+		mes "你的 Kreiger 點數為：";
 		mes ""+kvm_point+".";
 		close;
 	}
@@ -138,27 +138,27 @@ bat_room,164,121,1	script	KVM Mercenary Officer#2	414,{
 	/*
 	set .@kvm,checkquest(6025,PLAYTIME);
 	if ((.@kvm == 0) || (.@kvm == 1)) {
-		mes "[Croix Mercenary Officer]";
-		mes "I know that you've already signed with the Guillaume. Go back and join their team. We will not accept traitors to fight for us.";
+		mes "[Croix 傭兵軍官]";
+		mes "我知道你已經和 Guillaume 簽約了。回去加入他們的隊伍吧。我們不接受背叛者加入我方作戰。";
 		close;
 	}
 	else if (.@kvm == 2) erasequest 6025;
 	*/
 	set .@permit,checkquest(6025,PLAYTIME);
 	if ((.@permit == 0) || (.@permit == 1)) {
-		mes "[Croix Mercenary Officer]";
-		mes "It seems you have recently participated in a KVM battle. You must wait 5 minutes before signing up again.";
+		mes "[Croix 傭兵軍官]";
+		mes "看來你最近參加過 KVM 戰鬥。你必須等待 5 分鐘才能再次報名。";
 		close;
 	}
 	else if (.@permit == 2) erasequest 6025;
-	mes "[Croix Mercenary Officer]";
-	mes "Let them know the real might of Croix!";
+	mes "[Croix 傭兵軍官]";
+	mes "讓他們見識 Croix 軍真正的實力！";
 	next;
-	switch(select("I will fight with you.:End Conversation.")) {
+	switch(select("我要和你並肩作戰。:結束對話。")) {
 	case 1:
-		mes "[Croix Mercenary Officer]";
-		mes "Show them how strong we are.";
-		mes "Today, everyone will hear the shout of triumph from Croix!";
+		mes "[Croix 傭兵軍官]";
+		mes "讓他們看看我們有多強！";
+		mes "今天，所有人都將聽見 Croix 軍的勝利吶喊！";
 		close2;
 		//setquest 6026;
 		if (BaseLevel > 79) warp "bat_room",169,207;
@@ -166,8 +166,8 @@ bat_room,164,121,1	script	KVM Mercenary Officer#2	414,{
 		else warp "bat_room",225,207;
 		end;
 	case 2:
-		mes "[Croix Mercenary Officer]";
-		mes "We will win!";
+		mes "[Croix 傭兵軍官]";
+		mes "我們一定會贏！";
 		close;
 	}
 }
@@ -175,74 +175,74 @@ bat_room,164,121,1	script	KVM Mercenary Officer#2	414,{
 // Croix Knight - KvM
 //============================================================
 bat_room,167,121,1	script	Croix Knight#kvm	413,{
-	mes "[Croix Knight]";
-	mes "Hello.";
-	mes "What do you want to know?";
+	mes "[Croix 騎士]";
+	mes "你好。";
+	mes "你想知道什麼？";
 	next;
-	switch(select("Apply for KVM.:What is KVM?:How do I participate in KVM?:I want to know my Kreiger Points.")) {
+	switch(select("報名參加 KVM:什麼是 KVM？:如何參加 KVM？:我想查詢 Kreiger 點數。")) {
 	case 1:
-		mes "[Croix Knight]";
+		mes "[Croix 騎士]";
 		if (getbattleflag("feature.bgqueue"))
-			mes "If you are ready for battle, click the ^0000FFbattle button from the interface^000000 to apply for KVM battle!";
+			mes "如果你已經準備好戰鬥，請點選介面中的^0000FF戰鬥按鈕^000000報名參加 KVM 戰鬥！";
 		else {
-			mes "Applications are not available yet.";
-			mes "To apply, you need to go to a KVM Mercenary Officer.";
+			mes "目前尚未開放報名。";
+			mes "如要報名，請前往 KVM 傭兵軍官處。";
 		}
 		close;
 	case 2:
-		mes "[Croix Knight]";
-		mes "KVM is the abbreviation of Kreiger Von Midgard.";
-		mes "Adventurer, are you aware that the way to the new world has been opened?";
+		mes "[Croix 騎士]";
+		mes "KVM 是 Kreiger Von Midgard 的縮寫。";
+		mes "冒險者，你知道通往新世界的道路已經開啟了嗎？";
 		next;
-		mes "[Croix Knight]";
-		mes "We, the Croix Administration, have several plans to advance to the new world.";
-		mes "And KVM is one of them.";
+		mes "[Croix 騎士]";
+		mes "我們 Croix 政府制定了幾項前往新世界的計畫。";
+		mes "KVM 就是其中之一。";
 		next;
-		mes "[Croix Knight]";
-		mes "It means that we, one of many countries in the Midgard continent,";
-		mes "have decided to employ many adventurers for the immediate advance to the new world.";
+		mes "[Croix 騎士]";
+		mes "這代表我們這個米德加爾特大陸上的國家之一，";
+		mes "決定招募大量冒險者，立即向新世界進發。";
 		next;
-		mes "[Croix Knight]";
-		mes "Therefore, to select the best adventurers, we are holding the KVM.";
-		mes "We exspect responses from many adventurers.";
+		mes "[Croix 騎士]";
+		mes "因此，我們舉辦 KVM 競賽，藉此選拔最優秀的冒險者。";
+		mes "我們期待許多冒險者踴躍參加。";
 		next;
-		mes "[Croix Knight]";
-		mes "And we will give them rewards for their participation!";
-		mes "As for the rewards, please contact a KVM Logistic Officer.";
+		mes "[Croix 騎士]";
+		mes "我們也會提供獎勵，感謝他們的參與！";
+		mes "關於獎勵內容，請洽詢 KVM 後勤官。";
 		close;
 	case 3:
-		mes "[Croix Knight]";
+		mes "[Croix 騎士]";
 		if (getbattleflag("feature.bgqueue")) {
-			mes "Basically, KVM is a 3 on 3 battle.";
-			mes "Apply by clicking on the ^0000FFbattle button from the interface^000000, as a group or individually.";
+			mes "基本上，KVM 是 3 對 3 的戰鬥。";
+			mes "你可以組隊或個人報名，只要點選介面中的^0000FF戰鬥按鈕^000000即可。";
 		} else {
-			mes "Basically, KVM is a 5 on 5 battle.";
-			mes "First, you apply with a KVM receptionist, in a group or individually.";
+			mes "基本上，KVM 是 5 對 5 的戰鬥。";
+			mes "首先，你必須向 KVM 接待員報名，可以組隊或個人報名。";
 		}
 		next;
-		mes "[Croix Knight]";
+		mes "[Croix 騎士]";
 		if (getbattleflag("feature.bgqueue"))
-			mes "Group applications are for when you intend to enter the KVM with your party or guild members,";
+			mes "團體報名適用於你打算與隊伍或公會成員一起參加 KVM 的情況，";
 		else
-			mes "Group applications are for when you intend to enter the KVM with your party members,";
-		mes "and a personal application is for when you intend to enter the KVM individually.";
+			mes "團體報名適用於你打算與隊伍成員一起參加 KVM 的情況，";
+		mes "個人報名則是獨自參加 KVM。";
 		next;
-		mes "[Croix Knight]";
+		mes "[Croix 騎士]";
 		if (getbattleflag("feature.bgqueue"))
-			mes "Please be noted, once you cancel you ^0000FFcannot apply again for 1 minute^000000.";
+			mes "請注意，一旦取消報名，^0000FF一分鐘內無法再次報名^000000。";
 		else {
-			mes "Please apply with a KVM officer, and he will contact you later when you are in Prontera.";
+			mes "請向 KVM 軍官報名，之後你抵達普隆德拉時，他會再與你聯絡。";
 			next;
-			mes "[Croix Knight]";
-			mes "Then you enter and follow the instructions in the battlefield.";
+			mes "[Croix 騎士]";
+			mes "接著進入戰場，並依照戰場內的指示行動。";
 			next;
-			mes "[Croix Knight]";
-			mes "However, please be advised that unless you are in the KVM office, he cannot contact you.";
+			mes "[Croix 騎士]";
+			mes "但請注意，除非你人在 KVM 辦公室，否則他無法聯絡你。";
 		}
 		close;
 	case 4:
-		mes "[Croix Knight]";
-		mes "Your Kreiger Points are:";
+		mes "[Croix 騎士]";
+		mes "你的 Kreiger 點數為：";
 		mes ""+kvm_point+".";
 		close;
 	}

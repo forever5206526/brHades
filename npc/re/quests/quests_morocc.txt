@@ -40,7 +40,7 @@ morocc,169,168,4	duplicate(Alchemist)	Alchemist#moc	64
 		close;
 	case 2:
 		mes "[Continental Guard]";
-		mes "I see.";
+		mes "我明白了。";
 		mes "I'll send you to the field shortly.";
 		close2;
 		warp "moc_fild20",208,207;

@@ -1,5 +1,5 @@
 //===== rAthena Script =======================================
-//= Ayothaya Town
+//= 斐揚村腳本
 //===== By: ==================================================
 //= MasterOfMuppets
 //===== Current Version: =====================================
@@ -7,84 +7,84 @@
 //===== Compatible With: =====================================
 //= rAthena Project
 //===== Description: =========================================
-//= [Official Conversion]
-//= Ayothaya Town Script
-//===== Additional Comments: =================================
-//= 1.6 Rescripted to Aegis 10.3 standards. [L0ne_W0lf]
-//= 1.7 Fixed character's anme bugs [Lupus]
-//= 1.8 Moved Alberta NPC to pre-re/re paths. [Euphy]
-//= 1.9 Updated Renewal warp coordinates.
+//= [官方版本轉換]
+//= 斐揚村腳本 Script
+//===== 其他註記： =================================
+//= 1.6 依照 Aegis 10.3 標準重新編寫。[L0ne_W0lf]
+//= 1.7 修正角色名稱錯誤。[Lupus]
+//= 1.8 將艾爾帕蘭 NPC 移至 pre-re／re 路徑。[Euphy]
+//= 1.9 更新 Renewal 傳送座標。
 //============================================================
 
-// Ayothaya Transportation
+// 斐揚村交通服務
 //============================================================
 -	script	::Aibakthing_ayothaya	-1,{
 	mes "[Aibakthing]";
-	mes "Hoo! Hah! Hoo! Hah!";
-	mes "Let me take you away to";
-	mes "a distant spiritual place,";
-	mes "a land of exotic mystery,";
-	mes "my hometown Ayothaya!";
+	mes "呼！哈！呼！哈！";
+	mes "讓我帶你前往";
+	mes "遙遠而充滿靈性的地方，";
+	mes "一片充滿異國神祕氣息的土地，";
+	mes "我的故鄉——斐揚村！";
 	next;
-	switch(select("About Ayothaya.:Go to Ayothaya.:Cancel.")) {
+	switch(select("關於斐揚村。:前往斐揚村。:取消。")) {
 	case 1:
 		mes "[Aibakthing]";
-		mes "We Ayothayans are a pious people who value peace and sincerity. We endeavor to lead simple, yet noble, lives in harmony with nature.";
+		mes "我們斐揚村人虔誠而重視和平與誠信，努力過著簡樸而高尚的生活，與大自然和諧共處。";
 		next;
 		mes "[Aibakthing]";
-		mes "Our traditional cuisine is world famous. It's no surprise when we serve dishes like Tom Yum Goong, made of Shrimp, Lemon and Chillies, which has a tantalizing aroma and flavor beyond imagining.";
+		mes "我們的傳統料理聞名世界。像是以蝦、檸檬和辣椒製成的冬蔭功，香氣誘人、滋味更是令人難以想像。";
 		next;
 		mes "[Aibakthing]";
-		mes "For those who crave adventure, there is an age old story about the Sa-mhing Tiger, an evil creature that haunts our temple ruins.";
+		mes "對於渴望冒險的人，這裡流傳著一個古老傳說：邪惡的虎人「沙明」出沒於神殿遺跡之中。";
 		next;
 		mes "[Aibakthing]";
 		mes "Hoo! Hahh! Hoo! Hahh!";
-		mes "No man alive can resist the";
-		mes "call of this beautiful land.";
-		mes "Midgardians are";
-		mes "always welcome!";
+		mes "世上沒有任何人能抗拒";
+		mes "這片美麗土地的召喚。";
+		mes "米德加爾特的旅人";
+		mes "永遠受到歡迎！";
 		close;
 	case 2:
 		mes "[Aibakthing]";
-		mes "Ah, you must pay 10,000 Zeny";
-		mes "if you wish to visit Ayothaya.";
-		mes "If you're ready, we can leave";
-		mes "right now~";
+		mes "啊，若想造訪斐揚村，";
+		mes "就必須支付 10,000 Zeny。";
+		mes "如果你準備好了，我們現在";
+		mes "就可以出發～";
 		next;
-		if (select("I'm ready, let's go!:No.") == 1) {
+		if (select("我準備好了，出發吧！:不了。") == 1) {
 			if (Zeny > 9999) {
 				mes "[Aibakthing]";
-				mes "Hoo! Hah! Hoo! Hah!";
-				mes "Let us be off! Back to my";
-				mes "beautiful Ayothaya!";
+				mes "呼！哈！呼！哈！";
+				mes "出發吧！回到我那美麗的";
+				mes "斐揚村！";
 				close2;
 				set Zeny, Zeny-10000;
 				warp "ayothaya",149,71;
 				end;
 			}
 			mes "[Aibakthing]";
-			mes "I am sorry, but you do not have the 10,000 Zeny to travel to Ayothaya. Such a price is nothing compared to the experiences that await you!";
+			mes "很抱歉，你沒有足夠的 10,000 Zeny 前往斐揚村。和等待著你的精彩體驗相比，這點費用根本不算什麼！";
 			close;
 		}
 	case 3:
 		mes "[Aibakthing]";
-		mes "Have you ever dreamed";
-		mes "of a beautiful place filled";
-		mes "with spiritual serenity? You";
-		mes "must have been dreaming";
-		mes "of Ayothaya, my friend.";
+		mes "你是否曾夢想過";
+		mes "一個充滿靈性寧靜";
+		mes "與美麗景色的地方？你";
+		mes "夢想中的地方一定就是";
+		mes "斐揚村，我的朋友。";
 		close;
 	}
 }
 
 ayothaya,152,68,1	script	Aibakthing#ayo2	843,{
 	mes "[Aibakthing]";
-	mes "Hoo! Hah! Hmm! Hah!";
-	mes "So, how did you like Ayothaya? Did you get a chance to try Tom Yum Goong? When you're ready, I shall take you back home.";
+	mes "呼！哈！嗯！哈！";
+	mes "那麼，你覺得斐揚村如何？有機會品嚐冬蔭功了嗎？等你準備好，我就送你回家。";
 	next;
-	if (select("Go back to Alberta.:Cancel.") == 1) {
+	if (select("返回艾爾貝塔。:取消。") == 1) {
 		mes "[Aibakthing]";
-		mes "You will be welcome to come back whenever you please. I hope that we will see each other again sometime soon. Thank you~";
+		mes "無論何時，你都隨時歡迎再來。希望不久後還能再次見到你。謝謝～";
 		close2;
 		if (checkre(0))
 			warp "alberta",245,87;
@@ -93,8 +93,8 @@ ayothaya,152,68,1	script	Aibakthing#ayo2	843,{
 		end;
 	}
 	mes "[Aibakthing]";
-	mes "Ah yes. I understand that it is difficult to take leave of such a beautiful place. Do not worry";
-	mes "and take your time.";
+	mes "啊，我明白，要離開這麼美麗的地方確實令人不捨。別擔心，";
+	mes "慢慢來就好。";
 	close;
 }
 
@@ -102,17 +102,17 @@ ayothaya,152,68,1	script	Aibakthing#ayo2	843,{
 //============================================================
 ayothaya,189,120,3	script	Young Man#Thang	843,{
 	mes "[Thang]";
-	mes "There's an ancient,";
-	mes "dreadful building in";
-	mes "Ayothaya that no one";
-	mes "here dares approach...";
+	mes "斐揚村有一座古老而";
+	mes "令人毛骨悚然的建築，";
+	mes "這裡沒有人";
+	mes "敢靠近它……";
 	next;
 	mes "[Thang]";
-	mes "In the past, a few curious people went inside, despite the horror stories, and never returned. What on earth could be going on inside of that place?";
+	mes "過去有幾個好奇的人不顧恐怖傳聞走了進去，從此再也沒有回來。那個地方裡面究竟發生了什麼事？";
 	next;
 	mes "[Thang]";
-	mes "However, if you want to prove your courage to others, confronting the danger inside might be a worthy challenge for an adventurer...";
-	mes "I think.";
+	mes "不過，如果你想向別人證明自己的勇氣，冒險者或許可以把裡面的危險當作值得挑戰的試煉……";
+	mes "我是這麼認為的。";
 	close;
 }
 
@@ -120,24 +120,24 @@ ayothaya,171,152,5	script	Girl#Lalitha	838,{
 	set .@sit,rand(1,5);
 	if (.@sit > 0 && .@sit < 3) {
 		mes "[Lalitha]";
-		mes "Hello!";
-		mes "I don't think";
-		mes "we've met before.";
+		mes "你好！";
+		mes "我想我們";
+		mes "以前沒見過面。";
 		next;
 		mes "[Lalitha]";
-		mes "You must be";
-		mes "from Midgard.";
-		mes "After all, I know every single person living in this village.";
-		mes "Heh heh~";
+		mes "你一定是";
+		mes "來自米德加爾特吧。";
+		mes "畢竟，村子裡的每一個居民我都認識。";
+		mes "嘿嘿～";
 		next;
 		mes "[Lalitha]";
-		mes "Hmm...";
-		mes "May I ask about the land you";
-		mes "come from? I'm curious about";
-		mes "a lot of things in the outside world.";
+		mes "嗯……";
+		mes "可以請你介紹一下";
+		mes "你來自哪裡嗎？我對外面的世界";
+		mes "有好多事情感到好奇。";
 		next;
 		mes "[Lalitha]";
-		mes "You know, like the dresses and jewelry that ladies wear in other countries, whether or not the men are good looking, what kind of songs you have, what kind of girls that guys over there like...";
+		mes "例如其他國家的女性穿什麼衣服、戴什麼首飾，那裡的男人長得好不好看、流行什麼歌曲，以及當地男人喜歡哪種類型的女孩……";
 		emotion ET_QUESTION;
 		next;
 		mes "[" +strcharinfo(0)+ "]";
@@ -148,165 +148,165 @@ ayothaya,171,152,5	script	Girl#Lalitha	838,{
 		emotion ET_SWEAT;
 		next;
 		mes "[Lalitha]";
-		mes "Okay~!";
-		mes "Take care and";
-		mes "enjoy your travels!";
+		mes "好啦～！";
+		mes "路上小心，";
+		mes "祝你旅途愉快！";
 		close;
 	}
 	else if (.@sit > 2 && .@sit < 6) {
 		mes "[Lalitha]";
-		mes "When you go East from this";
-		mes "village, you will arrive at the ruins of an old shrine. It is now";
-		mes "a nest full of fearsome monsters.";
+		mes "從村子往東走，";
+		mes "就會抵達一座古老神社的遺跡。如今那裡已經";
+		mes "成了兇猛魔物的巢穴。";
 		next;
 		mes "[Lalitha]";
-		mes "If you plan to venture through these ruins, you better prepare";
-		mes "as much as you can!";
+		mes "如果你打算深入這些遺跡，最好";
+		mes "做好萬全準備！";
 		next;
 		mes "[Lalitha]";
-		mes "Ah...";
-		mes "I wonder where";
-		mes "my Black Knight is~";
+		mes "啊……";
+		mes "我的黑騎士";
+		mes "到底在哪裡呢～";
 		emotion ET_THROB;
 		next;
 		mes "["+strcharinfo(0)+"]";
-		mes "Don't you mean...";
-		mes "Knight in shining armor";
-		mes "riding a white horse?";
+		mes "你指的該不會是……";
+		mes "騎著白馬、身穿閃亮盔甲的";
+		mes "白馬王子吧？";
 		next;
 		mes "[Lalitha]";
-		mes "Hmm...?";
-		mes "Oh, well...";
-		mes "I'll take them both!";
-		mes "Hee hee~!";
+		mes "嗯……?";
+		mes "哎呀……";
+		mes "兩種我都要！";
+		mes "嘻嘻～！";
 		close;
 	}
 	mes "[Lalitha]";
-	mes "Mmm...?";
-	mes "What's up?";
+	mes "嗯……？";
+	mes "怎麼了？";
 	close;
 }
 
 ayothaya,143,102,5	script	Old Man#ayothaya	842,{
 	mes "[Villager]";
-	mes "Ummm.";
-	mes "Hmmmmm...";
-	mes "Ummmmm...?";
+	mes "嗯……";
+	mes "嗯嗯嗯……";
+	mes "嗯嗯……？";
 	next;
 	mes "[Villager]";
-	mes "You must be";
-	mes "an outsider.";
-	mes "Yes. Yes, indeed.";
+	mes "你一定是";
+	mes "外地人。";
+	mes "沒錯，確實如此。";
 	next;
 	mes "[Villager]";
-	mes "Did you just ask";
-	mes "where am I going?";
-	mes "Why, to the Fishing Spot";
-	mes "just ahead. That's what";
-	mes "we old men do: fish.";
+	mes "你剛才是在問";
+	mes "我要去哪裡嗎？";
+	mes "當然是去前面的";
+	mes "釣魚區啊。這就是";
+	mes "我們老人家的日常：釣魚。";
 	next;
 	mes "[Villager]";
-	mes "Hmmm...";
-	mes "Would you like to hear";
-	mes "something interesting? I've heard that someone found a ring inside";
-	mes "a fish he caught in the";
-	mes "Fishing Spot.";
+	mes "嗯……";
+	mes "想不想聽聽";
+	mes "有趣的消息？我聽說有人在釣魚區釣到的魚肚子裡，";
+	mes "竟然發現了一枚";
+	mes "戒指。";
 	next;
 	mes "[Villager]";
-	mes "Supposedly, there are lots of stories about people finding valuables inside of the fish they've been catching there.";
+	mes "據說有很多人在那裡釣魚時，都曾從魚肚子裡找到貴重物品。";
 	next;
 	mes "[Villager]";
-	mes "If you're lucky enough,";
-	mes "you might even become";
-	mes "a millionaire.";
-	mes "Heh heh heh~";
+	mes "如果你夠幸運，";
+	mes "說不定還能";
+	mes "一夕致富呢。";
+	mes "嘿嘿嘿～";
 	next;
 	mes "[Villager]";
-	mes "...!?";
-	mes "Ah, I came into the fish market! ^666666*Sigh*^000000 It seems I went the wrong way. The Fishing Spot is on the opposite side of this village.";
+	mes "……！？";
+	mes "啊，我走進魚市場了！^666666*嘆氣*^000000 看來我走錯路了。釣魚區在村子的另一側。";
 	next;
 	mes "[Villager]";
-	mes "Since I'm here, it wouldn't be";
-	mes "a bad idea to look around. All of the seafood in this market is fresh and tasty. You'll regret it if you don't try some of this seafood";
-	mes "at least once.";
+	mes "既然都來了，";
+	mes "不妨四處看看。這個市場的海鮮全都新鮮又美味。如果你不至少";
+	mes "嚐過一次，一定會後悔。";
 	close;
 }
 
 ayothaya,197,189,5	script	Young Man#1ayothaya	841,{
 	mes "[Kwan]";
-	mes "Phew, isn't it";
-	mes "soooo hot today?";
+	mes "呼，今天是不是";
+	mes "熱～～得不得了？";
 	next;
 	mes "[Kwan]";
-	mes "You must be";
-	mes "from Midgard, huh?";
-	mes "I've seen a lot of tourists";
-	mes "coming from there recently.";
+	mes "你一定是";
+	mes "來自米德加爾特吧？";
+	mes "最近我看到很多";
+	mes "從那裡來的觀光客。";
 	next;
 	mes "[Kwan]";
-	mes "You'd better be really careful if you travel outside of the village. Whatever you do, don't go into";
-	mes "the ruins of an old shrine";
-	mes "in the forest.";
+	mes "如果你要到村子外面旅行，可得格外小心。無論如何，千萬別進入";
+	mes "森林裡那座古老神社的遺跡";
+	mes "。";
 	next;
 	mes "[Kwan]";
-	mes "That place is far too";
-	mes "dangerous to visit. Still, I hear that if you had some kind of amulet, you could go there with";
-	mes "a little less worry...";
+	mes "那個地方實在太";
+	mes "危險了。不過，我聽說如果有某種護身符，就能稍微安心地";
+	mes "前往那裡……";
 	next;
 	mes "[Kwan]";
-	mes "Well, anyway, it's still a really good idea to stay away from that place. I hope you enjoy visiting Ayothaya, and that you keep safe~";
+	mes "總之，最好還是遠離那個地方。希望你享受斐揚村之旅，也要注意安全喔～";
 	close;
 }
 
 ayothaya,214,142,5	script	Young Man#5ayothaya	843,{
 	mes "[Detzi]";
-	mes "In Ayothaya, we have our own traditional martial arts. We, the young men of the village, practice our traditional martial arts in order to become strong.";
+	mes "我們斐揚村有自己的傳統武術。村裡的年輕男子都會練習這些武術，讓自己變得更強壯。";
 	next;
 	mes "[Detzi]";
-	mes "Why don't you learn our martial arts? I guarantee that it will help you greatly in your travels.";
+	mes "你何不也來學習我們的武術呢？我保證這對你的冒險旅程會有很大的幫助。";
 	close;
 }
 
 ayothaya,241,264,5	script	Young Man#5ayothaya2	843,{
 	mes "[Eik]";
-	mes "Hey...";
-	mes "You look pretty strong";
-	mes "You wanna challenge";
-	mes "me to a match?";
+	mes "嘿……";
+	mes "你看起來挺強壯的，";
+	mes "想不想和我";
+	mes "比試一場？";
 	next;
-	if (select("Sure!:Nah~") == 1) {
+	if (select("好啊！:才不要～") == 1) {
 		mes "[Eik]";
-		mes "Ow ow ow!";
-		mes "I was just";
-		mes "kidding, man!";
+		mes "哎唷、哎唷！";
+		mes "我只是";
+		mes "開個玩笑啦，老兄！";
 		next;
 		mes "[Eik]";
-		mes "I'm not so rude as to pick fights with strangers for no reason!";
+		mes "我可沒那麼沒禮貌，會無緣無故找陌生人打架！";
 		emotion ET_KEK;
 		close;
 	}
 	mes "[Eik]";
-	mes "Real power is developed after having thousands of matches with other people. So, don't be afraid of fighting, okay?";
+	mes "真正的力量是在與他人進行無數次較量後磨練出來的。所以，別害怕戰鬥，好嗎？";
 	emotion ET_HNG;
 	close;
 }
 
 //============================================================
-// Old changelog
+// 舊版更新紀錄
 //============================================================
-//= 0.1 Added a Sailor NPC to get back to Alberta [ZoDIaC]
-//= 0.2 fixed coords, dialogues
-//= 0.3 Fixed Warp name, ayotaya doesn't exist, even though iRO
-//=     decided to call it Ayotaya, it really is Ayothaya, like
-//=     that Yuno/Juno thing
-//= 0.4 Added the official warp npc for Ayothaya. [MasterOfMuppets]
-//= 1.0 Added most of the official npcs. The following quests were added: [MasterOfMuppets]
-//=     Tom Yum Goong quest, Holy Threads quest and Holier threads quest.
-//= 1.0a some checks, optimization [Lupus]
-//= 1.1 Missing delitem fixed by Poki#3 [Lupus]
-//= 1.1a Fixed a typo and clarified a comment at the bottom of the script [MasterOfMuppets]
-//= 1.2 Fixed exploits [Lupus]
-//= 1.3 Removed Duplicates [Silent]
-//= 1.4 Moved quests to quests/quests_ayothaya.txt [Evera]
-//= 1.5 Moved a few NPC's to quests/quests_ayothaya.txt [MasterOfMuppets]
+//= 0.1 新增可返回艾爾帕蘭的水手 NPC。[ZoDIaC]
+//= 0.2 修正座標與對話。
+//= 0.3 修正傳送地圖名稱；雖然 iRO 使用 Ayotaya，
+//=     但正確名稱其實是 Ayothaya，就像
+//=     Yuno／Juno 的名稱差異。
+//= 0.4 新增官方斐揚村傳送 NPC。[MasterOfMuppets]
+//= 1.0 新增大部分官方 NPC，並加入以下任務：[MasterOfMuppets]
+//=     冬蔭功任務、神聖線索任務及更神聖的線索任務。
+//= 1.0a 加入部分檢查並進行最佳化。[Lupus]
+//= 1.1 修正遺漏的 delitem。[Poki#3、Lupus]
+//= 1.1a 修正錯字並釐清腳本底部的註解。[MasterOfMuppets]
+//= 1.2 修正漏洞。[Lupus]
+//= 1.3 移除重複內容。[Silent]
+//= 1.4 將任務移至 quests/quests_ayothaya.txt。[Evera]
+//= 1.5 將部分 NPC 移至 quests/quests_ayothaya.txt。[MasterOfMuppets]
 //============================================================

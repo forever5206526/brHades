@@ -30,685 +30,685 @@
 // Morocc
 //============================================================
 morocc,150,120,5	script	Soldier - Morocc#01::MocSoldier	707,3,3,{
-	mes "[Morocc Soldier]";
-	mes "Hey, you! Stop there.";
+	mes "[夢羅克士兵]";
+	mes "嘿！你，站住！";
 	next;
-	mes "[Morocc Soldier]";
-	mes "This is a restricted area. You can't come any further!";
+	mes "[夢羅克士兵]";
+	mes "這裡是管制區，不准再往前！";
 	close;
 
 OnTouch_:
-	mes "[Morocc Soldier]";
-	mes "Hey, you! Stop there.";
+	mes "[夢羅克士兵]";
+	mes "嘿！你，站住！";
 	next;
-	mes "[Morocc Soldier]";
-	mes "This is a restricted area. You can't come any further!";
+	mes "[夢羅克士兵]";
+	mes "這裡是管制區，不准再往前！";
 	close;
 }
 
 morocc,202,244,0	script	Volunteer - Morocc#01	745,{
-	mes "[Morocc Volunteer]";
-	mes "After that terrible incident wiped out the entire Morocc, Rune-Midgarts Kingdom has gathered us volunteers to help restorations.";
+	mes "[夢羅克志工]";
+	mes "那場可怕的災難摧毀了整座夢羅克城。盧恩米德加茲王國召集我們這些志工前來協助重建。";
 	next;
-	mes "[Morocc Volunteer]";
-	mes "As important as it seems, everyone's being careful but there are always some that really don't realize the situation, don't you think?";
+	mes "[夢羅克志工]";
+	mes "雖然重建工作十分重要，大家也都很謹慎，但總有人完全沒有意識到目前的狀況，你說是不是？";
 	close;
 }
 
 morocc,88,133,3	script	Volunteer - Morocc#02	748,{
-	mes "[Morocc Volunteer]";
-	mes "We're... We're flooded with work...";
+	mes "[夢羅克志工]";
+	mes "我們……工作多到快忙不過來了……";
 	next;
-	mes "[Morocc Volunteer]";
-	mes "This work's like never-ending, no matter how hard we try!!!";
-	mes "People of Rune-Midgarts!! Please lend us a helping hand!!";
+	mes "[夢羅克志工]";
+	mes "不管再怎麼努力，工作都像是永遠做不完！！！";
+	mes "盧恩米德加茲的各位！！請伸出援手幫助我們！！";
 	next;
-	mes "[Morocc Volunteer]";
-	mes "Haw.... Whew... Ugh...";
+	mes "[夢羅克志工]";
+	mes "哈……呼……唉……";
 	close;
 }
 
 morocc,202,110,0	script	Volunteer - Morocc#03	730,{
-	mes "[Morocc Volunteer]";
-	mes "We're still unable to estimate the overall damage.";
+	mes "[夢羅克志工]";
+	mes "我們目前仍然無法估算整體損失。";
 	next;
-	mes "[Morocc Volunteer]";
-	mes "Adventurers' Union and Prontera Kingdom are putting their efforts on restorations as well as restraints of the original cause of the disaster.";
+	mes "[夢羅克志工]";
+	mes "冒險者公會與普隆德拉王國正全力投入重建工作，同時也在設法阻止這場災難的元凶。";
 	next;
-	mes "[Morocc Volunteer]";
-	mes "Unless we settle the original cause, the damage will even spread out of Morocc. The only thing left is to get worse.";
+	mes "[夢羅克志工]";
+	mes "如果不解決災難的根源，破壞甚至可能蔓延到夢羅克以外的地方。情況只會越來越糟。";
 	close;
 }
 
 morocc,268,287,3	script	Volunteer - Morocc#04	727,{
-	mes "[Morocc Volunteer]";
-	mes "As bad as it seems, we can't even ask for more support.";
-	mes "This sure must be the worst thing ever happened in Rune-Midgarts' history.";
+	mes "[夢羅克志工]";
+	mes "情況已經如此嚴重，我們卻連要求更多援助都辦不到。";
+	mes "這肯定是盧恩米德加茲歷史上最嚴重的災難。";
 	next;
-	mes "[Morocc Volunteer]";
-	mes "I wish I knew how bad the damage is, but we can't even estimate it. It's like shovelling sand against the tide..";
+	mes "[夢羅克志工]";
+	mes "真希望能知道損害究竟有多嚴重，但我們甚至無法估算。這簡直像是在海潮中徒勞地鏟沙……";
 	close;
 }
 
 morocc,37,287,0	script	Volunteer - Morocc#05	79,{
-	mes "[Morocc Volunteer]";
-	mes "The town's all shattered, but the real problem is the towners.";
+	mes "[夢羅克志工]";
+	mes "城鎮已經滿目瘡痍，但真正令人擔憂的是居民。";
 	next;
-	mes "[Morocc Volunteer]";
-	mes "It's a real pity to see those victims of the destroyed town, but the witnesses of the disaster are so much shocked. They're simply not normal now.";
+	mes "[夢羅克志工]";
+	mes "看著城鎮受災的居民實在令人難過，但親眼目睹災難的人受到的打擊更大。他們現在的精神狀態都很不穩定。";
 	next;
-	mes "[Morocc Volunteer]";
-	mes "People are scared to death, but those are fortunate at least.. cause.. many others got mentally ill and stuff..";
+	mes "[夢羅克志工]";
+	mes "大家都嚇壞了，但至少他們還算幸運……因為……還有許多人因此精神失常……";
 	close;
 }
 
 morocc,223,102,0	script	Volunteer - Morocc#06::MocVolunteer	741,{
-	mes "[Morocc Volunteer]";
-	mes "Ugh.. It's kinda spooky, here.. Even this dry wind of the desert seems to have a dark nature.";
+	mes "[夢羅克志工]";
+	mes "唉……這裡真有點陰森……就連沙漠乾燥的風，都彷彿帶著一股黑暗氣息。";
 	next;
-	mes "[Morocc Volunteer]";
-	mes "Ooh!! Something... I can feel something! The dark and gloomy air flowing around this town is actually giving me a musical motiff!";
+	mes "[夢羅克志工]";
+	mes "喔！！有什麼東西……我感覺到了！環繞城鎮的陰暗氣息，竟然給了我創作樂曲的靈感！";
 	next;
-	mes "[Morocc Volunteer]";
-	mes "Right, I think you should hear it! The title is.. 'The Rhapsody of Morocc Satan's Rebirth'!!";
+	mes "[夢羅克志工]";
+	mes "沒錯，我想你應該聽聽看！曲名是……《夢羅克魔王復甦狂想曲》！！";
 	next;
-	mes "[Morocc Volunteer]";
-	mes "When finally wake up, it's just the same darkness";
-	mes "Failed to be reborn at the same place,";
-	mes "Gotta try harder and harder, never ever give up,";
-	mes "But even after hundreds and thousands of trying,";
-	mes "The great Satan of Morocc can't revive~";
+	mes "[夢羅克志工]";
+	mes "終於醒來時，眼前依舊是一片黑暗";
+	mes "無法在原地重獲新生，";
+	mes "只能一次又一次努力，絕不放棄，";
+	mes "即使嘗試了千百次，";
+	mes "夢羅克偉大的魔王依然無法復活～";
 	next;
-	mes "[Morocc Volunteer]";
-	mes "My stupid button men are useless,";
-	mes "Against those adventurers,";
-	mes "This time I must revive,";
-	mes "Cracking the time and the space,";
-	mes "Will be saved for the last~~~";
+	mes "[夢羅克志工]";
+	mes "我那些愚蠢的手下真是一無是處，";
+	mes "面對那些冒險者，";
+	mes "這次我一定要復活，";
+	mes "打破時間與空間，";
+	mes "最後的勝利必將屬於我～～～";
 	next;
-	mes "[Ringing Voice]";
-	mes "Be quiet! Can't you see what's going on?!";
+	mes "[ 遠方傳來的聲音 ]";
+	mes "安靜！你沒看見現在是什麼情況嗎？！";
 	specialeffect EF_HIT2,AREA,"Volunteer - Morocc#06";
 	next;
-	mes "[Morocc Volunteer]";
-	mes "Heyyy, you're being too harsh, Se�orita. Your fist may be as fragile as you are, but it sure can hurt somebody.";
+	mes "[夢羅克志工]";
+	mes "嘿～～小姐，你也太兇了吧。你的拳頭看起來跟你一樣纖細，打起人來可真夠痛的。";
 	next;
-	mes "[Ringing Voice]";
-	mes "Anyways, isn't that a crib? I think I heard something like that before..";
+	mes "[ 遠方傳來的聲音 ]";
+	mes "話說回來，那不是搖籃嗎？我好像以前聽過類似的東西……";
 	next;
-	mes "[Morocc Volunteer]";
-	mes "No, No way!? It,, sure is not!";
+	mes "[夢羅克志工]";
+	mes "不、不可能！？那、那絕對不是！";
 	close;
 }
 
 morocc,226,102,4	duplicate(MocVolunteer)	Volunteer - Morocc#07	726
 
 moc_ruins,123,154,0	script	Young Man#moc01	99,{
-	mes "[Young Man]";
-	mes "The town's completely destroyed, but that giant triangular structure hasn't been harmed at all. Maybe it's protected by some kinda special power.";
+	mes "[年輕男子]";
+	mes "城鎮幾乎全毀了，但那座巨大的三角形建築卻毫髮無傷。或許它受到某種特殊力量的保護。";
 	next;
-	mes "[Young Man]";
-	mes "You know...Those giant, triangular buildings at the NorthWest corner of Morocc known are known to us as Pyramids...";
+	mes "[年輕男子]";
+	mes "你知道嗎……夢羅克西北方那些巨大的三角形建築，就是我們所稱的金字塔……";
 	next;
-	mes "[Young Man]";
-	mes "Those things have been around here for thousands and thousands of years. No one knows when and why they were built, or who built them.";
+	mes "[年輕男子]";
+	mes "那些建築已經矗立在這裡數千年了。沒有人知道它們何時、為何建造，也不知道是誰建造的。";
 	next;
-	mes "[Young Man]";
-	mes "All we know is that tons of monsters live inside those weird buildings. You might wanna stay away from those really dangerous places.";
+	mes "[年輕男子]";
+	mes "我們只知道那些奇特的建築裡住著大量魔物。你最好遠離那種危險的地方。";
 	next;
-	mes "[Young Man]";
-	mes "Those monsters in the Pyramid would be very, very sensitive to sweet flash smell of people....";
+	mes "[年輕男子]";
+	mes "金字塔裡的魔物對人類身上的氣味非常、非常敏感……";
 	close;
 }
 
 moc_ruins,128,153,0	script	Grampa#moc	61,{
-	mes "[Old Scholar]";
-	mes "I've devoted my life to researching the mysterious pyramids near Morocc. I haven't been able to concretely confirm anything yet, but...";
+	mes "[老學者]";
+	mes "我窮盡一生研究夢羅克附近神祕的金字塔。雖然至今仍無法確切證實任何事，不過……";
 	next;
-	mes "[Old Scholar]";
-	mes "I'm sure that the largest pyramid contains the tomb of the ancient king, Osiris! I'm willing to stake my life on it!";
+	mes "[老學者]";
+	mes "我確信最大的金字塔裡埋葬著古代國王奧西里斯！我願意拿性命來打賭！";
 	close;
 }
 
 moc_ruins,132,144,0	script	Wolf Young Man#moc	85,{
-	mes "[Young Man]";
-	mes "I remember I said the bandits of desert are the desert wolves.. Those bastards always roam around in a bunch and they would get so cruel and outrageous if one of them got attacked.";
+	mes "[年輕男子]";
+	mes "我之前說過，沙漠裡的盜匪就是沙漠之狼。那些傢伙總是成群結隊出沒，只要其中一隻遭到攻擊，就會變得殘暴又瘋狂。";
 	next;
-	mes "[Young Man]";
-	mes "They are so vicious, and I'm telling ya, I'm no kidding. You can only find some bones and rotten milk in the backpack after these wolves sweep through.";
-	mes "Those things are so mean and vicious..";
+	mes "[年輕男子]";
+	mes "牠們兇狠得不得了，我可不是在開玩笑。被那群狼洗劫過後，背包裡只會剩下幾根骨頭和腐敗的牛奶。";
+	mes "那些傢伙真是又卑鄙又兇殘……";
 	next;
-	mes "[Young Man]";
-	mes "But the thing is that.. I even kinda feel those merciless cold-blooded monsters are nothing to be afraid of, compared to what has happened in Morocc. Morocc is already a hell.";
+	mes "[年輕男子]";
+	mes "但話說回來……和夢羅克發生的事相比，那些冷血無情的魔物似乎也沒什麼好怕的。夢羅克如今根本就是地獄。";
 	close;
 }
 
 moc_ruins,115,144,3	script	Muka Young Man#moc	83,{
-	mes "[Young Man]";
-	mes "I work in the trading business, so I always have to cross the hot, dry Morocc Desert on business.";
+	mes "[年輕男子]";
+	mes "我從事貿易工作，因此經常得為了生意穿越炎熱乾燥的夢羅克沙漠。";
 	next;
-	mes "[Young Man]";
-	mes "But I can't do that anymore.";
+	mes "[年輕男子]";
+	mes "但現在我再也辦不到了。";
 	next;
-	mes "[Young Man]";
-	mes "Now that I can't, I kind of miss the old days.";
+	mes "[年輕男子]";
+	mes "如今不能再那樣做，反而有點懷念過去的日子。";
 	next;
-	mes "[Young Man]";
-	mes "Like this one time, while I was in the middle of the desert, I got so thirsty that I caught a cactus.. but before I was able to cut it, it slapped me! Then it shot me in the arse with all these needles...";
+	mes "[年輕男子]";
+	mes "有一次我在沙漠中央渴得受不了，便抓住一株仙人掌……沒想到還沒來得及切開它，它竟然打了我一巴掌！接著還把滿身尖刺射向我的屁股……";
 	next;
-	mes "[Young Man]";
-	mes "Later, I learned that it wasn't a normal cactus I found, but the monster we call 'Muka.'";
-	mes "Now I come to think of it, it was fun as much as dangerous.";
+	mes "[年輕男子]";
+	mes "後來我才知道，那不是普通的仙人掌，而是名叫「摩卡」的魔物。";
+	mes "現在回想起來，那段經歷既危險又有趣。";
 	close;
 }
 
 moc_ruins,109,138,0	script	Diamond Young Man#moc	99,{
-	mes "[Young Man]";
-	mes "The undisputed queen of jewels has to be the Diamond. After looking at it just once, no one can deny its beauty.";
+	mes "[年輕男子]";
+	mes "寶石之王非鑽石莫屬。只要親眼看過一次，就沒有人能否認它的美麗。";
 	next;
-	mes "[Young Man]";
-	mes "Many factors determine its value, but the most important thing is its size.";
+	mes "[年輕男子]";
+	mes "鑽石的價值取決於許多因素，其中最重要的就是大小。";
 	next;
-	mes "[Young Man]";
-	mes "It should also be a perfect crystal, not cracked or chipped, if you want to sell the Diamond for a lot of zeny.";
+	mes "[年輕男子]";
+	mes "如果想賣出好價錢，鑽石還必須是完整晶體，不能有裂痕或缺角。";
 	next;
-	mes "[Young Man]";
-	mes "But look! The hardest stone in the world got broken in two!";
+	mes "[年輕男子]";
+	mes "可是你看！世界上最堅硬的石頭竟然裂成了兩半！";
 	next;
-	mes "[Young Man]";
-	mes "I know it's not the time to worry about some gemstones but.. this.. was my everything..";
+	mes "[年輕男子]";
+	mes "我知道現在不是煩惱寶石的時候……可是……這是我的全部……";
 	close;
 }
 
 morocc,54,251,0	script	Young Man#moc02	89,{
-	mes "[Drunken Young Man]";
-	mes "Wait a second..! Are you perhaps an adventurer? Welcome! How's your trip?";
-	mes "Heh heh~ Let me tell you a story. You know I just got out of that Tavern, there, huh?";
+	mes "[醉酒的年輕男子]";
+	mes "等一下……！你該不會是冒險者吧？歡迎！旅途還順利嗎？";
+	mes "嘿嘿～讓我告訴你一件事。我才剛從那邊的酒館出來呢，知道嗎？";
 	next;
-	mes "[Drunken Young Man]";
-	mes "I heard the Satan Morocc has revived. It just got out of cracking the time and the space blar... hic~";
+	mes "[醉酒的年輕男子]";
+	mes "我聽說夢羅克魔王復活了。牠打破了時間與空間……呃……嗝～";
 	next;
-	mes "[Drunken Young Man]";
-	mes "Ah... I kinda wanna see that Satan with my own eyes, but! I really shouldn't. I shouldn't even dream of seeing that Satan in person.";
+	mes "[醉酒的年輕男子]";
+	mes "啊……我其實很想親眼看看那個魔王，可是！我真的不該去。我連想都不該想親眼見到牠。";
 	next;
-	mes "[Drunken Young Man]";
-	mes "But I think there'd be nothing to lose if you, a person of bravery, who came through the wile desert try to find it, don't you think? Teehee~ Don't forget to buy me a drink when you find it!";
-	mes "Hic!";
+	mes "[醉酒的年輕男子]";
+	mes "不過，像你這樣勇闖荒涼沙漠的勇者，去找找看應該也沒什麼損失吧？嘻嘻～找到牠時別忘了請我喝一杯！";
+	mes "嗝！";
 	next;
-	mes "[Drunken Young Man]";
-	mes "Anyway, do you know where we are? I just had a little drink at a tavern, but all of a sudden, the whole town's disappeared when I got out.. or, some five hundred years have passed???!";
+	mes "[醉酒的年輕男子]";
+	mes "對了，你知道這裡是哪裡嗎？我只是在酒館喝了幾杯，出來時整座城鎮竟然消失了……還是說，已經過了五百年？？？！";
 	close;
 }
 
 moc_ruins,94,117,0	script	Pale Looking Young Man	48,{
-	mes "[Pale-looking Young Man]";
-	mes "... That day... I saw the bloody moon in the sky. It was too silent that it felt so spooky.";
+	mes "[臉色蒼白的年輕男子]";
+	mes "……那一天……我看見血紅色的月亮掛在天空。四周安靜得令人毛骨悚然。";
 	next;
-	mes "[Pale-looking Young Man]";
-	mes "Not even a whistle of dry wind, and the air so heavy and stuffy, I could hardly breathe.";
+	mes "[臉色蒼白的年輕男子]";
+	mes "連一絲沙漠乾風都沒有，空氣沉重又悶熱，讓我幾乎無法呼吸。";
 	next;
-	mes "[Pale-looking Young Man]";
-	mes "But then, Bang! It was right that time that I saw the enormous amount of smoke rising up at the Castle of Morocc with an earsplitting sound.";
+	mes "[臉色蒼白的年輕男子]";
+	mes "就在那時，轟然一聲！刺耳的巨響伴隨大量濃煙，從夢羅克城堡升起。";
 	next;
-	mes "[Pale-looking Young Man]";
-	mes "All happened so fast. The Oasis of the Castle was all dried up and the town was destroyed. And... and that voice... I heard a voice.";
+	mes "[臉色蒼白的年輕男子]";
+	mes "一切發生得太快了。城堡的綠洲瞬間乾涸，整座城鎮也遭到摧毀。還有……那個聲音……我聽見了一個聲音。";
 	next;
-	mes "[Pale-looking Young Man]";
-	mes "Blood... Blood is what it takes to pay for the soul... and that dark sound of laughter...";
-	mes "Aah!!! It's... It's still ringing in my ears!!! Aahhhhh!!!!";
+	mes "[臉色蒼白的年輕男子]";
+	mes "血……靈魂必須以鮮血作為代價……還有那陰森的笑聲……";
+	mes "啊啊！！！那個聲音……至今仍在我耳邊迴盪！！！啊啊啊啊！！！！";
 	next;
-	mes "- It'd be better not to disturb him anymore -";
+	mes "－我們最好別再打擾他了－";
 	close;
 }
 
 moc_ruins,115,82,0	script	Little Girl#moc	703,{
-	mes "[Little Girl]";
-	mes "-Crying-";
+	mes "[小女孩]";
+	mes "－哭泣－";
 	next;
-	mes "[Little Girl]";
-	mes "I'm so scared! Where's mom and dad...! hhooooo... Where's our house...";
+	mes "[小女孩]";
+	mes "我好害怕！爸爸和媽媽在哪裡……！嗚嗚嗚……我們的家在哪裡……";
 	next;
-	mes "[Little Boy]";
-	mes "Please stop crying, Eliese... You could even faint if you cry all day long, you know...";
+	mes "[小男孩]";
+	mes "伊莉絲，別再哭了……如果整天一直哭，妳可能會昏倒的……";
 	next;
-	mes "[Little Girl]";
-	mes "No! No... Mommy... Daddy....";
+	mes "[小女孩]";
+	mes "不要！不要……媽媽……爸爸……";
 	close;
 }
 
 moc_ruins,118,82,1	script	Little Boy#moc	706,{
-	mes "[Little Boy]";
-	mes "............... Let's stop crying, Eliese...";
+	mes "[小男孩]";
+	mes "………………別哭了，伊莉絲……";
 	next;
-	mes "[Little Girl]";
-	mes "Nooooooo... Mommy... Daddy....!!";
+	mes "[小女孩]";
+	mes "不要啊啊啊……媽媽……爸爸……！！";
 	next;
-	mes "[Little Boy]";
-	mes "Mom and Dad are now...";
+	mes "[小男孩]";
+	mes "爸爸和媽媽現在已經……";
 	next;
-	mes "[Little Girl]";
-	mes "No...... noooooo...";
+	mes "[小女孩]";
+	mes "不……不要啊……";
 	next;
-	mes "[Little Boy]";
-	mes "Right, you love ice-cream, don't you? I.. I can get you an ice-cream if you stop crying. Don't cry, Eliese, please.. Ok? Don't...";
+	mes "[小男孩]";
+	mes "對了，妳最喜歡吃冰淇淋，對吧？只要妳不哭……我、我就去買冰淇淋給妳。拜託別哭了，伊莉絲，好嗎？不要……";
 	close;
 }
 
 moc_ruins,121,116,4	script	Picky Lady#moc	66,{
 	mes "[Syvia]";
-	mes "The fields of Rune-Midgarts are infested with wild and dangerous monsters..But, you've got to admit a bunch of them are soooo cute!";
-	mes "You know, like how Spore sticks out its tongue after you kill it..";
+	mes "盧恩米德加茲的原野上到處都是危險的野生魔物……不過，你也得承認其中有些真的超級可愛！";
+	mes "例如，蘑菇被打倒時會吐出舌頭……";
 	next;
 	mes "[Syvia]";
-	mes "Or, how little Picky wears that tiny egg shell sometimes?..";
+	mes "或是小小的鳥蛋有時還會頂著蛋殼……";
 	next;
 	mes "[Syvia]";
-	mes "I can't believe what just has happened.. Our town used to be the one with those cute little monsters, not that kinda of vicious dreadful Evil sleeping in! Whew...";
+	mes "真不敢相信竟然發生了這種事……我們的城鎮以前明明有那些可愛的小魔物，現在卻被如此兇惡可怕的邪惡存在侵擾！唉……";
 	next;
 	mes "[Syvia]";
-	mes "I'm so scared... I just wanna ease my mind watching over those cute little Porings...";
+	mes "我好害怕……只想看看那些可愛的小波利，讓自己安心一點……";
 	next;
-	switch(select("What about Angeling?:How about Ghostring?:Quit Conversation")) {
+	switch(select("關於 Angeling:關於 Ghostring:結束對話")) {
 	case 1:
 		mes "[Syvia]";
-		mes "Ooh! Angeling is just like Poring, except it has angel wings! Of course, I don't know if they can actually fly..";
+		mes "喔！天使波利和波利很像，只是多了一對天使翅膀！當然，我也不知道牠們到底會不會飛……";
 		next;
 		mes "[Syvia]";
-		mes "Angelings are rarely seen, but can be found among large groups of Porings living in one of the fields south of Prontera.";
-		mes "Angeling is a high level monster with Holy property, so it's immune to most magic, aside from spells that have Neutral or Shadow attack properties.";
+		mes "天使波利非常罕見，但在普隆德拉南方某張原野地圖上，成群的波利之中偶爾能找到牠們。";
+		mes "天使波利是高等級的聖屬性魔物，因此能免疫大部分魔法，只有無屬性或暗屬性的攻擊魔法例外。";
 		next;
 		mes "[Syvia]";
-		mes "Hehe~ Don't you think I know a lot about Porings? I love them soooo much";
+		mes "嘿嘿～你不覺得我很了解波利嗎？我真的超級喜歡牠們！";
 		next;
 		mes "[Syvia]";
-		mes "Hehe... Poring... Hee......";
+		mes "嘿嘿……波利……嘻嘻……";
 		close;
 	case 2:
 		mes "[Syvia]";
-		mes "Ghostring is an evil ghost Poring. It's rarely seen, but can be found among mass groups of Porings living in one of the fields south of Prontera.";
+		mes "幽靈波利是邪惡的幽靈波利。牠十分罕見，但在普隆德拉南方某張原野地圖上，成群的波利之中偶爾能找到牠。";
 		next;
 		mes "[Syvia]";
-		mes "Ghostring is a high-leveled monster with the Ghost property, so it can withstand all physical attacks.";
-		mes "Damage can only be caused to Ghostring through magic spells or weapons with an a specific property.";
+		mes "幽靈波利是高等級的念屬性魔物，因此能抵擋所有物理攻擊。";
+		mes "只有使用魔法或具備特定屬性的武器，才能對幽靈波利造成傷害。";
 		next;
 		mes "[Syvia]";
-		mes "Hehe~ Don't you think I know a lot about Porings? I love them soooo much~";
+		mes "嘿嘿～你不覺得我很了解波利嗎？我真的超級喜歡牠們～";
 		next;
 		mes "[Syvia]";
-		mes "Hehe... Poring... Teehee......";
+		mes "嘿嘿……波利……嘻嘻……";
 		close;
 	case 3:
 		mes "[Syvia]";
-		mes "Hehe... Poring... Teehee......";
+		mes "嘿嘿……波利……嘻嘻……";
 		close;
 	}
 }
 
 moc_ruins,155,107,4	script	Ant Man#moc	47,{
 	mes "[Akira]";
-	mes "Hey, you. Did you cross the desert?";
+	mes "喂，你。你有穿越沙漠嗎？";
 	next;
 	mes "[Akira]";
-	mes "When you walk through the desert about one map North and 3 maps East, you'll find the entrance to Ant Hell.";
+	mes "穿越沙漠後往北走一張地圖，再往東走三張地圖，就能找到螞蟻地獄的入口。";
 	next;
 	mes "[Akira]";
-	mes "There are two different entrances to the Ant Hell. When you get inside, the 1st and the 2nd underground levels of winding looking caves are connected to each other.";
+	mes "螞蟻地獄有兩個不同的入口。進入後，蜿蜒洞窟的第一層與第二層彼此相通。";
 	next;
 	mes "[Akira]";
-	mes "I'm really wondered how those entrances are after the horrible destruction, but I can't go out.. If you ever hear anything about it, please get me informed.";
+	mes "我很想知道那場可怕的災難後，入口變成什麼樣子了，可是我無法外出……如果你打聽到任何消息，請告訴我。";
 	next;
-	switch(select("About 'Ant Hell':About Ants:End Conversation")) {
+	switch(select("關於「螞蟻地獄」:關於螞蟻:結束對話")) {
 	case 1:
 		mes "[Akira]";
-		mes "That cave is sure a dangerous hell, sticky and all... There are 2 underground levels.";
-		mes "Just head East till you see the bridge which connects to the Payon Forest.";
+		mes "那座洞窟簡直是危險的地獄，到處又黏又濕……總共有兩層地下區域。";
+		mes "只要一路往東走，直到看見通往斐揚森林的橋。";
 		next;
 		mes "[Akira]";
-		mes "In the map right before that bridge, head north to find the entrance to Ant Hell, though I'm not sure if it's still there.";
+		mes "在橋前一張地圖往北走，就能找到螞蟻地獄的入口，不過我不確定它現在是否還存在。";
 		close;
 	case 2:
 		mes "[Akira]";
-		mes "Ant Hell is swarming with Ant monsters. You'll notice that they all classed with different names...";
+		mes "螞蟻地獄裡有大量螞蟻魔物。你會發現牠們依照種類有不同的名稱……";
 		next;
 		mes "[Akira]";
-		mes "Andre is the weakest, Piere is comparatively average, and Deniro is the strongest Ant. Keep that in mind so you can fight the Ants suitable to your level.";
+		mes "安德烈最弱，皮耶爾的實力普通，而迪諾則是最強的螞蟻。記住這些差異，選擇適合自己等級的對手。";
 		next;
 		mes "[Akira]";
-		mes "Andre is colored in Ivory, Yellowish Green is Piere, and the Red one is Deniro.";
-		mes "It's really easy to distinguish those from Bitata, the common ants because they look very different.";
+		mes "安德烈呈象牙白色，皮耶爾是黃綠色，而紅色的就是迪諾。";
+		mes "牠們的外觀和普通螞蟻畢塔塔差異很大，所以很容易辨認。";
 		next;
 		mes "[Akira]";
-		mes "Oh, and those ants are greedy as Porings and will try to steal your items, so keep that in mind.";
+		mes "另外，那些螞蟻和波利一樣貪心，會試圖偷走你的物品，記得提高警覺。";
 		next;
 		mes "[Akira]";
-		mes "If you ever, could cross the desert without any disturbances from the Satan...";
+		mes "如果有一天，你能不受魔王干擾地穿越沙漠……";
 		close;
 	case 3:
 		mes "[Akira]";
-		mes "There's also an old man called Guias, the spirit of the earth. He's pretty hard to deal with.";
+		mes "裡面還有一位名叫古亞斯的老人，也就是大地精靈。他可不是容易對付的傢伙。";
 		next;
 		mes "[Akira]";
-		mes "Sharp teeth and strong jaws of the ants would be something that you should be careful of, but the shovelling skills of that old grandpa is very strong that you should watch out.";
+		mes "螞蟻的尖牙和強壯顎部固然需要小心，但那位老爺爺的鏟土本領更是厲害，千萬要提防。";
 		next;
 		mes "[Akira]";
-		mes "...Well, what am I talking about? What is left to be afraid when the Satan of Morocc is revived? Huh..huhhuh...";
+		mes "……唉，我到底在說什麼？既然夢羅克魔王都復活了，還有什麼值得害怕的？呵……呵呵……";
 		close;
 	}
 }
 
 moc_ruins,143,43,4	script	Assassin Boy#moc	118,{
-	mes "[Slayer Kid]";
-	mes "Unbeatable in man-to-man fights, Assassins always overcome their enemies! Erm, always overcome their enemies without a trace.";
+	mes "[小殺手]";
+	mes "在一對一戰鬥中所向無敵的 Assassin，總能擊敗敵人！呃，是不留痕跡地擊敗敵人。";
 	next;
-	mes "[Slayer Kid]";
-	mes "But what did they do when this destruction happened in Morocc!!!";
+	mes "[小殺手]";
+	mes "可是夢羅克發生這場災難時，他們到底在做什麼！！！";
 	next;
-	switch(select("?????:Where I can find the Assassin clan?:End Conversation")) {
+	switch(select("?????:Assassin 一族在哪裡？:結束對話")) {
 	case 1:
-		mes "[Slayer Kid]";
-		mes "I hear Assassins practice killing people, quietly and stealthfully..";
+		mes "[小殺手]";
+		mes "聽說 Assassin 專門練習如何悄無聲息、神不知鬼不覺地殺人……";
 		next;
-		mes "[Slayer Kid]";
-		mes "I left home three years ago, and have been searching for their secret base ever since...";
-		mes "Are they really that invisible?!";
+		mes "[小殺手]";
+		mes "我三年前離開家鄉，從那時起就一直在尋找他們的秘密基地……";
+		mes "他們真的隱密到那種程度嗎？！";
 		next;
-		mes "[Slayer Kid]";
-		mes "Well.. Maybe it'd too late now..";
-		mes "Now that the whole town's destroyed... I don't even care what happens next...";
+		mes "[小殺手]";
+		mes "唉……或許現在已經太遲了……";
+		mes "整座城鎮都被摧毀了……我已經不在乎接下來會發生什麼……";
 		close;
 	case 2:
-		mes "[Slayer Kid]";
-		mes "You know what...";
-		mes "It seemed to be impossible to find.";
+		mes "[小殺手]";
+		mes "你知道嗎……";
+		mes "看來根本不可能找得到。";
 		next;
-		mes "[Slayer Kid]";
-		mes "Well, I hear that if you leave this town and go 2 maps east, and then 2 maps South, you should be able to find it..";
+		mes "[小殺手]";
+		mes "聽說離開這座城鎮後往東走兩張地圖，再往南走兩張地圖，就有機會找到……";
 		next;
-		mes "[Slayer Kid]";
-		mes "The 'Mirage Tower,' the head building of Sograt Desert, is supposed to appear in this awesome sandstorm! But, I still haven't found it.";
+		mes "[小殺手]";
+		mes "據說 Sograt 沙漠的主要建築「Mirage Tower」會在這場驚人的沙塵暴中出現！可是我到現在還沒找到。";
 		next;
-		mes "[Slayer Kid]";
-		mes "If you find them, and the clan master thinks you're qualified, you can become an Assassin! Or, at least, I think..";
+		mes "[小殺手]";
+		mes "如果你找到他們，而且首領認為你具備資格，就能成為 Assassin！至少我是這麼認為的……";
 		next;
-		mes "[Slayer Kid]";
-		mes "And I hear the coolest Assassin of them all is the Assassin Cross! But, that's even a bigger mystery~ You won't be able to see them unless you're a great thief!";
+		mes "[小殺手]";
+		mes "我還聽說最厲害的 Assassin 是 Assassin Cross！不過那就更加神祕了～除非你是非常出色的盜賊，否則根本見不到他們！";
 		next;
-		mes "[Slayer Kid]";
-		mes "But then... What the hell were they doing when Morocc was destroyed?!!!";
+		mes "[小殺手]";
+		mes "話說回來……夢羅克被摧毀時，他們到底在搞什麼鬼？！！！";
 		close;
 	case 3:
-		mes "[Slayer Kid]";
-		mes "Assassin is one of the advanced jobs for Thief, and specializes in fighting with Neutral and Poison property attacks.";
+		mes "[小殺手]";
+		mes "Assassin 是 Thief 的進階職業之一，擅長使用無屬性與毒屬性攻擊。";
 		next;
-		mes "[Slayer Kid]";
-		mes "They're also very sneaky! I hear that they're able to cloak so that no one can see them!";
+		mes "[小殺手]";
+		mes "他們也非常擅長隱匿！聽說能使用 Cloaking，讓別人完全看不見自己！";
 		next;
-		mes "[Slayer Kid]";
-		mes "But then... What the hell were they doing when Morocc was destroyed?!!!";
+		mes "[小殺手]";
+		mes "話說回來……夢羅克被摧毀時，他們到底在搞什麼鬼？！！！";
 		close;
 	}
 }
 
 moc_ruins,173,141,4	script	Dimitri#moc	49,{
 	mes "[Dimitri]";
-	mes "The desert of Morocc has the highest average temperature in Midgard. You might as well think twice before you sit on the sand in the middle of the desert, cause your ass will be toasted.";
+	mes "夢羅克沙漠是 Midgard 平均氣溫最高的地方。在沙漠中央坐下之前最好三思，否則你的屁股可會被烤熟。";
 	next;
-	switch(select("About the desert sands:About the remedy for Fatigue:End Conversation")) {
+	switch(select("關於沙漠的沙:關於消除疲勞的方法:結束對話")) {
 	case 1:
 		mes "[Dimitri]";
-		mes "......What I mean is that...";
-		mes "It seems like it should be all burnt, but it's not!";
+		mes "……我的意思是……";
+		mes "沙子看起來應該很燙，實際上卻不會！";
 		next;
 		mes "[Dimitri]";
-		mes "You can sit down and take a rest whenever you need to and your ass won't burn. I guess the Morocc sand doesn't conduct heat as much as it should.";
+		mes "你隨時都能坐下休息，屁股也不會被燙傷。我想夢羅克的沙子似乎沒有想像中那麼容易傳熱。";
 		next;
 		mes "[Dimitri]";
-		mes "That's why everyone could recover the HP and SP in the middle of desert.";
+		mes "所以大家才能在沙漠中央坐下來恢復 HP 和 SP。";
 		next;
 		mes "[Dimitri]";
-		mes "Now I come to think of it, maybe the reason why Morocc has exceptionally high average temperature is because that Satan is sealed within.";
+		mes "現在想想，或許夢羅克平均氣溫特別高，就是因為魔王被封印在這片土地之下。";
 		close;
 	case 2:
 		mes "[Dimitri]";
-		mes "Recovery!";
-		mes "That's what the potions are for!";
-		mes "Red Potions have become steadily popular since they're so affordable, even though they only recover a little bit of HP.";
+		mes "恢復！";
+		mes "這就是藥水的用途！";
+		mes "紅色藥水價格實惠，即使只能恢復少量 HP，仍然一直很受歡迎。";
 		next;
 		mes "[Dimitri]";
-		mes "Try this bottle of ice-cold potion when you go into the Oasis around the Pyramid...";
-		mes "Yeah.. you want this bad.. but the situation's not good...";
+		mes "前往金字塔附近的綠洲時，試試這瓶冰涼的藥水吧……";
+		mes "是啊……你一定很想要……但現在情況不太妙……";
 		close;
 	case 3:
 		mes "[Dimitri]";
-		mes "Sometimes 'Milk' comes out of 'PecoPeco's Egg.' Now..";
-		mes "I'm not sure how the cow's milk comes out of some bird's egg...";
+		mes "有時候，從「PecoPeco 的蛋」裡竟然會出現「牛奶」。";
+		mes "我實在不明白，為什麼牛奶會從某種鳥類的蛋裡跑出來……";
 		next;
 		mes "[Dimitri]";
-		mes "I may not be a man of science, but how is that even possible?.";
-		mes "I mean, did the Milk come prepackaged with the egg, or did it get in there somehow?..";
-		mes "Oh, whatever.. It's just not the time for this.";
+		mes "我雖然不是科學家，但這種事怎麼可能發生？";
+		mes "我是說，牛奶難道是和蛋一起包裝好的，還是用什麼方法裝進去的？……";
+		mes "算了……現在不是討論這種事的時候。";
 		close;
 	}
 }
 
 moc_ruins,174,120,4	script	Fly Man#moc	54,{
 	mes "[Armani]";
-	mes "Ooh, Woooowwww.";
+	mes "哦，哇啊啊啊。";
 	next;
 	mes "[Armani]";
-	mes "I... I really saw it.... The Fly Lord gets shattered in pieces in a blink of an eye...";
+	mes "我……我真的看見了……那位飛行之王竟然在一瞬間就被打得粉碎……";
 	next;
 	mes "[Armani]";
-	mes "What is really going on? Would it be possible for us to survive??";
+	mes "到底發生什麼事了？我們真的有辦法活下去嗎？？";
 	next;
-	switch(select("The Fly Lord?!")) {
+	switch(select("飛行之王？！")) {
 	case 1:
 		mes "[Armani]";
-		mes "Yes, yes! I'm talking about the Dragon Fly, master of all flies!!";
-		mes "The Dragon Fly is a special one that stays in the North-east of the town.";
+		mes "沒錯，沒錯！我說的就是 Dragon Fly，所有蒼蠅的王者！！";
+		mes "Dragon Fly 是一種特殊魔物，棲息在城鎮東北方。";
 		next;
 		mes "[Armani]";
-		mes "It's so much stronger than the other flies.";
+		mes "牠比其他蒼蠅強大得多。";
 		next;
 		mes "[Armani]";
-		mes "And when you kill it, there's even a chance that you might earn a ^880000Clip^000000 item!";
+		mes "而且打倒牠時，還有機會取得 ^880000Clip^000000 道具！";
 		next;
 		mes "[Armani]";
-		mes "Anyways, don't you think the Satan Morocc is so cruel?";
-		mes "They may not be the same kind, but still isn't it cruel to take that monster's soul with a single blow?";
+		mes "話說回來，你不覺得夢羅克魔王太殘忍了嗎？";
+		mes "雖然牠們不是同一種生物，但一擊就奪走那隻魔物的性命，難道不殘忍嗎？";
 		next;
 		mes "[Armani]";
-		mes "What should we do when this dreadful evil has come to life again!";
+		mes "這個可怕的邪惡存在再次復活，我們究竟該怎麼辦！";
 		close;
 	}
 }
 
 moc_ruins,173,70,4	script	Uncle Morocc#moc	48,{
 	mes "[Phlanette]";
-	mes "Morocc is located in an extremely dry region, surrounded by desert.";
-	mes "No place in the world is as hot as Morocc.";
+	mes "夢羅克位於極度乾燥的地區，四周都被沙漠環繞。";
+	mes "世界上沒有比夢羅克更炎熱的地方了。";
 	next;
 	mes "[Phlanette]";
-	mes "I have a hunch that this hot and dry climate in Morocc is because of that Satan sealed deeper underground for so long.";
+	mes "我猜夢羅克如此炎熱乾燥，是因為那個魔王長年被封印在地底深處。";
 	next;
-	switch(select("Tell me about the desert.:Quit Conversation")) {
+	switch(select("告訴我沙漠的事。:結束對話")) {
 	case 1:
 		mes "[Phlanette]";
-		mes "Um.. I'll briefly tell ya about the desert if you want to know.";
-		mes "Due to low annual rainfall, low humidity and high evaporation rate, little vegetation can be found in the desert.";
+		mes "嗯……如果你想知道，我可以簡單介紹一下沙漠。";
+		mes "由於年降雨量低、濕度低且蒸發率高，沙漠中的植物非常稀少。";
 		next;
 		mes "[Phlanette]";
-		mes "Nonetheless, there are a few hardy plants that can survive and grow in the desert.";
+		mes "即使如此，仍有少數耐旱植物能在沙漠中生存與生長。";
 		next;
 		mes "[Phlanette]";
-		mes "Unfortunately some of those plants growing around Morocc have been mutated into monsters.";
-		mes "One of those is Muka, the mutated cactus..";
+		mes "遺憾的是，生長在夢羅克周圍的部分植物已經變異成魔物。";
+		mes "其中一種就是變異仙人掌 Muka……";
 		next;
 		mes "[Phlanette]";
-		mes "However, now that the Satan has revived, no one's sure of what changes would be made in the life cycles of Morocc.";
+		mes "然而，既然魔王已經復活，沒有人能確定夢羅克的生態將會產生什麼變化。";
 		close;
 	case 2:
 		mes "[Phlanette]";
-		mes "Here and there!";
-		mes "Sand everywhere...";
-		mes "Oh, I curse you, the desert of Morocc!!";
-		mes "Damn you!";
+		mes "到處都是！";
+		mes "滿地都是沙……";
+		mes "啊，我詛咒你，夢羅克沙漠！！";
+		mes "可惡！";
 		next;
 		mes "[Phlanette]";
-		mes "But our of all this hatred, I didn't want it to be completely destroyed...";
+		mes "儘管我對這裡充滿怨恨，卻也不希望它徹底毀滅……";
 		next;
 		mes "[Phlanette]";
-		mes "How come it's never possible to know its value while it's still around?";
+		mes "為什麼總是要等到失去之後，才懂得珍惜呢？";
 		close;
 	}
 }
 
 moc_fild16,199,212,4	script	 Uncle Assassin#moc	55,{
 	mes "[Hashisid]";
-	mes "...Assassins are trained";
-	mes "to approach their enemies stealthily,";
-	mes " as well as";
-	mes "to shroud their intent.";
-	mes "For this purpose,";
-	mes "we never";
-	mes "look our targets in the eye.";
+	mes "……Assassin 接受的訓練，";
+	mes "是悄悄接近敵人，";
+	mes "同時也要";
+	mes "隱藏自己的意圖。";
+	mes "為了達成這個目的，";
+	mes "我們絕不";
+	mes "直視目標的雙眼。";
 	next;
-	switch(select("Notion of Assassin:Quit Conversation")) {
+	switch(select("Assassin 的理念:結束對話")) {
 	case 1:
 		mes "[Hashisid]";
-		mes "Well, then..";
-		mes "I'll tell you what it is!";
-		mes "Assassins ..";
-		mes "may be commonly known as";
-		mes "infiltrators and murderers";
-		mes "who kill without remorse.";
+		mes "那麼……";
+		mes "我就告訴你吧！";
+		mes "刺客……";
+		mes "一般人可能認為他們是";
+		mes "潛入者與殺手，";
+		mes "是毫無悔意的殺人者。";
 		next;
 		mes "[Hashisid]";
-		mes "In actuality,";
-		mes "the Assassin clan";
-		mes "is forbidden to harm innocent people,";
-		mes "or at least,";
-		mes "not without good reason";
+		mes "但事實上，";
+		mes "Assassin 一族";
+		mes "禁止傷害無辜的人，";
+		mes "至少，";
+		mes "沒有正當理由就絕不允許。";
 		next;
 		mes "[Hashisid]";
-		mes "Our true directive is to assassinate evil creatures,";
-		mes "and to use our stealth to gather intelligence";
-		mes "for the good of all Rune-Midgarts.";
+		mes "我們真正的使命是暗殺邪惡生物，";
+		mes "並利用潛行能力蒐集情報，";
+		mes "為整個盧恩米德加茲帶來福祉。";
 		close;
 	case 2:
 		mes "[Hashisid]";
-		mes "Once upon a time,";
-		mes "our ancestors would";
-		mes "smoke tobacco called 'Hashish'";
-		mes "before performing their duties.";
-		mes "However, we no longer do so,";
-		mes "since insect or animal monsters are";
-		mes "very sensitive to the smell.";
+		mes "很久以前，";
+		mes "我們的祖先會";
+		mes "吸食一種名為「Hashish」的煙草，";
+		mes "再開始執行任務。";
+		mes "不過，我們現在已經不這麼做了，";
+		mes "因為昆蟲或動物類魔物";
+		mes "對氣味非常敏感。";
 		next;
 		mes "[Hashisid]";
-		mes "We strictly prohibit";
-		mes "smoking or eating";
-		mes "anything that has";
-		mes "strong smell...";
-		mes "If you ever,";
-		mes "try eating those";
-		mes "smelly garlic bread with spices,";
+		mes "我們嚴格禁止";
+		mes "吸食或食用";
+		mes "任何帶有";
+		mes "強烈氣味的東西……";
+		mes "如果你";
+		mes "試著吃下那些";
+		mes "帶有濃烈氣味與香料的大蒜麵包，";
 		next;
 		mes "[Hashisid]";
-		mes "and try hiding against";
-		mes "those wild boars or wolves,";
-		mes "believe me,";
-		mes "you'll be ripped in pieces.";
+		mes "再躲到";
+		mes "野豬或狼群附近，";
+		mes "相信我，";
+		mes "你一定會被撕成碎片。";
 		close;
 	}
 }
 
 moc_fild16,211,254,4	script	Assassin#07rhea_30	118,{
 	mes "[La Conte]";
-	mes "Once Thiefs are promoted";
-	mes "to Assassins, which is very professional";
-	mes "they will be able to vary their battle style.";
-	mes "their battle style.";
-	mes "There are 2 main battle styles available to Assassins.";
-	mes "They may either wield dual daggers,";
-	mes "or fight with a set of Katars!";
+	mes "盜賊晉升";
+	mes "成為專業的 Assassin 之後，";
+	mes "就能採用不同的戰鬥風格。";
+	mes "戰鬥風格。";
+	mes "Assassin 主要有兩種戰鬥風格。";
+	mes "可以選擇雙持短劍，";
+	mes "或使用一對拳刃戰鬥！";
 	next;
-	switch(select("Specialty of Katar:Specialty of Dual Daggers:Quit Conversation")) {
+	switch(select("拳刃的特性:雙持短劍的特性:結束對話")) {
 	case 1:
 		mes "[La Conte]";
-		mes "A set of Katars is";
-		mes "worn on both of the hands,";
-		mes "and allows Assassins";
-		mes "to quickly slash their enemies.";
-		mes "Anyone can buy a basic set of Katars";
-		mes "in Morocc somewhere.";
-		mes "Of course, only Assassins can use them.";
+		mes "拳刃是一種";
+		mes "雙手都要裝備的武器，";
+		mes "能讓 Assassin";
+		mes "迅速斬擊敵人。";
+		mes "任何人都能在夢羅克某處";
+		mes "買到基本款拳刃。";
+		mes "當然，只有 Assassin 能使用。";
 		next;
 		mes "[La Conte]";
-		mes "The right Katar";
-		mes "usually does more damage,";
-		mes "while the left Katar";
-		mes "is used for the follow-through.";
-		mes "But since Katars are equipped on both hands,";
-		mes "you can't equip a shield or an extra weapon.";
+		mes "右手的拳刃";
+		mes "通常能造成較高傷害，";
+		mes "左手的拳刃";
+		mes "則用來追加攻擊。";
+		mes "不過，拳刃需要雙手裝備，";
+		mes "因此無法再裝備盾牌或其他武器。";
 		next;
 		mes "[La Conte]";
-		mes "Compared to Dual Daggers,";
-		mes "Katars have faster attack speed.";
-		mes "Also, the ^663399Sonic Blow^000000 skill";
-		mes "can only be used with Katars.";
+		mes "與雙持短劍相比，";
+		mes "拳刃的攻擊速度更快。";
+		mes "此外，^663399音速投擲^000000 技能";
+		mes "只能使用拳刃施展。";
 		next;
 		mes "[La Conte]";
-		mes "You can learn the Sonic Blow skill";
-		mes "at ^663399Level 4 Katar Mastery^000000.";
-		mes "If you're an Assassin,";
-		mes "it's a handy skill to know.";
+		mes "你可以在";
+		mes "^663399拳刃修練 4 級^000000 時學會音速投擲。";
+		mes "如果你是 Assassin，";
+		mes "這會是非常實用的技能。";
 		next;
 		mes "[La Conte]";
-		mes "Sonic Blow is the skill";
-		mes "that inflicts 8 continuous hits of";
-		mes "Neutral damage.";
+		mes "音速投擲是一種";
+		mes "能連續造成 8 次";
+		mes "無屬性傷害的技能。";
 		close;
 	case 2:
 		mes "[La Conte]";
-		mes "Dual Daggers";
-		mes "enables you to equip";
-		mes "2 different kinds of Daggers";
-		mes "at the same time.";
-		mes "Of course,";
-		mes "there are other weapons you can equip";
-		mes "aside from daggers,";
+		mes "雙持短劍";
+		mes "讓你能同時裝備";
+		mes "兩把不同種類的短劍。";
+		mes "同時裝備。";
+		mes "當然，";
+		mes "你也能裝備其他武器，";
+		mes "不一定非得使用短劍，";
 		next;
 		mes "[La Conte]";
-		mes "but they'll probably";
-		mes "be lacking in attack speed.";
-		mes "So I suggest daggers.";
-		mes "Also, without a dagger";
-		mes "in your right hand,";
-		mes " you won't be able to use";
-		mes "the ^663399Double Attack^000000 skill.";
+		mes "但那些武器的";
+		mes "攻擊速度可能會比較慢。";
+		mes "所以我還是推薦使用短劍。";
+		mes "另外，如果右手";
+		mes "沒有裝備短劍，";
+		mes "就無法使用";
+		mes "^663399二刀連擊^000000 技能。";
 		next;
 		mes "[La Conte]";
-		mes "So with Dual Daggers,";
-		mes "you would have a double attack";
-		mes "with the right hand dagger,";
-		mes " and a single attack with your left hand weapon.";
+		mes "因此使用雙持短劍時，";
+		mes "右手短劍會發動二連擊，";
+		mes "而左手武器";
+		mes "則會發動一次攻擊。";
 		next;
 		mes "[La Conte]";
-		mes "So that's three strikes";
-		mes "in one blow!";
-		mes "You can't argue";
-		mes "against that kind of damage!";
+		mes "這樣總共就是三次斬擊，";
+		mes "一次攻擊就能打出三下！";
+		mes "這種傷害";
+		mes "可不是隨便說說的！";
 		close;
 	case 3:
 		mes "[La Conte]";
-		mes "Hopefully";
-		mes "you will make good use of";
-		mes "the weapons at your disposal.";
-		mes "Remember";
-		mes "the importance of";
-		mes "strategy and";
-		mes "planning your attacks.";
+		mes "希望你";
+		mes "能善用手邊的";
+		mes "各種武器。";
+		mes "請記住，";
+		mes "策略與";
+		mes "規劃攻擊";
+		mes "同樣非常重要。";
 		close;
 	}
 }
@@ -718,18 +718,18 @@ moc_fild16,211,254,4	script	Assassin#07rhea_30	118,{
 //Bartender
 /*
 morocc_in,166,76,3	script	Bartender#02	46,{
-	mes "[Bartender]";
-	mes "What are you going to order?";
+	mes "[酒保]";
+	mes "你想點什麼？";
 	next;
-	switch(select("Tropical Sograt:Vermilion on the Beach:Nothing.")) {
+	switch(select("熱帶 Sograt:海灘緋紅:不用了。")) {
 	case 1:
 		if (Zeny >= 1000 ) {
 			set Zeny, Zeny-1000;
 			getitem 12112,1;
-			mes "[Bartender]";
-			mes "Here you go.";
-			mes "Fruits are major ingredients,";
-			mes "but don't drink too much.";
+			mes "[酒保]";
+			mes "您的飲料。";
+			mes "主要原料是水果，";
+			mes "不過別喝太多。";
 			close;
 		}
 		break;
@@ -737,21 +737,21 @@ morocc_in,166,76,3	script	Bartender#02	46,{
 		if (Zeny >= 1000 ) {
 			set Zeny, Zeny-1000;
 			getitem 12113,1;
-			mes "[Bartender]";
-			mes "Here you go.";
-			mes "but don't drink too much.";
+			mes "[酒保]";
+			mes "您的飲料。";
+			mes "不過別喝太多。";
 			close;
 		}
 		break;
 	case 3:
-		mes "[Bartender]";
-		mes "Hmm...";
+		mes "[酒保]";
+		mes "嗯……";
 		close;
 	}
-	mes "[Bartender]";
-	mes "Are you asking me to give it for free?";
-	mes "You are one crazy person.";
-	mes "Don't even think about drinking if you don't have 1,000 zeny.";
+	mes "[酒保]";
+	mes "你是要我免費請你喝嗎？";
+	mes "你這人還真奇怪。";
+	mes "沒有 1,000 Zeny 就別想喝。";
 	close;
 }
 */
@@ -759,16 +759,16 @@ morocc_in,166,76,3	script	Bartender#02	46,{
 // Assassin Guild Guards
 //===================================================
 moc_fild16,195,281,4	script	Assassin Guardian#1::SinGuard	707,{
-	mes "[Assassin Guardian]";
+	mes "[刺客守衛]";
 	if(BaseJob == Job_Assassin) {
-		mes "Welcome.";
+		mes "歡迎光臨。";
 		close;
 	}
 	set .@temp, rand(1,4);
 	if(.@temp == 1) mes "........";
-	if(.@temp == 2) mes "Hmmm..........";
-	if(.@temp == 3) mes "Hmmm... you shouldn't be here.....";
-	if(.@temp == 4) mes "You're trespassing on forbidden grounds.......";
+	if(.@temp == 2) mes "嗯…………";
+	if(.@temp == 3) mes "嗯……你不應該來這裡……";
+	if(.@temp == 4) mes "你已經擅闖禁地了……";
 	close;
 }
 

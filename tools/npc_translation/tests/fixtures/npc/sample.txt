@@ -1,0 +1,11 @@
+prontera,150,150,4 script HadePanda_Test 4_M_01,{
+    mes "Welcome to Prontera.";
+    mes "Value %0.2f {player} $(.@name$) %1$s";
+    mes "Please wait here.";
+    menu "Open shop",L_Shop,"Leave",L_Leave;
+L_Shop:
+    mes "Shop is open.";
+    close;
+L_Leave:
+    close;
+}

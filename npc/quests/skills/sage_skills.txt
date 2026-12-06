@@ -163,7 +163,7 @@ yuno_in03,176,24,3	script	Mischna	755,{
 		mes "Good day, I'm Mishuna, one";
 		mes "of the instructors here in the";
 		mes "Schweicherbil Magic Academy.";
-		mes "How may I be of service?";
+		mes "有什麼需要為你服務的嗎？";
 		next;
 		select("I seek new knowledge.");
 		mes "[Mishuna]";

@@ -2,9 +2,12 @@
 // For more information, see LICENCE in the main folder
 
 #include "battle.hpp"
+#include <common/encoding.hpp>
 
 #include <cmath>
 #include <cstdlib>
+#include <sstream>
+#include <string>
 
 #include <common/cbasetypes.hpp>
 #include <common/ers.hpp>
@@ -12247,7 +12250,6 @@ void battle_adjust_conf()
  *-------------------------------------*/
 int32 battle_config_read(const char* cfgName)
 {
-	FILE* fp;
 	static int32 count = 0;
 
 	if (count == 0)
@@ -12255,42 +12257,36 @@ int32 battle_config_read(const char* cfgName)
 
 	count++;
 
-	fp = fopen(cfgName,"r");
-	if (fp == nullptr)
-		ShowError("找不到檔案：%s。\n", cfgName);
-	else {
-		char line[1024], w1[1024], w2[1024];
-
-		while(fgets(line, sizeof(line), fp)) {
+	std::string fileText;
+	if (!hadepanda_read_text_file(cfgName, fileText)) {
+		ShowError("無法讀取或辨識戰鬥設定檔：%s。\n", cfgName);
+	} else {
+		std::istringstream stream(fileText);
+		std::string rawLine;
+		while (std::getline(stream, rawLine)) {
+			if (rawLine.size() >= 1024) {
+				ShowWarning("戰鬥設定檔 %s 存在過長的資料行，已略過。\n", cfgName);
+				continue;
+			}
+			char line[1024], w1[1024], w2[1024];
+			safestrncpy(line, rawLine.c_str(), sizeof(line));
 			if (line[0] == '/' && line[1] == '/')
 				continue;
 			if (sscanf(line, "%1023[^:]:%1023s", w1, w2) != 2)
 				continue;
 			if (strcmpi(w1, "import") == 0)
 				battle_config_read(w2);
-			else if( strcmpi( w1, "atcommand_symbol" ) == 0 ){
+			else if (strcmpi(w1, "atcommand_symbol") == 0) {
 				const char* symbol = &w2[0];
-
-				if (ISPRINT(*symbol) && // no control characters
-					*symbol != '/' && // symbol of client commands
-					*symbol != '%' && // symbol of party chat
-					*symbol != '$' && // symbol of guild chat
-					*symbol != charcommand_symbol)
+				if (ISPRINT(*symbol) && *symbol != '/' && *symbol != '%' && *symbol != '$' && *symbol != charcommand_symbol)
 					atcommand_symbol = *symbol;
-			}else if( strcmpi( w1, "charcommand_symbol" ) == 0 ){
+			} else if (strcmpi(w1, "charcommand_symbol") == 0) {
 				const char* symbol = &w2[0];
-
-				if (ISPRINT(*symbol) && // no control characters
-					*symbol != '/' && // symbol of client commands
-					*symbol != '%' && // symbol of party chat
-					*symbol != '$' && // symbol of guild chat
-					*symbol != atcommand_symbol)
+				if (ISPRINT(*symbol) && *symbol != '/' && *symbol != '%' && *symbol != '$' && *symbol != atcommand_symbol)
 					charcommand_symbol = *symbol;
-			}else if( battle_set_value(w1, w2) == 0 )
+			} else if (battle_set_value(w1, w2) == 0)
 				ShowWarning("設定檔 %s 中有未知的設定項目 '%s'。\n", w1, cfgName);
 		}
-
-		fclose(fp);
 	}
 
 	count--;

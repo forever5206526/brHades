@@ -62,8 +62,8 @@ prontera,184,177,6	script	Refine Master	851,{
 
 	if (.@check == 0) {
 		mes "[Refine Master]";
-		mes "Hello!";
-		mes "What's up?";
+		mes "你好！";
+		mes "怎麼了？";
 		mes "I'm a specialist";
 		mes "for refining items,";
 		mes "but I don't work anymore.";
@@ -82,7 +82,7 @@ prontera,184,177,6	script	Refine Master	851,{
 	}
 	emotion ET_SURPRISE;
 	mes "[Refine Master]";
-	mes "Greetings!";
+	mes "您好！";
 	mes "I can refine an item up to the ^006400same level as your ticket^000000.";
 	mes "You don't have to worry! There's no chance of breaking your item.";
 	next;
@@ -187,7 +187,7 @@ prontera,184,177,6	script	Refine Master	851,{
 	mes "I'm going to refine ^006400"+getequipname(.@part)+"^8B4513 up to the +"+.@ticket_lv+" level^000000 with ^006400"+getitemname(.@ticket_id)+"^000000.";
 	mes "May I proceed?";
 	next;
-	if(select("No.:Yes.") == 1) {
+	if(select("否。:是。") == 1) {
 		emotion ET_THINK;
 		mes "[Refine Master]";
 		mes "Oh, you changed your mind.";
@@ -203,7 +203,7 @@ prontera,184,177,6	script	Refine Master	851,{
 	specialeffect EF_SUI_EXPLOSION;
 	if (countitem(.@ticket_id) < 1) {
 		next;
-		mes "Error!";
+		mes "錯誤！";
 		mes "Please report this.";
 		close;
 	}
@@ -215,8 +215,8 @@ prontera,184,177,6	script	Refine Master	851,{
 		mes "[Refine Master]";
 		emotion ET_FRET;
 		mes "Wait a second...";
-		mes "Do you think I'm stupid?!";
-		mes "You switched the item while I wasn't looking! Get out of here!";
+		mes "你以為我傻嗎？！";
+		mes "你趁我沒注意時偷偷換了物品！給我滾出去！";
 		close;
 	}
 	successrefitem .@part, .@ticket_lv - getequiprefinerycnt(.@part);

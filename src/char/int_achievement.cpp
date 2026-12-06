@@ -78,7 +78,7 @@ struct achievement *mapif_achievements_fromsql(uint32 char_id, int32 *count)
 
 	StringBuf_Destroy(&buf);
 
-	ShowInfo("achievement load complete from DB - id: %d (total: %d)\n", char_id, *count);
+	ShowInfo("已從資料庫載入成就紀錄（角色 ID：%d，總數：%d）。\n", char_id, *count);
 
 	return achievelog;
 }

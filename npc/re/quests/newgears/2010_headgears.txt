@@ -51,7 +51,7 @@ gonryun,149,189,0	script	Yotang#Flower_Of_Fairy	50,{
 		next;
 		if(select("No, next time.:Make it right now!!") == 1) {
 			mes "[Yotang]";
-			mes "You'll regret it!";
+			mes "你會後悔的！";
 			close;
 		}
 		callsub L_CheckWeight;
@@ -124,7 +124,7 @@ gonryun,149,189,0	script	Yotang#Flower_Of_Fairy	50,{
 	next;
 	if(select("I won't do it.:Here, I have the materials!") == 1) {
 		mes "[Yotang]";
-		mes "You'll regret it!";
+		mes "你會後悔的！";
 		close;
 	}
 	mes "[Yotang]";
@@ -694,7 +694,7 @@ gef_fild07,108,161,4	script	Roda Frog#Frog_Cap	1012,1,1,{
 			end;
 		} else {
 			mes "[King Froggie VII]";
-			mes "Excellent!";
+			mes "太好了！";
 			mes "You're like the great King Froggie III in his young days!";
 			next;
 			mes "[King Froggie VII]";

@@ -41,7 +41,7 @@ L_Menu:
 
 L_Exit:
 	mes "[Monster Arena]";
-	mes "Come back any time.";
+	mes "隨時歡迎再來。";
 	close;
 
 L_Info:
@@ -294,7 +294,7 @@ gon_test,52,103,6	script	Monster Trainer	87,{
 	set Zeny, Zeny-1000;
 	set #monster,10;
 	mes "[Monster Trainer]";
-	mes "Congratulations!";
+	mes "恭喜你！";
 	mes "When your Poring earns enough experience, talk to me to upgrade.";
 	close;
 
@@ -548,7 +548,7 @@ L_NoZeny:
 
 L_Exit:
 	mes "[Monster Trainer]";
-	mes "Goodbye.";
+	mes "再見。";
 	close;
 
 L_Heal:
@@ -843,7 +843,7 @@ L_Spec:
 
 L_Exit:
 	mes "[Duel Master]";
-	mes "Goodbye.";
+	mes "再見。";
 	close;
 
 L_NoMon:

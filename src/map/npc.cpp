@@ -1,6 +1,8 @@
 // Copyright (c) rAthena Dev Teams - Licensed under GNU GPL
 // For more information, see LICENCE in the main folder
 
+#include <common/encoding.hpp>
+
 #include "npc.hpp"
 
 #include <cerrno>
@@ -3649,12 +3651,12 @@ void npc_loadsrcfiles() {
 	int32 npc_total = npc_warp + npc_shop + npc_script;
 
 	ShowInfo ("NPC 載入完成：'" CL_WHITE "%d" CL_RESET "' 個 NPC：" CL_CLL "\n"
-		"\t-'" CL_WHITE "%d" CL_RESET "' Warps\n"
-		"\t-'" CL_WHITE "%d" CL_RESET "' Lojas\n"
-		"\t-'" CL_WHITE "%d" CL_RESET "' Scripts\n"
-		"\t-'" CL_WHITE "%d" CL_RESET "' Conjuntos de spawn\n"
-		"\t-'" CL_WHITE "%d" CL_RESET "' Mobs armazenados em cache\n"
-		"\t-'" CL_WHITE "%d" CL_RESET "' Mobs nao armazenados em cache\n",
+		"\t-'" CL_WHITE "%d" CL_RESET "' 傳送點\n"
+		"\t-'" CL_WHITE "%d" CL_RESET "' 商店\n"
+		"\t-'" CL_WHITE "%d" CL_RESET "' 腳本 NPC\n"
+		"\t-'" CL_WHITE "%d" CL_RESET "' 怪物生成組合\n"
+		"\t-'" CL_WHITE "%d" CL_RESET "' 已快取的怪物\n"
+		"\t-'" CL_WHITE "%d" CL_RESET "' 未快取的怪物\n",
 		npc_total, npc_warp, npc_shop, npc_script, npc_mob, npc_cache_mob, npc_delay_mob);
 
 	auto end = std::chrono::high_resolution_clock::now();
@@ -3718,8 +3720,8 @@ static void npc_parsename(struct npc_data* nd, const char* name, const char* sta
 		strcpy(other_mapname, (dnd->bl.m==-1?"(not on a map)":mapindex_id2name(map_getmapdata(dnd->bl.m)->index)));
 
 		ShowWarning("npc_parsename：檔案 '%s' 第 '%d' 行的唯一名稱重複，已將 '%s' 重新命名為 '%s'。\n", filepath, strline(buffer,start-buffer), nd->exname, newname);
-		ShowDebug("este npc:\n nome de exibicao '%s'\n nome exclusivo '%s'\n mapa=%s, x=%d, y=%d\n", nd->name, nd->exname, this_mapname, nd->bl.x, nd->bl.y);
-		ShowDebug("outro npc em '%s' :\n nome de exibicao '%s'\n nome exclusivo '%s'\n mapa=%s, x=%d, y=%d\n",dnd->path, dnd->name, dnd->exname, other_mapname, dnd->bl.x, dnd->bl.y);
+		ShowDebug("此 NPC：\n 顯示名稱 '%s'\n 唯一名稱 '%s'\n 地圖=%s, x=%d, y=%d\n", nd->name, nd->exname, this_mapname, nd->bl.x, nd->bl.y);
+		ShowDebug("另一個 NPC 位於 '%s' :\n 顯示名稱 '%s'\n 唯一名稱 '%s'\n 地圖=%s, x=%d, y=%d\n",dnd->path, dnd->name, dnd->exname, other_mapname, dnd->bl.x, dnd->bl.y);
 		safestrncpy(nd->exname, newname, sizeof(nd->exname));
 	}
 
@@ -4913,7 +4915,7 @@ static void npc_market_checkall(void) {
 	else {
 		ShowInfo("正在檢查 NPC 市集數量：'" CL_WHITE "%d" CL_RESET "' 個……\n", db_size(NPCMarketDB));
 		NPCMarketDB->foreach(NPCMarketDB, npc_market_checkall_sub);
-		ShowStatus("Concluida a verificacao de '" CL_WHITE "%d" CL_RESET "' Mercados NPC.\n", db_size(NPCMarketDB));
+		ShowStatus("已完成檢查 '" CL_WHITE "%d" CL_RESET "' 個 NPC 商店。\n", db_size(NPCMarketDB));
 		NPCMarketDB->clear(NPCMarketDB, npc_market_free);
 	}
 }
@@ -5647,36 +5649,16 @@ int32 npc_parsesrcfile(const char* filepath)
 		return 0;
 	}
 
-	// read whole file to buffer
-	FILE* fp = fopen(filepath, "rb");
-	if (fp == nullptr) {
-		ShowError("npc_parsesrcfile：找不到檔案 '%s'。\n", filepath);
+	// Read and normalize the complete NPC text file through the shared encoding layer.
+	std::string systemText;
+	if (!hadepanda_read_text_file(filepath, systemText, true)) {
+		ShowError("npc_parsesrcfile：無法讀取或轉換 NPC 檔案 '%s'。\n", filepath);
 		return 0;
 	}
-	fseek(fp, 0, SEEK_END);
-	size_t len = ftell(fp);
-	char* buffer = (char*)aMalloc(len + 1);
-	fseek(fp, 0, SEEK_SET);
-	len = fread(buffer, 1, len, fp);
+	size_t len = systemText.size();
+	char* buffer = static_cast<char*>(aMalloc(len + 1));
+	memcpy(buffer, systemText.data(), len);
 	buffer[len] = '\0';
-	if (ferror(fp)) {
-		ShowError("npc_parsesrcfile：讀取檔案 '%s' 失敗：%s。\n", filepath, strerror(errno));
-		aFree(buffer);
-		fclose(fp);
-		return 0;
-	}
-	fclose(fp);
-
-	if ((unsigned char)buffer[0] == 0xEF && (unsigned char)buffer[1] == 0xBB && (unsigned char)buffer[2] == 0xBF) {
-		// UTF-8 BOM. This is most likely an error on the user's part, because:
-		// - BOM is discouraged in UTF-8, and the only place where you see it is Notepad and such.
-		// - It's unlikely that the user wants to use UTF-8 data here, since we don't really support it, nor does the client by default.
-		// - If the user really wants to use UTF-8 (instead of latin1, EUC-KR, SJIS, etc), then they can still do it <without BOM>.
-		// More info at http://unicode.org/faq/utf_bom.html#bom5 and http://en.wikipedia.org/wiki/Byte_order_mark#UTF-8
-		ShowError("npc_parsesrcfile：檔案 '%s' 含有不支援的 UTF-8 BOM，已停止解析；請考慮改用其他字元編碼。\n", filepath);
-		aFree(buffer);
-		return 0;
-	}
 
 	int32 lines = 0;
 

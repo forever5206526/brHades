@@ -104,7 +104,7 @@ ma_in01,30,94,4	script	Inn Keeper#ma	583,{
 		next;
 	} else {
 		mes "[Inn Keeper]";
-		mes "Welcome.";
+		mes "歡迎光臨。";
 		mes "This is Port Malaya's best inn, 'Cabin in the City'.";
 		next;
 	}
@@ -564,40 +564,40 @@ malaya,363,283,4	script	Local#ma06	582,{
 
 malaya,41,127,6	script	Old Man #ma07	574,{
 	if (malaya_hi < 10) {
-		mes "[Old Man]";
+		mes "[老人]";
 		mes "Foreigners are not welcomed that much when our village is chaotic like these days.";
 		close;
 	} else if (malaya_hi < 20) {
-		mes "[Old Man]";
+		mes "[老人]";
 		mes "You are out of luck visiting the village at a time like this and not being welcomed.";
 		close;
 	}
 	if (rand(1,3) == 2) {
-		mes "[Old Man]";
+		mes "[老人]";
 		mes getd("$ma_name0"+rand(1,6)+"$")+" is said to throw out Jellopy in this village.";
 		next;
-		mes "[Old Man]";
+		mes "[老人]";
 		mes "Tsk, tsk... Must be a person that isn't worthy of a Jellopy.";
 		close;
 	}
-	mes "[Old Man]";
+	mes "[老人]";
 	mes "You must also look out to see if Bangungot lives in a tree you are about to cut down.";
 	next;
-	mes "[Old Man]";
+	mes "[老人]";
 	mes "Because strange things happen if logs from trees that Bangungot lived in are used as building pillars.";
 	next;
 	select("What happens?");
-	mes "[Old Man]";
+	mes "[老人]";
 	mes "Well, for a Bangungot, it means losing its home so they get vengeful.";
 	next;
-	mes "[Old Man]";
+	mes "[老人]";
 	mes "When you try to sleep near the pillar, it will keep awake by playing pranks at first.";
 	next;
-	mes "[Old Man]";
+	mes "[老人]";
 	mes "But as time goes by and their vengeance grows, they sit on top of you until you suffocate.";
 	next;
 	select("Oh, gosh...");
-	mes "[Old Man]";
+	mes "[老人]";
 	mes "Ha ha ha. There are no Bangungots in normal pillars, so don't lose sleep over it.";
 	close;
 }
@@ -770,7 +770,7 @@ function	script	F_Malaya_Jeepney	{
 		break;
 	}
 	mes "[Jeepney Driver]";
-	mes "Have a nice trip.";
+	mes "祝你旅途愉快。";
 	close;
 }
 

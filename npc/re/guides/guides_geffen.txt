@@ -151,7 +151,7 @@ geffen,203,116,4	script	Guide#01geffen::GuideGeffen	705,{
 			break;
 		case 4:
 			mes "[Geffen Guide]";
-			mes "Enjoy your stay.";
+			mes "祝你入住愉快。";
 			close2;
 			cutin "gef_soldier",255;
 			end;

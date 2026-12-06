@@ -39,10 +39,10 @@ prt_church,16,41,4	script	High Bishop#prst	60,{
 	if (Upper == 1 && .@AllowHPAssist != 1) {
 			mes "[Bishop Paul]";
 			mes "Hm...?";
-			mes "Ah, I sense that you are a warrior that has been to Valhalla. You who have been reborn... We are here to look after you.";
+			mes "啊，我感覺得出你是一位曾前往英靈殿的戰士。歷經重生的你……我們會在這裡照看你。";
 			next;
 			mes "[Bishop Paul]";
-			mes "Do not let evil conquer your soul. You have enough courage and power to overcome the hardest situation. May God bless you...";
+			mes "別讓邪惡征服你的靈魂。你擁有足夠的勇氣與力量，能克服最艱難的處境。願上帝保佑你……";
 			close;
 	}
 	if (BaseJob != Job_Acolyte) {
@@ -50,484 +50,484 @@ prt_church,16,41,4	script	High Bishop#prst	60,{
 			mes "[Bishop Paul]";
 			mes "Ah...";
 			if (Sex == SEX_MALE)
-				mes "It is good to see you again, Brother " + strcharinfo(0) + ". Once again, God's grace has caused our paths to cross.";
+				mes "很高興再次見到你，兄弟 " + strcharinfo(0) + "。再一次，上帝的恩典讓我們得以相遇。";
 			else
-				mes "It is good to see you once again, Sister " + strcharinfo(0) + ". The grace of God has brought you once more before me.";
+				mes "很高興再次見到你，姊妹 " + strcharinfo(0) + "。上帝的恩典再次引領你來到我面前。";
 			next;
 			mes "[Bishop Paul]";
-			mes "I'm pleased to see that you are continuing to lead the children of God on the right path. Is there anything I can help you with today?";
+			mes "很高興看到你持續引導上帝的子民走在正確的道路上。今天有什麼需要我幫忙的嗎？";
 			next;
-			switch(select("How is your health?:I want to help this Acolyte.:Father, I need your help.")) {
+			switch(select("你的身體還好嗎？:我想幫助這位服事者。:神父，我需要你的協助。")) {
 			case 1:
 				mes "[Bishop Paul]";
-				mes "Thank you for your concern. I'm doing fine and am in good health. Please give my regards to your brothers and sisters.";
+				mes "謝謝你的關心。我很好，身體也很健康。請代我向你的兄弟姊妹問好。";
 				next;
 				mes "[Bishop Paul]";
-				mes "Keep in mind that we are God's messengers on this Earth. Always remember that we must always help others.";
+				mes "請記住，我們是上帝派遣到世上的使者。永遠別忘了，我們應當隨時伸出援手。";
 				close;
 			case 2:
 				mes "[Bishop Paul]";
-				mes "Ah, that's a good idea. Helping young Acolytes should also be one of a Priest's priorities.";
+				mes "啊，這是個好主意。幫助年輕的服事者，也應該是神父優先處理的事情之一。";
 				next;
 				mes "[Bishop Paul]";
-				mes "However, there are certain things that an Acolyte must do alone. All Acolytes must complete their divine test by themselves.";
+				mes "然而，有些事情服事者必須獨自完成。所有服事者都必須親自通過神聖試煉。";
 				next;
 				mes "[Bishop Paul]";
-				mes "I hope you will assist your Acolyte friend in the second test, the spiritual training.";
+				mes "希望你能在第二項試煉，也就是精神訓練中，協助你的服事者朋友。";
 				next;
 				mes "[Bishop Paul]";
-				mes "You need to bring ^0000FF1 Rosary^000000 in order to accompany an Acolyte in spiritual training. If you have one of those, I can send you to the test area now.";
+				mes "若要陪同服事者進行精神訓練，你必須帶來 ^0000FF1 個念珠^000000。只要你有念珠，我現在就能送你前往試煉場地。";
 				next;
 				mes "[Bishop Paul]";
-				mes "Do you wish to help him out during the spiritual training?";
+				mes "你願意在精神訓練期間協助他嗎？";
 				next;
-				if (select("Yes, I do.:Give me a second.") == 1) {
+				if (select("我願意。:請稍等一下。") == 1) {
 					if (countitem(2608) > 0) {
 						mes "[Bishop Paul]";
-						mes "I will now send you to the training place for Acolytes. Please send my regards to Brother Peter...";
+						mes "我現在就送你前往服事者的訓練場地。請代我向 Peter 兄弟問好……";
 						next;
 						mes "[Bishop Paul]";
-						mes "I hope you will assist this Acolyte in becoming a Priest.";
+						mes "希望你能協助這位服事者成為神父。";
 						close2;
 						warp "job_prist",26,178;
 						end;
 					}
 					mes "[Bishop Paul]";
-					mes "Unfortunately you didn't bring a ^0000FFRosary^000000. You need one of those in order to be in the testing area.";
+					mes "很遺憾，你沒有帶來 ^0000FF念珠^000000。進入試煉場地必須持有念珠。";
 					close;
 				}
 				mes "[Bishop Paul]";
-				mes "I see, take your time. Don't forget to bring a ^0000FFRosary^000000...";
+				mes "我明白了，慢慢來。別忘了帶上 ^0000FF念珠^000000……";
 				close;
 			case 3:
 				mes "[Bishop Paul]";
-				mes "You must be strong. Have faith, as you are loved by God. I pray the wounds of the body are healed soon...";
+				mes "你必須堅強。請懷抱信念，因為上帝愛著你。我祈求你身上的傷口早日痊癒……";
 				next;
 				percentheal 90,0;
 				mes "[Bishop Paul]";
-				mes "God, please look after your poor children. Help them overcome their hardships and difficulties. Refresh their spirits...";
+				mes "上帝啊，請照看您可憐的孩子們，幫助他們克服艱難困境，重新振作精神……";
 				next;
 				percentheal 0,90;
 				mes "[Bishop Paul]";
-				mes "I hope my invocation has eased your pain. Now please go forth and spread God's message. May God be with you...";
+				mes "希望我的祈禱已減輕你的痛苦。現在請繼續前行，傳播上帝的福音。願上帝與你同在……";
 				close;
 			}
 		}
 		else if (BaseClass == Job_Novice) {
 			mes "[Bishop Paul]";
-			mes "May God be";
+			mes "願上帝與你同在，";
 			if (Sex == SEX_MALE)
-				mes "with you, brother.";
+				mes "兄弟。";
 			else
-				mes "with you, sister.";
+				mes "姊妹。";
 			next;
 			mes "[Bishop Paul]";
-			mes "You are in";
+			mes "你現在身處";
 			mes "the Sanctuary.";
-			mes "What brings you here?";
+			mes "你來這裡有什麼事？";
 			next;
-			switch(select("I want to be an Acolyte.:I want to be a Priest.:Nothing, really.")) {
+			switch(select("我想成為服事者。:我想成為神父。:沒什麼事。")) {
 			case 1:
 				mes "[Bishop Paul]";
 				mes "Oh I see...";
-				mes "If you wish to become an Acolyte, please visit the other room.";
+				mes "如果你想成為服事者，請到另一個房間。";
 				break;
 			case 2:
 				mes "[Bishop Paul]";
-				mes "Oh I see. However, you must first become an Acolyte before becoming a Priest. Please visit the other room.";
+				mes "原來如此。不過，你必須先成為服事者，才能晉升為神父。請先到另一個房間。";
 				break;
 			case 3:
 				mes "[Bishop Paul]";
-				mes "Please make yourself at home. On Earth, nowhere is safer than this Sanctuary.";
+				mes "請放輕鬆，就把這裡當成自己的家。在這世上，沒有地方比這座聖域更安全。";
 				break;
 			}
 			next;
 			mes "[Bishop Paul]";
-			mes "May God bless you.";
+			mes "願上帝保佑你。";
 			close;
 		}
 		else {
 			mes "[Bishop Paul]";
-			mes "May God be";
+			mes "願上帝與你同在，";
 			if (Sex == SEX_MALE)
-				mes "with you, brother.";
+				mes "兄弟。";
 			else
-				mes "with you, sister.";
+				mes "姊妹。";
 			next;
 			mes "[Bishop Paul]";
-			mes "What brings you here";
-			mes "to Prontera Sanctuary?";
+			mes "你來到這裡是為了什麼";
+			mes "而來？這裡是普隆德拉聖域。";
 			next;
-			switch(select("Information about Priests.:Nothing.")) {
+			switch(select("關於神父的資訊。:沒什麼。")) {
 			case 1:
 				mes "[Bishop Paul]";
-				mes "Priests have the authority to perform and administer religious rites.";
+				mes "神父有權主持並執行宗教儀式。";
 				next;
 				mes "[Bishop Paul]";
-				mes "You must first be thoroughly disciplined as an Acolyte before you can be promoted to the position of Priest.";
+				mes "你必須先以服事者的身分接受完整訓練，才能晉升為神父。";
 				next;
 				mes "[Bishop Paul]";
-				mes "When you reach Acolyte Job level 40, you will be able to apply for the Priest test.";
+				mes "當服事者職業等級達到 40 級時，就能申請神父轉職測驗。";
 				next;
 				mes "[Bishop Paul]";
-				mes "If you pass the test, you will be able to use more powerful skills that will be effective against Demon and Undead creatures...";
+				mes "通過測驗後，你就能使用更強大的技能，對抗惡魔與不死系魔物……";
 				next;
 				mes "[Bishop Paul]";
-				mes "With all of your ability, you will play an important role in towns and dungeons.";
+				mes "你將能在城鎮與地下城中充分發揮能力，扮演重要的角色。";
 				next;
 				mes "[Bishop Paul]";
-				mes "Our duty and obligation as Priests is to devote ourselves to helping others without expecting reward.";
+				mes "身為神父，我們的職責與義務就是全心幫助他人，不求任何回報。";
 				next;
 				mes "[Bishop Paul]";
-				mes "As we help others, we must not expect to treat us in a similar fashion. To be a great Priest is your choice and responsibility, not anyone else's.";
+				mes "當我們幫助他人時，不應期待別人以同樣方式回報。是否成為一位偉大的神父，是你自己的選擇與責任，而不是別人的。";
 				next;
 				mes "[Bishop Paul]";
-				mes "However, those who receive should be polite. You should give an outstanding example, but you should also have your limits as a human.";
+				mes "不過，接受幫助的人也應保持禮貌。你應該以身作則，但也要明白自己身為凡人的界限。";
 				next;
 				mes "[Bishop Paul]";
-				mes "I hope I explained enough of the class. Why don't you go outside and talk to some of the other Priests if you want to learn more about our way of life?";
+				mes "希望我已充分說明神父這個職業。如果你想更了解我們的生活方式，不妨到外面和其他神父聊聊。";
 				next;
 				break;
 			case 2:
 				mes "[Bishop Paul]";
-				mes "Please make yourself at home. Nowhere on Earth is safer than the Prontera Sanctuary.";
+				mes "請放輕鬆，就把這裡當成自己的家。在這世上，沒有地方比普隆德拉聖域更安全。";
 				next;
 				break;
 			}
 			mes "[Bishop Paul]";
 			mes "Well...";
-			mes "May God";
+			mes "願上帝";
 			mes "bless you.";
 			close;
 		}
 	}
 	if (PRIEST_Q == 0) {
 		mes "[Bishop Paul]";
-		mes "May God bless";
+		mes "願上帝保佑";
 		if (Sex == SEX_MALE)
 			mes "you, Brother.";
 		else
 			mes "you, Sister.";
 		mes "What brings";
-		mes "you to me?";
+		mes "你嗎？";
 		next;
-		switch(select("I want to be a Priest.:How are you, Father?")) {
+		switch(select("我想成為神父。:神父，您最近好嗎？")) {
 		case 1:
 			mes "[Bishop Paul]";
-			mes "I see. So you wish to be a Priest. God will be delighted by your decision and will bless you.";
+			mes "我明白了。你希望成為神父。上帝必定會因你的決定而欣喜，並賜福於你。";
 			next;
 			mes "[Bishop Paul]";
-			mes "I am Bishop Paul Cervantes, and am in charge of the Prontera Parish.";
-			mes "I am glad to meet a person as eager and devoted to God such as yourself.";
+			mes "我是 Paul Cervantes 主教，負責管理普隆德拉教區。";
+			mes "很高興能遇見像你這樣熱心且虔誠信奉上帝的人。";
 			next;
 			mes "[Bishop Paul]";
-			mes "If you set your mind on becoming a Priest, you must undergo several tests. Only Acolytes who reach job level 40 are qualified for testing.";
+			mes "如果你決心成為神父，就必須接受一連串測驗。只有職業等級達到 40 級的服事者才有資格參加。";
 			next;
 			mes "[Bishop Paul]";
-			mes "If you satisfy the requirements, I suggest that you apply for the Priest job first. Do you wish to apply now?";
+			mes "如果你符合條件，我建議你現在就申請神父轉職測驗。你想現在提出申請嗎？";
 			next;
-			if (select("Yes, I do.:I need some time to think about it...") == 1) {
+			if (select("是的，我要申請。:我需要一些時間考慮……") == 1) {
 				if (JobLevel < 40) {
 					mes "[Bishop Paul]";
-					mes "You are not yet qualified to be a Priest. Please go out into the world and broaden your experiences.";
+					mes "你目前還不具備成為神父的資格。請到外面的世界闖蕩，增廣見聞。";
 					next;
 					mes "[Bishop Paul]";
-					mes "There are still things that you must learn as an Acolyte. However, I look forward to meeting you again very soon.";
+					mes "身為服事者，你還有許多需要學習的事。不過，我期待很快再次見到你。";
 					close;
 				}
 				if (SkillPoint) {
 					mes "[Bishop Paul]";
-					mes "You have skill points left.";
-					mes "I strongly recommend that you use all of these skill points before you apply for the Priest job change test.";
+					mes "你還有技能點數尚未分配。";
+					mes "我強烈建議你在申請神父轉職測驗之前，先用完所有技能點數。";
 					close;
 				}
 				set PRIEST_Q,1;
 				setquest 8009;
 					mes "[Bishop Paul]";
 				if (Sex == SEX_MALE)
-					mes "Now I will explain the Three Trials of Priesthood. These tribulations will bring you much suffering, but I hope you can complete them, Brother " + strcharinfo(0) + ".";
+					mes "現在我要向你說明神父的三項試煉。這些考驗會讓你歷經許多磨難，但我希望你能順利完成，兄弟 " + strcharinfo(0) + ".";
 				else
-					mes "Now I will explain the Three Trials of Priesthood. These tribulations will bring you much suffering, but I hope you can complete them, Sister " + strcharinfo(0) + ".";
+					mes "現在我要向你說明神父的三項試煉。這些考驗會讓你歷經許多磨難，但我希望你能順利完成，姊妹 " + strcharinfo(0) + ".";
 				next;
 				mes "[Bishop Paul]";
-				mes "For the First Trial, you will make a pilgrimage, and visit three acscetic Priests in a specific order.";
+				mes "第一項試煉是朝聖之旅，你必須按照指定順序拜訪三位苦行神父。";
 				next;
 				mes "[Bishop Paul]";
-				mes "The Second Trial will consist of spiritual training. You must resist the temptations of Demons and the Undead.";
+				mes "第二項試煉是精神訓練。你必須抵抗惡魔與不死系生物的誘惑。";
 				next;
 				mes "[Bishop Paul]";
-				mes "In the Final Trial, you will promise your devotion to God. Your willingness to sacrifice yourself will also be questioned.";
+				mes "最後一項試煉中，你必須宣誓對上帝的忠誠，也會考驗你是否願意犧牲自己。";
 				next;
 				mes "[Bishop Paul]";
-				mes "Acolytes that have reached Job Level 50 will be exempt from the First Trial, the pilgrimage, as they have already demonstrated their enthusiasm and devotion.";
+				mes "職業等級已達 50 級的服事者，可以免除第一項朝聖試煉，因為他們已經展現出足夠的熱忱與虔誠。";
 				next;
 				if (JobLevel == 50) {
 					mes "[Bishop Paul]";
-					mes "I can see the great effort you have exerted to reach job level 50. You have been a loyal servant to God.";
+					mes "我看得出你為了達到職業等級 50 付出了極大的努力。你一直是上帝忠誠的僕人。";
 					next;
 					mes "[Bishop Paul]";
-					mes "Now, you may go directly go to the Second Trial: Spiritual Training. For this training, you may bring a Priest with you.";
+					mes "現在，你可以直接進行第二項試煉：精神訓練。這項訓練允許你帶一位神父同行。";
 					next;
 					mes "[Bishop Paul]";
-					mes "I have no doubt that you will do a good job by yourself. However, it will be easier with the aid of a Brother or Sister that has already become a Priest.";
+					mes "我相信你獨自一人也能順利完成。不過，若有已成為神父的兄弟或姊妹協助，過程會更加容易。";
 					next;
 					set PRIEST_Q,5;
 					changequest 8009,8011;
 					mes "[Bishop Paul]";
-					mes "Well, are you ready for the Spiritual Training?";
+					mes "那麼，你準備好接受精神訓練了嗎？";
 					next;
-					if (select("I am ready.:Give me a minute.") == 1) {
+					if (select("我準備好了。:請再給我一點時間。") == 1) {
 						mes "[Bishop Paul]";
-						mes "Good. I will send you to the training ground. When you get there, please speak to Brother Peter who is in charge of the training.";
+						mes "很好。我會送你前往訓練場。抵達後，請和負責訓練的 Peter 兄弟交談。";
 						next;
 						warp "job_prist",24,180;
 						end;
 					}
 					mes "[Bishop Paul]";
-					mes "No problem, take your time.";
-					mes "May God give you the strength to overcome your fears...";
+					mes "沒問題，慢慢來。";
+					mes "願上帝賜予你克服恐懼的力量……";
 					close;
 				}
 				mes "[Bishop Paul]";
-				mes "Well, let me tell you the order of the ascetic Priests that you must visit for your pilgrimage.";
+				mes "好吧，我來告訴你朝聖之旅中必須拜訪的苦行神父順序。";
 				next;
 				mes "[Bishop Paul]";
-				mes "First, please visit Father";
-				mes "Rubalkabara who is Northeast";
-				mes "of the Prontera Ruins.";
+				mes "首先，請拜訪神父";
+				mes "Rubalkabara，他位於普隆德拉遺跡";
+				mes "的東北方。";
 				next;
 				mes "[Bishop Paul]";
-				mes "Second, please visit Sister Mathilda. She is located in";
-				mes "an area near Morocc, Southwest of Prontera.";
+				mes "第二位，請拜訪 Mathilda 姊妹。她位於";
+				mes "夢羅克附近、普隆德拉西南方的區域。";
 				next;
 				mes "[Bishop Paul]";
-				mes "The third Priest you must visit is Father Yosuke. He is in a field Northwest of Prontera.";
+				mes "第三位要拜訪的是 Yosuke 神父。他位於普隆德拉西北方的原野。";
 				next;
 				mes "[Bishop Paul]";
-				mes "Well then, I wish you a safe journey. If you have any questions, please ask Sister Cecilia.";
+				mes "那麼，祝你旅途平安。如果有任何問題，請向 Cecilia 姊妹詢問。";
 				next;
 				mes "[Bishop Paul]";
-				mes "When you return from your pilgrimage, I will let you know";
-				mes "of the next test.";
+				mes "等你朝聖歸來，我會告訴你";
+				mes "下一項測驗的內容。";
 				next;
 				mes "[Bishop Paul]";
-				mes "May God";
+				mes "願上帝";
 				mes "bless you...";
 				changequest 8009,8010;
 				close;
 			}
 			mes "[Bishop Paul]";
-			mes "Please take your time.";
-			mes "You are always welcomed.";
-			mes "May God bless you...";
+			mes "請慢慢來。";
+			mes "我們隨時歡迎你。";
+			mes "願上帝保佑你……";
 			close;
 		case 2:
 			mes "[Bishop Paul]";
 			mes "I see...";
-			mes "I am doing fine";
-			mes "and am in good health.";
-			mes "Thank you for asking.";
+			mes "我很好，";
+			mes "身體也很健康。";
+			mes "謝謝你的關心。";
 			next;
 			mes "[Bishop Paul]";
 			if (Sex == SEX_MALE)
-				mes "I hope you will continue to go on your mission as God's servant, brother.";
+				mes "兄弟，希望你能繼續以上帝僕人的身分履行使命。";
 			else
-				mes "I hope you will continue to go on your mission as God's servant, sister.";
+				mes "姊妹，希望你能繼續以上帝僕人的身分履行使命。";
 			next;
 			mes "[Bishop Paul]";
-			mes "Hopefully, our paths";
-			mes "will cross again.";
-			mes "May God bless you...";
+			mes "希望我們還能";
+			mes "再次相遇。";
+			mes "願上帝保佑你……";
 			close;
 		}
 	}
 	else if (PRIEST_Q == 1) {
 		mes "[Bishop Paul]";
-		mes "May I ask you the reason you're still here? You didn't forget your pilgrimage, did you?";
+		mes "我可以問問你為什麼還在這裡嗎？你該不會忘了自己的朝聖之旅吧？";
 		next;
-		if (select("Sorry father, I need to check the order.:No no no, not at all.") == 1) {
+		if (select("抱歉，神父，我想再確認一下順序。:不不不，完全不是。") == 1) {
 			mes "[Bishop Paul]";
-			mes "Ah, I see. I will let you know the order of pilgrimage again, and hope that you will have a safe journey.";
+			mes "啊，我明白了。我再告訴你一次朝聖的順序，祝你一路平安。";
 			next;
 			mes "[Bishop Paul]";
-			mes "First, meet Father Rubalkabara. He's at the Northeast of the Prontera ruins.";
+			mes "首先，去見 Rubalkabara 神父。他在普隆德拉遺跡的東北方。";
 			next;
 			mes "[Bishop Paul]";
-			mes "Then, remember to meet Sister Mathilda. She's somewhere near the town of Morocc, Southwest of Prontera.";
+			mes "接著，記得去見 Mathilda 姊妹。她在夢羅克附近、普隆德拉西南方一帶。";
 			next;
 			mes "[Bishop Paul]";
-			mes "And lastly, please seek out Father Yosuke. He is in the a field Northwest of Prontera.";
+			mes "最後，請尋找 Yosuke 神父。他在普隆德拉西北方的原野。";
 			next;
 			mes "[Bishop Paul]";
-			mes "Well then, I shall pray for your safe journey. If you want more information, please ask Sister Cecilia.";
+			mes "那麼，我會為你的旅途平安祈禱。如果想知道更多資訊，請向 Cecilia 姊妹詢問。";
 			next;
 			mes "[Bishop Paul]";
-			mes "When you get back from the pilgrimage, I will let you know the next test.";
+			mes "等你朝聖歸來，我會告訴你下一項測驗。";
 			next;
 			mes "[Bishop Paul]";
-			mes "May God bless you...";
+			mes "願上帝保佑你……";
 			close;
 		}
 		mes "[Bishop Paul]";
-		mes "I see. But still, if you have any questions, you may wish to ask Sister Cecilia. She will address any of your concerns.";
+		mes "我明白了。不過，如果你還有任何疑問，可以向 Cecilia 姊妹請教，她會替你解答。";
 		next;
 		mes "[Bishop Paul]";
-		mes "Well then, I shall pray for your safe journey. May God bless you...";
+		mes "那麼，我會為你的旅途平安祈禱。願上帝保佑你……";
 		close;
 	}
 	else if (PRIEST_Q == 2) {
 		mes "[Bishop Paul]";
-		mes "I see you have returned from your meeting with Father Rubalkabara. How is he doing? I am worried about his health, since he's been there all alone... ";
+		mes "我看得出你已經和 Rubalkabara 神父見過面了。他近況如何？他一直獨自待在那裡，我很擔心他的健康…… ";
 		next;
 		mes "[Bishop Paul]";
-		mes "For your next quest, you should meet Sister Mathilda. I shall be awaiting your safe return.";
+		mes "你的下一項任務是拜訪 Mathilda 姊妹。我會在這裡等你平安歸來。";
 		close;
 	}
 	else if (PRIEST_Q == 3) {
 		mes "[Bishop Paul]";
-		mes "I see that you have returned from your journey to meet Sister Mathilda. She has been meditating in the hot, dry desert for a long time.";
+		mes "我看得出你已經完成拜訪 Mathilda 姊妹的旅程。她在炎熱乾燥的沙漠中冥想已經很長一段時間了。";
 		next;
 		mes "[Bishop Paul]";
-		mes "Finally, it is now time for you to meet Father Yosuke. He is doing penance somewhere around a field Northwest of Prontera. Please seek him out, and then return here to me.";
+		mes "最後，現在該去拜訪 Yosuke 神父了。他正在普隆德拉西北方某處原野進行懺悔。請找到他，再回來找我。";
 		close;
 	}
 	else if (PRIEST_Q == 4) {
 		set PRIEST_Q,5;
 		changequest 8010,8011;
 		mes "[Bishop Paul]";
-		mes "You've accomplished";
-		mes "your pilgrimage.";
-		mes "Congratulations.";
+		mes "你已經完成了";
+		mes "朝聖之旅。";
+		mes "恭喜你。";
 		next;
 		mes "[Bishop Paul]";
-		mes "Now it is time to begin your spiritual training. As I mentioned before, you may bring a Priest to help you during this training.";
+		mes "現在該開始精神訓練了。如同我先前所說，你可以帶一位神父協助你完成這項訓練。";
 		next;
 		mes "[Bishop Paul]";
-		mes "Although you cannot receive their help throughout all of the testing, they can at least help you during the spiritual training.";
+		mes "雖然你不能在整個測驗過程中都接受他們的協助，但至少可以在精神訓練期間得到幫助。";
 		next;
 		mes "[Bishop Paul]";
-		mes "Well, are you ready for";
-		mes "the spiritual training?";
+		mes "那麼，你準備好接受";
+		mes "精神訓練了嗎？";
 		next;
-		if (select("I'm ready.:Give me a minute.") == 1) {
+		if (select("我準備好了。:請再給我一點時間。") == 1) {
 			mes "[Bishop Paul]";
-			mes "Good. I will send you to the training ground. When you get there, please speak to Brother Peter who is in charge of the training.";
+			mes "很好。我會送你前往訓練場。抵達後，請和負責訓練的 Peter 兄弟交談。";
 			next;
 			warp "job_prist",24,180;
 			end;
 		}
 		mes "[Bishop Paul]";
-		mes "No problem,";
-		mes "take your time.";
-		mes "May God grant you";
-		mes "the strength to";
-		mes "overcome your fears...";
+		mes "沒問題，";
+		mes "慢慢來。";
+		mes "願上帝賜予你";
+		mes "足夠的力量";
+		mes "克服內心的恐懼……";
 		close;
 	}
 	else if (PRIEST_Q == 5) {
 		mes "[Bishop Paul]";
-		mes "You seem confident about the spiritual training. Shall we begin?";
+		mes "你對精神訓練似乎很有信心。那麼，我們開始吧？";
 		next;
-		if (select("I'm ready.:Give me a minute.") == 1) {
+		if (select("我準備好了。:請再給我一點時間。") == 1) {
 			mes "[Bishop Paul]";
-			mes "Good. I will send you to the training ground. When you get there, please speak to Brother Peter who is in charge of the training.";
+			mes "很好。我會送你前往訓練場。抵達後，請和負責訓練的 Peter 兄弟交談。";
 			next;
 			warp "job_prist",24,180;
 			end;
 		}
 		mes "[Bishop Paul]";
-		mes "No problem,";
-		mes "take your time.";
-		mes "May God grant you";
-		mes "the strength to";
-		mes "overcome your fears...";
+		mes "沒問題，";
+		mes "慢慢來。";
+		mes "願上帝賜予你";
+		mes "足夠的力量";
+		mes "克服內心的恐懼……";
 		close;
 	}
 	else if (PRIEST_Q == 6) {
 		mes "[Bishop Paul]";
-		mes "You look tired and exhausted. However, you must endure even more suffering once you become a Priest.";
+		mes "你看起來疲憊不堪。不過，成為神父之後，你還必須承受更多磨難。";
 		next;
 		mes "[Bishop Paul]";
-		mes "Please endure these trials for the sake of your dream. Why don't you challenge the spiritual training again?";
+		mes "為了實現你的夢想，請堅持完成這些試煉。何不再挑戰一次精神訓練？";
 		next;
-		if (select("I'll try again.:Give me a minute.") == 1) {
+		if (select("我再試一次。:請再給我一點時間。") == 1) {
 			mes "[Bishop Paul]";
-			mes "Good. I will send you to the training ground. Please ask for help from Brother Peter.";
+			mes "很好。我會送你前往訓練場，請向 Peter 兄弟尋求協助。";
 			next;
 			warp "job_prist",24,180;
 			end;
 		}
 		mes "[Bishop Paul]";
-		mes "No problem,";
-		mes "take your time.";
-		mes "May God grant you";
-		mes "the strength to";
-		mes "overcome your fears...";
+		mes "沒問題，";
+		mes "慢慢來。";
+		mes "願上帝賜予你";
+		mes "足夠的力量";
+		mes "克服內心的恐懼……";
 		close;
 	}
 	else if (PRIEST_Q == 7) {
 		mes "[Bishop Paul]";
-		mes "I am glad that you've done well with the spiritual training. Congratulations. You are now qualified to be called a Priest.";
+		mes "很高興你順利完成了精神訓練。恭喜你，你現在已具備成為神父的資格。";
 		next;
 		mes "[Bishop Paul]";
-		mes "Now, you must go and swear your devotion to God with Sister Cecilia. Don't be nervous...";
+		mes "現在，你必須前往 Cecilia 姊妹那裡，宣誓對上帝的忠誠。別緊張……";
 		next;
 		mes "[Bishop Paul]";
-		mes "Just answer honestly, and listen to the voice of God that speaks quietly in your heart.";
+		mes "只要誠實回答，並聆聽上帝在你心中輕聲響起的聲音。";
 		next;
 		mes "[Bishop Paul]";
-		mes "Well then...";
-		mes "I will be here";
-		mes "waiting for you.";
+		mes "那麼……";
+		mes "我會在這裡";
+		mes "等你。";
 		close;
 	}
 	else if (PRIEST_Q == 8) {
 		mes "[Bishop Paul]";
-		mes "Hmm? You haven't made your oath yet...? Without the conviction of an oath to God, you may be tempted by evil at anytime.";
+		mes "嗯？你還沒有宣誓嗎……？如果沒有對上帝立下誓言的堅定信念，你隨時可能受到邪惡誘惑。";
 		next;
 		mes "[Bishop Paul]";
-		mes "You should go to sister Cecilia and promise your devotion to God. Return here with honor, and listen to the voice of God that speaks quietly in your heart.";
+		mes "你應該去找 Cecilia 姊妹，向上帝承諾你的忠誠。帶著榮耀回到這裡，並聆聽上帝在你心中輕聲響起的聲音。";
 		close;
 	}
 	else if (PRIEST_Q == 9) {
 		if (SkillPoint) {
 			mes "[Bishop Paul]";
-			mes "You have remaining skills points. Please use these skill points to upgrade your skills, and then return to me.";
+			mes "你還有剩餘的技能點數。請先使用這些點數提升技能，再回來找我。";
 			close;
 		}
 		mes "[Bishop Paul]";
-		mes "Congratulations, you have completed the trials required of all Priests. Let me promote you to the position of Priest right away.";
+		mes "恭喜你完成了所有神父必須通過的試煉。現在就讓我立即將你晉升為神父。";
 		next;
 		mes "[Bishop Paul]";
-		mes "God, grant your power to your servant standing before you.";
+		mes "上帝啊，請將您的力量賜予站在您面前的僕人。";
 		changequest 8015,8016;
 		if (Sex == SEX_MALE)
-			mes "Let him send your message throughout the ends of the earth.";
+			mes "願他將您的福音傳遍世界各地。";
 		else
-			mes "Let her send your message throughout the ends of the earth.";
+			mes "願她將您的福音傳遍世界各地。";
 		next;
 		mes "[Bishop Paul]";
-		mes "Make this servant of yours an instrument of your miraculous works...";
+		mes "請讓這位僕人成為您施行奇蹟的器具……";
 		next;
 		set .@joblvl,JobLevel;
 		completequest 8016;
 		callfunc "Job_Change",Job_Priest;
 		callfunc "F_ClearJobVar";		// clears all job variables for the current player
 		mes "[Bishop Paul]";
-		mes "Now you are born again as a Priest. I congratulate you, and hope you will greatly help other people for the rest of your life.";
+		mes "如今你已重生為神父。恭喜你，希望你在往後的人生中能大大幫助他人。";
 		next;
 		mes "[Bishop Paul]";
 		if (.@joblvl < 50) {
 			getitem 1550,1; //Book
-			mes "This book is for you. I hope it will aid you in spreading God's message on earth.";
+			mes "這本書送給你。希望它能幫助你在世上傳播上帝的福音。";
 		}
 		else {
 			getitem 1551,1; //Bible
-			mes "In commemoration of your job change, I am giving you a bible. This will lighten your way to the path of righteousness.";
+			mes "為了紀念你的轉職，我送你一本聖經。願它照亮你通往正義之路。";
 		}
 		next;
 		mes "[Bishop Paul]";
-		mes "You've shown great effort, and have made admirable progress in your personal quest for holiness. Please lead your life as a sincere Priest...";
+		mes "你付出了極大的努力，在追求神聖之道的旅程中也取得令人敬佩的進展。請繼續以虔誠的神父身分生活……";
 		close;
 	}
 }
@@ -536,156 +536,156 @@ prt_church,27,24,1	script	Sister Cecilia	79,{
 	mes "[Sister Cecilia]";
 	if (BaseJob != Job_Acolyte) {
 		if (BaseJob == Job_Priest) {
-			mes "May god bless you, "+ (Sex == SEX_MALE ? "brother":"sister") +". It brings my heart joy to see that you working hard to carry out the will of God.";
+			mes "願上帝保佑你，"+ (Sex == SEX_MALE ? "兄弟":"姊妹") +"。看到你努力實踐上帝的旨意，我由衷感到欣慰。";
 		} else if (Class == Job_Novice) {
-			mes "May god bless you, "+ (Sex == SEX_MALE ? "brother":"sister") +".";
-			mes "Prontera parish welcomes you.";
+			mes "願上帝保佑你，"+ (Sex == SEX_MALE ? "兄弟":"姊妹") +"。";
+			mes "普隆德拉教區歡迎你。";
 			next;
 			mes "[Sister Cecilia]";
-			mes "Oh, you haven't chosen a job yet? Why don't you consider devoting your life to God?";
+			mes "哦，你還沒有選擇職業嗎？何不考慮奉獻一生來侍奉上帝？";
 			next;
 			mes "[Sister Cecilia]";
-			mes "You can lead a fulfilling life as an Acolyte, helping out other people in need.";
+			mes "成為服事者，幫助有需要的人，也能過著充實的人生。";
 			next;
 			mes "[Sister Cecilia]";
-			mes "If you're interested, please ask the Priest in the other room. You won't ever regret the choice to become an Acolyte.";
+			mes "如果你有興趣，請詢問另一個房間裡的神父。選擇成為服事者，絕對不會讓你後悔。";
 			next;
 			mes "[Sister Cecilia]";
-			mes "When you reach Job level 40 as an Acolyte, you can be promoted to a Priest.";
+			mes "當服事者的職業等級達到 40 級時，就能晉升為神父。";
 			next;
 			mes "[Sister Cecilia]";
 			mes "But please...";
-			mes "Take your time, and decide what job will be the best for you.";
+			mes "慢慢考慮，選擇最適合自己的職業吧。";
 		} else {
-			mes "May god bless you, "+ (Sex == SEX_MALE ? "brother":"sister") +".";
-			mes "Welcome to Prontera parish. How may I help you?";
+			mes "願上帝保佑你，"+ (Sex == SEX_MALE ? "兄弟":"姊妹") +"。";
+			mes "歡迎來到普隆德拉教區。請問有什麼能為你效勞？";
 			next;
-			if (select("Tell me more about Priests.:Nothing.") == 1) {
+			if (select("告訴我更多關於神父的事。:沒什麼。") == 1) {
 				mes "[Sister Cecilia]";
-				mes "Messengers of God are usually known as Priests. After becoming an Acolyte, you can train with the goal of becoming a Priest.";
+				mes "上帝的使者通常被稱為神父。成為服事者之後，你可以朝著成為神父的目標接受訓練。";
 				next;
 				mes "[Sister Cecilia]";
-				mes "Servants of God are prohibited to use weapons based on blades. For us, the meaning of battle with monsters is not in the killing, but in the enlightening of their souls.";
+				mes "上帝的僕人不得使用刀刃類武器。對我們而言，與魔物戰鬥的意義不在於殺戮，而在於啟發牠們的靈魂。";
 			} else {
 				mes "[Sister Cecilia]";
-				mes "I see. Well, feel free to relax and make yourself at home. Nowhere on earth is safer than the Prontera Sanctuary.";
+				mes "我明白了。請放輕鬆，就把這裡當成自己的家。在這世上，沒有地方比普隆德拉聖域更安全。";
 				next;
 				mes "[Sister Cecilia]";
-				mes "May God bless you...";
+				mes "願上帝保佑你……";
 			}
 		}
 		close;
 	}
 	if (PRIEST_Q == 0) {
 		if (Sex == SEX_MALE)
-			mes "May God bless you, brother.";
+			mes "願上帝保佑你，兄弟。";
 		else
-			mes "May God bless you, sister.";
-		mes "May I ask what brings you here?";
+			mes "願上帝保佑你，姊妹。";
+		mes "請問你來這裡有什麼事？";
 		next;
-		switch(select("I wish to become a Priest.:Nothing.")) {
+		switch(select("我希望成為神父。:沒什麼。")) {
 		case 1:
 			mes "[Sister Cecilia]";
-			mes "I see. You've devoted yourself to God. Many Acolytes wish to become Priests to continue on their personal journey towards holiness.";
+			mes "我明白了。你已經將自己奉獻給上帝。許多服事者都希望成為神父，繼續踏上追求神聖的個人旅程。";
 			next;
 			mes "[Sister Cecilia]";
-			mes "Let me introduce myself. I am Cecilia Margarita, and I am in charge of part of the Priest job change process.";
+			mes "容我自我介紹。我是 Cecilia Margarita，負責神父轉職流程中的部分工作。";
 			next;
 			mes "[Sister Cecilia]";
-			mes "I've been supporting many people in becoming Priests ever since I joined the Prontera Parish. That is one of my main responsibilities.";
+			mes "自從加入普隆德拉教區以來，我一直協助許多人晉升為神父。這也是我的主要職責之一。";
 			next;
 			mes "[Sister Cecilia]";
-			mes "In order to become a Priest, you must complete 3 trials. A pilgrimage, a session of spiritual training, and an oath of devotion to God.";
+			mes "若要成為神父，你必須完成三項試煉：朝聖之旅、精神訓練，以及對上帝宣誓效忠。";
 			next;
 			mes "[Sister Cecilia]";
-			mes "If you wish to become a servant of God, please apply for the Priest job with Bishop Paul, and complete all 3 trials.";
+			mes "如果你希望成為上帝的僕人，請向 Paul 主教申請神父轉職，並完成全部三項試煉。";
 			next;
 			mes "[Sister Cecilia]";
-			mes "If you experience a problem during any of your trials, feel free to visit me. I will help you as much as I can.";
+			mes "如果你在任何試煉中遇到問題，隨時可以來找我。我會盡力幫助你。";
 			close;
 		case 2:
 			mes "[Sister Cecilia]";
-			mes "Make yourself at home. I insist that you recover and take a rest in this Sanctuary. May God bless you...";
+			mes "請把這裡當成自己的家。我希望你能在這座聖域好好休養。願上帝保佑你……";
 			close;
 		}
 	}
 	else if (PRIEST_Q == 1) {
-		mes "Ah, you've started your pilgrimage. Please do your best to accomplish this first trial.";
+		mes "啊，你已經開始朝聖之旅了。請盡全力完成這第一項試煉。";
 		next;
 		mes "[Sister Cecilia]";
-		mes "The first Priest you must meet is Father Rubalkabara. He is in the ruins Northeast of Prontera.";
+		mes "你必須拜訪的第一位神父是 Rubalkabara 神父。他位於普隆德拉東北方的遺跡。";
 		next;
 		mes "[Sister Cecilia]";
-		mes "Travel one field North from Prontera, and then three fields East, and you will arrive at the ruins.";
+		mes "從普隆德拉往北走一張地圖，再向東走三張地圖，就能抵達遺跡。";
 		next;
 		mes "[Sister Cecilia]";
-		mes "Of course, you can also head 1 field East from Prontera, then go 1 field north, and then go 2 fields East...";
+		mes "當然，你也可以先從普隆德拉向東走一張地圖，再往北走一張，接著向東走兩張地圖……";
 		next;
 		mes "[Sister Cecilia]";
-		mes "Father Rubalkabara will be at the entrance of the Prontera Ruins. Be careful. That place is a habitat for aggressive Chocos.";
+		mes "Rubalkabara 神父就在普隆德拉遺跡入口。請小心，那裡是具有攻擊性的巧克猴棲息地。";
 		next;
 		mes "[Sister Cecilia]";
-		mes "After meeting Father Rubalkabara, please visit Sister Mathilda and Father Yosuke. You can check your quest progress with me if you have any questions later.";
+		mes "拜訪 Rubalkabara 神父後，請再去找 Mathilda 姊妹與 Yosuke 神父。如果之後有任何疑問，可以向我確認任務進度。";
 		next;
 		mes "[Sister Cecilia]";
-		mes "Well then, have a good journey. Please don't give up to short lived tribulations, and I hope that you accomplish your goals.";
+		mes "那麼，祝你旅途愉快。別因短暫的磨難就放棄，希望你能達成目標。";
 		close;
 	}
 	else if (PRIEST_Q == 2) {
-		mes "Oh, you've met Father Rubalkabara. Now it's time for you to visit Sister Mathilda. She is near a town named Morocc.";
+		mes "哦，你已經見過 Rubalkabara 神父了。現在該去拜訪 Mathilda 姊妹，她就在名為夢羅克的城鎮附近。";
 		next;
 		mes "[Sister Cecilia]";
-		mes "She has been training her religious discipline somewhere in a field North of Morocc. If you look around that field, you will be able to find her.";
+		mes "她正在夢羅克北方某張原野地圖上修行。只要在那一帶仔細尋找，就能找到她。";
 		next;
 		mes "[Sister Cecilia]";
-		mes "Of course, sometimes I want to devote myself to training like those other Priests, but I have my duty to assist those Acolytes applying for the Priest job.";
+		mes "當然，有時我也想像其他神父一樣專心修行，但我肩負著協助申請神父職位的服事者的責任。";
 		next;
 		mes "[Sister Cecilia]";
-		mes "But I believe this is God's will, and that this is the work he has intended me to do as his servant. Have a safe journey, and come back safely.";
+		mes "但我相信這是上帝的旨意，也是祂希望我以僕人身分完成的工作。祝你旅途平安，記得安全回來。";
 		close;
 	}
 	else if (PRIEST_Q == 3) {
-		mes "Now, the final Priest that you must meet is Father Yosuke. I've heard that he is training near a lake located Northwest of Prontera.";
+		mes "現在，你必須拜訪的最後一位神父是 Yosuke 神父。聽說他正在普隆德拉西北方一座湖泊附近修行。";
 		next;
 		mes "[Sister Cecilia]";
-		mes "From Prontera, travel one field North, and then two fields towards the West. You may also travel two fields West first, and then travel one field to the North.";
+		mes "從普隆德拉向北走一張地圖，再往西走兩張；你也可以先向西走兩張，再往北走一張。";
 		next;
 		mes "[Sister Cecilia]";
-		mes "Although there are still two trials awaiting you, I have faith that you will be able to accomplish your goal of becoming a Priest...";
+		mes "雖然還有兩項試煉等著你，但我相信你一定能達成成為神父的目標……";
 		close;
 	}
 	else if (PRIEST_Q == 4) {
-		mes "Welcome. You demonstrated great effort to accomplish your first trial. Now, speak to Bishop Paul so that you can begin your next trial on your path to Priesthood.";
+		mes "歡迎回來。你為了完成第一項試煉付出了很大的努力。現在請與 Paul 主教交談，開始成為神父之路上的下一項試煉。";
 		next;
 		mes "[Sister Cecilia]";
 		if (Sex == SEX_MALE)
 			mes "Brother "+ strcharinfo(0) +"...";
 		else
 			mes "Sister "+ strcharinfo(0) +"...";
-		mes "The spiritual training is much more difficult than the pilgrimage, but I believe in you.";
+		mes "精神訓練比朝聖之旅困難得多，但我相信你做得到。";
 		next;
 		mes "[Sister Cecilia]";
-		mes "I hope that you find someone who has already become a Priest to help during the spiritual training. Good luck, and have faith.";
+		mes "希望你能找到一位已成為神父的人，在精神訓練期間協助你。祝你好運，並保持信念。";
 		close;
 	}
 	else if (PRIEST_Q == 5) {
-		mes "Oh, you haven't finished the spiritual training yet?";
+		mes "哦，你還沒有完成精神訓練嗎？";
 		next;
 		mes "[Sister Cecilia]";
-		mes "I cannot let you know the specific details, but as long as you believe in yourself and have faith in all that is good, you will succeed.";
+		mes "我不能透露具體細節，但只要相信自己，並堅信一切美善，你就會成功。";
 		next;
 		mes "[Sister Cecilia]";
-		mes "Please speak to Father Peter in the test hall for more details. He is a close friend of Bishop Paul and may give you some useful tips for the spiritual training.";
+		mes "如需更多細節，請與試煉大廳的 Peter 神父交談。他是 Paul 主教的好友，或許能提供一些精神訓練的實用建議。";
 		close;
 	}
 	else if (PRIEST_Q == 6) {
-		mes "Yes, I understand that you've been through a really difficult situation. However, do not give up and succumb to temptation. You must be able to resist evil to become a Priest.";
+		mes "是的，我知道你經歷了非常艱難的處境。不過，千萬別放棄或屈服於誘惑。想成為神父，就必須有抵抗邪惡的能力。";
 		next;
 		mes "[Sister Cecilia]";
-		mes "If you know somebody who has already become a Priest, ask them to help you during your spiritual training.";
+		mes "如果你認識已經成為神父的人，可以請他在精神訓練期間協助你。";
 		next;
 		mes "[Sister Cecilia]";
-		mes "May God give you guidance and protection. When you complete your training, please come back to me.";
+		mes "願上帝指引並保護你。完成訓練後，請回來找我。";
 		close;
 	}
 	else if (PRIEST_Q == 7 || PRIEST_Q == 8) {
@@ -693,14 +693,14 @@ prt_church,27,24,1	script	Sister Cecilia	79,{
 			if(checkquest(8014) == -1) {
 				changequest 8013,8014;
 			}
-			mes "Welcome! I'm so glad to see you've come back! Now, there is one last trial left for you to complete.";
+			mes "歡迎！很高興看到你回來了！現在只剩下最後一項試煉等著你完成。";
 		}
 		else if (PRIEST_Q == 8) {
 			mes "...";
 			next;
 			mes "[Sister Cecilia]";
 			mes "Welcome back.";
-			mes "I hope that you've reflected on what you've said last time, and that you now have the attitude to become a Priest.";
+			mes "希望你已經仔細思考上次所說的話，現在也已具備成為神父應有的心態。";
 		}
 		next;
 		mes "[Sister Cecilia]";
@@ -708,97 +708,97 @@ prt_church,27,24,1	script	Sister Cecilia	79,{
 			mes "Brother "+ strcharinfo(0) +"...";
 		else
 			mes "Sister "+ strcharinfo(0) +"...";
-		mes "We will now begin your formal oath for the Priesthood. Make yourself comfortable, and just answer with your heart.";
+		mes "現在我們要開始正式的神父誓約。請放輕鬆，誠實說出心中的答案。";
 		next;
 		mes "[Sister Cecilia]";
 		if (Sex == SEX_MALE)
 			mes "Brother "+ strcharinfo(0) +",";
 		else
 			mes "Sister "+ strcharinfo(0) +",";
-		mes "Are you willing";
-		mes "to give your life to God?";
+		mes "你是否願意";
+		mes "將自己的一生奉獻給上帝？";
 		next;
 		if (select("Yes.:No!") == 2) {
 			mes "[Sister Cecilia]";
-			mes "Aw...? How could you give me that kind of answer? I assume you're not ready to be a Priest yet...";
+			mes "咦……？你怎麼會給我這樣的答案？看來你還沒有準備好成為神父……";
 			next;
 			set PRIEST_Q,8;
 			mes "[Sister Cecilia]";
-			mes "You should reflect a little more on the teachings of holiness and come back later. You can't be a Priest if your spirit is weak.";
+			mes "你應該再多思考神聖教誨，之後再回來。心志不夠堅定的人，無法成為神父。";
 			close;
 		}
 		mes "[Sister Cecilia]";
-		mes "Will you take advantage of the holy abilities given by God for selfish, destructive or greedy ends?";
+		mes "你是否會利用上帝賜予的神聖能力，滿足自私、破壞或貪婪的目的？";
 		next;
 		if (select("Yes.:No.") == 1) {
 			mes "[Sister Cecilia]";
-			mes "Aw...? God won't grant you the power of holiness if your goals aren't just and pure. Meditate on your motivations for a while, and then come back to me.";
+			mes "咦……？如果你的目標不正當、不純潔，上帝就不會賜予你神聖之力。請花些時間反省自己的動機，再回來找我。";
 			next;
 			set PRIEST_Q,8;
 			mes "[Sister Cecilia]";
-			mes "Think about the qualities that make Priests people of respect. You can't be a Priest if your spirit is not in accordance with God.";
+			mes "請思考神父之所以受人尊敬，必須具備哪些品格。如果你的心志與上帝的旨意不一致，就無法成為神父。";
 			close;
 		}
 		mes "[Sister Cecilia]";
-		mes "Will you help aid others, even complete strangers, in battles by easing their suffering?";
+		mes "即使面對完全陌生的人，你是否也願意在戰鬥中減輕他們的痛苦、伸出援手？";
 		next;
 		if (select("Yes.:No.") == 2) {
 			mes "[Sister Cecilia]";
-			mes "No, no. You've got the wrong idea. God authorizes us to use his power to support his children. You must help people in danger: it is your obligation.";
+			mes "不，不，你誤會了。上帝允許我們運用祂的力量扶助祂的子民。幫助身陷危險的人是你的義務。";
 			next;
 			set PRIEST_Q,8;
 			mes "[Sister Cecilia]";
-			mes "Go and observe the adventurers that are fighting for peace in this world. They will teach you what you must do in order to help them.";
+			mes "去看看那些為世界和平而戰的冒險者吧。他們會讓你明白應該如何幫助他們。";
 			close;
 		}
 		mes "[Sister Cecilia]";
-		mes "Are you willing to sacrifice yourself for the sake of others?";
+		mes "你是否願意為了他人而犧牲自己？";
 		next;
 		if (select("Yes.:No.") == 2) {
 			mes "[Sister Cecilia]";
-			mes "How can you say no...? That's one of the basic principles of Priesthood. You must value the welfare of others over your own safety.";
+			mes "你怎麼能回答不願意……？這是神父最基本的信念之一。你必須將他人的福祉置於自身安全之上。";
 			next;
 			set PRIEST_Q,8;
 			mes "[Sister Cecilia]";
-			mes "Go and think about the value of suffering and the meaning of sacrifice. When you think you understand more about helping those in need, come back to me.";
+			mes "去思考苦難的價值與犧牲的意義。當你更了解如何幫助有需要的人時，再回來找我。";
 			close;
 		}
 		mes "[Sister Cecilia]";
-		mes "Will you repeatly say the same phrase in public in order to send God's message to his children?";
+		mes "你是否會在公共場合不斷重複相同的話語，藉此向上帝的子民傳達福音？";
 		next;
 		if (select("Yes.:No.") == 1) {
 			mes "[Sister Cecilia]";
-			mes "No no no... You've got it wrong. Even though your purpose is to spread God's message, no one will eagerly accept what you say when you spam text.";
+			mes "不不不……你弄錯了。即使你的目的是傳播上帝的福音，也沒有人會樂於接受不斷洗版的訊息。";
 			next;
 			set PRIEST_Q,8;
 			mes "[Sister Cecilia]";
 			mes "Remember...";
-			mes "You must be a moral person, and display maturity and respect to other players. This kind of attitude applies for all classes,";
+			mes "你必須成為有道德的人，對其他玩家展現成熟與尊重。這種態度適用於所有職業，";
 			mes "I believe.";
 			close;
 		}
 		mes "[Sister Cecilia]";
-		mes "Will you lure many monsters to help your party members level up?";
+		mes "你是否會引誘大量魔物，藉此幫助隊伍成員提升等級？";
 		next;
 		if (select("Yes.:No.") == 1) {
 			mes "[Sister Cecilia]";
-			mes "No, you won't. Luring many monsters does more harm than good. There is no exception. That behavior is totally unacceptable.";
+			mes "不，你不應該這麼做。引來大量魔物往往弊大於利，沒有例外。這種行為完全不可接受。";
 			next;
 			set PRIEST_Q,8;
 			mes "[Sister Cecilia]";
-			mes "Even if it looks like you are aiding your party members, such action results in bad karma. Please reflect on that for a while.";
+			mes "即使看起來像是在幫助隊友，這種行為仍會造成惡果。請好好反省。";
 			close;
 		}
 		mes "[Sister Cecilia]";
-		mes "Will you follow God, no matter what it takes, even if he demands you to kill yourself?";
+		mes "無論付出什麼代價，你都會追隨上帝嗎？即使祂要求你犧牲自己的生命？";
 		next;
 		if (select("Yes.:No.") == 2) {
 			mes "[Sister Cecilia]";
-			mes "With that spirit, you can't be a Priest. If it is God's will to sacrifice yourself for a good purpose, you must carry out God's will as his servant.";
+			mes "抱持這種想法，你就無法成為神父。如果為了崇高的目的而犧牲自己是上帝的旨意，你就必須以祂僕人的身分實踐祂的旨意。";
 			next;
 			set PRIEST_Q,8;
 			mes "[Sister Cecilia]";
-			mes "Besides, God has also given Priests the resurrection power. Think about the meaning of life and death again, and then come back to me.";
+			mes "此外，上帝也賜予神父使人復活的力量。請重新思考生命與死亡的意義，再回來找我。";
 			close;
 		}
 		mes "[Sister Cecilia]";
@@ -806,16 +806,16 @@ prt_church,27,24,1	script	Sister Cecilia	79,{
 			mes "Brother "+ strcharinfo(0) +"...";
 		else
 			mes "Sister "+ strcharinfo(0) +"...";
-		mes "You have demonstrated your devotion to God. Will you swear to adhere to his teachings for the rest of your days?";
+		mes "你已經展現對上帝的虔誠。你是否願意發誓，往後一生都遵循祂的教誨？";
 		next;
 		if (select("I do.:No.") == 1) {
 			set PRIEST_Q,9;
 			changequest 8014,8015;
 			mes "[Sister Cecilia]";
-			mes "Now, you have completed your oath of Priesthood and accomplished all three trials required to become a Priest.";
+			mes "現在，你已完成神父誓約，也通過了成為神父所需的全部三項試煉。";
 			next;
 			mes "[Sister Cecilia]";
-			mes "Now go to Bishop Paul. And remember, we are all brothers and sisters in the eyes of God. Peace be with you...";
+			mes "現在去找 Paul 主教吧。請記住，在上帝眼中，我們都是兄弟姊妹。願平安與你同在……";
 			close;
 		}
 		mes "[Sister Cecilia]";
@@ -827,17 +827,17 @@ prt_church,27,24,1	script	Sister Cecilia	79,{
 		next;
 		set PRIEST_Q,8;
 		mes "[Sister Cecilia]";
-		mes "You've come so far...";
-		mes "Why would you want";
-		mes "to throw this all away...?";
+		mes "你已經走到這一步了……";
+		mes "為什麼還想";
+		mes "放棄這一切呢……？";
 		close;
 	}
 	else if (PRIEST_Q == 9) {
-		mes "Congratulations.";
-		mes "You've completed all three trials required for the Priesthood. Bishop Paul is now waiting for you.";
+		mes "恭喜你。";
+		mes "你已完成成為神父所需的全部三項試煉。Paul 主教正在等你。";
 		next;
 		mes "[Sister Cecilia]";
-		mes "Peace be with you...";
+		mes "願平安與你同在……";
 		close;
 	}
 }
@@ -847,30 +847,30 @@ prt_church,27,24,1	script	Sister Cecilia	79,{
 job_prist,24,187,4	script	Peter S. Alberto	110,{
 	mes "[Father Peter]";
 	if (BaseJob == Job_Priest) {
-		mes "Welcome!";
+		mes "歡迎！";
 		if (Sex == SEX_MALE)
 			mes "Brother "+ strcharinfo(0) +"!";
 		else
 			mes "Sister "+ strcharinfo(0) +"!";
-		mes "So good to see you again!";
+		mes "很高興再次見到你！";
 		next;
 		mes "[Father Peter]";
-		mes "Are you here to help an Acolyte friend for the spiritual training? That's great~ I think you'll do a good job.";
+		mes "你是來協助服事者朋友進行精神訓練的嗎？太好了～我相信你一定能做得很好。";
 		next;
 		mes "[Father Peter]";
-		mes "Remember, no matter how much you want to help this Acolyte, this is not your quest.";
+		mes "請記住，無論你多麼想幫助這位服事者，這都不是你自己的任務。";
 		next;
 		mes "[Father Peter]";
-		mes "You may assist and lighten your friend's burden, but you take upon this task for yourself.";
+		mes "你可以提供協助、減輕朋友的負擔，但這項任務仍必須由他自己完成。";
 		next;
 		mes "[Father Peter]";
 		mes "So...";
-		mes "Are you gonna help him right now?";
+		mes "你現在就要幫助他嗎？";
 		next;
-		switch(select("Yes, I am.:Give me a minute.:I changed my mind.")) {
+		switch(select("是的，現在就去。:請再給我一點時間。:我改變主意了。")) {
 		case 1:
 			mes "[Father Peter]";
-			mes "Go for it! As your Acolyte enters, the test will begin. Now, I will send you to the testing area.";
+			mes "去吧！當你的服事者進入場地後，測驗就會開始。現在我將送你前往試煉區。";
 			close2;
 			warp "job_prist",24,44;
 			end;
@@ -878,14 +878,14 @@ job_prist,24,187,4	script	Peter S. Alberto	110,{
 			mes "[Father Peter]";
 			mes "Hm...?";
 			mes "What for?";
-			mes "Well, so long as you arrive in time to help your friend, it will be okay.";
+			mes "只要你能及時抵達並幫助朋友，就沒問題。";
 			close;
 		case 3:
 			mes "[Father Peter]";
 			mes "Oh...?";
 			mes "Then please,";
-			mes "go ahead. God bless";
-			mes "you, and take care!";
+			mes "去吧。願上帝保佑";
+			mes "你，請多保重！";
 			close2;
 			warp "prontera",234,318;
 			end;
@@ -894,57 +894,57 @@ job_prist,24,187,4	script	Peter S. Alberto	110,{
 	if (PRIEST_Q == 5) {
 		mes "Welcome~!";
 		mes "I congratulate you";
-		mes "for passing the first trail.";
+		mes "恭喜你通過第一項試煉。";
 		next;
 		mes "[Father Peter]";
-		mes "My name is";
+		mes "我的名字是";
 		mes "Peter S. Alberto.";
-		mes "How is my buddy Paul?";
-		mes "Is he doing alright";
+		mes "我的老朋友 Paul 最近如何？";
+		mes "他一切都好嗎？";
 		mes "these days?";
 		next;
 		mes "[Father Peter]";
-		mes "Oh, I keep forgetting that he was promoted to Bishop. I think I'm supposed to call him Bishop Paul, or 'His Excellency.' Haha~";
+		mes "哦，我老是忘記他已經升任主教了。我想我應該稱呼他 Paul 主教，或是「閣下」。哈哈～";
 		next;
 		mes "[Father Peter]";
-		mes "Anyway, let me give you a brief explanation of the spiritual training. Are you familiar with what the spiritual training is for Priests?";
+		mes "總之，讓我簡單說明一下精神訓練。你知道神父的精神訓練是為了什麼嗎？";
 		next;
-		switch(select("Yes, I do.:Sorry...")) {
+		switch(select("我知道。:抱歉……")) {
 		case 1:
 			mes "[Father Peter]";
-			mes "Haha, I like you! But it never hurts to have too much information. The more well informed you are, the more easily you'll pass the test!";
+			mes "哈哈，我喜歡你！不過，多了解一些資訊總不是壞事。知道得越充分，就越容易通過測驗！";
 			next;
 			break;
 		case 2:
 			mes "[Father Peter]";
-			mes "Oh, no need to be sorry. I'm here to give you the information you need anyway. So, don't worry.";
+			mes "哦，不必道歉。我本來就是來提供你所需資訊的，所以別擔心。";
 			next;
 			break;
 		}
 		mes "[Father Peter]";
-		mes "In spiritual training, you will be defeating evil creatures. Creatures of the Undead and Demons are all evil. In choosing to serve darkness, they are our enemies!";
+		mes "在精神訓練中，你必須擊敗邪惡生物。不死系與惡魔系魔物都是邪惡的存在。牠們選擇侍奉黑暗，因此是我們的敵人！";
 		next;
 		mes "[Father Peter]";
-		mes "There are too many evil creatures that roam this world against the will of God. Innocents suffer as a result of their malignance.";
+		mes "世上有太多違背上帝旨意、四處作亂的邪惡生物。無辜的人們因此受到牠們的殘害。";
 		next;
 		mes "[Father Peter]";
-		mes "We, as Priests, are obligated to exterminate all those creatures, thus spreading love and peace.";
+		mes "身為神父，我們有義務消滅這些生物，藉此傳播愛與和平。";
 		next;
 		mes "[Father Peter]";
-		mes "This training will test your ability to eliminate evil. Since this trial is pretty difficult to be accomplished by yourself,";
-		mes "I recommend getting help from a Priest if you can.";
+		mes "這項訓練將考驗你消滅邪惡的能力。由於這項試煉很難獨自完成，";
+		mes "因此我建議你盡可能找一位神父協助。";
 		next;
 		mes "[Father Peter]";
-		mes "If you are close to a Priest, you'd better ask him to assist you during this trial. Now, are you ready?";
+		mes "如果你認識神父，最好請他在這項試煉中協助你。那麼，你準備好了嗎？";
 		next;
-		switch(select("I'm ready.:Please hold on.:I want to go back.")) {
+		switch(select("我準備好了。:請稍等。:我想先回去。")) {
 		case 1:
 			mes "[Father Peter]";
-			mes "Now, let the spiritual training begin. It's simple. Just kill them all. Show no mercy to the creatures of darkness!";
+			mes "現在開始精神訓練。很簡單，把牠們全部消滅就對了。對黑暗生物絕不留情！";
 			next;
 			mes "[Father Peter]";
 			mes "Now...";
-			mes "Go for it!";
+			mes "放手去做吧！";
 			close2;
 			if(checkquest(8012) == -1)
 				changequest 8011,8012;
@@ -956,35 +956,35 @@ job_prist,24,187,4	script	Peter S. Alberto	110,{
 		case 2:
 			set PRIEST_Q,6;
 			mes "[Father Peter]";
-			mes "Hm? What is it you need?";
-			mes "Well, no problem. You can";
-			mes "afford to take your time.";
+			mes "嗯？你需要什麼？";
+			mes "嗯，沒問題。你可以";
+			mes "慢慢來，不必著急。";
 			close;
 		case 3:
 			set PRIEST_Q,6;
 			mes "[Father Peter]";
 			mes "What...?";
-			mes "You wanna go back??";
+			mes "你想回去嗎？";
 			next;
 			mes "[Father Peter]";
-			mes "I understand. I suppose you have some important reason or business that you must attend to. Come back whenever you can.";
+			mes "我明白了。想必你有重要的事情或事務需要處理。等有空時再回來吧。";
 			close2;
 			warp "prontera",234,318;
 			end;
 		}
 	}
 	else if (PRIEST_Q == 6) {
-		mes "Are you ready this time?";
-		mes "Complete this trial quickly,";
-		mes "and become a Priest!";
+		mes "這次準備好了嗎？";
+		mes "趕快完成這項試煉，";
+		mes "成為神父吧！";
 		next;
 		mes "[Father Peter]";
-		mes "Are you ready then?";
+		mes "那麼，你準備好了嗎？";
 		next;
-		switch(select("I'm ready.:Please hold on.:I want to go back.")) {
+		switch(select("我準備好了。:請稍等。:我想先回去。")) {
 		case 1:
 			mes "[Father Peter]";
-			mes "Now, let the spiritual training begin. For the glory of God, for peace on earth, and goodwill towards all men...";
+			mes "現在開始精神訓練。為了上帝的榮耀、世間的和平，以及眾人的善意……";
 			next;
 			mes "[Father Peter]";
 			mes "Go...";
@@ -1001,17 +1001,17 @@ job_prist,24,187,4	script	Peter S. Alberto	110,{
 			end;
 		case 2:
 			mes "[Father Peter]";
-			mes "Hm? What is it you need?";
-			mes "Well, no problem. You can";
-			mes "afford to take your time.";
+			mes "嗯？你需要什麼？";
+			mes "嗯，沒問題。你可以";
+			mes "慢慢來，不必著急。";
 			close;
 		case 3:
 			mes "[Father Peter]";
 			mes "What...?";
-			mes "You wanna go back??";
+			mes "你想回去嗎？";
 			next;
 			mes "[Father Peter]";
-			mes "I understand. I suppose you have some important reason or business that you must attend to. Come back whenever you can.";
+			mes "我明白了。想必你有重要的事情或事務需要處理。等有空時再回來吧。";
 			close2;
 			warp "prontera",234,318;
 			end;
@@ -1036,40 +1036,40 @@ OnDisable:
 job_prist,23,187,1	script	Peter S. Alberto#2	110,{
 	mes "[Father Peter]";
 	if (BaseJob == Job_Priest) {
-		mes "Welcome!";
+		mes "歡迎！";
 		if (Sex == SEX_MALE)
 			mes "Brother "+ strcharinfo(0) +"!";
 		else
 			mes "Sister "+ strcharinfo(0) +"!";
-		mes "So good to see you!";
+		mes "很高興見到你！";
 		next;
 		mes "[Father Peter]";
-		mes "Are you here to help an Acolyte friend for the spiritual training? That's great~ I think you'll do a good job.";
+		mes "你是來協助服事者朋友進行精神訓練的嗎？太好了～我相信你一定能做得很好。";
 		next;
 		mes "[Father Peter]";
-		mes "Well, another Acolyte is in the training ground right now. You'll need to wait a little bit longer...";
+		mes "嗯，現在訓練場裡還有另一位服事者。你必須再等一會兒……";
 		next;
 		mes "[Father Peter]";
-		mes "Please come back a little later. If this acolyte's done with the training, I will send you to the training area.";
+		mes "請稍後再回來。如果這位服事者完成訓練，我就會送你前往訓練區。";
 		close;
 	}
 	if (PRIEST_Q == 5) {
-		mes "Please hold on for a while. Another acolyte is in the training ground right now.";
+		mes "請稍等一下，目前訓練場裡還有另一位服事者。";
 		next;
 		mes "[Father Peter]";
-		mes "If you want to take the test, please wait a while and talk to me again.";
+		mes "如果你想參加測驗，請稍候再來和我交談。";
 		close;
 	}
 	else if (PRIEST_Q == 6) {
-		mes "Please hold on for a while. Another acolyte is in the training ground right now.";
+		mes "請稍等一下，目前訓練場裡還有另一位服事者。";
 		next;
 		mes "[Father Peter]";
-		mes "If you want to take the test, please wait a while and talk to me again.";
+		mes "如果你想參加測驗，請稍候再來和我交談。";
 		close;
 	}
 	else {
 		mes "Peace...";
-		mes "Be with you.";
+		mes "與你同在。";
 		close2;
 		warp "prontera",234,318;
 		end;
@@ -1167,24 +1167,24 @@ job_prist,24,44,0	script	Zombie Info	-1,1,1,{
 OnTouch_:
 	if (BaseJob == Job_Priest) {
 		mes "[Father Peter]";
-		mes "When the Priest applicant enters, 5 minutes will be given to complete this trial. Proceed slowly and help your Acolyte.";
+		mes "當申請神父的服事者進入後，將有 5 分鐘完成這項試煉。請穩步前進，並協助你的服事者。";
 		next;
 		mes "[Father Peter]";
-		mes "Enter through the warp at the end of the hall, where you will be lead to the next test hall.";
+		mes "穿過走廊盡頭的傳送點，就能前往下一間試煉大廳。";
 		next;
 		mes "[Father Peter]";
 		mes "Remember...";
-		mes "This trial must be";
+		mes "這項試煉必須在";
 		mes "completed within";
-		mes "5 minutes. Best of luck~";
+		mes "5 分鐘內完成。祝你好運～";
 		close;
 	}
 	else if (BaseJob == Job_Acolyte){
 		mes "[Father Peter]";
-		mes "I will give you exactly 5 minutes! You must proceed slowly and eliminate the Zombies.";
+		mes "我只給你整整 5 分鐘！請穩步前進，消滅所有殭屍。";
 		next;
 		mes "[Father Peter]";
-		mes "Slay all the zombies and go through the warp at the end of the hall. Make sure that you kill them all.";
+		mes "殺光所有殭屍，再穿過走廊盡頭的傳送點。務必確定沒有漏網之魚。";
 		close;
 	}
 	end;
@@ -1314,97 +1314,97 @@ OnTouch_:
 	if (BaseJob == Job_Priest) {
 		mes "[Deviruchi]";
 		mes "Whaaaaat...?";
-		mes "What are you";
-		mes "doing back here?";
+		mes "你在做什麼，";
+		mes "怎麼又回到這裡了？";
 		next;
 		mes "[Deviruchi]";
-		mes "Well, look who's the ^660000BMOC^000000 now. That's '^660000B^000000ig ^660000M^000000an ^660000O^000000n ^660000C^000000ampus,' if you didn't know. By the way, I was being sarcastic. You know, if you didn't notice.";
+		mes "哎呀，看看現在誰成了 ^660000BMOC^000000。那是「^660000B^000000ig ^660000M^000000an ^660000O^000000n ^660000C^000000ampus^000000」的縮寫，也就是校園風雲人物。順帶一提，我是在諷刺你，難道你沒聽出來嗎？";
 		next;
 		mes "[Deviruchi]";
-		mes "Are you really";
-		mes "happy being a Priest?";
-		mes "There's no possible way.";
+		mes "你真的";
+		mes "很高興成為神父嗎？";
+		mes "這根本不可能。";
 		next;
 		mes "[Deviruchi]";
-		mes "Alright, alright, for old time's sake, I'll let you pass me. But only this once. But I better not catch you again! This is evil turf, you hear?!";
+		mes "好吧，好吧，看在過去的情分上，我這次就讓你通過。但只有這一次！最好別再讓我逮到你！這可是邪惡勢力的地盤，聽見了嗎？！";
 		close;
 	}
 	if (BaseClass == Job_Acolyte) {
 		mes "[Deviruchi]";
 		mes "Why...";
-		mes "Hello little Aco.";
+		mes "你好啊，小服事者。";
 		next;
 		mes "[Deviruchi]";
-		mes "You must be here training hard to be a Priest. Funny, I know a lot of God's servants, actually. They tell me that it's really tough serving that God guy all the time. So... So ^666666tiring^000000 and ^666666unrewarding^000000.";
+		mes "你一定是來這裡努力訓練，準備成為神父的吧。真有趣，我其實認識不少上帝的僕人。他們說整天侍奉那位上帝先生真的很辛苦……既^666666累人^000000又^666666沒有回報^000000。";
 		next;
 		mes "[Deviruchi]";
-		mes "I mean, people are always crying to Priests for help no matter where they are. And Priests never get anything in return...";
+		mes "我是說，不論身在何處，人們總是向神父求助，而神父卻從來得不到任何回報……";
 		next;
 		mes "[Deviruchi]";
-		mes "It's tragic really, how unappreciated Priests are.";
-		mes "It's so clear that any job is better. Anything at all...";
+		mes "神父如此不受重視，真是令人惋惜。";
+		mes "很明顯，任何職業都比神父好。隨便什麼都行……";
 		next;
 		mes "[Deviruchi]";
-		mes "Wouldn't life be so much easier if you weren't a Priest? And it'd be so easy. All you'd have to do is quit right now...";
+		mes "如果你不是神父，人生不是會輕鬆得多嗎？而且很簡單，只要現在立刻放棄就行了……";
 		next;
-		if (select("You're right, I quit!:Out of my sight, demon!") == 1) {
+		if (select("你說得對，我放棄！:惡魔，從我眼前消失！") == 1) {
 			mes "[Deviruchi]";
 			mes "^660000YES~!^000000 I mean...";
-			mes "Good for you!";
+			mes "這才對嘛！";
 			next;
 			mes "[Deviruchi]";
 			mes "Oh...?";
-			mes "Look at the ^660000time^000000.";
-			mes "You better get going.";
+			mes "看看^660000時間^000000！";
+			mes "你最好趕快出發。";
 			next;
 			mes "[Deviruchi]";
 			mes "BWAHAHAHAHAHAH!";
-			mes "GET THE JOKE!?";
+			mes "聽懂這個笑話了嗎！？";
 			close2;
 			warp "c_tower2",168,33;
 			end;
 		}
 		mes "[Deviruchi]";
-		mes "Out of your sight?";
-		mes "I guess I'm not the";
-		mes "cutest thing you've";
-		mes "ever seen, huh?";
+		mes "從你的眼前消失？";
+		mes "看來我不是你見過的";
+		mes "最可愛的";
+		mes "東西，對吧？";
 		next;
 		mes "[Deviruchi]";
-		mes "But how about this...? Now, isn't this an attractive sight? A nice, shiny new card. Mint condition. Not too many people have this you know. But I happen to have soooo many, my pockets hurt.";
+		mes "那這個如何……？這景象是不是很吸引人？一張嶄新閃亮的卡片，品相完美。你知道，沒多少人擁有這種東西。不過我手上偏偏多到不行，口袋都快被塞爆了。";
 		next;
-		cutin "�̽�Ʈ����ī��.bmp",4; // Mistress Card
+		cutin "¹Ì½ºÆ®·¹½ºÄ«µå.bmp",4; // Mistress Card
 		mes "[Deviruchi]";
-		mes "Isn't it everyone's dream to have one of these? Think about it, being a Priest can only bring you suffering...";
+		mes "擁有這種卡片不是每個人的夢想嗎？想想看，當神父只會帶來痛苦……";
 		next;
-		if (select("You're right, I'll take it!:Silence!") == 1) {
+		if (select("你說得對，我收下！:閉嘴！") == 1) {
 			mes "[Deviruchi]";
 			mes "Good choice!";
-			mes "This card can";
-			mes "can be yours...";
+			mes "這張卡片";
+			mes "就能屬於你……";
 			next;
-			cutin "�̽�Ʈ����ī��.bmp",255; // Mistress Card
+			cutin "¹Ì½ºÆ®·¹½ºÄ«µå.bmp",255; // Mistress Card
 			mes "[Deviruchi]";
 			mes "Theoretically!";
 			mes "BWAHAHAHAHAHAHAHA!";
-			mes "Go and earn it yourself!";
+			mes "自己去努力取得吧！";
 			close2;
 			warp "mjolnir_05",200,200;
 			end;
 		}
-		cutin "�̽�Ʈ����ī��.bmp",255; // Mistress Card
+		cutin "¹Ì½ºÆ®·¹½ºÄ«µå.bmp",255; // Mistress Card
 		mes "[Deviruchi]";
 		mes "Did...";
-		mes "Did you just tell";
-		mes "me to shut up?";
-		mes "Oh my God...";
+		mes "你剛才是叫";
+		mes "我閉嘴嗎？";
+		mes "我的天啊……";
 		next;
 		mes "[Deviruchi]";
 		mes "Sorry...";
-		mes "Oh ^660000your^000000 God.";
-		mes "Fine, get going.";
-		mes "But you'll regret";
-		mes "your decision later!";
+		mes "哦，是^660000你的^000000上帝。";
+		mes "好吧，快走。";
+		mes "不過你以後一定會";
+		mes "後悔這個決定！";
 		close;
 	}
 	end;
@@ -1414,54 +1414,54 @@ job_prist,168,80,4	script	Doppelganger#prst	1046,8,1,{
 OnTouch_:
 	if (BaseJob == Job_Priest) {
 		mes "[Doppelganger]";
-		mes "What are you doing here? You've already made your choice, there's no going back... Priest.";
+		mes "你在這裡做什麼？你已經做出選擇，沒有回頭路了……神父。";
 		next;
 		mes "[Doppelganger]";
-		mes "Besides, this is none of your business. Whether or not this Acolyte becomes a Priest isn't up to you. Now get out of here, before I get violent.";
+		mes "而且，這不關你的事。這位服事者能否成為神父，不是由你決定的。趁我還沒動手，快從這裡滾出去。";
 		close;
 	}
 	else if (BaseClass == Job_Acolyte) {
 		mes "[Doppelganger]";
-		mes "Hold on there, Acolyte.";
-		mes "I'm not like Deviruchi,";
-		mes "so I won't mince";
-		mes "words with you.";
+		mes "等一下，服事者。";
+		mes "我可不像 Deviruchi，";
+		mes "所以我不會對你";
+		mes "拐彎抹角。";
 		next;
 		mes "[Doppelganger]";
-		mes "Now, why would you want to become a Priest? It's such a worthless, thankless job. If you want, I'll give you the chance to become a Novice. Then you can become something much better!";
+		mes "你為什麼想成為神父？那可是毫無價值又吃力不討好的工作。如果你願意，我可以給你機會變回初學者，之後你就能轉職成更好的職業！";
 		next;
 		mes "[Doppelganger]";
-		mes "Of course, I'll let you redistribute your stat points by your base level. Now, isn't that a sweet deal...?";
+		mes "當然，我還會依照你的 Base 等級，讓你重新分配能力點數。這筆交易是不是很划算……？";
 		next;
-		if (select("Deal, Deal!:No deal... Doppelganger.") == 1) {
+		if (select("成交，成交！:免談……Doppelganger。") == 1) {
 			mes "[Doppelganger]";
 			mes "Good choice~";
-			mes "I shall return your";
-			mes "job to a Novice";
-			mes "as you wish.";
+			mes "我會依照你的意願，";
+			mes "將你的職業恢復為初學者，";
+			mes "如你所願。";
 			next;
 			mes "[Doppelganger]";
 			mes "Now go!!";
-			mes "Never step into";
-			mes "the light again!";
+			mes "永遠不要再踏入";
+			mes "光明之中！";
 			close2;
 			warp "gef_dun02",210,177;
 			end;
 		}
 		mes "[Doppelganger]";
-		mes "I don't think you understood what I just offered. Think about it again. I mean, this is your one and only chance to undo your life mistakes. I mean, becoming an Acolyte?";
+		mes "我想你沒有聽懂我剛才的提議。再仔細想想吧。這可是你改正人生錯誤的唯一機會。想想看，竟然選擇成為服事者？";
 		next;
 		mes "[Doppelganger]";
-		mes "Just don't become a Priest. I won't ask you more than once. Then you can choose a better job... perhaps a Swordman like me.";
+		mes "只要別成為神父就好，我不會再問第二次。之後你可以選擇更好的職業……例如像我一樣成為劍士。";
 		next;
-		if (select("I don't want to be a Priest!:I'll never listen to you!") == 1) {
+		if (select("我不想成為神父！:我絕不會聽你的！") == 1) {
 			mes "[Doppelganger]";
-			mes "Excellent choice. Now, never return to this place. I shall return your job to Novice as you wish.";
+			mes "明智的選擇。現在永遠別再回到這裡。我會依照你的意願，將你的職業恢復為初學者。";
 			next;
 			mes "[Doppelganger]";
 			mes "Now go!!";
-			mes "Never step into";
-			mes "the light again!";
+			mes "永遠不要再踏入";
+			mes "光明之中！";
 			close2;
 			warp "gef_dun02",210,177;
 			end;
@@ -1469,12 +1469,12 @@ OnTouch_:
 		mes "[Doppelganger]";
 		mes "Hmpf. I admire";
 		mes "your determination.";
-		mes "Okay, you can pass.";
+		mes "好了，你可以通過了。";
 		mes "For now.";
 		next;
 		mes "[Doppelganger]";
-		mes "But if by chance we meet again,";
-		mes "I assure you... You won't be happy at all to see me.";
+		mes "不過，如果我們有機會再次相遇，";
+		mes "我向你保證……你絕對不會高興見到我。";
 		close;
 	}
 }
@@ -1483,55 +1483,55 @@ job_prist,168,115,4	script	Dark Lord#prst	1272,8,1,{
 OnTouch_:
 	if (BaseJob == Job_Priest) {
 		mes "[Dark Lord]";
-		mes "^330033All is doom, darkness and despair! Those who love you will betray you, and all that will be left is grieving and fury!^000000";
+		mes "^330033一切都將陷入厄運、黑暗與絕望！你所愛的人都會背叛你，最後只剩下悲傷與憤怒！^000000";
 		next;
 		mes "[Dark Lord]";
-		mes "^330033To choose to become a servant of God is to choose eternal pain!";
-		mes "I shall personally see to that, mortal.^000000";
+		mes "^330033選擇成為上帝的僕人，就等於選擇永恆的痛苦！";
+		mes "我會親自確保這一點，凡人。^000000";
 		close;
 	}
 	else if (BaseClass == Job_Acolyte) {
 		mes "[Dark Lord]";
 		mes "^330033Halt, human.";
-		mes "Who has granted";
+		mes "是誰賜予了";
 		mes "you passage?^000000";
 		next;
 		mes "[Dark Lord]";
-		mes "^330033You still wish to become a Priest?! Fool! Then, I shall not let you pass. Go back. Otherwise, you will not survive.^000000";
+		mes "^330033你還是想成為神父？！愚蠢的傢伙！那我就不會讓你通過。快回去，否則你將無法活命。^000000";
 		next;
 		mes "[Dark Lord]";
-		mes "^330033It would be so easy for me to snap your fragile body in twain and grind your bones to dust.";
-		mes "Now, go back mortal!^000000";
+		mes "^330033要將你脆弱的身體折成兩半，再把你的骨頭磨成粉末，對我而言易如反掌。";
+		mes "現在，滾回去吧，凡人！^000000";
 		next;
-		if (select("I'm so sorry. Spare me!:God will protect me.") == 1) {
+		if (select("我知道錯了，饒了我吧！:上帝會保護我。") == 1) {
 			mes "[Dark Lord]";
-			mes "^330033Don't ever come back!^000000";
+			mes "^330033永遠別再回來！^000000";
 			close2;
 			warp "gl_church",145,170;
 			end;
 		}
 		mes "[Dark Lord]";
-		mes "^330033It is no use to feign strength and courage. You are completely helpless before me. Your skills are laughable, and your weapons are but mere toys compared to my power.^000000";
+		mes "^330033假裝堅強勇敢毫無用處。在我面前，你完全無能為力。你的技能可笑至極，你的武器與我的力量相比也不過是玩具。^000000";
 		next;
 		mes "[Dark Lord]";
-		mes "^330033With just a wave of my hand, you will cease to exist. And no one will remember you. Tremble before the might of my infinite magic!^000000";
+		mes "^330033我只要揮揮手，你就會從世上消失，沒有人會記得你。就在我無窮無盡的魔力面前顫抖吧！^000000";
 		next;
-		if (select("I beg you, don't...!:Begone, vile fiend!") == 1) {
+		if (select("求求你，不要……！:邪惡的魔物，退散吧！") == 1) {
 			mes "[Dark Lord]";
-			mes "^330033Don't ever come back!^000000";
+			mes "^330033永遠別再回來！^000000";
 			close2;
 			warp "gl_church",145,170;
 			end;
 		}
 		mes "[Dark Lord]";
 		mes "^330033Why...";
-		mes "Why don't you fear me?!";
-		mes "For a frail mortal, you";
-		mes "are quite annoying.^000000";
+		mes "你為什麼不怕我？！";
+		mes "對一個脆弱的凡人來說，";
+		mes "你實在令人厭煩。^000000";
 		next;
 		mes "[Dark Lord]";
-		mes "^330033When next we meet, I will shall escort you to a realm of suffering where you shall spend years immersed in excruciating pain.";
-		mes "Mark my words...^000000";
+		mes "^330033下次再見面時，我會帶你前往痛苦的領域，讓你在那裡忍受數年難以言喻的折磨。";
+		mes "記住我的話……^000000";
 		close;
 	}
 }
@@ -1544,7 +1544,7 @@ OnTouch_:
 		mes "Priests...";
 		next;
 		mes "[Baphomet]";
-		mes "I don't have any business with you, servant of God. Just pass through.";
+		mes "我和你這個上帝的僕人沒有任何瓜葛。直接通過吧。";
 		close;
 	}
 	else if (BaseClass == Job_Acolyte) {
@@ -1552,48 +1552,48 @@ OnTouch_:
 		mes "Greetings.";
 		next;
 		mes "[Baphomet]";
-		mes "..."+ strcharinfo(0) +".";
+		mes "..."+ strcharinfo(0) +"。";
 		next;
 		mes "[Baphomet]";
 		mes "Yes, human,";
-		mes "I know who you are.";
+		mes "我知道你是誰。";
 		next;
 		mes "[Baphomet]";
-		mes "I also know that Deviruchi, Doppelganger and the Dark Lord have all failed to convince you to turn away from the Priesthood.";
-		mes "Now, I stand before";
-		mes "you to offer a deal.";
+		mes "我也知道 Deviruchi、Doppelganger 和 Dark Lord 都沒能說服你放棄神父之路。";
+		mes "現在，我站在你面前，";
+		mes "要和你做一筆交易。";
 		next;
 		mes "[Baphomet]";
-		mes "I can grant you any treasure you desire and infinite power at your fingertips. Powerful weapons that humans have never before seen...";
+		mes "我能賜予你夢寐以求的任何寶物，以及唾手可得的無限力量。還有那些人類前所未見的強大武器……";
 		next;
 		mes "[Baphomet]";
-		mes "Mountains of zeny that you cannot possibly hope to spend in a lifetime. Though, who's to say that your lifespan should be limited? Fame, power, immortality: It can all be yours.";
+		mes "多到你一輩子也花不完的 Zeny。話說回來，誰規定你的壽命必須有限呢？名聲、力量、不朽：這一切都能屬於你。";
 		next;
 		mes "[Baphomet]";
-		mes "I will be yours to summon at anytime. All other humans will dread making you their enemy. You will become the most powerful person in all of history!";
+		mes "你隨時都能召喚我。所有人類都會害怕與你為敵。你將成為歷史上最強大的人！";
 		next;
 		mes "[Baphomet]";
-		mes "Cease this foolishness of pursuing the Priesthood. Make a contract with me. The entire world is yours for the taking.";
+		mes "別再愚蠢地追求神父之路了。與我簽訂契約吧，整個世界都將任你取用。";
 		next;
-		if (select("Deal.:No, Baphomet. You lose.") == 1) {
+		if (select("成交。:不，Baphomet，你輸了。") == 1) {
 			mes "[Baphomet]";
-			mes "Then we shall form a contract. You won't ever regret this moment...";
+			mes "那麼，我們就締結契約。你絕不會後悔這一刻……";
 			next;
 			mes "[Baphomet]";
 			mes "Follow me.";
-			mes "We will make the";
-			mes "contract in my";
-			mes "sanctum of darkness.";
+			mes "我們將在我的";
+			mes "黑暗聖所中";
+			mes "締結契約。";
 			close2;
 			warp "glast_01",200,203;
 			end;
 		}
 		mes "[Baphomet]";
 		mes "Foolish human...";
-		mes "You have made your choice. I will leave you alone for now, then. However, your training won't be as easy as you think.";
+		mes "你已經做出選擇。那麼，我暫時不會打擾你。不過，你的訓練可不會像你想的那麼容易。";
 		next;
 		mes "[Baphomet]";
-		mes "I shall be preparing my troops for you. The day will come when I shall enjoy watching you writhe in agony as my fiends slowly devour you.";
+		mes "我會為你準備好我的軍隊。總有一天，我會愉快地看著你在痛苦中扭動，任由我的魔物慢慢吞噬你。";
 		close;
 	}
 }
@@ -1727,29 +1727,29 @@ OnTouch_:
 function	script	F_FatherRub	{
 	if (PRIEST_Q != 0) {
 		if (PRIEST_Q == 1) {
-			mes "Ah yes, so you're the young Acolyte who wishes to become a Priest.";
+			mes "啊，原來你就是那位想成為神父的年輕服事者。";
 			next;
 			mes "[Father Rubalkabara]";
-			mes "I've received the message from Bishop Paul. Since you made the pilgrimage, I hope you accomplish your goal of becoming a Priest.";
+			mes "我已收到 Paul 主教的消息。既然你已經踏上朝聖之旅，希望你能達成成為神父的目標。";
 			next;
 			mes "[Father Rubalkabara]";
-			mes "Also, if you have a chance, please visit this abbey again. It's a sacred place for our Church.";
+			mes "另外，如果有機會，請再來拜訪這座修道院。這裡是我們教會的神聖之地。";
 			next;
 			mes "[Father Rubalkabara]";
-			mes "Well then, please head to your next destination for your pilgrimage. Be safe in your travels.";
+			mes "那麼，請前往朝聖之旅的下一個目的地。旅途中請多保重。";
 			close2;
 			savepoint "prt_fild03",361,255,1,1;
 			set PRIEST_Q,2;
 			end;
 		}
 		else if (PRIEST_Q == 2) {
-			mes "Please be hurry to the next destination for your pilgrimage. I hope you become a Priest soon.";
+			mes "請儘快前往朝聖之旅的下一個目的地。希望你早日成為神父。";
 			close;
 		}
-		mes "May I ask why you have returned? Please go back and continue your religious practice.";
+		mes "請問你為什麼回來了？請回去繼續修行。";
 		close;
 	}
-	mes "I have no idea what brought you here, but please excuse me.";
+	mes "我不清楚你為何來到這裡，恕我失陪。";
 	close;
 }
 
@@ -1757,49 +1757,49 @@ function	script	F_MotherMart	{
 	if (PRIEST_Q != 0) {
 		if (PRIEST_Q == 1) {
 			mes "Hmm...";
-			mes "It seems you're";
-			mes "training to become";
-			mes "a Priest.";
+			mes "看來你正在";
+			mes "接受訓練，準備成為";
+			mes "神父。";
 			next;
 			mes "[Mother Mathilda]";
-			mes "However, at this point in your pilgrimage, I am not the person that you should be visiting.";
+			mes "不過，在你目前的朝聖進度中，我還不是你應該拜訪的人。";
 			next;
 			mes "[Mother Mathilda]";
-			mes "Perhaps you should ask Bishop Paul or Sister Cecilia once again. Well, may God be with you...";
+			mes "或許你應該再向 Paul 主教或 Cecilia 姊妹確認一次。願上帝與你同在……";
 			close;
 		}
 		else if (PRIEST_Q == 2) {
-			mes "Ah, are you";
-			mes "a Priest trainee...?";
-			mes "Welcome!";
+			mes "啊，你是";
+			mes "正在接受神父訓練的人嗎……？";
+			mes "歡迎！";
 			next;
 			mes "[Mother Mathilda]";
-			mes "We Priests are obliged to spread the message of God to";
-			mes "the peoples of the Earth.";
+			mes "身為神父，我們有義務向";
+			mes "世上的人們傳播上帝的福音。";
 			next;
 			mes "[Mother Mathilda]";
-			mes "After you become a Priest, your travels may take you to the Morocc Pyramids. I hope that you may release the Undead there from the evil to which they are bound.";
+			mes "成為神父之後，你或許會前往夢羅克金字塔旅行。希望你能解救那裡的不死系生物，讓牠們脫離束縛自己的邪惡力量。";
 			next;
 			mes "[Mother Mathilda]";
-			mes "Well then...";
-			mes "I shall pray to";
-			mes "God for safety";
-			mes "on your journey.";
+			mes "那麼……";
+			mes "我會向上帝祈禱，";
+			mes "祈求祂保佑你";
+			mes "旅途平安。";
 			close2;
 			savepoint "moc_fild07",35,355,1,1;
 			set PRIEST_Q,3;
 			end;
 		}
 		else if (PRIEST_Q == 3) {
-			mes "Please leave soon, and";
-			mes "continue your training.";
+			mes "請儘快離開，";
+			mes "繼續接受訓練。";
 			close;
 		}
-		mes "May I ask you the reason you came back? Please continue your training.";
+		mes "請問你為什麼回來了？請繼續完成訓練。";
 		close;
 	}
-	mes "May God";
-	mes "be with you...";
+	mes "願上帝";
+	mes "與你同在……";
 	close;
 }
 
@@ -1807,58 +1807,58 @@ function	script	F_FatherYos	{
 	if (PRIEST_Q != 0) {
 		if (PRIEST_Q == 1) {
 			mes "Hmm...";
-			mes "A Priest trainee, eh?";
+			mes "神父見習者，是嗎？";
 			next;
 			mes "[Father Yosuke]";
-			mes "Well, you got the wrong person. If you're supposed to meet up with me at all, it'd be later.";
+			mes "嗯，你找錯人了。如果你真的需要來找我，那也應該是之後的事。";
 			next;
 			mes "[Father Yosuke]";
-			mes "But that's your own fault.";
-			mes "Now, go back to Church, kid.";
+			mes "不過，那是你自己的問題。";
+			mes "現在回教會去吧，小鬼。";
 			close;
 		}
 		else if (PRIEST_Q == 2) {
 			mes "Hmm...";
-			mes "A Priest trainee, eh?";
+			mes "神父見習者，是嗎？";
 			next;
 			mes "[Father Yosuke]";
-			mes "Well, you got the wrong person. If you're supposed to meet up with me at all, it'd be later.";
+			mes "嗯，你找錯人了。如果你真的需要來找我，那也應該是之後的事。";
 			next;
 			mes "[Father Yosuke]";
-			mes "But that's your own fault. Go back to Church.";
+			mes "不過，那是你自己的問題。回教會去吧。";
 			close;
 		}
 		else if (PRIEST_Q == 3) {
-			mes "Hmm.";
-			mes "A Priest";
-			mes "trainee, eh? ";
-			mes "Welcome.";
+			mes "嗯。";
+			mes "一位神父";
+			mes "見習者，是嗎？";
+			mes "歡迎。";
 			next;
 			mes "[Father Yosuke]";
-			mes "I won't say";
-			mes "anything more.";
-			mes "Just devote your";
-			mes "life to God.";
+			mes "我不會再多說";
+			mes "什麼了。";
+			mes "只要將你的一生";
+			mes "奉獻給上帝。";
 			next;
 			mes "[Father Yosuke]";
-			mes "Now go back to church.";
-			mes "Hereby, the first of";
-			mes "your trials is now";
-			mes "completed.";
+			mes "現在回教會去吧。";
+			mes "至此，你的第一項";
+			mes "試煉已經";
+			mes "完成。";
 			close2;
 			savepoint "prt_fild00",206,230,1,1;
 			set PRIEST_Q,4;
 			end;
 		}
 		else if (PRIEST_Q == 4) {
-			mes "I told you to go back to church.";
-			mes "Or do you want to live with me here for the rest of your life...?";
+			mes "我不是叫你回教會去嗎？";
+			mes "還是你想留在這裡，和我共度餘生……？";
 			close;
 		}
-		mes "Just go be a Priest. This isn't a playground for kids.";
+		mes "快去當你的神父吧。這裡可不是小孩子玩的遊樂場。";
 		close;
 	}
-	mes "...Acolyte, you don't have any business with me here.";
+	mes "……服事者，你在這裡沒有任何事需要找我。";
 	close;
 }
 

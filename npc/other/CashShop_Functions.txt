@@ -290,7 +290,7 @@ function	script	F_CashSiegeTele2	{
 function	script	F_Snowball	{
 	cutin "rutie_snownow03",2;
 	mes "[Snowman]";
-	mes "Merry Christmas!";
+	mes "聖誕快樂！";
 	switch(select("Restore Some HP/SP:Strengthen My Body!:Restore My SP Fully.:Return to Savepoint")) {
 	case 1:
 		mes "Aha!";

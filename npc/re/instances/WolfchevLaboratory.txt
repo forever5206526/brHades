@@ -31,7 +31,7 @@ lighthalzen,303,303,6	script	Giacomo Girolamo#kiup2	4_M_KHMAN,3,3,{
 				mes "[Giacomo Girolamo]";
 				mes "Ah! Hey! Man!";
 				next;
-				select("What's up?");
+				select("怎麼了？");
 				emotion ET_QUESTION, playerattached();
 				mes "[Giacomo Girolamo]";
 				mes "Have you ever heard of horrific human experimentation committed in Rekenber Corporation whose head office is here in Lighthalzen?";
@@ -1109,7 +1109,7 @@ OnEnable:
 			mes "The door which connects to the Lab No.2 is now open.";
 		} else {
 			lght_duk02 = 0;
-			mes "Nothing happened.";
+			mes "什麼事也沒有發生。";
 			next;
 			mes "You need to review the manual.";
 		}
@@ -1172,7 +1172,7 @@ OnEnable:
 			mes "The door which connects to the Lab No.2 is now open.";
 		} else {
 			lght_duk02 = 0;
-			mes "Nothing happened.";
+			mes "什麼事也沒有發生。";
 			next;
 			mes "You need to review the manual.";
 		}
@@ -2130,7 +2130,7 @@ OnMyMobDead:
 			mes "[Wolfchev]";
 			mes "Khahaha, See you again. Do you want to get out of here now?";
 			next;
-			if (select("Not yet", "Yes") == 1) {
+			if (select("Not yet", "是") == 1) {
 				mes "[Wolfchev]";
 				mes "Then tell me when you want to.";
 				close;
@@ -2167,7 +2167,7 @@ OnMyMobDead:
 			mes "Do you want to get out of here now?";
 			next;
 		}
-		if (select("Not yet", "Yes") == 1) {
+		if (select("Not yet", "是") == 1) {
 			mes "[Wolfchev]";
 			mes "Then tell me when you want to.";
 			close;

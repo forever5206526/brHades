@@ -34,7 +34,7 @@ moc_fild02,74,329,3	script	Gregor#PecoPeco_Hunt	97,{
 				mes "Are you sure that you want to stop hunting?";
 				mes "Any progress that you've made will be erased";
 				next;
-				switch(select("Yes:No")) {
+				switch(select("是:否")) {
 				case 1:
 					mes "[Gregor]";
 					mes "Ok then, well come back here if you change your mind.";
@@ -75,7 +75,7 @@ moc_fild02,74,329,3	script	Gregor#PecoPeco_Hunt	97,{
 				mes "Are you sure that you want to stop hunting?";
 				mes "Any progress that you've made will be erased";
 				next;
-				switch(select("Yes:No")) {
+				switch(select("是:否")) {
 				case 1:
 					mes "[Gregor]";
 					mes "Ok then, well come back here if you change your mind.";
@@ -117,7 +117,7 @@ moc_fild02,74,329,3	script	Gregor#PecoPeco_Hunt	97,{
 				mes "Are you sure that you want to stop hunting?";
 				mes "Any progress that you've made will be erased";
 				next;
-				switch(select("Yes:No")) {
+				switch(select("是:否")) {
 				case 1:
 					mes "[Gregor]";
 					mes "Ok then, well come back here if you change your mind.";
@@ -179,7 +179,7 @@ moc_fild02,74,329,3	script	Gregor#PecoPeco_Hunt	97,{
 					case 1:
 						if (countitem(925) > 24) {
 							mes "[Gregor]";
-							mes "Thank you so much.";
+							mes "真的非常感謝你。";
 							delitem 925,25; //Bill_Of_Birds
 							getexp 4000,2000;
 							next;

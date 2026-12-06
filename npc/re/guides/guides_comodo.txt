@@ -152,7 +152,7 @@ comodo,322,178,4	script	Comodo Guide#01comodo::GuideComodo	700,{
 			break;
 		case 4:
 			mes "[Comodo Guide]";
-			mes "Enjoy your stay.";
+			mes "祝你入住愉快。";
 			close;
 		case 5:
 			mes "[Comodo Guide]";

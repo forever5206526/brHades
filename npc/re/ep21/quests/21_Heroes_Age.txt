@@ -1931,7 +1931,7 @@ OnTouch:
 		removespecialeffect EF_RG_COIN7,AREA,"???#ep21_mercgroup";
 		cutin "ep19_lehar01.png",2;
 		mes "[Lehar]";
-		mes "What's wrong?";
+		mes "怎麼了？";
 		next;
 		cutin "ep172_nillem02.png",0;
 		mes "[Nillem]";
@@ -2387,7 +2387,7 @@ mbase_in,113,114,0	script	#in_galaxia	WARPNPC,2,2,{
 		mes "- Knock Knock -";
 		next;
 		mes "[???]";
-		mes "Who are you?";
+		mes "你是誰？";
 		emotion ET_SURPRISE,getnpcid(0,"Lehar#ep21_frontroom");
 		emotion ET_SURPRISE,getnpcid(0,"Nillem#ep21_frontroom");
 		emotion ET_SURPRISE,getcharid(3);
@@ -2419,7 +2419,7 @@ mbase_in,113,114,0	script	#in_galaxia	WARPNPC,2,2,{
 		next;
 		cutin "ep21_valdaris01.png",2;
 		mes "[???]";
-		mes "Who are you?";
+		mes "你是誰？";
 		mes "I don't think I've seen you before. What brings you to Richard?";
 		next;
 		select("Tan sent us.");
@@ -2583,7 +2583,7 @@ mbase_in,302,123,3	script	Valdaris#ep21_mercgroup	4_EP21_VALDARIS,{
 		next;
 		cutin "ep19_lehar05.png",2;
 		mes "[Lehar]";
-		mes "Huh?";
+		mes "咦？";
 		mes "Is that a valid reason?";
 		next;
 		cutin "ep21_valdaris01.png",2;
@@ -3109,13 +3109,13 @@ mbase_in,298,121,3	script	Lee#ep21_addquest	4_EP21_LEE,{
 		cutin "ep21_lee01.png",2;
 		mes "[Lee]";
 		mes "Hi~";
-		mes "What can I do for you?";
+		mes "有什麼可以為你效勞的嗎？";
 	}
 	next;
 	switch(select("Participate on all mission.","[240]Distract Members in Yorscalp's 1st Floor(Daily)","[240]Create an Uproar in Yorscalp's 1st Floor(Weekly)","[250]Distract Members in Yorscalp's 2nd Floor(Daily)","[250]Create an Uproar in Yorscalp's 2nd Floor(Weekly)","Quit.")){
 		case 1:
 			mes "[Lee]";
-			mes "Okay!";
+			mes "好！";
 			mes "Aren't we an impatient one?";
 			mes "I'll make sure that ^ff3366you don't have to go to missions you've already participated on^000000.";
 			break;
@@ -3165,7 +3165,7 @@ mbase_in,298,121,3	script	Lee#ep21_addquest	4_EP21_LEE,{
 		case 6:
 			cutin "ep21_lee02.png",2;
 			mes "[Lee]";
-			mes "Okay~";
+			mes "好喔～";
 			mes "We'll go on our own.";
 			close3;
 	}
@@ -3173,7 +3173,7 @@ mbase_in,298,121,3	script	Lee#ep21_addquest	4_EP21_LEE,{
 	if (select("Accept.","Quit.") == 2){
 		cutin "ep21_lee02.png",2;
 		mes "[Lee]";
-		mes "Okay~";
+		mes "好喔～";
 		mes "We'll go on our own.";
 		close3;
 	}
@@ -3550,7 +3550,7 @@ OnTouch:
 				cloaknpc("Valdaris#ep21_tour3",false,getcharid(0));
 				next;
 				cutin "ep21_worker_kb_09.png",2;
-				mes "[Kid]";
+				mes "[小孩]";
 				mes "<FONT SIZE = 16><B>Sister Valdaris!!!</B></FONT>";
 				cloaknpc("Kid#ep21_tour3_1",false,getcharid(0));
 				cloaknpc("Kid#ep21_tour3_2",false,getcharid(0));
@@ -3560,7 +3560,7 @@ OnTouch:
 				cloaknpc("Kid#ep21_tour3_6",false,getcharid(0));
 				next;
 				cutin "ep21_worker_kg_06.png",0;
-				mes "[Kid]";
+				mes "[小孩]";
 				mes "<FONT SIZE = 14><B>Sister Valdaris, we finished cleaning.</B></FONT>";
 				mes "<FONT SIZE = 14><B>Can we play now?</B></FONT>";
 				next;
@@ -3571,7 +3571,7 @@ OnTouch:
 				emotion ET_BEST,getnpcid(0,"Valdaris#ep21_tour3");
 				next;
 				cutin "ep21_worker_kb_06.png",2;
-				mes "[Kid]";
+				mes "[小孩]";
 				mes "<FONT SIZE = 14><B>Don't disturb the adults!</B></FONT>";
 				mes "<FONT SIZE = 14><B>Don't play on near the places where things are stacked high.</B></FONT>";
 				mes "<FONT SIZE = 14><B>Don't play on the beach!</B></FONT>";
@@ -3931,7 +3931,7 @@ OnTouch:
 				next;
 				cutin "ep21_richard02.png",0;
 				mes "[Richard]";
-				mes "Ah~";
+				mes "啊～";
 				mes "Nothing much.";
 				mes "We were just playing around a little bit.";
 				mes "Don't be so angry.";
@@ -4239,7 +4239,7 @@ mbase_in,168,126,3	script	Richard#ep21_richardroom	4_EP21_RICHARD,{
 		cutin "ep21_richard02.png",0;
 		mes "[Richard]";
 		mes "<FONT SIZE = 14><B>Oh~</B></FONT>";
-		mes "Okay!";
+		mes "好！";
 		mes "Lara~ Listen to me.";
 		mes "Even you would like this one.";
 		emotion ET_SMILE,getnpcid(0,"Richard#ep21_richardroom");
@@ -4283,7 +4283,7 @@ mbase_in,168,126,3	script	Richard#ep21_richardroom	4_EP21_RICHARD,{
 		next;
 		cutin "ep21_richard02.png",0;
 		mes "[Richard]";
-		mes "Huh?";
+		mes "咦？";
 		mes "What do you mean?";
 		next;
 		cutin "ep21_valdaris03.png",2;
@@ -4454,7 +4454,7 @@ mbase_in,166,124,3	script(CLOAKED)	Lee#ep21_richardroom	4_EP21_LEE,{
 		next;
 		cutin "ep21_richard03.png",0;
 		mes "[Richard]";
-		mes "Huh?";
+		mes "咦？";
 		mes "I'm not good at that!";
 		mes "I'll show it to you, but someone else should write the content.";
 		next;
@@ -4778,7 +4778,7 @@ mbase_in,167,79,3	script	Lee#ep21_galaxiaroom	4_EP21_LEE,{
 		next;
 		cutin "ep21_lee01.png",2;
 		mes "[Lee]";
-		mes "Oh~";
+		mes "哦～";
 		mes "I heard that she carried me while she had a ballista bolt stuck on her, maybe?";
 		npctalk "Lee : I don't really know, I lost consciousness.","Lee#ep21_galaxia",bc_self;
 		next;
@@ -6160,7 +6160,7 @@ jor_albe,195,179,3	script	Nillem#ep21_rw04	4_M_NILLEM,{
 		mes "Will you lend us a hand? "+strcharinfo(0)+".";
 		next;
 		cutin "",255;
-		select("Of course.");
+		select("當然。");
 		cutin "ep172_nillem03.png",0;
 		mes "[Nillem]";
 		mes "Yes. Thanks to your initial exploration in it and you dispersing the mana, it temporarily disappeared for now.";
@@ -6332,7 +6332,7 @@ jor_albe,151,210,3	script(CLOAKED)	Pile of Dirt#ep21_rw01	4_SOIL,{
 			mes "A pile of dust is blocking the way. Let's clean it up";
 			next;
 			mes "[" + strcharinfo(0) + "]";
-			mes "Moving my body like this feels refreshing♬";
+			mes "Moving my body like this feels refreshing!";
 			progressbar_npc "FFFF00",3;
 			next;
 			cloaknpc("Pile of Dirt#ep21_rw04",true,getcharid(0));
@@ -6802,7 +6802,7 @@ jalbe_in,71,95,1	script(CLOAKED)	Maristella Walter#ep21_rw	4_EP21_MARISTELLA,{
 jalbe_in,69,101,5	script(CLOAKED)	Epesto Walter Megas#ep2	4_EP21_EPESTO,{
 	cutin "ep21_epesto03.png",2;
 	mes "[Epesto Walter Megas]";
-	mes "Have a safe trip.";
+	mes "祝你旅途平安。";
 	mes "Don't worry about Alberta.";
 	close3;
 }
@@ -7044,7 +7044,7 @@ jor_mbase,233,277,5	script(CLOAKED)	Ivan#ep21p601	4_EP21_IVAN,{
 		next;
 		cutin "ep19_lehar02.png",2;
 		mes "[Lehar]";
-		mes "Okay!";
+		mes "好！";
 		mes "Come, Let's go over there. Let's wash our hands...";
 		next;
 		cutin "ep19_lehar01.png",2;
@@ -7268,12 +7268,12 @@ jor_mbase,233,277,5	script(CLOAKED)	Ivan#ep21p604	4_EP21_IVAN,{
 		next;
 		cutin "ep19_lehar01.png",2;
 		mes "[Lehar]";
-		mes "Hm...";
+		mes "嗯……";
 		mes "With Lasgand yet to be defeated, is there something new we can do on this timeline?";
 		next;
 		cutin "ep172_nillem01.png",1;
 		mes "[Nillem]";
-		mes "Hmm...";
+		mes "嗯……";
 		mes "We've confirmed that what we do in the past affects the future, right?";
 		next;
 		mes "[Nillem]";
@@ -7975,7 +7975,7 @@ jor_mbase,185,311,4	script	Lyriq#ep21p6	4_EP21_WORKER_KID_A,{
 		select("Call me whatever you're comfortable with.");
 		cutin "ep21_worker_kb_01.png",2;
 		mes "[Lyriq]";
-		mes "Okay...";
+		mes "好的……";
 		mes "...";
 		next;
 		cutin "",255;
@@ -8180,7 +8180,7 @@ jalbe_in,56,138,5	script	Lalaila Wigner#ep21p60	4_EP21_LALAILA,{
 		next;
 		cutin "ep21_lalaila02.png",0;
 		mes "[Lalaila Wigner]";
-		mes "Haha!";
+		mes "哈哈！";
 		mes "When he was here, he wouldn't even listen when I told him to help out.";
 		next;
 		cutin "ep21_lalaila03.png",0;
@@ -8202,7 +8202,7 @@ jalbe_in,56,138,5	script	Lalaila Wigner#ep21p60	4_EP21_LALAILA,{
 		next;
 		cutin "",255;
 		mes "[" + strcharinfo(0) + "]";
-		mes "Well...";
+		mes "嗯……";
 		mes "He said that he wants to participate directly in the next mission.";
 		next;
 		cutin "ep21_lalaila04.png",0;
@@ -8231,7 +8231,7 @@ jalbe_in,56,138,5	script	Lalaila Wigner#ep21p60	4_EP21_LALAILA,{
 		cutin "ep21_lalaila01.png",1;
 		mes "[Lalaila Wigner]";
 		mes "Who?";
-		mes "Oh, " + strcharinfo(0) + ".";
+		mes "哦，" + strcharinfo(0) + ".";
 		next;
 		cutin "ep21_lalaila03.png",1;
 		mes "[Lalaila Wigner]";
@@ -8529,7 +8529,7 @@ jalbe_in,71,174,1	script(CLOAKED)	Lalaila Wigner#ep21p60-3	4_EP21_LALAILA,{
 		select("Do you believe we will win?");
 		cutin "ep21_lalaila02.png",1;
 		mes "[Lalaila Wigner]";
-		mes "Of course.";
+		mes "當然。";
 		mes "My choices... are never wrong.";
 		next;
 		cutin "ep21_lalaila03.png",1;
@@ -9386,7 +9386,7 @@ luna_sf2,45,152,3	script	Believer#21ms13	4_EP21_M_WORKER_A,{
 		mes "So that's why our supply deliveries have not been arriving lately.";
 		mes "I hope we won't have anymore major losses...";
 		next;
-		select("Thank you for your time.");
+		select("感謝你 your time.");
 		cutin "ep21_worker_m_07.png",2;
 		mes "[Believer]";
 		mes "Not at all. We're actually the ones who should be thanking you for sharing the information.";
@@ -9807,11 +9807,11 @@ luna_sf2,198,263,5	script	Guard#21ms10	EP21_YORDOS_A,{
 		cloaknpc("Nadoyo#21ms14",false,getcharid(0));
 		cloaknpc("Wilhelm#21ms14",false,getcharid(0));
 		cutin "ep21_yordos.png",0;
-		mes "[Guard]";
+		mes "[守衛]";
 		mes "Welcome. Lord Carmigand.";
 		next;
 		cutin "ep21_yordos.png",2;
-		mes "[Guard]";
+		mes "[守衛]";
 		mes "Those humans... I don't recognize their faces.";
 		next;
 		cutin "ep21_wilhelm03.png",1;
@@ -9819,7 +9819,7 @@ luna_sf2,198,263,5	script	Guard#21ms10	EP21_YORDOS_A,{
 		mes "They are newly inducted followers.";
 		next;
 		cutin "ep21_yordos.png",0;
-		mes "[Guard]";
+		mes "[守衛]";
 		mes "Oh, they're here for the doctrinal lessons for new followers. Understood.";
 		mes "New followers needs to be registered, state your names.";
 		next;
@@ -9834,7 +9834,7 @@ luna_sf2,198,263,5	script	Guard#21ms10	EP21_YORDOS_A,{
 		npctalk "What, you too? Ahm, uhm... uhm...","Ivan#21ms14",bc_self;
 		next;
 		cutin "ep21_yordos.png",2;
-		mes "[Guard]";
+		mes "[守衛]";
 		mes "Name!!";
 		npctalk "New followers. A piece of advice, you better act quickly.","Guard#21ms11",bc_self;
 		next;
@@ -9843,19 +9843,19 @@ luna_sf2,198,263,5	script	Guard#21ms10	EP21_YORDOS_A,{
 		mes "Oh, Alemdangumsugangsan!";
 		next;
 		cutin "ep21_yordos.png",2;
-		mes "[Guard]";
+		mes "[守衛]";
 		mes "TanTanyon, Yorlei, Alemdangumsugangsan?";
 		mes "What's with these names?";
 		next;
 		cutin "ep21_yordos.png",0;
-		mes "[Guard]";
+		mes "[守衛]";
 		mes "It must be some trend among human these days.";
 		mes "And how about you?";
 		next;
 		select("I'm " + strcharinfo(0));
 		npctalk "You alone, that's dirty!","Ivan#21ms14",bc_self;
 		cutin "ep21_yordos.png",2;
-		mes "[Guard]";
+		mes "[守衛]";
 		mes "Nadoyo, do you also have business on the 2nd floor?";
 		next;
 		cutin "ep21_nadoyo02.png",1;
@@ -9863,7 +9863,7 @@ luna_sf2,198,263,5	script	Guard#21ms10	EP21_YORDOS_A,{
 		mes "Yes! Lord Barukagand requested my presence!";
 		next;
 		cutin "ep21_yordos.png",2;
-		mes "[Guard]";
+		mes "[守衛]";
 		mes "Understood. Go ahead.";
 		next;
 		cutin "ep21_nadoyo02.png",1;
@@ -9873,11 +9873,11 @@ luna_sf2,198,263,5	script	Guard#21ms10	EP21_YORDOS_A,{
 		next;
 		cloaknpc("Nadoyo#21ms14",true,getcharid(0));
 		cutin "ep21_yordos.png",0;
-		mes "[Guard]";
+		mes "[守衛]";
 		mes "New followers... 4 in total.";
 		mes "Doctrinal lessons...";
 		next;
-		mes "[Guard]";
+		mes "[守衛]";
 		mes "Please wait a moment, I'll register you and open the door!";
 		next;
 		cutin "ep21_wilhelm03.png",1;
@@ -9889,12 +9889,12 @@ luna_sf2,198,263,5	script	Guard#21ms10	EP21_YORDOS_A,{
 	}
 	if(isbegin_quest(17764) == 1){
 		cutin "ep21_yordos.png",0;
-		mes "[Guard]";
+		mes "[守衛]";
 		mes "What's the matter?";
 		next;
 		.@party_id = getcharid(1);
 		if(!.@party_id){
-			mes "[Guard]";
+			mes "[守衛]";
 			mes "You need to go with your group. You can't go in alone.";
 			mes "^0000cdYou must form a party of 1 or more to proceed.^000000";
 			close3;
@@ -9902,7 +9902,7 @@ luna_sf2,198,263,5	script	Guard#21ms10	EP21_YORDOS_A,{
 		.@md_name$ = "Gimli Infiltration";
 		switch(select("Finalize the registration.","Can we head in now?","Cancel.")){
 			case 1:
-				mes "[Guard]";
+				mes "[守衛]";
 				mes "It's almost done, just wait a little longer.";
 				if(instance_create(.@md_name$) == -3) 
 					instance_warning(2,.@md_name$);
@@ -9910,11 +9910,11 @@ luna_sf2,198,263,5	script	Guard#21ms10	EP21_YORDOS_A,{
 			
 			case 2:
 				if(instance_enter(.@md_name$) != IE_OK){
-					mes "[Guard]";
+					mes "[守衛]";
 					mes "Where are you going, the registration is not finished. Wait here.";
 					close3;
 				}
-				mes "[Guard]";
+				mes "[守衛]";
 				mes "The registration is finished, please head in.";
 				mapannounce "luna_sf2", "The new follower " + strcharinfo(0) + " of the party, "+ getpartyname(.@party_id) +" arrived at the Gimli, please give them a huge welcome.", bc_map, "0x00FF99";
 				end;
@@ -10477,14 +10477,14 @@ jor_crk_p,71,86,5	script(CLOAKED)	Tan#21ms30	4_EP21_TAN,{
 		mes "Add to that, a long hair out of nowhere... is there a way to grow your hair suddenly...?";
 		npctalk "When there's a will, there's a way.","Nadoyo#21ms30",bc_self;
 		npctalk "You... sound like a real cultist.","Yohan#21ms30",bc_self;
-		npctalk "Hm...","Ivan#21ms30",bc_self;
+		npctalk "嗯……","Ivan#21ms30",bc_self;
 		next;
 		cutin "ep21_nadoyo05.png",2;
 		mes "[Nadoyo]";
 		mes "Try to find someone quickly. If you can't find someone, Tan can always wear a wig, right?";
 		npctalk "I like this plan suddenly.","Yohan#21ms30",bc_self;
 		npctalk "......","Tan#21ms30",bc_self;
-		npctalk "Hmm...","Ivan#21ms30",bc_self;
+		npctalk "嗯……","Ivan#21ms30",bc_self;
 		next;
 		cutin "ep21_nadoyo01.png",2;
 		mes "[Nadoyo]";
@@ -11588,7 +11588,7 @@ jor_mbase,142,200,3	duplicate(dummynpc)	Reinhardt#21ms70	4_EP21_REINHARDT
 jor_mbase,194,279,7	script(CLOAKED)	Reinhardt#21ms60	4_EP21_REINHARDT,{
 	if(isbegin_quest(17773) == 1){
 		mes "[Reinhardt]";
-		mes "This place...";
+		mes "這個地方……";
 		close;
 	}
 	if(isbegin_quest(17774) == 1){
@@ -11869,7 +11869,7 @@ jor_mbase,196,280,3	script(CLOAKED)	Wilhelm#21ms61	4_EP21_WILHELM,{
 		cloaknpc("Believer#21ms64",true,getcharid(0));
 		cutin "ep21_worker_m_07.png",1;
 		mes "[Believer]";
-		mes "Have a great time!";
+		mes "祝你使用愉快！";
 		next;
 		cloaknpc("Believer#21ms67",true,getcharid(0));
 		cloaknpc("Believer#21ms68",true,getcharid(0));
@@ -12713,7 +12713,7 @@ mbase_in,82,121,5	script(CLOAKED)	Nillem#ep21_pn_nillem03	4_M_NILLEM,{
 	if(isbegin_quest(23254) == 0){
 		cutin "ep172_nillem01.png",0;
 		mes "[Nillem]";
-		mes "Ahhh~";
+		mes "啊啊～";
 		mes "I wish I could also go there when he repairs the tablet!";
 		next;
 		mes "[Nillem]";
@@ -14536,7 +14536,7 @@ mbase_in,64,184,4	script	Nyar#ep21nya03	4_EP20_NYAR,{
 		cutin "ep172_nillem01.png",0;
 		mes "[Nillem]";
 		mes "Yes. Nyar will handle it somehow.";
-		mes "Right?";
+		mes "對吧？";
 		mes "Good luck to you!";
 		next;
 		cutin "ep21_ilse_heine01.png",1;
@@ -14925,7 +14925,7 @@ jor_twig,122,164,3	script	Nyar Clone#ep21	4_EP20_NYAR,5,5,{
 			sleep2 2000;
 			npctalk "Something felt off...","Voglinde#ep21twig",bc_self;
 			sleep2 2000;
-			npctalk "Hmmm...","Lehar#ep21twig",bc_self;
+			npctalk "嗯……","Lehar#ep21twig",bc_self;
 			sleep2 1500;
 			pcblock(false);
 			cutin "ep19_aurelie03.png",0;
@@ -15002,7 +15002,7 @@ jor_twig,122,164,3	script	Nyar Clone#ep21	4_EP20_NYAR,5,5,{
 		cloaknpc("Lehar#ep21twig",false,getcharid(0));
 		cutin "ep19_aurelie01.png",0;
 		mes "[Aurelie]";
-		mes "Are you ready?";
+		mes "你準備好了嗎？";
 		mes "Once you're prepared, I'll prepare the connection to send you to the sanctuary in Nyar's place.";
 		mes "The actual transfer will happen after I finished preparing it.";
 		next;
@@ -16316,7 +16316,7 @@ jor_albe,160,137,4	script	Counselor Wool#ep21	4_M_01,{
 			next;
 			if(select("Listen.","I won't listen.") == 2){
 				mes "[Counselor Wool]";
-				mes "Okay~!";
+				mes "好啦～！";
 				close;
 			}
 			mes "[Counselor Wool]";
@@ -17661,7 +17661,7 @@ jalbe_in,32,142,3	script	Inn Keeper#joralbe	1_M_INNKEEPER,{
 	mes "Welcome. This is the 'Fishermen's house' Inn.";
 	mes "How may I help you?";
 	next;
-	switch(select("Save","Rest - 5000z","Cancel")){
+	switch(select("Save","Rest - 5000z","取消")){
 		case 1:
 			mes "[Inn Keeper]";
 			mes "Saved!";
@@ -18142,7 +18142,7 @@ jor_mbase,163,269,3	script	Seeker#ep21ex03	4_EP21_WORKER_KID_B,{
 jor_mbase,162,263,7	script	Challenger Kid#ep21ex05	4_EP21_WORKER_KID_A,{
 	npctalk "Hey! Follow the rhytm right!","Challenger Kid#ep21ex05",bc_self;
 	sleep2 1000;
-	npctalk "Okay~","Seeker#ep21ex03",bc_self;
+	npctalk "好喔～","Seeker#ep21ex03",bc_self;
 	sleep2 500;
 	npctalk "The Hibiscus has bloomed!","Seeker#ep21ex03",bc_self;
 	sleep2 1000;

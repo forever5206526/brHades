@@ -35,44 +35,44 @@
 einbroch,218,198,5	script	Mark#ein	855,{
 	.@npc_name$ = strnpcinfo(1);
 	mes "["+ .@npc_name$ +"]";
-	mes "Good day~";
-	mes "I'm "+ .@npc_name$ +", your";
-	mes "guide to exploring";
-	mes "the Einbroch Tower.";
+	mes "日安～";
+	mes "我是 "+ .@npc_name$ +"，你的";
+	mes "導覽員，負責帶你參觀";
+	mes "艾音布羅克塔。";
 	next;
 	mes "["+ .@npc_name$ +"]";
-	mes "Einbroch Tower offers";
-	mes "the best view of our city";
-	mes "and it's a great place to";
-	mes "meet with friends or take";
-	mes "a date. The Einbroch Tower";
-	mes "admission fee is 10 zeny.";
+	mes "艾音布羅克塔能讓你";
+	mes "欣賞整座城市最棒的景色，";
+	mes "也是和朋友聚會或";
+	mes "約會的好地方。";
+	mes "艾音布羅克塔的";
+	mes "入場費是 10 Zeny。";
 	next;
 	mes "["+ .@npc_name$ +"]";
-	mes "Right now, we're offering";
-	mes "a special promotion called";
-	mes "the Apple Combo Set for only";
-	mes "20 zeny. This set includes";
-	mes "Einbroch Tower admission";
-	mes "and an Apple to snack on.";
+	mes "目前我們推出";
+	mes "一項特別優惠，名為";
+	mes "蘋果套餐，只要";
+	mes "20 Zeny。套餐包含";
+	mes "艾音布羅克塔門票";
+	mes "以及一顆蘋果供你享用。";
 	next;
-	switch(select("Tower Admission Only:Apple Combo Set:Cancel")) {
+	switch(select("僅購買塔上門票:蘋果套餐:取消")) {
 	case 1:
 		if (Zeny < 10) {
 			mes "["+ .@npc_name$ +"]";
-			mes "I'm sorry, but you";
-			mes "don't have enough";
-			mes "zeny. The Einbroch";
-			mes "Tower Admission";
-			mes "fee is 10 zeny.";
+			mes "很抱歉，你的";
+			mes "Zeny 不足，";
+			mes "艾音布羅克塔的";
+			mes "入場費";
+			mes "是 10 Zeny。";
 			close;
 		}
 		else {
 			mes "["+ .@npc_name$ +"]";
-			mes "Thank you for";
-			mes "using our services.";
-			mes "Let me guide you to";
-			mes "the tower right away.";
+			mes "感謝你";
+			mes "使用我們的服務。";
+			mes "我現在就帶你前往";
+			mes "塔上。";
 			set Zeny, Zeny-10;
 			close2;
 			warp "einbroch",181,196;
@@ -81,25 +81,25 @@ einbroch,218,198,5	script	Mark#ein	855,{
 	case 2:
 		if (Zeny < 20) {
 			mes "["+ .@npc_name$ +"]";
-			mes "I'm sorry, but you don't";
-			mes "have enough zeny. The";
-			mes "Apple Combo Set is 20 zeny.";
+			mes "很抱歉，你的 Zeny 不足。";
+			mes "蘋果套餐的價格是";
+			mes "20 Zeny。";
 			close;
 		}
 		else {
 			mes "["+ .@npc_name$ +"]";
-			mes "Before I guide you to";
-			mes "the tower, let me check";
-			mes "your status to insure";
-			mes "your safety before I give";
-			mes "you the Apple Combo Set.";
+			mes "在帶你前往塔上之前，";
+			mes "請先讓我確認";
+			mes "你的狀態，以確保";
+			mes "你的安全，之後才能提供";
+			mes "蘋果套餐。";
 			next;
 			if (checkweight(512,1)) {
 				mes "["+ .@npc_name$ +"]";
-				mes "Thank you for";
-				mes "using our services.";
-				mes "Let me guide you to";
-				mes "the tower right away.";
+				mes "感謝你";
+				mes "使用我們的服務。";
+				mes "我現在就帶你前往";
+				mes "塔上。";
 				set Zeny, Zeny-20;
 				getitem 512,1; //Apple
 				close2;
@@ -108,44 +108,44 @@ einbroch,218,198,5	script	Mark#ein	855,{
 			}
 			else {
 				mes "["+ .@npc_name$ +"]";
-				mes "I'm sorry, but you're carrying";
-				mes "too many items with you. Please store some of your things in your Kafra Storage before purchasing";
-				mes "the Apple Combo Set.";
+				mes "很抱歉，你攜帶的";
+				mes "物品太多了。購買之前，請先將部分物品存入卡普拉倉庫，";
+				mes "再來購買蘋果套餐。";
 				close;
 			}
 		}
 	case 3:
 		mes "["+ .@npc_name$ +"]";
-		mes "I see.";
-		mes "Feel free to";
-		mes "come back any";
-		mes "time. Thank you.";
+		mes "我明白了。";
+		mes "歡迎隨時";
+		mes "再回來，";
+		mes "謝謝你。";
 		close;
 	}
 }
 
 einbroch,175,196,5	script	Morei#ein	854,{
 	mes "[Morei]";
-	mes "Greetings,";
-	mes "I am Morei,";
-	mes "Assistant Guide";
-	mes "of Einbroch Tower.";
+	mes "你好，";
+	mes "我是 Morei，";
+	mes "艾音布羅克塔的";
+	mes "助理導覽員。";
 	next;
 	mes "[Morei]";
-	mes "If you wish to return";
-	mes "to the ground floor,";
-	mes "please let me know.";
-	mes "Would you like to go";
-	mes "back to ground level?";
+	mes "如果你想回到";
+	mes "地面樓層，";
+	mes "請告訴我。";
+	mes "你想要返回";
+	mes "地面樓層嗎？";
 	next;
-	switch(select("Yes.:No.")) {
+	switch(select("是。:否。")) {
 	case 1:
 		mes "[Morei]";
-		mes "I see.";
-		mes "Let me lead you";
-		mes "to the ground floor.";
-		mes "Thank you for using";
-		mes "our services.";
+		mes "我明白了。";
+		mes "讓我帶你";
+		mes "前往地面樓層。";
+		mes "感謝你使用";
+		mes "我們的服務。";
 		close2;
 		switch(rand(1,3)) {
 		case 1:
@@ -160,10 +160,10 @@ einbroch,175,196,5	script	Morei#ein	854,{
 		}
 	case 2:
 		mes "[Morei]";
-		mes "I see.";
-		mes "I hope you";
-		mes "enjoy your time";
-		mes "in Einbroch Tower.";
+		mes "我明白了。";
+		mes "希望你";
+		mes "在艾音布羅克塔";
+		mes "度過愉快的時光。";
 		close;
 	}
 }
@@ -173,27 +173,27 @@ einbroch,176,172,5	duplicate(Mark#ein)	Khemko#ein	855
 
 einbroch,232,272,3	script	Train Station Staff#ein1::EinbrochTrain	852,{
 	mes "[Staff]";
-	mes "Welcome to";
-	mes "the Train Station.";
-	mes "Trains to Einbech";
-	mes "are always running";
-	mes "so if you miss one,";
-	mes "it's no problem.";
+	mes "歡迎來到";
+	mes "火車站。";
+	mes "前往艾音貝赫的列車";
+	mes "持續運行，";
+	mes "所以就算錯過一班，";
+	mes "也不用擔心。";
 	next;
 	mes "[Staff]";
-	mes "The fare to board the";
-	mes "train that runs the Einbroch";
-	mes "to Einbech line is 200 zeny.";
-	mes "Would you like to buy a ticket?";
+	mes "搭乘這班";
+	mes "往返艾音布羅克與";
+	mes "艾音貝赫的列車，票價是 200 Zeny。";
+	mes "你要購買車票嗎？";
 	next;
-	switch(select("Yes.:No.:About the Environment...")) {
+	switch(select("是。:否。:關於環境……")) {
 	case 1:
 		if (Zeny > 199) {
 			mes "[Staff]";
-			mes "Thank you";
-			mes "very much.";
-			mes "Have a safe trip.";
-			mes "^333333*Ahem*^000000 All aboard!";
+			mes "謝謝你，";
+			mes "非常感謝。";
+			mes "祝你旅途平安。";
+			mes "^333333*咳咳*^000000 列車即將出發，請上車！";
 			close2;
 			set Zeny, Zeny-200;
 			warp "einbech",43,215;
@@ -201,31 +201,31 @@ einbroch,232,272,3	script	Train Station Staff#ein1::EinbrochTrain	852,{
 		}
 		else {
 			mes "[Staff]";
-			mes "I'm sorry, but this";
-			mes "isn't enough zeny";
-			mes "to pay the train fare.";
+			mes "很抱歉，這些";
+			mes "Zeny 不足以";
+			mes "支付火車票價。";
 			close;
 		}
 	case 2:
 		mes "[Staff]";
-		mes "Very well, then.";
-		mes "Please enjoy your";
-		mes "stay in Einbroch.";
+		mes "好吧。";
+		mes "希望你在";
+		mes "艾音布羅克停留愉快。";
 		close;
 	case 3:
 		mes "[Staff]";
-		mes "Einbroch is infamous for";
-		mes "its air pollution, no doubt";
-		mes "caused by the industrial";
-		mes "facilities located here.";
-		mes "It's really horrible...";
+		mes "艾音布羅克以嚴重的";
+		mes "空氣污染聞名，毫無疑問，";
+		mes "這是由當地的工業";
+		mes "設施所造成的。";
+		mes "情況真的很糟……";
 		next;
 		mes "[Staff]";
-		mes "Sometimes the air pollution";
-		mes "gets so bad that it becomes";
-		mes "hard to breathe. If you hear";
-		mes "the Einbroch Smog Alert, you";
-		mes "should find shelter immediately!";
+		mes "有時空氣污染";
+		mes "嚴重到讓人";
+		mes "難以呼吸。如果聽到";
+		mes "艾音布羅克霧霾警報，";
+		mes "請立刻尋找避難場所！";
 		close;
 	}
 }
@@ -234,286 +234,286 @@ einbroch,252,301,3	duplicate(EinbrochTrain)	Train Station Staff#ein2	852
 
 einbroch,259,326,3	script	Leslie#ein_1	846,{
 	mes "[Leslie]";
-	mes "^666666*Cough cough!*^000000";
-	mes "Laaaand sakes!";
+	mes "^666666*咳咳！*^000000";
+	mes "我的天啊！";
 	next;
 	mes "[Leslie]";
-	mes "An old woman like me";
-	mes "can't breathe this air! How";
-	mes "do people even live in all this";
-	mes "smog? Sure, the air in Einbech";
-	mes "isn't pristine, but the air here in Einbroch is much worse! ^333333*Cough~!*^000000";
+	mes "像我這樣的老太婆";
+	mes "根本無法呼吸這裡的空氣！";
+	mes "人們怎麼能住在這種";
+	mes "煙霧裡？艾音貝赫的空氣";
+	mes "雖然也不算乾淨，但艾音布羅克的空氣更糟！^333333*咳～！*^000000";
 	next;
 	mes "[Leslie]";
-	mes "I hate coming here";
-	mes "sometimes! The air is";
-	mes "totally polluted and this";
-	mes "city is full of stuck up";
-	mes "pricks! But they sell stuff";
-	mes "here I can't buy back home...";
+	mes "我有時真的很討厭";
+	mes "來這裡！空氣完全";
+	mes "受到污染，而且這座";
+	mes "城市裡到處都是自以為是的";
+	mes "混帳！但這裡有些商品";
+	mes "在家鄉買不到……";
 	close;
 }
 
 einbroch,236,191,3	script	Tan#ein	855,{
 	mes "[Tan]";
-	mes "All the factories";
-	mes "here in Einbroch are";
-	mes "causing a serious air";
-	mes "pollution problem.";
+	mes "艾音布羅克的所有工廠";
+	mes "都造成了嚴重的";
+	mes "空氣污染";
+	mes "問題。";
 	next;
 	mes "[Tan]";
-	mes "I'm an Airship engineer and";
-	mes "everyday, all day long, I deal";
-	mes "with oil stains and all sorts";
-	mes "of pollutants. I'm surprised";
-	mes "I haven't gotten sick yet...";
+	mes "我是飛空艇工程師，";
+	mes "每天整天都得處理";
+	mes "油污和各種";
+	mes "污染物。我很驚訝自己";
+	mes "到現在還沒生病……";
 	next;
 	mes "[Tan]";
-	mes "Still, I try to be careful";
-	mes "when I can. Whenever I go";
-	mes "out into the city's red fog,";
-	mes "I always wear my Flu Mask.";
-	mes "If you'll be here for a while,";
-	mes "you should carry one with you.";
+	mes "即使如此，我還是盡量小心，";
+	mes "每當我走進城市的";
+	mes "紅色霧氣中，";
+	mes "一定會戴上防毒面具。";
+	mes "如果你會在這裡待一陣子，";
+	mes "最好也隨身帶一個。";
 	close;
 }
 
 einbroch,228,121,5	script	Little Toby#ein-1	855,{
 	mes "[Little Toby]";
-	mes "Excuse me...";
-	mes "But I'm lost!";
-	mes "I can't find my";
-	mes "mom or dad!";
+	mes "不好意思……";
+	mes "我迷路了！";
+	mes "我找不到我的";
+	mes "爸爸媽媽！";
 	next;
 	mes "[Little Toby]";
-	mes "A-am I at the Airport?!";
-	mes "My parents are supposed";
-	mes "to come get me, but I still";
-	mes "haven't found them! We just";
-	mes "moved here, so I don't know";
-	mes "where anything is!";
+	mes "我、我是在機場嗎？！";
+	mes "我爸媽應該會來接我，";
+	mes "可是我到現在還是";
+	mes "找不到他們！我們才剛";
+	mes "搬來這裡，所以我不知道";
+	mes "每個地方在哪裡！";
 	next;
 	mes "[Little Toby]";
-	mes "W-wait!";
-	mes "Where are you";
-	mes "going?! Don't leave";
-	mes "me, I'm all alone...!";
+	mes "等、等一下！";
+	mes "你要去哪裡？！";
+	mes "不要丟下我，";
+	mes "我現在孤單一個人……！";
 	close;
 }
 
 einbroch,40,116,1	script	Airship Engineer#ein-1	855,{
 	mes "[Airship Engineer]";
-	mes "H-hey! Don't";
-	mes "touch my precious";
-	mes "Burielle! I just finished";
-	mes "her tune-up and now she's";
-	mes "sleeping! J-just step away!";
+	mes "喂、喂！不要";
+	mes "碰我的寶貝";
+	mes "Burielle！我才剛替她";
+	mes "完成保養，現在她正在";
+	mes "休息！你、你快退開！";
 	next;
-	switch(select("Who's Burielle?:Sorry about That.")) {
+	switch(select("Burielle 是誰？:剛才很抱歉。")) {
 	case 1:
 		mes "[Airship Engineer]";
-		mes "Burielle is the prettiest";
-		mes "model among all the Airships";
-		mes "made within the last ten years!";
-		mes "She might be grounded now, but";
-		mes "with my healing hands, she'll";
-		mes "conquer the skies again!";
+		mes "Burielle 是過去十年內";
+		mes "所有飛空艇之中最漂亮的";
+		mes "型號！";
+		mes "她現在或許停飛了，但";
+		mes "只要經過我的巧手修復，她";
+		mes "一定能再次翱翔天際！";
 		next;
-		switch(select("Ah~:Uh huh...")) {
+		switch(select("啊～:嗯哼……")) {
 		case 1:
 			mes "["+strcharinfo(0)+"]";
-			mes "Ah~";
-			mes "I see, so you're";
-			mes "working on restoring";
-			mes "this magnificent specimen";
-			mes "of an Airship. Best of luck~";
+			mes "啊～";
+			mes "原來如此，你正在";
+			mes "修復這艘";
+			mes "了不起的飛空艇。";
+			mes "祝你一切順利～";
 			next;
 			mes "[Airship Engineer]";
-			mes "Yeah. I'd appreciate";
-			mes "it if you'd just be careful.";
-			mes "I've put a lot of love into";
-			mes "fixing up Burielle...";
+			mes "是啊。希望你能";
+			mes "小心一點。";
+			mes "我可是投入了很多心血";
+			mes "修理 Burielle……";
 			close;
 		case 2:
 			mes "["+strcharinfo(0)+"]";
-			mes "Uh huh...";
-			mes "Right. For a second";
-			mes "there, I thought you were";
-			mes "talking about a person, but";
-			mes "then I also assumed that you";
-			mes "weren't, you know, a nutcase.";
+			mes "嗯哼……";
+			mes "好吧。剛才有那麼一瞬間，";
+			mes "我還以為你在說";
+			mes "某個人，不過";
+			mes "我也想說，你應該不會是";
+			mes "個怪人吧。";
 			next;
 			mes "["+strcharinfo(0)+"]";
-			mes "Oh, did you say,";
-			mes "''prettiest model?''";
-			mes "All Airships look the";
-			mes "same to me, this one";
-			mes "ain't special at all. You've";
-			mes "gone loony tunes, paley boy.";
+			mes "哦，你剛才說的是，";
+			mes "「最漂亮的型號」？";
+			mes "在我看來所有飛空艇";
+			mes "都長得一樣，這艘也";
+			mes "沒什麼特別。你這傢伙";
+			mes "真是腦袋有問題。";
 			next;
 			emotion ET_FRET;
 			mes "[Airship Engineer]";
-			mes "Wh-what...?!";
+			mes "什、什麼……？！";
 			close;
 		}
 	case 2:
 		mes "[Airship Engineer]";
-		mes "Well, at least you know";
-		mes "what you did wrong. Now";
-		mes "quit disturbing her and git!";
+		mes "至少你知道自己";
+		mes "做錯了什麼。現在";
+		mes "別再打擾她，快走！";
 		close;
 	}
 }
 
 einbroch,294,312,3	script	Centzu#ein	854,{
 	mes "[Centzu]";
-	mes "I've lived here for";
-	mes "a long time and I see";
-	mes "that this huge city is still";
-	mes "growing bigger everyday.";
+	mes "我在這裡住了";
+	mes "很久，親眼看著這座";
+	mes "巨大城市每天都在";
+	mes "持續擴張。";
 	next;
 	mes "[Centzu]";
-	mes "How did Einbroch get so";
-	mes "huge so quickly? I still can't";
-	mes "believe there's been this much";
-	mes "development. Well, I suppose";
-	mes "it's not my concern. Nothing";
-	mes "I do will make a difference... ";
+	mes "艾音布羅克怎麼會在這麼短的時間內";
+	mes "變得如此巨大？我至今仍";
+	mes "不敢相信這裡竟然有這麼多";
+	mes "發展。嗯，我想這也";
+	mes "不關我的事。無論我做什麼，";
+	mes "都不會改變任何事……";
 	next;
 	mes "[Centzu]";
-	mes "Even though such";
-	mes "rapid industrialization";
-	mes "can't be good for the";
-	mes "environment or the people,";
-	mes "I'll just sit back, watch what";
-	mes "happens and just enjoy life...";
+	mes "雖然如此快速的";
+	mes "工業化對環境與";
+	mes "居民都沒有好處，";
+	mes "但我還是會坐在一旁，";
+	mes "看看事情會如何發展，";
+	mes "然後享受生活……";
 	close;
 }
 
 einbroch,232,255,5	script	Khowropher#ein	847,{
 	mes "[Khowropher]";
-	mes "^666666*Cough cough*^000000";
-	mes "Jiminy! The air here";
-	mes "is so thick and grimy!";
-	mes "And it's worse for us old";
-	mes "people with breathing";
-	mes "problems! ^333333*Haaack!*^000000";
+	mes "^666666*咳咳*^000000";
+	mes "天啊！這裡的空氣";
+	mes "又濃又髒！";
+	mes "對我們這些有呼吸問題的";
+	mes "老人來說，情況更是";
+	mes "糟糕！^333333*咳咳！*^000000";
 	next;
 	mes "[Khowropher]";
-	mes "I don't care if they keep";
-	mes "building more and more";
-	mes "factories and homes in this";
-	mes "town. Still, I'd like to spend";
-	mes "the rest of my life somewhere";
-	mes "quiet and with clean air...";
+	mes "我不在乎他們是否繼續";
+	mes "在這座城鎮建造更多";
+	mes "工廠與住宅。即便如此，";
+	mes "我還是希望能在某個";
+	mes "安靜、空氣清新的地方";
+	mes "度過餘生……";
 	next;
 	mes "[Khowropher]";
-	mes "Then again, Einbroch is my";
-	mes "hometown and I can't just up";
-	mes "and leave. I suppose it's my";
-	mes "fate to suffer from this foul air until the day I die. ^666666*Sigh...*^000000";
+	mes "話說回來，艾音布羅克是我的";
+	mes "故鄉，我也不能說走";
+	mes "就走。我想這就是我的";
+	mes "命運，只能忍受這污濁的空氣直到生命盡頭。^666666*嘆氣……*^000000";
 	close;
 }
 
 einbroch,143,109,5	script	Khetine#ein	855,{
 	mes "[Khetine]";
-	mes "Lately, there's been";
-	mes "talk about this empty";
-	mes "building downtown that's";
-	mes "been converted into some";
-	mes "sort of mysterious facility.";
+	mes "最近有人在談論";
+	mes "市中心那棟空置的";
+	mes "建築，據說它已經被改建成";
+	mes "某種神祕的";
+	mes "設施。";
 	next;
 	mes "[Khetine]";
-	mes "It all seems pretty";
-	mes "shady, but I guess it's";
-	mes "not really my job to know";
-	mes "about that. I mean, if it";
-	mes "doesn't affect me, why";
-	mes "should I be concerned?";
+	mes "這一切看起來都很";
+	mes "可疑，不過我想這也";
+	mes "不是我該知道的事。";
+	mes "我是說，如果這件事";
+	mes "不影響我，我又何必";
+	mes "擔心呢？";
 	close;
 }
 
 einbroch,229,149,3	script	Sleik#ein	854,{
 	mes "[Sleik]";
-	mes "Surprisingly, we have";
-	mes "a Train Station that everyone";
-	mes "has been calling a victory for";
-	mes "science. I mean, shouldn't we";
-	mes "be more amazed by the Airship?";
+	mes "令人意外的是，我們有一座";
+	mes "火車站，大家都稱它是";
+	mes "科學的勝利。可是，";
+	mes "我們不是應該對飛空艇";
+	mes "感到更加驚奇嗎？";
 	next;
 	mes "[Sleik]";
-	mes "Now, if you want to know";
-	mes "where the train actually goes,";
-	mes "I wouldn't be able to tell you.";
-	mes "After all, I never rode it. But";
-	mes "still, I guess having our own";
-	mes "Train Station is a good thing.";
+	mes "如果你想知道";
+	mes "火車究竟開往哪裡，";
+	mes "那我可就答不上來了。";
+	mes "畢竟我從來沒搭過。不過，";
+	mes "我想擁有自己的火車站";
+	mes "終究是件好事。";
 	close;
 }
 
 airport,174,41,6	script	Young Man#air	99,{
 	mes "[Runnan]";
-	mes "...And that's why";
-	mes "I travel around the";
-	mes "globe. My bosses have";
-	mes "a keen eye for the most";
-	mes "exotic goods, so I acquire";
-	mes "them and make deliveries.";
+	mes "……這就是為什麼";
+	mes "我會四處旅行，";
+	mes "我的老闆們對各地";
+	mes "最稀奇的商品";
+	mes "有敏銳的眼光，所以我會收集";
+	mes "這些商品並負責運送。";
 	next;
 	mes "[Runnan]";
-	mes "There even was a time";
-	mes "when they had me collect";
-	mes "Jellopy, though that stuff is";
-	mes "pretty common nowadays.";
-	mes "Now that I think about it, why";
-	mes "did they need so much stuff?";
+	mes "以前甚至有一段時間，";
+	mes "他們要我收集";
+	mes "Jellopy，不過那東西";
+	mes "現在已經很常見了。";
+	mes "現在想想，他們當時為什麼";
+	mes "需要那麼多這種東西呢？";
 	close;
 }
 
 airport,176,41,4	script	Old Man#air	88,{
 	mes "[Zhen Lan]";
-	mes "Now, I hear that the";
-	mes "monsters around here";
-	mes "carry around some ore";
-	mes "that dazzles with a sublimely";
-	mes "beautiful light. Neat, huh?";
+	mes "我聽說這一帶的";
+	mes "魔物身上帶著某種";
+	mes "礦石，";
+	mes "會發出極其耀眼、";
+	mes "美麗的光芒。很棒吧？";
 	next;
 	mes "[Zhen Lan]";
-	mes "These ores are a great";
-	mes "material to use in making";
-	mes "flower vases. My friend, who";
-	mes "happens to be a doll maker,";
-	mes "told me that. He makes these dolls using all sorts of materials.";
+	mes "這些礦石非常適合";
+	mes "用來製作";
+	mes "花瓶。我有個朋友，";
+	mes "他剛好是個人偶製作者，";
+	mes "他告訴我，他會使用各式各樣的材料製作人偶。";
 	next;
 	mes "[Zhen Lan]";
-	mes "He fashions them out of";
-	mes "Well-Tanned Leather, stuffs";
-	mes "them with Bird Feathers, and";
-	mes "uses Cyfar or Zargon to make";
-	mes "the eyes. He even uses a Jellopy at the bottom to balance the doll.";
+	mes "他會用 Well-Tanned Leather";
+	mes "製作外皮，再填入";
+	mes "Bird Feathers，並使用";
+	mes "Cyfar 或 Zargon 製作";
+	mes "眼睛。他甚至會在底部放入 Jellopy，讓人偶保持平衡。";
 	next;
 	mes "[Zhen Lan]";
-	mes "I guess that goes to show";
-	mes "that things that seem useless";
-	mes "might actually be handy in some";
-	mes "way. So don't worry about having too much stuff. Sooner or later, it might be useful to someone.";
+	mes "我想這證明了，";
+	mes "看似沒用的東西，";
+	mes "有時其實也能派上";
+	mes "用場。所以別擔心東西太多，遲早會有人用得上。";
 	close;
 }
 
 ein_in01,113,211,3	script	Teinz#ein	851,{
 	mes "[Teinz]";
-	mes "If you just pay me money,";
-	mes "I'll be your slave! There's";
-	mes "nothing I won't do! Anything";
-	mes "is fair game. Hell, I'll get buck naked if you pay me enough.";
+	mes "只要付我錢，";
+	mes "我就願意當你的奴隸！";
+	mes "沒有我不願意做的事！";
+	mes "什麼都可以。只要你付得夠多，我甚至可以脫光衣服。";
 	next;
 	mes "[Teinz]";
-	mes "If you pay me what I'm";
-	mes "worth, I'll work hard at";
-	mes "any task you set me to.";
-	mes "Sure, mining's rough, but";
-	mes "as long as the zeny's coming";
-	mes "in, I'm happy. Heh heh heh~";
+	mes "只要你付出相應的報酬，";
+	mes "我就會努力完成";
+	mes "你交代的任何工作。";
+	mes "沒錯，採礦很辛苦，";
+	mes "但只要 Zeny 源源不絕，";
+	mes "我就很滿足。嘿嘿嘿～";
 	close;
 }
 
@@ -528,208 +528,208 @@ ein_in01,48,220,5	script	Lowe#ein	851,{
 	mes ".........";
 	next;
 	mes "[Lowe]";
-	mes "Hey. Why are you";
-	mes "looking at me like";
-	mes "that? There's no idle";
-	mes "chatting allowed at work.";
-	mes "If Canphotii catches";
-	mes "you, you'll be punished...";
+	mes "喂，你為什麼";
+	mes "那樣看著我？";
+	mes "工作時間不准";
+	mes "閒聊。";
+	mes "如果被 Canphotii 抓到，";
+	mes "你可是會受罰的……";
 	next;
 	mes "[Lowe]";
-	mes "Oh wait...";
-	mes "You don't work here.";
-	mes "I apologize, that kind";
-	mes "of reaction's an old";
-	mes "habit for me, adventurer.";
+	mes "啊，等等……";
+	mes "你不是這裡的員工。";
+	mes "抱歉，這種";
+	mes "反應已經成了我的";
+	mes "習慣，冒險者。";
 	close;
 }
 
 ein_in01,87,237,5	script	Dinje#ein	850,{
 	mes "[Dinje]";
-	mes "Do you know why a woman";
-	mes "like me has to work in this";
-	mes "factory? I'll tell you why... ";
+	mes "你知道為什麼像我這樣的";
+	mes "女人得在這座";
+	mes "工廠工作嗎？我告訴你原因……";
 	next;
 	mes "[Dinje]";
-	mes "My lazy husband, Gesin,";
-	mes "is just lying there on the";
-	mes "ground! So I have to work";
-	mes "in order to support us!";
+	mes "我那懶惰的丈夫 Gesin，";
+	mes "現在就躺在";
+	mes "地上！所以我只好工作，";
+	mes "養活我們兩個！";
 	next;
 	mes "[Dinje]";
-	mes "We can't rest for even";
-	mes "a second if we want to save";
-	mes "enough money to become";
-	mes "wealthy and powerful some";
-	mes "day. Don't you understand?";
+	mes "為了有一天能夠";
+	mes "累積足夠的錢，變得";
+	mes "富有又有權勢，";
+	mes "我們連一秒鐘都不能";
+	mes "休息。你明白嗎？";
 	next;
 	mes "[Dinje]";
-	mes "Well, my husband obviously";
-	mes "doesn't! How can he not know";
-	mes "how the real world works?!";
-	mes "Hey, kick his ass for me if";
-	mes "he doesn't wake up soon!";
+	mes "嗯，我丈夫顯然";
+	mes "不明白！他怎麼會不知道";
+	mes "現實世界是怎麼運作的？！";
+	mes "嘿，如果他還不快點醒來，";
+	mes "就替我踢他幾腳！";
 	close;
 }
 
 ein_in01,84,218,3	script	Tsuen#ein	851,{
 	mes "[Tsuen]";
-	mes "There was a time";
-	mes "when I dreamed of";
-	mes "being an adventurer,";
-	mes "just like you. But that";
-	mes "was a long time ago...";
+	mes "曾經有一段時間，";
+	mes "我夢想成為一名";
+	mes "冒險者，";
+	mes "就像你一樣。但那已經是";
+	mes "很久以前的事了……";
 	next;
 	mes "[Tsuen]";
-	mes "Now, I'm nothing but";
-	mes "a factory manager. Still,";
-	mes "even if my job's not that";
-	mes "great, I'm pretty satisfied.";
-	mes "I'm sure people enjoy the";
-	mes "products I oversee and all...";
+	mes "如今，我只是一名";
+	mes "工廠主管。不過，";
+	mes "即使工作不怎麼";
+	mes "理想，我仍然相當滿足。";
+	mes "我相信大家都很喜歡";
+	mes "我負責監督製作的產品……";
 	next;
 	mes "[Tsuen]";
-	mes "Maybe my life was meant";
-	mes "to be this way, even if it's";
-	mes "not how I planned it. But the";
-	mes "time will come when I up and";
-	mes "leave and travel the world";
-	mes "once I get my chance!";
+	mes "或許我的人生注定";
+	mes "就是如此，即使這和";
+	mes "我原本的計畫不同。但總有";
+	mes "一天，我會離開這裡，";
+	mes "踏上環遊世界的旅程，";
+	mes "只要機會一到！";
 	next;
 	mes "[Tsuen]";
-	mes "I hope the day will";
-	mes "come when I can meet";
-	mes "you out in that big wide";
-	mes "world and greet you as";
-	mes "a fellow adventurer.";
+	mes "我希望有一天，";
+	mes "能在那廣闊的世界中";
+	mes "遇見你，並以";
+	mes "一名同為冒險者的身分";
+	mes "向你打招呼。";
 	close;
 }
 
 ein_in01,103,239,1	script	Gesin#ein	849,{
 	mes "[Gesin]";
-	mes "Arrrgh!";
-	mes "This is killing me!";
-	mes "Why should I be rich?";
-	mes "What's wrong with living";
-	mes "within our means?";
+	mes "啊啊啊！";
+	mes "這簡直要了我的命！";
+	mes "我為什麼非得變有錢不可？";
+	mes "平平淡淡地生活";
+	mes "有什麼不好？";
 	next;
 	mes "[Gesin]";
-	mes "I've got no problem";
-	mes "with my current way";
-	mes "of life, but the old ball";
-	mes "and chain disagrees.";
-	mes "Why is she so obsessed";
-	mes "with riches and power?";
+	mes "我對目前的";
+	mes "生活方式沒有任何";
+	mes "不滿，但我那個黃臉婆";
+	mes "可不這麼認為。";
+	mes "她為什麼如此執著於";
+	mes "財富與權力呢？";
 	next;
 	mes "[Gesin]";
-	mes "Well, in any case, I'd";
-	mes "like to help her, but I can't";
-	mes "get up! I'm exhausted and";
-	mes "my body is just overtaxed.";
-	mes "I have no strength at all.";
+	mes "無論如何，我很想";
+	mes "幫她，但我實在";
+	mes "爬不起來！我累壞了，";
+	mes "身體已經超出負荷。";
+	mes "我完全沒有力氣。";
 	next;
 	mes "[Gesin]";
-	mes "This is horrible~";
-	mes "I should be resting";
-	mes "instead of worrying";
-	mes "about making money...";
+	mes "真是糟透了～";
+	mes "我應該好好休息，";
+	mes "而不是整天煩惱";
+	mes "賺錢的事……";
 	close;
 }
 
 ein_in01,33,275,1	script	Pevtatin#ein	848,{
 	mes "[Pevtatin]";
-	mes "Good god!";
-	mes "I'm so stressed!";
-	mes "It's been nonstop";
-	mes "since I moved here!";
+	mes "我的天啊！";
+	mes "我壓力好大！";
+	mes "自從搬來這裡後，";
+	mes "工作就一直沒有停過！";
 	next;
 	mes "[Pevtatin]";
-	mes "The work is tough and";
-	mes "already the boss hates";
-	mes "me! I didn't move here";
-	mes "for this! Still, the pay is";
-	mes "decent so I guess I should";
-	mes "endure just a little longer.";
+	mes "工作很辛苦，";
+	mes "老闆也已經討厭";
+	mes "我了！我搬來這裡";
+	mes "可不是為了這種生活！不過薪水";
+	mes "還算不錯，我想我應該";
+	mes "再忍耐一陣子。";
 	next;
 	mes "[Pevtatin]";
-	mes "Here goes...!";
-	mes "Yo-heave-ho!";
-	mes "Yo-heave-ho~!";
+	mes "我要開始了……！";
+	mes "嘿咻！";
+	mes "嘿咻～！";
 	close;
 }
 
 ein_in01,36,204,3	script	Rombell#ein	851,{
 	mes "[Rombell]";
-	mes "It's great that the";
-	mes "factory is making good";
-	mes "business and drawing";
-	mes "in a lot of profit, but I still";
-	mes "have one major concern.";
+	mes "工廠的";
+	mes "生意很好，";
+	mes "也賺了不少";
+	mes "利潤，這當然很好，但我仍有";
+	mes "一個很大的擔憂。";
 	next;
 	mes "[Rombell]";
-	mes "The amount of pollution";
-	mes "that this place is causing";
-	mes "is horrific! We've got these";
-	mes "machines blowing out toxic";
-	mes "gas all day long! The air";
-	mes "can't be safe for very long...";
+	mes "這裡造成的";
+	mes "污染程度";
+	mes "實在太可怕了！這些";
+	mes "機器整天都在排放有毒";
+	mes "氣體！這裡的空氣";
+	mes "恐怕很快就會變得不安全……";
 	next;
 	mes "[Rombell]";
-	mes "I mean, the air we're";
-	mes "breathing right now is";
-	mes "pretty foul and things";
-	mes "are only going to get";
-	mes "worse. How can we";
-	mes "solve this problem?";
+	mes "我是說，我們現在";
+	mes "呼吸的空氣";
+	mes "已經相當污濁，而且情況";
+	mes "只會越來越";
+	mes "糟。究竟該如何";
+	mes "解決這個問題呢？";
 	close;
 }
 
 ein_in01,64,271,3	script	Vonstein#ein	855,{
 	mes "[Vonstein]";
-	mes "Staring at this";
-	mes "bubbling hot liquid";
-	mes "metal gives me a good";
-	mes "feeling inside. It's like";
-	mes "that stuff can melt anything!";
+	mes "看著這些";
+	mes "冒著氣泡的高溫液態";
+	mes "金屬，讓我感到";
+	mes "非常興奮。它彷彿能";
+	mes "融化任何東西！";
 	next;
 	mes "[Vonstein]";
-	mes "Imagine covering an";
-	mes "entire street of people";
-	mes "with that stuff! Bwahah--";
-	mes "Oh, I'm sorry if I'm talking";
-	mes "crazy talk! I'm just kidding~";
+	mes "想像一下，把整條街的";
+	mes "人都覆蓋在";
+	mes "這種東西底下！哇哈哈——";
+	mes "啊，抱歉，我是不是";
+	mes "說了些瘋話！我只是在開玩笑～";
 	close;
 }
 
 ein_in01,49,202,3	script	Dorf#ein	851,{
 	mes "[Dorf]";
-	mes "Machines are sooo";
-	mes "convenient. Just look";
-	mes "at this contraption easily";
-	mes "do tasks that'd be tough";
-	mes "for me to finish alone.";
+	mes "機器真是太";
+	mes "方便了。看看這個";
+	mes "裝置，輕輕鬆鬆就能完成";
+	mes "我一個人很難完成的";
+	mes "工作。";
 	next;
 	mes "[Dorf]";
-	mes "Now this is what";
-	mes "I call technology!";
-	mes "Sure, it takes effort and";
-	mes "money to make one of";
-	mes "these, but what do I care?";
+	mes "這才是我所說的";
+	mes "科技！";
+	mes "沒錯，製作這種東西";
+	mes "需要花費心力與金錢，";
+	mes "但那又怎麼樣？";
 	next;
 	mes "[Dorf]";
-	mes "I've got no problems,";
-	mes "so long as this freaking";
-	mes "thing keeps working the";
-	mes "way I want it to!";
+	mes "只要這個該死的";
+	mes "玩意兒能照我的意思";
+	mes "持續運作，";
+	mes "我就沒什麼好抱怨的！";
 	close;
 }
 
 ein_in01,68,209,5	script	Khashurantze#ein	852,{
 	mes "[Khashurantze]";
-	mes "I'm sorry, but you need";
-	mes "special authority in order";
-	mes "to enter this place. I'll have";
-	mes "to ask you to leave right now.";
+	mes "很抱歉，你需要取得";
+	mes "特殊許可，才能";
+	mes "進入這個地方。我現在必須";
+	mes "請你立刻離開。";
 	close2;
 	warp "einbroch",179,63;
 	end;
@@ -737,167 +737,167 @@ ein_in01,68,209,5	script	Khashurantze#ein	852,{
 
 ein_in01,85,261,3	script	Zherin#ein	851,{
 	mes "[Zherin]";
-	mes "I'm in charge of this";
-	mes "blast furnace which";
-	mes "contains all of this";
-	mes "boiling magma.";
+	mes "我負責管理這座";
+	mes "高爐，裡面裝著";
+	mes "大量沸騰的";
+	mes "岩漿。";
 	next;
 	mes "[Zherin]";
-	mes "Even though it doesn't";
-	mes "require actual labor, this";
-	mes "job is pretty tiring. I've got";
-	mes "to pay careful attention all";
-	mes "the time. It's pretty stressful.";
+	mes "雖然這份工作";
+	mes "不需要真正出力，但";
+	mes "仍然相當累人。我必須";
+	mes "時時刻刻保持注意力，";
+	mes "壓力真的很大。";
 	next;
 	mes "[Zherin]";
-	mes "Still, I'm proud of my job";
-	mes "since I have the responsibility";
-	mes "of ensuring employee safety.";
-	mes "Anyway, don't get too close";
-	mes "to the furnace. It won't do if";
-	mes "you get burned on accident!";
+	mes "不過，我以自己的工作為榮，";
+	mes "因為我有責任";
+	mes "確保員工的安全。";
+	mes "總之，別太靠近";
+	mes "高爐。要是不小心";
+	mes "被燙傷可就糟了！";
 	close;
 }
 
 ein_in01,43,252,3	script	Canphotii#ein	852,{
 	mes "[Canphotii]";
-	mes "Hustle, hustle!";
-	mes "Pick up the pace!";
-	mes "Anyone working too";
-	mes "slowly will be punished!";
+	mes "快點，快點！";
+	mes "加快速度！";
+	mes "任何工作太";
+	mes "慢的人都會受到懲罰！";
 	next;
 	mes "[Canphotii]";
-	mes "Can't you understand";
-	mes "that?! Now go to your";
-	mes "station and get back to";
-	mes "work! Wait, are you even";
-	mes "an employee? If not, then";
-	mes "stop wandering around!";
+	mes "你聽不懂嗎？！";
+	mes "現在回到你的";
+	mes "工作崗位，繼續";
+	mes "工作！等等，你到底是不是";
+	mes "員工？如果不是，";
+	mes "就別在這裡閒晃！";
 	next;
 	mes "[Canphotii]";
-	mes "You're not supposed";
-	mes "to be able to get in here!";
-	mes "I can't believe they let you";
-	mes "in! This requires extreme";
-	mes "disciplinary action!";
+	mes "你根本不應該";
+	mes "進入這裡！";
+	mes "真不敢相信他們竟然讓你";
+	mes "進來！這必須採取嚴厲的";
+	mes "懲處措施！";
 	close;
 }
 
 einbroch,244,255,5	script	Bulletin Board#ein1	858,{
 	mes " ";
-	mes " Train Station ";
+	mes " 火車站 ";
 	mes " ";
 	close;
 }
 
 einbroch,253,203,5	script	Bulletin Board#ein2	858,{
 	mes " ";
-	mes " Hotel ";
+	mes " 旅館 ";
 	mes " ";
 	close;
 }
 
 einbroch,68,206,5	script	Bulletin Board#ein3	858,{
 	mes " ";
-	mes " Airship Airport ";
+	mes " 飛空艇機場 ";
 	mes " ";
 	close;
 }
 
 einbroch,90,84,5	script	Bulletin Board#ein4	858,{
 	mes " ";
-	mes " Laboratory ";
+	mes " 研究所 ";
 	mes " ";
 	close;
 }
 
 einbroch,101,106,5	script	Bulletin Board#ein5	858,{
 	mes " ";
-	mes " Airship Repair Shop ";
+	mes " 飛空艇維修店 ";
 	mes " ";
 	close;
 }
 
 einbroch,220,208,5	script	Bulletin Board#ein6	858,{
 	mes " ";
-	mes " Weapon Shop ";
+	mes " 武器店 ";
 	mes " ";
 	close;
 }
 
 einbroch,132,76,5	script	Bulletin Board#ein7	858,{
 	mes " ";
-	mes " Factory ";
+	mes " 工廠 ";
 	mes " ";
 	close;
 }
 
 einbroch,152,46,5	script	Bulletin Board#ein11	858,{
-	mes "West - Laboratory, Airship Repair Shop";
-	mes "South - Einbroch Front Gate";
-	mes "North - Airport";
-	mes "Northeast - Train Station, Hotel, Weapon Shop";
+	mes "西方－研究所、飛空艇維修店";
+	mes "南方－艾音布羅克正門";
+	mes "北方－機場";
+	mes "東北方－火車站、旅館、武器店";
 	close;
 }
 
 einbroch,235,141,5	script	Bulletin Board#ein22	858,{
-	mes "Southwest - Airship Repair Shop, Laboratory";
-	mes "Northwest - Airport";
-	mes "North - Weapon Shop, Hotel, Train Station";
+	mes "西南方－飛空艇維修店、研究所";
+	mes "西北方－機場";
+	mes "北方－武器店、旅館、火車站";
 	close;
 }
 
 einbroch,162,256,5	script	Bulletin Board#ein33	858,{
-	mes "East - Train Station";
-	mes "Southeast - Hotel";
-	mes "South - Weapon Shop, Factory";
-	mes "Southwest - Airport, Airship Repair Shop, Laboratory";
+	mes "東方－火車站";
+	mes "東南方－旅館";
+	mes "南方－武器店、工廠";
+	mes "西南方－機場、飛空艇維修店、研究所";
 	close;
 }
 
 einbroch,183,174,5	script	Bulletin Board#ein44	858,{
-	mes "East - Weapon Shop, Hotel";
-	mes "South - Factory";
-	mes "Southwest - Airship Repair Shop, Laboratory";
-	mes "Northwest - Airport";
+	mes "東方－武器店、旅館";
+	mes "南方－工廠";
+	mes "西南方－飛空艇維修店、研究所";
+	mes "西北方－機場";
 	close;
 }
 
 einbroch,104,202,5	script	Bulletin Board#ein55	858,{
-	mes "Northeast - Train Station";
-	mes "East - Weapon Shop,Hotel";
-	mes "South - Airship Repair Shop, Laboratory";
+	mes "東北方－火車站";
+	mes "東方－武器店、旅館";
+	mes "南方－飛空艇維修店、研究所";
 	close;
 }
 
 ein_in01,31,217,3	script	Cendadt#ein	851,{
 	mes "[Cendadt]";
-	mes "This factory has a lot";
-	mes "of things that need fixing,";
-	mes "pronto! I'm amazed that";
-	mes "the place is still operating!";
+	mes "這座工廠有很多";
+	mes "東西需要趕快修理，";
+	mes "真不敢相信這個地方";
+	mes "竟然還能繼續運作！";
 	next;
 	mes "[Cendadt]";
-	mes "Lucky for us, I hear that";
-	mes "some altruistic adventurers";
-	mes "have been donating materials";
-	mes "to help keep this factory from";
-	mes "falling apart... Or worse.";
-	mes "But that's just a rumor.";
+	mes "幸運的是，我聽說";
+	mes "有些熱心的冒險者";
+	mes "一直捐贈材料，";
+	mes "幫助這座工廠避免";
+	mes "崩塌……甚至更糟的情況。";
+	mes "不過那只是傳聞。";
 	next;
 	mes "[Cendadt]";
-	mes "^666666*Sigh*^000000";
-	mes "Even if it is true,";
-	mes "there's nothing no one";
-	mes "here can do. Nobody has";
-	mes "the courage to challenge";
-	mes "the system, you know?";
+	mes "^666666*嘆氣*^000000";
+	mes "就算這是真的，";
+	mes "這裡也沒有人能";
+	mes "做些什麼。沒有人有";
+	mes "勇氣挑戰這個";
+	mes "制度，你懂吧？";
 	next;
 	mes "[Cendadt]";
-	mes "I...";
-	mes "I better get";
-	mes "back to work";
-	mes "before I get";
-	mes "in trouble...";
+	mes "我……";
+	mes "我最好還是";
+	mes "回去工作，";
+	mes "免得惹上";
+	mes "麻煩……";
 	close;
 }

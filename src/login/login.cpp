@@ -8,7 +8,9 @@
 #include <cstring>
 #include <string>
 #include <unordered_map>
+#include <sstream>
 
+#include <common/encoding.hpp>
 #include <common/cli.hpp>
 #include <common/core.hpp>
 #include <common/malloc.hpp>
@@ -532,18 +534,22 @@ void login_do_final_msg(void){
  * @return 0:success, 1:failure (file not found|readable)
  */
 int32 login_lan_config_read(const char *lancfgName) {
-	FILE *fp;
 	int32 line_num = 0, s_subnet=ARRAYLENGTH(subnet);
 	char line[1024], w1[64], w2[64], w3[64], w4[64];
-
-	if((fp = fopen(lancfgName, "r")) == nullptr) {
-		ShowWarning("找不到 LAN 支援設定檔：%s。\n", lancfgName);
+	std::string fileText;
+	if (!hadepanda_read_text_file(lancfgName, fileText)) {
+		ShowWarning("無法讀取或辨識 LAN 支援設定檔：%s。\n", lancfgName);
 		return 1;
 	}
-
-	while(fgets(line, sizeof(line), fp))
-	{
-		line_num++;
+	std::istringstream stream(fileText);
+	std::string rawLine;
+	while (std::getline(stream, rawLine)) {
+		if (rawLine.size() >= sizeof(line)) {
+			ShowWarning("LAN 設定檔 %s 存在過長的資料行，已略過。\n", lancfgName);
+			continue;
+		}
+		safestrncpy(line, rawLine.c_str(), sizeof(line));
+	line_num++;
 		if ((line[0] == '/' && line[1] == '/') || line[0] == '\n' || line[1] == '\n')
 			continue;
 
@@ -575,7 +581,6 @@ int32 login_lan_config_read(const char *lancfgName) {
 	if( subnet_count > 1 ) /* only useful if there is more than 1 available */
 		ShowStatus("已讀取 %d 個子網路資訊。\n", subnet_count);
 
-	fclose(fp);
 	return 0;
 }
 
@@ -586,17 +591,24 @@ int32 login_lan_config_read(const char *lancfgName) {
  * @return True:success, Fals:failure (file not found|readable)
  */
 bool login_config_read(const char* cfgName, bool normal) {
-	char line[1024], w1[32], w2[1024];
-	FILE* fp = fopen(cfgName, "r");
-	if (fp == nullptr) {
-		ShowError("找不到設定檔（%s）。\n", cfgName);
+	char line[1024], w1[128], w2[1024];
+	std::string fileText;
+	if (!hadepanda_read_text_file(cfgName, fileText)) {
+		ShowError("無法讀取或辨識登入伺服器設定檔（%s）。\n", cfgName);
 		return false;
 	}
-	while(fgets(line, sizeof(line), fp)) {
+	std::istringstream stream(fileText);
+	std::string rawLine;
+	while (std::getline(stream, rawLine)) {
+		if (rawLine.size() >= sizeof(line)) {
+			ShowWarning("登入伺服器設定檔 %s 存在過長的資料行，已略過。\n", cfgName);
+			continue;
+		}
+		safestrncpy(line, rawLine.c_str(), sizeof(line));
 		if (line[0] == '/' && line[1] == '/')
 			continue;
 
-		if (sscanf(line, "%31[^:]: %1023[^\r\n]", w1, w2) < 2)
+		if (sscanf(line, "%127[^:]: %1023[^\r\n]", w1, w2) < 2)
 			continue;
 
 		// Config that loaded only when server started, not by reloading config file
@@ -726,7 +738,12 @@ bool login_config_read(const char* cfgName, bool normal) {
 #endif
 		else if(!strcmpi(w1, "import"))
 			login_config_read(w2, normal);
-		else {// try the account engines
+		else if (!strcmpi(w1, "sql_db_id")) { if (accounts) accounts->set_property(accounts, "login_server_id", w2); ipban_config_read(w1, w2); loginlog_config_read(w1, w2); }
+        else if (!strcmpi(w1, "sql_db_pw")) { if (accounts) accounts->set_property(accounts, "login_server_pw", w2); ipban_config_read(w1, w2); loginlog_config_read(w1, w2); }
+        else if (!strcmpi(w1, "sql_db_db")) { if (accounts) accounts->set_property(accounts, "login_server_db", w2); ipban_config_read(w1, w2); loginlog_config_read(w1, w2); }
+        else if (!strcmpi(w1, "sql_db_ip")) { if (accounts) accounts->set_property(accounts, "login_server_ip", w2); ipban_config_read(w1, w2); loginlog_config_read(w1, w2); }
+        else if (!strcmpi(w1, "sql_db_port")) { if (accounts) accounts->set_property(accounts, "login_server_port", w2); ipban_config_read(w1, w2); loginlog_config_read(w1, w2); }
+        else {// try the account engines
 			if (!normal)
 				continue;
 			if (accounts && accounts->set_property(accounts, w1, w2))
@@ -736,7 +753,6 @@ bool login_config_read(const char* cfgName, bool normal) {
 			loginlog_config_read(w1, w2);
 		}
 	}
-	fclose(fp);
 	ShowInfo("已完成讀取設定檔：%s。\n", cfgName);
 	return true;
 }
@@ -901,7 +917,7 @@ bool LoginServer::initialize( int32 argc, char* argv[] ){
 
 	do_init_logincnslif();
 
-	ShowStatus("O servidor de login esta " CL_GREEN "pronto" CL_RESET " (o servidor esta escutando na porta %u).\n\n", login_config.login_port);
+	ShowStatus("登入伺服器已" CL_GREEN "就緒" CL_RESET "（正在監聽連接埠 %u）。\n\n", login_config.login_port);
 	login_log(0, "login server", 100, "login server started");
 
 	return true;

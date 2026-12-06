@@ -95,7 +95,7 @@ S_Casing:
 			mes "[Kenny]";
 			mes "Bullet count: ^3131FF" + .@bullet_count;
 			mes "Combination of bullet bags: ^3131FF" + .@pack_count;
-			mes "Zeny required: ^3131FF" + .@pack_count * 500;
+			mes "所需 Zeny：^3131FF" + .@pack_count * 500;
 			next;
 			mes "Do you want to exchange?";
 			next;

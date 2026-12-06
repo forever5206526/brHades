@@ -138,7 +138,7 @@ glast_01,44,363,3	script	Rune Leader Jungberg	468,2,2,{
 	mes "[Rune Leader Jungberg]";
 	if (Class == Job_Rune_Knight || Class == Job_Rune_Knight_T || Class == Job_Baby_Rune_Knight) {
 		mes "Oh, you must be "+strcharinfo(0)+".";
-		mes "Welcome.";
+		mes "歡迎光臨。";
 		next;
 		mes "[Rune Leader Jungberg]";
 		mes "We are looking forward to you helping the Rune Knights spread honor throughout the world.";
@@ -261,7 +261,7 @@ glast_01,44,363,3	script	Rune Leader Jungberg	468,2,2,{
 gl_knt02,150,55,3	script	Rune Knight Staff	83,2,2,{
 	mes "[Rune Knight Staff]";
 	if (Class == Job_Rune_Knight || Class == Job_Rune_Knight_T || Class == Job_Baby_Rune_Knight) {
-		mes "Welcome, "+strcharinfo(0)+". Are you going to the gathering place?";
+		mes "歡迎光臨，"+strcharinfo(0)+". Are you going to the gathering place?";
 		next;
 		switch(select("Yes, take me there.:I'm on other business.:Cancel.")) {
 		case 1:
@@ -544,7 +544,7 @@ job3_rune01,80,60,3	script	Rune Knight Captain	470,2,2,{
 				completequest 3219;
 				jobchange roclass(eaclass()|EAJL_THIRD);
 				mes "[Captain Tigris]";
-				mes "Congratulations.";
+				mes "恭喜你。";
 				mes "You are now an honorable Rune Knight.";
 				mes "Remember this day from this day forth!";
 				next;
@@ -1542,7 +1542,7 @@ job3_rune01,114,50,3	script	Rune Knight Velpino	468,{
 				mes "Now all the tests you need to take are over. Go back to Captain Tigris and inform him of this test result, and then feel the deep emotion of being born again as a Rune Knight.";
 				next;
 				mes "[Rune Knight Velpino]";
-				mes "Congratulations!";
+				mes "恭喜你！";
 				mes "Well I'd better go now for the remaining candidates.";
 				set job_rune_edq,22;
 				changequest 3218,3219;

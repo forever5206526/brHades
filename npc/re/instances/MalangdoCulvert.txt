@@ -32,7 +32,7 @@ mal_in01,172,28,2	script	Albo#mal	561,{
 	}
 	if (BaseLevel < 90) {
 		mes "[Albo]";
-		mes "Who are you?";
+		mes "你是誰？";
 		mes "We don't need a weaking!!";
 		close;
 	}
@@ -434,7 +434,7 @@ mal_in01,160,34,4	script	Missing, the Cleaner	545,{
 L_Enter:
 	switch(instance_enter("Culvert")) {
 	case IE_OTHER:
-		mes "An unknown error has occurred.";
+		mes "發生未知錯誤。";
 		close;
 	case IE_NOINSTANCE:
 		mes "The gate to the Culvert is still closed.";

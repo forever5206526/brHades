@@ -31,23 +31,23 @@ function	script	F_GldManager	{
 
 	mes "[ "+ .@npc_name$ +" ]";
 	if (.@gid == 0){
-		mes "I am waiting for my master.  Brave adventurer, follow your destiny!";
+		mes "我正在等待我的主人。勇敢的冒險者，追隨你的命運吧！";
 		return;
 	}
 	if (getcharid(2) != .@gid){
-		mes "I am here to follow ^5533FF" + getguildmaster(.@gid) + "^000000's command! Hey! Your not even a part of the guild!!";
-		mes "Where are the guardians? Destroy these intruders!";
+		mes "我在此聽從 ^5533FF" + getguildmaster(.@gid) + "^000000 的命令！喂！你根本不是公會成員！！";
+		mes "守護者在哪裡？消滅這些入侵者！";
 		return;
 	}
 	if (is_guild_leader() == false){
-		mes "You're not ^5533FF" + getguildmaster(.@gid) + "^000000! I am here to follow ^5533FF" + getguildmaster(.@gid) + "^000000's command only";
+		mes "你不是 ^5533FF" + getguildmaster(.@gid) + "^000000！我在此聽從 ^5533FF" + getguildmaster(.@gid) + "^000000 的命令。";
 		return 0;
 	}
 
-	mes "Welcome Master ^5533FF" + getguildmaster(.@gid) + "^000000 ! I will assist you in any way I can!";
+	mes "歡迎您，會長 ^5533FF" + getguildmaster(.@gid) + "^000000！我會盡全力協助您！";
 	next;
 
-	menu "Kafra Staff Employment / Dismissal",M_Kaf, "Enter Treasure Room",M_Treas, "Cancel",M_End;
+	menu "Kafra 人員聘用／解雇",M_Kaf, "進入寶藏室",M_Treas, "取消",M_End;
 
 	//===========================
 	M_Kaf:
@@ -55,89 +55,89 @@ function	script	F_GldManager	{
 		mes "[ "+ .@npc_name$ +" ]";
 		if (GetCastleData(.@map_name$,9) == 1) goto L_Dismiss;
 		if (getgdskilllv(.@gid,10001) == 0){
-			mes "Master, you don't have a contract with the Kafra Staff Company.";
-			mes "In order to hire a Kafra, you must first learn the Guild skill ^5533FFContract With Kafra^000000.";
+			mes "會長，您尚未與 Kafra Staff Company 簽訂聘用契約。";
+			mes "若要聘用 Kafra 人員，您必須先學會公會技能 ^5533FFContract With Kafra^000000。";
 			return;
 		}
 
 		L_Hire:
-			mes "Would you like to employ the services of a Kafra? You will need ^5533FF10,000 Zeny^000000 to do so... ";
+			mes "您想聘用 Kafra 人員提供服務嗎？這需要支付 ^5533FF10,000 Zeny^000000…… ";
 			next;
-			menu "Employ Kafra.",-,"Cancel",sM_KafEnd;
+			menu "聘用 Kafra。",-,"取消",sM_KafEnd;
 
 				mes "[ "+ .@npc_name$ +" ]";
 				if (Zeny < 10000){
-					mes "Master, you do not have enough money to employ a Kafra. Employment has been cancelled.";
+					mes "會長，您的金錢不足，無法聘用 Kafra。聘用程序已取消。";
 					return;
 				}
 				set Zeny,Zeny-10000;
 				enablenpc "Kafra Staff#"+getarg(4);
 				SetCastleData .@map_name$,9,1;
-				mes "You have created a contract with the Kafra Staff Company.";
+				mes "您已與 Kafra Staff Company 簽訂契約。";
 				next;
 				cutin "kafra_01",2;
 				mes "[ Kafra Staff ]";
-				mes "How do you do? I'm here to provide you with helpful service! I'll do the best I can to serve you.";
+				mes "您好！我會在這裡為您提供各項便利服務！我一定會盡力為您服務。";
 				next;
 				cutin "kafra_01",255;
 				mes "[ "+ .@npc_name$ +" ]";
-				//mes "Your employment contract lasts ^5533FF1 month^000000.  After this term is over you will have to create a new contract.";
-				mes "I think the Kafra Staff will benefit our guild members.";
+				//mes "您的聘用契約期限為 ^5533FF1 個月^000000。期限結束後，您必須重新簽訂契約。";
+				mes "我認為 Kafra 人員能為公會成員帶來許多便利。";
 				return;
 
 			sM_KafEnd:
 				mes "[ "+ .@npc_name$ +" ]";
-				mes "As you wish Master.  But I suggest we get a Kafra as soon as possible!";
+				mes "遵命，會長。不過我建議我們盡快聘用 Kafra 人員！";
 				return;
 
 		L_Dismiss:
-			mes "Would you like to dismiss the current Kafra?";
+			mes "您想解雇目前的 Kafra 人員嗎？";
 			next;
-			menu "Dismissal",-,"Cancel",sM_KafEnd2;
+			menu "解雇",-,"取消",sM_KafEnd2;
 
 				cutin "kafra_01",2;
 				mes "[ Kafra Staff ]";
-				mes "Have I done anything wrong? If I did, will you please forgive me?";
+				mes "我做錯了什麼嗎？如果有的話，請您原諒我。";
 				next;
-				menu "Dismiss",-,"Cancel",ssM_KafEnd2;
+				menu "解雇",-,"取消",ssM_KafEnd2;
 
 					mes "[ Kafra Staff ]";
-					mes "It's unfortunate that I won't be able to serve your guild anymore....";
+					mes "真遺憾，我以後不能再為您的公會服務了……";
 					next;
 					disablenpc "Kafra Staff#"+getarg(4);
 					SetCastleData .@map_name$,9,0;
 					cutin "kafra_01",255;
 					mes "[ "+ .@npc_name$ +" ]";
-					mes "The Kafra has been dismissed.  But... we should really get a Kafra as soon as possible!";
+					mes "Kafra 人員已解雇。不過……我們真的應該盡快再聘用一位 Kafra！";
 					return;
 				ssM_KafEnd2:
 					mes "[ Kafra Staff ]";
-					mes "Thank you master, I'll do my best! ^^.";
+					mes "謝謝您，會長，我會全力以赴！^^。";
 					cutin "kafra_01",255;
 					return;
 			sM_KafEnd2:
 				mes "[ "+ .@npc_name$ +" ]";
-				mes "Master, I think you should keep the current Kafra Staff because she is already trying her best to serve us";
+				mes "會長，我認為您應該留下目前的 Kafra 人員，因為她已經很努力地為我們服務了。";
 				return;
 
 	//=========================
 	M_Treas:
 	//========
 		mes "[ "+ .@npc_name$ +" ]";
-		mes "Would you to go to our Treasure Room? Only you, the Guild Master, are allowed to enter this room.";
+		mes "您想進入我們的寶藏室嗎？只有您這位公會會長有權進入。";
 		next;
-		menu "Enter Treasure room.",-,"Cancel",sM_TresEnd;
+		menu "進入寶藏室。",-,"取消",sM_TresEnd;
 
 			mes "[ "+ .@npc_name$ +" ]";
-			mes "Please follow me through the secret passage way.";
-			mes "You must pull down on the secret switch in order to get out.";
+			mes "請跟著我通過這條秘密通道。";
+			mes "要離開這裡，必須拉下秘密開關。";
 			next;
 			warp .@map_name$,getarg(2),getarg(3);
 			return;
 		sM_TresEnd:
 			mes "[ "+ .@npc_name$ +" ]";
-			mes "The goods are produced everyday.";
-			mes "You should get them whenever you can because they might dissapear if you take them at the wrong time.";
+			mes "這些物資每天都會產生。";
+			mes "有機會就盡快領取，因為如果錯過時機，物資可能會消失。";
 			return;
 
 
@@ -145,7 +145,7 @@ function	script	F_GldManager	{
 	M_End:
 	//=======
 		mes "[ "+ .@npc_name$ +" ]";
-		mes "As you wish, master.";
+		mes "遵命，會長。";
 		return;
 }
 

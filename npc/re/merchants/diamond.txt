@@ -58,7 +58,7 @@
 	switch(select(.@menu$)) {
 	case 1:
 		mes .@npc$;
-		mes "Yes!";
+		mes "是！";
 		mes "Hehe, the ^FF82FF'17 Carat Diamond'^000000 you see right now";
 		mes "is one of the highest quality 17 carat diamonds.";
 		mes "Comparing it to any pea-sized, colorless rock you may have";
@@ -177,7 +177,7 @@
 		mes "AAH. You would like to exchange your ^FF82FF'17 Carat Diamond'^000000 for zeny?";
 		emotion ET_SURPRISE;
 		next;
-		if (select("Yes:No") == 2) {
+		if (select("是:否") == 2) {
 			mes .@npc$;
 			mes "Then, what is it you desire?..";
 			mes ". . . . . ....";

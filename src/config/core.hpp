@@ -112,14 +112,10 @@
 /// This will noticeably decrease the boot time of the map server by not having to print so many status messages.
 //#undef DETAILED_LOADING_OUTPUT
 
-/// Descomente para habilitar o uso de APIs da google para traducao de npcs com o atcommand @langtype. PS: Isso pode ser lento...
-/// Python 3 needed
-//#define TRANSLATION_API
-
-#if defined(TRANSLATION_API)
-	/// Descomente para usar o translator.py (python script not-builded) na pasta tools/. python 3 requerido, para fins de testes, mais lento que buildado
-	#define TRANSLATION_API_PY
-#endif
+/// HadePanda：NPC 外語對話繁體中文本機快取。
+/// Python 使用免費 Google gtx 在伺服器啟動前預先翻譯 npc/ 靜態對話。
+/// 遊戲執行期間只讀取本機 UTF-8 快取，不呼叫外部翻譯服務。
+#define HADEPANDA_NPC_TRANSLATION_CACHE
 
 /**
  * No settings past this point

@@ -5432,7 +5432,7 @@ static int32 mob_read_sqldb(void)
 
 	for( uint8 fi = 0; fi < ARRAYLENGTH(mob_db_name); ++fi ) {
 		// retrieve all rows from the mob database
-		if( SQL_ERROR == Sql_Query(mmysql_handle, "SELECT `id`,`name_aegis`,`name_english`,`name_japanese`,`level`,`hp`,`sp`,`base_exp`,`job_exp`,`mvp_exp`,`attack`,`attack2`,`defense`,`magic_defense`,`str`,`agi`,`vit`,`int`,`dex`,`luk`,`attack_range`,`skill_range`,`chase_range`,`size`,`race`,"
+		if( SQL_ERROR == Sql_Query(sqldb_handle, "SELECT `id`,`name_aegis`,`name_english`,`name_japanese`,`level`,`hp`,`sp`,`base_exp`,`job_exp`,`mvp_exp`,`attack`,`attack2`,`defense`,`magic_defense`,`str`,`agi`,`vit`,`int`,`dex`,`luk`,`attack_range`,`skill_range`,`chase_range`,`size`,`race`,"
 			"`racegroup_goblin`,`racegroup_kobold`,`racegroup_orc`,`racegroup_golem`,`racegroup_guardian`,`racegroup_ninja`,`racegroup_gvg`,`racegroup_battlefield`,`racegroup_treasure`,`racegroup_biolab`,`racegroup_manuk`,`racegroup_splendide`,`racegroup_scaraba`,`racegroup_ogh_atk_def`,`racegroup_ogh_hidden`,`racegroup_bio5_swordman_thief`,`racegroup_bio5_acolyte_merchant`,`racegroup_bio5_mage_archer`,`racegroup_bio5_mvp`,`racegroup_clocktower`,`racegroup_thanatos`,`racegroup_faceworm`,`racegroup_hearthunter`,`racegroup_rockridge`,`racegroup_werner_lab`,`racegroup_temple_demon`,`racegroup_illusion_vampire`,`racegroup_malangdo`,`racegroup_ep172alpha`,`racegroup_ep172beta`,`racegroup_ep172bath`,`racegroup_illusion_turtle`,`racegroup_rachel_sanctuary`,`racegroup_illusion_luanda`,`racegroup_illusion_frozen`,`racegroup_illusion_moonlight`,`racegroup_ep16_def`,`racegroup_edda_arunafeltz`,"
 			"`element`,`element_level`,`walk_speed`,`attack_delay`,`attack_motion`,`damage_motion`,`damage_taken`,`ai`,`class`,"
 			"`mode_canmove`,`mode_looter`,`mode_aggressive`,`mode_assist`,`mode_castsensoridle`,`mode_norandomwalk`,`mode_nocast`,`mode_canattack`,`mode_castsensorchase`,`mode_changechase`,`mode_angry`,`mode_changetargetmelee`,`mode_changetargetchase`,`mode_targetweak`,`mode_randomtarget`,`mode_ignoremelee`,`mode_ignoremagic`,`mode_ignoreranged`,`mode_mvp`,`mode_ignoremisc`,`mode_knockbackimmune`,`mode_teleportblock`,`mode_fixeditemdrop`,`mode_detector`,`mode_statusimmune`,`mode_skillimmune`,"
@@ -5442,26 +5442,26 @@ static int32 mob_read_sqldb(void)
 			",`resistance`,`magic_resistance`"
 #endif
 			" FROM `%s`", mob_db_name[fi]) ) {
-			Sql_ShowDebug(mmysql_handle);
+			Sql_ShowDebug(sqldb_handle);
 			continue;
 		}
 
-		uint32 total_columns = Sql_NumColumns(mmysql_handle);
-		uint64 total_rows = Sql_NumRows(mmysql_handle), rows = 0, count = 0;
+		uint32 total_columns = Sql_NumColumns(sqldb_handle);
+		uint64 total_rows = Sql_NumRows(sqldb_handle), rows = 0, count = 0;
 
-		ShowStatus("Carregando '" CL_WHITE "%" PRIdPTR CL_RESET "' entradas em '" CL_WHITE "%s" CL_RESET "'\n", total_rows, mob_db_name[fi]);
+		ShowStatus("正在載入 '" CL_WHITE "%" PRIdPTR CL_RESET "' 筆資料，來源： '" CL_WHITE "%s" CL_RESET "'\n", total_rows, mob_db_name[fi]);
 
 		// process rows one by one
-		while( SQL_SUCCESS == Sql_NextRow(mmysql_handle) ) {
+		while( SQL_SUCCESS == Sql_NextRow(sqldb_handle) ) {
 #ifdef DETAILED_LOADING_OUTPUT
-			ShowStatus("Carregando [%" PRIu64 "/%" PRIu64 "] entradas em '" CL_WHITE "%s" CL_RESET "'" CL_CLL "\r", ++rows, total_rows, mob_db_name[fi]);
+			ShowStatus("正在載入 [%" PRIu64 "/%" PRIu64 "]筆資料，來源： '" CL_WHITE "%s" CL_RESET "'" CL_CLL "\r", ++rows, total_rows, mob_db_name[fi]);
 #endif
 			std::vector<std::string> data = {};
 
 			for (uint32 i = 0; i < total_columns; i++) {
 				char *str;
 
-				Sql_GetData(mmysql_handle, i, &str, nullptr);
+				Sql_GetData(sqldb_handle, i, &str, nullptr);
 				if (str == nullptr)
 					data.push_back("");
 				else
@@ -5475,9 +5475,9 @@ static int32 mob_read_sqldb(void)
 		}
 
 		// free the query result
-		Sql_FreeResult(mmysql_handle);
+		Sql_FreeResult(sqldb_handle);
 
-		ShowStatus("Concluida a leitura de '" CL_WHITE "%" PRIu64 CL_RESET "' entradas em '" CL_WHITE "%s" CL_RESET "'.\n", count, mob_db_name[fi]);
+		ShowStatus("已完成讀取 '" CL_WHITE "%" PRIu64 CL_RESET "' 筆資料，來源： '" CL_WHITE "%s" CL_RESET "'.\n", count, mob_db_name[fi]);
 	}
 
 	mob_db.loadingFinished();
@@ -6236,7 +6236,7 @@ static bool mob_parse_row_mobskilldb( char** str, size_t columns, size_t current
  *------------------------------------------*/
 static void mob_readskilldb(const char* basedir, bool silent) {
 	if( battle_config.mob_skill_rate == 0 ) {
-		ShowStatus("Uso de habilidade do mob desabilitado. Nao e possivel ler as habilidades do mob.\n");
+		ShowStatus("怪物技能功能已停用，無法讀取怪物技能。\n");
 		return;
 	}
 	sv_readdb(basedir, "mob_skill_db.txt", ',', 19, 19, -1, &mob_parse_row_mobskilldb, silent);
@@ -6255,7 +6255,7 @@ static int32 mob_read_sqlskilldb(void)
 	int32 fi;
 
 	if( battle_config.mob_skill_rate == 0 ) {
-		ShowStatus("Uso de habilidade do mob desabilitado. Nao e possivel ler as habilidades do mob.\n");
+		ShowStatus("怪物技能功能已停用，無法讀取怪物技能。\n");
 		return 0;
 	}
 
@@ -6263,13 +6263,13 @@ static int32 mob_read_sqlskilldb(void)
 		uint32 lines = 0, count = 0;
 
 		// retrieve all rows from the mob skill database
-		if( SQL_ERROR == Sql_Query(mmysql_handle, "SELECT * FROM `%s`", mob_skill_db_name[fi]) ) {
-			Sql_ShowDebug(mmysql_handle);
+		if( SQL_ERROR == Sql_Query(sqldb_handle, "SELECT * FROM `%s`", mob_skill_db_name[fi]) ) {
+			Sql_ShowDebug(sqldb_handle);
 			continue;
 		}
 
 		// process rows one by one
-		while( SQL_SUCCESS == Sql_NextRow(mmysql_handle) ) {
+		while( SQL_SUCCESS == Sql_NextRow(sqldb_handle) ) {
 			// wrap the result into a TXT-compatible format
 			char* str[19];
 			char dummy[255] = "";
@@ -6277,7 +6277,7 @@ static int32 mob_read_sqlskilldb(void)
 			++lines;
 			for( i = 0; i < 19; ++i )
 			{
-				Sql_GetData(mmysql_handle, i, &str[i], nullptr);
+				Sql_GetData(sqldb_handle, i, &str[i], nullptr);
 				if( str[i] == nullptr ) 
 					str[i] = dummy; // get rid of nullptr columns
 			}
@@ -6289,9 +6289,9 @@ static int32 mob_read_sqlskilldb(void)
 		}
 
 		// free the query result
-		Sql_FreeResult(mmysql_handle);
+		Sql_FreeResult(sqldb_handle);
 
-		ShowStatus("Concluida a leitura de '" CL_WHITE "%u" CL_RESET "' entradas em '" CL_WHITE "%s" CL_RESET "'.\n", count, mob_skill_db_name[fi]);
+		ShowStatus("已完成讀取 '" CL_WHITE "%u" CL_RESET "' 筆資料，來源： '" CL_WHITE "%s" CL_RESET "'.\n", count, mob_skill_db_name[fi]);
 	}
 	return 0;
 }
@@ -6787,44 +6787,42 @@ static void mob_load(void)
 		"/" DBIMPORT,
 	};
 
-	// First we parse all the possible monsters to add additional data in the second loop
-	if( db_use_sqldbs )
+	if (db_use_sqldbs) {
+		// SQL mode exclusively uses the imported monster and monster skill tables.
 		mob_read_sqldb();
-	else
+		mob_read_sqlskilldb();
+	} else {
+		// First we parse all the possible monsters to add additional data in the second loop
 		mob_db.load();
+		mob_chat_db.load();	// load before mob_skill_db
 
-	mob_chat_db.load();	// load before mob_skill_db
+		for(int32 i = 0; i < ARRAYLENGTH(dbsubpath); i++){
+			size_t n1 = strlen( db_path ) + strlen( dbsubpath[i] ) + 1;
+			size_t n2 = strlen( db_path ) + strlen( DBPATH ) + strlen( dbsubpath[i] ) + 1;
 
-	for(int32 i = 0; i < ARRAYLENGTH(dbsubpath); i++){
-		size_t n1 = strlen( db_path ) + strlen( dbsubpath[i] ) + 1;
-		size_t n2 = strlen( db_path ) + strlen( DBPATH ) + strlen( dbsubpath[i] ) + 1;
+			char* dbsubpath1 = (char*)aMalloc(n1+1);
+			char* dbsubpath2 = (char*)aMalloc(n2+1);
+			bool silent = i > 0;
 
-		char* dbsubpath1 = (char*)aMalloc(n1+1);
-		char* dbsubpath2 = (char*)aMalloc(n2+1);
-		bool silent = i > 0;
+			if(i==0) {
+				safesnprintf(dbsubpath1,n1,"%s%s",db_path,dbsubpath[i]);
+				safesnprintf(dbsubpath2,n2,"%s/%s%s",db_path,DBPATH,dbsubpath[i]);
+			} else {
+				safesnprintf(dbsubpath1,n1,"%s%s",db_path,dbsubpath[i]);
+				safesnprintf(dbsubpath2,n1,"%s%s",db_path,dbsubpath[i]);
+			}
 
-		if(i==0) {
-			safesnprintf(dbsubpath1,n1,"%s%s",db_path,dbsubpath[i]);
-			safesnprintf(dbsubpath2,n2,"%s/%s%s",db_path,DBPATH,dbsubpath[i]);
-		} else {
-			safesnprintf(dbsubpath1,n1,"%s%s",db_path,dbsubpath[i]);
-			safesnprintf(dbsubpath2,n1,"%s%s",db_path,dbsubpath[i]);
-		}
-
-		if( db_use_sqldbs && i == 0 )
-			mob_read_sqlskilldb();
-		else
 			mob_readskilldb(dbsubpath2, silent);
 
+			aFree(dbsubpath1);
+			aFree(dbsubpath2);
+		}
 
-		aFree(dbsubpath1);
-		aFree(dbsubpath2);
+		mob_item_drop_ratio.load();
+		mob_avail_db.load();
+		mob_summon_db.load();
+		map_drop_db.load();
 	}
-
-	mob_item_drop_ratio.load();
-	mob_avail_db.load();
-	mob_summon_db.load();
-	map_drop_db.load();
 
 	mob_drop_ratio_adjust();
 	mob_skill_db_set();

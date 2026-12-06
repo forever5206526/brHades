@@ -15,7 +15,7 @@
 
 moscovia,161,76,4	script	Moscovia Guide#mosk	959,{
 	mes "[Moscovia Guide]";
-	mes "Welcome to Moscovia";
+	mes "歡迎來到莫斯科比亞";
 	mes "Here is the paradise spreading on";
 	mes "the endless seas";
 	mes "You'll be happy with the beautiful";

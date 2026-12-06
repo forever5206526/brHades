@@ -24,7 +24,7 @@
 //============================================================
 payon_in01,99,72,4	script	Granny	103,{
 	if (checkweight(908,1) == 0) {
-		mes "^3355FFWait a second! Right now, you're carrying too many items with you. Please come back after putting some of your things into Kafra Storage.^000000";
+		mes "^3355FF等一下！你目前攜帶的物品太多了。請先將部分物品存入卡普拉倉庫，再回來找我。^000000";
 		close;
 	}
 	if (countitem(1049) > 3) {
@@ -124,31 +124,31 @@ payon_in01,18,10,4	script	Mystic Lady	76,{
 //============================================================
 payon_in02,25,71,4	script	Boy	86,{
 	if (countitem(701) > 4) {
-		mes "[Young Man]";
+		mes "[年輕男子]";
 		mes "ArrrGggghh!";
 		mes "Ah, No I can't...";
 		next;
-		mes "[Young Man]";
+		mes "[年輕男子]";
 		mes "*Huk*";
 		mes "Now even my eyes have gone mad!! Why do these bugs suddenly seem so cute?! Nooooooo~!!!";
 		next;
 		switch(select("Show Ora Ora:Give Ora Ora:Cancel")) {
 		case 1:
-			mes "[Young Man]";
+			mes "[年輕男子]";
 			mes "Oooooohhhh!!!";
 			mes "Is, is this";
 			mes "the one?!";
 			mes "This is...";
 			mes "Ora Ora!!";
 			next;
-			mes "[Young Man]";
+			mes "[年輕男子]";
 			mes "I'll make it short! Give it to me, and I will give you my treasure! So how's my idea? Wanna deal?";
 			close;
 		case 2:
 			if (countitem(701) > 4) {
 				delitem 701,5; //Ora_Ora
 			}
-			mes "[Young Man]";
+			mes "[年輕男子]";
 			mes "Muhahahahah!!!";
 			mes "I finally have this!";
 			mes "Ora Ora!";
@@ -156,59 +156,59 @@ payon_in02,25,71,4	script	Boy	86,{
 			mes "Thief Bugs!!";
 			mes "You will pay!!!";
 			next;
-			mes "[Young Man]";
+			mes "[年輕男子]";
 			mes "Huk...Huk...";
 			mes "Sorry, I was out of control with pleasure for a while. Now, I will give my treasure as promised.";
 			next;
 			getitem 5004,1; //Oxygen_Mask
-			mes "[Young Man]";
+			mes "[年輕男子]";
 			mes "When you wear this over your mouth and start to breathe, it filters junk out before getting to your lungs.";
 			next;
-			mes "[Young Man]";
+			mes "[年輕男子]";
 			mes "Kakakakakaka!";
 			mes "I can't wait";
 			mes "to use this";
 			mes "Ora Ora!";
 			close;
 		case 3:
-			mes "[Young Man]";
+			mes "[年輕男子]";
 			mes "Huhuhuhuhu...";
 			mes "What if I can't get rid of all these Thief Bugs? I might even grow to love them... *Huk*";
 			close;
 		}
 	}
 	else {
-		mes "[Young Man]";
+		mes "[年輕男子]";
 		mes "Wahhhhhh! I, I...";
 		mes "I can't take it any more!";
 		mes "You little stinky filthy bastards!";
 		next;
 		switch(select("Continue:Cancel")) {
 		case 1:
-			mes "[Young Man]";
-			mes "Oh man...";
+			mes "[年輕男子]";
+			mes "天啊……";
 			mes "It all started when my parents passed away when I was a little kid. Early on I had to work for a living, and had a really hard time.";
 			next;
-			mes "[Young Man]";
+			mes "[年輕男子]";
 			mes "I've worked for 10 years in hopes of buying my dream house where I could find some sense of peace and comfort again. Eventually I thought I had enough zeny to afford my very own sweet home.";
 			next;
-			mes "[Young Man]";
+			mes "[年輕男子]";
 			mes "Unfortunately I didn't have enough money to buy the nice house that I had my eye on. But then, I found this house, which was bigger and cheaper than the first. I bought it without thinking...";
 			next;
-			mes "[Young Man]";
+			mes "[年輕男子]";
 			mes "Sweet Jesus! Turns out, it's a Heaven for Thief Bugs!!!";
 			next;
-			mes "[Young Man]";
+			mes "[年輕男子]";
 			mes "I tried to do everything I could do. I coaxed them, killed them, but it only brought peace for a moment! I even tried to burn this house down...!";
 			next;
-			mes "[Young Man]";
+			mes "[年輕男子]";
 			mes "*Gasp* I mean, really, do I need ^3355FF Ora Ora^000000 to get rid of them? People say it is very rarely seen in distant countries.";
 			next;
-			mes "[Young Man]";
+			mes "[年輕男子]";
 			mes "If I could afford 5 of them, I won't have to be frustrated with these disgusting bugs any more...";
 			close;
 		case 2:
-			mes "[Young Man]";
+			mes "[年輕男子]";
 			mes "This never ending fight with the bugs has really exhausted me. I give up. Do as you wish you scumbags!";
 			close;
 		}

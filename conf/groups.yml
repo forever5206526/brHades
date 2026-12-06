@@ -239,7 +239,3 @@ Body:
       macro_register: true
       trade_unconditional: true
       #all_permission: true
-
-Footer:
-  Imports:
-  - Path: conf/import/groups.yml

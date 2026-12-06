@@ -2377,7 +2377,7 @@ void guild_castle_map_init(void) {
 	}
 
 	if( !castle_ids.empty() && intif_guild_castle_dataload( castle_ids ) ){
-		ShowStatus( "Solicitados '" CL_WHITE "%" PRIdPTR CL_RESET "' castelos de guilda do char-server...\n", castle_ids.size() );
+		ShowStatus( "已請求 '" CL_WHITE "%" PRIdPTR CL_RESET "' 座公會城堡資料……\n", castle_ids.size() );
 	}
 }
 
@@ -2393,7 +2393,7 @@ int32 guild_castledatasave(int32 castle_id, int32 index, int32 value) {
 	std::shared_ptr<guild_castle> gc = castle_db.find(castle_id);
 
 	if (gc == nullptr) {
-		ShowWarning("guild_castledatasave: castelo da guilda '%d' nao encontrado\n", castle_id);
+		ShowWarning("guild_castledatasave: 找不到公會城堡 '%d'\n", castle_id);
 		return 0;
 	}
 
@@ -2524,7 +2524,7 @@ int32 guild_castledataloadack(int32 len, struct guild_castle *gc) {
 			}
 		}
 	}
-	ShowStatus("Recebidos '" CL_WHITE "%d" CL_RESET "' castelos de guilda do char-server.\n", n);
+	ShowStatus("已接收 '" CL_WHITE "%d" CL_RESET "' 座公會城堡資料。\n", n);
 	return 0;
 }
 

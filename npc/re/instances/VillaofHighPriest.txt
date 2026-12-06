@@ -555,7 +555,7 @@ OnMobDead:
 	if ('adv_step == 18) {
 		mes "[Villa Employee]";
 		mes "You're going to dispose the evidence huh! Murderer!";
-		mes "Huh?";
+		mes "咦？";
 		next;
 		mes "[Villa Employee]";
 		mes "You! You're here to save us, right?";
@@ -716,7 +716,7 @@ OnMobDead:
 		enablenpc instance_npcname("Schulang#shulang01");
 		end;
 	}
-	mes "Nothing happened.";
+	mes "什麼事也沒有發生。";
 	close;
 }
 
@@ -758,7 +758,7 @@ OnMobDead:
 	case 1:
 		unittalk getcharid(3), "" + strcharinfo(0) + " : Nonsense.";
 		mes "[Schulang]";
-		mes "I see.";
+		mes "我明白了。";
 		mes "I didn't think you were this fool.";
 		next;
 		break;

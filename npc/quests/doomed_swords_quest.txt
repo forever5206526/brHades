@@ -349,7 +349,7 @@ mjolnir_02,186,193,4	script	Middle-Aged Man#magum1	57,{
 
 payon,248,159,1	script	Old Man#magum1	120,{
 	if (dmdswrd_Q == 35) {
-		mes "[Old Man]";
+		mes "[老人]";
 		mes "Wha--? Who are";
 		mes "you? Whaddya want?";
 		mes "Lemme alone so I can";
@@ -362,7 +362,7 @@ payon,248,159,1	script	Old Man#magum1	120,{
 		mes "to ask if you can help";
 		mes "me with this pentagram.";
 		next;
-		mes "[Old Man]";
+		mes "[老人]";
 		mes "Huh...? Lemme see...";
 		mes "Oh. This is Walker's";
 		mes "work alright. Y-you really";
@@ -378,7 +378,7 @@ payon,248,159,1	script	Old Man#magum1	120,{
 		mes "I went through a lot of";
 		mes "trouble to get a fake.";
 		next;
-		mes "[Old Man]";
+		mes "[老人]";
 		mes "Arrrgh! That's the real";
 		mes "thing! Does this mean";
 		mes "I have to really work on";
@@ -386,7 +386,7 @@ payon,248,159,1	script	Old Man#magum1	120,{
 		mes "Damn... I guess I have no";
 		mes "choice but to sober up.";
 		next;
-		mes "[Old Man]";
+		mes "[老人]";
 		mes "Ugh... But I'm gonna";
 		mes "have such a hangover.";
 		mes "Hey! Bring me 20 Yellow";
@@ -398,7 +398,7 @@ payon,248,159,1	script	Old Man#magum1	120,{
 	}
 	else if (dmdswrd_Q == 36) {
 		if (countitem(503) > 19) {
-			mes "[Old Man]";
+			mes "[老人]";
 			mes "Oh, thank goodness you've";
 			mes "brought me the potions! Now,";
 			mes "these'll help me cope with the";
@@ -411,7 +411,7 @@ payon,248,159,1	script	Old Man#magum1	120,{
 			mes ".........";
 			mes "............";
 			next;
-			mes "[Old Man]";
+			mes "[老人]";
 			mes "Gimme the scroll";
 			mes "with the pentagram.";
 			mes "Let's see, here. Hey,";
@@ -419,14 +419,14 @@ payon,248,159,1	script	Old Man#magum1	120,{
 			mes "on this. Alright, listen.";
 			mes "This is what I need from you...";
 			next;
-			mes "[Old Man]";
+			mes "[老人]";
 			mes "^FF00001 Coal^000000,";
 			mes "^FF00003 Trunks^000000,";
 			mes "^FF00003 Old Hilts^000000,";
 			mes "^FF000050 Orge Teeth^000000, and";
 			mes "^FF00001 Foolishness of the Blind^000000.";
 			next;
-			mes "[Old Man]";
+			mes "[老人]";
 			mes "You have to bring me";
 			mes "those items so that I can";
 			mes "continue forming the doomed";
@@ -436,7 +436,7 @@ payon,248,159,1	script	Old Man#magum1	120,{
 			set dmdswrd_Q,37;
 			close;
 		}
-		mes "[Old Man]";
+		mes "[老人]";
 		mes "Arrrgh! Did you bring";
 		mes "me 20 Yellow Potions?";
 		mes "This hangover is getting";
@@ -500,7 +500,7 @@ payon,248,159,1	script	Old Man#magum1	120,{
 			mes "*Rub Rub Rub Rub*^000000";
 			next;
 			mes "["+strcharinfo(0)+"]";
-			mes "Excuse me...";
+			mes "不好意思……";
 			mes "But is it almost done?";
 			next;
 			mes ".........";
@@ -551,7 +551,7 @@ payon,248,159,1	script	Old Man#magum1	120,{
 			mes "..................";
 			next;
 			mes "[Morf]";
-			mes "Just...";
+			mes "只是……";
 			mes "Just give me a";
 			mes "few more minutes...";
 			delitem 7022,3; //Old_Hilt
@@ -562,13 +562,13 @@ payon,248,159,1	script	Old Man#magum1	120,{
 			set dmdswrd_Q,38;
 			close;
 		}
-		mes "[Old Man]";
+		mes "[老人]";
 		mes "What, did you forget";
 		mes "what I need? Grrr, I'll";
 		mes "tell you again, but you";
 		mes "better not forget this time!";
 		next;
-		mes "[Old Man]";
+		mes "[老人]";
 		mes "^FF00001 Coal^000000,";
 		mes "^FF00003 Trunks^000000,";
 		mes "^FF00003 Old Hilts^000000,";
@@ -717,7 +717,7 @@ payon,248,159,1	script	Old Man#magum1	120,{
 			close;
 		case 7:
 			mes "[Morf]";
-			mes "No...";
+			mes "不……";
 			mes "Still not done.";
 			mes "Just like the last";
 			mes "time you asked.";
@@ -782,7 +782,7 @@ payon,248,159,1	script	Old Man#magum1	120,{
 		close;
 	}
 	else {
-		mes "[Old Man]";
+		mes "[老人]";
 		mes "Arrrrrrrrrghhhh~!";
 		mes "My heart freakin' hurts!";
 		mes "Times like these, I sure";
@@ -919,7 +919,7 @@ morocc,248,159,4	script	Young Man#magum1	86,{
 		mes "Hey there, your timing's";
 		mes "perfect! I just completed";
 		mes "the pentagram for unsealing";
-		mes "one of the doomed swords.";
+		mes "其中一把禁忌之劍了。";
 		mes "There's just one last step...";
 		next;
 		mes "[Huey]";

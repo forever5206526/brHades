@@ -20,159 +20,159 @@
 // ============================================================
 alberta,33,141,7	script	Roving Hair Dresser	87,{
 	mes "[Rui Vishop]";
-	mes "That Veronica...";
-	mes "Hah! Best hair dresser my ass.";
-	mes "She's not the best hair dresser...";
+	mes "那個 Veronica……";
+	mes "哼！什麼最棒的美髮師，根本胡說八道。";
+	mes "她根本不是最棒的美髮師……";
 	mes "...";
-	mes "I am!";
+	mes "我才是！";
 	next;
 	mes "[Rui Vishop]";
-	mes "I, Rui Vishop, the man to whom";
-	mes "all scalps are canvases";
-	mes "waiting to be transformed into";
-	mes "works of magnificent art~!";
+	mes "我，Rui Vishop，正是那位";
+	mes "將每個人的頭髮都視為畫布，";
+	mes "等待被轉化成";
+	mes "華麗藝術品的男人～！";
 	next;
-	switch(select("What are you?:Do my hair, please!:.....")) {
+	switch(select("你是做什麼的？:請幫我整理頭髮！:……")) {
 	case 1:
 		mes "[Rui Vishop]";
-		mes "Do you not know that I, Rui";
-		mes "Vishop, maestro of the shears";
-		mes "and sculptor of hair, am an";
-		mes "artist far ahead of his time?!";
-		mes "Well, I suppose an adventurer";
-		mes "like yourself wouldn't know...";
+		mes "你難道不知道我，Rui";
+		mes "Vishop，是剪刀的大師，";
+		mes "也是髮型雕塑家，是一位";
+		mes "遠遠走在時代前端的藝術家嗎？！";
+		mes "嗯，我想像你這樣的冒險者";
+		mes "大概不會懂……";
 		next;
 		mes "[Rui Vishop]";
-		mes "As a hair sculptor, I find joy";
-		mes "in bestowing upon others the";
-		mes "supreme favour of doing their";
-		mes "hairstyle at a reasonable price.";
+		mes "身為髮型雕塑家，我最大的樂趣";
+		mes "就是將至高無上的";
+		mes "髮型設計恩惠賜予他人，";
+		mes "而且價格合理。";
 		next;
 		mes "[Rui Vishop]";
-		mes "Recently, however, I happened to";
-		mes "overhear that some tyro has had";
-		mes "the audacity to call herself a";
-		mes "hair dresser.";
+		mes "然而，最近我偶然";
+		mes "聽說有個新手竟然膽敢";
+		mes "自稱是";
+		mes "美髮師。";
 		next;
 		mes "[Rui Vishop]";
-		mes "So one day I went there,";
-		mes "pretending to be a customer.";
-		mes "I was apalled to see the boring,";
-		mes "lifeless hairstyles that she was";
-		mes "giving all of her clients...";
+		mes "於是有一天，我去了那裡，";
+		mes "假裝成一位顧客。";
+		mes "看到那些乏味、";
+		mes "毫無生氣的髮型，我實在";
+		mes "不敢恭維……";
 		next;
 		mes "[Rui Vishop]";
-		mes "It wasn't hard to notice that her";
-		mes "skills, or lack thereof, are a";
-		mes "joke. She brings shame to the";
-		mes "great and honorable";
-		mes "profession of hair dressing.";
-		mes "A complete and utter disgrace!";
+		mes "不難看出，她的";
+		mes "技術，或者說根本沒有技術，";
+		mes "簡直是個笑話。她讓";
+		mes "美髮這門偉大而高尚的";
+		mes "專業蒙羞。";
+		mes "真是徹頭徹尾的恥辱！";
 		next;
 		mes "[Rui Vishop]";
-		mes "But the worst part was...";
-		mes "she forced her customers to";
-		mes "choose a hairstyle before she";
-		mes "styled their hair!";
+		mes "但最糟糕的是……";
+		mes "她竟然強迫顧客";
+		mes "在她開始整理頭髮之前，";
+		mes "先選好髮型！";
 		next;
 		mes "[Rui Vishop]";
-		mes "That's not how talented hair";
-		mes "dressers do their job! She";
-		mes "should know what hair style will";
-		mes "fit a customer without ever";
-		mes "asking them!";
+		mes "有本事的美髮師";
+		mes "才不會這樣工作！她";
+		mes "應該知道什麼髮型";
+		mes "適合顧客，而不是";
+		mes "還要開口詢問！";
 		next;
 		mes "[Rui Vishop]";
-		mes "If by any chance you decide to";
-		mes "do your hair, don't even think";
-		mes "about giving her patronage.";
-		mes "Instead, you may ask for my";
-		mes "services. I assure you, I am";
-		mes "faaaar better than her.";
+		mes "如果你打算";
+		mes "整理頭髮，連想都別想";
+		mes "去光顧她。";
+		mes "你應該改向我";
+		mes "尋求服務。我向你保證，我";
+		mes "比她優秀得多。";
 		next;
 		mes "[Rui Vishop]";
-		mes "Do you understand? I mean, don't";
-		mes "let her ruin your hair needlessly!";
-		mes "You could get a Swordman to hack";
-		mes "away at your hair if you want a";
-		mes "hairstyle that horrible~!";
+		mes "你明白嗎？我是說，別";
+		mes "讓她無謂地毀掉你的頭髮！";
+		mes "你甚至可以找個劍士來亂砍";
+		mes "你的頭髮，如果你想要那種";
+		mes "可怕的髮型的話～！";
 		close;
 	case 2:
 		if(BaseLevel < 60) {
 			mes "[Rui Vishop]";
-			mes "Hmm, I must say, your current";
-			mes "style fits you best. Trust me, I know what I am saying.";
+			mes "嗯，我必須說，你現在的";
+			mes "髮型最適合你。相信我，我知道自己在說什麼。";
 			close;
 		} else if(Zeny < 199800) {
 			mes "[Rui Vishop]";
-			mes "Ah, I see that that you can";
-			mes "recognize genius when it is";
-			mes "right before you. In light";
-			mes "of your good taste, I will";
-			mes "only require money for my";
-			mes "services.";
+			mes "啊，看來你確實";
+			mes "懂得辨認天才，";
+			mes "當天才就在你眼前時。考量到";
+			mes "你有如此好的品味，我只會";
+			mes "向你收取服務費，";
+			mes "僅此而已。";
 			next;
 			mes "[Rui Vishop]";
-			mes "Simply pay me the small";
-			mes "fee of 199,800 zeny. You must";
-			mes "know that I am doing you a";
-			mes "huge favor by charging you";
-			mes "such a small amount. My";
-			mes "art is priceless, after all.";
+			mes "只要支付區區";
+			mes "199,800 Zeny 的費用。你應該";
+			mes "知道我這麼做已經是給你";
+			mes "很大的優惠，因為我收取的";
+			mes "金額如此低廉。我的";
+			mes "藝術可是無價的。";
 			close;
 		}
 		mes "[Rui Vishop]";
-		mes "Alright, I will be taking my";
-		mes "199,800 zeny service charge now.";
+		mes "好了，我現在要收取";
+		mes "199,800 Zeny 的服務費。";
 		next;
 		mes "[Rui Vishop]";
-		mes "If you don't wish to do";
-		mes "this right now, though I can't";
-		mes "imagine why, you may ask that";
-		mes "stupid hair dresser to";
-		mes "do her clumsy work on you...";
+		mes "如果你現在不想";
+		mes "這麼做，雖然我實在";
+		mes "無法理解原因，但你可以去找那個";
+		mes "愚蠢的美髮師，讓她";
+		mes "替你做她那笨拙的造型……";
 		next;
-		if(select("No, please do my hair.:Umm, I changed my mind.") ==1 ) {
+		if(select("不，請幫我整理頭髮。:嗯，我改變主意了。") ==1 ) {
 			mes "[Rui Vishop]";
-			mes "O~k~a~y!";
-			mes "Now, let us begin~!";
+			mes "好～的～！";
+			mes "那麼，我們開始吧～！";
 			next;
 			mes "[Rui Vishop]";
-			mes "Wooooo~oooohhhh!! Toohhhhh~oooohhhh!!";
+			mes "嗚喔喔喔～～！！呼喔喔喔～～！！";
 			next;
 			mes "[Rui Vishop]";
-			mes "Woooooo~aaaaaaahhhhh!!";
+			mes "嗚喔喔喔～～啊啊啊！！";
 			next;
 			mes "[Rui Vishop]";
-			mes "Voila!";
+			mes "鏘！完成了！";
 			next;
 			mes "[Rui Vishop]";
-			mes "Oh, great~ it's awesome!";
-			mes "Another Vishop masterpiece~";
-			mes "Once more I've outdone myself.";
-			mes "It's such a unique and talented";
-			mes "style! Yes, I am the best! Wooohahahahahaha!";
+			mes "哦，太棒了～真是完美！";
+			mes "又一件 Vishop 傑作～";
+			mes "我又一次超越了自己。";
+			mes "這真是獨特又出色的";
+			mes "造型！沒錯，我是最棒的！哇哈哈哈哈！";
 			set Zeny, Zeny-199800;
 			setlook 1,rand(1,19);
 			setlook 6,rand(1,8);
 			close;
 		}
 		mes "[Rui Vishop]";
-		mes "Bah! Alright! It's your decision.";
-		mes "But don't blame me later!";
-		mes "One day you'll wake up, realize";
-		mes "you're ugly and regret not";
-		mes "having my genius shape every lock";
-		mes "of hair on your head.";
+		mes "哼！好吧！這是你的決定。";
+		mes "但以後可別怪我！";
+		mes "總有一天你醒來後會發現，";
+		mes "自己變得很醜，並後悔沒有";
+		mes "讓我的天才之手替你頭上的每一束";
+		mes "頭髮塑造造型。";
 		close;
 	case 3:
 		mes "[Rui Vishop]";
-		mes "What? What a shame!";
-		mes "Will you let that...that";
-		mes "charlatan of a hair dresser ruin";
-		mes "your hairstyle!? I'm sure the";
-		mes "heavens are crying tears of";
-		mes "pity at mankind's ignorance...";
+		mes "什麼？真是可惜！";
+		mes "你真的要讓那個……那個";
+		mes "冒牌美髮師毀掉";
+		mes "你的髮型嗎！？我相信";
+		mes "連上天都正為人類的無知";
+		mes "流下憐憫的眼淚……";
 		close;
 	}
 }
@@ -180,107 +180,107 @@ alberta,33,141,7	script	Roving Hair Dresser	87,{
 
 lhz_in02,91,155,5	script	Assistant Beautician#li	862,{
 	mes "[Assistant Beautician]";
-	mes "Wah?! Sweet Jiminy,";
-	mes "you freaked me out!";
-	mes "What are you doing?!";
+	mes "哇？！天啊，";
+	mes "你嚇死我了！";
+	mes "你在做什麼？！";
 	emotion ET_HUK;
 	next;
 	mes "[Assistant Beautician]";
-	mes "Oh! Um, a customer!";
-	mes "H-h-h-h-h-hello! Can";
-	mes "I help you with anything?";
+	mes "哦！呃，有客人！";
+	mes "你、你、你、你好！有";
+	mes "什麼需要我幫忙的嗎？";
 	next;
-	switch(select("What do you do?:Please change my hairstyle.:Who is Prince Shammi?")) {
+	switch(select("你是做什麼的？:請幫我換個髮型。:Shammi 王子是誰？")) {
 	case 1:
 		mes "[Assistant Beautician]";
-		mes "Oh! Me...? I'm";
-		mes "just an assistant";
-		mes "beautician, but I'm";
-		mes "training hard everyday";
-		mes "so that I can become";
-		mes "a real professional!";
+		mes "哦！我嗎……？我只是";
+		mes "一名助理";
+		mes "美容師，但我正在";
+		mes "每天努力受訓，";
+		mes "希望有朝一日能成為";
+		mes "真正的專業人士！";
 		next;
 		mes "[Assistant Beautician]";
-		mes "Yeah, I do all sorts of";
-		mes "grunt work for the boss while";
-		mes "I'm in training. Sometimes, he";
-		mes "makes me work pretty hard.";
-		mes "In fact, I better get back to work before he gets angry at me!";
+		mes "是啊，我會替老闆";
+		mes "處理各種雜事，";
+		mes "作為訓練的一部分。有時候他";
+		mes "會讓我工作得非常辛苦。";
+		mes "事實上，我最好趁他還沒生氣，趕快回去工作！";
 		close;
 	case 2:
 		if (BaseLevel < 60) {
 			mes "[Assistant Beautician]";
-			mes "Me...? Oh no,";
-			mes "no I can't! I mean,";
-			mes "I'd love to but, I'm";
-			mes "still in training and";
-			mes "I can't take responsibility";
-			mes "if I mess up on a little kid!";
+			mes "我嗎……？哦，不，";
+			mes "我不行！我是說，";
+			mes "我很想幫忙，但我";
+			mes "還在受訓，";
+			mes "如果我把小孩子的頭髮";
+			mes "弄壞了，我可負不起責任！";
 			close;
 		}
 		else if ((Zeny < 250000)) {
 			mes "[Assistant Beautician]";
-			mes "Well... I'm just an";
-			mes "assistant, but I have been";
-			mes "studying hairstyling after";
-			mes "work. If you want, just bring";
-			mes "me 250,000 zeny and I'll try";
-			mes "my best to change your hair~";
+			mes "嗯……我只是一名";
+			mes "助理，不過我一直在";
+			mes "下班後學習髮型設計。";
+			mes "如果你願意，只要帶來";
+			mes "250,000 Zeny，我就會盡力";
+			mes "替你換個髮型～";
 			next;
 			mes "[Assistant Beautician]";
-			mes "I'd appreciate it if you'd";
-			mes "give me this chance! The";
-			mes "boss doesn't think I'm ready";
-			mes "for styling real people yet, so";
-			mes "I haven't had much practice!";
+			mes "如果你願意給我";
+			mes "這個機會，我會很感激！老闆";
+			mes "認為我還沒準備好";
+			mes "替真正的客人做造型，所以";
+			mes "我還沒有太多實作經驗！";
 			next;
 			mes "[Assistant Beautician]";
-			mes "I just know I could";
-			mes "do a good job on your";
-			mes "hair! Just... Just please";
-			mes "understand if I mess up.";
-			mes "It won't be too bad, I promise~";
+			mes "我就是知道自己";
+			mes "一定能把你的頭髮";
+			mes "整理得很好！只是……請你";
+			mes "諒解我可能會出錯。";
+			mes "我保證不會太糟～";
 			close;
 		}
 		else {
 			mes "[Assistant Beautician]";
-			mes "You're really going to";
-			mes "give me a chance to practice?";
-			mes "Oh, I love you so much! Okay,";
-			mes "I'll need 250,000 zeny to make";
-			mes "up for the material expenses.";
-			mes "Is that okay with you?";
+			mes "你真的願意";
+			mes "給我練習的機會嗎？";
+			mes "哦，我太愛你了！好，";
+			mes "我需要 250,000 Zeny 來支付";
+			mes "材料費用。";
+			mes "你能接受嗎？";
 			next;
-			switch(select("Of course~:On second thought...")) {
+			switch(select("當然～:仔細想想……")) {
 			case 1:
 				mes "[Assistant Beautician]";
-				mes "Great! Now, please";
-				mes "choose a hairstyle";
-				mes "from ''1'' to ''23.''";
-				mes "Um, if you need to";
-				mes "cancel, just enter ''0.''";
+				mes "太好了！現在請";
+				mes "選擇一種髮型，";
+				mes "請輸入「1」到「23」之間的數字。";
+				mes "呃，如果你想";
+				mes "若要取消，只要輸入「0」即可。";
 				next;
 				input .@input;
 				if (.@input == 0) {
 					mes "[Assistant Beautician]";
-					mes "Awwww...";
-					mes "I guess you don't";
-					mes "trust me after all...";
+					mes "嗚嗚……";
+					mes "看來你還是";
+					mes "不信任我……";
 					close;
 				}
 				else if ((.@input < 1) || (.@input > 23)) {
 					mes "[Assistant Beautician]";
-					mes "Huh? I thought I asked";
-					mes "you to enter a number from";
-					mes "''1'' to ''23?'' What did I do";
-					mes "wrong this time? Hmmm...";
+					mes "咦？我不是請你";
+					mes "輸入一個介於";
+					mes "「1」到「23」之間的數字嗎？我又做錯什麼";
+					mes "了？嗯……";
 					close;
 				}
 				else {
 					mes "[Assistant Beautician]";
-					mes "So this is the";
-					mes "style you want me";
-					mes "to try to do for you?";
+					mes "所以這就是";
+					mes "你想讓我替你做的";
+					mes "髮型嗎？";
 					if (Sex == SEX_MALE) {
 						if (.@input < 10)
 							cutin "hair_m_0"+.@input+".BMP",4;
@@ -294,84 +294,84 @@ lhz_in02,91,155,5	script	Assistant Beautician#li	862,{
 							cutin "hair_f_"+.@input+".BMP",4;
 					}
 					next;
-					switch(select("Yes, let's try it~:Cancel.")) {
+					switch(select("好，就試試看～:取消。")) {
 					case 1:
 						break;
 					case 2:
 						mes "[Assistant Beautician]";
-						mes "Oooh, there must";
-						mes "be some style that";
-						mes "you like, right? Hmmm...";
+						mes "哦哦，一定有";
+						mes "某種髮型";
+						mes "是你喜歡的，對吧？嗯……";
 						close3;
 					}
 				}
 				mes "[Assistant Beautician]";
-				mes "Great, you finally";
-				mes "picked one! What, which";
-				mes "one did you pick again?";
-				mes "Ah, I found it, I found it!";
-				mes "Haha! No problem here!";
-				mes "Now it's time to style!";
+				mes "太好了，你終於";
+				mes "選好了！什麼，你選的是";
+				mes "哪一種來著？";
+				mes "啊，我找到了，我找到了！";
+				mes "哈哈！這次沒問題！";
+				mes "現在開始做造型！";
 				next;
 				nude;
 				mes "[Assistant Beautician]";
-				mes "Bwwwwaaaahhhh!";
+				mes "哇啊啊啊！";
 				next;
 				mes "[Assistant Beautician]";
-				mes "Yap! Pwwwaaattt!";
+				mes "呀！噗哇！";
 				next;
 				mes "[Assistant Beautician]";
-				mes "Waaaah!";
-				mes "Oh crap!";
-				mes "Wait, I can...";
-				mes "I can fix this!";
+				mes "哇啊！";
+				mes "糟糕！";
+				mes "等等，我可以……";
+				mes "我能補救！";
 				next;
 				set .@style_r,rand(1,23);
 				set .@color_r,rand(1,8);
 				mes "[Assistant Beautician]";
-				mes "^333333*Pant Pant Pant*^000000";
+				mes "^333333*喘氣、喘氣、喘氣*^000000";
 				next;
 				set Zeny, Zeny-250000;
 				setlook VAR_HEAD,.@style_r;
 				setlook VAR_HEADPALETTE,.@color_r;
 				mes "[Assistant Beautician]";
-				mes "Bwahahaha! Success!";
+				mes "哇哈哈哈！成功了！";
 				if (.@input == .@style_r) {
-					mes "So... How do you like";
-					mes "your new style? I love it!";
+					mes "那麼……你喜歡";
+					mes "你的新髮型嗎？我超喜歡！";
 				}
 				else {
-					mes "Wha...? This isn't what";
-					mes "you wanted? Uh oh... Um...";
-					mes "Well, next time I know I can";
-					mes "do a much better job! Right!";
+					mes "什麼……？這不是";
+					mes "你想要的髮型嗎？糟糕……呃……";
+					mes "嗯，下次我一定能";
+					mes "做得更好！沒錯！";
 				}
 				next;
 				mes "[Assistant Beautician]";
-				mes "Oh, you're such a";
-				mes "sweetheart for helping";
-				mes "me! Thank you for using";
-				mes "my service and come again~";
+				mes "哦，你真是個";
+				mes "願意幫助我的好人，";
+				mes "謝謝你使用";
+				mes "我的服務，歡迎再來～";
 				emotion ET_CHUP;
 				close3;
 			case 2:
 				mes "[Assistant Beautician]";
-				mes "Huh? Oh no, you're";
-				mes "quitting? Well, I guess";
-				mes "I couldn't trust me to";
-				mes "style my hair either...";
-				mes "You're... You're right.";
+				mes "咦？哦，不，你要";
+				mes "取消嗎？嗯，我想";
+				mes "你也不敢相信我";
+				mes "能替你整理頭髮……";
+				mes "你……你說得對。";
 				close;
 			}
 		}
 	case 3:
 		mes "[Assistant Beautician]";
-		mes "Prince Shammi?";
-		mes "He's only a genius when";
-		mes "it comes to hairstyling!";
-		mes "I'm just his apprentice, but";
-		mes "maybe someday, I can be a";
-		mes "force in the fashion world too!";
+		mes "Shammi 王子？";
+		mes "他只有在髮型設計方面";
+		mes "才稱得上天才！";
+		mes "我只是他的學徒，但";
+		mes "也許有一天，我也能成為";
+		mes "時尚界的一股力量！";
 		close;
 	}
 }

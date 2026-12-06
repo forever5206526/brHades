@@ -29,7 +29,7 @@ prontera,164,171,3	script	MvP Ladder Warper	56,{
 		next;
 		mes "[MvP Ladder Warper]";
 		mes "You lose the game if you can't finish in "+ .timeout +" minutes, or if your entire party is killed.";
-		mes "Good luck!";
+		mes "祝你好運！";
 		close;
 	case 3:
 		mes "[MvP Ladder Warper]";
@@ -46,7 +46,7 @@ prontera,164,171,3	script	MvP Ladder Warper	56,{
 		if ( getgmlevel() < .gmlvlreset ) close;
 		next;
 		if ( select( "Close.", "Reset the record." ) == 1 ) close;
-		if ( select( "Never mind.", "I really want to reset it." ) == 1 ) close;
+		if ( select( "算了。", "I really want to reset it." ) == 1 ) close;
 		$mvpladdderparty_time = 0;
 		$mvpladdderparty_name$ = "";
 		deletearray $mvpladderparty_member$[.@i];
@@ -108,7 +108,7 @@ prontera,164,171,3	script	MvP Ladder Warper	56,{
 		if ( isloggedin( $@partymemberaid[.@i], $@partymembercid[.@i] ) ) {
 			attachrid $@partymemberaid[.@i];
 			if ( strcharinfo(3) == strnpcinfo(4) ) {
-				announce "You have "+ .timeout +" minutes to complete "+ .totalround +" rounds.", bc_self;
+				announce "你持有 "+ .timeout +" minutes to complete "+ .totalround +" rounds.", bc_self;
 				.@name$[.@c] = strcharinfo(0);
 				.@c++;
 			}

@@ -55,7 +55,7 @@ jor_albe,195,179,4	script	Myron#01	10529,{
 	mes "["+strnpcinfo(0)+"]";
 	mes "Copy reward:";
 	mes "^i[102947] ^i[1001618] ^i[1001250] ^i[1001034] ^i[1001663] ^i[1001660] ^i[1001657] ^i[1001654]";
-	mes "What do you want to do?";
+	mes "你想怎麼做？";
 	next;
 	.@i = select(@menu$)-1;
 	switch(.@i) {

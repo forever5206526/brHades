@@ -18,70 +18,70 @@
 -	script	Leablem#dummy::SocketEnchant2	-1,{
 	if (checkweight(1201,1) == 0)
 	{
-		mes "- Wait a minute !! -";
-		mes "- Currently you're carrying -";
-		mes "- too many items with you. -";
-		mes "- Please try again -";
-		mes "- after you lose some weight. -";
+		mes "－請等一下！！－";
+		mes "－你目前攜帶的物品－";
+		mes "－你攜帶的物品太多。－";
+		mes "－請稍後再試－";
+		mes "－先減輕一些負重。－";
 		close;
 	}
 	mes "[Leablem]";
-	mes "Good day. My name is Leablem,";
-	mes "and I'm a technician that specializes in";
-	mes "adding slots to weapons and armors.";
-	mes "It can be very hard sometimes, but I like";
-	mes "what I do, and take pride in it.";
+	mes "你好，我的名字是 Leablem，";
+	mes "我是一名專門從事";
+	mes "替武器與防具追加卡槽。";
+	mes "這份工作有時很辛苦，但我很喜歡";
+	mes "自己的工作，也以此為榮。";
 	next;
 	mes "[Leablem]";
-	mes "I've learned most of the things from my brother, Seyablem,";
-	mes "but I think I still have a lot to learn.";
-	mes "So please understand my slotting services are limited,";
-	mes "unlike my brother Seyablem.";
+	mes "我大部分的技術都是向哥哥 Seyablem 學來的，";
+	mes "但我認為自己還有很多需要學習的地方。";
+	mes "所以請理解，我能提供的卡槽追加服務有所限制，";
+	mes "不像我的哥哥 Seyablem。";
 	next;
 	mes "[Leablem]";
-	mes "My brother wasn't so happy to teach me";
-	mes "his skills because he was worried that his skills";
-	mes "wouldn't be unique anymore. He did, however, his best";
-	mes "to teach me.";
+	mes "哥哥當初並不太願意教我";
+	mes "他的技術，因為他擔心自己的技術";
+	mes "就不再獨一無二了。不過，他仍盡力";
+	mes "傳授給我。";
 	next;
 	mes "[Leablem]";
-	mes "Thanks to him, I've learned lots of things.";
-	mes "I'm not very confident";
-	mes "in trying many different things,";
-	mes "but I'll do what";
-	mes "I can do for now.";
+	mes "多虧了他，我學會了很多技術。";
+	mes "我對自己還不是很有信心，";
+	mes "不敢嘗試太多不同的服務，";
+	mes "但我會盡力做到";
+	mes "目前能做的事。";
 	next;
 	mes "[Leablem]";
-	mes "In fact, there's one thing";
-	mes "that my brother doesn't want me to do.";
-	mes "I don't want to upset him, so...let's just skip that part.";
-	mes "I'll say no more about it!";
+	mes "事實上，有一件事";
+	mes "是哥哥不希望我去做的。";
+	mes "我不想惹他生氣，所以……那部分就先跳過吧。";
+	mes "我不會再多說了！";
 	next;
 	mes "[Leablem]";
-	mes "Anyways, do you have any equipment";
-	mes "which you'd like to add to the slots?";
-	mes "My service charge, the materials,";
-	mes "and the success chance all depend on";
-	mes "the specific item I'm working on.";
+	mes "總之，你有沒有任何裝備";
+	mes "想要追加卡槽呢？";
+	mes "我的服務費與所需材料，";
+	mes "以及成功機率，都取決於";
+	mes "都會依照要處理的物品而有所不同。";
 	next;
-	switch(select("Weapon:Armor:About that thing you skipped:More information:Quit"))
+	switch(select("武器:防具:關於剛才跳過的服務:更多資訊:離開"))
 	{
 		case 1:
 			mes "[Leablem]";
-			mes "Weapon, you said? Sure, no problem.";
-			mes "Weapons are divided into 4 different class";
-			mes "depending on the work difficulty.";
-			mes "C class is the easiest one, and S class is the hardest one.";
-			mes "Which class would you like to try?";
+			mes "你說的是武器嗎？當然，沒問題。";
+			mes "武器依照追加卡槽的難度分為四個級別，";
+			mes "各級別的作業難度都不同。";
+			mes "C 級最簡單，S 級則最困難。";
+			mes "你想嘗試哪個級別？";
 			next;
 			switch(select("C:B:A:S"))
 			{
 				case 1:
 					mes "[Leablem]";
-					mes "C class, I see.";
-					mes "So, what kind of weapon do you have?";
+					mes "C 級，我明白了。";
+					mes "那麼，你有哪一種武器？";
 					next;
-					switch(select("Book of Mother Earth:Book of Billows:Book of Gust of Wind:Book of the Blazing Sun"))
+					switch(select("大地之書:波濤之書:疾風之書:烈日之書"))
 					{
 						case 1: callfunc "Func_Socket2",1554,1569,40,66,200,1010,10;
 						case 2: callfunc "Func_Socket2",1553,1568,40,66,200,1010,10;
@@ -90,8 +90,8 @@
 					}
 				case 2:
 					mes "[Leablem]";
-					mes "You have chosen average B class.";
-					mes "So, what kind of weapon do you have?";
+					mes "你選擇了中等難度的 B 級。";
+					mes "那麼，你有哪一種武器？";
 					next;
 					switch(select("Orcish Axe:Scimiter:Spike"))
 					{
@@ -101,8 +101,8 @@
 					}
 				case 3:
 					mes "[Leablem]";
-					mes "A class? You seem to want little too much. But, no problem.";
-					mes "So, what kind of weapon do you have?";
+					mes "A 級嗎？看來你的要求有點高。不過，沒問題。";
+					mes "那麼，你有哪一種武器？";
 					next;
 					switch(select("Dragon Killer:Katar of Quaking:Katar of Raging Blaze:Katar of Frozen Icicle:Katar of Piercing Wind:Golden Mace:Oriental Lute:Queen's Whip:Spectral Spear:Gae Bolg:Schweizersabel"))
 					{
@@ -120,8 +120,8 @@
 					}
 				case 4:
 					mes "[Leablem]";
-					mes "Huh, S Class?! Oh my god, are you serious?*Tremble*";
-					mes "So...which S class weapon would you like to make a slot?!";
+					mes "咦，S 級？！我的天啊，你是認真的嗎？*發抖*";
+					mes "那麼……你想替哪一把 S 級武器追加卡槽？！";
 					next;
 					switch(select("Zephyrus:Mailbreaker:Dragon Slayer:Swordbreaker:Assasin Dagger:Grand Cross:Executioner"))
 					{
@@ -136,18 +136,18 @@
 			}
 		case 2:
 			mes "[Leablem]";
-			mes "Armor, you said? Sure, no problem.";
-			mes "Armors are divided into 4 different class";
-			mes "depending on the work difficulty.";
-			mes "C class is the easiest one, and S class is the hardest one.";
-			mes "Which class would you like to try?";
+			mes "你說的是防具嗎？當然，沒問題。";
+			mes "防具依照追加卡槽的難度分為四個級別，";
+			mes "各級別的作業難度都不同。";
+			mes "C 級最簡單，S 級則最困難。";
+			mes "你想嘗試哪個級別？";
 			next;
 			switch(select("C:B:A:S"))
 			{
 				case 1:
 					mes "[Leablem]";
-					mes "C class, I see.";
-					mes "So, what kind of armor do you have?";
+					mes "C 級，我明白了。";
+					mes "那麼，你有哪一種防具？";
 					next;
 					switch(select("Sunflower:Ph.D Hat:Big Ribbon:Boys Cap"))
 					{
@@ -158,8 +158,8 @@
 					}
 				case 2:
 					mes "[Leablem]";
-					mes "You have chosen average B class.";
-					mes "So, what kind of armor do you have?";
+					mes "你選擇了中等難度的 B 級。";
+					mes "那麼，你有哪一種防具？";
 					next;
 					switch(select("Skull Ring:High Heels"))
 					{
@@ -168,8 +168,8 @@
 					}
 				case 3:
 					mes "[Leablem]";
-					mes "A class? You seem to want little too much. But, no problem.";
-					mes "So, what kind of armor do you have?";
+					mes "A 級嗎？看來你的要求有點高。不過，沒問題。";
+					mes "那麼，你有哪一種防具？";
 					next;
 					switch(select("Pirate Bandana:Black Leather Boots"))
 					{
@@ -179,8 +179,8 @@
 					}
 				case 4:
 					mes "[Leablem]";
-					mes "Huh, S Class?! Oh my god, are you serious?*Tremble*";
-					mes "So...which S class armor would you like to make a slot?!";
+					mes "咦，S 級？！我的天啊，你是認真的嗎？*發抖*";
+					mes "那麼……你想替哪一件 S 級防具追加卡槽？！";
 					next;
 					switch(select("Mage Coat:Holy Robe:Sacred Mission:Undershirt:Pantie"))
 					{
@@ -193,16 +193,16 @@
 			}
 		case 3:
 			mes "[Leablem]";
-			mes "Oh, it's nothing special, but he thinks";
-			mes "it's not something for humans to mess with. ";
-			mes "I don't want to upset my brother,";
-			mes "so I'd better forget about it.";
+			mes "哦，那其實沒什麼特別的，但哥哥認為";
+			mes "那不是人類應該隨意碰觸的東西。";
+			mes "我不想惹哥哥生氣，";
+			mes "所以還是忘了這件事吧。";
 			next;
 			mes "[Leablem]";
-			mes "...That service itself has a very high success chance,";
-			mes "but requires a lot of materials and a high-rate service charge.";
-			mes "I highly doubt that anyone would actually want to use";
-			mes "the service, even if I did open it.";
+			mes "……那項服務本身的成功率非常高，";
+			mes "但需要大量材料，而且服務費相當高昂。";
+			mes "我很懷疑是否真的有人想使用";
+			mes "即使我真的開放那項服務也是如此。";
 			next;
 			mes "[Leablem]";
 			mes "...Ummm...";
@@ -214,22 +214,22 @@
 			mes ".............";
 			next;
 			mes "[Leablem]";
-			mes "You seem interested in using that service.";
-			mes "If you want, I can at least tell you about it.";
-			mes "But you must promise to keep this a secret.";
-			mes "If my brother finds out what I'm about to tell you,";
-			mes "he's gonna give me a beating!";
+			mes "看來你對那項服務有興趣。";
+			mes "如果你想知道，我至少可以告訴你一些相關資訊。";
+			mes "但你必須答應替我保守祕密。";
+			mes "如果哥哥發現我即將告訴你的事，";
+			mes "他一定會狠狠揍我一頓！";
 			next;
 			mes "[Leablem]";
-			mes "This special service has a 90% success chance,";
-			mes "but requires 2 Gold and 2 hundred million zeny:";
-			mes "I can add slots to the Hat of the Sun God.";
+			mes "這項特殊服務的成功率高達 90%，";
+			mes "但需要 2 個黃金以及 2 億 Zeny：";
+			mes "我可以替太陽神頭盔追加卡槽。";
 			next;
 			mes "[Leablem]";
-			mes "My brother said that, even since ancient times, it's forbidden to modify that hat.";
-			mes "But I believe humans are too curious not to";
-			mes "experiment, especially when it's forbidden.";
-			mes "I just don't want my brother to yell at me. That's all.";
+			mes "哥哥說，從古代開始，就禁止改造那頂帽子。";
+			mes "但我相信人類的好奇心太強，終究會忍不住";
+			mes "實驗，尤其是被禁止的實驗。";
+			mes "我只是不想被哥哥罵而已。";
 			next;
 			switch(select("Use the Service","Quit"))
 			{
@@ -241,141 +241,141 @@
 					mes ".................";
 					next;
 					mes "[Leablem]";
-					mes "...Wh... What? No!";
-					mes "Giving me that dirty look";
-					mes "won't make me do it!";
-					mes "No, I said no! No is no! No!";
+					mes "……什、什麼？不行！";
+					mes "別用那種眼神看我";
+					mes "我不會替你做的！";
+					mes "不，我說不行就是不行！不行！";
 					next;
 					mes "[Leablem]";
-					mes "No, I won't! No!";
+					mes "不，我不會做！不行！";
 					next;
 					mes "[Leablem]";
-					mes "I can't do it...";
+					mes "我做不到……";
 					next;
 					mes "[Leablem]";
-					mes "I can't do... It...";
+					mes "我不能……做……";
 					next;
 					mes "[Leablem]";
 					mes ".................";
 					next;
 					mes "[Leablem]";
-					mes "Umm...";
+					mes "嗯……";
 					next;
 					mes "[Leablem]";
-					mes "You're so persistent. Okay, I'll make you an exception.";
-					mes "Just don't tell anyone,";
-					mes "especially my brother. Do you promise?";
+					mes "你還真是堅持。好吧，我就破例一次。";
+					mes "但你不可以告訴任何人，";
+					mes "尤其不能告訴我哥哥。你答應嗎？";
 					next;
 					mes "[Leablem]";
-					mes "Okay then, please bring me";
-					mes "^FF00002 Gold, 2 hundred million zeny -- the service charge --,";
-					mes "^FF0000and a Hat of the Sun God.";
-					mes "^FF0000You know your chance of success is 90% with this, don't you?^000000";
-					mes "We don't have time to waste,";
-					mes "so let's get down to business right away.";
+					mes "好吧，請帶給我";
+					mes "^FF00002 個黃金，以及 2 億 Zeny 作為服務費，";
+					mes "^FF0000還有一頂太陽神頭盔。";
+					mes "^FF0000你知道這項服務的成功率是 90%，對吧？^000000";
+					mes "我們沒有時間可以浪費，";
+					mes "所以我們立刻開始吧。";
 					next;
 					if ((Zeny > 199999999) && (countitem(969) > 1) && (countitem(5022) > 0))
 					{
 						mes "[Leablem]";
-						mes "Shall we start now?";
-						mes "Pray to your gods for good luck.";
+						mes "現在要開始了嗎？";
+						mes "向你的神明祈求好運吧。";
 						next;
 						set .@a, rand(1,100);
 						if ((.@a > 4) && (.@a < 95))
 						{
 							specialeffect EF_LORD;
 							mes "[Leablem]";
-							mes "Excellent! Wow, I guess the 90% success chance is true!";
-							mes "Look, the slot was added in the perfect place.";
-							mes "Congratulations.";
+							mes "太好了！哇，看來 90% 的成功率是真的！";
+							mes "看，卡槽已經完美地追加上去了。";
+							mes "恭喜你。";
 							delitem 5022,1; //Helm_Of_Sun
 							delitem 969,2; //Gold
 							set Zeny, Zeny - 200000000;
 							getitem 5353,1; //Helm_Of_Sun_
 							next;
 							mes "[Leablem]";
-							mes "This is the first and last time I will do this for you.";
-							mes "Don't ever tell anyone";
-							mes "about this. Okay?";
+							mes "這是我第一次，也是最後一次替你做這件事。";
+							mes "絕對不要告訴任何人";
+							mes "這件事，好嗎？";
 							close;
 						}
 						else
 						{
 							specialeffect EF_SUI_EXPLOSION;
 							mes "[Leablem]";
-							mes "Wah! Oh my god, we failed!";
-							mes "My god, I guess we had the worst kind of luck...";
-							mes "What should we do? ...This is why";
-							mes "I didn't want to do in the first place!";
+							mes "哇！我的天啊，失敗了！";
+							mes "天啊，看來我們的運氣糟透了……";
+							mes "怎麼辦？……這就是為什麼";
+							mes "我一開始就不想做這件事！";
 							delitem 5022,1; //Helm_Of_Sun
 							delitem 969,2; //Gold
 							set Zeny, Zeny - 200000000;
 							next;
 							mes "[Leablem]";
-							mes "No, don't ever ask me to do such a risky thing again!";
-							mes "Bah~";
+							mes "不，以後絕對不要再叫我做這麼危險的事！";
+							mes "唉～";
 							close;
 						}
 					}
 					else
 					{
 						mes "[Leablem]";
-						mes "Umm...";
+						mes "嗯……";
 						next;
 						mes "[Leablem]";
-						mes "You don't have enough materials.";
-						mes "Man, why did you even ask me to try?";
-						mes "I'm not going to do this again for you,";
-						mes "even if you bring enough materials. Bah~";
+						mes "你的材料不足。";
+						mes "天啊，你既然材料不足，為什麼還要叫我試？";
+						mes "我不會再替你做這件事了，";
+						mes "就算你帶齊材料也一樣。唉～";
 						close;
 					}
 				case 2:
 					mes "[Leablem]";
-					mes "Don't ever tell anyone";
-					mes "about what I told you. Okay?";
+					mes "絕對不要告訴任何人";
+					mes "我告訴你的事情，好嗎？";
 					close;
 			}
 		case 4:
 			mes "[Leablem]";
-			mes "Do you want to know more information?";
-			mes "Well, I don't think there's something";
-			mes "that you specifically need to know.";
-			mes "But I can at least give you a tip.";
+			mes "你想知道更多資訊嗎？";
+			mes "嗯，我不認為有什麼";
+			mes "你特別需要知道的事。";
+			mes "不過，我至少可以給你一個提示。";
 			next;
 			mes "[Leablem]";
-			mes "The slot technicians in each town";
+			mes "每個城鎮的卡槽技師";
 			mes "provide different slotting success chances";
-			mes "depending on your equipment's upgrade level.";
-			mes "I don't know if that's true,";
-			mes "but I can see the difference in each town.";
+			mes "取決於裝備精鍊等級的因素。";
+			mes "我不知道這是不是真的，";
+			mes "但我看得出每個城鎮之間確實有差異。";
 			next;
 			mes "[Leablem]";
-			mes "For instance, a slot technician in one town";
+			mes "例如，某個城鎮的卡槽技師";
 			mes "provides a higher success chance to";
-			mes "equipment items at higher upgrade levels,";
+			mes "精鍊等級較高的裝備，";
 			mes "while a technician in another town has higher";
 			mes "success at lower upgrade levels.";
 			next;
 			mes "[Leablem]";
-			mes "When you fail to add a slot, the equipment";
-			mes "will become broken and disappear.";
-			mes "I try my best to succeed, but";
-			mes "slotting is complicated work.";
+			mes "如果卡槽追加失敗，裝備";
+			mes "都會損壞並消失。";
+			mes "我會盡全力讓它成功，但";
+			mes "卡槽追加是一項複雜的工作。";
 			next;
 			mes "[Leablem]";
-			mes "Oh, there's an important thing that you need to be careful about.";
-			mes "^FF0000Try not to carry two identical equipment items";
-			mes "^FF0000with you when you add slots.";
-			mes "^FF0000Otherwise, slots may be added to one of the randomly chosen items,";
-			mes "^FF0000and in the worst case, you may lose an item that is more valuable to you.^000000";
+			mes "哦，還有一件重要的事，你一定要特別小心。";
+			mes "^FF0000追加卡槽時，請盡量不要同時攜帶兩件相同的裝備";
+			mes "^FF0000。^000000";
+			mes "^FF0000否則系統可能會隨機選擇其中一件裝備追加卡槽，";
+			mes "^FF0000最糟的情況下，你可能會失去對你而言更有價值的物品。^000000";
 			next;
 			mes "[Leablem]";
-			mes "I hope this information will be helpful to you.";
+			mes "希望這些資訊對你有所幫助。";
 			mes "Thanks.";
 			close;
 		case 5:
 			mes "[Leablem]";
-			mes "Alright, then.";
+			mes "那麼，好吧。";
 			close;
 	}
 }
@@ -394,42 +394,42 @@ function	script	Func_Socket2	{
 	mes "[Leablem]";
 	if (.@item_req[1] != 0 && .@req_amount[1] != 0)
 	{
-		mes getitemname(.@item_id) +"... Okay, then you need to bring me";
-		mes "^FF0000"+ (.@zeny_req >= 1000 ? (.@zeny_req /1000 +",000") : .@zeny_req) +",000 zeny as service charge,";
+		mes getitemname(.@item_id) +"……好吧，那你需要帶給我";
+		mes "^FF0000"+ (.@zeny_req >= 1000 ? (.@zeny_req /1000 +",000") : .@zeny_req) +" Zeny 作為服務費，";
 		mes "^FF0000"+ .@req_amount[0] +"ea "+ getitemname(.@item_req[0]) +" and "+ .@req_amount[1] +"ea "+ getitemname(.@item_req[1]) +".";
-		mes "^FF0000Of course, you need a "+ getitemname(.@item_id) +".^000000";
+		mes "^FF0000當然，你還需要一件"+ getitemname(.@item_id) +".^000000";
 	}
 	else
 	{
-		mes getitemname(.@item_id) +"? Okay, then you need to bring me";
-		mes "^FF0000"+ (.@zeny_req >= 1000 ? (.@zeny_req/1000 +",000") : .@zeny_req) +",000 zeny as service charge and "+ .@req_amount[0] +" "+ getitemname(.@item_req[0]) + (.@req_amount[0] > 1 && .@item_req[0] != 999 ? "s":"") +" as the requirement.";
-		mes "^FF0000Of course, don't forget to bring me a "+ getitemname(.@item_id) +".";
-		mes "^FF0000You should have all items.^000000";
+		mes getitemname(.@item_id) +"嗎？好吧，那你需要帶給我";
+		mes "^FF0000"+ (.@zeny_req >= 1000 ? (.@zeny_req/1000 +",000") : .@zeny_req) +" Zeny 作為服務費，以及"+ .@req_amount[0] +" "+ getitemname(.@item_req[0]) + (.@req_amount[0] > 1 && .@item_req[0] != 999 ? "s":"") +"作為必要條件。";
+		mes "^FF0000當然，別忘了帶給我一件"+ getitemname(.@item_id) +".";
+		mes "^FF0000請確認你已準備好所有物品。^000000";
 	}
 	next;
 	mes "[Leablem]";
-	mes "Did you already bring all of them?";
-	mes "For your information, if you fail to create a slot,";
-	mes "you will lose all the item requirement as well as the target "+ ((getiteminfo(.@item_id, ITEMINFO_LOCATIONS)&EQP_HAND_R) ? "weapon" : "armor") +".";
-	mes "Also remember, if the "+ ((getiteminfo(.@item_id, ITEMINFO_LOCATIONS)&EQP_HAND_R) ? "weapon" : "armor") +" has been upgraded, and has been inserted with a card,";
-	mes "you will lose them even if you succeed in creating a slot.";
+	mes "你已經把所有材料都帶來了嗎？";
+	mes "先提醒你，如果卡槽追加失敗，";
+	mes "你會失去所有作為材料的物品，以及目標裝備 "+ ((getiteminfo(.@item_id, ITEMINFO_LOCATIONS)&EQP_HAND_R) ? "weapon" : "armor") +".";
+	mes "另外請記住，如果這件"+ ((getiteminfo(.@item_id, ITEMINFO_LOCATIONS)&EQP_HAND_R) ? "weapon" : "armor") +"已經精鍊或插入卡片，";
+	mes "即使成功追加卡槽，這些物品也都會消失。";
 	next;
-	switch(select("Ask for slot creation.:Try next time."))
+	switch(select("開始追加卡槽:下次再試。"))
 	{
 		case 1:
 			if ((Zeny >= .@zeny_req*1000) && countitem(.@item_req[0]) >= .@req_amount[0] && countitem(getarg(7,512)) >= .@req_amount[1] && countitem(.@item_id) > 0)// if there's no .@req_amount[0] and .@req_amount[1] provided, check itemcount against 0 (we still need a valid item ID though)
 			{
 				mes "[Leablem]";
-				mes "Alright then, let the work begin!";
-				mes "You'd better pray for a successful result.";
+				mes "好，那麼開始作業吧！";
+				mes "你最好祈禱這次能成功。";
 				next;
 				set .@a, rand(1,100);
 				if ((.@a > getarg(2)) && (.@a < getarg(3)))
 				{
 					specialeffect EF_LORD;
 					mes "[Leablem]";
-					mes "Great, it seems to be successful.";
-					mes "It looks pretty well done. Congratulations!";
+					mes "太好了，看來成功了。";
+					mes "看起來完成得相當漂亮。恭喜你！";
 					delitem .@item_id,1;
 					delitem .@item_req[0],.@req_amount[0];
 					if (.@item_req[1] != 0 && .@req_amount[1] != 0)
@@ -438,18 +438,18 @@ function	script	Func_Socket2	{
 					getitem getarg(1),1;
 					next;
 					mes "[Leablem]";
-					mes "See you again, buddy!";
+					mes "下次見，朋友！";
 					close;
 				}
 				else
 				{
 					specialeffect EF_SUI_EXPLOSION;
 					mes "[Leablem]";
-					mes "Wah! ...I am so sorry, it failed.";
-					mes "However, I am completely innocent.";
-					mes "This is your luck, and it is destined by god, okay?";
-					mes "Don't be so disappointed,";
-					mes "and try next time.";
+					mes "哇！……真的很抱歉，追加失敗了。";
+					mes "不過，這完全不是我的錯。";
+					mes "這是你的運氣，也是命運的安排，好嗎？";
+					mes "別太失望，";
+					mes "下次再試試看。";
 					delitem .@item_id,1;
 					delitem .@item_req[0],.@req_amount[0];
 					if (.@item_req[1] != 0 && .@req_amount[1] != 0)
@@ -457,20 +457,20 @@ function	script	Func_Socket2	{
 					Zeny = Zeny - .@zeny_req *1000;
 					next;
 					mes "[Leablem]";
-					mes "See you again, buddy!";
+					mes "下次見，朋友！";
 					close;
 				}
 			}
 			else
 			{
 				mes "[Leablem]";
-				mes "Are you stupid or what? You didn't bring all of the required items!";
-				mes "Go bring them quick!";
+				mes "你是笨蛋嗎？你根本沒有帶齊所有需要的材料！";
+				mes "快把材料帶來！";
 				close;
 			}
 		case 2:
 			mes "[Leablem]";
-			mes "See you next time.";
+			mes "下次見。";
 			close;
 	}
 }

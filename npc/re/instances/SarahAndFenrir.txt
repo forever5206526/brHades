@@ -49,7 +49,7 @@ dali02,97,142,3	script	Professor Bernhard#a1	4_LGTSCIENCE,{
 			mes "Would you go to the past and bring me back the shards of Gigantes?";
 			mes "I will make sure to compensate you sufficiently.";
 			next;
-			if (select( "No", "Yes" ) == 1) {
+			if (select( "否", "是" ) == 1) {
 				mes "[Professor Bernhard]";
 				mes "Visit me again if you change your mind.";
 				close;
@@ -126,7 +126,7 @@ dali02,97,142,3	script	Professor Bernhard#a1	4_LGTSCIENCE,{
 		mes "I will make sure to compensate you sufficiently.";
 		if (is_party_leader() == true) {
 			next;
-			if (select( "No", "Yes" ) == 1) {
+			if (select( "否", "是" ) == 1) {
 				mes "[Professor Bernhard]";
 				mes "I set the Dimensional Device to Glast Heim of the past, where Fenrir and Sarah once were.";
 				mes "It won't last long so hurry up and come back.";
@@ -322,7 +322,7 @@ dali02,93,146,6	script	Assistant Professor#a1	4_M_REPAIR,{
 			mes "Because enchantment is a high risk process, there is risk of Sarah's earring being destroyed.";
 			mes "Do you still want to do it?";
 			next;
-			if (select( "No", "Yes" ) == 1) {
+			if (select( "否", "是" ) == 1) {
 				mes "[Chief Assistant]";
 				mes "Please speak to me again after making a clear decision!";
 				close;
@@ -429,7 +429,7 @@ dali02,93,146,6	script	Assistant Professor#a1	4_M_REPAIR,{
 			mes "It is impossible to restore abilities that are gone after initialization.";
 			mes "Do you still want to proceed?";
 			next;
-			if (select( "No", "Yes" ) == 2) {
+			if (select( "否", "是" ) == 2) {
 				mes "[Chief Assistant]";
 				mes "Yes sir. Initialization will start.";
 				next;

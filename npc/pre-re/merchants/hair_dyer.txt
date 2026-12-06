@@ -47,7 +47,7 @@ prt_in,243,168,4	script	Jovovich	91,{
 					mes "[Hairdresser Jovovich]";
 					mes "What do you think? Did you want a different color?";
 					next;
-					if (select("Yes:No") == 1) {
+					if (select("是:否") == 1) {
 						mes "[Hairdresser Jovovich]";
 						mes "Okay! Choose the color that you would like.";
 						next;

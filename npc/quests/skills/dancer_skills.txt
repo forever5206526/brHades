@@ -427,7 +427,7 @@ prontera,183,333,1	script	Aelle#qsk_dan02	79,{
 			mes "more alluring performer, eh?";
 			next;
 			mes "[Aelle]";
-			mes "Awww...";
+			mes "哎呀……";
 			mes "That's disappointing.";
 			mes "So... You didn't come";
 			mes "here to buy these warps?";

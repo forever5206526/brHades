@@ -1045,7 +1045,3 @@ Body:
       - resetcooldown
     Help: |
       重置玩家所有技能的冷卻時間；若生命體或傭兵處於啟用狀態，也會一併重置其技能冷卻時間。
-
-Footer:
-  Imports:
-    - Path: conf/import/atcommands.yml

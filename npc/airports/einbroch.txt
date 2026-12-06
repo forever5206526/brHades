@@ -13,22 +13,22 @@
 //============================================================ 
 
 airport,143,43,5	script	Airport Staff#airport1a::airport1	90,{
-	mes "[Airport Staff]";
-	mes "Welcome to the";
-	mes "Einbroch Airport,";
-	mes "where we offer nonstop";
-	mes "flights to the cities of";
-	mes "Juno, Lighthalzen and Hugel.";
+	mes "[機場職員]";
+	mes "歡迎來到";
+	mes "艾音布羅克機場，";
+	mes "本機場提供直達";
+	mes "以下城市的航班：";
+	mes "朱諾、萊特哈樂茲與胡格爾。";
 	next;
-	if (select("Board the Airship:Cancel") == 1) {
-		mes "[Airport Staff]";
-		mes "The Airship boarding fee";
-		mes "is 1,200 zeny, but if you've";
-		mes "got a Free Ticket for Airship,";
-		mes "the fee will be waived. Will";
-		mes "you board the Airship?";
+	if (select("搭乘飛空艇:取消") == 1) {
+		mes "[機場職員]";
+		mes "飛空艇登機費為";
+		mes "1,200 Zeny，但如果你持有";
+		mes "飛空艇免費乘船券，";
+		mes "就能免除費用。你要";
+		mes "搭乘飛空艇嗎？";
 		next;
-		if (select("Yes:No") == 1) {
+		if (select("是:否") == 1) {
 			if (countitem(7311) > 0) {
 				delitem 7311,1; //Free_Flying_Ship_Ticket
 				warp "airport",148,51;
@@ -39,19 +39,19 @@ airport,143,43,5	script	Airport Staff#airport1a::airport1	90,{
 				warp "airport",148,51;
 				end;
 			}
-			mes "[Airport Staff]";
-			mes "I'm sorry, but you don't";
-			mes "have a Free Ticket for";
-			mes "Airship and you don't have";
-			mes "enough zeny for boarding";
-			mes "the Airship. Remember, the";
-			mes "boarding fee is 1,200 zeny.";
+			mes "[機場職員]";
+			mes "很抱歉，你沒有";
+			mes "飛空艇免費乘船券，";
+			mes "而且你的 Zeny 也不足以支付";
+			mes "飛空艇的登機費。請記住，";
+			mes "登機費是";
+			mes "1,200 Zeny。";
 			close;
 		}
 	}
-	mes "[Airport Staff]";
-	mes "Thank you and";
-	mes "have a nice day.";
+	mes "[機場職員]";
+	mes "謝謝你，";
+	mes "祝你有美好的一天。";
 	close;
 }
 
@@ -59,31 +59,31 @@ airport,158,43,5	duplicate(airport1)	Airport Staff#airport1b	90
 airport,126,43,5	duplicate(airport1)	Airport Staff#airport1c	90
 
 airport,143,49,3	script	Arrival Staff#airport2a::airport2	90,{
-	mes "[Arrival Staff]";
-	mes "Welcome to Einbroch Airport.";
-	mes "If you are arriving from your";
-	mes "flight, let me guide you to the";
-	mes "main terminal. Otherwise, please board the Airship to depart to";
-	mes "Juno, Lighthalzen and Hugel.";
+	mes "[抵達區職員]";
+	mes "歡迎來到艾音布羅克機場。";
+	mes "如果你剛搭乘航班抵達，";
+	mes "請讓我帶你前往";
+	mes "主要航廈。否則，請搭乘飛空艇前往";
+	mes "朱諾、萊特哈樂茲與胡格爾。";
 	next;
-	if (select("Exit to main terminal.:Cancel.") == 1) {
-		mes "[Arrival Staff]";
-		mes "Once you're in the main terminal, you will need to pay the fee again";
-		mes "to board an Airship. You should";
-		mes "only exit if the city of Einbroch";
-		mes "is your intended destination.";
-		mes "Proceed to the main terminal?";
+	if (select("前往主要航廈。:取消。") == 1) {
+		mes "[抵達區職員]";
+		mes "進入主要航廈後，若要再次搭乘飛空艇，";
+		mes "就必須重新支付費用。只有在";
+		mes "艾音布羅克是你的目的地時，";
+		mes "才需要從此出口離開。";
+		mes "要前往主要航廈嗎？";
 		next;
-		if (select("Yes:No") == 1) {
+		if (select("是:否") == 1) {
 			warp "airport",142,40;
 			end;
 		}
 	}
-	mes "[Arrival Staff]";
-	mes "Alright, thank you";
-	mes "for your patronage";
-	mes "and I hope you have";
-	mes "a pleasant flight~";
+	mes "[抵達區職員]";
+	mes "好的，謝謝你";
+	mes "選擇搭乘本公司的航班，";
+	mes "希望你有一趟";
+	mes "愉快的飛行～";
 	close;
 }
 
@@ -91,20 +91,20 @@ airport,126,51,3	duplicate(airport2)	Arrival Staff#airport2b	90
 airport,158,50,3	duplicate(airport2)	Arrival Staff#airport2c	90
 
 einbroch,94,267,3	script	Airship Staff#ein01	91,{
-	mes "[Airship Staff]";
-	mes "Welcome to the";
+	mes "[飛空艇職員]";
+	mes "歡迎來到";
 	mes "Einbroch Airport.";
-	mes "Please use this door to";
-	mes "board the Airship which stops";
-	mes "over Juno, Lighthalzen and";
-	mes "Hugel in the Schwarzwald Republic.";
+	mes "請從這扇門前往";
+	mes "搭乘停靠於";
+	mes "朱諾、萊特哈樂茲與";
+	mes "斯卡雷特共和國胡格爾的飛空艇。";
 	next;
-	mes "[Airship Staff]";
-	mes "Otherwise, if Einbroch is";
-	mes "your intended destination,";
-	mes "please head down the stairs";
-	mes "and ask the Arrival Staff to lead";
-	mes "you to the main terminal. Thank";
-	mes "you, and enjoy your travels.";
+	mes "[飛空艇職員]";
+	mes "如果你的目的地是";
+	mes "艾音布羅克，";
+	mes "請走下樓梯，";
+	mes "並請抵達區職員帶你";
+	mes "前往主要航廈。謝謝你，";
+	mes "祝你旅途愉快。";
 	close;
 }

@@ -14,12 +14,14 @@
 #include <csetjmp>
 #include <cstdlib> // atoi, strtol, strtoll, exit
 #include <filesystem>
+#include <sstream>
 
 #ifdef PCRE_SUPPORT
 #include <pcre.h> // preg_match
 #endif
 
 #include <common/cbasetypes.hpp>
+#include <common/encoding.hpp>
 #include <common/ers.hpp>  // ers_destroy
 #include <common/malloc.hpp>
 #include <common/md5calc.hpp>
@@ -4517,15 +4519,19 @@ int32 script_config_read(const char *cfgName)
 {
 	int32 i;
 	char line[1024],w1[1024],w2[1024];
-	FILE *fp;
-
-	fp=fopen(cfgName,"r");
-	if(fp==nullptr){
-		ShowError("File not found: %s\n", cfgName);
+	std::string fileText;
+	if (!hadepanda_read_text_file(cfgName, fileText)) {
+		ShowError("無法讀取或辨識腳本設定檔：%s\n", cfgName);
 		return 1;
 	}
-	while(fgets(line, sizeof(line), fp))
-	{
+	std::istringstream stream(fileText);
+	std::string rawLine;
+	while (std::getline(stream, rawLine)) {
+		if (rawLine.size() >= sizeof(line)) {
+			ShowWarning("腳本設定檔 %s 存在過長的資料行，已略過。\n", cfgName);
+			continue;
+		}
+		safestrncpy(line, rawLine.c_str(), sizeof(line));
 		if(line[0] == '/' && line[1] == '/')
 			continue;
 		i=sscanf(line,"%1023[^:]: %1023[^\r\n]",w1,w2);
@@ -4562,8 +4568,6 @@ int32 script_config_read(const char *cfgName)
 			ShowWarning("Unknown setting '%s' in file %s\n", w1, cfgName);
 		}
 	}
-	fclose(fp);
-
 	return 0;
 }
 

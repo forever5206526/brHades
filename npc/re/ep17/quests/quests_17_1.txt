@@ -724,7 +724,7 @@ ein_fild03,278,269,4	script	Rebellion Crew#171_einf	CLEAR_NPC,{
 	}
 	if (isbegin_quest(11601) == 1) {
 		mes "[Rebellion Crew]";
-		mes "What?!";
+		mes "什麼？！";
 		mes "Have you forgotten the road to Clana Nemieri?";
 		next;
 		mes "[Rebellion Crew]";
@@ -734,7 +734,7 @@ ein_fild03,278,269,4	script	Rebellion Crew#171_einf	CLEAR_NPC,{
 	}
 	if (isbegin_quest(11602) == 1) {
 		mes "[Rebellion Crew]";
-		mes "What?!";
+		mes "什麼？！";
 		mes "Dien's room?";
 		mes "It's on the second floor of Clana Nemieri.";
 		close;
@@ -855,7 +855,7 @@ lighthalzen,56,270,3	script	Republic Guard#171_light	4_M_EIN_SOLDIER,{
 		mes "[Republic Guard]";
 		mes "The entrance is secured by Oscar who is standing up ahead the front gate.";
 		mes "Me and the Rebellions will stay outside. Aas will be inside.";
-		mes "Good luck!";
+		mes "祝你好運！";
 	}
 	close;
 
@@ -893,7 +893,7 @@ lighthalzen,55,278,3	script	Rekenber Guard Oscar#171_light	4_M_LGTGUARD,{
 		mes "[Oscar]";
 		mes "I'm not too sure about the locks on the inside, so I don't know yet.";
 		mes "Let's secure 'Regenschirm' and find out.";
-		mes "Are you ready?";
+		mes "你準備好了嗎？";
 		next;
 		.@md_name$ = "Regenschirm";
 		.@party_id = getcharid(1);
@@ -1092,13 +1092,13 @@ lighthalzen,336,266,3	script	Lazy#171_lhz2	4_M_LAZY,{
 		sleep2 2000;
 		npctalk "Anyone can do it.","Recruiter#171_lhz",bc_self;
 		sleep2 2000;
-		npctalk "Are you sure?","Pat#171_lhz",bc_self;
+		npctalk "你確定嗎？","Pat#171_lhz",bc_self;
 		next;
 		cutin "16lei_03",2;
 		mes "[Lazy]";
 		mes "Pat probably worked hard to get a chance out of poverty and live a better life. He wanted to start anew.";
 		sleep2 2000;
-		npctalk "Thank you so much!","Pat#171_lhz",bc_self;
+		npctalk "真的非常感謝你！","Pat#171_lhz",bc_self;
 		sleep2 2000;
 		cloakonnpc "Recruiter#171_lhz",getcharid(0);
 		sleep2 500;
@@ -1221,7 +1221,7 @@ lighthalzen,336,266,3	script	Lazy#171_lhz2	4_M_LAZY,{
 		next;
 		cutin "",255;
 		mes "[Father]";
-		mes "Take care!";
+		mes "保重！";
 		cloakonnpc "Pat's Mother#171_lhz",getcharid(0);
 		cloakonnpc "Pat's Father#171_lhz",getcharid(0);
 		sleep2 1800;
@@ -1584,7 +1584,7 @@ lighthalzen,108,163,3	script	Lazy#171_lhz3	4_M_LAZY,{
 		next;
 		cutin "ep171_kaya01",0;
 		mes "[Kaya]";
-		mes "Of course.";
+		mes "當然。";
 		next;
 		cutin "16lei_01",2;
 		mes "[Lazy]";
@@ -1634,7 +1634,7 @@ lhz_in01,107,137,5	script	Staff#171_lhzin	4_F_01,{
 		sleep2 1000;
 		npctalk "I... I... I...","Pat#171_lhzin",bc_self;
 		sleep2 2000;
-		npctalk "Hi, what can I do for you?","",bc_self;
+		npctalk "你好，有什麼能為你效勞？","",bc_self;
 		sleep2 2000;
 		npctalk "I will work here... I'm new... where should I go...","Pat#171_lhzin",bc_self;
 		sleep2 2000;
@@ -1736,7 +1736,7 @@ lhz_in01,163,258,5	script	Staff#171_lhzin2	4_M_EINMAN,{
 		next;
 		cutin "",255;
 		mes "[Staff]";
-		mes "Who are you?";
+		mes "你是誰？";
 		next;
 		cutin "16lei_03",2;
 		mes "[Lazy]";
@@ -2194,7 +2194,7 @@ lhz_in01,32,264,5	script	Staff#171_lhzin4	4_M_HUMAN_02,{
 		cutin "ep171_kaya01",0;
 		mes "[Kaya]";
 		mes "I won't say it twice.";
-		npctalk "Alright...","Aas#171_lhzin4",bc_self;
+		npctalk "好吧……","Aas#171_lhzin4",bc_self;
 		next;
 		cutin "16lei_01",2;
 		mes "[Lazy]";
@@ -3393,7 +3393,7 @@ pub_cat,106,69,7	script	Lazy#171_cat	4_M_LAZY,{
 		cutin "16lei_03",0;
 		mes "[Lazy]";
 		mes "Anyway, Vice President, I know how people like you are, I'll give my report and I'll do things my own way.";
-		npctalk "Have a good day!","",bc_self;
+		npctalk "祝你今天愉快！","",bc_self;
 		next;
 		mes "["+ strcharinfo(0) + "]";
 		mes "Eh? Lazy? Where are you going!";
@@ -4108,7 +4108,7 @@ sp_rudus,304,266,3	script	Rebellion Crew#171_rudus01	4_M_REBELLION3,{
 		mes "Even though I live in Einbroch,";
 		mes "This is the first time I've seen it.";
 		next;
-		select("What's wrong?");
+		select("怎麼了？");
 		mes "[Rebellion Crew]";
 		mes "Look over here, is it not strange?";
 		mes "It's a railway to carry minerals, but they've built a barrier on top.";
@@ -5733,7 +5733,7 @@ sp_cor,137,146,3	script	Kaya Tos#171_cor	4_EP17_KAYA,{
 		next;
 		select("She didn't want to come back...");
 		mes "[Kaya]";
-		mes "I see...";
+		mes "我看看……";
 		next;
 		mes "[Kaya]";
 		mes "Alright. Later, I will send a specialist to look for a body or remains. Again, Your services must be properly rewarded.";
@@ -6255,11 +6255,11 @@ sp_cor,180,169,3	script	Elena Volkova#rm171_1	4_F_ELENA,{
 		mes "Our operation also includes you, Adventurer. I know how good you are, so I've recommended you to the others. You'll do this with us, won't you?";
 		next;
 		cutin "",255;
-		select("Of course.");
+		select("當然。");
 		cutin "162elena_02",2;
 		emotion 18;
 		mes "[Elena Volkova]";
-		mes "Alright!";
+		mes "好！";
 		mes "For this operation, we've only picked the soldiers who are strong enough to fend for themselves, such as me. Please come back in a ^0000Cdparty of 1^000000.";
 		completequest 16353;
 		setquest 16354;
@@ -6339,7 +6339,7 @@ sp_cor,180,169,3	script	Elena Volkova#rm171_1	4_F_ELENA,{
 			close3;
 		}
 		cutin "",255;
-		switch (select("Ready", "Enter", "Cancel")) {
+		switch (select("Ready", "Enter", "取消")) {
 		case 1:
 			if (instance_create("Cor Memorial") < 1) {
 				cutin "162elena_01",2;
@@ -6730,7 +6730,7 @@ sp_cor,135,216,5	script	Rookie#rm171_1	4_M_ROOKIE,{
 		npctalk "Rookie: Okay, good job! Don't worry. I'll take care of you.", "Rookie#rm171_1", bc_self;
 		cutin "162elena_01",2;
 		mes "[Elena]";
-		mes "Hm...";
+		mes "嗯……";
 		next;
 		cutin "16loo_01",2;
 		mes "[Rookie]";
@@ -7595,7 +7595,7 @@ sp_cor,163,56,4	script	Est#171_ocp	4_F_ESTLOVELOY,{
 		next;
 		cutin "ep162_est01",2;
 		mes "[Est]";
-		mes "Are you ready?";
+		mes "你準備好了嗎？";
 		next;
 		.@party_id = getcharid(1);
 		if (!.@party_id) {
@@ -7658,7 +7658,7 @@ sp_cor,160,55,5	script	Operation Officer#171_ocp	4_M_ILYA,{
 	}
 	next;
 	mes "[Operation Officer]";
-	mes "Are you ready?";
+	mes "你準備好了嗎？";
 	next;
 	.@party_id = getcharid(1);
 	if (!.@party_id) {
@@ -7696,7 +7696,7 @@ sp_cor,113,130,3	script	Rebellion#rm171_8	4_M_REBELLION3,{
 		mes "[Rebellion]";
 		mes "Ah, Adventurer! Long time, no see! Didn't you miss me?";
 		next;
-		select( "Do you know me?", "No...");
+		select( "Do you know me?", "不……");
 		mes "[Rebellion]";
 		mes "Ah, you're so cold, Adventurer. Don't be like that.";
 		mes "I'm on watch duty here, to keep strangers away.";
@@ -7825,7 +7825,7 @@ sp_cor,113,130,3	script	Rebellion#rm171_8	4_M_REBELLION3,{
 	}
 	if (is_party_leader())
 		.@menu$ = "Ready";
-	switch (select( .@menu$, "Enter", "Cancel" )) {
+	switch (select( .@menu$, "Enter", "取消" )) {
 	case 1:
 		if (instance_create("Cor Memorial") < 1) {
 			mes "[Rebellion]";
@@ -8869,7 +8869,7 @@ OnTouch:
 	if (isbegin_quest(17000) == 1 || isbegin_quest(17001) == 1)
 		goto OnTalk2;
 	if (isbegin_quest(17001) == 2)
-		npctalk "Hello!","",bc_self;
+		npctalk "你好！","",bc_self;
 	end;
 
 OnInit:
@@ -8888,7 +8888,7 @@ pub_cat,104,106,3	script	Retired Rebellion#backroom_ent	4_M_SEAMAN,{
 	next;
 	if (select("Yes.:Not yet.") == 2) {
 		mes "[Retired Rebellion]";
-		mes "Take your time.";
+		mes "慢慢來。";
 		close;
 	}
 	warp "pub_cat",150,105;

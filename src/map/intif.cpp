@@ -3615,7 +3615,7 @@ void intif_parse_StorageInfo_recv(int32 fd) {
 	}
 
 	if (battle_config.etc_log)
-		ShowInfo("Received '" CL_WHITE PRIdPTR CL_RESET "' storage info from inter-server.\n", storage_db.size());
+		ShowInfo("已從角色伺服器接收 " CL_WHITE PRIdPTR CL_RESET " 筆倉庫資料。\n", storage_db.size());
 }
 
 /**

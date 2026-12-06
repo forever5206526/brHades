@@ -142,7 +142,7 @@ OnEvent05:
 	next;
 	cutin "ep162_ctn01",2;
 	mes "[Cotnes]";
-	mes "Oh~";
+	mes "哦～";
 	mes "Yeah?";
 	mes "I don't see the adventurer either~";
 	npctalk "Cotnes : Oh~ Yeah? I don't see the adventurer either~",.@cot$;
@@ -397,7 +397,7 @@ OnTouch:
 	next;
 	cutin "ep162_dn03",2;
 	mes "[Dien]";
-	mes "Excuse me.";
+	mes "不好意思。";
 	next;
 	cutin "ep162_est01",2;
 	mes "[Est]";

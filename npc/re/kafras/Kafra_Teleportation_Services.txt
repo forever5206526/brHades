@@ -11,7 +11,7 @@ function	script	F_KafTeleDoram	{
 
 	cutin "kafra_do01", 2;
 	mes "[Kafra Employee]";
-	mes "Welcome.";
+	mes "歡迎光臨。";
 	mes "The Kafra services are always on your side.";
 	mes "Please choose your destination.";
 	next;
@@ -200,7 +200,7 @@ S_Zone:
 	mes "[Kafra Employee]";
 	mes getarg(0) + " is available for ^ff0000" + .@zeny_req + " Zenys^000000 or ^ff0000" + .@item_req + " Malang Sp Can^000000.";
 	next;
-	switch( select( .@zeny_req + " Zeny", .@item_req + " Malang Sp Can", "Cancel" ) ) {
+	switch( select( .@zeny_req + " Zeny", .@item_req + " Malang Sp Can", "取消" ) ) {
 	case 1:
 		if (Zeny < .@zeny_req)
 			break;
@@ -225,7 +225,7 @@ S_Zone:
 moc_para01,35,23,3	script	Kafra Teleportation#eden	4_F_DRKAFRA01,{
 	cutin "kafra_do01", 2;
 	mes "[Kafra Employee]";
-	mes "Welcome.";
+	mes "歡迎光臨。";
 	mes "The Kafra services are always on your side.";
 	next;
 	mes "[Kafra Employee]";

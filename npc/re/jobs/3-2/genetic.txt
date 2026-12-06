@@ -247,7 +247,7 @@ job3_gen01,25,58,3	script	Devries#gen	865,{
 		next;
 		select("I'm "+strcharinfo(0)+".");
 		mes "[Devries]";
-		mes "Oh, "+strcharinfo(0)+"!";
+		mes "哦，"+strcharinfo(0)+"!";
 		mes "That's a very unusual name. Pleased to meet you.";
 		next;
 		mes "[Devries]";
@@ -260,7 +260,7 @@ job3_gen01,25,58,3	script	Devries#gen	865,{
 		mes "Popo, have you heard of my research?";
 		mes "You came here because of that, am I right?";
 		next;
-		switch(select("No.:Yes.")) {
+		switch(select("否。:是。")) {
 		case 1:
 			mes "[Devries]";
 			mes "Well, it's all over your face.";
@@ -294,7 +294,7 @@ job3_gen01,25,58,3	script	Devries#gen	865,{
 			close;
 		case 2:
 			mes "[Devries]";
-			mes "Good!";
+			mes "很好！";
 			mes "Let's do it!";
 			set job_gen,5;
 			close;
@@ -508,7 +508,7 @@ job3_gen01,25,58,3	script	Devries#gen	865,{
 		next;
 		if (checkweight(1201,2) == 0 || MaxWeight - Weight < 2000) {
 			mes "- Wait a minute !! -";
-			mes "- Currently you're carrying -";
+			mes "－你目前攜帶的物品－";
 			mes "- too many items with you. -";
 			mes "- Please try again -";
 			mes "- after you lose some weight. -";

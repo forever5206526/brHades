@@ -199,7 +199,7 @@ morocc,281,178,2	script	Cetsu#magum	97,{
 	mes "moved away for some reason.";
 	next;
 	mes "[Cetsu]";
-	mes "I wonder...";
+	mes "真不知道……";
 	mes "Did he go into";
 	mes "hiding? His weapons";
 	mes "did seem to be pretty";
@@ -277,7 +277,7 @@ pay_fild08,218,283,2	script	Mysterious Man#magum	89,{
 				mes "...!";
 				mes "How the hell would";
 				mes "I know about that?";
-				mes "Leave me alone!";
+				mes "別煩我！";
 				close;
 			}
 			mes "[Mysterious Man]";
@@ -299,7 +299,7 @@ pay_fild08,218,283,2	script	Mysterious Man#magum	89,{
 			next;
 			if (select("Um, er...:Nothing, sir.") == 1) {
 				mes "[Mysterious Man]";
-				mes "What...?!";
+				mes "什麼……？！";
 				next;
 				mes "^3355FFThis guy is";
 				mes "really intimidating!^000000";
@@ -604,7 +604,7 @@ pay_fild08,218,283,2	script	Mysterious Man#magum	89,{
 	}
 	else if (event_magum == 6) {
 		mes "[Mysterious Blacksmith]";
-		mes "Hmmm...";
+		mes "嗯……";
 		mes "Have you brought";
 		mes "the required items?";
 		mes "Or did you forget what";
@@ -1097,7 +1097,7 @@ pay_fild08,218,283,2	script	Mysterious Man#magum	89,{
 						mes "the Executioner...";
 						next;
 						mes "[Mysterious Blacksmith]";
-						mes "It's been a long time";
+						mes "我已經很久沒有";
 						mes "since I've seen this";
 						mes "terrifying sword. Now";
 						mes "take it! Be wary, and don't";

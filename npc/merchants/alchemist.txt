@@ -22,40 +22,40 @@
 
 alde_alche,24,188,3	script	Guild Dealer	740,{
 	if (checkweight(1201,1) == 0) {
-		mes "- Wait a minute! -";
-		mes "- Currently you are carrying -";
-		mes "- too many items with you. -";
-		mes "- Please come back again -";
-		mes "- after you store some items into kafra storage. -";
+		mes "－請等一下！－";
+		mes "－你目前攜帶的物品－";
+		mes "－太多了。－";
+		mes "－請稍後再回來－";
+		mes "－先把部分物品存進卡普拉倉庫。－";
 		close;
 	}
 	mes "[Gever Al Sharp]";
-	mes "Welcome to the";
+	mes "歡迎來到";
 	mes "Alchemist Union.";
-	mes "How can I assist you today?";
+	mes "今天有什麼可以為你效勞的嗎？";
 	next;
-	switch(select("Purchase materials.:Purchase a production manual.:Quit.")) {
+	switch(select("購買材料。:購買製作手冊。:離開。")) {
 	case 1:
 		mes "[Gever Al Sharp]";
-		mes "What would you like?";
+		mes "你想要什麼？";
 		next;
-		if (select("Medicine Bowl - 8 Zeny:Cancel.") == 1) {
+		if (select("藥缽－8 Zeny:取消。") == 1) {
 			mes "[Gever Al Sharp]";
-			mes "How many do you want?";
-			mes "Enter '0' if you want to quit.";
+			mes "你想要幾個？";
+			mes "若要離開，請輸入「0」。";
 			next;
 			while(1) {
 				input .@input,0,2001;
 				if (.@input == 0) {
 					mes "[Gever Al Sharp]";
-					mes "The deal was cancelled.";
-					mes "Come again next time.";
+					mes "交易已取消。";
+					mes "下次再來。";
 					close;
 				}
 				else if (.@input < 1 || .@input > 2000) {
 					mes "[Gever Al Sharp]";
-					mes "The number must";
-					mes "be less than 2000.";
+					mes "數量必須";
+					mes "少於 2,000。";
 					next;
 				}
 				else {
@@ -66,40 +66,40 @@ alde_alche,24,188,3	script	Guild Dealer	740,{
 			set .@item_weight,.@input * 10;
 			if (Zeny < .@sell) {
 				mes "[Gever Al Sharp]";
-				mes "You don't";
-				mes "have enough zeny.";
-				mes "Check how much zeny";
-				mes "you have first.";
+				mes "你沒有";
+				mes "有足夠的 Zeny。";
+				mes "先確認你有多少 Zeny";
+				mes "先確認你的餘額。";
 				close;
 			}
 			if ((MaxWeight - Weight) < .@item_weight) {
 				mes "[Gever Al Sharp]";
-				mes "It doesn't seem like";
-				mes "you can carry everything.";
-				mes "Please check the space";
-				mes "in your inventory.";
+				mes "看起來似乎不是";
+				mes "你才能攜帶所有物品。";
+				mes "請確認物品欄";
+				mes "是否有足夠空間。";
 				close;
 			}
 			set Zeny, Zeny-.@sell;
 			getitem 7134,.@input; //Medicine_Bowl
 			mes "[Gever Al Sharp]";
 			mes "Thank you.";
-			mes "Come again.";
+			mes "歡迎再來。";
 			close;
 		}
 		mes "[Gever Al Sharp]";
-		mes "Well then,";
-		mes "come again when";
-		mes "you need to purchase";
+		mes "那麼，";
+		mes "需要購買時，";
+		mes "再回來找我";
 		mes "materials related to";
-		mes "Alchemy, alright?";
+		mes "煉金術，明白嗎？";
 		close;
 	case 2:
 		mes "[Gever Al Sharp]";
-		mes "What do you need?";
-		mes "Manuals are generally 100,000 zeny. But there are a couple of special manuals that will cost more.";
+		mes "你需要什麼？";
+		mes "一般製作手冊售價為 100,000 Zeny，不過有幾本特殊手冊會更貴。";
 		next;
-		switch(select("Potion Creation Guide:Alcohol Creation Guide:Bottle Grenade Creation Guide:Acid Bottle Creation Guide:Plant Bottle Creation Guide:Marine Sphere Bottle Creation Guide:Glistening Coat Creation Guide:Condensed Potion Creation Guide:Cancel Deal.")) {
+		switch(select("藥水製作指南:酒精製作指南:火焰瓶製作指南:酸性瓶製作指南:植物瓶製作指南:海洋之魂瓶製作指南:塗層藥劑製作指南:濃縮藥水製作指南:取消交易。")) {
 		case 1:
 			callsub S_SellManual,7144,100000; //Normal_Potion_Book
 			break;
@@ -126,16 +126,16 @@ alde_alche,24,188,3	script	Guild Dealer	740,{
 			break;
 		case 9:
 			mes "[Gever Al Sharp]";
-			mes "Well then...";
-			mes "Come back if you";
-			mes "ever need to buy";
+			mes "那麼……";
+			mes "如果你還需要";
+			mes "購買任何東西，";
 			mes "a production manual.";
 			close;
 		}
 	case 3:
 		mes "[Gever Al Sharp]";
-		mes "Alright then,";
-		mes "have a good day.";
+		mes "那麼，好吧，";
+		mes "祝你今天愉快。";
 		close;
 	}
 
@@ -145,26 +145,26 @@ S_SellManual:
 
 	if (Zeny < .@zeny_req) {
 		mes "[Gever Al Sharp]";
-		mes "You don't";
-		mes "have enough zeny.";
-		mes "Check how much zeny";
-		mes "you have first.";
+		mes "你沒有";
+		mes "有足夠的 Zeny。";
+		mes "先確認你有多少 Zeny";
+		mes "先確認你的餘額。";
 		close;
 	}
 	mes "[Gever Al Sharp]";
 	mes getitemname(.@item_id) +"?";
-	mes "That'll be "+ .@zeny_req +" zeny.";
+	mes "總共是 "+ .@zeny_req +" zeny.";
 	next;
-	if (select("Purchase.:Quit.") == 1) {
+	if (select("購買。:離開。") == 1) {
 		Zeny = Zeny - .@zeny_req;
 		getitem .@item_id,1;
 		mes "[Gever Al Sharp]";
-		mes "Thank you for";
-		mes "your patronage.";
+		mes "感謝你";
+		mes "的惠顧。";
 		close;
 	}
 	mes "[Gever Al Sharp]";
-	mes "Come again";
-	mes "next time.";
+	mes "歡迎再來";
+	mes "不要再作弊了。";
 	close;
 }

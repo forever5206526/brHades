@@ -60,7 +60,7 @@ prontera,153,353,4	script	Messenger#prince1	105,{
 					mes "Do you really think a celebration is momentous for a nation right now?";
 					next;
 					mes "[Messenger]";
-					mes "Yeah...";
+					mes "是啊……";
 					mes "It's quite natural for you to expect nothing. I still don't know how to express this to you. Don't be too perplexed.";
 					next;
 					mes "[Messenger]";
@@ -201,7 +201,7 @@ prt_castle,117,163,5	script	Inspector#prince	755,{
 		case 2:
 			if (nk_prince == 0) {
 				mes "[Inspector]";
-				mes "I don't think";
+				mes "我想我們";
 				mes "that he is an experienced appraiser...";
 				close;
 			}
@@ -216,7 +216,7 @@ prt_castle,117,163,5	script	Inspector#prince	755,{
 				mes "Checking your qualification is a matter that concerns me.";
 				next;
 				mes "[Inspector]";
-				mes "Hmm...";
+				mes "嗯……";
 				next;
 				mes "[Inspector]";
 				mes "You are an experienced traveler. You have enough strength, but... The Court doesn't choose a person based only on his or her great strength and battle experience.";
@@ -1017,7 +1017,7 @@ prt_castle,117,163,5	script	Inspector#prince	755,{
 				setquest 10004;
 			} else {
 				mes "[Inspector]";
-				mes "Are you sure?";
+				mes "你確定嗎？";
 				mes "Please check on all the princes.";
 			}
 			close;
@@ -1062,7 +1062,7 @@ prt_castle,272,375,4	script	Prince	881,{
 	}
 	if (nk_prince < 5) {
 		mes "[Prince]";
-		mes "Who are you?";
+		mes "你是誰？";
 		mes "I don't think you are eligible";
 		mes "to be entering this room?";
 		next;
@@ -1073,7 +1073,7 @@ prt_castle,272,375,4	script	Prince	881,{
 	}
 	else if (nk_prince == 5) {
 		mes "[Prince]";
-		mes "Who are you?";
+		mes "你是誰？";
 		mes "Someone must have been instructed about the presence of the hidden entrance. Unless... Are you the adventurer appraiser?";
 		next;
 		select("Yes, I am.");
@@ -1132,7 +1132,7 @@ prt_castle,274,372,4	script	Servant#hans	48,{
 		mes "My name is Hans, servant of Prince Erich.";
 		next;
 		mes "[Hans]";
-		mes "What can I do for you?";
+		mes "有什麼可以為你效勞的嗎？";
 		next;
 		switch(select("Prince Erich told me to meet you.:Nothing much.")) {
 		case 1:
@@ -1697,7 +1697,7 @@ prt_castle,391,205,3	script	Prince#poe	993,{
 				break;
 			case 4:
 				mes "[Poe]";
-				mes "Alright,";
+				mes "好吧，";
 				mes "let's meet next at some more exciting and dangerous spot.";
 				if (.@p_a + .@p_b + .@p_c == 3) {
 					completequest 10007;
@@ -1753,7 +1753,7 @@ prt_castle,364,375,4	script	Prince#peter	987,{
 				close;
 			}
 			mes "[Peter]";
-			mes "Never mind.";
+			mes "算了。";
 			mes "I still can't believe my eyes. My prince Ahrum who just passed away...~~";
 			close;
 		}
@@ -1802,7 +1802,7 @@ prt_castle,364,375,4	script	Prince#peter	987,{
 		}
 		else if (nk_prince > 4) {
 			mes "[Prince]";
-			mes "Hello,";
+			mes "你好，";
 			mes "I am Peter, from the family of Heine. I am glad to meet you.";
 			next;
 			mes "[Peter]";
@@ -2242,7 +2242,7 @@ prt_castle,314,373,4	script	Prince#eisen	983,{
 	if (nk_prince < 5) {
 		mes "[Prince]";
 		mes "You are not allowed to be here.";
-		mes "Hmmm...";
+		mes "嗯……";
 		next;
 		mes "[Prince]";
 		mes "Get out of my way.";
@@ -2366,7 +2366,7 @@ prt_castle,314,373,4	script	Prince#eisen	983,{
 				break;
 			case 4:
 				mes "[Ahrum]";
-				mes "Okay...";
+				mes "好的……";
 				mes "as you please.";
 				if (nkprince_eisen == 2) {
 					set nkprince_eisen,3;
@@ -2462,7 +2462,7 @@ prt_castle,368,312,4	script	Prince#ern	985,{
 		}
 		else if (nkprince_eisen == 15) {
 			mes "[Ernst]";
-			mes "Ah...";
+			mes "啊……";
 			mes "Brother Ahrum...";
 			mes "Eigen Ahrum...yes, sir.";
 			next;
@@ -3531,7 +3531,7 @@ OnTouch:
 		next;
 		set nk_prince,9;
 		mes "[" + strcharinfo(0) + "]";
-		mes "Oh no...";
+		mes "糟糕……";
 		close;
 	}
 }

@@ -49,7 +49,7 @@ izlude_in,74,172,4	script	Swordman#swd	119,{
 			mes "warrior, aren't you?";
 			next;
 			mes "[Swordman]";
-			mes "Hmmm...";
+			mes "嗯……";
 			mes "It seems that being";
 			mes "a Swordman is not part";
 			mes "of your destiny. I'm sorry,";

@@ -113,10 +113,10 @@ moc_para01,133,170,4	script	Commander Arquien#e152a1	4_F_EDEN_MASTER,{
 			mes "[Nile]";
 			mes "... What, you're interested again now?";
 			next;
-			if (select("Yes","No.") == 2) {
+			if (select("是","No.") == 2) {
 				cutin "Arquien_n_atnad01.bmp",2;
 				mes "[Nile]";
-				mes "As you wish.";
+				mes "隨你所願。";
 				close3;
 			}
 			cutin "Arquien_n_atnad01.bmp",2;
@@ -338,7 +338,7 @@ moc_para01,133,170,4	script	Commander Arquien#e152a1	4_F_EDEN_MASTER,{
 }
 
 lhz_in01,277,234,3	script	Rekenber Guard#e152i01	4_M_LGTGUARD,{
-	mes "[Rekenber Guard]";
+	mes "[雷根貝勒守衛]";
 	if (ep15_1_atnad < 31) {
 		mes "I am sorry but you cannot enter further without approval.";
 		close;
@@ -566,7 +566,7 @@ lhz_in01,267,257,5	script	Chief Secretary#e152i01	4_M_TATIO,{
 		mes "The last survivor of Verus City, Tatio.W.00H-1.";
 		mes "Simply call him Tatio.";
 		next;
-		npctalk "What?!", "Ian Atnad#ep152i01";
+		npctalk "什麼？！", "Ian Atnad#ep152i01";
 		mes "[Tatio]";
 		mes "Not revealing the contents of the Memory Records by the corporation.";
 		mes "Attacking you at Juperos was all because I wanted to.";
@@ -1019,7 +1019,7 @@ verus01,151,173,3	script	Fruit#Verus	4_F_FRUIT,{
 		next;
 		if (select( "Quit.", "Do it." ) == 1) {
 			mes "[Fruit]";
-			mes "Eh...";
+			mes "呃……";
 			cutin "EP15_2_fru_1.bmp",2;
 			close3;
 		}
@@ -1194,7 +1194,7 @@ un_bunker,363,171,3	script	Alph#Entrance	4_M_BLACKMAN,{
 	}
 	if (ep15_2_bslast == 3) {
 		mes "[Alph]";
-		mes "Um...";
+		mes "嗯……";
 		mes "You're here...";
 		cutin "bu_alp3.bmp",2;
 		next;
@@ -1298,7 +1298,7 @@ un_bunker,388,86,3	script	Alph#Entrance2	4_M_BLACKMAN,{
 		cutin "bu_alp3.bmp",2;
 		next;
 		mes "[Mark]";
-		mes "I see.";
+		mes "我明白了。";
 		mes "There's a door that doesn't seem to belong in a very unnatural location.";
 		cutin "bu_mark1.bmp",0;
 		next;
@@ -1454,7 +1454,7 @@ un_myst,100,190,3	script	Du#Hall	4_M_REDMAN,{
 			cutin "bu_maggi4.bmp",2;
 			next;
 			mes "[Du]";
-			mes "Eh?";
+			mes "咦？";
 			cutin "bu_du5.bmp",2;
 			next;
 			mes "[Mark]";
@@ -1479,7 +1479,7 @@ un_myst,100,190,3	script	Du#Hall	4_M_REDMAN,{
 		cutin "EP15_2_brt_5.bmp",2;
 		next;
 		mes "[Alph]";
-		mes "Ah...";
+		mes "啊……";
 		cutin "bu_alp2.bmp",2;
 		next;
 		mes "[Verity]";
@@ -1712,11 +1712,11 @@ un_myst,209,42,3	script	Tamarin#Lastroom Entrance	4_M_TAMARIN,{
 
 verus01,123,181,3	script	Verity#Warper	4_F_BERRYTEA,{
 	mes "[Verity]";
-	mes "Hello.";
+	mes "你好。";
 	mes "Are you here for the underground bunker investigation?";
 	cutin "EP15_2_brt_2.bmp", 2;
 	next;
-	switch( select( "Yes", "No.", "Use gravity safety device" ) ) {
+	switch( select( "是", "No.", "Use gravity safety device" ) ) {
 	case 1:
 		mes "[Verity]";
 		mes "It seems very dangerous below so please be careful.";
@@ -1750,7 +1750,7 @@ verus01,123,181,3	script	Verity#Warper	4_F_BERRYTEA,{
 	}
 	mes "[Verity]";
 	mes "Is that so?";
-	mes "Hm...";
+	mes "嗯……";
 	cutin "EP15_2_brt_1.bmp",2;
 	close3;
 }
@@ -1787,7 +1787,7 @@ verus03,167,257,5	script	Access Controller Damhw#atnd02	4_M_LGTGUARD,{
 		}
 		mes "[" + .@npc_name$ + "]";
 		mes "Verus City is divided into four large sections.";
-		mes "Did you know?";
+		mes "你知道嗎？";
 		next;
 		mes "[" + .@npc_name$ + "]";
 		mes "The area currently open are the town and plaza.";
@@ -2478,7 +2478,7 @@ verus04,172,149,3	script	Commander Arquien#e152v01	4_F_EDEN_MASTER,{
 			close3;
 		}
 		cutin "Arquien_n_atnad01.bmp",2;
-		mes "Did you bring it?";
+		mes "你帶來了嗎？";
 		mes "Good. Put them together like this...";
 		mes "Put it here...";
 		next;
@@ -2575,7 +2575,7 @@ verus04,172,149,3	script	Commander Arquien#e152v01	4_F_EDEN_MASTER,{
 		cutin "Arquien_n_atnad02.bmp",2;
 		mes "So that crunching noise, wasn't static but the sound of the connecting part cracking?";
 		mes "You can play it if you connect them into 5 again, the content will be preserved...";
-		mes "Anyway...";
+		mes "總之……";
 		next;
 		mes "[Nile]";
 		mes "..The content this time again is peculiar.";
@@ -4229,7 +4229,7 @@ un_bk_q,86,121,4	script	Chemical Substance Specialist Karsten#EP15.2MR	4_M_ALCHE
 			}
 			emotion 1;
 			mes "[Chemical Substance Specialist Karsten]";
-			mes "Who are you?";
+			mes "你是誰？";
 			next;
 			select("I am...");
 			emotion 0;
@@ -4938,7 +4938,7 @@ un_bk_q,276,243,4	script	Nurse Lapplad#EP15.2MR	4_F_BRZ_WOMAN,{
 		next;
 		emotion 10;
 		mes "[Nurse Lapplad]";
-		mes "Um...";
+		mes "嗯……";
 		next;
 		mes "[Nurse Lapplad]";
 		mes "...Ah...";
@@ -5199,7 +5199,7 @@ un_bk_q,279,294,4	script	Transportation Executive Ernon#EP15.2MR	4_M_LGTMAN,{
 		mes "[Transportation Executive Ernon]";
 		mes "^0000FFYou idiots!! Stop wasting material with stupid machines!!^000000.";
 		next;
-		select("Eh?");
+		select("咦？");
 		mes "[Transportation Executive Ernon]";
 		mes "Don't understand? Tell Al in the machine Warehouse";
 		next;
@@ -6294,46 +6294,46 @@ un_bk_q,34,138,4	script	Warehouse Keeper Pik#EP15.2MR	4W_M_03,{
 un_bk_q,91,283,2	script	Guard#EP15.2MR	4_M_HUMAN_02,{
 	callfunc( "F_time_limit_recorder", .@cooldown_status_day,1,0 );
 	if (.@cooldown_status_day[0] == 1) {
-		mes "[Guard]";
+		mes "[守衛]";
 		mes "Hello adventurer?";
 		next;
-		mes "[Guard]";
+		mes "[守衛]";
 		mes "I don't know the reason, but Fresa assigned me here.";
 		close;
 	}
 	if (.@cooldown_status_day[1] == 1) {
-		mes "[Guard]";
+		mes "[守衛]";
 		mes "I always wondered why I was assigned here but now I think I know the reason.";
 		next;
-		mes "[Guard]";
+		mes "[守衛]";
 		mes "It is to watch if the Mechanicians make useless things.";
 		close;
 	}
 	if (.@cooldown_status_day[2] == 1) {
-		mes "[Guard]";
+		mes "[守衛]";
 		mes "The Mechanicians occasionally want to make something.";
 		next;
-		mes "[Guard]";
+		mes "[守衛]";
 		mes "My job is to stop them.";
 		close;
 	}
 	if (.@cooldown_status_day[3] == 1) {
-		mes "[Guard]";
+		mes "[守衛]";
 		mes "I hear patients these days are convulsing and attacking the people around them?";
 		next;
-		mes "[Guard]";
+		mes "[守衛]";
 		mes "The Mechanician constantly convulse saying they want to make something so it's not weird to me.";
 		close;
 	}
 	if (.@cooldown_status_day[4] == 1) {
-		mes "[Guard]";
+		mes "[守衛]";
 		mes "The convulsion of Mechanicians are reaching extremes.";
 		next;
-		mes "[Guard]";
+		mes "[守衛]";
 		mes "They are convulsing so much I may need to call back up.";
 		close;
 	}
-	mes "[Guard]";
+	mes "[守衛]";
 	mes "Hello adventurer?";
 	close;
 }
@@ -6476,7 +6476,7 @@ sec_in02,17,13,4	script	Brigan Helper#1	4_F_HUWOMAN,{
 		case 2:
 			mes "The value of girl friend is " + ep15_2_brigan + ".";
 			next;
-			switch( select( "+1", "-1", "Cancel", "Task start (5)" ) ) {
+			switch( select( "+1", "-1", "取消", "Task start (5)" ) ) {
 			case 1:
 				mes "New Value";
 				mes "Setitem+1";

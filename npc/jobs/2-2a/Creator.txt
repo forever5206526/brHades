@@ -19,95 +19,95 @@
 valkyrie,53,50,3	script	Biochemist#Valkyrie	122,{
 	if (Class == Job_Creator && bioeth == 13 && getskilllv("AM_BIOETHICS") == 0) {
 		mes "[Biochemist]";
-		mes "Ah, have you come to";
-		mes "retrieve the memories";
-		mes "lost to you? Yes, you";
-		mes "must be here for the";
-		mes "secrets of life that";
-		mes "were once yours...";
+		mes "啊，你是來";
+		mes "取回那些";
+		mes "失去的記憶嗎？沒錯，你";
+		mes "一定是為了";
+		mes "生命的祕密而來，";
+		mes "曾經屬於你的記憶……";
 		next;
-		if (select("Yes:No") == 1) {
+		if (select("是:否") == 1) {
 			mes "[Biochemist]";
-			mes "Close your eyes and";
-			mes "put your mind at rest.";
-			mes "We will return to your";
-			mes "past to recollect the";
-			mes "fragments of your lost";
-			mes "memories.";
+			mes "閉上雙眼，";
+			mes "讓心靈平靜下來。";
+			mes "我們將回到你的";
+			mes "過去，重新拾起";
+			mes "那些遺失的記憶";
+			mes "記憶。";
 			next;
 			mes "[Biochemist]";
-			mes "When you open your eyes,";
-			mes "you will clearly remember";
-			mes "the secret of life. You will";
-			mes "also remember the weight of";
-			mes "responsibility in using these";
-			mes "secrets for the right ends...";
+			mes "當你睜開雙眼時，";
+			mes "你就會清楚記起";
+			mes "生命的祕密。你也會";
+			mes "再次想起";
+			mes "運用這些知識的責任";
+			mes "為正確目的運用祕密的責任……";
 			next;
 			skill "AM_BIOETHICS",1,SKILL_PERM;
 			mes "[Biochemist]";
-			mes "Open your eyes...";
-			mes "Now that you have";
-			mes "remembered how to";
-			mes "create artificial life, I only";
-			mes "ask that you treat all of your";
-			mes "creations with respect.";
+			mes "睜開眼睛吧……";
+			mes "現在你已經";
+			mes "重新記起如何";
+			mes "創造人工生命，我只是";
+			mes "我希望你能尊重自己所有的";
+			mes "創造物。";
 			close;
 		}
 		mes "[Biochemist]";
-		mes "If you wish to";
-		mes "retrieve your lost";
+		mes "如果你想";
+		mes "取回失去的";
 		mes "memories, please";
-		mes "come back to me.";
-		mes "The secret to creating";
-		mes "life is no trifling thing...";
+		mes "記憶，請再回來找我。";
+		mes "創造生命的祕密";
+		mes "可不是件小事……";
 		close;
 	}
 	else if (ADVJOB == 0 || Upper != 1) {
 		set .@karma_d,rand(1,10);
 		if (.@karma_d > 4) {
 			mes "[Biochemist]";
-			mes "Congratulations.";
-			mes "Honor to the warriors!";
+			mes "恭喜你。";
+			mes "向勇士致敬！";
 			close;
 		}
 		mes "[Biochemist]";
-		mes "It's strange that";
-		mes "someone like me is here.";
-		mes "But even someone skilled";
-		mes "in the ways of science";
-		mes "can manage to be a hero.";
+		mes "真奇怪，";
+		mes "像我這樣的人竟然會在這裡。";
+		mes "但即使是精通";
+		mes "科學之道的人，";
+		mes "也能成為英雄。";
 		next;
 		mes "[Biochemist]";
-		mes "In this instance,";
-		mes "it's not necessarily";
-		mes "the means I've used, but";
-		mes "the ends for which I've";
-		mes "fought that earned me";
+		mes "在這件事上，";
+		mes "重要的未必是";
+		mes "我使用的方法，而是";
+		mes "我為何而";
+		mes "奮戰，這才讓我獲得";
 		mes "a place in Valhalla...";
 		close;
 	}
 	else if (ADVJOB == Job_Creator && Class == Job_Merchant_High && JobLevel > 39) {
 		mes "[Biochemist]";
-		mes "Yes...";
-		mes "It's about time.";
-		mes "We need more geniuses";
-		mes "like you on Midgard.";
+		mes "是啊……";
+		mes "時候差不多了。";
+		mes "米德加爾特需要更多";
+		mes "像你這樣的天才。";
 		next;
 		mes "[Biochemist]";
-		mes "Would you like to";
+		mes "你願意";
 		mes "become a Biochemist?";
 		next;
-		if (select("No.:Yes.") == 1) {
+		if (select("否。:是。") == 1) {
 			mes "[Biochemist]";
-			mes "When you're ready,";
-			mes "feel free to come back.";
-			mes "Honor to the warriors!";
+			mes "等你準備好了，";
+			mes "隨時歡迎再回來。";
+			mes "向勇士致敬！";
 			close;
 		}
 		if (SkillPoint) {
 			mes "[Biochemist]";
-			mes "It is still possible for you to learn more skills. Please use";
-			mes "all of your remaining Skill Points before returning to me.";
+			mes "你仍然可以學習更多技能。請先用完";
+			mes "所有剩餘技能點，再回來找我。";
 			close;
 		}
 		jobchange Job_Creator;
@@ -115,24 +115,24 @@ valkyrie,53,50,3	script	Biochemist#Valkyrie	122,{
 			skill "AM_BIOETHICS",1,SKILL_PERM;
 		set ADVJOB,0;
 		mes "[Biochemist]";
-		mes "Congratulations!";
+		mes "恭喜你！";
 		mes "As a Biochemist,";
-		mes "I hope you use your";
-		mes "vast knowledge for the";
+		mes "希望你能運用";
+		mes "淵博的知識，為";
 		mes "right purposes.";
 		close;
 	}
 	else {
 		mes "[Biochemist]";
-		mes "Welcome";
-		mes "to Valhalla,";
-		mes "the Hall of Honor.";
+		mes "歡迎";
+		mes "前往瓦爾哈拉，";
+		mes "榮耀殿堂。";
 		next;
 		mes "[Biochemist]";
-		mes "Please make";
-		mes "yourself comfortable";
-		mes "while you are here.";
-		mes "Honor to the warriors!";
+		mes "請讓自己";
+		mes "放鬆自在";
+		mes "趁你還在這裡。";
+		mes "向勇士致敬！";
 		close;
 	}
 }

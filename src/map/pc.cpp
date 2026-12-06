@@ -5,8 +5,10 @@
 
 #include <cmath>
 #include <cstdlib>
+#include <sstream>
 #include <map>
 
+#include <common/encoding.hpp>
 #include <common/cbasetypes.hpp>
 #include <common/core.hpp> // get_svn_revision()
 #include <common/database.hpp>
@@ -2074,11 +2076,11 @@ bool pc_authok(map_session_data *sd, uint32 login_id2, time_t expiration_time, i
 	sd->die_counter=-1;
 
 	//display login notice
-	ShowInfo("'" CL_WHITE "%s" CL_RESET "' logged in."
-	         " (AID/CID: '" CL_WHITE "%d/%d" CL_RESET "',"
-	         " IP: '" CL_WHITE "%d.%d.%d.%d" CL_RESET "',"
-	         " Group '" CL_WHITE "%d" CL_RESET "').\n",
-	         sd->status.name, sd->status.account_id, sd->status.char_id,
+	std::string display_character_name;
+	if (!hadepanda_codepage_to_utf8(sd->status.name, 0, display_character_name))
+		display_character_name = sd->status.name;
+	ShowInfo("玩家「" CL_WHITE "%s" CL_RESET "」已登入（帳號 ID：" CL_WHITE "%d" CL_RESET "，角色 ID：" CL_WHITE "%d" CL_RESET "，IP：" CL_WHITE "%d.%d.%d.%d" CL_RESET "，群組：" CL_WHITE "%d" CL_RESET "）。\n",
+	         display_character_name.c_str(), sd->status.account_id, sd->status.char_id,
 	         CONVIP(ip), sd->group_id);
 	// Send friends list
 	clif_friendslist_send( *sd );
@@ -2199,23 +2201,11 @@ void pc_reg_received(map_session_data *sd)
 	sd->die_counter = static_cast<int>(pc_readglobalreg(sd, add_str(PCDIECOUNTER_VAR)));
 
 	sd->langtype = static_cast<int>(pc_readaccountreg(sd, add_str(LANGTYPE_VAR)));
-	if (msg_checklangtype(sd->langtype,true) < 0)
-		sd->langtype = 0; //invalid langtype reset to default
-#ifdef TRANSLATION_API
-	std::unordered_map<unsigned char, std::string> ISO639_map = {
-		{0, "en"},
-		{1, "ru"},
-		{2, "es"},
-		{3, "de"},
-		{4, "zh-CN"},
-		{5, "mg"},
-		{6, "id"},
-		{7, "fr"},
-		{8, "pt"},
-		{9, "th"},
-	};
-	sd->translation_api.translate_langtype = ISO639_map[sd->langtype];
-#endif
+	if (sd->langtype == 0 || msg_checklangtype(sd->langtype, true) < 0) {
+		sd->langtype = 4; // HadePanda 預設並僅使用繁體中文（TWN）。
+		pc_setaccountreg(sd, add_str(LANGTYPE_VAR), sd->langtype);
+	}
+
 	// Cash shop
 	sd->cashPoints = static_cast<int>(pc_readaccountreg(sd, add_str(CASHPOINT_VAR)));
 	sd->kafraPoints = static_cast<int>(pc_readaccountreg(sd, add_str(KAFRAPOINT_VAR)));
@@ -14256,18 +14246,21 @@ void pc_readdb(void) {
 // Read MOTD on startup. [Valaris]
 int32 pc_read_motd(void)
 {
-	FILE* fp;
 	// clear old MOTD
 	memset(motd_text, 0, sizeof(motd_text));
 
-	// read current MOTD
-	if( ( fp = fopen(motd_txt, "r") ) != nullptr )
-	{
+	std::string motdText;
+	if (hadepanda_read_text_file(motd_txt, motdText)) {
 		uint32 entries = 0;
 		char buf[CHAT_SIZE_MAX];
-
-		while( entries < MOTD_LINE_SIZE && fgets(buf, CHAT_SIZE_MAX, fp) )
-		{
+		std::istringstream stream(motdText);
+		std::string rawLine;
+		while (entries < MOTD_LINE_SIZE && std::getline(stream, rawLine)) {
+			if (rawLine.size() >= CHAT_SIZE_MAX) {
+				ShowWarning("公告檔存在過長的資料行，已略過。\n");
+				continue;
+			}
+			safestrncpy(buf, rawLine.c_str(), sizeof(buf));
 			uint32 lines = 0;
 			size_t len;
 			lines++;
@@ -14289,11 +14282,11 @@ int32 pc_read_motd(void)
 			safestrncpy(motd_text[entries], buf, CHAT_SIZE_MAX);
 			entries++;
 		}
-		fclose(fp);
-		ShowStatus("Concluida a leitura de '" CL_WHITE "%u" CL_RESET "' entradas em '" CL_WHITE "%s" CL_RESET "'.\n", entries, motd_txt);
+
+		ShowStatus("已完成讀取 '" CL_WHITE "%u" CL_RESET "'筆資料，來源： '" CL_WHITE "%s" CL_RESET "'.\n", entries, motd_txt);
 	}
 	else
-		ShowWarning("Arquivo '" CL_WHITE "%s" CL_RESET "' nao encontrado.\n", motd_txt);
+		ShowWarning("公告檔不存在或無法辨識編碼：%s。\n", motd_txt);
 
 	return 0;
 }

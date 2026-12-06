@@ -176,8 +176,8 @@ malangdo,221,174,6	script	Holink#mal_cash	559,{
 		mes "[Holink]";
 		emotion ET_FRET;
 		mes "Wait a second...";
-		mes "Do you think I'm stupid?!";
-		mes "You switched the item while I wasn't looking! Get out of here!";
+		mes "你以為我傻嗎？！";
+		mes "你趁我沒注意時偷偷換了物品！給我滾出去！";
 		close;
 	}
 

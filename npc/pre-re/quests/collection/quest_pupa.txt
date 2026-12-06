@@ -34,7 +34,7 @@ gef_fild04,191,54,3	script	Halgus#Pupa_Hunt	123,{
 				mes "Are you sure that you want to stop hunting?";
 				mes "Any progress that you've made will be erased";
 				next;
-				switch(select("Yes:No")) {
+				switch(select("是:否")) {
 				case 1:
 					mes "[Halgus]";
 					mes "Ok then, well come back here if you change your mind.";
@@ -75,7 +75,7 @@ gef_fild04,191,54,3	script	Halgus#Pupa_Hunt	123,{
 				mes "Are you sure that you want to stop hunting?";
 				mes "Any progress that you've made will be erased";
 				next;
-				switch(select("Yes:No")) {
+				switch(select("是:否")) {
 				case 1:
 					mes "[Halgus]";
 					mes "Ok then, well come back here if you change your mind.";
@@ -117,7 +117,7 @@ gef_fild04,191,54,3	script	Halgus#Pupa_Hunt	123,{
 				mes "Are you sure that you want to stop hunting?";
 				mes "Any progress that you've made will be erased";
 				next;
-				switch(select("Yes:No")) {
+				switch(select("是:否")) {
 				case 1:
 					mes "[Halgus]";
 					mes "Ok then, well come back here if you change your mind.";
@@ -188,7 +188,7 @@ gef_fild04,191,54,3	script	Halgus#Pupa_Hunt	123,{
 				case 2:
 					// Kill Count Quest
 					mes "[Halgus]";
-					mes "Thank you so much!";
+					mes "真的非常感謝你！";
 					mes "How many would you like to get rid of?";
 					next;
 					switch(select("50 Pupa:100 Pupa:150 Pupa")) {

@@ -628,7 +628,7 @@
 			else {
 				mes "[" + .@name$ + "]";
 				mes "Greetings, master.";
-				mes "I am " + .@name$ + ", one of the four";
+				mes "我是 " + .@name$ + ", one of the four";
 				mes "Great Sages, and I am here";
 				mes "to serve you under the orders";
 				mes "of wise and benevolent";
@@ -715,7 +715,7 @@
 			if (countitem(7234) > 0) {
 				if (BaseJob == Job_Knight) {
 					mes "[" + .@name$ + "]";
-					mes "Hello," + strcharinfo(0) + ".";
+					mes "你好，" + strcharinfo(0) + ".";
 					mes "So you were the one chosen";
 					mes "by your guild master? I see.";
 					mes "You should deliver that Spirit";
@@ -729,7 +729,7 @@
 					mes "useless unless it is in the";
 					mes "hands of a Knight or Lord";
 					mes "Knight. You should speak";
-					mes "to " + .@name2$ + " to learn more.";
+					mes "前往 " + .@name2$ + " to learn more.";
 					close;
 				}
 			}
@@ -752,7 +752,7 @@
 				}
 				else if (BaseJob == Job_Blacksmith) {
 					mes "[" + .@name$ + "]";
-					mes "Hello," + strcharinfo(0) + ".";
+					mes "你好，" + strcharinfo(0) + ".";
 					mes "Ah, I see that you have";
 					mes "the Spirit of Charge.";
 					mes "Heh heh, it's always exciting";
@@ -774,7 +774,7 @@
 			else if (countitem(7237) > 0) {
 				if ((guildrelay_q == 87) && (BaseJob == Job_Blacksmith)) {
 					mes "[" + .@name$ + "]";
-					mes "Hello," + strcharinfo(0) + ".";
+					mes "你好，" + strcharinfo(0) + ".";
 					mes "I commend you on your work.";
 					mes "Please give that spirit to";
 					mes "the next person so that the";
@@ -809,7 +809,7 @@
 			else if (countitem(7238) > 0) {
 				if ((guildrelay_q == 86) && (BaseJob == Job_Alchemist)) {
 					mes "[" + .@name$ + "]";
-					mes "Hello," + strcharinfo(0) + ".";
+					mes "你好，" + strcharinfo(0) + ".";
 					mes "I commend you on your work.";
 					mes "Please give that spirit to";
 					mes "the next person so that the";
@@ -887,7 +887,7 @@
 			else if (countitem(7241) > 0) {
 				if ((guildrelay_q == 71) && (BaseJob == Job_Sage)) {
 					mes "[" + .@name$ + "]";
-					mes "Hello," + strcharinfo(0) + ".";
+					mes "你好，" + strcharinfo(0) + ".";
 					mes "I commend you on your work.";
 					mes "Please give that spirit to";
 					mes "the next person so that the";
@@ -925,7 +925,7 @@
 			else if (countitem(7242) > 0) {
 				if ((guildrelay_q == 72) && ((BaseJob == Job_Bard) || (BaseJob == Job_Dancer))) {
 					mes "[" + .@name$ + "]";
-					mes "Hello," + strcharinfo(0) + ".";
+					mes "你好，" + strcharinfo(0) + ".";
 					mes "I commend you on your work.";
 					mes "Please give that spirit to";
 					mes "the next person so that the";
@@ -963,7 +963,7 @@
 			else if (countitem(7244) > 0) {
 				if ((guildrelay_q == 74) && (BaseJob == Job_Assassin)) {
 					mes "[" + .@name$ + "]";
-					mes "Greetings, " + strcharinfo(0) + ",";
+					mes "您好，" + strcharinfo(0) + ",";
 					mes "did you rest well? Please";
 					mes "give that spirit to the next";
 					mes "person so that the testing";
@@ -1045,7 +1045,7 @@
 			else if (countitem(7247) > 0) {
 				if ((guildrelay_q == 95) && (BaseJob == Job_Priest)) {
 					mes "[" + .@name$ + "]";
-					mes "Hello," + strcharinfo(0) + ".";
+					mes "你好，" + strcharinfo(0) + ".";
 					mes "I commend you on your work.";
 					mes "Please give that spirit to";
 					mes "the next person so that the";
@@ -1080,7 +1080,7 @@
 			else if (countitem(7249) > 0) {
 				if ((guildrelay_q == 98) && (BaseJob == Job_Priest)) {
 					mes "[" + .@name$ + "]";
-					mes "Hello," + strcharinfo(0) + ".";
+					mes "你好，" + strcharinfo(0) + ".";
 					mes "I commend you on your work.";
 					mes "Please give that spirit to";
 					mes "the next person so that the";
@@ -1115,7 +1115,7 @@
 			else if (countitem(7250) > 0) {
 				if ((guildrelay_q == 96) && (BaseJob == Job_Crusader)) {
 					mes "[" + .@name$ + "]";
-					mes "Hello," + strcharinfo(0) + ".";
+					mes "你好，" + strcharinfo(0) + ".";
 					mes "I commend you on your work.";
 					mes "Please give that spirit to";
 					mes "the next person so that the";
@@ -1200,7 +1200,7 @@
 			switch(select("No, not really...:I was invited by the guild master.")) {
 			case 1:
 				mes "[" + .@name$ + "]";
-				mes "Oh, really?";
+				mes "哦，真的嗎？";
 				mes "That's too bad...";
 				mes "My apologies, but";
 				mes "I can't allow strangers";
@@ -1783,7 +1783,7 @@
 		else {
 			if ((BaseJob == Job_Sage) && (countitem(7240) > 0)) {
 				mes "[" + .@name$ + "]";
-				mes "I see that you've brought";
+				mes "我看到你帶來了";
 				mes "the ^42426FSpirit of Trust^000000. Now, the";
 				mes "first thing I want you to do is";
 				mes "to build the trust between you";
@@ -2738,7 +2738,7 @@
 				mes "Ok, take this and give to";
 				mes "Crusader or Paladin";
 				mes "who is in our guild.";
-				mes "Good luck!";
+				mes "祝你好運！";
 				set guildrelay_q,98;
 				getitem 7249,1; //Soul_Of_Service
 				close;
@@ -2870,7 +2870,7 @@
 				switch(rand(1,3)) {
 				case 1:
 					mes "[" + .@name$ + "]";
-					mes "Please bring";
+					mes "請把";
 					mes "^FF000030 Dokebi Horns^000000,";
 					mes "^FF000030 Fish Tails^000000, and";
 					mes "^FF000030 Celestial Robes^000000.";
@@ -2881,7 +2881,7 @@
 					close;
 				case 2:
 					mes "[" + .@name$ + "]";
-					mes "Please bring";
+					mes "請把";
 					mes "^FF000030 Rainbow Shells^000000,";
 					mes "^FF000030 Elastic Bands^000000, and";
 					mes "^FF000030 Horrendous Hairs^000000.";
@@ -2892,7 +2892,7 @@
 					close;
 				case 3:
 					mes "[" + .@name$ + "]";
-					mes "Please bring";
+					mes "請把";
 					mes "^FF000030 Worn-out Kimonos^000000,";
 					mes "^FF000030 Anolian Skins^000000, and";
 					mes "^FF000030 PecoPeco Feathers^000000.";
@@ -2943,7 +2943,7 @@
 			}
 			if ((BaseJob == Job_Monk) && (guildrelay_q == 24)) {
 				mes "[" + .@name$ + "]";
-				mes "Please bring";
+				mes "請把";
 				mes "^FF000030 Rainbow Shells^000000,";
 				mes "^FF000030 Elastic Bands^000000, and";
 				mes "^FF000030 Horrendous Hairs^000000.";
@@ -2968,7 +2968,7 @@
 			}
 			if ((BaseJob == Job_Monk) && (guildrelay_q == 94)) {
 				mes "[" + .@name$ + "]";
-				mes "Please bring";
+				mes "請把";
 				mes "^FF000030 Worn-out Kimonos^000000,";
 				mes "^FF000030 Anolian Skins^000000, and";
 				mes "^FF000030 PecoPeco Feathers^000000.";

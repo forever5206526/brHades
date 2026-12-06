@@ -20,7 +20,7 @@ sp_cor,152,158,4	script	Butterfly Merchant#sp_cor	4_M_ORIENT01,{
 
 sp_cor,136,156,3	script	Grace Operator#ext162	4_M_REPAIR,{
 	mes "[Grace Operator]";
-	mes "Hello.";
+	mes "你好。";
 	mes "We have ^4d4dffGrace^000000 equipment that can be exchanged for " + mesitemlink( 25723 ) + ".";
 	mes "I will guide you to exchange items according to your job.";
 	close2;
@@ -374,7 +374,7 @@ sp_cor,111,130,3	script	Elyumina#rm171_4	4_EP17_ELYUMINA,{
 		mes "Alright, " + getitemname(.@id) + ", right? Do you really want to trade it for 50 Cor Cores?";
 		next;
 		cutin "",255;
-		if (select( "Exchange.", "Do not exchange." ) == 2) {
+		if (select( "兌換", "Do not exchange." ) == 2) {
 			cutin "ep171_elyumina03",0;
 			mes "[Elyumina]";
 			mes "Hey, are you kidding me? Hey, I tried to be nice!";

@@ -21,31 +21,31 @@
 
 prontera,73,140,0	script	Milk Vendor	86,{
 	if (checkweight(1201,1) == 0) {
-		mes "^3355FFJust a minute!";
-		mes "I can't offer any of my";
-		mes "services to you because";
-		mes "you're carrying too much";
-		mes "stuff. Put your extra items in";
-		mes "Kafra Storage and come again~";
+		mes "^3355FF請等一下！";
+		mes "我無法提供任何";
+		mes "為你提供服務，因為";
+		mes "你攜帶的物品太多了";
+		mes "物品。請先把多餘物品放進";
+		mes "請先存入卡普拉倉庫，再回來～";
 		close;
 	}
 	mes "[Milk Vendor]";
-	mes "Hey, hey...";
-	mes "If you bring me";
+	mes "嘿，嘿……";
+	mes "如果你帶給我";
 	mes "1 Empty Bottle and";
-	mes "15 Zeny, I'll exchange";
-	mes "them for 1 Milk. How";
-	mes "does that sound?";
+	mes "我可以用 15 Zeny 交換";
+	mes "我就用 1 瓶牛奶和你交換。如何？";
+	mes "你覺得如何？";
 	next;
-	if (select("Exchange all empty bottles.:Cancel") == 1) {
+	if (select("交換所有空瓶。:取消") == 1) {
 		if (countitem(713) <= 0) {
 			mes "[Milk Vendor]";
 			mes "Hey...";
-			mes "You don't have";
-			mes "any Empty Bottles.";
-			mes "I can't really give you";
-			mes "this milk any other";
-			mes "way, you know...";
+			mes "你沒有足夠的";
+			mes "空瓶嗎？";
+			mes "我真的無法給你";
+			mes "這種牛奶與其他";
+			mes "，你懂的……";
 			close;
 		}
 		set .@bottles,countitem(713);
@@ -53,22 +53,22 @@ prontera,73,140,0	script	Milk Vendor	86,{
 		set .@total_cost,.@bottles * 15;
 		if (Zeny < .@Total_cost) {
 			mes "[Milk Vendor]";
-			mes "Oh, whoa~!";
-			mes "You don't have enough";
-			mes "zeny to exchange all";
-			mes "these Empty Bottles for";
-			mes "Milk. You need to have";
+			mes "哦，哇～！";
+			mes "你的數量不足";
+			mes " Zeny，交換所有";
+			mes "這些空瓶換成";
+			mes "牛奶。你必須先有";
 			mes "at least " + .@total_cost + " zeny.";
 			close;
 		}
 		if (MaxWeight - Weight < .@total_weight) {
 			mes "[Milk Vendor]";
-			mes "Hmm...";
-			mes "Would you make";
-			mes "a little more room";
-			mes "in your inventory";
-			mes "before I give you";
-			mes "all of this milk?";
+			mes "嗯……";
+			mes "可以請你先";
+			mes "騰出一些空間";
+			mes "讓物品欄";
+			mes "有足夠空間，這樣我才能給你";
+			mes "這些牛奶嗎？";
 			close;
 		}
 		set Zeny, Zeny-.@total_cost;

@@ -176,7 +176,7 @@ dali02,134,119,5	script	Historian Shep#tnm01	4_F_NOVICE,{
 	next;
 	mes "[Shep]";
 	mes "Rewards will be different depending on your time.";
-	mes "Good luck!";
+	mes "祝你好運！";
 	next;
 	if (select( "Trust me!", "Cancel my reservation" ) == 1) {
 		mes "[Shep]";

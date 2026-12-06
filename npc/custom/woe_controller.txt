@@ -216,8 +216,8 @@ OnMinute00:
 
 function Disp_Owner {
 	set .@o, getcastledata(getarg(0),1);
-	if (.@o) announce "The ["+getcastlename(getarg(0))+"] castle "+((getarg(1))?"has been conquered":"is currently held")+" by the ["+getguildname(.@o)+"] guild.",bc_all|bc_woe;
-	else announce "The ["+getcastlename(getarg(0))+"] castle is currently unoccupied.",bc_all|bc_woe;
+	if (.@o) announce "公會 ["+getcastlename(getarg(0))+"] castle "+((getarg(1))?"has been conquered":"is currently held")+" by the ["+getguildname(.@o)+"] 公會。",bc_all|bc_woe;
+	else announce "公會 ["+getcastlename(getarg(0))+"] 城堡目前無人佔領。",bc_all|bc_woe;
 	return;
 }
 function Add_Zero {
@@ -511,7 +511,7 @@ while(1) {
 					set .@Castle, .@Castle^(1<<(.@i-1));
 				else {
 					mes "[New Session]";
-					mes "Are you sure?";
+					mes "你確定嗎？";
 					next;
 					switch(select(" ~ ^0055FFAdd session...^000000: ~ Continue selecting castles...: ~ ^777777Cancel^000000")) {
 					case 1:

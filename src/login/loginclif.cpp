@@ -59,11 +59,11 @@ static void logclif_auth_ok(struct login_session_data* sd) {
 	}
 
 	if( login_config.group_id_to_connect >= 0 && sd->group_id != login_config.group_id_to_connect ) {
-		ShowStatus("Conexao recusada: o ID de grupo necessario para conexao e %d (conta: %s, grupo: %d).\n", login_config.group_id_to_connect, sd->userid, sd->group_id);
+		ShowStatus("連線遭拒：所需群組 ID 為 %d （帳號：%s，群組：%d）。\n", login_config.group_id_to_connect, sd->userid, sd->group_id);
 		logclif_sent_auth_result(fd,1); // server closed
 		return;
 	} else if( login_config.min_group_id_to_connect >= 0 && login_config.group_id_to_connect == -1 && sd->group_id < login_config.min_group_id_to_connect ) {
-		ShowStatus("Conexao recusada: o ID de grupo minimo necessario para conexao e %d (conta: %s, grupo: %d).\n", login_config.min_group_id_to_connect, sd->userid, sd->group_id);
+		ShowStatus("連線遭拒：最低所需群組 ID 為 %d （帳號：%s，群組：%d）。\n", login_config.min_group_id_to_connect, sd->userid, sd->group_id);
 		logclif_sent_auth_result(fd,1); // server closed
 		return;
 	}
@@ -75,7 +75,7 @@ static void logclif_auth_ok(struct login_session_data* sd) {
 
 	if( server_num == 0 )
 	{// if no char-server, don't send void list of servers, just disconnect the player with proper message
-		ShowStatus("Conexao recusada: nao ha nenhum char-server online (conta: %s).\n", sd->userid);
+		ShowStatus("連線遭拒：目前沒有角色伺服器在線 （帳號：%s）。\n", sd->userid);
 		logclif_sent_auth_result(fd,1); // server closed
 		return;
 	}
@@ -109,7 +109,7 @@ static void logclif_auth_ok(struct login_session_data* sd) {
 	}
 
 	login_log(ip, sd->userid, 100, "login ok");
-	ShowStatus("Conexao da conta '%s' aceita.\n", sd->userid);
+	ShowStatus("帳號 '%s' 的連線已接受。\n", sd->userid);
 
 	PACKET_AC_ACCEPT_LOGIN* p = reinterpret_cast<PACKET_AC_ACCEPT_LOGIN*>( packet_buffer );
 
@@ -273,7 +273,7 @@ static bool logclif_parse_reqauth_raw( int32 fd, login_session_data& sd ){
 	safestrncpy( sd.userid, p->username, sizeof( sd.userid ) );
 	sd.clienttype = p->clienttype;
 
-	ShowStatus( "Solicitacao de conexao de %s (ip: %s)\n", sd.userid, ip );
+	ShowStatus( "收到來自 %s 的連線要求（IP：%s）\n", sd.userid, ip );
 	safestrncpy( sd.passwd, p->password, PASSWD_LENGTH );
 
 	if( login_config.use_md5_passwds ){
@@ -304,7 +304,7 @@ static bool logclif_parse_reqauth_md5( int32 fd, login_session_data& sd ){
 	safestrncpy( sd.userid, p->username, sizeof( sd.userid ) );
 	sd.clienttype = p->clienttype;
 
-	ShowStatus( "Solicitacao de conexao (modo passwdenc) de %s (ip: %s)\n", sd.userid, ip );
+	ShowStatus( "收到來自 %s 的連線要求（密碼加密模式，IP：%s）\n", sd.userid, ip );
 	bin2hex( sd.passwd, p->passwordMD5, sizeof( p->passwordMD5 ) ); // raw binary data here!
 
 	sd.passwdenc = PASSWORDENC;
@@ -338,7 +338,7 @@ static bool logclif_parse_reqauth_sso( int32 fd, login_session_data& sd ){
 	safestrncpy( sd.userid, p->username, sizeof( sd.userid ) );
 	sd.clienttype = p->clienttype;
 
-	ShowStatus( "Solicitacao de conexao (modo SSO) de %s (ip: %s)\n", sd.userid, ip );
+	ShowStatus( "收到來自 %s 的連線要求（SSO 模式，IP：%s）\n", sd.userid, ip );
 	// Shinryo: For the time being, just use token as password.
 	safestrncpy( sd.passwd, p->token, token_length + 1 );
 
@@ -418,7 +418,7 @@ static int32 logclif_parse_reqcharconnec(int32 fd, struct login_session_data *sd
 		new_ = RFIFOW(fd,84);
 		RFIFOSKIP(fd,86);
 
-		ShowInfo("Solicitacao de conexao do char-server '%s' @ %u.%u.%u.%u:%u (conta: '%s', ip: '%s')\n", server_name, CONVIP(server_ip), server_port, sd->userid, ip);
+		ShowInfo("角色伺服器連線要求 '%s' @ %u.%u.%u.%u:%u（帳號： '%s'，IP：'%s'）\n", server_name, CONVIP(server_ip), server_port, sd->userid, ip);
 		sprintf(message, "charserver - %s@%u.%u.%u.%u:%u", server_name, CONVIP(server_ip), server_port);
 		login_log(session[fd]->client_addr, sd->userid, 100, message);
 
@@ -429,7 +429,7 @@ static int32 logclif_parse_reqcharconnec(int32 fd, struct login_session_data *sd
 			sd->account_id < ARRAYLENGTH(ch_server) &&
 			!session_isValid(ch_server[sd->account_id].fd) )
 		{
-			ShowStatus("Conexao do char-server '%s' aceita.\n", server_name);
+			ShowStatus("角色伺服器 '%s' 的連線已接受。\n", server_name);
 			safestrncpy(ch_server[sd->account_id].name, server_name, sizeof(ch_server[sd->account_id].name));
 			ch_server[sd->account_id].fd = fd;
 			ch_server[sd->account_id].ip = server_ip;
@@ -450,7 +450,7 @@ static int32 logclif_parse_reqcharconnec(int32 fd, struct login_session_data *sd
 		}
 		else
 		{
-			ShowNotice("Conexao do char-server '%s' RECUSADA.\n", server_name);
+			ShowNotice("角色伺服器 '%s' 的連線遭拒絕。\n", server_name);
 			WFIFOHEAD(fd,3);
 			WFIFOW(fd,0) = 0x2711;
 			WFIFOB(fd,2) = 3;
@@ -512,7 +512,7 @@ int32 logclif_parse(int32 fd) {
 
 	if( session[fd]->flag.eof )
 	{
-		ShowInfo("Conexao fechada de '" CL_WHITE "%s" CL_RESET "'.\n", ip);
+		ShowInfo("已關閉來自 '" CL_WHITE "%s" CL_RESET "'.\n", ip);
 		do_close(fd);
 		return 0;
 	}
@@ -521,7 +521,7 @@ int32 logclif_parse(int32 fd) {
 		// Perform ip-ban check
 		if( login_config.ipban && ipban_check(ipl) )
 		{
-			ShowStatus("Conexao recusada: IP nao autorizado (negar/permitir, ip: %s).\n", ip);
+			ShowStatus("連線遭拒：IP 未獲授權（拒絕／允許清單，IP：%s）。\n", ip);
 			login_log(ipl, "unknown", -3, "ip banned");
 
 			logclif_auth_failed( fd, 3 ); // 3 = Rejected from Server

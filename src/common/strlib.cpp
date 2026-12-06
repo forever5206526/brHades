@@ -2,9 +2,12 @@
 // For more information, see LICENCE in the main folder
 
 #include "strlib.hpp"
+#include "encoding.hpp"
 
 #include <algorithm>
 #include <cstdlib>
+#include <cstring>
+#include <string>
 
 #include "cbasetypes.hpp"
 #include "malloc.hpp"
@@ -234,7 +237,7 @@ int32 e_mail_check(char* email)
 
 //--------------------------------------------------
 // Return numerical value of a switch configuration
-// on/off, english, fran�ais, deutsch, espa�ol, portuguese
+// on/off, english, français, deutsch, español, portuguese
 //--------------------------------------------------
 int32 config_switch(const char* str)
 {
@@ -885,88 +888,77 @@ const char* skip_escaped_c(const char* p)
  * @return true on success, false if file could not be opened
  */
 bool sv_readdb( const char* directory, const char* filename, char delim, size_t mincols, size_t maxcols, size_t maxrows, bool (*parseproc)( char* fields[], size_t columns, size_t current ), bool silent ){
-	FILE* fp;
 	int32 lines = 0;
 	size_t entries = 0;
-	char** fields; // buffer for fields ([0] is reserved)
-	char path[1024], *line;
-	const short colsize=512;
+	char** fields;
+	char path[1024];
+	const short colsize = 512;
 
 	snprintf(path, sizeof(path), "%s/%s", directory, filename);
 
-	// open file
-	fp = fopen(path, "r");
-	if( fp == nullptr )
-	{
-		if(silent == 0) ShowError("sv_readdb: can't read %s\n", path);
+	// Use the shared binary reader while keeping legacy callback byte encoding.
+	std::string fileText;
+	if (!hadepanda_read_text_file(path, fileText)) {
+		if (silent == 0)
+			ShowError("無法讀取資料檔：%s\n", path);
 		return false;
 	}
 
-	// allocate enough memory for the maximum requested amount of columns plus the reserved one
-	size_t nb_cols = maxcols + 1;
-	fields = (char**)aMalloc(nb_cols*sizeof(char*));
-	line = (char*)aMalloc(nb_cols*colsize);
+	// Preserve the legacy fgets-sized chunks and callback buffer dimensions.
+	const size_t nb_cols = maxcols + 1;
+	const size_t lineCapacity = nb_cols * static_cast<size_t>(colsize);
+	const size_t maxChunk = maxcols * static_cast<size_t>(colsize) - 1;
+	fields = (char**)aMalloc(nb_cols * sizeof(char*));
+	char* line = (char*)aMalloc(lineCapacity);
 
-	// process rows one by one
-	while( fgets( line, static_cast<int>( maxcols * colsize ), fp ) ){
+	size_t offset = 0;
+	while (offset < fileText.size()) {
+		const size_t newline = fileText.find('\n', offset);
+		const size_t physicalEnd = (newline == std::string::npos) ? fileText.size() : newline + 1;
+		const size_t chunkLength = std::min(physicalEnd - offset, maxChunk);
+		if (chunkLength == 0)
+			break;
+		std::memcpy(line, fileText.data() + offset, chunkLength);
+		line[chunkLength] = '\0';
+		offset += chunkLength;
+
 		char *match;
 		lines++;
-
-		if( ( match = strstr(line, "//") ) != nullptr )
-		{// strip comments
+		if ((match = strstr(line, "//")) != nullptr)
 			match[0] = 0;
-		}
-
-		//trim(line); //TODO: strip trailing whitespace
-		//trim2(line,1); //removing trailing actually break mob_skill_db
-		if( line[0] == '\0' || line[0] == '\n' || line[0] == '\r')
+		if (line[0] == '\0' || line[0] == '\n' || line[0] == '\r')
 			continue;
 
 		bool error;
-		size_t columns = sv_split( line, strlen( line ), 0, delim, fields, nb_cols, SV_TERMINATE_LF|SV_TERMINATE_CRLF, error );
-
-		if( error ){
-			ShowError( "sv_readdb: error in line %d of \"%s\".\n", lines, path );
+		size_t columns = sv_split(line, strlen(line), 0, delim, fields, nb_cols, SV_TERMINATE_LF | SV_TERMINATE_CRLF, error);
+		if (error) {
+			ShowError("資料檔 \"%s\" 第 %d 行格式錯誤。\n", path, lines);
 			continue;
 		}
-
-		if( columns < mincols )
-		{
-			ShowError("sv_readdb: Insufficient columns in line %d of \"%s\" (found %zu, need at least %lu).\n", lines, path, columns, mincols);
-			continue; // not enough columns
+		if (columns < mincols) {
+			ShowError("資料檔 \"%s\" 第 %d 行欄位不足（目前 %zu 個，至少需要 %zu 個）。\n", path, lines, columns, mincols);
+			continue;
 		}
-		if( columns > maxcols )
-		{
-			ShowError("sv_readdb: Too many columns in line %d of \"%s\" (found %zu, maximum is %lu).\n", lines, path, columns, maxcols );
-			continue; // too many columns
+		if (columns > maxcols) {
+			ShowError("資料檔 \"%s\" 第 %d 行欄位過多（目前 %zu 個，最多允許 %zu 個）。\n", path, lines, columns, maxcols);
+			continue;
 		}
-		if( entries == maxrows )
-		{
-			ShowError("sv_readdb: Reached the maximum allowed number of entries (%lu) when parsing file \"%s\".\n", maxrows, path);
+		if (entries == maxrows) {
+			ShowError("資料檔 \"%s\" 超過最大資料筆數限制（%zu 筆）。\n", path, maxrows);
 			break;
 		}
-
-		// parse this row
-		if( !parseproc(fields+1, columns, entries) )
-		{
-			ShowError("sv_readdb: Could not process contents of line %d of \"%s\".\n", lines, path);
-                        //perhaps call a provided function to clean entries if we have fail
-                        //clearproc(fields+1, columns, entries)
-			continue; // invalid row contents
+		if (!parseproc(fields + 1, columns, entries)) {
+			ShowError("資料檔 \"%s\" 第 %d 行資料解析失敗。\n", path, lines);
+			continue;
 		}
-
-		// success!
 		entries++;
 	}
 
 	aFree(fields);
 	aFree(line);
-	fclose(fp);
-	ShowStatus("Concluida a leitura das entradas '" CL_WHITE "%zu" CL_RESET "' em '" CL_WHITE "%s" CL_RESET "'.\n", entries, path);
-
+	ShowStatus("已完成讀取 '" CL_WHITE "%zu" CL_RESET "' 筆資料，來源：'" CL_WHITE "%s" CL_RESET "'。\n", entries, path);
 	return true;
 }
-
 
 /////////////////////////////////////////////////////////////////////
 // StringBuf - dynamic string

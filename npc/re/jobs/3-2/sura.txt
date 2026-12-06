@@ -75,14 +75,14 @@ ve_in,237,125,0	script	King Crab#job_shu	107,{
 		donpcevent "???#bcmd::OnEnable";
 		next;
 		mes "[???]";
-		mes "Hey, there.";
+		mes "嗨，你好。";
 		mes "I've been watching you, making a ruckus like you own this place.";
 		next;
 		mes "[???]";
 		mes "It's too noisy. So if you want to say that nonsense again, go home.";
 		next;
 		mes "[Sludge Worm]";
-		mes "What?!";
+		mes "什麼？！";
 		mes "I don't know who you are but you must've lost your mind!";
 		mes "Do you have any idea who my boss is?!!";
 		next;
@@ -307,7 +307,7 @@ ve_in,98,159,0	script	Fighter#job_shu	484,{
 		mes "So you can beat me, too?";
 		next;
 		mes "["+strcharinfo(0)+"]";
-		mes "No...";
+		mes "不……";
 		mes "I guess that's too much...";
 		mes "Frankly speaking, I was quite amazed by you.";
 		next;
@@ -332,7 +332,7 @@ ve_in,98,159,0	script	Fighter#job_shu	484,{
 		mes "What? Why?";
 		next;
 		mes "[???]";
-		mes "Are you a human?";
+		mes "你是人類嗎？";
 		next;
 		mes "["+strcharinfo(0)+"]";
 		mes "What?";
@@ -491,7 +491,7 @@ yuno_fild07,254,176,7	script	Buddy#job_shu	753,{
 		mes "Ah, long time no see, "+strcharinfo(0)+".";
 		mes "Are you here to meet my master?";
 		next;
-		switch(select("Yes:No")) {
+		switch(select("是:否")) {
 		case 1:
 			mes "[Buddy]";
 			mes "I'll take you right away.";
@@ -756,11 +756,11 @@ sword_1-1,222,169,5	script	Bruno#job_shu	484,{
 }
 
 sword_1-1,223,167,2	script	Master#job_shu	483,{
-	mes "[Master]";
+	mes "[主持人]";
 	if (job_shu == 5) {
 		mes "You must have bright eyes to see that you finally came to this room.";
 		next;
-		mes "[Master]";
+		mes "[主持人]";
 		if (SkillPoint != 0) {
 			mes "You can't become a Sura unless you use all your skill points.";
 			close;
@@ -795,25 +795,25 @@ sword_1-1,223,167,2	script	Master#job_shu	483,{
 		mes "Do you have something to say, "+strcharinfo(0)+"?";
 		mes "You became a member of our family, let's get along together ~";
 		next;
-		mes "[Master]";
+		mes "[主持人]";
 		mes "Right, I now accept you as my student, too.";
 		next;
-		mes "[Master]";
+		mes "[主持人]";
 		mes "I think you already know it, but to live as a Sura will not be that easy.";
 		next;
-		mes "[Master]";
+		mes "[主持人]";
 		mes "I also shut myself off from the world. If there comes a day when we go to the world again, it must be the day when the world needs ghosts for the wars.";
 		next;
-		mes "[Master]";
+		mes "[主持人]";
 		mes "I hope those days will not come but... I'll willingly be the ghost and kill all enemies.";
 		next;
 		if (ismounting()) {
-			mes "[Master]";
+			mes "[主持人]";
 			mes "So... please get down from your riding pet!";
 			mes "It is a loss of etiquette on this situation.";
 			close;
 		}
-		mes "[Master]";
+		mes "[主持人]";
 		mes "You should train yourself steadily until that day.";
 		set job_shu,100;
 		jobchange roclass(eaclass()|EAJL_THIRD);
@@ -824,18 +824,18 @@ sword_1-1,223,167,2	script	Master#job_shu	483,{
 	} else if (job_shu > 5) {
 		mes "Once I was also an ordinary young man who traveled a lot and met many friends.";
 		next;
-		mes "[Master]";
+		mes "[主持人]";
 		mes "However, as you might have felt, I finally faced my limitation.";
 		next;
-		mes "[Master]";
+		mes "[主持人]";
 		mes "Sometimes I wondered 'should I have to give up everything to be more powerful...?'";
 		next;
-		mes "[Master]";
+		mes "[主持人]";
 		mes "But what's done is done...";
 		close;
 	}
 	mes "This is not a place where you can stay.";
-	mes "Please go back.";
+	mes "請返回。";
 	close2;
 	warp "yuno_fild07",255,178;
 	end;

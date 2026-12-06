@@ -18,68 +18,68 @@ bat_room,151,144,3	script	KVM Logistic Officer#a	734,{
 		delitem 6376,.@pointstoadd;
 		set kvm_point,kvm_point+.@pointstoadd;
 		mes "[Logistics]";
-		mes "Are those "+getitemname(6376)+"s I see?";
-		mes "We no longer accept that currency,";
-		mes "but I can exchange those for you,";
-		mes "So you have "+.@pointstoadd+" "+getitemname(6376)+"s?";
-		mes "Alright, all set, you now have ^580080"+ kvm_point +"^000000 KVM Points.";
+		mes "你帶來的是 "+getitemname(6376)+" 嗎？";
+		mes "我們已經不再接受那種貨幣，";
+		mes "不過我可以幫你兌換，";
+		mes "所以你有 "+.@pointstoadd+" "+getitemname(6376)+" 嗎？";
+		mes "好了，兌換完成，你現在有 ^580080"+ kvm_point +"^000000 KVM 點數。";
 		next;
 	}
 	if (checkweight(1201,1) == 0) {
-		mes "- Wait a minute !! -";
-		mes "- Currently you're carrying -";
-		mes "- too many items with you. -";
-		mes "- Please try again -";
-		mes "- after you lose some weight. -";
+		mes "－請等一下！！－";
+		mes "－你目前攜帶的物品－";
+		mes "－數量太多了。－";
+		mes "－請先整理物品欄－";
+		mes "－減少攜帶物品後再試一次。－";
 		close;
 	}
 	mes "[Logistics]";
-	mes "Hello?";
-	mes "I am in charge of distributing";
-	mes "reward items for KVM points. Any";
-	mes "wrong selection of items will not";
-	mes "be reversed. Please be carefull.";
-	mes "Select the next step please.";
+	mes "你好？";
+	mes "我負責發放";
+	mes "KVM 點數兌換的獎勵物品。任何";
+	mes "錯誤的選擇都無法";
+	mes "撤銷，請務必小心。";
+	mes "請選擇下一個步驟。";
 	next;
 	set .@name$,strcharinfo(0);
-	switch(select("Read the KVM Catalogue.:Purchase KVM Items.:Confirm KVM Points.:Explanation of KVM Rewards.:Explanation of KVM Points.")) {
+	switch(select("查看 KVM 目錄:購買 KVM 道具:確認 KVM 點數:KVM 獎勵說明:KVM 點數說明")) {
 	case 1:
 		mes "[Logistics]";
-		mes "Here is the catalogue of KVM items.";
-		mes "Each weapon requires 2,000 points";
-		mes "and each armor from 10 to 1,200";
-		mes "points. So, be carefull when";
-		mes "selecting a reward.";
+		mes "這裡是 KVM 物品目錄。";
+		mes "每件武器需要 2,000 點";
+		mes "每件防具則需要 10 至 1,200";
+		mes "點。因此選擇獎勵時請";
+		mes "務必小心。";
 		close2;
 		readbook 11017,1;
 		end;
 	case 2:
 		mes "[Logistics]";
-		mes "Wich items do you want to see? As";
-		mes "for the detailed specification of";
-		mes "the items, please refer to the";
-		mes "^3131FFCatalogue^000000.";
+		mes "你想查看哪一類物品？至於";
+		mes "物品的詳細規格，";
+		mes "請參閱";
+		mes "^3131FF目錄^000000。";
 		next;
-		switch(select("Weapon:Armor/Accessory:Mass-Production Armor/Accessory:Popularized Armor/Accessory")) {
+		switch(select("武器:防具／飾品:量產型防具／飾品:普及型防具／飾品")) {
 		case 1:
 			mes "[Logistics]";
-			mes "You have selected the Weapon Category.";
-			mes "Please select a sub-category.";
+			mes "你選擇了武器類別。";
+			mes "請選擇子類別。";
 			next;
-			switch(select("Dagger/Sword/Spear:Staff/Mace/Axe/Shuriken:Bow/Katar/Instrument/Whip:Book/Knuckle:Revolver/Rifle/Gun/Grenade Launcher")) {
+			switch(select("短劍／劍／矛:法杖／鈍器／斧／風魔飛鏢:弓／拳刃／樂器／鞭子:書籍／拳套:左輪手槍／步槍／機槍／榴彈發射器")) {
 			case 1:
 				mes "[Logistics]";
-				mes "You have selected the Dagger/Sword/Spear category.";
-				mes "Please select a sub-category.";
+				mes "你選擇了短劍／劍／矛類別。";
+				mes "請選擇子類別。";
 				next;
-				switch(select("Dagger:One-handed Sword:Two-handed Sword:One-handed Spear:Two-handed Spear")) {
+				switch(select("短劍:單手劍:雙手劍:單手矛:雙手矛")) {
 				case 1: callsub PurchaseItem,13042,0,1; //Krieger_Dagger1 
 				case 2:
 					mes "[Logistics]";
-					mes "You have selected the 'One-handed Sword' category.";
-					mes "There are 3 One-handed Swords: Glorious Flamberge, Glorious Rapier and Glorious Holy Avenger.";
-					mes "If you want their details, please refer to the KVM Catalogue.";
-					mes "Please select one of them.";
+					mes "你選擇了「單手劍」類別。";
+					mes "共有三把單手劍：Glorious Flamberge、Glorious Rapier 與 Glorious Holy Avenger。";
+					mes "如需查看詳細資訊，請參閱 KVM 目錄。";
+					mes "請選擇其中一件。";
 					next;
 					switch(select("Glorious Flamberge:Glorious Rapier:Glorious Holy Avenger")) {
 					case 1: callsub PurchaseItem,13416,0,0; //Krieger_Onehand_Sword1
@@ -92,16 +92,16 @@ bat_room,151,144,3	script	KVM Logistic Officer#a	734,{
 				}
 			case 2:
 				mes "[Logistics]";
-				mes "You have selected the 'Staff/Mace/Axe/Shuriken' category.";
-				mes "Please select a sub-category.";
+				mes "你選擇了「法杖／鈍器／斧／手裏劍」類別。";
+				mes "請選擇子類別。";
 				next;
-				switch(select("Staff:Mace:One-handed Axe:Two-handed Axe:Shuriken")) {
+				switch(select("法杖:鈍器:單手斧:雙手斧:風魔飛鏢")) {
 				case 1:
 					mes "[Logistics]";
-					mes "You have selected the 'Staff' category.";
-					mes "There are 3 Staffs: a Two-handed Weapon Glorious Destruction Staff, a One-handed Glorious Arc Wand and a Glorious Healing Staff.";
-					mes "If you want their details, please refer to the KVM Catalogue.";
-					mes "Please select one of them.";
+					mes "你選擇了「法杖」類別。";
+					mes "共有三把法杖：雙手武器 Glorious Destruction Staff、單手 Glorious Arc Wand，以及 Glorious Healing Staff。";
+					mes "如需查看詳細資訊，請參閱 KVM 目錄。";
+					mes "請選擇其中一件。";
 					next;
 					switch(select("Glorious Destruction Staff:Glorious Arc Wand:Glorious Healing Staff")) {
 					case 1: callsub PurchaseItem,2002,0,0; //Krieger_Twohand_Staff1
@@ -115,17 +115,17 @@ bat_room,151,144,3	script	KVM Logistic Officer#a	734,{
 				}
 			case 3:
 				mes "[Logistics]";
-				mes "You have selected the Bow/Katar/Instrument/Whip category.";
-				mes "Please select a sub-category.";
+				mes "你選擇了弓／拳刃／樂器／鞭子類別。";
+				mes "請選擇子類別。";
 				next;
-				switch(select("Bow:Katar:Instrument:Whip")) {
+				switch(select("弓:拳刃:樂器:鞭子")) {
 				case 1: callsub PurchaseItem,1743,0,1; //Krieger_Bow1
 				case 2:
 					mes "[Logistics]";
-					mes "You have selected the 'Katar' category.";
-					mes "There are 2 Katars: Glorious Bloody Roar and Glorious Jamadhar.";
-					mes "If you want their details, please refer to the KVM Catalogue.";
-					mes "Please select one of them.";
+					mes "你選擇了「拳刃」類別。";
+					mes "共有兩把拳刃：Glorious Bloody Roar 與 Glorious Jamadhar。";
+					mes "如需查看詳細資訊，請參閱 KVM 目錄。";
+					mes "請選擇其中一件。";
 					next;
 					switch(select("Glorious Bloody Roar:Glorious Jamadhar")) {
 					case 1: callsub PurchaseItem,1281,0,0; //Krieger_Katar1
@@ -136,16 +136,16 @@ bat_room,151,144,3	script	KVM Logistic Officer#a	734,{
 				}
 			case 4:
 				mes "[Logistics]";
-				mes "You have selected the Book/Knuckle category.";
-				mes "Please select a sub-category.";
+				mes "你選擇了書本／拳套類別。";
+				mes "請選擇子類別。";
 				next;
-				switch(select("Book:Knuckle")) {
+				switch(select("書籍:拳套")) {
 				case 1:
 					mes "[Logistics]";
-					mes "You have selected 'Book'.";
-					mes "There are 2 Books: Glorious Tablet and Glorious Apocalypse.";
-					mes "If you want their details, please refer to the KVM Catalogue.";
-					mes "Please select one of them.";
+					mes "你選擇了「書本」。";
+					mes "共有兩本書：Glorious Tablet 與 Glorious Apocalypse。";
+					mes "如需查看詳細資訊，請參閱 KVM 目錄。";
+					mes "請選擇其中一件。";
 					next;
 					switch(select("Glorious Tablet:Glorious Apocalypse")) {
 					case 1: callsub PurchaseItem,1576,0,0; //Krieger_Book1
@@ -153,10 +153,10 @@ bat_room,151,144,3	script	KVM Logistic Officer#a	734,{
 					}
 				case 2:
 					mes "[Logistics]";
-					mes "You have selected the 'Knuckle' category.";
-					mes "There are 2 Knuckles: Glorious Claw and Glorious Fist.";
-					mes "If you want their details, please refer to the KVM Catalogue.";
-					mes "Please select one of them.";
+					mes "你選擇了「拳套」類別。";
+					mes "共有兩種拳套：Glorious Claw 與 Glorious Fist。";
+					mes "如需查看詳細資訊，請參閱 KVM 目錄。";
+					mes "請選擇其中一件。";
 					next;
 					switch(select("Glorious Claw:Glorious Fist")) {
 					case 1: callsub PurchaseItem,1826,0,0; //Krieger_Knuckle1
@@ -165,10 +165,10 @@ bat_room,151,144,3	script	KVM Logistic Officer#a	734,{
 				}
 			case 5:
 				mes "[Logistics]";
-				mes "You have selected the 'Revolver/Rifle/Gun/Grenade Launcher' category.";
-				mes "Please select a sub-category.";
+				mes "你選擇了「左輪手槍／步槍／槍械／榴彈發射器」類別。";
+				mes "請選擇子類別。";
 				next;
-				switch(select("Revolver:Rifle:Gatling Gun:Shotgun:Grenade Launcher")) {
+				switch(select("左輪手槍:步槍:格林機槍:散彈槍:榴彈發射器")) {
 				case 1: callsub PurchaseItem,13110,0,1; //Krieger_Pistol1
 				case 2: callsub PurchaseItem,13176,0,1; //Krieger_Rifle1
 				case 3: callsub PurchaseItem,13177,0,1; //Krieger_Gatling1
@@ -178,10 +178,10 @@ bat_room,151,144,3	script	KVM Logistic Officer#a	734,{
 			}
 		case 2:
 			mes "[Logistics]";
-			mes "You have selected the 'Armor/Accessory' category.";
-			mes "Please select a sub-category.";
+			mes "你選擇了「防具／飾品」類別。";
+			mes "請選擇子類別。";
 			next;
-			switch(select("Armor:Cloak:Shoes:Accessory")) {
+			switch(select("防具:披肩:鞋子:飾品")) {
 			case 1: callsub PurchaseItem,2394,1,2; //Krieger_Suit1
 			case 2: callsub PurchaseItem,2549,2,2; //Krieger_Muffler1
 			case 3: callsub PurchaseItem,2444,3,2; //Krieger_Shoes1
@@ -189,20 +189,20 @@ bat_room,151,144,3	script	KVM Logistic Officer#a	734,{
 			}
 		case 3:
 			mes "[Logistics]";
-			mes "You have selected the 'Mass-Production Armor/Accessory' category.";
-			mes "Please select a sub-category.";
+			mes "你選擇了「量產型防具／飾品」類別。";
+			mes "請選擇子類別。";
 			next;
-			switch(select("Mass-Production Armor:Mass-Production Shoes:Mass-Production Accessory")) {
+			switch(select("量產型防具:量產型鞋子:量產型飾品")) {
 			case 1: callsub PurchaseItem,2395,5,3; //Krieger_Suit2
 			case 2: callsub PurchaseItem,2445,6,3; //Krieger_Shoes2
 			case 3: callsub PurchaseItem,2773,7,3; //Krieger_Ring2
 			}
 		case 4:
 			mes "[Logistics]";
-			mes "You have selected the 'Popularized Armor/Accessory' category.";
-			mes "Please select a sub-category.";
+			mes "你選擇了「普及型防具／飾品」類別。";
+			mes "請選擇子類別。";
 			next;
-			switch(select("Popularized Armor:Popularized Shoes:Popularized Accessory")) {
+			switch(select("普及型防具:普及型鞋子:普及型飾品")) {
 			case 1: callsub PurchaseItem,2396,8,4; //Krieger_Suit3
 			case 2: callsub PurchaseItem,2446,9,4; //Krieger_Shoes3
 			case 3: callsub PurchaseItem,2774,10,4; //Krieger_Ring3
@@ -210,32 +210,32 @@ bat_room,151,144,3	script	KVM Logistic Officer#a	734,{
 		}
 	case 3:
 		mes "[Logistics]";
-		mes ""+ .@name$ +", your current points are ^580080"+ kvm_point +"^000000 KVM Points.";
+		mes ""+ .@name$ +"，你目前的點數為 ^580080"+ kvm_point +"^000000 KVM 點數。";
 		close;
 	case 4:
 		mes "[Logistics]";
-		mes "There are 3 categories in KVM Rewards: Weapon/Armor.Accessory.";
+		mes "KVM 獎勵分為三種類別：武器／防具／飾品。";
 		next;
 		mes "[Logistics]";
-		mes "Weapon rewards require 2,000 KVM points for each.";
-		mes "There are 3 types of Armor rewards and they require 840/630/580 KVM points fo each.";
-		mes "Accessory rewards require 1,200 KVM points for each.";
+		mes "每件武器獎勵需要 2,000 KVM 點數。";
+		mes "防具獎勵分為三種，每件分別需要 840／630／580 KVM 點數。";
+		mes "每件飾品獎勵需要 1,200 KVM 點數。";
 		next;
 		mes "[Logistics]";
-		mes "Kreiger Weapons are LV 4 Weapons, they can be upgraded and will have special effects: Slaughter, Destruction and Blessing.";
+		mes "Kreiger 武器屬於 Lv.4 武器，可以進行強化，並擁有 Slaughter、Destruction 與 Blessing 等特殊效果。";
 		next;
 		mes "[Logistics]";
-		mes "When you can wear all 3 armors, you can have a special set of options.";
-		mes "Also, when Kreiger Accessory rewards are worn with medalsm it will bring you special set rewards.";
+		mes "當你同時穿戴三件防具時，就能獲得特殊套裝效果。";
+		mes "此外，將 Kreiger 飾品獎勵與勳章一同裝備，也能獲得特殊套裝效果。";
 		next;
 		mes "[Logistics]";
-		mes "Finally, there are Mass-Production Armor and Accessory rewards.";
-		mes "Players whose Lvl is higher than 60 can equip Mass-Production Armors and there is a Lvl limit for Popularized Armor as well.";
+		mes "最後，還有量產型防具與飾品獎勵。";
+		mes "等級高於 60 的玩家可以裝備量產型防具，普及型防具也有等級限制。";
 		close;
 	case 5:
 		mes "[Logistics]";
-		mes "KVM Points are rewarded when you win, lose or draw in Kreiger Von Midgard (KVM).";
-		mes "You can have special Rewards by using these points.";
+		mes "在 Kreiger Von Midgard（KVM）中獲勝、落敗或平手，都能獲得 KVM 點數。";
+		mes "你可以使用這些點數兌換特殊獎勵。";
 		close;
 	}
 
@@ -250,61 +250,61 @@ PurchaseItem:
 	mes "[Logistics]";
 
 	if (!.@item_type)
-		mes "You have selected ^ff0000"+ getitemname(.@item_id) +"^000000.";
+		mes "你選擇了 ^ff0000"+ getitemname(.@item_id) +"^000000.";
 	else if (.@item_type == 1)
-		mes "There is only one "+ callfunc("F_GetWeaponType",.@item_id) +": "+ getitemname(.@item_id) +".";
+		mes "只有一件 "+ callfunc("F_GetWeaponType",.@item_id) +": "+ getitemname(.@item_id) +".";
 	else if (.@item_type == 2) {
-		mes "You have selected '"+ callfunc("F_GetArmorType",.@item_id) +"'.";
-		mes "The armor for one whose Lvl is more than 80 is: ^ff0000"+ getitemname(.@item_id) +"^000000.";
+		mes "你選擇了「"+ callfunc("F_GetArmorType",.@item_id) +"'.";
+		mes "等級 80 以上可裝備的防具為：^ff0000"+ getitemname(.@item_id) +"^000000.";
 	}
 	else if (.@item_type == 3) {
-		mes "You have selected 'Mass-Production "+ callfunc("F_GetArmorType",.@item_id) +"'.";
-		mes "There is only one Mass-Production "+ callfunc("F_GetArmorType",.@item_id) +": ^ff0000"+ getitemname(.@item_id) +"^000000.";
+		mes "你選擇了「量產型 "+ callfunc("F_GetArmorType",.@item_id) +"'.";
+		mes "只有一件量產型 "+ callfunc("F_GetArmorType",.@item_id) +": ^ff0000"+ getitemname(.@item_id) +"^000000.";
 	}
 	else if (.@item_type == 4) {
-		mes "You have selected 'Popularized "+ callfunc("F_GetArmorType",.@item_id) +"'.";
-		mes "There is only one Popularized "+ callfunc("F_GetArmorType",.@item_id) +": ^ff0000"+ getitemname(.@item_id) +"^000000.";
+		mes "你選擇了「普及型 "+ callfunc("F_GetArmorType",.@item_id) +"'.";
+		mes "只有一件普及型 "+ callfunc("F_GetArmorType",.@item_id) +": ^ff0000"+ getitemname(.@item_id) +"^000000.";
 	}
 
 	if (!.@req_setting)
-		mes "It requires ^0000ff2,000^000000 KVM Points, and "+ .@name$ +", your points are: ^580080"+ kvm_point +"^000000.";
+		mes "需要 ^0000ff2,000^000000 KVM 點數，而"+ .@name$ +"，你的點數為：^580080"+ kvm_point +"^000000.";
 	else if (.@req_setting == 4)
-		mes "It requires ^0000ff1,200^000000 KVM Points, and "+ .@name$ +", your points are: ^580080"+ kvm_point +"^000000.";
+		mes "需要 ^0000ff1,200^000000 KVM 點數，而"+ .@name$ +"，你的點數為：^580080"+ kvm_point +"^000000.";
 	else
-		mes "It requires ^0000ff"+ .@prices[.@req_setting] +"^000000 KVM Points, and "+ .@name$ +", your points are: ^580080"+ kvm_point +"^000000.";
+		mes "需要 ^0000ff"+ .@prices[.@req_setting] +"^000000 KVM 點數，而 "+ .@name$ +"，你的點數為：^580080"+ kvm_point +"^000000.";
 
-	mes "Are you sure you want this item?";
+	mes "你確定要兌換這件物品嗎？";
 	next;
-	switch(select("No, I won't purchase it.:Yes, I will purchase it.")) {
+	switch(select("不，我不要購買。:是，我要購買。")) {
 	case 1:
 		mes "[Logistics]";
-		mes "You have selected 'I won't purchase it'.";
-		mes "When purchasing an item, please be careful there are no refunds.";
+		mes "你選擇了「我不購買」。";
+		mes "購買物品時請務必小心，兌換後恕不退還。";
 		break;
 	case 2:
 		if (kvm_point >= .@prices[.@req_setting]) {
 			kvm_point = kvm_point -.@prices[.@req_setting];
 			getitem .@item_id,1;
 			mes "[Logistics]";
-			mes "You have purchased a "+ getitemname(.@item_id) +".";
+			mes "你已購買 "+ getitemname(.@item_id) +".";
 			if (!.@req_setting)
-				mes "Your KVM Points are reduced by ^0000ff"+ .@req_setting +"^000000 points, your KVM Points are now ^580080"+kvm_point+"^000000.";
+				mes "你的 KVM 點數已扣除 ^0000ff"+ .@req_setting +"^000000 點，目前剩餘 KVM 點數為 ^580080"+kvm_point+"^000000.";
 			if (.@req_setting == 4)
-				mes "Your KVM Points are reduced by ^0000ff1,200^000000 points, your KVM Points are now ^580080"+kvm_point+"^000000.";
+				mes "你的 KVM 點數已扣除 ^0000ff1,200^000000 點，目前剩餘 KVM 點數為 ^580080"+kvm_point+"^000000.";
 			else
-				mes "Your KVM Points are reduced by ^0000ff"+ .@prices[.@req_setting] +"^000000 points, your KVM Points are now ^580080"+kvm_point+"^000000.";
+				mes "你的 KVM 點數已扣除 ^0000ff"+ .@prices[.@req_setting] +"^000000 點，目前剩餘 KVM 點數為 ^580080"+kvm_point+"^000000.";
 		}
 		else {
 			mes "[Logistics]";
 			if (!.@req_setting)
-				mes "You need ^0000ff2,000^000000 KVM Points to purchase this item.";
+				mes "你需要 ^0000ff2,000^000000 KVM 點數才能購買此物品。";
 			else if (.@req_setting == 4)
-				mes "You need ^0000ff1,200^000000 KVM Points to purchase this item.";
+				mes "你需要 ^0000ff1,200^000000 KVM 點數才能購買此物品。";
 			else
-				mes "You need ^0000ff"+ .@prices[.@req_setting] +"^000000 KVM Points to purchase this item.";
-			mes "However, your KVM Points are now ^580080"+ kvm_point +"^000000.";
-			mes "Which are not enough to buy it.";
-			mes "When you get enough points, please come back again.";
+				mes "你需要 ^0000ff"+ .@prices[.@req_setting] +"^000000 KVM 點數才能購買此物品。";
+			mes "但你目前的 KVM 點數只有 ^580080"+ kvm_point +"^000000.";
+			mes "這些點數不足以購買此物品。";
+			mes "等你累積足夠點數後，歡迎再次光臨。";
 		}
 	}
 	close;

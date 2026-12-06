@@ -31,84 +31,84 @@
 // Payon
 //============================================================
 payon,246,154,0	script	Lady#payon	90,{
-	mes "[Lady]";
-	mes "A long time ago,";
-	mes "when Payon was still";
-	mes "developing, many of the";
-	mes "villagers lived in poverty.";
+	mes "[女士]";
+	mes "很久以前，";
+	mes "當 Payon 還在";
+	mes "發展初期，許多";
+	mes "村民都過著貧困的生活。";
 	next;
-	mes "[Lady]";
-	mes "Many families had to struggle to survive, and often could not even afford to properly bury their dead. Some people threw their dead into the cave near the village.";
+	mes "[女士]";
+	mes "許多家庭為了生存而苦苦掙扎，甚至常常連妥善安葬死者的費用都負擔不起。有些人只好把死者丟進村莊附近的洞窟。";
 	next;
-	mes "[Lady]";
-	mes "So in that cave, it is said that there are many walking Zombies,";
-	mes "the dead who cannot rest in peace and are unable to pass on to the next world.";
+	mes "[女士]";
+	mes "因此據說那座洞窟裡有許多四處遊蕩的 Zombies，";
+	mes "那些死者無法安息，也無法前往另一個世界。";
 	next;
-	mes "[Lady]";
-	mes "The Zombies, upon sensing the warmth of a human, begin to assault them, but that doesn't mean these Undead hold a grudge against";
-	mes "the living.";
+	mes "[女士]";
+	mes "Zombies 一旦感受到人類的體溫，就會開始攻擊對方，但這並不代表這些 Undead 對";
+	mes "生者懷有怨恨。";
 	next;
-	mes "[Lady]";
-	mes "Their rotten bodies can't leave the cold, dark and damp cave, so it's instinctual for them to attack warmth which would speed up the decomposition of their bodies.";
+	mes "[女士]";
+	mes "牠們腐爛的身體無法離開陰冷、黑暗又潮濕的洞窟，因此本能地會攻擊溫暖的事物，因為那會加速身體腐敗。";
 	next;
-	mes "[Lady]";
-	mes "The Zombies in the Payon Cave";
-	mes "may be spooky, but their story";
-	mes "is also kind of tragic.";
+	mes "[女士]";
+	mes "Payon Cave 裡的 Zombies";
+	mes "或許令人毛骨悚然，但牠們的故事";
+	mes "其實也有些悲哀。";
 	close;
 }
 
 payon,134,211,4	script	Young Man#payon	59,{
-	mes "[Young Man]";
-	mes "From your attire,";
-	mes "I can see that you";
-	mes "are a stranger here.";
-	mes "Welcome to Payon.";
+	mes "[年輕男子]";
+	mes "從你的穿著，";
+	mes "我看得出來你";
+	mes "是外地人。";
+	mes "歡迎來到 Payon。";
 	next;
-	mes "[Young Man]";
-	mes "You must be a well-experienced fighter, otherwise you'd never be able to arrive here after passing the steep, mountainous areas and dangerous creatures surrounding this city.";
+	mes "[年輕男子]";
+	mes "你一定是經驗豐富的戰士，否則不可能穿越陡峭的山區與城市周圍的危險生物，抵達這裡。";
 	next;
-	mes "[Young Man]";
-	mes "I'm no expert at fighting, but someone once told me that sheer strength alone won't be able to win some battles.";
+	mes "[年輕男子]";
+	mes "我並不擅長戰鬥，但曾有人告訴我，有些戰鬥光靠力量是無法取勝的。";
 	next;
-	mes "[Young Man]";
-	mes "Sometimes, you may encounter creatures protected by a hard-shell that don't be damaged by physical attacks. Only psychic power, like Magic, can easily defeat such creatures.";
+	mes "[年輕男子]";
+	mes "有時候，你可能會遇到受到堅硬外殼保護、物理攻擊無法造成傷害的生物。只有魔法之類的精神力量，才能輕易擊敗牠們。";
 	next;
-	mes "[Young Man]";
-	mes "Of course, not everyone can study magic. The point is that you should keep different kinds of friends and comrades close to you, as you can't possibly handle every situation by yourself.";
+	mes "[年輕男子]";
+	mes "當然，不是每個人都能學習魔法。重點是，你應該結交不同類型的朋友與夥伴，因為你不可能獨自應付所有情況。";
 	close;
 }
 
 payon,173,82,0	script	Young Man#2payon	88,{
-	mes "[Young Man]";
-	mes "I remember the story my dearly departed grandfather has told me.";
+	mes "[年輕男子]";
+	mes "我還記得已故祖父曾告訴我的故事。";
 	next;
-	mes "[Young Man]";
-	mes "It's about this Amulet that possesses an Evil Power.";
-	mes "With it, you could awaken";
-	mes "the Dead from the Grave.";
+	mes "[年輕男子]";
+	mes "那是一個蘊含邪惡力量的護身符。";
+	mes "只要使用它，就能喚醒";
+	mes "墓穴中的死者。";
 	next;
-	mes "[Young Man]";
-	mes "Well, I'm not sure if it's true or not. But, I wonder, what would happen if I used it to summon";
-	mes "my grandfather from the other realm....";
+	mes "[年輕男子]";
+	mes "嗯，我不確定這是不是真的。不過，我很好奇，如果我用它召喚";
+	mes "祖父從另一個世界回來，會發生什麼事……";
 	next;
 	mes "[?]";
-	mes "^3299CCNever think";
-	mes "of such a thing...";
-	mes "My son.^000000";
+	mes "^3299CC千萬不要有";
+	mes "這種念頭……";
+	mes "我的孩子。^000000";
 	next;
-	mes "[Young Man]";
-	mes "EEEEEEK-!";
-	mes "What was that?!";
-	mes "G-grandpa...?";
+	mes "[年輕男子]";
+	mes "呀啊啊啊——！";
+	mes "那是什麼？！";
+	mes "祖、祖父……？";
 	next;
 	mes "...";
 	next;
 	mes "...";
 	mes "......";
-	mes "[Young Man]";
+	mes "[年輕男子]";
 	mes "...";
-	mes "G-God...?";
+	mes "神、神明……？";
 	close;
 }
 
@@ -117,63 +117,63 @@ payon,158,246,3	script	Guardsman#payon	708,3,3,{
 
 OnTouch_:
 	mes "[Guardsman]";
-	mes "This is the Central Palace of Payon. This place is open to the public, but in accordance with our laws, you must behave in an orderly fashion once inside.";
+	mes "這裡是 Payon 中央宮殿。此處對公眾開放，但依照本地法律，進入後必須遵守秩序。";
 	next;
 	mes "[Guardsman]";
-	mes "In the interest of protecting the peace, we will disarm your equipment once you enter.";
-	mes "Your cooperation is";
-	mes "much appreciated.";
+	mes "為了維護治安，你進入後必須解除武裝。";
+	mes "感謝你的";
+	mes "配合。";
 	nude;
 	close;
 }
 
 payon,249,156,1	script	Woman#payon	66,{
 	mes "[Woman]";
-	mes "Welcome to Payon.";
-	mes "You must have had";
-	mes "a hard time getting";
-	mes "through the Payon Forest.";
-	mes "How was your trip?";
+	mes "歡迎來到 Payon。";
+	mes "你一定費了不少";
+	mes "工夫才穿越";
+	mes "斐揚森林。";
+	mes "旅途還順利嗎？";
 	next;
 	mes "[Woman]";
-	mes "We've been receiving less tourists because of the increasing numbers of monsters outside, so it's quieter nowadays.";
+	mes "由於城外的魔物數量增加，來訪的觀光客變少了，所以最近比較清靜。";
 	next;
 	mes "[Woman]";
-	mes " To be honest, things are getting tough because of all those monsters. ^666666*Sigh...*^000000";
+	mes "老實說，那些魔物讓生活越來越艱難。^666666*嘆氣……*^000000";
 	next;
 	mes "[Woman]";
 	if (Sex == SEX_MALE)
-		mes "Whoa~! I just noticed those arms of yours look pretty solid. You look pretty strong, guy. Just how many monsters have you killed?!";
+		mes "哇～！我剛注意到你的手臂相當結實。你看起來很強壯呢，先生。到底殺過多少魔物啊？！";
 	else
-		mes "Oooh! I didn't notice before, but you look pretty strong beneath all of that feminine charm.";
+		mes "哦哦！我剛才沒注意到，原來你在那份女性魅力之下也相當強壯。";
 	next;
 	mes "[Woman]";
-	mes "Hey, I know of a good place for you to hunt. It just so happens that there's a cave in the middle of Payon.";
+	mes "嘿，我知道一個很適合你狩獵的地方。Payon 中央剛好有一座洞窟。";
 	next;
 	mes "[Woman]";
-	mes "If you're interested, just head North, pass the forest, and go towards the Northwest. You'll know you've arrived when you're in the place filled with the smell of stinky monsters.";
+	mes "如果你有興趣，就往北走，穿過森林，再往西北方前進。當你聞到滿滿魔物的臭味時，就表示到了。";
 	next;
-	switch(select("It sounds dangerous!:I better prepare myself...!:That's a nice dress you're wearing~")) {
+	switch(select("聽起來很危險！:我最好先做好準備……！:妳穿的洋裝真漂亮～")) {
 	case 1:
 		mes "[Woman]";
-		mes "Oh come on, don't be a coward.";
-		mes "It's just a simple cave filled with normal monsters. It's quite safe. We've even established an Archer Village near that cave to prevent misfortune incidents. Hohoohoho~ ";
+		mes "哦，拜託，別這麼膽小。";
+		mes "那只是一座有普通魔物出沒的洞窟而已。相當安全。我們甚至在洞窟附近設立了 Archer Village，以防止意外發生。呵呵呵呵～";
 		break;
 	case 2:
 		mes "[Woman]";
-		mes "Oh don't worry about any preparations. There's a Tool Dealer right in front of the cave, so you can purchase anything you need from my husband, er, that guy~";
+		mes "哦，不必擔心準備的事情。洞窟正前方就有一位 Tool Dealer，你可以向我丈夫——呃，那個人購買需要的東西～";
 		break;
 	case 3:
 		mes "[Woman]";
-		mes "Oh hohohoho!";
-		mes "So you've noticed?";
-		mes "I hear this is the";
-		mes "latest trend in Prontera";
-		mes "these days.";
+		mes "哦呵呵呵呵！";
+		mes "你注意到了嗎？";
+		mes "我聽說這是";
+		mes "Prontera 最近流行的";
+		mes "款式。";
 		next;
 		mes "[Woman]";
-		mes "Most of the women in this town don't know anything about fashion! My husband bought this for me as";
-		mes "a present. He makes quite a lot of money, you know. Hohohoho~";
+		mes "這個城鎮的大多數女人都不懂時尚！這是我丈夫送給我的";
+		mes "禮物。他可是賺了不少錢呢。呵呵呵呵～";
 		break;
 	}
 	close;
@@ -181,118 +181,118 @@ payon,249,156,1	script	Woman#payon	66,{
 
 payon,246,158,5	script	Woman#2payon	66,0,0,{
 	mes "[Jim's Mother]";
-	mes "Oh boy~";
-	mes "There she goes again.";
-	mes "Without a doubt, that";
-	mes "woman is the town gossip.";
+	mes "哎呀～";
+	mes "她又開始了。";
+	mes "毫無疑問，那個";
+	mes "女人就是鎮上的八卦王。";
 	next;
 	mes "[Jim's Mother]";
-	mes "Please don't judge the rest";
-	mes "of the people living in Payon by her behavior. She's the only loudmouth. I guess she's just too excited about what the fortune teller told her.";
+	mes "請不要因為她的行為，";
+	mes "就對 Payon 其他居民產生偏見。她只是個愛嚷嚷的人。我想她對占卜師告訴她的事情太興奮了。";
 	next;
 	mes "[Jim's Mother]";
 	if (Sex == SEX_MALE) {
-		mes "Ooh...!";
-		mes "You've got";
-		mes "such broad shoulders!";
-		mes "Will you go out with me?";
-		mes "I'll treat you to";
-		mes "a nice dinner~";
+		mes "哦……！";
+		mes "你的肩膀";
+		mes "真是寬闊！";
+		mes "要和我約會嗎？";
+		mes "我請你吃一頓";
+		mes "美味的晚餐～";
 	}
 	else {
-		mes "My, you're a pretty girl!";
-		mes "I'm sure you're always busy";
-		mes "beating the boys away with a stick...";
-		mes "Or a well timed insult joke.";
+		mes "哎呀，你真是個漂亮女孩！";
+		mes "我想你一定經常忙著";
+		mes "用棍子把男孩子們趕走……";
+		mes "或者用恰到好處的嘲諷笑話回擊。";
 	}
 	next;
-	if (select("Fortune Teller...? :Well, see you later~") == 1) {
+	if (select("占卜師……？:那麼，下次見～") == 1) {
 		mes "[Jim's Mother]";
-		mes "Oh yes...";
-		mes "There's an extraordinary fortune teller in the Central Palace of Payon. The more Zeny you pay her, the better fortune you'll get!";
+		mes "哦，沒錯……";
+		mes "Payon 中央宮殿裡有一位非凡的占卜師。你付給她的 Zeny 越多，就能得到越好的運勢！";
 		next;
 		mes "[Jim's Mother]";
-		mes "She told me";
-		mes "I would meet";
-		mes "a nice guy this month.";
-		mes "Hohohoho~ ";
+		mes "她告訴我";
+		mes "這個月我會遇到";
+		mes "一位好男人。";
+		mes "呵呵呵呵～";
 		close;
 	}
 	mes "[Jim's Mother]";
-	mes "Mmmm...?";
-	mes "You don't have";
-	mes "any time to stay";
-	mes "and chit-chat with me?";
+	mes "嗯嗯……？";
+	mes "你沒有時間";
+	mes "留下來";
+	mes "陪我聊聊天嗎？";
 	close;
 }
 
 payon,210,110,1	script	Drunkard#payon	120,{
 	if (Class != Job_Archer) {
 		mes "[Drunkard]";
-		mes "Hey...";
-		mes "H-Hey...!";
+		mes "喂……";
+		mes "喂、喂……！";
 		next;
 		mes "[Drunkard]";
-		mes "I wonder why those";
-		mes "stupid Archers even";
-		mes "bother trying to aim!";
-		mes "You're all weak!";
-		mes "Weeeeak!";
+		mes "我真不懂那些";
+		mes "笨蛋弓箭手為什麼還要";
+		mes "費心瞄準！";
+		mes "你們全都很弱！";
+		mes "弱爆了！";
 		next;
 		mes "[Drunkard]";
-		mes "Bwahahahaha!";
-		mes "Buy me a drink?!";
+		mes "哇哈哈哈哈！";
+		mes "請我喝一杯？！";
 	} else {
 		mes "[Drunkard]";
-		mes "An Archer!";
-		mes "Oh man, you guys!";
-		mes "You guys are the best!";
+		mes "弓箭手！";
+		mes "天啊，你們這些傢伙！";
+		mes "你們真是太棒了！";
 		next;
 		mes "[Drunkard]";
-		mes "Bwahahahaha!";
-		mes "Buy me a drink?!";
+		mes "哇哈哈哈哈！";
+		mes "請我喝一杯？！";
 	}
 	next;
-	switch(select("Alright, but only one drink.:No thanks, pal.:Oh my God! Hell no!")) {
+	switch(select("好吧，但只能喝一杯。:不用了，朋友。:我的天！絕對不要！")) {
 	case 1:
 		set Zeny, (Zeny < 100)?0:(Zeny - 100);
 		mes "[Drunkard]";
-		mes "Thanks...!";
-		mes "..Brother!";
+		mes "謝謝……！";
+		mes "……兄弟！";
 		next;
 		mes "[Drunkard]";
-		mes "Most people don't even wanna";
-		mes "buy me drinks! Maybe cuz I used to fool around too much with the ladies back in my day!";
+		mes "大多數人甚至不想";
+		mes "請我喝酒！也許是因為我年輕時和太多女人鬼混吧！";
 		next;
 		mes "[Drunkard]";
-		mes "Though, the women I used to play with are grannies now! Hahahaha! One of them still primps herself with makeup and stuff! Can you believe that?!";
+		mes "不過，以前和我交往的女人現在都變成老太婆了！哈哈哈哈！其中一個到現在還在化妝打扮！你敢相信嗎？！";
 		next;
 		mes "[Drunkard]";
-		mes "I'm like...";
-		mes "Come on...!";
-		mes "Some faces are";
-		mes "beyond fixing!";
-		mes "Oh? I made a funny!";
-		mes "Bwahahahahahah!";
+		mes "我就像是……";
+		mes "拜託……！";
+		mes "有些臉";
+		mes "根本無藥可救！";
+		mes "哦？我講了個笑話！";
+		mes "哇哈哈哈哈哈哈！";
 		next;
 		mes "[Drunkard]";
-		mes "^666666*Gulp~ Gulp~*^000000";
-		mes "Man, this is great!";
-		mes "You the maaaaaaan~!";
-		mes "Muhahahahaha!";
+		mes "^666666*咕嚕～咕嚕～*^000000";
+		mes "天啊，這真棒！";
+		mes "你真是太棒啦～！";
+		mes "哇哈哈哈哈！";
 		break;
 	case 2:
 		mes "[Drunkard]";
-		mes "Bah!";
-		mes "Kids nowadays!";
-		mes "Now respect for";
-		mes "their elders! Fine!";
-		mes "I'm not gonna beg you!";
+		mes "呸！";
+		mes "現在的年輕人！";
+		mes "一點也不尊重";
+		mes "長輩！好吧！";
+		mes "我才不會求你！";
 		break;
 	case 3:
 		mes "[Drunkard]";
-		mes "Fine...!";
-		mes "Fine by me!";
+		mes "好吧……！";
+		mes "我無所謂！";
 		break;
 	}
 	close;
@@ -300,72 +300,72 @@ payon,210,110,1	script	Drunkard#payon	120,{
 
 payon,132,235,3	script	Monster Scholar#02	98,{
 	mes "[Monster Scholar Vuicokk]";
-	mes "Nice to meet you.";
-	mes "I am called Vuicokk.";
-	mes "I am a scholar in the Monster Research organization of the Rune-Midgarts Kingdom. Do you have any questions about monsters?";
+	mes "很高興認識你。";
+	mes "我叫 Vuicokk。";
+	mes "我是 Rune-Midgarts 王國魔物研究組織的學者。你對魔物有任何疑問嗎？";
 	next;
-	switch(select("Any news?:Undead Monsters?:Monster Research Organization?")) {
+	switch(select("有什麼新消息嗎？:Undead 魔物？:魔物研究組織？")) {
 	case 1:
 		mes "[Monster Scholar Vuicokk]";
-		mes "Payon is located deep inside the forest where it can easily be attacked by hordes of monsters. Monsters also come from the dangerous cave located near town.";
+		mes "Payon 位於森林深處，很容易遭到大批魔物襲擊。附近的危險洞窟也會有魔物出沒。";
 		next;
 		mes "[Monster Scholar Vuicokk]";
-		mes "Since Undead monsters roam the Payon Cave, it has attracted the attention of the monster academic world. My job here is to analyze their characteristics.";
+		mes "由於 Payon Cave 裡有 Undead 魔物徘徊，因此引起了魔物學界的注意。我在這裡的工作就是分析牠們的特性。";
 		break;
 	case 2:
 		mes "[Monster Scholar Vuicokk]";
-		mes "What is most remarkable of the Undead monsters in Payon is their origin Most of them used to be citizens of Payon!";
+		mes "Payon 的 Undead 魔物最特別之處在於牠們的起源：其中大多數曾經是 Payon 的居民！";
 		next;
 		mes "[Monster Scholar Vuicokk]";
-		mes "However, these souls are";
-		mes "unable to rest in peace and still wander about as Undead bound";
-		mes "to this world.";
+		mes "然而，這些靈魂";
+		mes "無法安息，仍以 Undead 的姿態徘徊，被束縛在";
+		mes "這個世界。";
 		next;
 		mes "[Monster Scholar Vuicokk]";
-		mes "These monsters cannot be classified with other monsters that have mutated from living creatures, so our wise and benevolent ruler, King Tristram III, has taken a great interest in Payon's Undead.";
+		mes "這些魔物無法歸類為由生物變異而成的其他魔物，因此我們英明仁慈的統治者 King Tristram III 對 Payon 的 Undead 特別關注。";
 		next;
 		mes "[Monster Scholar Vuicokk]";
-		mes "After all, some of these";
-		mes "Undead used to belong to";
-		mes "the Rune-Midgarts Kingdom.";
+		mes "畢竟，其中有些";
+		mes "Undead 曾經是";
+		mes "Rune-Midgarts 王國的子民。";
 		next;
 		mes "[Monster Scholar Vuicokk]";
-		mes "As his subjects,";
+		mes "身為他的臣民，";
 		mes "King Tristram III";
-		mes "feels some responsibility";
-		mes "to release their souls.";
+		mes "覺得自己有責任";
+		mes "解放他們的靈魂。";
 		next;
 		mes "[Monster Scholar Vuicokk]";
-		mes "His Majesty has been supporting";
-		mes "us in our search to discover how to eliminate all of the Undead in this world. We will try to accomplish this goal as soon as we";
-		mes "possibly can.";
+		mes "陛下一直支持";
+		mes "我們尋找消滅這個世界所有 Undead 的方法。我們會盡快完成這個目標，";
+		mes "絕不拖延。";
 		next;
 		mes "[Monster Scholar Vuicokk]";
-		mes "For the safety of our people,";
-		mes "for the sake of their bereaved families, and in accordance with King Tristram III's order, we must succeed!";
+		mes "為了人民的安全，";
+		mes "為了那些失去親人的家庭，也為了遵從 King Tristram III 的命令，我們一定要成功！";
 		break;
 	case 3:
 		mes "[Monster Scholar Vuicokk]";
-		mes "As you may well know,";
-		mes "monsters have been endlessly spawning in this world, and the threat of their attacks is grows greater every day.";
+		mes "如你所知，";
+		mes "這個世界的魔物不斷出現，牠們帶來的攻擊威脅也與日俱增。";
 		next;
 		mes "[Monster Scholar Vuicokk]";
-		mes "In response to this,";
-		mes " the Monster Research";
-		mes "Organization has been formed.";
+		mes "為了應對這種情況，";
+		mes "魔物研究";
+		mes "組織因此成立。";
 		next;
 		mes "[Monster Scholar Vuicokk]";
-		mes "Talented people around the world have joined forces in an effort to deduce the origin of monsters, and a way to eliminate them once and for all.";
+		mes "世界各地的優秀人才齊聚一堂，努力推導魔物的起源，並尋找徹底消滅牠們的方法。";
 		next;
 		mes "[Monster Scholar Vuicokk]";
-		mes "Of course, it's not";
-		mes "as easy as you would may believe. Many have sacrificed their lives in the pursuit of this knowledge.";
+		mes "當然，這並不像";
+		mes "你想像的那麼容易。許多人為了追求這些知識而犧牲了生命。";
 		next;
 		mes "[Monster Scholar Vuicokk]";
-		mes "In our missions, the number of victims of monster attacks have been countless. Still, nothing can stop us. If our suffering can save humanity, so be it!";
+		mes "在我們執行任務的過程中，遭受魔物攻擊的受害者不計其數。即使如此，也沒有人能阻止我們。只要我們的犧牲能拯救人類，一切都值得！";
 		next;
 		mes "[Monster Scholar Vuicokk]";
-		mes "^666666*Ahem*^000000 My apologies, I get too excited sometimes. But if you happen to meet other scholars such as myself, please treat them well. Our jobs are very difficult!";
+		mes "^666666*咳咳*^000000 抱歉，我有時會太激動。不過，如果你遇到其他像我一樣的學者，請好好對待他們。我們的工作非常辛苦！";
 		break;
 	}
 	close;
@@ -375,93 +375,93 @@ payon,132,235,3	script	Monster Scholar#02	98,{
 //============================================================
 payon_in01,180,7,2	script	Waitress#payon	90,{
 	mes "[Pub Lady]";
-	mes "This place is always bustling with busy people. Little Novices come and go to become Archers, and everyone else is buying arrows while I have to stay here in this small shop.";
+	mes "這裡總是人來人往、熱鬧非凡。小小的 Novice 來來去去，準備轉職成為 Archer，其他人則忙著購買箭矢，而我只能待在這間小店裡。";
 	next;
 	mes "[Pub Lady]";
-	mes "And I'm sick and tired of making this noodle soup. I have to shower all the time so I can get rid of the smell. And it's not so easy";
-	mes "to get rid of.";
+	mes "我已經厭倦了煮這種麵湯。為了去除身上的味道，我得一直洗澡，而且味道也不容易";
+	mes "消除。";
 	next;
 	mes "[Pub Lady]";
-	mes "I feel so...";
-	mes "Bored.";
-	mes "And lonely...";
+	mes "我覺得好……";
+	mes "無聊。";
+	mes "又孤單……";
 	next;
 	mes "[Pub Lady]";
 	if (Sex == SEX_MALE)
-		mes "Where I can find the right person, a hot and Sexy hunk who can take me away from here? Um, hey mister, are you listening?";
+		mes "我到底去哪裡才能找到對的人，一位性感又帥氣的男子，帶我離開這裡？嗯，先生，你有在聽嗎？";
 	else {
-		mes "Where I can find the right person, a cute, yet hard-bodied hunk who can take me away from here?";
-		mes "Um, hey lady, are";
-		mes "you listening?";
+		mes "我到底去哪裡才能找到對的人，一位可愛又健壯的帥哥，帶我離開這裡？";
+		mes "嗯，小姐，你";
+		mes "有在聽嗎？";
 	}
 	next;
 	mes "[Pub Lady]";
-	mes "The old fortune teller told me that I'd have great luck in the near future! But what's wrong with me? I'm just living day to day. Maybe I'm just dumb and wishy-washy.";
+	mes "老占卜師告訴我，近期我的運勢會非常好！但我到底怎麼了？我只是日復一日地過生活。也許我只是太笨、太優柔寡斷了。";
 	next;
 	mes "[Pub Lady]";
-	mes "I'm so sorry,";
-	mes "I've said too much.";
-	mes "Now I'm just acting stupid.";
-	mes "I'm sorry you had to listen";
-	mes "to all that.";
+	mes "真抱歉，";
+	mes "我說得太多了。";
+	mes "我現在看起來真蠢。";
+	mes "很抱歉讓你聽了";
+	mes "這些話。";
 	next;
 	mes "[Pub Lady]";
-	mes "So...";
-	mes "How may I help you? ";
+	mes "那麼……";
+	mes "我能為你做些什麼？";
 	next;
-	switch(select("Have you ever heard of Zombies?:Fortune Teller...?:I needs some booze.")) {
+	switch(select("你聽說過 Zombies 嗎？:占卜師……？:我想喝點酒。")) {
 	case 1:
 		mes "[Pub Lady]";
-		mes "Of course I've";
-		mes "heard of Zombies!";
-		mes "This is Payon, after all.";
-		mes "Zombies are the walking";
-		mes "Undead, and you can easily";
-		mes "find them around here.";
+		mes "我當然";
+		mes "聽說過 Zombies！";
+		mes "畢竟這裡可是 Payon。";
+		mes "Zombies 是會行走的";
+		mes "Undead，你在這一帶";
+		mes "很容易就能遇到牠們。";
 		next;
 		mes "[Pub Lady]";
-		mes "I hear that they fear holiness, so Archers prefer to use arrow made out of silver, a holy metal, against them.";
+		mes "我聽說牠們害怕神聖力量，因此 Archer 喜歡使用以神聖金屬白銀製成的箭矢對付牠們。";
 		next;
 		mes "[Pub Lady]";
-		mes "Legend says that the chief of this town used silver arrows against Zombies that used to be his brethren in order to release their souls so that they may rest in peace.";
+		mes "傳說這座城鎮的首領曾使用銀箭攻擊 Zombies。那些 Zombies 過去曾是他的同胞，他這麼做是為了釋放他們的靈魂，讓他們得以安息。";
 		next;
 		mes "[Pub Lady]";
-		mes "We believe that exorcising";
-		mes "Zombies in this way will lead them peacefully to the afterlife. Their souls no longer need to anguish.";
+		mes "我們相信，透過這種方式";
+		mes "驅除 Zombies，便能讓他們平靜地前往來世，不再受靈魂痛苦所折磨。";
 		next;
 		mes "[Pub Lady]";
-		mes "You might not share our beliefs, but my grandfather was one of the Undead. I appreciate that the chief was able to free him from being bound to the world of the living.";
+		mes "你或許不認同我們的信仰，但我的祖父曾是 Undead。我很感激首領能讓他從束縛於生者世界的狀態中解脫。";
 		break;
 	case 2:
 		mes "[Pub Lady]";
-		mes "Oh! Our fortune teller is a really extraordinary person. Well, she doesn't hang around here as";
-		mes "much as she used to do. ";
+		mes "哦！我們的占卜師真是位非凡的人物。不過，她現在不像以前那樣常常";
+		mes "待在這裡了。";
 		next;
 		mes "[Pub Lady]";
-		mes "She used to stay here to tell fortunes for our patrons, but ever since the chief recognized her talents, she now stays in the Central Palace. So you'd better go there if you want to see her.";
+		mes "她以前常待在這裡替客人占卜，但自從首領發現她的才能後，她就搬到中央宮殿了。想見她的話，最好去那裡找她。";
 		break;
 	case 3:
 		mes "[Pub Lady]";
-		mes "You...";
-		mes "needs some";
-		mes "booze, eh?";
-		mes "Don't we all?";
+		mes "你……";
+		mes "想要一些";
+		mes "酒，是嗎？";
+		mes "誰不想呢？";
 		next;
 		mes "[Pub Lady]";
-		mes "But I'm so sorry, we sold out.";
-		mes "And we can't afford to prepare alcohol anymore because of the hostile creatures out there. But please come again later. I'm sorry for the inconvenience.";
+		mes "但很抱歉，我們已經賣完了。";
+		mes "而且，由於外面有那些敵對生物，我們已經無力再準備酒類了。請稍後再來。造成不便，敬請見諒。";
 		break;
 	}
 	next;
 	mes "[Pub Lady]";
-	mes "Have a nice";
-	mes "day, dearie.";
+	mes "祝你有美好";
+	mes "的一天，親愛的。";
 	next;
 	mes "[Pub Lady]";
-	mes "^666666*Sob*^000000";
-	mes "When will I be romanced";
-	mes "by my perfectly formed,";
-	mes "yet well read man?";
+	mes "^666666*啜泣*^000000";
+	mes "到底什麼時候才會有";
+	mes "體格完美、";
+	mes "又博學多聞的男人來追求我呢？";
 	close;
 }
 
@@ -470,69 +470,69 @@ payon_in03,96,116,3	script	Chief Guardsman#payon	708,3,3,{
 
 OnTouch_:
 	mes "[Chief Guardsman]";
-	mes "What brings";
-	mes "you here? ";
+	mes "你來這裡";
+	mes "做什麼？";
 	next;
 	mes "[Chief Guardsman]";
-	mes "I can see that you are not one of the Payon locals. I would just like to remind you to conduct yourself in an orderly manner. Remember,";
-	mes "you are a guest here.";
+	mes "我看得出來你不是 Payon 的居民。請記得在這裡行事要遵守秩序。別忘了，";
+	mes "你是這裡的客人。";
 	next;
 	mes "[Chief Guardsman]";
-	mes "In the interest of protecting the public peace, I will disarm your equipment. Thank you for your cooperation.";
+	mes "為了維護公共治安，我會解除你的武裝。感謝你的配合。";
 	nude;
 	close;
 }
 
 payon_in01,66,64,5	script	Archer Zakk#payon	88,{
 	mes "[Archer Zakk]";
-	mes "I'm kind of worried";
-	mes "about one of my pals.";
+	mes "我有點擔心";
+	mes "我的一位朋友。";
 	next;
 	mes "[Archer Zakk]";
-	mes "Even though he's an expert at archery, no one likes his motor mouth. Even our chief is getting fed up with him!";
+	mes "雖然他是射箭高手，但沒有人喜歡他那張喋喋不休的嘴。就連我們的首領也受不了他了！";
 	next;
-	switch(select("Your friend?:Payon has a chief?: Motor... Mouth?")) {
+	switch(select("你的朋友？:Payon 有首領？:話……癆？")) {
 	case 1:
 		mes "[Archer Zakk]";
-		mes "Ah, right. This buddy of mine is the number one archer in Payon.";
-		mes "He teaches newbie Archers around the Archer Village. It might be a good idea to talk to him at least once.";
+		mes "啊，對了。我的這位朋友是 Payon 第一名的弓箭手。";
+		mes "他在 Archer Village 附近教導新手 Archer。你最好至少去和他聊一次。";
 		break;
 	case 2:
 		mes "[Archer Zakk]";
-		mes "Our chief lives in the Central Palace. I guess you can say that he's the spiritual guide of Payon.";
+		mes "我們的首領住在中央宮殿。我想你可以說他是 Payon 的精神領袖。";
 		next;
 		mes "[Archer Zakk]";
-		mes "He used to menace the monsters in Payon Forest, carrying his Gakkung. I remember watching him fight when I was just a little kid.";
+		mes "他以前總是拿著 Gakkung 在 Payon Forest 威嚇魔物。我還記得自己小時候曾看過他戰鬥。";
 		next;
 		mes "[Archer Zakk]";
-		mes "But now he";
-		mes "seems old and weak.";
-		mes "Still, his eyes are as sharp as they used to be during his days";
-		mes "of battle, where he'd never miss";
-		mes "a target.";
+		mes "但現在他";
+		mes "看起來老了，也虛弱了。";
+		mes "不過，他的眼神依然像當年戰鬥時一樣銳利，";
+		mes "那時他從來不會";
+		mes "射失任何目標。";
 		next;
 		mes "[Archer Zakk]";
-		mes "I admire our chief";
-		mes "from the bottom";
-		mes "of my heart. ";
+		mes "我打從心底";
+		mes "敬佩我們的";
+		mes "首領。";
 		break;
 	case 3:
 		mes "[Archer Zakk]";
-		mes "You don't know";
-		mes "what a motormouth is...?";
+		mes "你不知道";
+		mes "什麼叫做話癆嗎……？";
 		next;
 		mes "[Archer Zakk]";
-		mes "Motormouth";
-		mes "Noun. Some fool who chatters";
-		mes "way too much about stuff that doesn't really matter and doesn't know when to stop.";
+		mes "話癆";
+		mes "名詞。指某個傻瓜，總是";
+		mes "對無關緊要的事情說個不停，而且不知道何時該閉嘴。";
 		next;
 		mes "[Archer Zakk]";
-		mes "But yeah, my pal is not only";
-		mes "a legend at archery, he's also well known for how long he's let that mouth of his run.";
+		mes "沒錯，我的朋友不僅";
+		mes "是射箭界的傳奇，也以那張嘴能講多久而聞名。";
 		next;
 		mes "[Archer Zakk]";
-		mes "Anyway, my pal Wolt doesn't have";
-		mes "a place of his own, so he stays at the Inn. Why don't you go and meet him? He's actually an okay guy if you can stand all the chatter.";
+		mes "總之，我的朋友 Wolt 沒有";
+		mes "自己的住處，所以暫時住在旅館。你何不去見見他？只要能忍受他一直說個不停，其實他人還不錯。";
 		break;
 	}
 	close;
@@ -540,287 +540,287 @@ payon_in01,66,64,5	script	Archer Zakk#payon	88,{
 
 payon_in01,47,59,2	script	Archer Wolt#payon	88,{
 	mes "[Archer Wolt]";
-	mes "Archers should";
-	mes "practice as much";
-	mes "as they can. Otherwise,";
-	mes "they'll never become experts.";
+	mes "Archer 應該";
+	mes "盡可能多加";
+	mes "練習。否則，";
+	mes "永遠無法成為高手。";
 	next;
 	mes "[Archer Wolt]";
-	mes "Oh, hey there!";
-	mes "I'm Wolt the Archer,";
-	mes "but, erm, you can";
-	mes "just call me 'Wolt.'";
+	mes "哦，你好啊！";
+	mes "我是弓箭手 Wolt，";
+	mes "不過，呃，你可以";
+	mes "直接叫我「Wolt」。";
 	next;
 	mes "[Archer Wolt]";
-	mes "I know this is a bit of an unexpected question, but do";
-	mes "you tend to spend a lot of your";
-	mes "time in idleness?";
+	mes "我知道這個問題有點突然，但你";
+	mes "平常是不是花很多時間";
+	mes "在閒晃？";
 	next;
-	switch(select("Oh, hell no.:Yeah. I guess...")) {
+	switch(select("哦，才不要。:嗯，我想是吧……")) {
 	case 1:
 		mes "[Archer Wolt]";
-		mes "Ooh. That's good. In fact, that's great! If only all of us Archers had that kind of attitude. If you have time to just sit around, then you have the time to go out and practice!";
+		mes "哦，那很好。事實上，簡直太棒了！要是所有 Archer 都有這種態度就好了。既然有時間閒坐，就有時間出去練習！";
 		next;
 		mes "[Archer Wolt]";
-		mes "Yeah...";
-		mes "As Archers, we kind of look";
-		mes "down on people who slack off";
-		mes "on the training.";
+		mes "是啊……";
+		mes "身為 Archer，我們多少會";
+		mes "看不起那些在訓練上";
+		mes "偷懶的人。";
 		next;
 		mes "[Archer Wolt]";
-		mes "If you don't work hard, then you'll end up being a horrible Archer. No one can depend on your aim!";
-		mes "I mean, nobody!";
+		mes "如果你不努力，最後就會成為糟糕的 Archer。沒有人能信任你的準度！";
+		mes "我是說，任何人都不行！";
 		next;
 		mes "[Archer Wolt]";
-		mes "Did you ask how we go about";
-		mes "our training? Well, the Archers of Payon don't have much time to just play around with their Bows.";
-		mes "I guess we go out and";
-		mes "engage in actual fighting.";
+		mes "你問我們是如何";
+		mes "訓練的嗎？Payon 的 Archer 沒有太多時間只是拿著弓玩耍。";
+		mes "我想我們會出去";
+		mes "實際戰鬥。";
 		next;
 		mes "[Archer Wolt]";
-		mes "So we just carry out Bows wherever we go, and spend all day looking for monsters to kill. Oh, and after we find some monsters, we";
-		mes "kill them of course. That almost goes without saying.";
+		mes "所以我們無論走到哪裡都帶著弓，整天尋找可以擊殺的魔物。哦，找到魔物之後，我們當然會";
+		mes "把牠們殺掉。這根本不用多說。";
 		next;
-		if (select("I guess you'd need a good Bow. :You call that 'practice?!'") == 1) {
+		if (select("我想你需要一把好弓。:你管那叫「練習」？！") == 1) {
 			mes "[Archer Wolt]";
-			mes "That's right!";
-			mes "An Archer depends";
-			mes "on the strength";
-			mes "of his Bow!";
+			mes "沒錯！";
+			mes "Archer 的實力";
+			mes "取決於弓的";
+			mes "強度！";
 			next;
 			mes "[Archer Wolt]";
-			mes "Bows constructed in Payon";
-			mes "are the greatest on this continent! They are light and stout, made out of high quality tree Trunks from Payon Forest!";
+			mes "Payon 製作的弓";
+			mes "是這片大陸上最棒的！它們輕巧又堅固，使用 Payon Forest 的高品質樹幹製成！";
 			next;
 			mes "[Archer Wolt]";
-			mes "The quality of the wood often determines the quality of the Bow. My lil' sweety was made out of a walnut tree, and is strong enough to bear thousands of pounds";
-			mes "of force.";
+			mes "木材的品質往往決定弓的品質。我的小寶貝是用胡桃木製成的，堅固到足以承受數千磅";
+			mes "的力量。";
 			next;
 			mes "[Arche Wolt]";
-			mes "Oh, oh! And my Bow's stylish as well. It comes in a sophisticated ebony color, and I just look so cool and heroic while I'm killing monsters~!";
+			mes "哦，哦！我的弓也很時髦。它是高雅的烏木色，當我用它擊殺魔物時，看起來既帥氣又英勇～！";
 			next;
 			mes "[Archer Wolt]";
-			mes "Oh, and the trees in Payon Forest are famous for the quality of their wood. But then, more and more of them have been turning into monsters. Is this the work of evil forces?!";
+			mes "還有，Payon Forest 的樹木以木材品質聞名。但最近越來越多樹木變成了魔物。這是邪惡力量在作祟嗎？！";
 			next;
 			mes "[Archer Wolt]";
-			mes "It's a pity because the tree monsters used to be beautiful, majestic trees. But then it's okay if we kill them, so that we can make Bows out of their wood.";
+			mes "真可惜，那些樹木魔物以前都是美麗又雄偉的樹木。不過，為了取得木材製作弓，把牠們殺掉也沒關係。";
 			next;
 			mes "[Archer Wolt]";
-			mes "And then we use these Bows to kill even more tree monsters... And then make more wood! Mwahahahaha! It's an endless cycle!";
+			mes "接著我們再用這些弓殺死更多樹木魔物……然後取得更多木材！哇哈哈哈哈！這就是無止盡的循環！";
 			next;
-			select("^666666*Ahem!*^000000 Speaking of endless...");
+			select("^666666*咳咳！*^000000 說到無止盡……");
 			mes "[Archer Wolt]";
-			mes "Yeah...";
-			mes "You're right.";
-			mes "Monsters are everywhere,";
-			mes "can you believe it?";
-			next;
-			mes "[Archer Wolt]";
-			mes "Do you understand";
-			mes "why the Archer Village";
-			mes "was built where it is?";
+			mes "是啊……";
+			mes "你說得對。";
+			mes "到處都是魔物，";
+			mes "你敢相信嗎？";
 			next;
 			mes "[Archer Wolt]";
-			mes "To the West, near Archer Village, you'll see Payon Cave. Inside the cave, an enormous amount of monster endlessly spawn without showing any sign of slowing down.";
+			mes "你知道為什麼";
+			mes "Archer Village";
+			mes "會建在那個地方嗎？";
 			next;
 			mes "[Archer Wolt]";
-			mes "We Archers are here to protect our territory against them, as ordered by our honorable chief!";
+			mes "在西邊、Archer Village 附近，你會看到 斐揚洞窟。洞窟裡有大量魔物不斷重生，完全沒有減少的跡象。";
 			next;
-			switch(select("Cave, you say?:Chief...? :Oh man, I hate this town!")) {
+			mes "[Archer Wolt]";
+			mes "我們 Archer 奉首領之命，在這裡保護領地，抵禦那些魔物！";
+			next;
+			switch(select("你說洞窟？:首領……？:天啊，我討厭這個城鎮！")) {
 			case 1:
 				mes "[Archer Wolt]";
-				mes "If you head North";
-				mes "of town, you'll find";
-				mes "Payon Cave.";
+				mes "如果你往北走";
+				mes "就會找到";
+				mes "斐揚洞窟。";
 				next;
 				mes "[Archer Wolt]";
-				mes "Once inside, you'll encounter all sorts lots of ugly monsters. Like those nasty looking Bats, and";
-				mes "those Zombies...";
+				mes "進入洞窟後，你會遇到各式各樣醜陋的魔物，像是那些令人厭惡的蝙蝠，還有";
+				mes "那些 Zombies……";
 				next;
 				mes "[Archer Wolt]";
-				mes "If we let them out of that place, they'd run all over Payon! So, we gotta get in there and clean that place up of monsters.";
+				mes "如果放任牠們離開洞窟，就會在 Payon 到處肆虐！所以我們必須進去，把裡面的魔物清理乾淨。";
 				next;
 				mes "[Archer Wolt]";
-				mes "But since these monsters endlessly respawn, sometimes I feel like we're wasting our time and energy for nothing...";
+				mes "不過，由於這些魔物不斷重生，有時我覺得我們只是在白白浪費時間和精力……";
 				next;
 				mes "[Archer Wolt]";
-				mes "Whoa...";
-				mes "Alright, I think yet my mouth run";
-				mes "a marathon again. I better let you go. There's lots of training to do, and plenty of monsters to kill!";
+				mes "哇……";
+				mes "好吧，我想我又";
+				mes "講個不停了。我該讓你走了。還有很多訓練要做，也有一大堆魔物等著擊殺！";
 				break;
 			case 2:
 				mes "[Archer Wolt]";
-				mes "Our chief? Ah, he's such a swell guy. Then again, he's always scolds me for talking too much.";
+				mes "我們的首領？啊，他真是個好人。不過，他總是責備我話太多。";
 				next;
 				mes "[Archer Wolt]";
-				mes "He always working to make sure";
-				mes "that Payon is safe from harm. Lately, I've been worried since he hasn't been coming out the Palace lately. That might be a bad sign.";
+				mes "他一直努力確保";
+				mes "Payon 不受危害。最近我有點擔心，因為他已經好一陣子沒有離開宮殿了。這可能不是好兆頭。";
 				next;
 				mes "[Archer Wolt]";
-				mes "A bad sign of what, I'm not really sure. There could be problems with Payon, or maybe he's got something he needs to handle on his own. Anyway, there's always guards in his room for some reason.";
+				mes "至於這代表什麼，我也不太確定。Payon 可能出了問題，也可能他有些事情必須獨自處理。總之，他的房間裡不知為何總是有守衛。";
 				next;
 				mes "[Archer Wolt]";
-				mes "Heh heh heh~";
-				mes "I'll get in trouble if he knows";
-				mes "I told an outsider know too much about his affairs. Oh well! It's too late. I already told you! There's no use regretting it!";
+				mes "嘿嘿嘿～";
+				mes "如果他知道我把他的事情";
+				mes "告訴外人，我就要惹上麻煩了。唉，算了！已經太遲了。我都告訴你了！後悔也沒用！";
 				next;
 				mes "[Archer Wolt]";
-				mes "But...";
-				mes "It's not too late for me to just shut my mouth. Keep it closed. Shutting up now. Quiet as a mouse. Seeya later~!";
+				mes "但是……";
+				mes "我現在閉嘴還來得及。把嘴巴閉緊。現在開始不說話。安靜得像隻老鼠。再見～！";
 				break;
 			}
 			close;
 		}
 		mes "[Archer Wolt]";
-		mes "Hmm...?";
-		mes "And you don't?";
-		mes "What better practice";
-		mes "than the real, honest";
-		mes "to goodness thing?";
+		mes "嗯……？";
+		mes "那你不也是嗎？";
+		mes "還有什麼比";
+		mes "真正的實戰";
+		mes "更好的練習方式？";
 		next;
 		mes "[Archer Wolt]";
-		mes "Though, you may have a point";
-		mes "there. I mean, you should be able to practice without having to suffer serious consequences.";
-		mes "You know, like death.";
+		mes "不過，你說得也有道理";
+		mes "。我是說，你應該能在不必承受嚴重後果的情況下練習。";
+		mes "例如死亡。";
 		next;
 		mes "[Archer Wolt]";
-		mes "But we've gotta make do";
-		mes "with what we've got!";
-		mes "An Archer's life is";
-		mes "endless training!";
-		mes "Endless practice!";
+		mes "但我們只能";
+		mes "善用現有的一切！";
+		mes "Archer 的人生就是";
+		mes "無止盡的訓練！";
+		mes "無止盡的練習！";
 		next;
 		mes "[Archer Wolt]";
 		mes "Hm...?";
-		mes "Are you tired of me repeating the same thing over and over again?";
-		mes "Oh, just bear with me. Think of it as practicing your patience~";
+		mes "你是不是已經厭倦我一遍又一遍重複同樣的話了？";
+		mes "哦，再忍耐一下吧。就把這當成訓練你的耐心～";
 		break;
 	case 2:
 		mes "[Archer Wolt]";
-		mes "Eh...";
-		mes "I guess it's important";
-		mes "to set aside time to rest.";
+		mes "呃……";
+		mes "我想留出時間";
+		mes "休息也很重要。";
 		next;
 		mes "[Archer Wolt]";
-		mes "But it's also a good idea to set aside time for practicing and training, and practicing and training!";
+		mes "但同樣也應該安排時間練習、訓練，再練習、再訓練！";
 		next;
 		mes "[Archer Wolt]";
-		mes "And it's a very bad idea to rest when you should be alert, or well, when you're supposed to be doing something else.";
+		mes "當你應該保持警覺，或是應該做其他事情時，卻跑去休息，那可就糟糕了。";
 		next;
 		mes "[Archer Wolt]";
-		mes "That reminds me of the time";
-		mes "I set fire to my house during the holidays. It was an accident, of course, but boy, were my folks angry!";
+		mes "這讓我想起有一次，";
+		mes "我在假期時不小心把家裡燒了。當然，那是意外，但我爸媽可氣壞了！";
 		next;
 		mes "[Archer Wolt]";
-		mes "Hahahaha~";
-		mes "It all started when I decided to take a bath. Here, in Payon, we use the old style baths, so we need to make a fire to heat the water. Cold baths are just so uncomfortable.";
+		mes "哈哈哈哈～";
+		mes "事情始於我決定洗澡。在 Payon，我們使用傳統浴池，所以得生火加熱洗澡水。冷水澡實在太難受了。";
 		next;
 		mes "[Archer Wolt]";
-		mes "But nice, warm baths are veeeery comfortable. That was probably the best bath I had in my life! It was so comfortable, I fell asleep.";
+		mes "不過，舒服的熱水澡真的非常舒適。那大概是我這輩子洗過最棒的一次澡！舒服到讓我睡著了。";
 		next;
 		mes "[Archer Wolt]";
-		mes "But while I was sleeping,";
-		mes "I guess I didn't notice the fire reach the floor, walls and ceiling! Luckily, I was in a tub full of water, so I was okay.";
+		mes "但我睡著時，";
+		mes "我似乎沒注意到火勢已經蔓延到地板、牆壁和天花板！幸好我當時泡在裝滿水的浴缸裡，所以沒事。";
 		next;
 		mes "[Archer Wolt]";
-		mes "I would've gotten help if it weren't for the fact that the fire had burned my clothes while I was napping. So, of course, I couldn't just run around town in the nude.";
+		mes "如果不是因為火把我睡覺時的衣服燒掉，我早就去求救了。當然，我總不能光著身子在鎮上到處跑。";
 		next;
 		mes "[Archer Wolt]";
-		mes "So...";
-		mes "I just sat in the water for about an hour, completely naked, and yelling 'Help me,' until someone could hear me.";
+		mes "那麼……";
+		mes "我只好全裸坐在水裡大約一個小時，不停大喊「救命」，直到有人聽見。";
 		next;
 		mes "[Archer Wolt]";
-		mes "But, it turned out that no one could hear me. Luckily, our roof caved in and totally demolished our walls so that my screams could finally reach passerby. And it was in that way that I survived.";
+		mes "結果沒有人聽見我的聲音。幸好屋頂塌了下來，連牆壁也整個倒掉，我的喊叫聲終於傳到路人的耳中。就這樣，我才活了下來。";
 		next;
-		switch(select("Um, what's the point of that story?:I guess I better not get lazy then. :Blah blah blah. See ya. ")) {
+		switch(select("嗯，這個故事的重點是什麼？:那我最好不要偷懶。:啦啦啦啦。再見。")) {
 		case 1:
 			mes "[Archer Wolt]";
-			mes "Oh...";
-			mes "Umm...";
-			mes "You mean, like,";
-			mes "the moral of the story?";
+			mes "哦……";
+			mes "嗯……";
+			mes "你的意思是，";
+			mes "這個故事的寓意嗎？";
 			next;
 			mes "[Archer Wolt]";
-			mes "Resting during the right times is perfectly fine. Just don't go and take a break when you shouldn't. That kind of behavior would make anyone in our town angry!";
+			mes "在適當的時候休息完全沒問題。只是別在不該休息的時候偷懶。那種行為會惹怒我們鎮上的所有人！";
 			next;
 			mes "[Archer Wolt]";
-			mes "Our chief is especially annoyed by that kind of irresponsible attitude. I guess, around here, only the town drunkard subscribes to that kind of policy.";
+			mes "我們的首領尤其討厭那種不負責任的態度。我想在這附近，只有鎮上的酒鬼才奉行那種作風。";
 			next;
-			switch(select("Chief?:Town Drunkard? :Man, you talk too much!")) {
+			switch(select("首領？:鎮上的酒鬼？:天啊，你話真多！")) {
 			case 1:
 				mes "[Archer Wolt]";
-				mes "Our chief? Ah, he's such a swell guy. Then again, he's always scolds me for talking too much.";
+				mes "我們的首領？啊，他真是個好人。不過，他總是責備我話太多。";
 				next;
 				mes "[Archer Wolt]";
-				mes "He always working to make sure";
-				mes "that Payon is safe from harm. Lately, I've been worried since he hasn't been coming out the Palace lately. That might be a bad sign...";
+				mes "他一直努力確保";
+				mes "確保 Payon 不受危害。最近我有點擔心，因為他已經好一陣子沒有離開宮殿了。這可能不是好兆頭……";
 				next;
 				mes "[Archer Wolt]";
-				mes "A bad sign of what, I'm not really sure. There could be problems with Payon, or maybe he's got something he needs to handle on his own. Anyway, there's always guards in his room for some reason.";
+				mes "至於這代表什麼，我也不太確定。Payon 可能出了問題，也可能他有些事情必須獨自處理。總之，他的房間裡不知為何總是有守衛。";
 				next;
 				mes "[Archer Wolt]";
-				mes "Heh heh heh~";
-				mes "I'll get in trouble if he knows";
-				mes "I told an outsider know too much about his affairs. Oh well! It's too late. I already told you! There's no use regretting it!";
+				mes "嘿嘿嘿～";
+				mes "如果他知道我把他的事情";
+				mes "告訴外人，我就要惹上麻煩了。唉，算了！已經太遲了。我都告訴你了！後悔也沒用！";
 				next;
 				mes "[Archer Wolt]";
-				mes "But...";
-				mes "It's not too late for me to just shut my mouth. Complete silence. I'm not even opening my mouth. Starting right about... Now!";
-				mes "Seeya later~!";
+				mes "但是……";
+				mes "我現在閉嘴還來得及。完全保持安靜。我連嘴巴都不會張開。就從現在……開始！";
+				mes "回頭見～!";
 				break;
 			case 2:
 				mes "[Archer Wolt]";
-				mes "You know...";
-				mes "The guy in the pub.";
-				mes "Loud, and obnoxious";
-				mes "and annoying to liste--";
+				mes "你知道嗎……";
+				mes "酒館裡的那個傢伙。";
+				mes "他大聲喧嘩、令人厭煩，";
+				mes "而且聽他說話很煩——";
 				next;
 				mes "[Archer Wolt]";
-				mes "Hmm...?";
-				mes "What's that look for?";
-				mes "Anyway, when I have";
-				mes "some spare cash, I try";
-				mes "to buy him a drink.";
+				mes "嗯……？";
+				mes "你那是什麼表情？";
+				mes "總之，當我有";
+				mes "一些閒錢時，我會試著";
+				mes "請他喝一杯。";
 				next;
 				mes "[Archer Wolt]";
-				mes "Still...";
-				mes "It's not a good";
-				mes "idea to drink so much.";
-				mes "Or as much as he does...";
+				mes "不過……";
+				mes "喝太多酒";
+				mes "可不是好事。";
+				mes "尤其是像他那樣喝……";
 				break;
 			case 3:
 				mes "[Archer Wolt]";
-				mes "...!";
+				mes "……！";
 				next;
 				mes "[Archer Wolt]";
 				mes "...";
-				mes "I...";
-				mes "B-but...!";
+				mes "我……";
+				mes "可、可是……！";
 				break;
 			}
 			break;
 		case 2:
 			mes "[Archer Wolt]";
-			mes "Oh good~!";
-			mes "I guess you got";
-			mes "the point of my story!";
+			mes "哦，太好了～！";
+			mes "我想你已經明白";
+			mes "我故事的重點了！";
 			next;
 			mes "[Archer Wolt]";
-			mes "We, as Archers, put a lot of importance on training and practice, so we kind of look";
-			mes "down on people who aren't";
-			mes "diligent at all.";
+			mes "身為 Archer，我們非常重視訓練與練習，因此多少會";
+			mes "看不起那些完全不";
+			mes "勤奮的人。";
 			next;
 			mes "[Archer Wolt]";
-			mes "Still...";
-			mes "I have to admit that, at heart,";
-			mes "I'm a pretty lazy guy. I guess it's pretty amazing that someone like";
-			mes "me can even be an Archer!";
+			mes "不過……";
+			mes "我必須承認，其實在內心深處，";
+			mes "我算是個相當懶惰的人。像我這樣的人竟然";
+			mes "能成為 Archer，真是不可思議！";
 			next;
 			mes "[Archer Wolt]";
-			mes "In any case,";
-			mes "whatever you do";
-			mes "in life, do it";
-			mes "with passion!";
+			mes "無論如何，";
+			mes "無論你在人生中";
+			mes "做什麼事情，都要";
+			mes "全心投入！";
 			break;
 		case 3:
 			break;
@@ -834,133 +834,133 @@ payon_in03,99,190,4	script	Chief#payon	107,2,2,{
 
 OnTouch_:
 	if (BaseLevel < 30) {
-		mes "[Guard]";
-		mes "Hey...";
-		mes "Hey...!";
-		mes "Show your respect";
-		mes "to our chief!";
+		mes "[守衛]";
+		mes "喂……";
+		mes "喂……！";
+		mes "對我們的首領";
+		mes "表示尊敬！";
 		close;
 	}
 	if (BaseLevel > 30) {
 		set .@oldman_random,rand(1,2);
 		if (.@oldman_random == 1) {
-			mes "[Guard]";
-			mes "Hey...";
-			mes "Hey...!";
-			mes "Show your respect";
-			mes "to our chief!";
+			mes "[守衛]";
+			mes "喂……";
+			mes "喂……！";
+			mes "對我們的首領";
+			mes "表示尊敬！";
 			next;
-			mes "[Guard]";
-			mes "Heeeey!";
-			mes "I said... ";
+			mes "[守衛]";
+			mes "喂——！";
+			mes "我說……";
 			next;
 			mes "[Chief]";
-			mes "It's fine, it's fine.";
-			mes "It's been a long time";
-			mes "since I've spoken to";
-			mes "such young people.";
+			mes "沒關係，沒關係。";
+			mes "我已經很久沒有";
+			mes "和這麼年輕的人";
+			mes "交談了。";
 			next;
 		}
-		switch(select("Please tell me about Payon.:Where are the guards from?:Please tell me about the cave. :What does an Archer do?:What does a Hunter do?")) {
+		switch(select("請告訴我 Payon 的事。:守衛們來自哪裡？:請告訴我洞窟的事。:Archer 的工作是什麼？:Hunter 的工作是什麼？")) {
 		case 1:
 			mes "[Chief]";
-			mes "Payon is the city of highlanders. As long as our history can relate, our city has been self-sufficient.";
+			mes "Payon 是高地居民的城市。從我們有歷史記載以來，這座城市一直都能自給自足。";
 			next;
 			mes "[Chief]";
-			mes "Although our ancestors did not enjoy the benefits of cultural exchange with the Rune-Midgarts Kingdom as we do today, they knew how to make a living without";
-			mes "any help.";
+			mes "雖然我們的祖先不像今天的我們，能享有與 Rune-Midgarts 王國文化交流的好處，但他們知道如何在沒有任何";
+			mes "援助的情況下謀生。";
 			next;
 			mes "[Chief]";
-			mes "Payon has developed its own cultures and ways. We've invented our own means to protect ourselves against the elements, and Payon men and women train as Archers and Hunters to defend themselves.";
+			mes "Payon 發展出自己的文化與生活方式。我們創造了抵禦自然環境的方法，Payon 的男女也會訓練成為 Archer 和 Hunter，以保護自己。";
 			next;
 			mes "[Chief]";
-			mes "I've heard of weak, cowardly";
-			mes "young people who fear the fields or dungeons filled with monsters. But to us, battle is a way of life.";
+			mes "我聽說過一些軟弱又膽怯的";
+			mes "年輕人，他們害怕充滿魔物的原野或地下城。但對我們而言，戰鬥就是生活的一部分。";
 			next;
 			mes "[Chief]";
-			mes "That is why his Majesty, King Tristram III wishes for us to train young people how to effectively fight against evil creatures.";
+			mes "因此，King Tristram III 陛下希望我們訓練年輕人，教導他們如何有效對抗邪惡生物。";
 			break;
 		case 2:
 			mes "[Chief]";
-			mes "Even since I was young,";
-			mes "Prontera has sent civil";
-			mes "servants and envoys to Payon.";
+			mes "從我年輕時起，";
+			mes "Prontera 就派遣文官";
+			mes "與使節來到 Payon。";
 			next;
 			mes "[Chief]";
-			mes "Royal troops, Kafra Ladies, Guards... At first, there was conflict brought about by differences in our customs";
-			mes "and cultures.";
+			mes "王國軍隊、Kafra 小姐、守衛……起初，由於風俗";
+			mes "與文化不同，雙方曾發生衝突。";
 			next;
 			mes "[Chief]";
-			mes "However, as time passed,";
-			mes "we've been able to resolve such petty differences. I cannot deny that they've helped us speedily develop our trade with foreign nations.";
+			mes "然而，隨著時間過去，";
+			mes "我們已經能夠化解這些小小的差異。我不得不承認，他們確實幫助我們迅速發展與外國的貿易。";
 			next;
 			mes "[Chief]";
-			mes "Now, people who used to be outsiders are now bonifide Payon citizens. When I was young, I would never imagined such a thing possible. Hahahaha~!";
+			mes "如今，過去的外來者已經成為真正的 Payon 居民。若在我年輕時，絕對無法想像會有這種事。哈哈哈哈～！";
 			next;
 			mes "[Chief]";
-			mes "It pleases me to see and meet with them. Even though have come from other places, they have a love for Payon that is as sincere as my own.";
+			mes "能見到他們並與他們交談，讓我很高興。雖然他們來自其他地方，但他們對 Payon 的熱愛和我一樣真誠。";
 			break;
 		case 3:
 			mes "[Chief]";
-			mes "Ah...";
-			mes "I used to go to the cave";
-			mes "to the North sometimes. But it";
-			mes "is harder now than it was then.";
+			mes "啊……";
+			mes "我以前有時會去";
+			mes "北邊的洞窟。但現在";
+			mes "那裡比以前更加危險了。";
 			next;
 			mes "[Chief]";
-			mes "Evil creatures that I've never seen before endlessly respawn in that place. The monsters in Payon Cave today are different than the ones we used to fight with.";
+			mes "那個地方不斷重生著我從未見過的邪惡生物。如今 Payon Cave 裡的魔物，已經和我們以前對付的不同了。";
 			next;
 			mes "[Chief]";
-			mes "Have you ever happened to see";
-			mes "the Zombies...? Some of them are warriors who entered the cave to protect this village, but never came back.";
+			mes "你有沒有見過";
+			mes "Zombies……？其中有些曾是為了保護村莊而進入洞窟的戰士，卻再也沒有回來。";
 			next;
 			mes "[Chief]";
-			mes "Although they are a threat, some of those Undead are also victims of that cave. I'm too old to endure that kind of pain...";
+			mes "雖然牠們構成威脅，但有些 Undead 也是那座洞窟的受害者。我已經太老，無法承受那種痛苦……";
 			next;
 			mes "[Chief]";
-			mes "I must do anything I can to stop the Undead, and release their souls from eternal anguish.";
+			mes "我必須盡一切所能阻止 Undead，讓他們的靈魂從永恆的痛苦中解脫。";
 			break;
 		case 4:
 			mes "[Chief]";
-			mes "Ah, it is fortunate that archery is a specialty here in Payon. Because of the surrounding forest, we have an abundant supply of wood to create Bows.";
+			mes "啊，幸好射箭是 Payon 的專長。由於周圍有森林，我們有充足的木材可以製作弓。";
 			next;
 			mes "[Chief]";
-			mes "The forest also is a good training place for Archers to learn how to use their environment to impede the advance of their enemies while attacking from a safe distance.";
+			mes "森林也是 Archer 的良好訓練場所，能讓他們學會如何利用環境阻擋敵人前進，同時從安全距離發動攻擊。";
 			next;
 			mes "[Chief]";
-			mes "The forest can also be convenient in unexpected ways. When I was young, I ran out of arrows while fighting against monsters in the woods, but arrows dropped by other monsters saved my life! Mwahah!";
+			mes "森林有時也會帶來意想不到的便利。我年輕時曾在林中與魔物戰鬥，結果箭矢用完了，幸好其他魔物掉落的箭矢救了我一命！哇哈哈！";
 			break;
 		case 5:
 			mes "[Chief]";
-			mes "As foreign cultures were introduced to Payon, changes have been brought about to our battle style.";
+			mes "隨著外國文化傳入 Payon，我們的戰鬥方式也隨之改變。";
 			next;
 			mes "[Chief]";
-			mes "Technology, especially that of explosives, enabled new methods";
-			mes "of battle. We were no longer limited to the use of just bows and arrows.";
+			mes "科技，尤其是爆炸物技術，讓我們有了新的";
+			mes "戰鬥方式。我們不再只侷限於使用弓箭。";
 			next;
 			mes "[Chief]";
-			mes "Trapping skills, which make";
-			mes "hunting monsters much easier, were developed enable here in Payon. Experts in the new skills were dubbed 'Hunters' by our previous Chief.";
+			mes "能讓狩獵魔物";
+			mes "變得容易許多的陷阱技能，便是在 Payon 發展出來的。精通這些新技能的人，受到前任首領稱許，被稱為「Hunter」。";
 			next;
 			mes "[Chief]";
-			mes "Although highly effective, trapping is a really dangerous skill if not used properly. That's why we do not approve of the inexperienced becoming Hunters.";
+			mes "雖然陷阱非常有效，但若使用不當，也是一種極其危險的技能。因此我們不贊成沒有經驗的人轉職成為 Hunter。";
 			next;
 			mes "[Chief]";
-			mes "However, we welcome people";
-			mes "who have proven to be capable to take the challenge of the Hunter class.";
+			mes "不過，我們歡迎那些";
+			mes "已證明自己有能力接受 Hunter 職業挑戰的人。";
 			break;
 		}
 		next;
 		mes "[Chief]";
-		mes "So tired...";
-		mes "I'd better rest.";
-		mes "Please, take care";
-		mes "of yourself.";
+		mes "好累……";
+		mes "我最好休息一下。";
+		mes "請好好";
+		mes "保重。";
 		close;
 
 		//This actually never happens on iRO
 		//if (.@oldman_random == 2) {
-		//	mes "[Guard]";
+		//	mes "[守衛]";
 		//	mes "The Chief is";
 		//	mes "taking a rest.";
 		//	mes "Would you mind";
@@ -972,19 +972,19 @@ OnTouch_:
 
 payon_in03,102,185,5	script	Guard#payon	708,{
 	if (BaseLevel < 30) {
-		mes "[Guard]";
-		mes "Hey...!";
-		mes "You're not";
-		mes "allowed here!";
-		mes "Go back outside!";
+		mes "[守衛]";
+		mes "喂……！";
+		mes "你不可以";
+		mes "進入這裡！";
+		mes "回到外面去！";
 		close;
 	}
 	if (BaseLevel > 30) {
-		mes "[Guard]";
-		mes "I'm sorry,";
-		mes "but you're";
-		mes "not allowed here.";
-		mes "Please leave.";
+		mes "[守衛]";
+		mes "很抱歉，";
+		mes "但你";
+		mes "不能進入這裡。";
+		mes "請離開。";
 		close;
 	}
 	end;
@@ -994,60 +994,60 @@ payon_in03,102,185,5	script	Guard#payon	708,{
 //============================================================
 pay_arche,77,131,2	script	Archer Joe#payon	88,{
 	mes "[Archer Joe]";
-	mes "Payon!";
-	mes "Such a wonderful";
-	mes "place! Superb Bows";
-	mes "and skillful Archers!";
+	mes "斐揚！";
+	mes "真是個美妙的";
+	mes "地方！有出色的弓";
+	mes "和技藝高超的 Archer！";
 	next;
 	mes "[Archer Joe]";
-	mes "Hey you~!";
-	mes "Have you heard";
-	mes "of famous Payon?";
+	mes "嘿，你～！";
+	mes "你聽說過";
+	mes "有名的 Payon 嗎？";
 	next;
-	switch(select("Yeah, of course~! :Pay...on?:...")) {
+	switch(select("當然知道～！:Pay……on？:……")) {
 	case 1:
 		mes "[Archer Joe]";
-		mes "Oh! You the man!";
-		mes "You know the Archers of Payon!";
-		mes "We never miss our target! Even from a distance, the hearts of our foes are unsafe!";
+		mes "哦！你真有眼光！";
+		mes "你知道 Payon 的 Archer！";
+		mes "我們從不失手！即使距離遙遠，敵人的心臟也逃不過我們的箭！";
 		next;
-		if (select("So, you like this place, huh? :Hahahaha~") == 1) {
+		if (select("所以，你喜歡這個地方，是嗎？:哈哈哈哈～") == 1) {
 			mes "[Archer Joe]";
-			mes "Yes! I love this place!";
-			mes "I love this city so much,";
-			mes "I've even been doing research on it! If there's anything you wanna know about Payon, please ask me!";
+			mes "沒錯！我愛這個地方！";
+			mes "我實在太喜歡這座城市了，";
+			mes "甚至還特地研究它！如果你想知道任何關於 Payon 的事，請儘管問我！";
 			next;
-			switch(select("The people wear unique clothing here.:What's the building in the middle of town?:Who's that guy drinking over there? :Talk to you later.")) {
+			switch(select("這裡的人穿著獨特的服飾。:鎮中央那棟建築是什麼？:那邊喝酒的傢伙是誰？:下次再聊。")) {
 			case 1:
 				mes "[Archer Joe]";
-				mes "Yes, I agree.";
-				mes "You must know this place used to be isolated because of the thick forests and the mountainous area.";
+				mes "沒錯，我同意。";
+				mes "你一定知道，這個地方過去因為茂密森林與山區而與外界隔絕。";
 				next;
 				mes "[Archer Joe]";
-				mes "Because of that, the Payon developed a culture of its own, which is quite different than that of the rest of Rune-Midgarts.";
+				mes "因此 Payon 發展出獨特的文化，與 Rune-Midgarts 其他地區相當不同。";
 				next;
 				mes "[Archer Joe]";
-				mes "This garment is traditional Payon clothing! Why don't you try wearing one? It's very comfortable~";
+				mes "這套服裝是 Payon 的傳統服飾！你何不試穿看看？非常舒適～";
 				break;
 			case 2:
 				mes "[Archer Joe]";
-				mes "You mean the Central Palace? Strangers aren't allowed to enter that place. People say the royal family and their friends from outside gather there.";
+				mes "你是說中央宮殿嗎？外人不准進入那裡。據說王室與來自外地的朋友都會在那裡聚會。";
 				next;
 				mes "[Archer Joe]";
-				mes "I'd like to go there sometime, and see what it's like on the inside!";
+				mes "我真想找時間進去看看裡面是什麼樣子！";
 				break;
 			case 3:
 				mes "[Archer Joe]";
-				mes "Oh! That guy's notorious!";
-				mes "Whatever you do, don't treat";
-				mes "him to any drinks!";
-				mes "You'll regret it!";
+				mes "哦！那傢伙可是惡名昭彰！";
+				mes "無論如何，千萬別請";
+				mes "他喝酒！";
+				mes "你會後悔的！";
 				break;
 			case 4:
 				mes "[Archer Joe]";
-				mes "Okay!";
-				mes "See ya!";
-				mes "Catch you later!";
+				mes "好！";
+				mes "再見！";
+				mes "回頭見！";
 				break;
 			}
 		}
@@ -1055,23 +1055,23 @@ pay_arche,77,131,2	script	Archer Joe#payon	88,{
 
 	case 2:
 		mes "[Archer Joe]";
-		mes "What a shame...";
-		mes "How have you not";
-		mes "heard of the Payon Archers?";
+		mes "真可惜……";
+		mes "你怎麼會沒";
+		mes "聽說過 Payon 的 Archer 呢？";
 		next;
 		mes "[Archer Joe]";
-		mes "Well, when you ";
-		mes "learn more about us,";
-		mes "let's talk again and I can tell you why the Payon Archers are";
-		mes "so great!";
+		mes "嗯，等你";
+		mes "更了解我們之後，";
+		mes "我們再聊聊，我就能告訴你為什麼 Payon 的 Archer";
+		mes "如此出色！";
 		break;
 	case 3:
 		mes "[Archer Joe]";
-		mes "Why are";
-		mes "you so quiet?";
-		mes "You're not shy, are you?";
-		mes "Come on, there's no reason";
-		mes "to be bashful around me~";
+		mes "你為什麼";
+		mes "這麼安靜？";
+		mes "你不是害羞了吧？";
+		mes "來嘛，沒必要";
+		mes "在我面前害羞～";
 		break;
 	}
 	close;

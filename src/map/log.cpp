@@ -2,8 +2,10 @@
 // For more information, see LICENCE in the main folder
 
 #include "log.hpp"
+#include <common/encoding.hpp>
 
 #include <cstdlib>
+#include <sstream>
 
 #include <common/cbasetypes.hpp>
 #include <common/nullpo.hpp>
@@ -44,6 +46,15 @@ e_log_filter;
 
 
 struct Log_Config log_config;
+
+// Configuration values are kept in the Windows ACP for legacy SQL identifiers.
+// Convert them back to UTF-8 only when displaying them beside UTF-8 log messages.
+static std::string log_table_name_for_display(const char* table_name) {
+	std::string utf8_name;
+	if (hadepanda_codepage_to_utf8(table_name, 0, utf8_name))
+		return utf8_name;
+	return table_name;
+}
 
 
 #ifdef SQL_INNODB
@@ -591,19 +602,22 @@ int32 log_config_read(const char* cfgName)
 {
 	static int32 count = 0;
 	char line[1024], w1[1024], w2[1024];
-	FILE *fp;
-
 	if( count++ == 0 )
 		log_set_defaults();
 
-	if( ( fp = fopen(cfgName, "r") ) == nullptr )
-	{
-		ShowError("Log configuration file not found at: %s\n", cfgName);
+	std::string fileText;
+	if (!hadepanda_read_text_file(cfgName, fileText)) {
+		ShowError("無法讀取或辨識日誌設定檔：%s。\n", cfgName);
 		return 1;
 	}
-
-	while( fgets(line, sizeof(line), fp) )
-	{
+	std::istringstream stream(fileText);
+	std::string rawLine;
+	while (std::getline(stream, rawLine)) {
+		if (rawLine.size() >= sizeof(line)) {
+			ShowWarning("日誌設定檔 %s 存在過長的資料行，已略過。\n", cfgName);
+			continue;
+		}
+		safestrncpy(line, rawLine.c_str(), sizeof(line));
 		if( line[0] == '/' && line[1] == '/' )
 			continue;
 
@@ -672,45 +686,44 @@ int32 log_config_read(const char* cfgName)
 		}
 	}
 
-	fclose(fp);
 
 	if( --count == 0 )
 	{// report final logging state
-		const char* target = log_config.sql_logs ? "table" : "file";
+		const char* target = log_config.sql_logs ? "資料表" : "檔案";
 
 		if( log_config.enable_logs && log_config.filter )
 		{
-			ShowInfo("Logging item transactions to %s '%s'.\n", target, log_config.log_pick);
+			ShowInfo("物品交易紀錄將寫入%s「%s」。\n", target, log_table_name_for_display(log_config.log_pick).c_str());
 		}
 		if( log_config.branch )
 		{
-			ShowInfo("Logging monster summon item usage to %s '%s'.\n", target, log_config.log_pick);
+			ShowInfo("怪物召喚物品使用紀錄將寫入%s「%s」。\n", target, log_table_name_for_display(log_config.log_pick).c_str());
 		}
 		if( log_config.chat )
 		{
-			ShowInfo("Logging chat to %s '%s'.\n", target, log_config.log_chat);
+			ShowInfo("聊天紀錄將寫入%s「%s」。\n", target, log_table_name_for_display(log_config.log_chat).c_str());
 		}
 		if( log_config.commands )
 		{
-			ShowInfo("Logging commands to %s '%s'.\n", target, log_config.log_gm);
+			ShowInfo("管理指令紀錄將寫入%s「%s」。\n", target, log_table_name_for_display(log_config.log_gm).c_str());
 		}
 		if( log_config.mvpdrop )
 		{
-			ShowInfo("Logging MVP monster rewards to %s '%s'.\n", target, log_config.log_mvpdrop);
+			ShowInfo("MVP 怪物獎勵紀錄將寫入%s「%s」。\n", target, log_table_name_for_display(log_config.log_mvpdrop).c_str());
 		}
 		if( log_config.npc )
 		{
-			ShowInfo("Logging 'logmes' messages to %s '%s'.\n", target, log_config.log_npc);
+			ShowInfo("NPC logmes 訊息紀錄將寫入%s「%s」。\n", target, log_table_name_for_display(log_config.log_npc).c_str());
 		}
 		if( log_config.zeny )
 		{
-			ShowInfo("Logging Zeny transactions to %s '%s'.\n", target, log_config.log_zeny);
+			ShowInfo("金錢交易紀錄將寫入%s「%s」。\n", target, log_table_name_for_display(log_config.log_zeny).c_str());
 		}
 		if( log_config.cash ){
-			ShowInfo( "Logging Cash transactions to %s '%s'.\n", target, log_config.log_cash );
+			ShowInfo( "點數交易紀錄將寫入%s「%s」。\n", target, log_table_name_for_display(log_config.log_cash).c_str() );
 		}
 		if( log_config.feeding ){
-			ShowInfo( "Logging Feeding items to %s '%s'.\n", target, log_config.log_feeding );
+			ShowInfo( "寵物餵食物品紀錄將寫入%s「%s」。\n", target, log_table_name_for_display(log_config.log_feeding).c_str() );
 		}
 	}
 

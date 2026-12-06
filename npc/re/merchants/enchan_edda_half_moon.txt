@@ -170,7 +170,7 @@ rachel,177,139,3	script	Temple Item Manager#0hmoon	4_M_TRAINEE,{
 		mes "[Temple Item Manager]";
 		mes "Great decision! Do you want it on your ^0000cdleft^000000? Or the ^0000cdright^000000 side? I'm confident either way!...";
 		next;
-		switch( select( "Left", "Right", "Cancel" ) ) {
+		switch( select( "Left", "Right", "取消" ) ) {
 		case 1:
 			.@part = EQI_ACC_L;
 			break;
@@ -199,7 +199,7 @@ rachel,177,139,3	script	Temple Item Manager#0hmoon	4_M_TRAINEE,{
 		mes "What special abilities would you like to enchant your necklace with?";
 		next;
 		setarray .@enhance_n$[0], "Goddess of Justice", "Goddess of Mercy", "Goddess of Insight";
-		.@s = select( .@enhance_n$[0], .@enhance_n$[1], .@enhance_n$[2], "Cancel" ) -1;
+		.@s = select( .@enhance_n$[0], .@enhance_n$[1], .@enhance_n$[2], "取消" ) -1;
 
 		switch( .@s ) {
 		default:

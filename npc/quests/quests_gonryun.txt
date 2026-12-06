@@ -106,7 +106,7 @@ gon_in,17,93,5	script	Chief#gon	775,{
 					close;
 				case 2:
 					mes "[Shi Yan Wen]";
-					mes "Well...";
+					mes "嗯……";
 					mes "Erm...it was...";
 					mes "...just an ordinary sword.";
 					mes "But to us, it's been a family treasure for many generations.";
@@ -125,7 +125,7 @@ gon_in,17,93,5	script	Chief#gon	775,{
 						mes "[Shi Yan Wen]";
 						mes "um..Thank you.";
 						mes "If you somehow come across it,";
-						mes "please let me know.";
+						mes "請告訴我。";
 						set b_sword,11;
 						close;
 					}
@@ -162,7 +162,7 @@ gon_in,17,93,5	script	Chief#gon	775,{
 						mes "[Shi Yan Wen]";
 						mes "Um..Thank you.";
 						mes "If you somehow come across it,";
-						mes "please let me know.";
+						mes "請告訴我。";
 						set b_sword,11;
 						close;
 					}
@@ -205,7 +205,7 @@ gon_in,17,93,5	script	Chief#gon	775,{
 				close;
 			case 8:
 				mes "[Shi Yan Wen]";
-				mes "What...?";
+				mes "什麼……？";
 				mes "My sword has been broken!?";
 				mes "Unbelievable~!!";
 				mes "How could this happen??";
@@ -389,7 +389,7 @@ gon_in,17,93,5	script	Chief#gon	775,{
 		mes "Once again, I'd like to thank";
 		mes "you for all of your help.";
 		mes "Enjoy your stay in our village.";
-		mes "Heh heh~";
+		mes "嘿嘿～";
 		close;
 	}
 	mes "[Shi Yan Wen]";
@@ -447,7 +447,7 @@ gon_in,152,35,4	script	Hostess#gon	702,{
 	case 1:
 	case 2:
 		mes "[Mei Yen Fang]";
-		mes "Hey, you know what?";
+		mes "嘿，你知道嗎？";
 		mes "The chief's house was robbed";
 		mes "last night. I can't believe";
 		mes "this happened...I guess this is the work of those thieves...";
@@ -480,7 +480,7 @@ gon_in,152,35,4	script	Hostess#gon	702,{
 	}
 	if (b_sword > 3 && b_sword < 11) {
 		mes "[Mei Yen Fang]";
-		mes "Hello there~";
+		mes "你好呀～";
 		mes "Feeling tension in the village,";
 		mes "huh? It's all because of those";
 		mes "thieves... ";
@@ -488,7 +488,7 @@ gon_in,152,35,4	script	Hostess#gon	702,{
 		mes "[Mei Yen Fang]";
 		mes "They're also making things hard for my business...";
 		mes " ";
-		mes "*Sigh*";
+		mes "*唉*";
 		close;
 	}
 	else if (b_sword == 11 || b_sword == 12) {
@@ -547,7 +547,7 @@ gon_in,165,16,4	script	Man in hangover#gon	748,{
 			case 1:
 				mes "[Xue Bong]";
 				mes "Uhh...";
-				mes "Are you sure?";
+				mes "你確定嗎？";
 				next;
 				switch(select("Sorry, I don't have any.:Here, you can have it!")) {
 				case 1:
@@ -2080,14 +2080,14 @@ gon_in,18,27,5	script	Madam#gnbs	771,{
 		mes "Hoho~ he's upstairs.";
 		mes "My, are you such a pretty lady~";
 		mes "Just don't be too enraptured by my husband, alright?";
-		mes "Tee hee~";
+		mes "嘻嘻～";
 		close;
 	}
 	mes "[Shang Hua Yen]";
 	mes "Oh, he's upstairs...";
 	mes "My~! Aren't you a darling young";
 	mes "man. But still, not nearly as handsome as my husband~";
-	mes "Tee hee~";
+	mes "嘻嘻～";
 	emotion ET_THROB;
 	close;
 }
@@ -2181,7 +2181,7 @@ gonryun,139,142,7	script	Girl##gnbs1	772,{
 gonryun,100,241,0	script	Stranger#gnbs	733,{
 	if (b_sword < 14) {
 		mes "[Zuo Hei]";
-		mes "Hmm...";
+		mes "嗯……";
 		mes "I'm pretty busy right now, come back later.";
 		emotion ET_THINK;
 		close;
@@ -2192,7 +2192,7 @@ gonryun,100,241,0	script	Stranger#gnbs	733,{
 			switch(nakha) {
 			case 0:
 				mes "[Zuo Hei]";
-				mes "Hmm...";
+				mes "嗯……";
 				mes "What is it?";
 				mes "What do you want?";
 				mes "I don't like to be bothered.";
@@ -2206,7 +2206,7 @@ gonryun,100,241,0	script	Stranger#gnbs	733,{
 					next;
 					if (select("Exactly.:No..I'm just...") == 1) {
 						mes "[Zuo Hei]";
-						mes "Hmm...";
+						mes "嗯……";
 						mes "If you want some information from";
 						mes "me, come back after helping the";
 						mes "person in the village who's in";
@@ -2238,7 +2238,7 @@ gonryun,100,241,0	script	Stranger#gnbs	733,{
 				close;
 			case 1:
 				mes "[Zuo Hei]";
-				mes "Hmm...";
+				mes "嗯……";
 				mes "You're in the middle of helping";
 				mes "someone now, I hear.";
 				mes "Why don't you go and take care of them first.";
@@ -2248,7 +2248,7 @@ gonryun,100,241,0	script	Stranger#gnbs	733,{
 				close;
 			case 2:
 				mes "[Zuo Hei]";
-				mes "Hmm...";
+				mes "嗯……";
 				mes "You're in the middle of helping";
 				mes "someone now, I hear.";
 				mes "Why don't you go and take care of them first.";
@@ -2258,18 +2258,18 @@ gonryun,100,241,0	script	Stranger#gnbs	733,{
 				close;
 			case 3:
 				mes "[Zuo Hei]";
-				mes "Hmm...";
+				mes "嗯……";
 				mes "What do you want??";
 				next;
 				if (select("Ask about the blacksmith.:Why are you being so mean?") == 1) {
 					mes "[Zuo Hei]";
-					mes "Ahh...";
+					mes "唉……";
 					mes "So you are the one who found";
 					mes "the sword, eh? I assume you were also asked to repair it...";
 					next;
 					if (select("Exactly.:No...I'm just...") == 1) {
 						mes "[Zuo Hei]";
-						mes "Hmm...";
+						mes "嗯……";
 						mes "Since it's been shattered,";
 						mes "you'll need a very skilled smith.";
 						mes "Go to ^FF0000Geffen^000000, you'll find someone";
@@ -2345,14 +2345,14 @@ gonryun,100,241,0	script	Stranger#gnbs	733,{
 				next;
 				if (select("Ask about the blacksmith.:Why are you being so mean?") == 1) {
 					mes "[Zuo Hei]";
-					mes "Ahh...";
+					mes "唉……";
 					mes "So you are the one who found";
 					mes "the sword eh?";
 					mes "Did you also get asked to repair it?";
 					next;
 					if (select("Exactly.:No, i'm just...") == 1) {
 						mes "[Zuo Hei]";
-						mes "Hmm...";
+						mes "嗯……";
 						mes "Since it's been shattered,";
 						mes "you'll need a very skilled smith.";
 						mes "Go to ^FF0000Geffen^000000, you'll find someone";
@@ -2407,7 +2407,7 @@ gonryun,100,241,0	script	Stranger#gnbs	733,{
 		close;
 	}
 	mes "[Zuo Hei]";
-	mes "Hmm...";
+	mes "嗯……";
 	mes "Helping people in trouble is";
 	mes "such a nice thing to do.";
 	mes "You are doing the right thing.";
@@ -2438,10 +2438,10 @@ geffen_in,71,112,2	script	Blacksmith#SaYumMoon	731,{
 				next;
 				if (select("I came to repair this sword.:I heard you are a famous blacksmith...") == 1) {
 					mes "[Aumgarl]";
-					mes "Umm...";
+					mes "嗯……";
 					mes "I'm sorry, but we're closed.";
 					mes "Come again another time.";
-					mes "Goodbye.";
+					mes "再見。";
 					set b_sword,18;
 					close;
 				}
@@ -2468,7 +2468,7 @@ geffen_in,71,112,2	script	Blacksmith#SaYumMoon	731,{
 			end;
 		case 19:
 			mes "[Aumgarl]";
-			mes "Hmm...";
+			mes "嗯……";
 			mes "You're a persistent one!!";
 			mes "What is it that you want?";
 			next;
@@ -2519,7 +2519,7 @@ geffen_in,71,112,2	script	Blacksmith#SaYumMoon	731,{
 					mes "A sword?";
 					mes "I don't remember when the last";
 					mes "time I worked with steel was.";
-					mes "Hmm...";
+					mes "嗯……";
 					mes "May I see the sword?";
 					next;
 					mes "[Aumgarl]";
@@ -2530,7 +2530,7 @@ geffen_in,71,112,2	script	Blacksmith#SaYumMoon	731,{
 					mes "^0000FFHe intently studied the pieces of the sword for a while.^000000";
 					next;
 					mes "[Aumgarl]";
-					mes "Hmm...";
+					mes "嗯……";
 					mes "So this is the one, huh?";
 					mes "Well...I am sorry, but this sword";
 					mes "is not something I can repair";
@@ -2577,7 +2577,7 @@ geffen_in,71,112,2	script	Blacksmith#SaYumMoon	731,{
 						close;
 					case 2:
 						mes "[Aumgarl]";
-						mes "Umm...";
+						mes "嗯……";
 						mes "What do you mean...?";
 						mes "'Make her happy?'";
 						mes "You're not making any sense...";
@@ -2612,7 +2612,7 @@ geffen_in,71,112,2	script	Blacksmith#SaYumMoon	731,{
 								close;
 							}
 							mes "[Aumgarl]";
-							mes "Ahh...";
+							mes "唉……";
 							mes "I'm not blaming you.";
 							mes "It's not your fault anyway.";
 							mes "...*Sigh*...";
@@ -2622,7 +2622,7 @@ geffen_in,71,112,2	script	Blacksmith#SaYumMoon	731,{
 								mes "Err..";
 								mes "I am sorry to ask you this...";
 								mes "But would you do me a favor?";
-								mes "Umm...";
+								mes "嗯……";
 								next;
 								if (select("No.:Sure.") == 1) {
 									mes "[Aumgarl]";
@@ -2644,13 +2644,13 @@ geffen_in,71,112,2	script	Blacksmith#SaYumMoon	731,{
 								select("Yes, Sir.");
 								mes "[Aumgarl]";
 								mes "Oh...";
-								mes "Thank you so much.";
+								mes "真的非常感謝你。";
 								mes "If Lyroo can get her health back,";
 								mes "I'll never forget your help.";
 								next;
 								mes "[Aumgarl]";
-								mes "Thank you...";
-								mes "Thank you...";
+								mes "謝謝……";
+								mes "謝謝……";
 								set b_sword,20;
 								close;
 							}
@@ -2667,7 +2667,7 @@ geffen_in,71,112,2	script	Blacksmith#SaYumMoon	731,{
 							mes ".............";
 							mes "How're you going to cure";
 							mes "my granddaughter?";
-							mes "You don't look like";
+							mes "你看起來不像";
 							mes "a doctor to me.";
 							next;
 							switch(select("I am a doctor.:I know a famous doctor.:I'll cure her no matter what.")) {
@@ -2697,7 +2697,7 @@ geffen_in,71,112,2	script	Blacksmith#SaYumMoon	731,{
 								mes "no matter what?";
 								mes "How're going to do that?";
 								mes "What if it turns worse,";
-								mes "Huh?";
+								mes "咦？";
 								next;
 								mes "[Aumgarl]";
 								mes "I'm tired of your bragging.";
@@ -2718,7 +2718,7 @@ geffen_in,71,112,2	script	Blacksmith#SaYumMoon	731,{
 			case 3:
 				mes "[Aumgarl]";
 				mes ".........";
-				mes "Umm...";
+				mes "嗯……";
 				mes "I'm sorry, but I am";
 				mes "very tired right now.";
 				mes "Can't help you...";
@@ -2729,7 +2729,7 @@ geffen_in,71,112,2	script	Blacksmith#SaYumMoon	731,{
 		case 22:
 		case 23:
 			mes "[Aumgarl]";
-			mes "Hmmm...";
+			mes "嗯……";
 			mes "Why don't you try looking";
 			mes "someplace that's always";
 			mes "crowded with people. I'm";
@@ -2740,7 +2740,7 @@ geffen_in,71,112,2	script	Blacksmith#SaYumMoon	731,{
 		case 25:
 		case 26:
 			mes "[Aumgarl]";
-			mes "Ahh...";
+			mes "唉……";
 			mes "Lyroo is upstairs...";
 			mes "Bue she's in pain.";
 			mes "Try not to talk to her";
@@ -2749,14 +2749,14 @@ geffen_in,71,112,2	script	Blacksmith#SaYumMoon	731,{
 		case 27:
 			mes "[Aumgarl]";
 			mes "Oh my...";
-			mes "Thank you...";
+			mes "謝謝……";
 			mes "I never thought you'd";
 			mes "really help me.";
 			mes "Go ahead and see Lyroo.";
 			close;
 		case 28:
 			mes "[Aumgarl]";
-			mes "Thank you so much...";
+			mes "非常感謝你……";
 			mes "Without your help...";
 			emotion ET_CRY;
 			mes "it would have been hopeless.";
@@ -2770,7 +2770,7 @@ geffen_in,71,112,2	script	Blacksmith#SaYumMoon	731,{
 			switch(select("No...I don't need anything.:Would you repair the sword for me?")) {
 			case 1:
 				mes "[Aumgarl]";
-				mes "Hmm...";
+				mes "嗯……";
 				mes "Whenever you have a favor to ask,";
 				mes "come and find me. I'll do";
 				mes "my best to help you.";
@@ -2795,7 +2795,7 @@ geffen_in,71,112,2	script	Blacksmith#SaYumMoon	731,{
 				mes "...";
 				next;
 				mes "[Aumgarl]";
-				mes "Hmm...";
+				mes "嗯……";
 				mes "It's not possible to start work";
 				mes "immediately. I'll need";
 				mes "some materials.";
@@ -2855,7 +2855,7 @@ geffen_in,71,112,2	script	Blacksmith#SaYumMoon	731,{
 			switch(select("Maybe next time...:Please repair this sword for me.")) {
 			case 1:
 				mes "[Aumgarl]";
-				mes "Well...";
+				mes "嗯……";
 				mes "If you ever have a favor to";
 				mes "ask, come and find me.";
 				close;
@@ -2878,7 +2878,7 @@ geffen_in,71,112,2	script	Blacksmith#SaYumMoon	731,{
 				mes "...";
 				next;
 				mes "[Aumgarl]";
-				mes "Hmm...";
+				mes "嗯……";
 				mes "Well,";
 				mes "It's not possible to start work";
 				mes "immediately.";
@@ -2995,7 +2995,7 @@ geffen_in,71,112,2	script	Blacksmith#SaYumMoon	731,{
 		}
 	}
 	mes "[Aumgarl]";
-	mes "Thank you...";
+	mes "謝謝……";
 	mes "You've been a great help";
 	mes "to us. I hope my work";
 	mes "has been of some use to you.";
@@ -3086,7 +3086,7 @@ geffen_in,106,106,7	script	Girl#gnbs2	716,{
 		if (select("It's nothing.:It's your medicine.") == 1) {
 			mes "[Lyroo]";
 			mes "Oh...";
-			mes "Alright...";
+			mes "好吧……";
 			mes "...";
 			next;
 			mes "^0000FFYou really should be giving her the medicine.^000000";
@@ -3279,7 +3279,7 @@ yuno_in01,99,101,4	script	Doctor#gnbs	744,{
 							mes "Oh brother!";
 							mes "I never thought someone";
 							mes "like you could still exist.";
-							mes "I'm sorry, but you're";
+							mes "很抱歉，你已經";
 							mes "really not my type.";
 							close;
 						}
@@ -3319,7 +3319,7 @@ yuno_in01,99,101,4	script	Doctor#gnbs	744,{
 							close;
 						}
 						mes "[Cylrnel]";
-						mes "Well...";
+						mes "嗯……";
 						mes "While I'd like to help,";
 						mes "You're a stranger, and the";
 						mes "residents need my help.";
@@ -3389,7 +3389,7 @@ yuno_in01,99,101,4	script	Doctor#gnbs	744,{
 				break;
 			}
 			mes "[Cylrnel]";
-			mes "Okay...";
+			mes "好的……";
 			mes "Now, about physiological condition.";
 			next;
 			switch(select("No sweating at all.:Sweating all over the body.:Runny nose.:No tears, sweats at all.")) {
@@ -3536,7 +3536,7 @@ yuno_in01,99,101,4	script	Doctor#gnbs	744,{
 		case 25:
 			if (countitem(608) > 0 && countitem(704) > 0 && countitem(1061) > 2 && countitem(7066) > 2) {
 				mes "[Cylrnel]";
-				mes "Hmm...";
+				mes "嗯……";
 				mes "Good, you got them all.";
 				mes "Let me see now...";
 				mes ".............";
@@ -3593,7 +3593,7 @@ yuno_in01,99,101,4	script	Doctor#gnbs	744,{
 		case 26:
 			if (countitem(608) > 1 && countitem(704) > 2 && countitem(748) > 0 && countitem(1061) > 9 && countitem(7097) > 4 && countitem(7066) > 4) {
 				mes "[Cylrnel]";
-				mes "Hmm...";
+				mes "嗯……";
 				mes "Good, you got them all.";
 				mes "Let me see..";
 				mes ".............";

@@ -22,7 +22,7 @@ std::string ipban_db_username = "ragnarok";
 std::string ipban_db_password = "";
 std::string ipban_db_database = "ragnarok";
 std::string ipban_codepage = "";
-std::string ipban_table = "ipbanlist";
+std::string ipban_table = "IP封鎖清單";
 
 // globals
 static Sql* sql_handle = nullptr;
@@ -118,7 +118,12 @@ bool ipban_config_read(const char* key, const char* value) {
 	if( ipban_inited )
 		return false;// settings can only be changed before init
 
-	signature = "ipban_db_";
+	if (strcmpi(key, "sql_db_id") == 0) { ipban_db_username = value; return true; }
+    if (strcmpi(key, "sql_db_pw") == 0) { ipban_db_password = value; return true; }
+    if (strcmpi(key, "sql_db_db") == 0) { ipban_db_database = value; return true; }
+    if (strcmpi(key, "sql_db_ip") == 0) { ipban_db_hostname = value; return true; }
+    if (strcmpi(key, "sql_db_port") == 0) { ipban_db_port = (uint16)strtoul(value, nullptr, 10); return true; }
+    signature = "ipban_db_";
 	if( strncmpi(key, signature, strlen(signature)) == 0 )
 	{
 		key += strlen(signature);
@@ -148,7 +153,7 @@ bool ipban_config_read(const char* key, const char* value) {
 		if( strcmpi(key, "codepage") == 0 )
 			ipban_codepage = value;
 		else
-		if( strcmpi(key, "ipban_table") == 0 )
+		if( strcmpi(key, "table") == 0 )
 			ipban_table = value;
 		else
 		if( strcmpi(key, "enable") == 0 )
@@ -197,7 +202,7 @@ void ipban_init(void) {
 		exit(EXIT_FAILURE);
 	}
 
-	ShowInfo("Ipban connection made.\n");
+	ShowInfo("已建立 IP 封鎖資料庫連線。\n");
 
 	if( !ipban_codepage.empty() && SQL_ERROR == Sql_SetEncoding(sql_handle, ipban_codepage.c_str()) )
 		Sql_ShowDebug(sql_handle);

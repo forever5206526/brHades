@@ -632,7 +632,7 @@ std::shared_ptr<struct guild_castle> inter_guildcastle_fromsql( int32 castle_id 
 	castle_db[gc->castle_id] = gc;
 
 	if (charserv_config.save_log)
-		ShowInfo("Loaded guild castle (%d - guild %d)\n", castle_id, gc->guild_id);
+		ShowInfo("已載入公會城堡（城堡 ID：%d，公會 ID：%d）。\n", castle_id, gc->guild_id);
 
 	return gc;
 }

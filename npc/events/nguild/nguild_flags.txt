@@ -21,41 +21,41 @@ function	script	F_Flags	{
 	set .@GID, GetCastleData(getarg(1),1);
 	if (getarg(5) == 0) return;
 	if (.@GID == 0) {
-		mes " [ Edict of the Divine Rune-Midgarts Kingdom ]";
+		mes " [ ?? Rune-Midgarts ???? ]";
 		mes " ";
-		mes "1. Follow the ordinance of The Divine Rune-Midgarts Kingdom, ";
-		mes "We declare that";
-		mes "there is no formal master of this castle.";
+		mes "1. 遵循神聖 Rune-Midgarts 王國法令，";
+		mes "本王國宣布，";
+		mes "這座城堡目前尚無正式所有者。";
 		mes " ";
-		mes "2. To the one who can ";
-		mes "overcome all trials";
-		mes "and destroy the Emperium,";
-		mes "the king will endow the one with";
-		mes "ownership of this castle.";
+		mes "2. 能夠";
+		mes "克服所有考驗";
+		mes "並摧毀 Emperium 的人，";
+		mes "國王將授予此人";
+		mes "這座城堡的所有權。";
 		return;
 	}
 	else {
 		if (getcharid(2) == .@GID && getarg(4) == 1) {
-			mes "Brave ones...";
-			mes "Do you wish to return to your honorable place?";
+			mes "勇敢的冒險者……";
+			mes "你想返回自己尊貴的居所嗎？";
 			next;
-			if (select("Return to the guild castle.:Quit.") == 1) {
+			if (select("返回公會城堡。:離開。") == 1) {
 				if (getcharid(2) == GetCastleData(getarg(1),1))
 					warp getarg(1),getarg(2),getarg(3);
 			}
 			return;
 		}
-		mes "[ Edict of the Divine Rune-Midgarts Kingdom ]";
+		mes "[ 神聖 Rune-Midgarts 王國法令 ]";
 		mes " ";
-		mes "1. Following the ordinance of the";
-		mes "Divine Rune-Midgarts Kingdom,";
-		mes "we approve that this place is in";
-		mes "the private possession of ^ff0000" + GetGuildName(.@GID) + "^000000 Guild.";
+		mes "1. ??";
+		mes "?? Rune-Midgarts ?????";
+		mes "本王國確認這座城堡歸屬於";
+		mes "?????? ^ff0000" + GetGuildName(.@GID) + "^000000 公會。";
 		mes " ";
-		mes "2. The guild Master of ^ff0000"+ GetGuildName(.@GID) + "^000000 Guild is";
+		mes "2. ^ff0000 公會會長"+ GetGuildName(.@GID) + "^000000 公會會長是";
 		mes "^FF0000" + GetGuildMaster(.@GID) + "^000000";
-		mes "If there is anyone who objects to this,";
-		mes " prove your strength and honor with a steel blade in your hand.";
+		mes "若有人對此有異議，";
+		mes "????????????????????";
 		return;
 	}
 }

@@ -124,7 +124,7 @@ aldeba_in,70,179,5	script	Kafra Clerk#bandit	113,{
 	if(BEARD_QUEST == 3 ) goto L_REPEAT;
 	if(BEARD_QUEST > 3 ) goto L_DONE;
 
-	mes "What can I do for you?";
+	mes "有什麼可以為你效勞的嗎？";
 	next;
 	if(BEARD_QUEST == 2 ) goto L_DELIVERY;
 

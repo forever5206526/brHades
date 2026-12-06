@@ -26,302 +26,302 @@
 morocc_in,174,30,6	script	Kid#link1	716,{
 	if (Class == Job_Soul_Linker) {
 		mes "[Maia]";
-		mes "Best of luck in your";
-		mes "journeys. As you master";
-		mes "more Soul Linker skills,";
-		mes "you will be able to draw";
-		mes "more of the spirits' power";
-		mes "to endow upon your allies...";
+		mes "祝你接下來的旅程";
+		mes "一切順利。隨著你逐漸精通";
+		mes "更多靈魂連結者技能，";
+		mes "你就能汲取更多";
+		mes "靈魂的力量，";
+		mes "並將力量賦予你的同伴……";
 		close;
 	}
 	if (Class == Job_Star_Gladiator) {
-		mes "[Kid]";
+		mes "[小孩]";
 		if (Sex == SEX_MALE) {
-			mes "Aren't you a warrior";
-			mes "of the sun? I'm familiar";
+			mes "你不是太陽的";
+			mes "戰士嗎？我對你們的";
 		}
 		else {
-			mes "Aren't you a warrior of";
-			mes "the moon? I'm familiar";
+			mes "??????????????";
+			mes "???";
 		}
-		mes "with your ways. After all,";
-		mes "the basis of both of our";
-		mes "skills is grounded in the";
-		mes "Taekwon Do job, right?";
+		mes "行事方式。畢竟，";
+		mes "我們雙方的技能基礎";
+		mes "都源自於";
+		mes "跆拳道職業，對吧？";
 		close;
 	}
 	if (Class != Job_Taekwon) {
-		mes "[Kid]";
-		mes "Mm? I've got nothing to";
-		mes "offer you. But if you know";
-		mes "any well experienced";
-		mes "practitioners of Taekwon";
-		mes "Do, they might benefit";
-		mes "from what I know.";
+		mes "[小孩]";
+		mes "嗯？我沒什麼東西可以";
+		mes "提供給你。不過，如果你認識";
+		mes "經驗豐富的";
+		mes "跆拳道修行者，";
+		mes "他們或許能從我的知識中";
+		mes "獲得一些幫助。";
 		close;
 	}
 	if (JobLevel < 40) {
-		mes "[Kid]";
-		mes "So you're studying";
-		mes "Taekwon Do. That's good,";
-		mes "that's very good. Just keep";
-		mes "refining those skills and";
-		mes "stick to your training.";
+		mes "[小孩]";
+		mes "所以你正在學習";
+		mes "跆拳道。很好，";
+		mes "非常好。只要繼續";
+		mes "精進你的技巧，並且";
+		mes "持續努力修行。";
 		close;
 	}
 	else if (JobLevel > 39) {
 		if (SOUL_Q == 0) {
-			mes "[Kid]";
+			mes "[小孩]";
 			mes "...";
-			mes "Hey you.";
+			mes "喂，你。";
 			next;
 			mes "["+ strcharinfo(0) +"]";
-			mes "Did you call me?";
+			mes "是你叫我嗎？";
 			next;
-			mes "[Kid]";
-			mes "Yeah, I called you.";
-			mes "Now don't make me";
-			mes "raise my voice, and";
-			mes "just get over here.";
+			mes "[小孩]";
+			mes "沒錯，是我叫你。";
+			mes "別逼我提高音量，";
+			mes "快點";
+			mes "到我這裡來。";
 			next;
-			if (select("You're awfully rude for a kid!:Ignore him.") == 1) {
-				mes "[Kid]";
-				mes "You're lucky I'm";
-				mes "taking an interest";
-				mes "in you! I might look";
-				mes "like a kid, but I'm over";
-				mes "three hundred years old!";
+			if (select("小孩子竟然這麼沒禮貌！:不理他。") == 1) {
+				mes "[小孩]";
+				mes "算你走運，我願意";
+				mes "對你感興趣！";
+				mes "我看起來或許";
+				mes "像個小孩，但我已經活了";
+				mes "三百多年！";
 				emotion ET_HNG;
 				next;
-				mes "[Kid]";
-				mes "Now listen...";
-				mes "I know that you're a";
-				mes "disciple of Taekwon Do.";
-				mes "It's a respectable art, but";
-				mes "I've got a proposition for";
-				mes "you if you want to hear it.";
+				mes "[小孩]";
+				mes "聽好了……";
+				mes "我知道你是";
+				mes "跆拳道修行者。";
+				mes "這是一門值得尊敬的武術，不過";
+				mes "我有個提議想問你，";
+				mes "不知道你有沒有興趣聽聽？";
 				emotion ET_SMILE;
 				next;
-				mes "[Kid]";
-				mes "I'm looking at you, and I can";
-				mes "already tell that you're very";
-				mes "spiritually inclined. You've";
-				mes "got a lot of potential I don't";
-				mes "wanna see wasted. Why don't";
-				mes "you become a ''Soul-Linker?''";
+				mes "[小孩]";
+				mes "我一看就知道，";
+				mes "你具有相當強的";
+				mes "靈性天賦。你的潛力";
+				mes "非常出色，我不想看著它";
+				mes "白白浪費。何不考慮成為";
+				mes "一名「靈魂連結者」呢？";
 				next;
-				if (select("Ha! Silly little boy~:Soul Linker?") == 1) {
-					mes "[Kid]";
-					mes "You... You d-don't";
-					mes "believe me? I'm being";
-					mes "dead serious. Can you";
-					mes "forget the fact that I look";
-					mes "like a little kid for just one";
-					mes "minute? *Psh* ...Youngsters.";
+				if (select("哈！傻小鬼～:靈魂連結者？") == 1) {
+					mes "[小孩]";
+					mes "你……你竟然不、不相信";
+					mes "我？我是認真的。你能不能";
+					mes "先暫時忘掉";
+					mes "我看起來";
+					mes "像個小孩子這件事，";
+					mes "哪怕只有一分鐘？嘖……年輕人。";
 					close;
 				}
-				mes "[Kid]";
-				mes "Soul Linkers communicate";
-				mes "with spirits of fallen warriors";
-				mes "that still wish to fight in the";
-				mes "world of the living. Now, these";
-				mes "warrior spirits can't fight as";
-				mes "themselves in our world.";
+				mes "[小孩]";
+				mes "靈魂連結者能與";
+				mes "已逝戰士的靈魂溝通，";
+				mes "那些靈魂仍渴望在";
+				mes "生者的世界繼續戰鬥。不過，這些";
+				mes "戰士之魂無法以自己的";
+				mes "形體在我們的世界戰鬥。";
 				next;
-				mes "[Kid]";
-				mes "However, since you're";
-				mes "spiritually inclined, these";
-				mes "spirits are attracted to you.";
-				mes "With enough training, you can";
-				mes "temporarily imbue the power of these spirits to your allies.";
+				mes "[小孩]";
+				mes "然而，由於你";
+				mes "具有靈性天賦，這些";
+				mes "靈魂會受到你的吸引。";
+				mes "只要接受足夠的訓練，你就能";
+				mes "暫時將這些靈魂的力量賦予你的同伴。";
 				next;
-				mes "[Kid]";
-				mes "Now, you can't imbue yourself";
-				mes "with the spirits' power. Also,";
-				mes "depending on your skills as";
-				mes "a Soul Linker, you can only";
-				mes "endow other characters of certain job classes with enchanced power.";
+				mes "[小孩]";
+				mes "不過，你不能將靈魂的力量";
+				mes "賦予自己。此外，";
+				mes "依照你身為靈魂連結者的能力，";
+				mes "你只能將強化力量賦予";
+				mes "特定職業的其他角色。";
 				next;
-				mes "[Kid]";
-				mes "You'll have to enter";
-				mes "a wholly different world";
-				mes "to become a Soul Linker,";
-				mes "but I know it'll be possible";
-				mes "for you. So what do you say?";
+				mes "[小孩]";
+				mes "你必須踏入";
+				mes "一個截然不同的世界，";
+				mes "才能成為靈魂連結者，";
+				mes "但我相信你一定辦得到。";
+				mes "那麼，你的決定是？";
 				next;
-				if (select("No. At least, not now...:Alright. What do I have to do?") == 1) {
-					mes "[Kid]";
-					mes "Ah, alright. Well,";
-					mes "if you ever decide to";
-					mes "become a Soul Linker,";
-					mes "then please come back";
-					mes "and talk to me at any time.";
+				if (select("不，至少現在還不行……:好吧，我該怎麼做？") == 1) {
+					mes "[小孩]";
+					mes "啊，好吧。那麼，";
+					mes "如果你哪天決定要";
+					mes "成為靈魂連結者，";
+					mes "請再回來";
+					mes "找我談談。";
 					close;
 				}
 				set SOUL_Q,1;
 				setquest 6005;
-				mes "[Kid]";
-				mes "So you want to become";
-				mes "a Soul Linker? Great!";
-				mes "Alright, first I need you";
-				mes "to bring back a few items.";
-				mes "Don't worry, I'll explain";
-				mes "why you need them later.";
+				mes "[小孩]";
+				mes "所以你想成為";
+				mes "靈魂連結者？太好了！";
+				mes "好，首先我需要你";
+				mes "幫我帶回幾樣物品。";
+				mes "別擔心，之後我會向你解釋";
+				mes "為什麼需要這些東西。";
 				next;
-				mes "[Kid]";
-				mes "Now bring me";
+				mes "[小孩]";
+				mes "現在請帶給我";
 				mes "^0000FF1 3 Carat Diamond^000000,";
 				mes "^0000FF1 Immortal Heart^000000 and";
 				mes "^0000FF1 Witherless Rose^000000.";
-				mes "And try not to make me";
-				mes "wait too long, alright?";
+				mes "另外，別讓我等";
+				mes "太久了，好嗎？";
 				close;
 			}
-			mes "[Kid]";
-			mes "Huh...?";
-			mes "Wait, where are";
-			mes "you going? I'm...";
-			mes "I'm talking to you!";
+			mes "[小孩]";
+			mes "咦……？";
+			mes "等一下，你要去哪裡？";
+			mes "我……";
+			mes "我正在跟你說話！";
 			close;
 		}
 		else if (SOUL_Q == 1) {
 			if (Class == Job_Taekwon) {
-				mes "[Kid]";
-				mes "You're back, eh?";
-				mes "So did you bring";
+				mes "[小孩]";
+				mes "你回來了啊？";
+				mes "那麼，你有帶來";
 				mes "^0000FF1 3 Carat Diamond^000000,";
 				mes "^0000FF1 Immortal Heart^000000 and";
 				mes "^0000FF1 Witherless Rose^000000.";
-				mes "like I asked you to?";
+				mes "我之前要求的東西嗎？";
 				next;
-				if (select("There you are.:No, not yet...") == 1) {
+				if (select("找到了。:還沒……") == 1) {
 					if (countitem(732) > 0 && countitem(929) > 0 && countitem(748) > 0) {
 						delitem 732,1; //Crystal_Jewel__
 						delitem 929,1; //Immortal_Heart
 						delitem 748,1; //Witherless_Rose
 						set SOUL_Q,2;
 						changequest 6005,6006;
-						mes "[Kid]";
-						mes "Great, I see that you've";
-						mes "brought everything. But";
-						mes "before we begin, let me";
-						mes "introduce myself. My name";
-						mes "is Maia, and I've been alive for more than three hundred years.";
+						mes "[小孩]";
+						mes "很好，看來你已經";
+						mes "把東西全帶來了。不過";
+						mes "在開始之前，讓我";
+						mes "先自我介紹。我叫";
+						mes "Maia，已經活了三百多年。";
 						next;
 						mes "[Maia]";
-						mes "Without giving away too many";
-						mes "of the details, I've been divinely charged with the duty of finding";
-						mes "and recruiting more Soul Linkers. That's part of the reason why";
-						mes "I haven't, you know, passed on.";
+						mes "不便透露太多細節，";
+						mes "我受神明託付，肩負尋找";
+						mes "並招募更多靈魂連結者的使命。這也是為什麼";
+						mes "我至今還沒有……離開人世。";
 						next;
 						mes "[Maia]";
-						mes "Anyway, I still need to finish";
-						mes "preparations with the materials";
-						mes "that you just brought, so would";
-						mes "you come back in a little bit?";
-						mes "Then, we'll talk once again.";
+						mes "總之，我還需要完成";
+						mes "使用這些材料的準備工作，";
+						mes "所以你能不能";
+						mes "稍後再回來一趟？";
+						mes "到時我們再繼續談。";
 						close;
 					}
-					mes "[Kid]";
-					mes "Mm...?";
-					mes "Hey. You forgot";
-					mes "a few things. Now";
-					mes "go back and bring";
-					mes "everything that I ask";
-					mes "for this time, okay?";
+					mes "[小孩]";
+					mes "嗯……？";
+					mes "喂，你還漏了";
+					mes "幾樣東西。現在";
+					mes "回去把";
+					mes "我要求的東西";
+					mes "全部帶來，好嗎？";
 					emotion ET_HNG;
 					next;
-					mes "[Kid]";
-					mes "I know I just told you";
-					mes "what we need, but I'm";
-					mes "going to remind you again:";
+					mes "[小孩]";
+					mes "我知道我剛才才告訴你";
+					mes "我們需要什麼，不過我";
+					mes "還是再提醒你一次：";
 					mes "^0000FF1 3 Carat Diamond^000000,";
 					mes "^0000FF1 Immortal Heart^000000 and";
 					mes "^0000FF1 Witherless Rose^000000.";
 					close;
 				}
-				mes "[Kid]";
-				mes "Mm. That's fine.";
-				mes "Although I have all";
-				mes "the time to spare in";
-				mes "the world, I don't like";
-				mes "to wait for very long.";
+				mes "[小孩]";
+				mes "嗯，沒關係。";
+				mes "雖然我有的是";
+				mes "時間，";
+				mes "但我不喜歡";
+				mes "等太久。";
 				close;
 			}
 			set SOUL_Q,0;
-			mes "[Kid]";
-			mes "You've become a warrior";
-			mes "of the Sun, the Moon and";
-			mes "the Stars instead? I had no";
-			mes "idea you had that potential.";
-			mes "I suppose I can't blame you...";
+			mes "[小孩]";
+			mes "原來你已經成為";
+			mes "太陽、月亮與";
+			mes "星辰的戰士了？我真沒想到";
+			mes "你有這樣的潛力。";
+			mes "這麼說來，我也不能怪你……";
 			close;
 		}
 		else if (SOUL_Q == 2) {
 			if (SkillPoint) {
 				mes "[Maia]";
-				mes "You still have some";
-				mes "unallocated Skill Points.";
-				mes "Use them all to learn some";
-				mes "Taekwon Do skills, and then";
-				mes "return when you're ready.";
+				mes "你還有一些";
+				mes "尚未分配的技能點數。";
+				mes "請將點數全部用來學習";
+				mes "跆拳道技能，準備好之後";
+				mes "再回來找我。";
 				close;
 			}
 			if (.SoulLinkerTest == 1) {
 				mes "[Maia]";
-				mes "Right now, someone else";
-				mes "is completing the ceremony";
-				mes "to become a Soul Linker.";
-				mes "Would you please wait until";
-				mes "it's finished? Then, when I'm";
-				mes "available, I'll attend to you.";
+				mes "現在有其他人正在";
+				mes "進行轉職儀式，";
+				mes "準備成為靈魂連結者。";
+				mes "請稍候，等到儀式";
+				mes "結束後，我一有空";
+				mes "就會替你處理。";
 				close;
 			}
 			donpcevent "Timer#link3::OnEnable";
 			set .SoulLinkerTest,1;
 			mes "[Maia]";
-			mes "Great, I've finished";
-			mes "the preparations. Now";
-			mes "we'll proceed with the";
-			mes "ceremony to change";
-			mes "you into a Soul Linker.";
-			mes "Now close your eyes...";
+			mes "太好了，準備工作";
+			mes "已經完成。現在";
+			mes "我們就要開始";
+			mes "將你轉職為";
+			mes "靈魂連結者的儀式。";
+			mes "現在，請閉上眼睛……";
 			close2;
 			warp "job_soul",30,30;
 			end;
 		}
 		else if (SOUL_Q > 2) {
 			mes "[Maia]";
-			mes "Are you ready to";
-			mes "enter the depths";
-			mes "of your mind again?";
+			mes "你準備好再次";
+			mes "進入自己內心";
+			mes "深處了嗎？";
 			next;
-			if (select("No:Yes") == 1) {
+			if (select("否:是") == 1) {
 				mes "[Maia]";
-				mes "Well then, come";
-				mes "back to me when you";
-				mes "think you are ready.";
-				mes "Until then, I'll be";
-				mes "waiting right here.";
+				mes "那麼，等你覺得";
+				mes "自己準備好了，";
+				mes "再回來找我。";
+				mes "在那之前，我會";
+				mes "一直在這裡等你。";
 				close;
 			}
 			if (.SoulLinkerTest == 1) {
 				mes "[Maia]";
-				mes "Right now, someone else";
-				mes "is completing the ceremony";
-				mes "to become a Soul Linker.";
-				mes "Would you please wait until";
-				mes "it's finished? Then, when I'm";
-				mes "available, I'll attend to you.";
+				mes "現在有其他人正在";
+				mes "進行轉職儀式，";
+				mes "準備成為靈魂連結者。";
+				mes "請稍候，等到儀式";
+				mes "結束後，我一有空";
+				mes "就會替你處理。";
 				close;
 			}
 			donpcevent "Timer#link3::OnEnable";
 			set .SoulLinkerTest,1;
 			mes "[Maia]";
-			mes "Alright then, close";
-			mes "your eyes and relax.";
-			mes "We'll go back into the";
-			mes "depths of your mind.";
+			mes "????????";
+			mes "??????";
+			mes "???????";
+			mes "???????";
 			close2;
 			warp "job_soul",30,30;
 			end;
@@ -339,109 +339,109 @@ OnTouch_:
 		if (JobLevel < 40) {
 			set getvariableofnpc(.SoulLinkerTest,"Kid#link1"),0;
 			mes "[Maia]";
-			mes "Hm? How did you come";
-			mes "here? You're not qualified";
-			mes "for this ceremony yet. Come,I will bring you back to Morocc...";
+			mes "嗯？你怎麼會來到";
+			mes "這裡？你還沒有資格";
+			mes "參加這場儀式。我帶你回夢羅克……";
 			close2;
 			warp "morocc",157,47;
 			end;
 		}
 		if (SOUL_Q == 2) {
 			mes "[Maia]";
-			mes "Do you recognize this";
-			mes "place? Right now, we're";
-			mes "inside your mind. The spirits";
-			mes "of warriors that have died";
-			mes "hover here, waiting for you";
-			mes "to call upon their power.";
+			mes "你認得這個";
+			mes "地方嗎？我們現在";
+			mes "就在你的內心世界。戰士的靈魂";
+			mes "死後便停留在這裡，";
+			mes "等待著你召喚";
+			mes "他們的力量。";
 			next;
 			mes "[Maia]";
-			mes "Right now, there are only";
-			mes "a few of them here, but if";
-			mes "you continue to train, you";
-			mes "will be able to call upon";
-			mes "more spirits as a Soul Linker.";
+			mes "目前這裡只有";
+			mes "少數靈魂，不過只要你";
+			mes "持續修行，將來就能";
+			mes "召喚更多靈魂，";
+			mes "成為更強大的靈魂連結者。";
 			next;
 			set SOUL_Q,3;
 			changequest 6006,6007;
 			mes "[Maia]";
-			mes "We can only remain in";
-			mes "your mind for 3 minutes.";
-			mes "I suggest that you speak";
-			mes "to the spirits while you";
-			mes "have the opportunity.";
+			mes "我們最多只能在";
+			mes "你的內心世界停留三分鐘。";
+			mes "我建議你把握機會，";
+			mes "趁現在和這些靈魂";
+			mes "交談。";
 			close;
 		}
 		else if (SOUL_Q == 3) {
 			mes "[Maia]";
-			mes "Listen to what";
-			mes "spirits are tending to say.";
-			mes "There is a reason why";
-			mes "they cannot move on";
-			mes "to the next world.";
+			mes "仔細聽聽這些";
+			mes "靈魂想說些什麼。";
+			mes "他們無法前往";
+			mes "下一個世界，";
+			mes "一定有他們的理由。";
 			close;
 		}
 		else if (SOUL_Q == 4) {
 			mes "[Maia]";
-			mes "I believe that you are";
-			mes "now ready to become";
-			mes "a Soul Linker. However,";
-			mes "you may continue to";
-			mes "speak with the spirits";
-			mes "if that is what you wish.";
+			mes "我相信你現在已經";
+			mes "準備好成為";
+			mes "靈魂連結者了。不過，";
+			mes "如果你願意，仍然可以繼續";
+			mes "和這些靈魂交談，";
+			mes "由你自行決定。";
 			next;
-			if (select("Converse more with the spirits:Become a Soul Linker") == 1) {
+			if (select("繼續與靈魂交談:成為靈魂連結者") == 1) {
 				mes "[Maia]";
-				mes "Alright. Try to hurry";
-				mes "since we can remain in";
-				mes "your mind for a limited";
-				mes "time. Although, we can";
-				mes "go back inside your mind";
-				mes "if you talk to me later...";
+				mes "好，請盡量加快速度，";
+				mes "因為我們能在你的";
+				mes "內心世界停留的時間";
+				mes "有限。不過，之後你";
+				mes "只要再來找我，仍然可以";
+				mes "再次進入你的內心世界……";
 				close;
 			}
 			if (ismounting()) {
 				mes "[Maia]";
-				mes "You are on a riding pet,";
-				mes "so you cannot change your job.";
-				mes "Please unequip your riding pet and try again!";
+				mes "你目前正騎乘坐騎，";
+				mes "因此無法進行職業轉換。";
+				mes "請先解除坐騎狀態，再試一次！";
 				close;
 			}
 			mes "[Maia]";
-			mes "Then let us begin the";
-			mes "ceremony. These items will";
-			mes "be used to endow you with";
-			mes "the ability to borrow the power";
-			mes "of the fallen warriors and lend";
-			mes "it to your friends in battle.";
+			mes "那麼，讓我們開始";
+			mes "儀式吧。這些物品將";
+			mes "賦予你借用已逝戰士力量，";
+			mes "並將力量借給";
+			mes "同伴在戰鬥中使用的能力，";
+			mes "讓他們能與你並肩作戰。";
 			next;
 			mes "[Maia]";
-			mes "This Witherless Rose will";
-			mes "wither away instead of you...";
+			mes "這朵不凋謝的玫瑰將";
+			mes "代替你逐漸枯萎……";
 			specialeffect EF_MAPPILLAR2,AREA,"Maia#link2";
 			next;
 			mes "[Maia]";
-			mes "This Witherless Rose will";
-			mes "wither away instead of you...";
-			mes "This Immortal Heart will cease";
-			mes "to pump blood, instead of yours. ";
+			mes "這朵不凋謝的玫瑰將";
+			mes "代替你逐漸枯萎……";
+			mes "這顆不朽之心將代替你的心臟";
+			mes "停止跳動。";
 			next;
 			mes "[Maia]";
-			mes "This Witherless Rose will";
-			mes "wither away instead of you...";
-			mes "This Immortal Heart will cease";
-			mes "to pump blood, instead of yours. This Diamond will turn to dust,";
-			mes "in place of your mortal body.";
+			mes "這朵不凋謝的玫瑰將";
+			mes "代替你逐漸枯萎……";
+			mes "這顆不朽之心將代替你的心臟";
+			mes "???????????????";
+			mes "肉身化為塵土。";
 			next;
 			mes "[Maia]";
-			mes "The dead who wish";
-			mes "to continue fighting...";
-			mes "Will fight for you! Use your";
-			mes "powers as a Soul Linker";
-			mes "wisely and for just purposes.";
+			mes "那些仍然渴望";
+			mes "繼續戰鬥的亡者……";
+			mes "將會為你而戰！請善用";
+			mes "身為靈魂連結者的力量，";
+			mes "並將它用在正當的目的上。";
 			next;
 			if (SkillPoint) {
-				mes "^0000ffYou still have unused skill points. Please use all remaining skill points and try again!^000000";
+				mes "^0000ff你還有未使用的技能點數。請分配所有剩餘技能點數後再試一次！^000000";
 				close;
 			}
 			completequest 6008;
@@ -449,11 +449,11 @@ OnTouch_:
 			callfunc "F_ClearJobVar";	// clears all job variables for the current player
 			set SOUL_Q,0;
 			mes "[Maia]";
-			mes "I wish the best of luck";
-			mes "in your new life. Surround";
-			mes "yourself with allies, and the";
-			mes "spirits will be able to protect";
-			mes "you and help you fight in your battles. Farewell for now, friend.";
+			mes "祝你未來一切順利。";
+			mes "在嶄新的人生旅途中，";
+			mes "請與同伴並肩而行，這些";
+			mes "靈魂就能保護你，";
+			mes "並在戰鬥中助你一臂之力。朋友，後會有期。";
 			close2;
 			set getvariableofnpc(.SoulLinkerTest,"Kid#link1"),0;
 			donpcevent "Timer#link3::OnDisable";
@@ -462,11 +462,11 @@ OnTouch_:
 		}
 		set getvariableofnpc(.SoulLinkerTest,"Kid#link1"),0;
 		mes "[Maia]";
-		mes "Hmm...?";
-		mes "The time for you";
-		mes "to be here has not";
-		mes "arrived. Let's go";
-		mes "back to Morocc...";
+		mes "????";
+		mes "你來到這裡的";
+		mes "時機還沒到。";
+		mes "我們先";
+		mes "回夢羅克吧……";
 		close2;
 		warp "morocc",157,47;
 		end;
@@ -474,17 +474,17 @@ OnTouch_:
 	set getvariableofnpc(.SoulLinkerTest,"Kid#link1"),0;
 	if (Class == Job_Soul_Linker) {
 		mes "[Maia]";
-		mes "The time has come for";
-		mes "you to venture out into the";
-		mes "wide world! More Soul Linkers";
-		mes "will definitely be needed in the ongoing battle against evil...";
+		mes "現在正是你踏入";
+		mes "廣大世界冒險的時候！";
+		mes "接下來對抗邪惡的戰鬥，";
+		mes "一定還需要更多靈魂連結者……";
 	}
 	else {
 		mes "[Maia]";
-		mes "That's strange...";
-		mes "You're not supposed to";
-		mes "be here. Let me guide";
-		mes "you back to Morocc...";
+		mes "真奇怪……";
+		mes "你不應該出現在";
+		mes "這裡。我帶你";
+		mes "???????";
 	}
 	close2;
 	warp "morocc",157,47;
@@ -495,140 +495,140 @@ job_soul,35,30,6	duplicate(SLTester)	Maia#link6	716
 
 job_soul,30,35,6	script	Monk Spirit#link4	827,{
 	if (SOUL_Q == 2) {
-		mes "[Monk Spirit]";
-		mes "Who am I...?";
-		mes "I think... I think";
-		mes "it would be best if";
-		mes "you spoke to Maya first...";
-		mes "Who and what I am requires";
-		mes "a complicated explanation...";
+		mes "[武僧之魂]";
+		mes "我究竟是誰……？";
+		mes "我想……我想";
+		mes "你最好先";
+		mes "去和 Maya 談談……";
+		mes "要解釋我的身分與來歷，";
+		mes "可不是三言兩語說得清楚……";
 		close;
 	}
 	else if (SOUL_Q > 2) {
-		mes "[Monk Spirit]";
-		mes "In life, my peers did";
-		mes "their best to assure me";
-		mes "that I accomplish all that";
-		mes "I could as a Monk. Still...";
-		mes "Still I would never be fully";
-		mes "satisfied with my skills.";
+		mes "[武僧之魂]";
+		mes "生前，我的同伴們";
+		mes "總是盡力鼓勵我，";
+		mes "希望我能以武僧的身分";
+		mes "發揮自己的全部實力。然而……";
+		mes "即使如此，我始終無法";
+		mes "對自己的技藝感到滿足。";
 		next;
-		mes "[Monk Spirit]";
-		mes "In death, I had many regrets,";
-		mes "never having the chance to pass";
-		mes "my skills down to future Monks.";
-		mes "Lending my power to others ";
-		mes "is the only chance that I can";
-		mes "possibly have to do this.";
+		mes "[武僧之魂]";
+		mes "死後，我留下了許多遺憾，";
+		mes "因為始終沒有機會將";
+		mes "自己的技藝傳承給後世武僧。";
+		mes "將力量借給其他人，";
+		mes "是我唯一還能做到";
+		mes "這件事的機會。";
 		next;
 		set SOUL_Q,4;
 		if(checkquest(6008) == -1) {
 			changequest 6007,6008;
 		}
-		mes "[Monk Spirit]";
-		mes "I beg of you...";
-		mes "I need you to help";
-		mes "me fully realize the";
-		mes "true potential of the";
-		mes "Monks of today.";
+		mes "[武僧之魂]";
+		mes "我懇求你……";
+		mes "請幫助我";
+		mes "讓現今武僧的";
+		mes "真正潛力";
+		mes "得以完全發揮。";
 		close;
 	}
-	mes "[Monk Spirit]";
+	mes "[武僧之魂]";
 	mes "...";
 	close;
 }
 
 job_soul,30,25,7	script	Sage Spirit#link5	754,{
 	if (SOUL_Q == 2) {
-		mes "[Sage Spirit]";
-		mes "Speak to Maia.";
-		mes "I'm afraid I may";
-		mes "confuse you if Maia";
-		mes "doesn't first explain";
-		mes "your present situation...";
+		mes "[賢者之魂]";
+		mes "去和 Maia 談談。";
+		mes "我擔心如果 Maia 沒有";
+		mes "先向你解釋";
+		mes "你目前的處境，";
+		mes "我說的話可能會讓你更加困惑……";
 		close;
 	}
 	else if (SOUL_Q > 2) {
-		mes "[Sage Spirit]";
-		mes "My pursuit of knowledge";
-		mes "granted me incredible power:";
-		mes "in life, I could have destroyed";
-		mes "anything I wanted. Few Sages";
-		mes "could even reach my level...";
+		mes "[賢者之魂]";
+		mes "我對知識的追求";
+		mes "曾賦予我驚人的力量：";
+		mes "生前，我幾乎能摧毀";
+		mes "任何我想摧毀的事物。即使是賢者，";
+		mes "也很少有人能達到我的境界……";
 		next;
-		mes "[Sage Spirit]";
-		mes "I died, but I was never able";
-		mes "to pass on to the next world.";
-		mes "I still want to use my abilities.I want to use my knowledge";
-		mes "to build what pleases me,";
-		mes "and to destroy as I please.";
+		mes "[賢者之魂]";
+		mes "我雖然已經死去，卻始終";
+		mes "無法前往下一個世界。";
+		mes "我仍想運用自己的能力，也想運用自己的知識";
+		mes "創造出我想要的事物，";
+		mes "並隨心所欲地加以摧毀。";
 		next;
-		mes "[Sage Spirit]";
-		mes "It is enough if I can";
-		mes "lend my power to a Sage";
-		mes "that is worthy of receiving";
-		mes "it. But to do that, I shall";
-		mes "require your help. I beg you,";
-		mes "let me become your spirit ally.";
+		mes "[賢者之魂]";
+		mes "只要我能將力量";
+		mes "借給一位賢者，";
+		mes "一位有資格接受這份力量的";
+		mes "賢者就足夠了。但若要做到這點，";
+		mes "我需要你的幫助。我懇求你，";
+		mes "讓我成為你的靈魂盟友。";
 		set SOUL_Q,4;
 		if(checkquest(6008) == -1) {
 			changequest 6007,6008;
 		}
 		next;
-		mes "[Sage Spirit]";
-		mes "I believe that you";
-		mes "are the only one who";
-		mes "has a chance of bringing";
-		mes "rest to my troubled soul...";
+		mes "[賢者之魂]";
+		mes "我相信你";
+		mes "是唯一有機會";
+		mes "讓我這顆飽受折磨的靈魂";
+		mes "獲得安息的人……";
 		close;
 	}
-	mes "[Sage Spirit]";
+	mes "[賢者之魂]";
 	mes "...";
 	close;
 }
 
 job_soul,25,30,5	script	Alchemist Spirit#link7	744,{
 	if (SOUL_Q == 2) {
-		mes "[Alchemist Spirit]";
-		mes "Oh! I really want to";
-		mes "speak to you, but what";
-		mes "I have to say won't make";
-		mes "much sense unless you";
-		mes "talk to Maia first. But yes,";
-		mes "I really need your help.";
+		mes "[煉金術師之魂]";
+		mes "喔！我真的很想";
+		mes "和你談談，不過我想說的話";
+		mes "如果你還沒";
+		mes "先和 Maia 談過，";
+		mes "恐怕很難理解。不過沒錯，";
+		mes "我真的需要你的幫助。";
 		close;
 	}
 	else if (SOUL_Q > 2) {
-		mes "[Alchemist Spirit]";
-		mes "Without exagerrating, I was";
-		mes "the fastest Alchemist in my";
-		mes "time. In fact, I may even be";
-		mes "the fastest Alchemist ever.";
-		mes "But then I grew arrogant, and";
-		mes "killed myself in an accident.";
+		mes "[煉金術師之魂]";
+		mes "毫不誇張地說，我曾是";
+		mes "那個時代速度最快的煉金術師，";
+		mes "甚至可能是有史以來";
+		mes "速度最快的煉金術師。";
+		mes "但後來我變得傲慢，";
+		mes "最後在一場意外中喪命。";
 		next;
-		mes "[Alchemist Spirit]";
-		mes "But death would not stifle";
-		mes "my skill. In fact, I've even";
-		mes "improved my skill since I've";
-		mes "passed away. I cannot go";
-		mes "on to the next world until I've";
-		mes "passed on my techniques...";
+		mes "[煉金術師之魂]";
+		mes "然而，死亡並沒有阻止";
+		mes "我的技藝。事實上，自從";
+		mes "死後，我的技術甚至";
+		mes "更加精進。我不能前往";
+		mes "下一個世界，除非我先";
+		mes "將自己的技術傳承下去……";
 		set SOUL_Q,4;
 		if(checkquest(6008) == -1) {
 			changequest 6007,6008;
 		}
 		next;
-		mes "[Alchemist Spirit]";
-		mes "I'm powerless as a spirit,";
-		mes "but with your help, I can";
-		mes "influence the Alchemists of";
-		mes "today and help them refine";
-		mes "their skills. I beseech you,";
-		mes "please give me this chance...";
+		mes "[煉金術師之魂]";
+		mes "身為靈魂的我無能為力，";
+		mes "但只要有你的幫助，我就能";
+		mes "影響現今的煉金術師，";
+		mes "協助他們精進";
+		mes "自己的技術。我懇求你，";
+		mes "請給我這個機會……";
 		close;
 	}
-	mes "[Alchemist Spirit]";
+	mes "[煉金術師之魂]";
 	mes "...";
 	close;
 }
@@ -667,36 +667,36 @@ OnTimer183000:
 
 sec_in02,35,153,0	script	Soul Linker Var	871,{
 	callfunc "F_GM_NPC";
-	mes "[Soul Linker Var]";
-	mes "I can reset the Soul Linker";
-	mes "NPCs if a Soul Linker candidate";
-	mes "encounters a problem during the";
-	mes "end of the job quest. Please do";
-	mes "not use this function if players are still in the Quest Map.";
+	mes "[靈魂連結者變數]";
+	mes "我可以重設靈魂連結者";
+	mes "任務 NPC，若轉職候選人在";
+	mes "任務最後階段遇到問題，";
+	mes "可以使用此功能處理。但請勿";
+	mes "在仍有玩家位於任務地圖時使用此功能。";
 	next;
 	if (callfunc("F_GM_NPC",1854,0) < 1) {
-		mes "[Soul Linker Var]";
-		mes "Password";
-		mes "is incorrect.";
+		mes "[靈魂連結者變數]";
+		mes "密碼";
+		mes "錯誤。";
 		close;
 	} else {
-		mes "[Soul Linker Var]";
-		mes "Would you like to";
-		mes "reset the Soul Linker";
-		mes "Global Variable?";
+		mes "[靈魂連結者變數]";
+		mes "你要重設";
+		mes "靈魂連結者";
+		mes "全域變數嗎？";
 		next;
-		switch(select("Reset:Cancel")) {
+		switch(select("重設:取消")) {
 		case 1:
-			mes "[Soul Linker Var]";
-			mes "The Soul Linker";
-			mes "Job Quest NPCs";
-			mes "have been reset.";
+			mes "[靈魂連結者變數]";
+			mes "靈魂連結者";
+			mes "轉職任務 NPC";
+			mes "已重設。";
 			set getvariableofnpc(.SoulLinkerTest,"Kid#link1"),0;
 			close;
 		case 2:
-			mes "[Soul Linker Var]";
-			mes "You have canceled";
-			mes "this command.";
+			mes "[靈魂連結者變數]";
+			mes "你已取消";
+			mes "此指令。";
 			close;
 		}
 	}

@@ -59,15 +59,15 @@ enum e_http_status{
 extern struct Web_Config web_config;
 extern struct Inter_Config inter_config;
 
-extern char login_table[32];
-extern char guild_emblems_table[32];
-extern char user_configs_table[32];
-extern char char_configs_table[32];
-extern char guild_db_table[32];
-extern char char_db_table[32];
-extern char merchant_configs_table[32];
-extern char party_table[32];
-extern char partybookings_table[32];
+extern char login_table[256];
+extern char guild_emblems_table[256];
+extern char user_configs_table[256];
+extern char char_configs_table[256];
+extern char guild_db_table[256];
+extern char char_db_table[256];
+extern char merchant_configs_table[256];
+extern char party_table[256];
+extern char partybookings_table[256];
 
 #define msg_config_read(cfgName) web_msg_config_read(cfgName)
 #define msg_txt(msg_number) web_msg_txt(msg_number)

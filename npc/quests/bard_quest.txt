@@ -189,7 +189,7 @@ geffen,132,38,3	script	Bard#2	51,{
 		mes "[Errende]";
 		mes "Give me your left hand.";
 		mes "Now, let me cast a spell...";
-		mes "*Mumble mumble...*";
+		mes "*喃喃自語……*";
 		next;
 		specialeffect2 EF_CONE;
 		mes "^3355FFOn your left wrist, a crescent shaped mark glowing with a silver light appeared. It's only noticeable when you concentrate on finding it, but it might clearly appear under the moonlight.^000000";
@@ -232,7 +232,7 @@ geffen,132,38,3	script	Bard#2	51,{
 			mes "[" + @name$ + "]";
 			mes "You seem to be";
 			mes "new around here...";
-			mes "Who are you?";
+			mes "你是誰？";
 			next;
 			cutin "bard_eland02",2;
 			mes "[Errende]";
@@ -280,7 +280,7 @@ geffen,132,38,3	script	Bard#2	51,{
 		} else {
 			mes "[Errende]";
 			mes "Help me?";
-			mes "Hmmm...";
+			mes "嗯……";
 			mes "That's it!";
 			mes "Gunther!";
 			next;
@@ -444,7 +444,7 @@ geffen,132,38,3	script	Bard#2	51,{
 	} else if (gef_bard_q == 24) {
 		cutin "bard_eland02",2;
 		mes "[Errende]";
-		mes "Umm...";
+		mes "嗯……";
 		mes "I am not sure exactly where Mr. Kitty is. Maybe you might be able to find out at the Monster Museum in Juno? I think he's a member of the Monster Research Organization.";
 		next;
 		mes "[Errende]";
@@ -461,14 +461,14 @@ geffen,132,38,3	script	Bard#2	51,{
 		mes "Anyway, you should visit the Monster Museum in Juno to find out about Mr. Kitty. It's pretty far from here, but when you get to Juno, the Museum is West of the central plaza.";
 		next;
 		mes "[Errende]";
-		mes "Once again,";
+		mes "再一次，";
 		mes "thank you so much";
 		mes "for your help.";
 		close3;
 
 	} else if (gef_bard_q == 22) {
 		mes "[Errende]";
-		mes "*Sigh...*";
+		mes "*唉……*";
 		mes "Where can";
 		mes "I find the 8th love...?";
 		mes "Have you met Gunther?";
@@ -493,7 +493,7 @@ geffen,132,38,3	script	Bard#2	51,{
 		mes "to show him your back.^000000";
 		next;
 		mes "[Errende]";
-		mes "Huh...?!";
+		mes "咦……？！";
 		mes "Isn't that?!";
 		mes "Is that the line of the song written on your back? Wait, don't move! The 8th love is...";
 		mes "Now I see!";
@@ -529,7 +529,7 @@ geffen,132,38,3	script	Bard#2	51,{
 		next;
 		cutin "bard_eland04",2;
 		mes "[Errende]";
-		mes "This...";
+		mes "這個……";
 		mes "This cannot be.";
 		mes "This song is supposed to be about love, not a romantic travesty!";
 		next;
@@ -615,7 +615,7 @@ geffen,132,38,3	script	Bard#2	51,{
 		mes "" + @name$ + "~";
 		mes "What would you like";
 		mes "me to do for you?";
-		mes "Would you like to hear";
+		mes "想不想聽聽";
 		mes "a tale or listen to a song?";
 		callsub S_StorySong,3;
 
@@ -781,7 +781,7 @@ geffen,132,38,3	script	Bard#2	51,{
 	} else if (gef_bard_q == 4) {
 		cutin "bard_eland01",2;
 		mes "[Errende]";
-		mes "Umm...";
+		mes "嗯……";
 		mes "I am not sure exactly where Mr. Kitty is. Maybe you might be able to find out at the Monster Museum in Juno? I think he's a member of the Monster Research Organization.";
 		next;
 		mes "[Errende]";
@@ -797,7 +797,7 @@ geffen,132,38,3	script	Bard#2	51,{
 		mes "Anyway, you should visit the Monster Museum in Juno to find out about Mr. Kitty. It's pretty far from here, but when you get to Juno, the Museum is West of the central plaza.";
 		next;
 		mes "[Errende]";
-		mes "Once again,";
+		mes "再一次，";
 		mes "thank you so much";
 		mes "for your help.";
 		close3;
@@ -827,7 +827,7 @@ geffen,132,38,3	script	Bard#2	51,{
 		next;
 		cutin "bard_eland03",2;
 		mes "[Errende]";
-		mes "Huh...?!";
+		mes "咦……？！";
 		mes "Isn't that?!";
 		mes "Is that the line of the song written on your back? Wait, don't move! The 8th love is...";
 		mes "Now I see!";
@@ -863,7 +863,7 @@ geffen,132,38,3	script	Bard#2	51,{
 		next;
 		cutin "bard_eland04",2;
 		mes "[Errende]";
-		mes "This...";
+		mes "這個……";
 		mes "This cannot be.";
 		mes "This song is supposed to be about love, not a romantic travesty!";
 		next;
@@ -940,7 +940,7 @@ geffen,132,38,3	script	Bard#2	51,{
 		mes "" + @name$ + "~";
 		mes "What would you like";
 		mes "me to do for you?";
-		mes "Would you like to hear";
+		mes "想不想聽聽";
 		mes "a tale or listen to a song?";
 		callsub S_StorySong,4;
 
@@ -974,7 +974,7 @@ geffen,132,38,3	script	Bard#2	51,{
 			mes "[" + @name$ + "]";
 			mes "You seem to be";
 			mes "new around here...";
-			mes "Who are you?";
+			mes "你是誰？";
 			next;
 			cutin "bard_eland02",2;
 			mes "[Errende]";
@@ -1312,7 +1312,7 @@ S_StorySong:
 
 					} else {
 						mes "[Errende]";
-						mes "*Sigh...*";
+						mes "*唉……*";
 						mes "I can't remember the 8th part of this song if my life depended on it. And it does~! *Wahhhh~*";
 						if(gef_bard_q==1) set gef_bard_q,7;
 						if(gef_bard_q==21) set gef_bard_q,27;
@@ -1429,7 +1429,7 @@ morocc,134,111,3	script	Bard#3	741,{
 				mes "Alberich's curse~^000000";
 				next;
 				mes "[Kino Kitty]";
-				mes "Hmm...";
+				mes "嗯……";
 				mes "^333333*Cough Cough*^000000";
 				mes "This old song";
 				mes "is about the ring";
@@ -1442,7 +1442,7 @@ morocc,134,111,3	script	Bard#3	741,{
 
 			} else if (.@random == 2) {
 				mes "[Kino Kitty]";
-				mes "Ah...";
+				mes "啊……";
 				mes "I do feel like singing a song. You know, every song has its own story. ^333333*Cough Cough*^000000";
 				next;
 				mes "^3355FFKino Kitty coughed a few times, wiping his mouth with his sleeve. As he adjusts the guitar strings, you notice small stains of blood on his sleeve. Then, he began to sing.^000000";
@@ -1495,7 +1495,7 @@ morocc,134,111,3	script	Bard#3	741,{
 				mes "Umbala itself is a pretty interesting place. But I'm really interested in this giant tree in Umbala. I've heard that it leads to Niffheim...";
 				next;
 				mes "[Kino Kitty]";
-				mes "I wonder...";
+				mes "真不知道……";
 				mes "Could that tree be Yggdrasil? Is it possible that I could meet her in the Niffheim, realm of the dead?";
 				close;
 			}
@@ -1533,7 +1533,7 @@ morocc,134,111,3	script	Bard#3	741,{
 			set .@random,rand(1,3);
 			if (.@random == 1) {
 				mes "[Kino Kitty]";
-				mes "Ah...";
+				mes "啊……";
 				mes "I do feel like singing a song. You know, every song has its own story. ^333333*Cough Cough*^000000";
 				next;
 				mes "^3355FFKino Kitty coughed a few times, wiping his mouth with his sleeve. As he adjusts the guitar strings, you notice small stains of blood on his sleeve. Then, he began to sing.^000000";
@@ -1569,7 +1569,7 @@ morocc,134,111,3	script	Bard#3	741,{
 
 			} else if (.@random == 2) {
 				mes "[Kino Kitty]";
-				mes "Ah...";
+				mes "啊……";
 				mes "I do feel like singing a song. You know, every song has its own story. ^333333*Cough Cough*^000000";
 				next;
 				mes "^3355FFKino Kitty coughed a few times, wiping his mouth with his sleeve. As he adjusts the guitar strings, you notice small stains of blood on his sleeve. Then, he began to sing.^000000";
@@ -1639,7 +1639,7 @@ morocc,134,111,3	script	Bard#3	741,{
 				mes "Umbala itself is a pretty interesting place. But I'm really interested in this giant tree in Umbala. I've heard that it leads to Niffheim...";
 				next;
 				mes "[Kino Kitty]";
-				mes "I wonder...";
+				mes "真不知道……";
 				mes "Could that tree be Yggdrasil? Is it possible that I could meet her in the Niffheim, realm of the dead?";
 				close;
 			}
@@ -1776,7 +1776,7 @@ morocc,134,111,3	script	Bard#3	741,{
 			mes "^3355FFYou gave candy to the crying little girl, and relate the problem with the lyrics to Kino Kitty.^000000";
 			next;
 			mes "[Kino Kitty]";
-			mes "Hmm...";
+			mes "嗯……";
 			mes "I'm insulted that Errende does not like the words I wrote for 'At One, I Fall in Love.' But, I suppose he is a romantic at heart.";
 			next;
 			mes "[" + @name$ + "]";
@@ -1808,14 +1808,14 @@ morocc,134,111,3	script	Bard#3	741,{
 			mes "from now on.";
 			next;
 			mes "[Kino Kitty]";
-			mes "*Sigh...*";
+			mes "*唉……*";
 			mes "Alright, listen.";
 			next;
 			mes "[Kino Kitty]";
 			mes "You'll need an old book of edda lyrics for the original words to the song. All the new books no longer contain the original version.";
 			next;
 			mes "[Kino Kitty]";
-			mes "I wonder...";
+			mes "真不知道……";
 			mes "How did Errende happen to know the original lyrics? In any case, I'm sorry about all this. I suppose I'm a little jaded.";
 			next;
 			mes "[Kino Kitty]";
@@ -1933,7 +1933,7 @@ morocc,134,111,3	script	Bard#3	741,{
 			}
 			next;
 			mes "[" + @name$ + "]";
-			mes "Um...";
+			mes "嗯……";
 			mes "^333333(Wasn't the little girl";
 			mes "scared by your outburst...?)^000000";
 			close;
@@ -1982,7 +1982,7 @@ morocc,134,111,3	script	Bard#3	741,{
 					mes "^3355FFYou give some candy to the crying girl and relate your tale regarding the lyrics for the song 'At One, I Fall in Love.'^000000";
 					next;
 					mes "[Kino Kitty]";
-					mes "Hmm...";
+					mes "嗯……";
 					mes "I'm insulted that Errende does not like the words I wrote for 'At One, I Fall in Love.' But, I suppose he is a romantic at heart.";
 					next;
 					mes "[" + @name$ + "]";
@@ -2009,14 +2009,14 @@ morocc,134,111,3	script	Bard#3	741,{
 					mes "I'm sorry, princess. It won't happen again. Your Unclde Kino will try to be good from now on.";
 					next;
 					mes "[Kino Kitty]";
-					mes "*Sigh...*";
+					mes "*唉……*";
 					mes "Alright, listen.";
 					next;
 					mes "[Kino Kitty]";
 					mes "You'll need an old book of edda lyrics for the original words to the song. All the new books no longer contain the original version.";
 					next;
 					mes "[Kino Kitty]";
-					mes "I wonder...";
+					mes "真不知道……";
 					mes "How did Errende happen to know the original lyrics? In any case, I'm sorry about all this. I supposed I'm a little jaded.";
 					next;
 					mes "[Kino Kitty]";
@@ -2123,7 +2123,7 @@ morocc,132,111,3	script	Little Girl#Jorti	703,{
 		mes "Are you okay?";
 		next;
 		mes "[Mysterious Bard]";
-		mes "Hmmm...";
+		mes "嗯……";
 		mes "I'm sorry, but this is a private performance. This song is only intended for my little Jorti.";
 		close;
 	}
@@ -2148,7 +2148,7 @@ yuno_in01,172,100,3	script	Old Man#bq1	712,{
 
 	} else if (gef_bard_q == 11) {
 		mes "[Sketzi Bundin]";
-		mes "Welcome.";
+		mes "歡迎光臨。";
 		mes "You must be looking for something special. Well, we have almost every Norse poem, or 'edda.' This is the only place where you can find those kinds of old songs.";
 		next;
 		mes "[Sketzi Bundin]";
@@ -2164,7 +2164,7 @@ yuno_in01,172,100,3	script	Old Man#bq1	712,{
 			next;
 			mes "[Sketzi Bundin]";
 			mes "Please...";
-			mes "Take your time.";
+			mes "慢慢來。";
 			mes "I hope you find";
 			mes "what you're";
 			mes "looking for.";
@@ -2183,7 +2183,7 @@ yuno_in01,172,100,3	script	Old Man#bq1	712,{
 	
 	} else {
 		mes "[Sketzi Bundin]";
-		mes "Welcome.";
+		mes "歡迎光臨。";
 		mes "You must be looking for something special and rare. But we only carry one kind of book around here.";
 		next;
 		mes "[Sketzi Bundin]";
@@ -2475,8 +2475,8 @@ payon,181,172,3	script	Bard#4	51,{
 		mes "I was told this song from one of my friends about this Merchant who lives in Payon and everyone loves this song, especially because I'm singing it and you know that...";
 		next;
 		mes "[" + @name$ + "]";
-		mes "Excuse me.";
-		mes "Are you...";
+		mes "不好意思。";
+		mes "你是……";
 		mes "Gunther Doubleharmony?";
 		next;
 		mes "[Gunther Doubleharmony]";
@@ -2911,7 +2911,7 @@ yuno_in04,33,119,3	script	Adventurer#1	828,{
 		mes "young lady~!";
 		next;
 		mes "[Energetic Young Man]";
-		mes "Hello there~";
+		mes "你好呀～";
 		mes "My name is Pane.";
 		mes "May I ask yours?";
 		set @name$,strcharinfo(0);

@@ -28,13 +28,13 @@
 	mes "[Mailbox]";
 	mes "To use the mailbox service,";
 	mes "you are required to pay 130 zeny.";
-	mes "Would you like to use the service?";
+	mes "你要使用這項服務嗎？";
 	next;
 	switch(select("Yes.:No.")) {
 	case 1:
 		mes "[Mailbox]";
 		if (Zeny < 130) {
-			mes "I am sorry, but you do not have enough money.";
+			mes "很抱歉，你的金錢不足。";
 			mes "To use the mailbox service,";
 			mes "you are required to pay 130 zeny.";
 			close;

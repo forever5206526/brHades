@@ -75,7 +75,7 @@ izlude_in,74,172,4	script	Swordman#swd_1	119,{
 			mes "warrior, aren't you?";
 			next;
 			mes "[Swordman]";
-			mes "Hmmm...";
+			mes "嗯……";
 			mes "It seems that being";
 			mes "a Swordman is not part";
 			mes "of your destiny. I'm sorry,";
@@ -178,7 +178,7 @@ izlude_in,74,172,4	script	Swordman#swd_1	119,{
 		close;
 	case 3:
 		mes "[Swordman]";
-		mes "Hmmm...";
+		mes "嗯……";
 		if (BaseJob != Job_Novice) {
 			if (BaseJob == Job_Swordman)
 				mes "But there's no need to tell you the requirements. You've met them and already became a Swordman! Well, anyway...";

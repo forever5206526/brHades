@@ -86,7 +86,7 @@ function Chk;
 		mes "[Hunting Missions]";
 		mes "Report back when";
 		mes "you've finished.";
-		mes "Good luck!";
+		mes "祝你好運！";
 		close;
 	case 2:
 		mes "[Hunting Missions]";
@@ -107,7 +107,7 @@ function Chk;
 			if (.Reset > 0) {
 				if (Zeny < .Reset) {
 					mes "[Hunting Missions]";
-					mes "You don't have enough";
+					mes "你的數量不足";
 					mes "Zeny to drop this mission.";
 					emotion ET_SORRY;
 					close;

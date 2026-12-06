@@ -73,7 +73,7 @@ int32 mail_fromsql(uint32 char_id, struct mail_data* md)
 			md->unread++;
 	}
 
-	ShowInfo("mail load complete from DB - id: %d (total: %d)\n", char_id, md->amount);
+	ShowInfo("已從資料庫載入信件（角色 ID：%d，總數：%d）。\n", char_id, md->amount);
 	return 1;
 }
 

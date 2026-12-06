@@ -286,7 +286,7 @@ verus04,71,106,5	script	Mass Charleston#2	4_F_CHARLESTON01,{
 			}
 			else {
 				mes "[Mass Charleston]";
-				mes "An unknown error has occurred.";
+				mes "發生未知錯誤。";
 				close3;
 			}
 			.@r = rand( .@en_brk1, .@en_brk2 );
@@ -342,7 +342,7 @@ verus04,71,106,5	script	Mass Charleston#2	4_F_CHARLESTON01,{
 			}
 			else {
 				mes "[Mass Charleston]";
-				mes "An unknown error has occurred.";
+				mes "發生未知錯誤。";
 				close3;
 			}
 			.@r = rand( .@en_brk1, .@en_brk2 );
@@ -398,7 +398,7 @@ verus04,71,106,5	script	Mass Charleston#2	4_F_CHARLESTON01,{
 			}
 			else {
 				mes "[Mass Charleston]";
-				mes "An unknown error has occurred.";
+				mes "發生未知錯誤。";
 				close3;
 			}
 			.@r = rand( .@en_brk1, .@en_brk2 );
@@ -452,7 +452,7 @@ verus04,71,106,5	script	Mass Charleston#2	4_F_CHARLESTON01,{
 			}
 			else {
 				mes "[Mass Charleston]";
-				mes "An unknown error has occurred.";
+				mes "發生未知錯誤。";
 				close3;
 			}
 			.@r = rand( .@en_brk1, .@en_brk2 );
@@ -515,7 +515,7 @@ verus04,71,106,5	script	Mass Charleston#2	4_F_CHARLESTON01,{
 			}
 			else {
 				mes "[Mass Charleston]";
-				mes "An unknown error has occurred.";
+				mes "發生未知錯誤。";
 				close3;
 			}
 			.@r = rand( .@en_brk1, .@en_brk2 );
@@ -581,7 +581,7 @@ verus04,71,106,5	script	Mass Charleston#2	4_F_CHARLESTON01,{
 			}
 			else {
 				mes "[Mass Charleston]";
-				mes "An unknown error has occurred.";
+				mes "發生未知錯誤。";
 				close3;
 			}
 			.@r = rand( .@en_brk1, .@en_brk2 );
@@ -635,7 +635,7 @@ verus04,71,106,5	script	Mass Charleston#2	4_F_CHARLESTON01,{
 			}
 			else {
 				mes "[Mass Charleston]";
-				mes "An unknown error has occurred.";
+				mes "發生未知錯誤。";
 				close3;
 			}
 			.@r = rand( .@en_brk1, .@en_brk2 );
@@ -695,7 +695,7 @@ verus04,71,106,5	script	Mass Charleston#2	4_F_CHARLESTON01,{
 			}
 			else {
 				mes "[Mass Charleston]";
-				mes "An unknown error has occurred.";
+				mes "發生未知錯誤。";
 				close3;
 			}
 			.@r = rand( .@en_brk1, .@en_brk2 );
@@ -715,7 +715,7 @@ verus04,71,106,5	script	Mass Charleston#2	4_F_CHARLESTON01,{
 			break;
 		default:
 			mes "[Mass Charleston]";
-			mes "An unknown error has occurred.";
+			mes "發生未知錯誤。";
 			close3;
 		}
 		if (Zeny < 100000 || countitem(6752) < 1) {
@@ -729,7 +729,7 @@ verus04,71,106,5	script	Mass Charleston#2	4_F_CHARLESTON01,{
 				callfunc("F_IsEquipCardHack", .@part, .@card_saved[0], .@card_saved[1], .@card_saved[2], .@card_saved[3]) ||
 				callfunc("F_IsEquipRefineHack", .@part, .@refine)) {
 			mes "[Mass Charleston]";
-			mes "An unknown error has occurred.";
+			mes "發生未知錯誤。";
 			close3;
 		}
 
@@ -776,7 +776,7 @@ verus04,71,106,5	script	Mass Charleston#2	4_F_CHARLESTON01,{
 		close3;
 	dfault:
 		mes "[Mass Charleston]";
-		mes "An unknown error has occurred.";
+		mes "發生未知錯誤。";
 		close3;
 	}
 	end;

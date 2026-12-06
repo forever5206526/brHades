@@ -34,7 +34,7 @@ ein_fild01,43,249,0	script	Local Villager#hunt	898,{
 				mes "Are you sure that you want to stop hunting?";
 				mes "Any progress that you've made will be erased";
 				next;
-				switch(select("Yes:No")) {
+				switch(select("是:否")) {
 				case 1:
 					mes "[Local Villager]";
 					mes "Ok then, well come back here if you change your mind.";
@@ -74,7 +74,7 @@ ein_fild01,43,249,0	script	Local Villager#hunt	898,{
 				mes "Are you sure that you want to stop hunting?";
 				mes "Any progress that you've made will be erased";
 				next;
-				switch(select("Yes:No")) {
+				switch(select("是:否")) {
 				case 1:
 					mes "[Local Villager]";
 					mes "Ok then, well come back here if you change your mind.";
@@ -115,7 +115,7 @@ ein_fild01,43,249,0	script	Local Villager#hunt	898,{
 				mes "Are you sure that you want to stop hunting?";
 				mes "Any progress that you've made will be erased";
 				next;
-				switch(select("Yes:No")) {
+				switch(select("是:否")) {
 				case 1:
 					mes "[Local Villager]";
 					mes "Ok then, well come back here if you change your mind.";

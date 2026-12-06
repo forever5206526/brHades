@@ -106,7 +106,7 @@ payon_in02,67,65,3	script	Bard Jet#tu	1_M_BARD,{
 		mes "jobs so that you can";
 		mes "come play with me!";
 	} else if (BaseJob == Job_Bard){
-		mes "Ooh...!";
+		mes "哦……！";
 		mes "You're...!";
 		next;
 		specialeffect2 EF_TALK_FROSTJOKE;
@@ -132,7 +132,7 @@ payon_in02,67,65,3	script	Bard Jet#tu	1_M_BARD,{
 		mes "sounds-- wait. It's not funny";
 		mes "if I have to explain it, huh?";
 	} else if (BaseJob == Job_Dancer){
-		mes "Ooh...!";
+		mes "哦……！";
 		mes "Hello, hello!";
 		mes "Wouldn't it be";
 		mes "nice if we could";
@@ -183,7 +183,7 @@ payon_in02,54,13,3	script	Master Kavaruk	1_M_JOBTESTER,{
 	switch(select("Ask about 'Icarus.':Ask about recent news.:Talk about Archers.")) {
 	case 1:
 		mes "[Master Kavaruk]";
-		mes "Have you ever";
+		mes "你曾經";
 		mes "heard the story";
 		mes "of Icarus before?";
 		next;
@@ -265,7 +265,7 @@ payon_in02,54,13,3	script	Master Kavaruk	1_M_JOBTESTER,{
 				tu_archer02 = 1;
 				close;
 			} else if(tu_archer02 == 1){
-				mes "Hmmm...";
+				mes "嗯……";
 				mes "..........";
 				next;
 				select("Is something the matter?");
@@ -307,7 +307,7 @@ payon_in02,54,13,3	script	Master Kavaruk	1_M_JOBTESTER,{
 				close;
 			}
 		}
-		mes "I don't know...";
+		mes "我不知道……";
 		mes "Recently, I haven't heard any noteworthy news. For now, the warmth of the sun seems to be protecting the peace here.";
 		next;
 		mes "[Master Kavaruk]";
@@ -319,7 +319,7 @@ payon_in02,54,13,3	script	Master Kavaruk	1_M_JOBTESTER,{
 		mes "[Master Kavaruk]";
 		if(tu_archer01 < 1){
 			if(Class == Job_Novice || Class == Job_Baby){
-				mes "Ah...";
+				mes "啊……";
 				mes "So are you";
 				mes "interested in";
 				mes "becoming an Archer?";
@@ -341,18 +341,18 @@ payon_in02,54,13,3	script	Master Kavaruk	1_M_JOBTESTER,{
 				mes "your Archer allies.";
 				next;
 				mes "[Master Kavaruk]";
-				mes "How would you like";
+				mes "你想不想";
 				mes "some specialized instruction to learn more about the Archer job?";
 			}
 			next;
-			switch(select("Yes:No")){
+			switch(select("是:否")){
 			case 1:
 				tu_archer01 = 1;
 				mes "[Master Kavaruk]";
 				mes "Ah yes. Well then, please";
 				mes "take this message over to ^3131FFSeisner^000000 who is in the Training Grounds west of Icarus.";
 				next;
-				mes "^3355FFYou've received";
+				mes "^3355FF你收到了";
 				mes "Kavaruk's message";
 				mes "for Seisner.^000000";
 				next;
@@ -422,7 +422,7 @@ pay_arche,103,165,5	script	Reidin Corse#tu	4_M_REIDIN_KURS,{
 	if(tu_archer01 > 0 && (BaseJob != Job_Hunter && BaseJob != Job_Bard && BaseJob != Job_Dancer || Upper == 2)){
 		if(tu_archer01 == 4){
 			mes "Ah, what is it?";
-			mes "Can I help you";
+			mes "有什麼我能";
 			mes "with something?";
 			next;
 			switch(select("Tell me about skills.:Er, not really...")) {
@@ -437,7 +437,7 @@ pay_arche,103,165,5	script	Reidin Corse#tu	4_M_REIDIN_KURS,{
 				break;
 			case 2:
 				mes "[Reidin Corse]";
-				mes "Huh...?";
+				mes "咦……？";
 				mes "Alright. You sure";
 				mes "you've got nothing";
 				mes "to ask me? You had";
@@ -764,8 +764,8 @@ pay_arche,103,165,5	script	Reidin Corse#tu	4_M_REIDIN_KURS,{
 					close;
 				}
 			} else {
-				mes "Eh?";
-				mes "Wait a minute...";
+				mes "咦？";
+				mes "等一下……";
 				emotion ET_QUESTION;
 				next;
 				mes "[Reidin Corse]";
@@ -785,8 +785,8 @@ pay_arche,103,165,5	script	Reidin Corse#tu	4_M_REIDIN_KURS,{
 					mes "Mandagora lives in the area north and east of Prontera. Learn up to Level 3 Vulture's Eye and get acquainted with your attack range.";
 				next;
 				mes "[Reidin Corse]";
-				mes "Okay...";
-				mes "Are you";
+				mes "好的……";
+				mes "你是不是";
 				mes "ready to go?";
 				next;
 				switch(select("Go.:Wait a moment.")) {
@@ -815,7 +815,7 @@ pay_arche,103,165,5	script	Reidin Corse#tu	4_M_REIDIN_KURS,{
 				close;
 			}
 		} else if(tu_archer01 == 9){
-			mes "Okay...";
+			mes "好的……";
 			mes "Up till now we've";
 			mes "studied Passive Skills.";
 			mes "You know, Owl's Eye";
@@ -1009,7 +1009,7 @@ pay_arche,103,165,5	script	Reidin Corse#tu	4_M_REIDIN_KURS,{
 			next;
 			mes "[Reidin Corse]";
 			if(MaxWeight - Weight < 2100){
-				mes "H-hey!";
+				mes "喂、喂！";
 				mes "Why are you carrying";
 				mes "so much stuff? You better put everything you don't need into Kafra Storage.";
 				close;
@@ -1044,7 +1044,7 @@ pay_arche,103,165,5	script	Reidin Corse#tu	4_M_REIDIN_KURS,{
 				switch(select("Go!:W-Wait!")) {
 				case 1:
 					mes "[Reidin Corse]";
-					mes "Alright!";
+					mes "好！";
 					mes "Oh, and if you get";
 					mes "the chance, give a hello to my Acolyte pal over there for me~";
 					emotion ET_SMILE;
@@ -1053,7 +1053,7 @@ pay_arche,103,165,5	script	Reidin Corse#tu	4_M_REIDIN_KURS,{
 					end;
 				case 2:
 					mes "[Reidin Corse]";
-					mes "Huh?";
+					mes "咦？";
 					mes "Um, sure. But";
 					mes "there's no reason to";
 					mes "get so nervous, even if";
@@ -1436,7 +1436,7 @@ pay_arche,76,135,3	script	#Target	HIDDEN_NPC,{ end; }
 				next;
 				mes "[Acolyte]";
 				if(Sex == SEX_MALE){
-					mes "W-wait!";
+					mes "等、等一下！";
 					mes "Y-you're a man!";
 					mes "D-d-d-don't tease me";
 					mes "like that! I'm serious!";
@@ -1458,7 +1458,7 @@ pay_arche,76,135,3	script	#Target	HIDDEN_NPC,{ end; }
 		else {
 			mes "^666666Zzzzz...^000000";
 			mes "Wh-wha...?";
-			mes "Who are you?";
+			mes "你是誰？";
 			specialeffect EF_SLEEPATTACK;
 			next;
 			mes "[Acolyte]";
@@ -1487,7 +1487,7 @@ pay_arche,76,135,3	script	#Target	HIDDEN_NPC,{ end; }
 		if((gettime(DT_HOUR) >= 18) && (gettime(DT_HOUR) < 22)){
 			mes "^666666Zzzzz...^000000";
 			mes "Wh-wha...?";
-			mes "Who are you?";
+			mes "你是誰？";
 			specialeffect EF_SLEEPATTACK;
 			next;
 			mes "[Acolyte]";
@@ -1501,7 +1501,7 @@ pay_arche,76,135,3	script	#Target	HIDDEN_NPC,{ end; }
 			mes "J-just take this before";
 			mes "I fall asleep again~! ^666666*Yawn*^000000";
 		} else {
-			mes "Okay~!";
+			mes "好啦～！";
 			mes "Let me try";
 			mes "casting a spell";
 			mes "to help you! Yaa~p!";
@@ -1572,7 +1572,7 @@ pay_arche,130,113,3	script	Alchemist Guildmember#tu	2_M_ALCHE,{
 				close;
 			case 2:
 				mes "[Alchemist Guildmember]";
-				mes "Seriously...";
+				mes "真是令人難以置信……";
 				mes "I'm on the verge of begging!";
 				mes "The Alchemist Guild really needs lots of new supplies to keep our Flora field running!";
 				emotion ET_CRY;
@@ -1593,7 +1593,7 @@ pay_arche,130,113,3	script	Alchemist Guildmember#tu	2_M_ALCHE,{
 			close;
 		}
 	}
-	mes "^666666*Sigh...*^000000";
+	mes "^666666*唉……*^000000";
 	mes "Isn't anyone coming";
 	mes "to help us? We're facing";
 	mes "a really huge crisis here!";
@@ -1663,7 +1663,7 @@ prontera,126,335,5	script	Arthail	1_M_BARD,{
 		mes "if there's any news?";
 	}
 	else if(tu_archer02 == 4){
-		mes "I see...";
+		mes "我看看……";
 		mes "Nothing much.";
 		mes "Another person";
 		mes "found an Emperium";
@@ -1707,7 +1707,7 @@ prontera,126,335,5	script	Arthail	1_M_BARD,{
 		mes "has fallen fast asleep.^000000";
 		next;
 		mes "["+strcharinfo(0)+"]";
-		mes "Ah...";
+		mes "啊……";
 		mes "So peaceful~";
 		next;
 		mes "^3355FFThe rhythm of the lapping waters gently eases you into a state of perfect relaxation. The cold, crisp water would feel so refreshing if you dipped your feet into it...^000000";
@@ -1718,7 +1718,7 @@ prontera,126,335,5	script	Arthail	1_M_BARD,{
 		soundeffectall "se_littlewaves02.wav",0;
 		next;
 		mes "["+strcharinfo(0)+"]";
-		mes "Huh?";
+		mes "咦？";
 		mes "What was";
 		mes "that noise?";
 		next;
@@ -1861,7 +1861,7 @@ prontera,144,301,5	script	Mage#tu	2_F_MAGICMASTER,{
 	else if(tu_acolyte01 == 25){
 		next;
 		mes "["+strcharinfo(0)+"]";
-		mes "Um...";
+		mes "嗯……";
 		mes "I hear that";
 		mes "the royal family";
 		mes "might be in sort of";
@@ -1938,7 +1938,7 @@ monk_in,19,43,1	script	Bishop Maugins	1_M_PASTOR,{
 		mes "[Bishop Maugins]";
 		mes "Good luck on";
 		mes "your journeys,";
-		mes "brave adventurer.";
+		mes "勇敢的冒險者。";
 		npcskill "AL_INCAGI",10,0,0;
 		npcskill "AL_BLESSING",10,0,0;
 		close;

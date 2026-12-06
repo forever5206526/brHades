@@ -53,7 +53,7 @@
 // ============================================================
 -	script	William	89,{
 	mes "[William]";
-	mes "Welcome to";
+	mes "歡迎來到";
 	mes "MacMillan's ^3355FFPost^000000 Workshop.";
 	next;
 	mes "[William]";
@@ -97,32 +97,32 @@
 // Binoculars Quest
 // ============================================================
 -	script	Alchemist	64,{
-	mes "[Marius]";
+	mes "[馬里烏斯]";
 	mes "Howdy, new customer!!";
 	mes "I know what you're gonna talk about. You want the Magic Glasses from me, riiiiight?";
 	next;
 	switch(select("What is that?:Manufacture:Ignore him")) {
 	case 1:
-		mes "[Marius]";
+		mes "[馬里烏斯]";
 		mes "Hmm~!";
 		mes "Well, the official name for them is ^3355FFBinoculars^000000! An optical device that works like a pair of field glasses, they're designed for simultaneous use by both eyes!";
 		next;
-		mes "[Marius]";
+		mes "[馬里烏斯]";
 		mes "They're made up of two small telescopes joined with a single focusing device. You can arrange the lenses to produce stereoscopic vision.";
 		next;
-		mes "[Marius]";
+		mes "[馬里烏斯]";
 		mes "So?";
 		mes "Ain't that";
 		mes "something, huh?";
-		mes "Muhahahahahaha!";
+		mes "哇哈哈哈哈！";
 		mes ". . . . .";
 		next;
-		mes "[Marius]";
+		mes "[馬里烏斯]";
 		mes "Hm? You don't seem to";
 		mes "believe what I just said?";
 		mes "Oh c'mon, jerk. It's real!!";
 		next;
-		mes "[Marius]";
+		mes "[馬里烏斯]";
 		mes "I will let you";
 		mes "know the items I need...";
 		mes "1 ^3355FFGeek Glasses^000000! 100 ^3355FFSteel^000000!";
@@ -130,7 +130,7 @@
 		close;
 	case 2:
 		if ((countitem(2243) > 0) && (countitem(999) > 99) && (Zeny > 49999)) {
-			mes "[Marius]";
+			mes "[馬里烏斯]";
 			mes "Perfect, perfect !";
 			mes "Now my masterpiece will be complete!";
 			mes "Muhahahaha !";
@@ -138,18 +138,18 @@
 			delitem 2243,1;  //Spinning_Eyes
 			delitem 999,100;  //Steel
 			set Zeny, Zeny-50000;
-			mes "[Marius]";
-			mes "Here you are!";
+			mes "[馬里烏斯]";
+			mes "給你！";
 			mes "Binoculars !";
 			getitem 2296,1; // Binoculars
 			next;
-			mes "[Marius]";
+			mes "[馬里烏斯]";
 			mes "Just remember...";
 			mes "Don't peep at something you shouldn't look at. Well, at least try not to.";
 			close;
 		}
 		else {
-			mes "[Marius]";
+			mes "[馬里烏斯]";
 			mes "Argggghhhhhhh!!";
 			mes "You didn't bring";
 			mes "enough items!!!!";
@@ -159,8 +159,8 @@
 			close;
 		}
 	case 3:
-		mes "[Marius]";
-		mes "Hey you~!";
+		mes "[馬里烏斯]";
+		mes "嘿，你～！";
 		mes "Now you're in front of Marius, an Alchemist among Alchemists. Ignoring me, eh? Come on, I'll beat your ass!";
 		close;
 	}
@@ -204,7 +204,7 @@ OnTouch_:
 		mes "[Jack]";
 		mes "Wait, that's the restricted area....";
 		mes "......";
-		mes "Oh, well.";
+		mes "哦，好吧。";
 		next;
 		mes "[Jack]";
 		mes "Things have changed.";
@@ -244,7 +244,7 @@ OnTouch_:
 			mes "Hey, master-! What do we do with this guy?";
 			mes "He sure seems tough!";
 			next;
-			mes "[Master]";
+			mes "[主持人]";
 			mes "Hmm. Let him do what he wants to do.";
 			mes "Passing through one door doesn't make any difference.";
 			next;
@@ -300,7 +300,7 @@ OnTouch_:
 			}
 		}
 		else {
-			mes "[Master]";
+			mes "[主持人]";
 			mes "Not at all.";
 			mes "Make sure that this";
 			mes "one isn't allowed";
@@ -348,12 +348,12 @@ que_job01,82,95,3	script	Bar Master#moc_main01	46,{
 		close;
 	}
 	if (BaseClass == Job_Assassin) {
-		mes "[Master]";
+		mes "[主持人]";
 		mes "Please, come in.";
 		mes "Care for a drink?";
 	}
 	else if ((BaseJob == Job_Thief) && (BaseClass != Job_Assassin)) {
-		mes "[Master]";
+		mes "[主持人]";
 		mes "......Huh. How did a ruffian like you get in here?";
 		mes "Well, I guess Jack's not doing his job.";
 		next;
@@ -361,19 +361,19 @@ que_job01,82,95,3	script	Bar Master#moc_main01	46,{
 		mes "Hey,master, don't be so harsh. We know each other, don't we?";
 		mes "You don't wanna hurt your old friend's feeling~";
 		next;
-		mes "[Master]";
+		mes "[主持人]";
 		mes "Whatever you say.";
 		mes "So,what do you wanna drink?";
 	}
 	else {
-		mes "[Master]";
-		mes "....Hmm...";
+		mes "[主持人]";
+		mes "……嗯……";
 		mes "What do you wanna drink?";
 	}
 	next;
 	switch(select("Order a Drink:Ask About Mission:Cancel")) {
 	case 1:
-		mes "[Master]";
+		mes "[主持人]";
 		mes "In this place, I only serve two drinks.";
 		mes "You want a Tropical Sograt or";
 		mes "a Vermilion on the Beach?";
@@ -381,7 +381,7 @@ que_job01,82,95,3	script	Bar Master#moc_main01	46,{
 		switch(select("Tropical Sograt:Vermilion on the Beach:Do you offer any free drinks?")) {
 		case 1:
 			if (checkweight(908,200) == 0) {
-				mes "[Master]";
+				mes "[主持人]";
 				mes "Hey, why did you bring";
 				mes "so much stuff with you?";
 				mes "I can't give you anything";
@@ -393,8 +393,8 @@ que_job01,82,95,3	script	Bar Master#moc_main01	46,{
 			else {
 				if (BaseClass == Job_Assassin) {
 					if (Zeny < 800) {
-						mes "[Master]";
-						mes "You know...";
+						mes "[主持人]";
+						mes "你知道嗎……";
 						mes "I was going to charge you";
 						mes "800 zeny for this drink, but";
 						mes "it looks like you can't afford";
@@ -402,7 +402,7 @@ que_job01,82,95,3	script	Bar Master#moc_main01	46,{
 						mes "you have the zeny, alright?";
 					}
 					else {
-						mes "[Master]";
+						mes "[主持人]";
 						mes "Most bartenders would";
 						mes "usually charge 1,000 zeny";
 						mes "for this stuff, but I'll only";
@@ -416,7 +416,7 @@ que_job01,82,95,3	script	Bar Master#moc_main01	46,{
 				}
 				else {
 					if (Zeny < 1000) {
-						mes "[Master]";
+						mes "[主持人]";
 						mes "Hey, you don't have";
 						mes "the zeny for this drink.";
 						mes "Make sure you come back";
@@ -425,7 +425,7 @@ que_job01,82,95,3	script	Bar Master#moc_main01	46,{
 						close;
 					}
 					else {
-						mes "[Master]";
+						mes "[主持人]";
 						mes "For Assassins, I charge";
 						mes "800 zeny, but for you, I'm";
 						mes "gonna charge 1,000. No";
@@ -440,7 +440,7 @@ que_job01,82,95,3	script	Bar Master#moc_main01	46,{
 			}
 		case 2:
 			if (checkweight(908,200) == 0) {
-				mes "[Master]";
+				mes "[主持人]";
 				mes "Hey, why did you bring";
 				mes "so much stuff with you?";
 				mes "I can't give you anything";
@@ -452,8 +452,8 @@ que_job01,82,95,3	script	Bar Master#moc_main01	46,{
 			else {
 				if (BaseClass == Job_Assassin) {
 					if (Zeny < 800) {
-						mes "[Master]";
-						mes "You know...";
+						mes "[主持人]";
+						mes "你知道嗎……";
 						mes "I was going to charge you";
 						mes "800 zeny for this drink, but";
 						mes "it looks like you can't afford";
@@ -461,7 +461,7 @@ que_job01,82,95,3	script	Bar Master#moc_main01	46,{
 						mes "you have the zeny, alright?";
 					}
 					else {
-						mes "[Master]";
+						mes "[主持人]";
 						mes "Most bartenders would";
 						mes "usually charge 1,000 zeny";
 						mes "for this stuff, but I'll only";
@@ -475,7 +475,7 @@ que_job01,82,95,3	script	Bar Master#moc_main01	46,{
 				}
 				else {
 					if (Zeny < 1000) {
-						mes "[Master]";
+						mes "[主持人]";
 						mes "Hey, you don't have";
 						mes "the zeny for this drink.";
 						mes "Make sure you come back";
@@ -484,7 +484,7 @@ que_job01,82,95,3	script	Bar Master#moc_main01	46,{
 						close;
 					}
 					else {
-						mes "[Master]";
+						mes "[主持人]";
 						mes "For Assassins, I charge";
 						mes "800 zeny, but for you, I'm";
 						mes "gonna charge 1,000. No";
@@ -498,7 +498,7 @@ que_job01,82,95,3	script	Bar Master#moc_main01	46,{
 				}
 			}
 		case 3:
-			mes "[Master]";
+			mes "[主持人]";
 			mes "What are you...?";
 			mes "I just told you";
 			mes "I only serve two";
@@ -510,7 +510,7 @@ que_job01,82,95,3	script	Bar Master#moc_main01	46,{
 	case 2:
 		if (mao_request == 1) {
 			if (BaseClass == Job_Assassin) {
-				mes "[Master]";
+				mes "[主持人]";
 				mes "A mission...";
 				mes "Don't you think you're little too late?";
 				mes "All the requests were cancelled and there's nothing left for you to do.";
@@ -518,22 +518,22 @@ que_job01,82,95,3	script	Bar Master#moc_main01	46,{
 				close;
 			}
 			else {
-				mes "[Master]";
-				mes "Huh?";
+				mes "[主持人]";
+				mes "咦？";
 				next;
 				select("Show him the Letter of Recommendation.");
 				if (countitem(7416) > 0) {
-					mes "[Master]";
+					mes "[主持人]";
 					mes "Ah.. I think you're little too late.";
 					mes "I've got nothing to say if this's about the request sent to each guild.";
 					mes "I'm sorry you've come this far for nothing.";
 					close;
 				}
 				else {
-					mes "[Master]";
+					mes "[主持人]";
 					mes "What are you talking about?";
 					next;
-					mes "[Master]";
+					mes "[主持人]";
 					mes "................You're looking way too suspicious now.";
 					mes " ";
 					mes "Boys, show this guy the door!!";
@@ -550,16 +550,16 @@ que_job01,82,95,3	script	Bar Master#moc_main01	46,{
 		}
 		else {
 			if (BaseClass == Job_Assassin) {
-				mes "[Master]";
+				mes "[主持人]";
 				mes "Let me take a guess. You haven't been assigned any missions from this joint, eh?";
 				mes "By the way, you like this place?";
 				next;
-				mes "[Master]";
+				mes "[主持人]";
 				mes "You know, I kinda...";
 				mes "happen to really love this little pub of mine..";
 				mes "where some secret businesses take place..";
 				next;
-				mes "[Master]";
+				mes "[主持人]";
 				mes "If you want, I'll recommend";
 				mes "you to the guildmaster for";
 				mes "a mission. Until then, you've";
@@ -569,7 +569,7 @@ que_job01,82,95,3	script	Bar Master#moc_main01	46,{
 				close;
 			}
 			else {
-				mes "[Master]";
+				mes "[主持人]";
 				mes "Mission...?";
 				mes "Come on, what are";
 				mes "you talking about?";
@@ -579,7 +579,7 @@ que_job01,82,95,3	script	Bar Master#moc_main01	46,{
 			}
 		}
 	case 3:
-		mes "[Master]";
+		mes "[主持人]";
 		mes "Hmmm.";
 		close;
 	}
@@ -640,7 +640,7 @@ que_job01,49,49,5	script	Tao#dan_09	877,{
 		case 2:
 			mes "[Tao]";
 			mes "Are you looking down on me because I'm a gate keeper?!";
-			mes "Grrrr...";
+			mes "咕嚕……";
 			next;
 			mes "[Tao]";
 			mes "Get outta here while you have chances!!!!";
@@ -726,7 +726,7 @@ OnTouch_:
 	else {
 		mes "[Tao]";
 		mes "Wh-who are you?";
-		mes "This is a restricted";
+		mes "這裡是管制";
 		mes "area, meow! If you don't";
 		mes "have permission, then get";
 		mes "out of there right meow!";
@@ -1207,7 +1207,7 @@ aldebaran,135,128,3	duplicate(ConMessenger)	Continental Messenger#05	998,3,3
 		mes "On behalf of the Continental Guard, I thank you for your efforts. Now, let me see if I've received any news from Headquarters that you should know...";
 		next;
 		mes "[Continental Guard Official]";
-		mes "Hmm...";
+		mes "嗯……";
 		next;
 		mes "[Continental Guard Official]";
 		mes "Nothing yet. Please carry on with your current mission. Once again, thank you.";
@@ -1234,7 +1234,7 @@ aldebaran,135,128,3	duplicate(ConMessenger)	Continental Messenger#05	998,3,3
 		case 2:
 			if (BaseLevel > 79) {
 				mes "[Continental Guard Official]";
-				mes "Welcome, " + strcharinfo(0) + ". I've been waiting for you. I assume our messenger informed you of our situation.";
+				mes "歡迎光臨，" + strcharinfo(0) + ". I've been waiting for you. I assume our messenger informed you of our situation.";
 				next;
 				mes "[Continental Guard Official]";
 				mes "Let me process your application immediately. Please wait.";
@@ -1369,7 +1369,7 @@ morocc,159,113,3	script	Chief Balrog	752,{
 							mes "Yes, I'll do whatever it takes to join the Continental Guard!";
 							next;
 							mes "[Chief Balrog]";
-							mes "Hmm...";
+							mes "嗯……";
 							next;
 							mes "[Chief Balrog]";
 							mes "Interesting. You have my attention. Alright, I guess it's only fair that I acknowledge your strength if you can handle something for me.";
@@ -1534,7 +1534,7 @@ morocc,159,113,3	script	Chief Balrog	752,{
 		mes "[Chief Balrog]";
 		mes "I guess you'd benefit from a full situational briefing. Shall I brief you now?";
 		next;
-		switch(select("Yes:No")) {
+		switch(select("是:否")) {
 		case 1:
 			mes "[Chief Balrog]";
 			mes "I'm going to tell you some basic information about fighting Satan Morocc as a member of the Continental Guard.";
@@ -2182,7 +2182,7 @@ moc_ruins,137,70,3	script	Book-Touching Man#garas	48,{
 				mes "....Ye... Yes, you!";
 				next;
 				mes "["+ strcharinfo(0) +"]";
-				mes "Huh?";
+				mes "咦？";
 				emotion ET_PROFUSELY_SWEAT, playerattached();
 				next;
 				mes "[Benjamin]";
@@ -2370,7 +2370,7 @@ moc_ruins,137,70,3	script	Book-Touching Man#garas	48,{
 				switch(select("Give:Don't Give")) {
 				case 1:
 					mes "[Benjamin]";
-					mes "Oh, "+ strcharinfo(0) +"!";
+					mes "哦，"+ strcharinfo(0) +"!";
 					mes "You are the best! Thanks!";
 					next;
 					mes "[Benjamin]";
@@ -3125,7 +3125,7 @@ yuno_in04,169,123,3	script	Suspicious Man#oliver_h	407,{
 		mes "[Oliver Hilpert]";
 		mes "Did you change your mind about selling Lady Mammi's picture book to me?";
 		next;
-		switch(select("Yes:No")) {
+		switch(select("是:否")) {
 		case 1:
 			cutin "oliver_smile",2;
 			mes "[Oliver Hilpert]";
@@ -3412,7 +3412,7 @@ yuno_in04,167,120,3	script	Worn-out Book#garas	111,{
 		emotion ET_HUK;
 		next;
 		mes "["+ strcharinfo(0) +"]";
-		mes "Huh?";
+		mes "咦？";
 		next;
 		mes "^660000You quickly turned your head following his eyes. There was nothing but your bag.^000000";
 		next;
@@ -3488,7 +3488,7 @@ yuno_in04,167,120,3	script	Worn-out Book#garas	111,{
 		emotion ET_SWEAT, playerattached();
 		next;
 		mes "[Oliver Hilpert]";
-		mes "Umm...";
+		mes "嗯……";
 		mes "If you don't really like that book, why don't you sell it to me?";
 		next;
 		mes "[Oliver Hilpert]";
@@ -3707,7 +3707,7 @@ OnTouch:
 		mes "^660000And you aren't alone: you can now clearly see the man and woman that escaped the laboratory.^000000";
 		next;
 		mes "["+ strcharinfo(0) +"]";
-		mes "Umm...";
+		mes "嗯……";
 		next;
 		mes "[Grotesque Man]";
 		mes "Where should we go?";
@@ -3909,7 +3909,7 @@ cave,82,97,3	script	Cave Settler#g1	996,3,3,{
 				next;
 				mes "[Cave Settler]";
 				mes "Did you just say Eva?";
-				mes "Hmm...";
+				mes "嗯……";
 				mes "Wait here.";
 				next;
 				emotion ET_COMEON;
@@ -3997,7 +3997,7 @@ OnTouch:
 				next;
 				mes "[Cave Settler]";
 				mes "Did you just say Eva?";
-				mes "Hmm...";
+				mes "嗯……";
 				mes "Wait here.";
 				next;
 				emotion ET_COMEON;
@@ -4181,7 +4181,7 @@ cave,22,186,3	script	Monsterous Man#zid	999,{
 			if (.@exitloop) break;
 		}
 		mes "[Zid]";
-		mes "Hmm...";
+		mes "嗯……";
 		mes "Maybe Oliver is Eva's boy...";
 		next;
 		mes "[Zid]";

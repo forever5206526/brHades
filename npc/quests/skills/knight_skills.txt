@@ -148,7 +148,7 @@ prt_in,85,99,3	script	Knight#kabuto	734,{
 				mes "to achieve true strength...";
 				next;
 				mes "[Essofeit]";
-				mes "You...";
+				mes "你……";
 				mes "You really understand.";
 				mes "You truly know the value";
 				mes "of hardship. It makes me";

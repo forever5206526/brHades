@@ -80,7 +80,7 @@
 		else
 			.@mate$[2] = "^8C8C8C"+ getitemname(.@material[2]) +"^000000";
 
-		switch( select( .@mate$[0], .@mate$[1], .@mate$[2], "Cancel" ) ) {
+		switch( select( .@mate$[0], .@mate$[1], .@mate$[2], "取消" ) ) {
 		case 1:// NORMAL
 			.@choose = .@material[0];
 			break;
@@ -104,12 +104,12 @@
 		}
 		if (!countitem(.@choose)) {
 			mes "[Shadow Blacksmith]";
-			mes "You do not have enough "+ getitemname(.@choose) +".";
+			mes "你的 "+ getitemname(.@choose) +".";
 			close;
 		}
 		if (Zeny < .@zeny_cost) {
 			mes "[Shadow Blacksmith]";
-			mes "You do not have enough zeny.";
+			mes "你的 Zeny 不足。";
 			close;
 		}
 		if (.@equip_refine > 9) {
@@ -130,7 +130,7 @@
 			else
 				mes "The next refinement, if it fails, will degrade the refinement. Do you want to refine?";
 			next;
-			if (select("Proceed","Cancel") == 2) {
+			if (select("Proceed","取消") == 2) {
 				mes "[Shadow Blacksmith]";
 				mes "Heh, I knew it!";
 				close;

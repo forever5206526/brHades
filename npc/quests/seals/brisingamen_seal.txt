@@ -339,7 +339,7 @@ prt_fild08,175,374,3	script	Bard#brising	51,{
 				next;
 				mes "[Nelliorde]";
 				cutin "god_nelluad01",2;
-				mes "Ah...";
+				mes "啊……";
 				mes "I'm so tired from talking so much. But if I happen to have another adventure, I shall share that tale with you.";
 				close2;
 				break;
@@ -546,7 +546,7 @@ prt_fild08,175,374,3	script	Bard#brising	51,{
 					next;
 					cutin "god_nelluad01",2;
 					mes "[Nelliorde]";
-					mes "Ah...";
+					mes "啊……";
 					mes "I'm so tired from talking so much. But if I happen to have another adventure, I shall share that tale with you.";
 					close2;
 					break;
@@ -845,12 +845,12 @@ prt_fild08,175,374,3	script	Bard#brising	51,{
 
 yuno_in04,47,113,1	script	Studying Scholar#1	749,{
 	if (checkweight(908,200) == 0) {
-		mes "^3355FFWait a second! Right now, you're carrying too many items with you. Please come back after putting some of your things into Kafra Storage.^000000";
+		mes "^3355FF等一下！你目前攜帶的物品太多了。請先將部分物品存入卡普拉倉庫，再回來找我。^000000";
 		close;
 	}
 	if ($God3 == $@god_check2) {
 		mes "[Studying Scholar]";
-		mes "Hmmm...";
+		mes "嗯……";
 		mes "The highest quality Red Potion ever...";
 		next;
 		mes "[Studying Scholar]";
@@ -867,7 +867,7 @@ yuno_in04,47,113,1	script	Studying Scholar#1	749,{
 			mes "Learning about Brisingamen was truly fascinating. But since we've hit a plateau for now, I've started a new research project.";
 			next;
 			mes "[Enrico Kaili]";
-			mes "Hahahaha~";
+			mes "哈哈哈哈～";
 			mes "I'm sorry, but I cannot tell you about it for now, since it's confidential. But once I get a chance, I'll ask you for help.";
 			close;
 		}
@@ -1086,7 +1086,7 @@ yuno_in04,47,113,1	script	Studying Scholar#1	749,{
 		}
 		else if (god_brising == 41) {
 			mes "[Enrico Kaili]";
-			mes "What...?";
+			mes "什麼……？";
 			mes "You actually";
 			mes "met Alfrik...?";
 			mes "I can't believe";
@@ -1175,14 +1175,14 @@ yuno_in04,47,113,1	script	Studying Scholar#1	749,{
 			mes "I'm sure the four Dwarves are the famous craftsmen I've studied, but I can't determine what the rest of the poem means.";
 			next;
 			mes "[Enrico Kaili]";
-			mes "Now...";
+			mes "所以……";
 			mes "I'll need your";
 			mes "help once again!";
 			next;
 			switch(select("Wah? It's not over?!:What is it this time?")) {
 			case 1:
 				mes "[Enrico Kaili]";
-				mes "Hah...!";
+				mes "哈……！";
 				mes "Our work has just begun!";
 				mes "Now, head over to Lutie";
 				mes "and find some clues.";
@@ -1221,7 +1221,7 @@ yuno_in04,47,113,1	script	Studying Scholar#1	749,{
 		else if ((god_brising > 9) && (god_brising < 35)) {
 			mes "[Enrico Kaili]";
 			mes "Hmm...?";
-			mes "I see...";
+			mes "我看看……";
 			mes "I know the work";
 			mes "I'm having you do might";
 			mes "be quite troublesome...";
@@ -1270,7 +1270,7 @@ yuno_in04,47,113,1	script	Studying Scholar#1	749,{
 			switch(select("No thanks.:Sure, why not.")) {
 			case 1:
 				mes "[Enrico Kaili]";
-				mes "What...?!";
+				mes "什麼……？！";
 				mes "Then why bother";
 				mes "to speak to me?";
 				mes "If you just intend to";
@@ -1503,7 +1503,7 @@ prt_church,113,103,1	script	Praying Man	798,{
 	}
 	else if (god_brising == 11) {
 		mes "[Hermite Charles]";
-		mes "Yes...";
+		mes "是啊……";
 		mes "Lowen is no";
 		mes "longer with us.";
 		next;
@@ -1553,7 +1553,7 @@ prt_church,113,103,1	script	Praying Man	798,{
 			switch(select("Yes, I would like to.:No, thanks.")) {
 			case 1:
 				mes "[Hermite Charles]";
-				mes "Thank you...";
+				mes "謝謝……";
 				mes "Perhaps you're doing this";
 				mes "merely out of consideration,";
 				mes "but I still appreciate your kindness. The story I will";
@@ -1696,7 +1696,7 @@ prt_church,113,103,1	script	Praying Man	798,{
 		else {
 			mes "[Hermite Charles]";
 			mes "...";
-			mes "^333333*Sob...*^000000";
+			mes "^333333*啜泣……*^000000";
 			mes "I'm sorry.";
 			mes "I'm so sorry, Lowen.";
 			mes "It was all my fault...";
@@ -1713,7 +1713,7 @@ prt_church,113,103,1	script	Praying Man	798,{
 		mes "[Hermite Charles]";
 		mes "Tell them";
 		mes "I quit already.";
-		mes "Leave me alone!";
+		mes "別煩我！";
 		next;
 		switch(select("Leave him alone.:Give him Kaili's Letter.")) {
 		case 1:
@@ -1735,14 +1735,14 @@ prt_church,113,103,1	script	Praying Man	798,{
 			mes "^333333*Sigh...*^000000";
 			next;
 			mes "[Hermite Charles]";
-			mes "You...";
+			mes "你……";
 			mes "Would you like to";
 			mes "listen to my story?";
 			next;
 			switch(select("Sure!:I'm busy, actually.")) {
 			case 1:
 				mes "[Hermite Charles]";
-				mes "Thank you...";
+				mes "謝謝……";
 				mes "Perhaps you're doing this";
 				mes "merely out of consideration,";
 				mes "but I still appreciate your kindness. The story I will";
@@ -1886,13 +1886,13 @@ prt_church,113,103,1	script	Praying Man	798,{
 	else if (god_brising == 3) {
 		mes "[Sad-looking Man]";
 		mes "...";
-		mes "^333333*Sob...*^000000";
+		mes "^333333*啜泣……*^000000";
 		mes "I am so";
 		mes "sorry, Lowen.";
 		mes "It's all fault...";
 		next;
 		mes "[" + strcharinfo(0) + "]";
-		mes "Excuse me.";
+		mes "不好意思。";
 		mes "I am looking";
 		mes "for someone named...";
 		mes "Hermite?";
@@ -1923,14 +1923,14 @@ prt_church,113,103,1	script	Praying Man	798,{
 			mes "^333333*Sigh...*^000000";
 			next;
 			mes "[Hermite Charles]";
-			mes "You...";
+			mes "你……";
 			mes "Would you like to";
 			mes "listen to my story?";
 			next;
 			switch(select("Sure!:I'm busy, actually.")) {
 			case 1:
 				mes "[Hermite Charles]";
-				mes "Thank you...";
+				mes "謝謝……";
 				mes "Perhaps you're doing this";
 				mes "merely out of consideration,";
 				mes "but I still appreciate your kindness. The story I will";
@@ -2148,7 +2148,7 @@ prt_church,113,103,1	script	Praying Man	798,{
 				mes "You're related to Miss Lowen? How have you not received any news about her before?";
 				next;
 				mes "[Librarian]";
-				mes "I see...";
+				mes "我看看……";
 				mes "Separated at birth,";
 				mes "that's truly tragic.";
 				mes "Okay, let me check.";
@@ -2160,9 +2160,9 @@ prt_church,113,103,1	script	Praying Man	798,{
 				mes "During the monster subjugation mission in Geffen dungeon she reportedly disappeared and... was later pronounced dead.";
 				next;
 				mes "[Librarian]";
-				mes "I'm sorry, but";
+				mes "很抱歉，";
 				mes "that's all I know.";
-				mes "Thank you...";
+				mes "謝謝……";
 				set god_brising,11;
 				close;
 			}
@@ -2221,7 +2221,7 @@ prt_church,113,103,1	script	Praying Man	798,{
 			mes "All I can tell you is that there was a Crusader by that name.";
 			next;
 			mes "[Librarian]";
-			mes "I'm sorry, but";
+			mes "很抱歉，";
 			mes "I can't tell you";
 			mes "more than that.";
 			next;
@@ -2262,7 +2262,7 @@ prontera,260,354,4	script	Woman#Rosa Ellenen	101,{
 	if ($God2 < $@god_check1){ 
 		mes "[Woman]";
 		mes "Hm?";
-		mes "What brings";
+		mes "你來這裡";
 		mes "you here? It's";
 		mes "kind of strange";
 		mes "to come just to";
@@ -2272,7 +2272,7 @@ prontera,260,354,4	script	Woman#Rosa Ellenen	101,{
 	if ($God3 >= $@god_check2) {
 		mes "[Woman]";
 		mes "Hm?";
-		mes "What brings";
+		mes "你來這裡";
 		mes "you here? It's";
 		mes "kind of strange";
 		mes "to come just to";
@@ -2299,7 +2299,7 @@ prontera,260,354,4	script	Woman#Rosa Ellenen	101,{
 		mes "A message from Lowen?";
 		next;
 		mes "[Rosa Ellenen]";
-		mes "What?!";
+		mes "什麼？！";
 		mes "Why hasn't she";
 		mes "gone to heaven yet?";
 		next;
@@ -2425,7 +2425,7 @@ gef_dun01,89,192,0	script	#lowentrace	111,3,3,{
 		mes "^3355FFWill you";
 		mes "summon her?^000000";
 		next;
-		switch(select("Yes:No")) {
+		switch(select("是:否")) {
 		case 1:
 			input @lowenstring$;
 			if (@lowenstring$ == "Lowen") {
@@ -2545,10 +2545,10 @@ gef_dun01,203,48,0	script	#lowentrace1	111,3,3,{
 		close;
 	}
 	if ((god_brising > 20) && (god_brising < 34)) {
-		mes "Would you";
+		mes "你想";
 		mes "like to summon her? ";
 		next;
-		switch(select("Yes:No")) {
+		switch(select("是:否")) {
 		case 1:
 			input @lowenstring$;
 				if (@lowenstring$ == "Lowen") {
@@ -2746,7 +2746,7 @@ que_god02,48,55,3	script	Lowen Ellenen	745,{
 			mes "[Lowen Ellenen]";
 			mes "...";
 			mes "Thank you.";
-			mes "Thank you so much.";
+			mes "真的非常感謝你。";
 			next;
 			mes "[" + strcharinfo(0) + "]";
 			mes "Now,";
@@ -2998,7 +2998,7 @@ OnTouch_:
 	next;
 	mapannounce "que_god02","D...Doppelganger!!!",0,0x9CFF00;
 	mes "[" + strcharinfo(0) + "]";
-	mes "What...?!";
+	mes "什麼……？！";
 	mes "Doppelganger?!";
 	next;
 	donpcevent "#brisinsummon::OnDoppel1On";
@@ -3466,14 +3466,14 @@ xmas,38,105,0	script	#brisindwarf1	111,3,3,{
 				close;
 			case 2:
 				mes "["+ strcharinfo(0) +"]";
-				mes "Huh...?";
-				mes "Nothing happened.";
+				mes "咦……？";
+				mes "什麼事也沒有發生。";
 				mes "Did I do something wrong, or is this just a completely ordinary puzzle cube?";
 				close;
 			}
 		case 2:
 			mes "["+ strcharinfo(0) +"]";
-			mes "This...";
+			mes "這個……";
 			mes "This better not";
 			mes "be just some regular";
 			mes "puzzle cube that someone";
@@ -3555,7 +3555,7 @@ xmas,36,103,4	script	Alfrik#1	826,{
 			mes "But I can promise you one thing. Since the four of us have awakened, humans will obtain the Brisingamen for sure.";
 			next;
 			mes "[Alfrik]";
-			mes "Now...";
+			mes "所以……";
 			mes "Leave me";
 			mes "in peace.";
 			set god_brising,49;
@@ -3606,7 +3606,7 @@ xmas,36,103,4	script	Alfrik#1	826,{
 				mes "After all, getting on Odin's good side like this is much better than being tortured by Loki.";
 				next;
 				mes "[Alfrik]";
-				mes "Now...";
+				mes "所以……";
 				mes "Understand that";
 				mes "there can only be";
 				mes "one true Brisingamen.";
@@ -3660,7 +3660,7 @@ xmas,36,103,4	script	Alfrik#1	826,{
 			mes "After all, getting on Odin's good side like this is much better than being tortured by Loki.";
 			next;
 			mes "[Alfrik]";
-			mes "Now...";
+			mes "所以……";
 			mes "Understand that";
 			mes "there can only be";
 			mes "one true Brisingamen.";
@@ -3781,7 +3781,7 @@ xmas,36,103,4	script	Alfrik#1	826,{
 	}
 	else {
 		mes "[Alfrik]";
-		mes "Mmm...?";
+		mes "嗯……？";
 		mes "I've got";
 		mes "no business";
 		mes "with you.";
@@ -3822,10 +3822,10 @@ prt_fild02,185,269,0	script	#brisindwarf2	111,3,3,{
 			emotion ET_SURPRISE, playerattached();
 			next;
 			mes "[" + strcharinfo(0) + "]";
-			mes "Damn...!";
+			mes "可惡……！";
 			mes "I'm bleeding!";
 			mes "But why didn't";
-			mes "anything else";
+			mes "其他事情";
 			mes "happen?!";
 			next;
 			mes "["+ strcharinfo(0) +"]";
@@ -3976,7 +3976,7 @@ prt_fild02,185,270,3	script	Dvalin#1	826,{
 		mes "You woke me up?";
 		next;
 		mes "[Dvalin]";
-		mes "Hmm...";
+		mes "嗯……";
 		mes "And you'd be acting pretty pushy right about now if you were acting on behalf of a god. What could you want...?";
 		next;
 		mes "[Dvalin]";
@@ -4015,13 +4015,13 @@ prt_fild02,185,270,3	script	Dvalin#1	826,{
 			mes "we can meet Freya again?!";
 			next;
 			mes "[" + strcharinfo(0) + "]";
-			mes "Umm...";
+			mes "嗯……";
 			mes "I'm afraid not.";
 			mes "Or, at least, that's";
 			mes "not why I'm here.";
 			next;
 			mes "[Dvalin]";
-			mes "Okay...";
+			mes "好的……";
 			mes "I understand.";
 			mes "Sorry, I was just";
 			mes "hoping you were a";
@@ -4176,7 +4176,7 @@ mjolnir_09,87,129,3	script	Berling#1	826,{
 	}
 	else if (god_brising == 43) {
 		mes "[Berling]";
-		mes "What the...?";
+		mes "什麼……？";
 		mes "It's a human?!";
 		mes "What do you want?";
 		mes "Wh-who are you?";
@@ -4189,7 +4189,7 @@ mjolnir_09,87,129,3	script	Berling#1	826,{
 			mes "But he can only be revived if Alfrik is revived. What happened?";
 			next;
 			mes "[" + strcharinfo(0) + "]";
-			mes "Umm...";
+			mes "嗯……";
 			mes "Let me explain...";
 			next;
 			mes "...";
@@ -4374,7 +4374,7 @@ mjo_dun02,126,36,0	script	#brisindwarf4	111,3,3,{
 		if (@point > 4) {
 			hideoffnpc "Grer#1";
 			mes "[Grer]";
-			mes "Wha--?";
+			mes "什……？";
 			mes "Berling";
 			mes "did send you!";
 			set god_brising,46;
@@ -4383,8 +4383,8 @@ mjo_dun02,126,36,0	script	#brisindwarf4	111,3,3,{
 		}
 		else {
 			mes "[Grer]";
-			mes "Bah!";
-			mes "I knew it!";
+			mes "呸！";
+			mes "我就知道！";
 			mes "I can't trust you!";
 			close2;
 			warp "mjo_dun02",118,56;

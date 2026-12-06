@@ -234,7 +234,7 @@ prontera,155,285,3	script	Enjoy#enjoy	753,{
 			mes "Each should have one person's phone number.";
 			mes "We must keep it secret before we put in action.";
 			mes "So we must be very careful.";
-			mes "Well...";
+			mes "嗯……";
 			mes "I know ^0000FFHappymerry^000000's phone number.";
 			next;
 			mes "[Enjoy]";
@@ -297,7 +297,7 @@ prontera,155,285,3	script	Enjoy#enjoy	753,{
 		mes "Each should have one person's phone number.";
 		mes "We must keep it secret before we put in action.";
 		mes "So we must be very careful.";
-		mes "Well...";
+		mes "嗯……";
 		mes "I know ^0000FFHappymerry^000000's phone number.";
 		next;
 		mes "[Enjoy]";
@@ -623,11 +623,11 @@ prontera,188,177,4	script	Happymerry#happymerry	869,{
 		mes "I'll follow you after contacting others.";
 		next;
 		mes "[Happymerry]";
-		mes "Alright!";
+		mes "好！";
 		mes "I was supposed to call ^0000FFChrist^000000!";
 		mes "Call him for me!";
 		mes "I'll go ahead with my bags packed up.";
-		mes "See ya!";
+		mes "再見！";
 		set christ_solo05,2;
 		close;
 	}
@@ -637,7 +637,7 @@ prontera,188,177,4	script	Happymerry#happymerry	869,{
 		mes "Well,it's been a year.....";
 		mes "Anyway,";
 		mes "Don't for get to call ^0000FFChrist^000000!";
-		mes "See ya!";
+		mes "再見！";
 		close;
 	}
 	else {
@@ -668,7 +668,7 @@ prontera,62,339,3	script	Christ#christ	875,{
 		mes "Only thing I need is this chubby Pecopeco~!";
 		next;
 		mes "["+ strcharinfo(0) +"]";
-		mes "Um...";
+		mes "嗯……";
 		next;
 		mes "[Christ]";
 		mes "Who are you!";
@@ -750,7 +750,7 @@ prontera,163,66,7	script	Mas#mas	748,{
 		mes "Herds!!!!!How long does it take!";
 		mes "Somebody know the regenerating time of Herb?!!";
 		mes "I'll dig herbs and make potions and sell it to singles!!";
-		mes "Hahahaha!!";
+		mes "哈哈哈哈！！";
 		next;
 		mes "[Mas]";
 		mes "Ah~~";
@@ -766,7 +766,7 @@ prontera,163,66,7	script	Mas#mas	748,{
 		mes "[Mas]";
 		mes "Who...who are you?!!!";
 		mes "Well, it's been so long since I spoke to a stranger.";
-		mes "Hm...";
+		mes "嗯……";
 		mes "I feel something warm inside my heart....... ";
 		mes "Never mind!! What am I thinking?!!";
 		mes "Get away~I have dig herbs~";
@@ -806,7 +806,7 @@ prontera,163,66,7	script	Mas#mas	748,{
 		mes "And don't forget to tell ^0000FFEvent^000000 about this.";
 		mes "Herbs~couples~~Whatever~~";
 		mes "This christmas is gonna be fantastic!!";
-		mes "Hahahaha~";
+		mes "哈哈哈哈～";
 		close;
 	}
 	else {
@@ -814,7 +814,7 @@ prontera,163,66,7	script	Mas#mas	748,{
 		mes "Herds!!!!!How long does it take!";
 		mes "Somebody know the regenerating time of Herb?!!";
 		mes "I'll dig herbs and make potions and sell it to singles!!";
-		mes "Hahahaha!!";
+		mes "哈哈哈哈！！";
 		next;
 		mes "Ah~~";
 		mes "How come I feel so empty~.";
@@ -926,14 +926,14 @@ prontera,156,242,0	script	Oholy#pron::OholyDup	79,{
 		next;
 		if (Sex == SEX_MALE) {
 			mes "[Oholy]";
-			mes "Merry Christmas!";
+			mes "聖誕快樂！";
 			mes "Dear brother, what comes in";
 			mes "your mind when you think of Christmas?";
 			next;
 		}
 		else {
 			mes "[Oholy]";
-			mes "Merry Christmas!";
+			mes "聖誕快樂！";
 			mes "Dear sister, what comes in";
 			mes "your mind when you think of Christmas?";
 			next;
@@ -1167,7 +1167,7 @@ prontera,156,242,0	script	Oholy#pron::OholyDup	79,{
 				mes "A Cookie Bag!";
 				mes "I wrapped those indivisually.";
 				mes "There are many sweets in them.";
-				mes "Merry Christmas!";
+				mes "聖誕快樂！";
 				emotion ET_SMILE;
 				delitem 1097,1;//Worn_Out_Page
 				set christ_carol05,3;
@@ -1179,7 +1179,7 @@ prontera,156,242,0	script	Oholy#pron::OholyDup	79,{
 				mes "These were made by";
 				mes "Chief noun.";
 				mes "Very sweet and delicious.";
-				mes "Merry Christmas!";
+				mes "聖誕快樂！";
 				emotion ET_SMILE;
 				delitem 1097,1;//Worn_Out_Page
 				set christ_carol05,3;
@@ -1191,7 +1191,7 @@ prontera,156,242,0	script	Oholy#pron::OholyDup	79,{
 				mes "These were made by";
 				mes "Chief noun.";
 				mes "Very sweet and delicious.";
-				mes "Merry Christmas!";
+				mes "聖誕快樂！";
 				emotion ET_SMILE;
 				delitem 1097,1;//Worn_Out_Page
 				set christ_carol05,3;
@@ -1203,7 +1203,7 @@ prontera,156,242,0	script	Oholy#pron::OholyDup	79,{
 				mes "These were baked by";
 				mes "Chief Acolyte.";
 				mes "Very soft and delicious.";
-				mes "Merry Christmas!";
+				mes "聖誕快樂！";
 				emotion ET_SMILE;
 				delitem 1097,1;//Worn_Out_Page
 				set christ_carol05,3;
@@ -1215,7 +1215,7 @@ prontera,156,242,0	script	Oholy#pron::OholyDup	79,{
 				mes "These were baked by";
 				mes "Chief Acolyte.";
 				mes "Very crispy and delicious.";
-				mes "Merry Christmas!";
+				mes "聖誕快樂！";
 				emotion ET_SMILE;
 				delitem 1097,1;//Worn_Out_Page
 				set christ_carol05,3;
@@ -1227,7 +1227,7 @@ prontera,156,242,0	script	Oholy#pron::OholyDup	79,{
 				mes "It's made elaborately by";
 				mes "Bishop, Tomas.";
 				mes "Very cute.";
-				mes "Merry Christmas!";
+				mes "聖誕快樂！";
 				emotion ET_SMILE;
 				delitem 1097,1;//Worn_Out_Page
 				set christ_carol05,3;
@@ -1239,7 +1239,7 @@ prontera,156,242,0	script	Oholy#pron::OholyDup	79,{
 				mes "..........?!..........";
 				mes "How did it get in here..?!";
 				mes "Oops, oh well.";
-				mes "Merry Christmas!";
+				mes "聖誕快樂！";
 				emotion ET_SMILE;
 				delitem 1097,1;//Worn_Out_Page
 				set christ_carol05,3;
@@ -1251,7 +1251,7 @@ prontera,156,242,0	script	Oholy#pron::OholyDup	79,{
 				mes "..........?!..........";
 				mes "How did it get in here..?!";
 				mes "Oops, oh well.";
-				mes "Merry Christmas!";
+				mes "聖誕快樂！";
 				emotion ET_SMILE;
 				delitem 1097,1;//Worn_Out_Page
 				set christ_carol05,3;
@@ -1263,7 +1263,7 @@ prontera,156,242,0	script	Oholy#pron::OholyDup	79,{
 				mes "This was donated by";
 				mes "a knight, Lighten.";
 				mes "Very kind of him.";
-				mes "Merry Christmas!";
+				mes "聖誕快樂！";
 				emotion ET_SMILE;
 				delitem 1097,1;//Worn_Out_Page
 				set christ_carol05,3;
@@ -1276,7 +1276,7 @@ prontera,156,242,0	script	Oholy#pron::OholyDup	79,{
 				mes "This was donated by";
 				mes "an assassin, Marzia.";
 				mes "Very kind of him.";
-				mes "Merry Christmas!";
+				mes "聖誕快樂！";
 				emotion ET_SMILE;
 				delitem 1097,1;//Worn_Out_Page
 				set christ_carol05,3;
@@ -1288,7 +1288,7 @@ prontera,156,242,0	script	Oholy#pron::OholyDup	79,{
 				mes "This was donated by";
 				mes "a hunter, Raiden Kurs.";
 				mes "Very kind of him.";
-				mes "Merry Christmas!";
+				mes "聖誕快樂！";
 				emotion ET_SMILE;
 				delitem 1097,1;//Worn_Out_Page
 				set christ_carol05,3;
@@ -1301,7 +1301,7 @@ prontera,156,242,0	script	Oholy#pron::OholyDup	79,{
 				mes "from the monster, Loli Ruri.";
 				mes "Very kind of her.";
 				mes "Hope she is doing okay.";
-				mes "Merry Christmas!";
+				mes "聖誕快樂！";
 				emotion ET_SMILE;
 				delitem 1097,1;//Worn_Out_Page
 				set christ_carol05,3;
@@ -1312,7 +1312,7 @@ prontera,156,242,0	script	Oholy#pron::OholyDup	79,{
 				mes "A Hung Doll!";
 				mes "I made this doll.";
 				mes "Isn't it adorable?!";
-				mes "Merry Christmas!";
+				mes "聖誕快樂！";
 				emotion ET_SMILE;
 				delitem 1097,1;//Worn_Out_Page
 				set christ_carol05,3;
@@ -1325,7 +1325,7 @@ prontera,156,242,0	script	Oholy#pron::OholyDup	79,{
 				mes "across the ocean.";
 				mes "An artisan made this doll";
 				mes "with his passion.";
-				mes "Merry Christmas!";
+				mes "聖誕快樂！";
 				emotion ET_SMILE;
 				delitem 1097,1;//Worn_Out_Page
 				set christ_carol05,3;
@@ -1337,7 +1337,7 @@ prontera,156,242,0	script	Oholy#pron::OholyDup	79,{
 				mes "This is only produced";
 				mes "during Christmas season.";
 				mes "It is not a common hat.";
-				mes "Merry Christmas!";
+				mes "聖誕快樂！";
 				emotion ET_SMILE;
 				delitem 1097,1;//Worn_Out_Page
 				set christ_carol05,3;

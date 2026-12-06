@@ -76,7 +76,7 @@ amatsu,251,283,4	script	Guide Man#2ama	767,{
 	mes "our beautiful town, Amatsu.";
 	next;
 	mes "[Guide Man]";
-	mes "What are you looking for?";
+	mes "你想找什麼？";
 	next;
 	switch(select("Palace:Tool Shop:Weapon Shop:Bar")) {
 	case 1:

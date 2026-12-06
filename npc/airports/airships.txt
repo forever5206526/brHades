@@ -179,24 +179,24 @@ airplane,240,40,1	duplicate(ExitAirplane)	Exit#airplane2a	857
 airplane,247,40,1	duplicate(ExitAirplane)	Exit#airplane2b	857
 
 airplane,100,69,3	script	Airship Crew#ein-1	852,{
-	mes "[Airship Crew]";
-	mes "If we've landed at";
-	mes "your destination and";
-	mes "you'd like to leave the";
-	mes "Airship, please use the";
-	mes "stairs up ahead. Thank";
-	mes "you for your patronage.";
+	mes "[飛空艇組員]";
+	mes "如果我們已經抵達";
+	mes "你的目的地，而你";
+	mes "想要離開";
+	mes "飛空艇，請使用";
+	mes "前方的樓梯。感謝";
+	mes "你搭乘本公司的航班。";
 	close;
 }
 
 airplane,64,94,1	script	Umbala Kid#ein_p	787,{
 	emotion ET_PROFUSELY_SWEAT;
-	mes "[Kid]";
+	mes "[小孩]";
 	if (event_umbala >= 3) {
-		mes "Wow, mom!";
-		mes "L-look at this!";
-		mes "We're flying! W-we're...";
-		mes "We're in the freakin' sky!";
+		mes "哇，媽媽！";
+		mes "快、快看這個！";
+		mes "我們飛起來了！我、我們……";
+		mes "我們真的在天空中飛耶！";
 	}
 	else {
 		mes "Makumalagu!";
@@ -209,13 +209,13 @@ airplane,64,94,1	script	Umbala Kid#ein_p	787,{
 
 airplane,66,93,3	script	Umbala Lady#ein_p	783,{
 	emotion ET_THINK;
-	mes "[Lady]";
+	mes "[女士]";
 	if (event_umbala >= 3) {
-		mes "Shush...";
-		mes "Honey, behave~";
-		mes "Don't act so excited";
-		mes "when we're out in a";
-		mes "public place like this!";
+		mes "噓……";
+		mes "親愛的，乖一點～";
+		mes "不要這麼興奮，";
+		mes "我們現在可是在";
+		mes "公共場所！";
 	}
 	else {
 		mes "Chooktu!";
@@ -229,31 +229,31 @@ airplane,66,93,3	script	Umbala Lady#ein_p	783,{
 airplane,71,91,7	script	Umbala Man#ein_p	789,{
 	if (event_umbala >= 3) {
 		mes "[Chrmlim]";
-		mes "Hey there~";
-		mes "From that look on";
-		mes "your face, I see that";
-		mes "you can understand";
-		mes "me. ^333333*Whew...!*^000000";
+		mes "嗨～";
+		mes "看你的表情，";
+		mes "我就知道你能";
+		mes "理解";
+		mes "我說的話。^333333*呼……！*^000000";
 		next;
 		emotion ET_HNG;
 		mes "[Chrmlim]";
-		mes "I've been helping the";
-		mes "Airship enterprise by";
-		mes "having the Airship Crewmen";
-		mes "train in Umbala to overcome";
-		mes "any acrophobia they might have through bungee jumping. Neat, eh?";
+		mes "我一直在協助";
+		mes "飛空艇公司，讓";
+		mes "飛空艇組員";
+		mes "前往汶巴拉訓練，克服";
+		mes "他們可能有的懼高症，方法就是高空彈跳。很棒吧？";
 		next;
 		mes "[Chrmlim]";
-		mes "But...";
-		mes "Some of them couldn't";
-		mes "overcome their fear of";
-		mes "heights. And a few even";
-		mes "ended up, um, ^333333in Niflheim^000000.";
+		mes "但是……";
+		mes "有些人無法";
+		mes "克服對高度的恐懼，";
+		mes "甚至有幾個人";
+		mes "最後……呃，^333333去了尼夫海姆^000000。";
 	}
 	else {
 		mes "[Chrmlim]";
-		mes "Bajoo ga";
-		mes "nukta Airship.";
+		mes "巴啾嘎";
+		mes "努克塔飛空艇。";
 		next;
 		mes "[Chrmlim]";
 		mes "...";
@@ -261,10 +261,10 @@ airplane,71,91,7	script	Umbala Man#ein_p	789,{
 		next;
 		emotion ET_HNG;
 		mes "[Chrmlim]";
-		mes "Shabala moow bajama";
-		mes "Airship kulaha googoona ";
-		mes "salu. Dama, kookoo na nu";
-		mes "yukuta. Um, fashuku na ret!";
+		mes "沙巴拉木巴加瑪";
+		mes "飛空艇庫拉哈古古納";
+		mes "薩魯。達瑪，庫庫納努";
+		mes "尤庫塔。嗯，法舒庫納雷特！";
 	}
 	close;
 }
@@ -272,246 +272,246 @@ airplane,71,91,7	script	Umbala Man#ein_p	789,{
 airplane,250,58,2	script	Airship Staff#airplane	67,{
 	// Hugel quest addition
 	if (hg_ma1 == 3) {
-		mes "[Airship Staff]";
-		mes "Welcome";
-		mes "to the Airship.";
-		mes "How may I help you?";
+		mes "[飛空艇職員]";
+		mes "歡迎";
+		mes "搭乘飛空艇。";
+		mes "有什麼需要我幫忙的嗎？";
 		next;
-		select("Do you have a passenger named Thierry?");
-		mes "[Airship Staff]";
-		mes "I am sorry, but I do not think that we have a passenger by that name.";
+		select("你有一位名叫 Thierry 的乘客嗎？");
+		mes "[飛空艇職員]";
+		mes "很抱歉，我想我們沒有一位名叫這個名字的乘客。";
 		close;
 	}
 	// Hugel quest end
-	mes "[Airship Staff]";
-	mes "Welcome";
-	mes "to the Airship.";
-	mes "How may I help you?";
+	mes "[飛空艇職員]";
+	mes "歡迎";
+	mes "搭乘飛空艇。";
+	mes "有什麼需要我幫忙的嗎？";
 	next;
-	switch (select("Using the Airship:Captain's Cabin:Facilities:Cancel")) {
+	switch (select("搭乘飛空艇:船長室:設施:取消")) {
 	case 1:
-		mes "[Airship Staff]";
-		mes "When you see a broadcast";
-		mes "announcing that we have";
-		mes "arrived at your destination,";
-		mes "please use one of the exits";
-		mes "located at the north and";
-		mes "south ends of the Airship.";
+		mes "[飛空艇職員]";
+		mes "當你看到廣播";
+		mes "宣布我們已經";
+		mes "抵達你的目的地時，";
+		mes "請使用其中一個出口，";
+		mes "出口位於飛空艇的";
+		mes "北端與南端。";
 		next;
-		mes "[Airship Staff]";
-		mes "If you happen to miss";
-		mes "your stop, don't worry.";
-		mes "The Airship is constantly";
-		mes "en route and you'll get";
-		mes "another chance to arrive";
-		mes "to your intended destination.";
+		mes "[飛空艇職員]";
+		mes "如果你不小心錯過";
+		mes "下船地點，也不用擔心。";
+		mes "飛空艇會持續";
+		mes "航行，你還會有";
+		mes "下一次機會抵達";
+		mes "原本想去的目的地。";
 		close;
 	case 2:
-		mes "[Airship Staff]";
-		mes "The Captain's Cabin";
-		mes "is located at the front";
-		mes "of the Airship. There, you";
-		mes "can meet the captain and";
-		mes "the pilot of the Airship.";
+		mes "[飛空艇職員]";
+		mes "船長室";
+		mes "位於飛空艇的前方，";
+		mes "你可以在那裡";
+		mes "見到船長與";
+		mes "飛空艇駕駛員。";
 		close;
 	case 3:
-		mes "[Airship Staff]";
-		mes "The Airship provides";
-		mes "various Mini Games for";
-		mes "the entertainment of all";
-		mes "our passengers. We invite";
-		mes "you to try your luck and skills";
-		mes "in the Airship's Mini Games~";
+		mes "[飛空艇職員]";
+		mes "飛空艇提供";
+		mes "各式各樣的小遊戲，讓";
+		mes "所有乘客都能";
+		mes "享受旅程。我們邀請你";
+		mes "來試試自己的運氣與技巧，";
+		mes "參加飛空艇上的小遊戲～";
 		close;
 	case 4:
-		mes "[Airship Staff]";
-		mes "Well, I hope you";
-		mes "your flight aboard";
-		mes "our Airships. Thank";
-		mes "you and have a good day.";
+		mes "[飛空艇職員]";
+		mes "嗯，希望你";
+		mes "享受搭乘";
+		mes "本公司飛空艇的旅程。謝謝，";
+		mes "祝你有美好的一天。";
 		close;
 	}
 }
 
 airplane,80,71,2	script	Zerta#01airplane	834,{
 	mes "[Zerta]";
-	mes "Oh, hello adventurer.";
-	mes "I am currently on a";
-	mes "sacred journey, offering";
-	mes "prayer for the sake of the";
-	mes "Midgard continent.";
+	mes "哦，你好，冒險者。";
+	mes "我目前正在進行一趟";
+	mes "神聖的旅程，為";
+	mes "米德加爾特大陸";
+	mes "祈禱。";
 	close;
 }
 
 airplane,65,63,4	script	Maelin#01airplane	714,{
 	mes "[Maelin]";
-	mes "Um, this Airship is";
-	mes "to Lutie, isn't it? I've";
-	mes "waiting so long,";
-	mes "but I haven't heard any";
-	mes "broadcast about Lutie.";
+	mes "嗯，這艘飛空艇是";
+	mes "前往盧提的，對吧？我";
+	mes "已經等了好久，";
+	mes "但一直沒有聽到任何";
+	mes "關於盧提的廣播。";
 	close;
 }
 
 airplane,72,34,6	script	Aanos#01airplane	702,{
 	mes "[Aanos]";
-	mes "Oh wooow~";
-	mes "The sky looks";
-	mes "so different and";
-	mes "pretty from up there!";
+	mes "喔～哇～";
+	mes "從上面看，天空";
+	mes "看起來如此不同，";
+	mes "而且好漂亮！";
 	close;
 }
 
 airplane,221,158,2	script	Pilot#airplane	852,{
 	// Hugel quest addition
 	if (hg_ma1 == 3) {
-		mes "[Pilot]";
-		mes "I wish that I could go drink a cold fresh beer.";
-		mes "Drinking is the goal of my life! Drinking gives me energy!";
-		mes "I am nothing without drinks!";
+		mes "[駕駛員]";
+		mes "我真希望能去喝一杯冰涼的新鮮啤酒。";
+		mes "喝酒就是我人生的目標！酒能帶給我活力！";
+		mes "沒有酒，我就什麼都不是！";
 		next;
-		mes "[Pilot]";
-		mes "But! Driving under the influence is not good.";
-		mes "But! That makes me want to drink more and more!";
+		mes "[駕駛員]";
+		mes "但是！酒後駕駛可不好。";
+		mes "但是！這反而讓我更想喝酒了！";
 		emotion ET_CRY;
 		next;
-		select("Do you know a passenger named Thierry?");
-		mes "[Pilot]";
-		mes "This uniform is";
-		mes "really dapper, but";
-		mes "it's way too thick to";
-		mes "wear around the Airship.";
+		select("你認識一位名叫 Thierry 的乘客嗎？");
+		mes "[駕駛員]";
+		mes "這套制服";
+		mes "真的很帥氣，";
+		mes "但穿在飛空艇上";
+		mes "實在太厚了。";
 		next;
-		mes "[Pilot]";
+		mes "[駕駛員]";
 		mes "...";
 		mes "......";
-		mes "No one ever really";
-		mes "comes into this room.";
-		mes "And the captain IS a reindeer. I could just strip to my boxers.";
+		mes "其實根本沒有人";
+		mes "會進到這個房間。";
+		mes "而且船長真的是一頭馴鹿。我乾脆脫到只剩四角褲好了。";
 		next;
 		emotion ET_HUK;
-		mes "[Pilot]";
-		mes "Wah!? Who is it!";
+		mes "[駕駛員]";
+		mes "哇！？是誰！";
 		next;
-		mes "- ...He is not listening to you, at all. -";
+		mes "－……他完全沒有在聽你說話。－";
 		close;
 	}
 	// Hugel quest end
 	switch (rand(1,4)) {
 	case 1:
-		mes "[Pilot]";
-		mes "It's been sooo";
-		mes "long since I've";
-		mes "enjoyed a nice, cold";
-		mes "alcoholic brew. But the";
-		mes "job requires me to be as";
-		mes "clear headed as I can!";
+		mes "[駕駛員]";
+		mes "已經好久";
+		mes "沒有喝到";
+		mes "冰涼可口的";
+		mes "酒精飲料了。不過，";
+		mes "工作要求我必須保持";
+		mes "頭腦清醒！";
 		next;
-		mes "[Pilot]";
-		mes "Always drink responsibly!";
-		mes "Still, I can't remember the";
-		mes "last time I had a real vacation";
-		mes "or even a day off. Yeap, some";
-		mes "booze, some chips, some TV";
-		mes "and serious R&R is in order.";
+		mes "[駕駛員]";
+		mes "請務必理性飲酒！";
+		mes "不過，我已經不記得";
+		mes "上一次真正放假的時間了，";
+		mes "甚至連休假日都沒有。沒錯，我需要";
+		mes "一些酒、一些零食、一些電視，";
+		mes "以及徹底的休息。";
 		emotion ET_CRY;
 		close;
 	case 2:
-		mes "[Pilot]";
-		mes "Man, the weather";
-		mes "is really nice today.";
-		mes "Bright, open skies make";
-		mes "for some good visibility";
-		mes "and safe, carefree flying.";
+		mes "[駕駛員]";
+		mes "天啊，今天的";
+		mes "天氣真好。";
+		mes "晴朗開闊的天空讓";
+		mes "能見度變得很好，";
+		mes "飛行也更加安全、輕鬆。";
 		close;
 	case 3:
-		mes "[Pilot]";
-		mes "You know, our captain's a";
-		mes "respectable guy. Him and";
-		mes "his brother are actually well";
-		mes "known in the aircraft industry.";
-		mes "Who knew reindeer made";
-		mes "such good captains?";
+		mes "[駕駛員]";
+		mes "你知道嗎，我們的船長是個";
+		mes "值得尊敬的人。他和";
+		mes "他的兄弟在航空業界";
+		mes "其實都相當有名。";
+		mes "誰會想到馴鹿也能成為";
+		mes "這麼優秀的船長呢？";
 		next;
-		mes "[Pilot]";
-		mes "Just between you";
-		mes "and me, I gotta tell";
-		mes "you, that Santa was onto";
-		mes "something, getting reindeers";
-		mes "and elves to work for him.";
-		mes "The man must be a genius!";
+		mes "[駕駛員]";
+		mes "只告訴你";
+		mes "一個人，我得說";
+		mes "聖誕老人真有眼光，讓";
+		mes "馴鹿和精靈";
+		mes "替他工作。";
+		mes "那個人一定是天才！";
 		close;
 	default:
-		mes "[Pilot]";
-		mes "You know, this whole";
-		mes "piloting thing in the air,";
-		mes "it's rather new, you know?";
-		mes "Yeah, they got this Airship";
-		mes "operation in a hurry.";
+		mes "[駕駛員]";
+		mes "你知道，整個";
+		mes "空中駕駛這回事，";
+		mes "其實還相當新穎，對吧？";
+		mes "沒錯，他們很匆忙地";
+		mes "建立了飛空艇營運計畫。";
 		next;
 		emotion ET_HUK;
-		mes "[Pilot]";
-		mes "Still, they were real";
-		mes "serious, really thought";
-		mes "ahead. I mean, they had us";
-		mes "training while the Airships";
-		mes "were still being invented.";
-		mes "Isn't that freakin' crazy?!";
+		mes "[駕駛員]";
+		mes "不過，他們確實非常";
+		mes "認真，也考慮得";
+		mes "很周到。我的意思是，飛空艇";
+		mes "還在研發時，他們就已經讓我們";
+		mes "開始接受訓練了。";
+		mes "這不是超瘋狂的嗎？！";
 		close;
 	}
 }
 
 airplane,50,66,5	script	Apple Merchant#airplane	86,{
 	mes "[Fruitz]";
-	mes "Welcome to Fruitz's";
-	mes "Shop where you can";
-	mes "purchase Apples or grind";
-	mes "them to make Apple Juice.";
+	mes "歡迎來到 Fruitz 的";
+	mes "商店，你可以在這裡";
+	mes "購買蘋果，或將蘋果";
+	mes "磨成果汁。";
 	next;
-	switch (select("Buy Apples.:Make Apple Juice.:Why are you here?:Cancel.")) {
+	switch (select("購買蘋果。:製作蘋果汁。:你為什麼在這裡？:取消。")) {
 	case 1:
 		mes "[Fruitz]";
-		mes "Please enter the amount";
-		mes "of Apples that you wish to";
-		mes "buy. Each Apple is 15 zeny";
-		mes "and you can buy a maximum";
-		mes "of 500 at a time. Please enter";
-		mes " '0' to cancel your order.";
+		mes "請輸入你想購買的";
+		mes "蘋果數量。";
+		mes "每顆蘋果 15 Zeny，";
+		mes "每次最多可以購買";
+		mes "500 顆。若要取消訂單，請輸入";
+		mes "「0」。";
 		next;
 		while (1) {
 			input .@input;
 			set .@pay, .@input * 15;
 			if (.@input == 0) {
 				mes "[Fruitz]";
-				mes "Thanks for stopping";
-				mes "by my shop. Farewell!";
-				mes "Come by anytime when";
-				mes "you feel like having an";
-				mes "Apple to snack on~";
+				mes "感謝光臨";
+				mes "我的商店，再見！";
+				mes "想吃蘋果點心時，";
+				mes "隨時都歡迎你來";
+				mes "買顆蘋果～";
 				close;
 			}
 			else if (.@input < 1 || .@input > 500) {
 				mes "[Fruitz]";
-				mes "You've entered a number";
-				mes "higher than the maximum";
-				mes "value of 500. Please enter";
-				mes "the number of Apples you";
-				mes "wish to purchase again.";
+				mes "你輸入的數量";
+				mes "超過了最大";
+				mes "上限 500。請重新輸入";
+				mes "你想購買的";
+				mes "蘋果數量。";
 				next;
 			}
 			else {
 				mes "[Fruitz]";
-				mes "A total of ^FF0000" + .@input + "^000000 Apples";
-				mes "will cost you ^FF0000" + .@pay + "^000000 zeny.";
-				mes "Would you like to continue?";
+				mes "總共需要 ^FF0000" + .@input + "^000000 顆蘋果";
+				mes "價格為 ^FF0000" + .@pay + "^000000 Zeny。";
+				mes "你要繼續嗎？";
 				next;
-				if (select("Yes:No") == 2) {
+				if (select("是:否") == 2) {
 					mes "[Fruitz]";
-					mes "Thanks for stopping";
-					mes "by my shop. Farewell!";
-					mes "Come by anytime when";
-					mes "you feel like having an";
-					mes "Apple to snack on~";
+					mes "感謝光臨";
+					mes "我的商店，再見！";
+					mes "想吃蘋果點心時，";
+					mes "隨時都歡迎你來";
+					mes "買顆蘋果～";
 					close;
 				}
 				break;
@@ -519,130 +519,130 @@ airplane,50,66,5	script	Apple Merchant#airplane	86,{
 		}
 		if (Zeny < .@pay) {
 			mes "[Fruitz]";
-			mes "I'm sorry, but you don't";
-			mes "have enough money to";
-			mes "purchase that many Apples.";
-			mes "Please check your zeny or";
-			mes "purchase fewer Apples.";
+			mes "抱歉，你的 Zeny 不足，";
+			mes "無法購買這麼多";
+			mes "蘋果。";
+			mes "請確認你的 Zeny，或是";
+			mes "減少購買的蘋果數量。";
 			close;
 		}
 		else if (checkweight(512,.@input) == 0) {
 			mes "[Fruitz]";
-			mes "Hmmm, I don't think";
-			mes "you've got enough room in";
-			mes "your inventory to carry this";
-			mes "many Apples. Why don't you free up some of your inventory space?";
+			mes "嗯，我想你的";
+			mes "物品欄空間不夠，無法";
+			mes "攜帶這麼多";
+			mes "蘋果。何不先清出一些物品欄空間呢？";
 			close;
 		}
 		else {
 			set Zeny, Zeny - .@pay;
 			getitem 512,.@input; //Apple
 			mes "[Fruitz]";
-			mes "Thanks for stopping by";
-			mes "my shop. I hope you enjoy";
-			mes "the flavor of these Apples~!";
+			mes "感謝光臨";
+			mes "我的商店，希望你喜歡";
+			mes "這些蘋果的滋味～！";
 			close;
 		}
 	case 2:
 		mes "[Fruitz]";
-		mes "Okay, I'll need";
-		mes "^FF00003 Apples and 1 Empty Bottle^000000";
-		mes "to make 1 Apple Juice for you.";
-		mes "Would you like to proceed?";
+		mes "好的，我需要";
+		mes "^FF00003 顆蘋果和 1 個空瓶^000000";
+		mes "才能替你製作 1 瓶蘋果汁。";
+		mes "要繼續嗎？";
 		next;
-		switch (select("Yes:No")) {
+		switch (select("是:否")) {
 		case 1:
 			if (countitem(512) < 3 || countitem(713) < 1) {
 				mes "[Fruitz]";
-				mes "I'm sorry, but you don't";
-				mes "have enough materials to";
-				mes "create a bottle of Apple Juice.";
-				mes "Remember, I need 3 Apples";
-				mes "and 1 Empty Bottle to do it.";
+				mes "抱歉，你的 Zeny 不足，";
+				mes "材料來製作";
+				mes "一瓶蘋果汁。";
+				mes "別忘了，我需要 3 顆蘋果";
+				mes "和 1 個空瓶才能製作。";
 				close;
 			}
 			else {
 				mes "[Fruitz]";
-				mes "Thank you,";
-				mes "please wait";
-				mes "just a moment.";
+				mes "謝謝你，";
+				mes "請稍等";
+				mes "一下。";
 				next;
-				mes "^3355FF*Grind grind*";
-				mes "*Grind grind*";
-				mes "*Clang...!*^000000";
+				mes "^3355FF*磨呀磨*";
+				mes "*磨呀磨*";
+				mes "*鏘……！*^000000";
 				next;
 				delitem 512,3; //Apple
 				delitem 713,1; //Empty_Bottle
 				getitem 531,1; //Apple_Juice
 				mes "[Fruitz]";
-				mes "There you go~";
-				mes "I hope you enjoy!";
-				mes "Please feel free to";
-				mes "stop by for your Apple";
-				mes "and Apple Juice needs";
-				mes "at anytime, adventurer~";
+				mes "完成了～";
+				mes "希望你喜歡！";
+				mes "有需要時，歡迎隨時";
+				mes "再來購買蘋果";
+				mes "或蘋果汁，";
+				mes "冒險者～";
 				close;
 			}
 		case 2:
 			mes "[Fruitz]";
-			mes "Thanks for stopping";
-			mes "by my shop. Farewell!";
-			mes "Come by anytime when";
-			mes "you feel like having an";
-			mes "Apple to snack on~";
+			mes "感謝光臨";
+			mes "我的商店，再見！";
+			mes "想吃蘋果點心時，";
+			mes "隨時都歡迎你來";
+			mes "買顆蘋果～";
 			close;
 		}
 	case 3:
 		mes "[Fruitz]";
-		mes "I used to be a wandering";
-		mes "vagabond when, one day,";
-		mes "I took a nap and something";
-		mes "struck my head and awoke";
-		mes "me from my restful slumber.";
+		mes "以前我曾是個四處流浪的";
+		mes "流浪漢。直到有一天，";
+		mes "我打了個盹，突然有東西";
+		mes "打中我的頭，把我從";
+		mes "舒服的睡夢中喚醒。";
 		next;
 		mes "[Fruitz]";
-		mes "It turns out that I was";
-		mes "sleeping beneath an apple";
-		mes "tree and that an apple fell";
-		mes "and hit me on the head.";
-		mes "I was dying of hunger and";
-		mes "was about to eat that Apple...";
+		mes "原來我當時正";
+		mes "睡在一棵蘋果樹下，";
+		mes "一顆蘋果掉下來";
+		mes "正好砸中我的頭。";
+		mes "我當時餓得要命，";
+		mes "正打算把那顆蘋果吃掉……";
 		next;
 		mes "[Fruitz]";
-		mes "But suddenly, Kain, my old";
-		mes "friend from the mining days,";
-		mes "asked me to help him around";
-		mes "on the Airship. So I did, and";
-		mes "it was there where I found some";
-		mes "people playing the Dice game.";
+		mes "但就在這時，我以前在礦場認識的";
+		mes "老朋友 Kain";
+		mes "邀請我到飛空艇上";
+		mes "幫忙。我答應了，然後";
+		mes "就在那裡，我看到一些人";
+		mes "正在玩骰子遊戲。";
 		next;
 		mes "[Fruitz]";
-		mes "I was bored and curious";
-		mes "and ended up wagering that";
-		mes "single Apple in a game of";
-		mes "dice. But for some reason,";
-		mes "I had this incredible lucky";
-		mes "streak. One apple became two... ";
+		mes "我既無聊又好奇，";
+		mes "最後就拿那顆";
+		mes "唯一的蘋果來玩";
+		mes "骰子。不知為何，";
+		mes "我的運氣好得";
+		mes "一顆蘋果變成兩顆…… ";
 		next;
 		mes "[Fruitz]";
-		mes "Two became four and";
-		mes "before I knew it, I had";
-		mes "cornered the Apple market!";
-		mes "I won so many Apples, I just";
-		mes "started my own business here";
-		mes "on the Airship. Weird, huh?";
+		mes "兩顆變成四顆，";
+		mes "等我回過神來，我已經";
+		mes "壟斷了蘋果市場！";
+		mes "我贏到太多蘋果，乾脆";
+		mes "就在這艘飛空艇上";
+		mes "開了自己的生意。很奇怪吧？";
 		next;
 		mes "[Fruitz]";
-		mes "So Apples are good";
-		mes "for you. They were";
-		mes "certainly very good";
-		mes "to me. Hahahahaah~!";
+		mes "所以蘋果對你";
+		mes "有好處。它們對我";
+		mes "確實非常";
+		mes "有幫助。哈哈哈哈～！";
 		close;
 	case 4:
 		mes "[Fruitz]";
-		mes "Thank you for";
-		mes "using my shop.";
-		mes "Farewell~";
+		mes "感謝你";
+		mes "使用我的商店。";
+		mes "再見～";
 		close;
 	}
 }
@@ -767,115 +767,115 @@ airplane_01,240,40,1	duplicate(ExitAirplane01)	Exit#airplane_012a	857
 airplane_01,247,40,1	duplicate(ExitAirplane01)	Exit#airplane_012b	857
 
 airplane_01,250,58,2	script	Airship Staff#airplane01	67,{
-	mes "[Airship Staff]";
-	mes "Welcome";
-	mes "to the Airship.";
-	mes "How may I help you?";
+	mes "[飛空艇職員]";
+	mes "歡迎";
+	mes "搭乘飛空艇。";
+	mes "有什麼需要我幫忙的嗎？";
 	next;
-	switch (select("Using the Airship:Captain's Cabin:Facilities:Cancel")) {
+	switch (select("搭乘飛空艇:船長室:設施:取消")) {
 	case 1:
-		mes "[Airship Staff]";
-		mes "When you see a broadcast";
-		mes "announcing that we have";
-		mes "arrived at your destination,";
-		mes "please use one of the exits";
-		mes "located at the north and";
-		mes "south ends of the Airship.";
+		mes "[飛空艇職員]";
+		mes "當你看到廣播";
+		mes "宣布我們已經";
+		mes "抵達你的目的地時，";
+		mes "請使用其中一個出口，";
+		mes "出口位於飛空艇的";
+		mes "北端與南端。";
 		next;
-		mes "[Airship Staff]";
-		mes "If you happen to miss";
-		mes "your stop, don't worry.";
-		mes "The Airship is constantly";
-		mes "en route and you'll get";
-		mes "another chance to arrive";
-		mes "to your intended destination.";
+		mes "[飛空艇職員]";
+		mes "如果你不小心錯過";
+		mes "下船地點，也不用擔心。";
+		mes "飛空艇會持續";
+		mes "航行，你還會有";
+		mes "下一次機會抵達";
+		mes "原本想去的目的地。";
 		close;
 	case 2:
-		mes "[Airship Staff]";
-		mes "The Captain's Cabin";
-		mes "is located at the front";
-		mes "of the Airship. There, you";
-		mes "can meet the captain and";
-		mes "the pilot of the Airship.";
+		mes "[飛空艇職員]";
+		mes "船長室";
+		mes "位於飛空艇的前方，";
+		mes "你可以在那裡";
+		mes "見到船長與";
+		mes "飛空艇駕駛員。";
 		close;
 	case 3:
-		mes "[Airship Staff]";
-		mes "The Airship provides";
-		mes "various Mini Games for";
-		mes "the entertainment of all";
-		mes "our passengers. We invite";
-		mes "you to try your luck and skills";
-		mes "in the Airship's Mini Games~";
+		mes "[飛空艇職員]";
+		mes "飛空艇提供";
+		mes "各式各樣的小遊戲，讓";
+		mes "所有乘客都能";
+		mes "享受旅程。我們邀請你";
+		mes "來試試自己的運氣與技巧，";
+		mes "參加飛空艇上的小遊戲～";
 		close;
 	case 4:
-		mes "[Airship Staff]";
-		mes "Well, I hope you";
-		mes "your flight aboard";
-		mes "our Airships. Thank";
-		mes "you and have a good day.";
+		mes "[飛空艇職員]";
+		mes "嗯，希望你";
+		mes "享受搭乘";
+		mes "本公司飛空艇的旅程。謝謝，";
+		mes "祝你有美好的一天。";
 		close;
 	}
 }
 
 airplane_01,50,66,5	script	Apple Merchant#air01	86,{
 	if (checkweight(1201,1) == 0) {
-		mes "- Wait a minute !! -";
-		mes "- Currently you're carrying -";
-		mes "- too many items with you. -";
-		mes "- Please try again -";
-		mes "- after you lose some weight. -";
+		mes "－等一下！！－";
+		mes "－你目前攜帶的物品－";
+		mes "－數量太多了。－";
+		mes "－請在";
+		mes "－減輕負重後再試一次。－";
 		close;
 	}
 	mes "[Meltz]";
-	mes "Welcome to Meltz's";
-	mes "Shop where you can";
-	mes "purchase Apples or grind";
-	mes "them to make Apple Juice.";
+	mes "歡迎來到 Meltz 的";
+	mes "商店，你可以在這裡";
+	mes "購買蘋果，或將蘋果";
+	mes "磨成果汁。";
 	next;
-	switch (select("Buy Apples.:Make Apple Juice.:Cancel.")) {
+	switch (select("購買蘋果。:製作蘋果汁。:取消。")) {
 	case 1:
 		mes "[Meltz]";
-		mes "Please enter the amount";
-		mes "of Apples that you wish to";
-		mes "buy. Each Apple is 15 zeny";
-		mes "and you can buy a maximum";
-		mes "of 500 at a time. Please enter";
-		mes "'0' to cancel your order.";
+		mes "請輸入你想購買的";
+		mes "蘋果數量。";
+		mes "每顆蘋果 15 Zeny，";
+		mes "每次最多可以購買";
+		mes "500 顆。若要取消訂單，請輸入";
+		mes "「0」。";
 		next;
 		while (1) {
 			input .@input;
 			set .@pay, .@input * 15;
 			if (.@input == 0) {
 				mes "[Meltz]";
-				mes "Thanks for stopping";
-				mes "by my shop. Farewell!";
-				mes "Come by anytime when";
-				mes "you feel like having an";
-				mes "Apple to snack on~";
+				mes "感謝光臨";
+				mes "我的商店，再見！";
+				mes "想吃蘋果點心時，";
+				mes "隨時都歡迎你來";
+				mes "買顆蘋果～";
 				close;
 			}
 			else if (.@input < 1 || .@input > 500) {
 				mes "[Meltz]";
-				mes "You've entered a number";
-				mes "higher than the maximum";
-				mes "value of 500. Please enter";
-				mes "the number of Apples you";
-				mes "wish to purchase again.";
+				mes "你輸入的數量";
+				mes "超過了最大";
+				mes "上限 500。請重新輸入";
+				mes "你想購買的";
+				mes "蘋果數量。";
 				next;
 			}
 			else {
 				mes "[Meltz]";
-				mes "A total of ^FF0000" + .@input + "^000000 Apples";
-				mes "will cost you ^FF0000" + .@pay + "^000000 zeny.";
-				mes "Would you like to continue?";
+				mes "總共需要 ^FF0000" + .@input + "^000000 顆蘋果";
+				mes "價格為 ^FF0000" + .@pay + "^000000 Zeny。";
+				mes "你要繼續嗎？";
 				next;
-				if (select("Yes:No") == 2) {
+				if (select("是:否") == 2) {
 					mes "[Meltz]";
-					mes "Thanks for stopping";
-					mes "by my shop. Farewell!";
-					mes "Come by anytime when";
-					mes "you feel like having an";
-					mes "Apple to snack on~";
+					mes "感謝光臨";
+					mes "我的商店，再見！";
+					mes "想吃蘋果點心時，";
+					mes "隨時都歡迎你來";
+					mes "買顆蘋果～";
 					close;
 				}
 				break;
@@ -883,80 +883,80 @@ airplane_01,50,66,5	script	Apple Merchant#air01	86,{
 		}
 		if (Zeny < .@pay) {
 			mes "[Meltz]";
-			mes "I'm sorry, you don't have";
-			mes "enough money with you.";
-			mes "Please check your funds or";
-			mes "purchase less Apples.";
+			mes "抱歉，你沒有足夠的 Zeny。";
+			mes "請確認你的金額，";
+			mes "或是";
+			mes "減少購買的蘋果數量。";
 			close;
 		}
 		else if (checkweight(512,.@input) == 0) {
 			mes "[Meltz]";
-			mes "Hmm, I don't think you've";
-			mes "got enough room to carry";
-			mes "this many Apples. You might";
-			mes "want to free up your inventory";
-			mes "space.";
+			mes "嗯，我想你的";
+			mes "物品欄空間不夠，無法攜帶";
+			mes "這麼多蘋果。你可能需要";
+			mes "先清出一些物品欄";
+			mes "空間。";
 			close;
 		}
 		else {
 			set Zeny, Zeny - .@pay;
 			getitem 512,.@input; //Apple
 			mes "[Meltz]";
-			mes "Thanks for stopping by";
-			mes "my shop. I hope you enjoy";
-			mes "the flavor of these Apples~!";
+			mes "感謝光臨";
+			mes "我的商店，希望你喜歡";
+			mes "這些蘋果的滋味～！";
 			close;
 		}
 	case 2:
 		mes "[Meltz]";
-		mes "Okay, I'll need";
-		mes "^FF00003 Apples and 1 Empty Bottle^000000";
-		mes "to make 1 Apple Juice for you.";
-		mes "Would you like to proceed?";
+		mes "好的，我需要";
+		mes "^FF00003 顆蘋果和 1 個空瓶^000000";
+		mes "才能替你製作 1 瓶蘋果汁。";
+		mes "要繼續嗎？";
 		next;
-		switch (select("Yes:No")) {
+		switch (select("是:否")) {
 		case 1:
 			if (countitem(512) < 3 || countitem(713) < 1) {
 				mes "[Meltz]";
-				mes "I'm sorry, but you don't";
-				mes "have enough materials to";
-				mes "create a bottle of Apple Juice.";
-				mes "Remember, I need 3 Apples";
-				mes "and 1 Empty Bottle to do it.";
+				mes "抱歉，你的 Zeny 不足，";
+				mes "材料來製作";
+				mes "一瓶蘋果汁。";
+				mes "別忘了，我需要 3 顆蘋果";
+				mes "和 1 個空瓶才能製作。";
 				close;
 			}
 			else {
 				mes "[Meltz]";
-				mes "Thank you, please wait.";
+				mes "謝謝你，請稍等。";
 				next;
-				mes "^3355FF*Grind* *Grind*";
-				mes "*Grind* *Grind*";
-				mes "*Clang...!*^000000";
+				mes "^3355FF*磨呀磨* *磨呀磨*";
+				mes "*研磨* *研磨*";
+				mes "*鏘……！*^000000";
 				next;
 				delitem 512,3; //Apple
 				delitem 713,1; //Empty_Bottle
 				getitem 531,1; //Apple_Juice
 				mes "[Meltz]";
-				mes "There you go~";
-				mes "Please come again.";
+				mes "完成了～";
+				mes "歡迎再度光臨。";
 				close;
 			}
 		case 2:
 			mes "[Meltz]";
-			mes "Thanks for stopping";
-			mes "by my shop. Farewell!";
-			mes "Come by anytime when";
-			mes "you feel like having an";
-			mes "Apple to snack on~";
+			mes "感謝光臨";
+			mes "我的商店，再見！";
+			mes "想吃蘋果點心時，";
+			mes "隨時都歡迎你來";
+			mes "買顆蘋果～";
 			close;
 		}
 	case 3:
 		mes "[Meltz]";
-		mes "Thanks for stopping";
-		mes "by my shop. Farewell!";
-		mes "Come by anytime when";
-		mes "you feel like having an";
-		mes "Apple to snack on~";
+		mes "感謝光臨";
+		mes "我的商店，再見！";
+		mes "想吃蘋果點心時，";
+		mes "隨時都歡迎你來";
+		mes "買顆蘋果～";
 		close;
 	}
 }
@@ -964,67 +964,67 @@ airplane_01,50,66,5	script	Apple Merchant#air01	86,{
 airplane_01,221,158,2	script	Pilot#airplane_01	852,{
 	switch (rand(1,4)) {
 	case 1:
-		mes "[Pilot]";
-		mes "Longitude, 131 degrees east.";
-		mes "Latitude, 37 degrees north.";
-		mes "We're right on course, captain.";
+		mes "[駕駛員]";
+		mes "經度：東經 131 度。";
+		mes "緯度：北緯 37 度。";
+		mes "船長，我們正沿著正確航線前進。";
 		close;
 	case 2:
-		mes "[Pilot]";
-		mes "Looks like a really";
-		mes "cloudy day. Always hard";
-		mes "to navigate when the skies";
-		mes "aren't clear. Guess we'll";
-		mes "need to amp the radar.";
+		mes "[駕駛員]";
+		mes "看起來今天";
+		mes "雲層很厚。天空不晴朗時，";
+		mes "導航總是比較困難。";
+		mes "看來我們得";
+		mes "加強雷達訊號了。";
 		close;
 	case 3:
-		mes "[Pilot]";
-		mes "The Captain is a good";
-		mes "man and I can't think of";
-		mes "a finer person to command";
-		mes "this ship. Still, he's pretty";
-		mes "tough, a real slave driver.";
+		mes "[駕駛員]";
+		mes "船長是個好人，";
+		mes "我想不出有誰比他";
+		mes "更適合指揮";
+		mes "這艘飛空艇。不過，他真的很";
+		mes "嚴格，簡直像個監工。";
 		next;
 		mes "[^ff0000Tarlock^000000]";
-		mes "^ff0000Hey...!^000000";
-		mes "^ff0000Less chit-chat^000000";
-		mes "^ff0000and more piloting!^000000";
+		mes "^ff0000喂……！^000000";
+		mes "^ff0000少聊天，^000000";
+		mes "^ff0000專心駕駛！^000000";
 		next;
-		mes "[Pilot]";
-		mes "R-right away, sir!";
-		mes "(See what I mean?)";
+		mes "[駕駛員]";
+		mes "是、是的，長官！";
+		mes "（看到了吧？）";
 		close;
 	default:
-		mes "[Pilot]";
-		mes "This uniform is";
-		mes "really dapper, but";
-		mes "it's way too thick to";
-		mes "wear around the Airship.";
+		mes "[駕駛員]";
+		mes "這套制服";
+		mes "真的很帥氣，";
+		mes "但穿在飛空艇上";
+		mes "實在太厚了。";
 		next;
-		mes "[Pilot]";
+		mes "[駕駛員]";
 		mes "...";
 		mes "......";
-		mes "No one ever really";
-		mes "comes into this room.";
-		mes "And the captain IS a reindeer.";
-		mes "I could just strip to my boxers.";
+		mes "其實根本沒有人";
+		mes "會進到這個房間。";
+		mes "而且船長真的就是一頭馴鹿。";
+		mes "我乾脆脫到只剩四角褲算了。";
 		next;
 		emotion ET_HUK;
-		mes "[Pilot]";
-		mes "Oh...! Hello there!";
-		mes "E-e-enjoying your flight?!";
+		mes "[駕駛員]";
+		mes "哦……！你好啊！";
+		mes "飛、飛行旅程還愉快嗎？！";
 		close;
 	}
 }
 
 airplane_01,83,61,2	script	Dianne#01airplane_01	72,2,2,{
 	mes "[Dianne]";
-	mes "It's so weird!";
-	mes "I went to visit the";
-	mes "Airship Captain and";
-	mes "all I saw was this";
-	mes "weird reindeer. Oh!";
-	mes "Do you think that...";
+	mes "真奇怪！";
+	mes "我去拜訪";
+	mes "飛空艇船長，";
+	mes "結果只看到一頭";
+	mes "奇怪的馴鹿。哦！";
+	mes "你覺得那會不會……";
 	close;
 
 OnTouch_:
@@ -1034,27 +1034,27 @@ OnTouch_:
 
 airplane_01,69,63,2	script	Mendel#01airplane_01	55,{
 	mes "[Mendel]";
-	mes "As I expected, the";
-	mes "in-flight meals are";
-	mes "three star quality at best.";
-	mes "*Harrrumph* I really should";
-	mes "have brought my chef so that";
-	mes "I could enjoy a real meal.";
+	mes "和我預料的一樣，";
+	mes "飛空艇上的餐點";
+	mes "頂多只有三星水準。";
+	mes "*哼* 我真的應該";
+	mes "把我的廚師帶來，這樣";
+	mes "我就能享用真正的美食了。";
 	close;
 }
 
 airplane_01,71,31,2	script	Swordsman Shimizu#air_01	106,{
 	mes "[Swordsman Shimizu]";
-	mes "Finally, after five";
-	mes "years of waiting...";
-	mes "I can have my revenge!";
+	mes "終於，等了五";
+	mes "年之後……";
+	mes "我終於可以報仇了！";
 	next;
 	mes "[Swordsman Shimizu]";
-	mes "I just...";
-	mes "Have to make sure that";
-	mes "I don't keep missing my";
-	mes "stop. But soon, very soon,";
-	mes "vengeance will be mine!";
+	mes "我只需要……";
+	mes "確保自己";
+	mes "不會再錯過";
+	mes "下車站。但很快，非常快，";
+	mes "我就能復仇了！";
 	close;
 }
 
@@ -1063,20 +1063,20 @@ airplane_01,71,31,2	script	Swordsman Shimizu#air_01	106,{
 //============================================================ 
 airplane_01,32,61,4	script	Nils#ein	49,1,1,{
 	mes "[Nils]";
-	mes "Welcome to the";
-	mes "^ff0000RO Typing Challenge^000000.";
-	mes "Would you like to play";
-	mes "a quick typing game?";
+	mes "歡迎來到";
+	mes "^ff0000RO 打字挑戰^000000.";
+	mes "你想玩一場";
+	mes "快速打字遊戲嗎？";
 	next;
-	switch (select("Play ^ff0000RO Typing Challenge^000000:Information:View Top Records:Cancel")) {
+	switch (select("開始 ^ff0000RO 打字挑戰^000000:遊戲說明:查看排行榜:取消")) {
 	case 1:
 		mes "[Nils]";
-		mes "Okay, we have";
-		mes "a new challenger!";
-		mes "Enter the following";
-		mes "text as quickly as you";
-		mes "can without making any";
-		mes "mistakes! Let's start~!";
+		mes "好的，我們有";
+		mes "新的挑戰者加入了！";
+		mes "請盡可能快速";
+		mes "輸入以下";
+		mes "文字，而且不能出現任何";
+		mes "錯誤！開始吧～！";
 		setarray .@line1_1$[0],	"^3cbcbccallipygian salacius lascivious^000000",
 					"^3cbcbcBy the power of^000000",
 					"^0000ffthkelfkskeldmsiejdlslehfndkelsheidl^000000",
@@ -1155,26 +1155,26 @@ airplane_01,32,61,4	script	Nils#ein	49,1,1,{
 		set .@tasoo, (.@letters[.@wordtest] / ( .@total_time > 0 ?  .@total_time : 1)) * 6;
 		if ((.@save1$ == .@word1$[.@wordtest]) && (.@save2$ == .@word2$[.@wordtest])) {
 			mes "[Nils]";
-			mes "Your record is ^ff0000" + .@total_time + " seconds^000000 and";
-			mes "the total letters are " + .@tasoo + ".";
+			mes "你的紀錄是 ^ff0000" + .@total_time + " 秒^000000，";
+			mes "總字母數為 " + .@tasoo + ".";
 			next;
 			if (.@tasoo >= 1300) {
 				mes "[Nils]";
-				mes "Hmmm, this record isn't";
-				mes "humanly possible unless you";
-				mes "copy and paste the whole";
-				mes "sentence. Please play fairly";
-				mes "next time.";
+				mes "嗯，這個紀錄不可能是";
+				mes "人類正常打字能達到的，除非你";
+				mes "直接複製貼上整個";
+				mes "句子。下次請公平遊玩，";
+				mes "不要再作弊了。";
 				close;
 			}
 			if (.@tasoo >= $050320_ein_typing) {
 				mes "[Nils]";
-				mes "The previous top record was";
-				mes "made by ^0000ff" + $050320_minus1_typing$ + "^000000";
-				mes "with the total ^0000ff" + $050320_ein_typing + "^000000 letters.";
-				mes "However, ^ff0000" + strcharinfo(0) + "^000000,";
-				mes "you made the new top record";
-				mes "this time. Congratulations!";
+				mes "上一個最高紀錄是由";
+				mes "由 ^0000ff" + $050320_minus1_typing$ + "^000000";
+				mes "完成，總共輸入 ^0000ff" + $050320_ein_typing + "^000000 個字母。";
+				mes "不過，^ff0000" + strcharinfo(0) + "^000000,";
+				mes "你這次創下了新的最高紀錄，";
+				mes "恭喜你！";
 				set $050320_minus1_typing$, strcharinfo(0);
 				set $050320_ein_typing, .@tasoo;
 				close;
@@ -1182,53 +1182,53 @@ airplane_01,32,61,4	script	Nils#ein	49,1,1,{
 			else {
 				mes "[Nils]";
 				mes "^0000ff" + $050320_minus1_typing$ + "^000000";
-				mes "is the current";
-				mes "record holder with";
-				mes "a letter total of ^0000ff" + $050320_ein_typing + "^000000";
-				mes "characters. Try to beat";
-				mes "that record next time~";
+				mes "目前的紀錄保持者";
+				mes "是";
+				mes "^0000ff" + $050320_ein_typing + "^000000";
+				mes "個字元。下次試著打破";
+				mes "這項紀錄吧～";
 				close;
 			}
 		}
 		else {
 			mes "[Nils]";
-			mes "Oooh...";
-			mes "I'm sorry, but";
-			mes "you entered the";
-			mes "text incorrectly...";
+			mes "哦哦……";
+			mes "很抱歉，";
+			mes "你輸入的";
+			mes "文字不正確……";
 			close;
 		}
 	case 2:
 		mes "[Nils]";
-		mes "The ^ff0000RO Typing Challenge^000000";
-		mes "is a game where you enter";
-		mes "the given text as quickly as you";
-		mes "can. The name of the top player";
-		mes "is recorded for posterity. If you";
-		mes "want fame, here's your chance!";
+		mes "^ff0000RO 打字挑戰^000000";
+		mes "是一款要求你盡可能快速";
+		mes "輸入指定文字的遊戲。";
+		mes "最高紀錄玩家的名字";
+		mes "會被永久記錄。如果你";
+		mes "想要成名，機會就在眼前！";
 		next;
 		mes "[Nils]";
-		mes "I'd just like to let";
-		mes "you know that you type";
-		mes "all the text that you see";
-		mes "in the single input line that";
-		mes "you're given. So don't press";
-		mes "the enter key, just click 'OK.'";
+		mes "我想提醒你，";
+		mes "你必須在";
+		mes "單一輸入欄位中輸入";
+		mes "畫面上顯示的所有文字。";
+		mes "所以不要按下 Enter 鍵，";
+		mes "只要點擊「確定」即可。";
 		close;
 	case 3:
 		mes "[Nils]";
 		mes "^0000ff" + $050320_minus1_typing$ + "^000000";
-		mes "is the current";
-		mes "record holder with";
-		mes "a letter total of ^0000ff" + $050320_ein_typing + "^000000";
-		mes "characters. Try to beat";
-		mes "that record next time~";
+		mes "目前的紀錄保持者";
+		mes "是";
+		mes "^0000ff" + $050320_ein_typing + "^000000";
+		mes "個字元。下次試著打破";
+		mes "這項紀錄吧～";
 		close;
 	case 4:
 		mes "[Nils]";
-		mes "Feel free to take on the";
-		mes "^ff0000RO Typing Challenge^000000";
-		mes "anytime. I'll be here~";
+		mes "歡迎隨時來挑戰";
+		mes "^ff0000RO 打字挑戰^000000";
+		mes "我會一直在這裡等你～";
 		close;
 	}
 }
@@ -1238,10 +1238,10 @@ airplane_01,32,61,4	script	Nils#ein	49,1,1,{
 //============================================================ 
 airplane_01,33,68,4	script	Clarice	74,{
 	mes "[Clarice]";
-	mes "Hi, I'm Clarice~";
-	mes "How would you like";
-	mes "to wager some Apples";
-	mes "in a friendly game of Dice?";
+	mes "嗨，我是 Clarice～";
+	mes "你想不想";
+	mes "拿一些蘋果來下注，";
+	mes "和我玩一場友誼骰子遊戲？";
 	next;
 	callfunc "applegamble","Clarice";
 	end;
@@ -1249,123 +1249,123 @@ airplane_01,33,68,4	script	Clarice	74,{
 
 function	script	applegamble	{
 	.@npc_name$ = getarg(0);
-	switch (select("Play Dice Game:Learn Dice Game Rules:Cancel")) {
+	switch (select("開始骰子遊戲:查看骰子遊戲規則:取消")) {
 	case 3:
 		mes "["+ .@npc_name$ +"]";
-		mes "I'm up for a game of";
-		mes "dice whenever you feel";
-		mes "like it. Just talk to me if";
-		mes "you ever get hit with the";
-		mes "sudden urge to gamble, kay?";
+		mes "我隨時都可以和你";
+		mes "玩骰子。只要你";
+		mes "想玩，隨時來找我，";
+		mes "如果你突然有了";
+		mes "賭博的衝動，知道嗎？";
 		close;
 	case 2:
 		mes "["+ .@npc_name$ +"]";
-		mes "The rules for the Dice game";
-		mes "are pretty simple. First, you";
-		mes "place a bet by wagering Apples.";
-		mes "You can bet a maximum of 50";
-		mes "Apples at a time. To keep things";
-		mes "legal, I can only accept Apples.";
+		mes "骰子遊戲的規則";
+		mes "很簡單。首先，你要";
+		mes "用蘋果下注。";
+		mes "每次最多可以下注 50 顆";
+		mes "蘋果。為了遵守規定，";
+		mes "我只接受蘋果作為賭注。";
 		next;
 		mes "["+ .@npc_name$ +"]";
-		mes "But hey, if all that zeny";
-		mes "is burning a hole in your";
-		mes "pocket, head over to Fruitz";
-		mes "and you can buy as many";
-		mes "Apples as you want, playah~";
+		mes "不過，如果你口袋裡的 Zeny";
+		mes "多到讓你手癢，";
+		mes "就去找 Fruitz，";
+		mes "你可以買到想要的";
+		mes "蘋果數量，老兄～";
 		next;
 		mes "["+ .@npc_name$ +"]";
-		mes "Now, we begin with me";
-		mes "rolling two 6-sided dice.";
-		mes "When it's your turn, you'll";
-		mes "roll two 6-sided dice. After";
-		mes "that, both of us will have the";
-		mes "option of rolling a third die.";
+		mes "首先由我";
+		mes "擲出兩顆六面骰。";
+		mes "輪到你時，你也要";
+		mes "擲出兩顆六面骰。之後，";
+		mes "我們兩個都可以選擇";
+		mes "是否再擲出第三顆骰子。";
 		next;
 		mes "["+ .@npc_name$ +"]";
-		mes "Now here's the important";
-		mes "thing. If your total is higher";
-		mes "than 12, you'll bust, meaning";
-		mes "that you lose. Otherwise, the";
-		mes "person with the higher total";
-		mes "is the winner. Got it?";
+		mes "接下來是最重要的";
+		mes "規則。如果你的總點數";
+		mes "超過 12，就算爆點，";
+		mes "也就是你輸了。否則，";
+		mes "總點數較高的人";
+		mes "就是贏家。懂了嗎？";
 		next;
 		mes "["+ .@npc_name$ +"]";
-		mes "Now, you'll be the first";
-		mes "to decide whether or not";
-		mes "you'll roll the third die. Then,";
-		mes "depending on your result, I'll";
-		mes "roll my third die... Or maybe not.";
+		mes "現在由你先決定";
+		mes "是否要";
+		mes "擲出第三顆骰子。接著，";
+		mes "我會根據你的結果決定是否";
+		mes "擲出我的第三顆骰子……也可能不擲。";
 		next;
 		mes "["+ .@npc_name$ +"]";
-		mes "When you win, you'll";
-		mes "receive twice as many";
-		mes "Apples as you wagered.";
-		mes "But if we happen to tie, you";
-		mes "get the Apples that you bet";
-		mes "returned to you. Fair, right?";
+		mes "你獲勝時，會";
+		mes "拿回下注數量兩倍的";
+		mes "蘋果。";
+		mes "如果我們平手，你會";
+		mes "拿回自己下注的";
+		mes "蘋果。很公平吧？";
 		close;
 	case 1:
 		break;
 	}
 	mes "["+ .@npc_name$ +"]";
-	mes "Ooh, so you'll play with";
-	mes "me? Great! How many";
-	mes "Apples would you like to bet?";
-	mes "Remember, you can wager";
-	mes "up to 50 Apples. If you'd like";
-	mes "to cancel, please enter '0'.";
+	mes "哦，你要和我";
+	mes "玩嗎？太好了！你想下注";
+	mes "多少顆蘋果？";
+	mes "記得，你最多可以下注";
+	mes "50 顆蘋果。如果要取消，";
+	mes "請輸入「0」。";
 	next;
 	while(1) {
 		input .@amount;
 		if (.@amount == 0) {
 			mes "["+ .@npc_name$ +"]";
-			mes "Changed your mind?";
-			mes "I understand. Well then,";
-			mes "I hope we can play sometime.";
+			mes "改變主意了嗎？";
+			mes "我明白了。那麼，";
+			mes "希望下次有機會再玩。";
 			close;
 		}
 		else if (.@amount < 1 || .@amount > 50) {
 			mes "["+ .@npc_name$ +"]";
-			mes "You can't bet more than";
-			mes "50 Apples. Remember, we";
-			mes "need to keep these stakes";
-			mes "reasonable. Please enter";
-			mes "a value no greater than 50.";
+			mes "你不能下注超過";
+			mes "50 顆蘋果。記得，我們";
+			mes "必須讓賭注維持在";
+			mes "合理範圍內。請輸入";
+			mes "不超過 50 的數量。";
 			next;
 			continue;
 		}
 		mes "["+ .@npc_name$ +"]";
-		mes "So you'll be";
-		mes "betting ^FF0000"+.@amount+"^000000 Apples.";
-		mes "Is that right?";
+		mes "那麼，你要下注";
+		mes "^FF0000"+.@amount+"^000000 顆蘋果。";
+		mes "確定嗎？";
 		next;
-		if (select("Yes:No") == 2) {
+		if (select("是:否") == 2) {
 			mes "["+ .@npc_name$ +"]";
-			mes "Mm, made a mistake?";
-			mes "Alright, please enter the";
-			mes "number of Apples you";
-			mes "wish to place in this bet";
+			mes "嗯，輸入錯了嗎？";
+			mes "好，請重新輸入";
+			mes "你想下注的";
+			mes "蘋果數量。";
 			next;
 			continue;
 		}
 		if (countitem(512) <.@amount) {
-			mes "I'm sorry, but you";
-			mes "don't seem to have";
-			mes "enough Apples for this";
-			mes "bet... You can't gamble";
-			mes "if you can't play, you know.";
+			mes "抱歉，你似乎";
+			mes "沒有足夠的";
+			mes "蘋果來下注。";
+			mes "沒有賭注就不能玩，";
+			mes "你知道的。";
 			next;
 			continue;
 		}
 		delitem 512,.@amount;
 		mes "["+ .@npc_name$ +"]";
-		mes "Good!";
-		mes "Now we can start";
-		mes "this game! I'll roll first~";
+		mes "很好！";
+		mes "現在我們可以開始";
+		mes "遊戲了！我先擲骰子～";
 		break;
 	}
-	mes "^3355FF*Rolling and rumbling*^000000";
+	mes "^3355FF*骰子滾動聲*^000000";
 	next;
 	set .@giveapple, .@amount*2;
 	set .@table1, rand(1,6);
@@ -1373,12 +1373,12 @@ function	script	applegamble	{
 	set .@tablesub, .@table1 + .@table2;
 	set .@tabletotal, .@tablesub;
 	mes "["+ .@npc_name$ +"]";
-	mes "I got a ^0000FF" + .@table1 + "^000000 and a ^0000FF" + .@table2 + "^000000.";
-	mes "That's a total of ^0000FF" + .@tablesub + "^000000.";
-	mes "^FF0000" + strcharinfo(0) + "^000000, now it's your turn.";
+	mes "我擲出了 ^0000FF" + .@table1 + "^000000 和 ^0000FF" + .@table2 + "^000000。";
+	mes "總點數是 ^0000FF" + .@tablesub + "^000000。";
+	mes "^FF0000" + strcharinfo(0) + "^000000，現在輪到你了。";
 	next;
-	select("Cast Dice.");
-	mes "^3355FF*Rolling and rumbling*^000000";
+	select("擲骰子。");
+	mes "^3355FF*骰子滾動聲*^000000";
 	set .@player1, rand(1,6);
 	set .@player2, rand(1,6);
 	set .@playersub, .@player1 + .@player2;
@@ -1390,96 +1390,96 @@ function	script	applegamble	{
 	set .@playertotal, .@playersub;
 	next;
 	mes "["+ .@npc_name$ +"]";
-	mes "^FF0000" + strcharinfo(0) + "^000000, you have ^FF0000" + .@player1 + "^000000 and ^FF0000" + .@player2 + "^000000. The total is ^FF0000" + .@playersub + "^000000 .";
+	mes "^FF0000" + strcharinfo(0) + "^000000，你擲出了 ^FF0000" + .@player1 + "^000000，而 ^FF0000" + .@player2 + "^000000。總點數是 ^FF0000" + .@playersub + "^000000。";
 	next;
 	mes "["+ .@npc_name$ +"]";
 	if(.@playersub == .@tablesub) {
-		mes "Currently my total is ^0000FF" + .@tablesub + "^000000 and ^FF0000" + strcharinfo(0) + "^000000, your total is ^FF0000" + .@playersub + "^000000. We are making an even game. Would you like to cast dice again?";
+		mes "目前我的總點數是 ^0000FF" + .@tablesub + "^000000，而 ^FF0000" + strcharinfo(0) + "^000000，你的總點數是 ^FF0000" + .@playersub + "^000000。我們目前平手。你要再擲一次骰子嗎？";
 	} else if (.@playersub > .@tablesub) {
-		mes "Currently my total is ^0000FF" + .@tablesub + "^000000 and ^FF0000" + strcharinfo(0) + "^000000, your total is ^FF0000" + .@playersub + "^000000. ^FF0000" + strcharinfo(0) + "^000000, you are currently winning this game. Would you like to cast dice again?";
+		mes "目前我的總點數是 ^0000FF" + .@tablesub + "^000000，而 ^FF0000" + strcharinfo(0) + "^000000，你的總點數是 ^FF0000" + .@playersub + "^000000。^FF0000" + strcharinfo(0) + "^000000，你目前領先。你要再擲一次骰子嗎？";
 	} else if(.@tablesub > .@playersub) {
-		mes "Currently my total is ^0000FF" + .@tablesub + "^000000 and ^FF0000" + strcharinfo(0) + "^000000, your total is ^FF0000" + .@playersub + "^000000. I am winning this game. Would you like to cast dice again?";
+		mes "目前我的總點數是 ^0000FF" + .@tablesub + "^000000，而 ^FF0000" + strcharinfo(0) + "^000000，你的總點數是 ^FF0000" + .@playersub + "^000000。目前是我領先。你要再擲一次骰子嗎？";
 	}
 	next;
-	switch (select("Cast dice.:Cancel.")) {
+	switch (select("擲骰子。:取消。")) {
 	case 1:
-		mes "^3355FF*Rolling and rumbling*^000000";
+		mes "^3355FF*骰子滾動聲*^000000";
 		set .@player3, rand(1,6);
 		set .@playertotal, .@playertotal + .@player3;
 		next;
 		mes "["+ .@npc_name$ +"]";
 		if (.@playertotal > 12) {
-			mes "^FF0000" + strcharinfo(0) + "^000000, you got ^FF0000" + .@player3 + "^000000 and the total is now ^FF0000" + .@playertotal + "^000000. You lost this game. I am sorry but please try again.";
+			mes "^FF0000" + strcharinfo(0) + "^000000，你擲出了 ^FF0000" + .@player3 + "^000000，現在總點數是 ^FF0000" + .@playertotal + "^000000。你輸掉了這場遊戲。很抱歉，請再接再厲。";
 			close;
 		}
 		else if (.@playertotal < .@tablesub) {
-			mes "^FF0000" + strcharinfo(0) + "^000000, you got ^FF0000" + .@player3 + "^000000 and the total is now ^FF0000" + .@playertotal + "^000000. Even though you casted dice again, still your total is smaller than mine. You lost the game. I am sorry and please try again.";
+			mes "^FF0000" + strcharinfo(0) + "^000000，你擲出了 ^FF0000" + .@player3 + "^000000，現在總點數是 ^FF0000" + .@playertotal + "^000000。即使你再次擲骰，你的總點數仍然比我低。你輸掉了遊戲，很抱歉，請再試一次。";
 			close;
 		}
 		else if (.@playertotal == .@tablesub) {
 			if (.@tablesub > 8) {
-				mes "^FF0000" + strcharinfo(0) + "^000000, you got ^FF0000" + .@player3 + "^000000 and the total is now ^FF0000" + .@playertotal + "^000000. I don't want to take any risk, let's end this game in a draw. Let's play again some other time~";
+				mes "^FF0000" + strcharinfo(0) + "^000000，你擲出了 ^FF0000" + .@player3 + "^000000，現在總點數是 ^FF0000" + .@playertotal + "^000000。我不想冒任何風險，就讓這場遊戲以平手結束吧。下次再一起玩～";
 				close2;
 				getitem 512,.@amount; //Apple
 				end;
 			}
-			mes "Alright.";
-			mes "Let me cast the dice again.";
+			mes "好吧。";
+			mes "讓我再擲一次骰子。";
 		}
 		else {
-			mes "^FF0000" + strcharinfo(0) + "^000000, you got ^FF0000" + .@player3 + "^000000 and the total is now ^FF0000" + .@playertotal + "^000000. Now it is my turn.";
+			mes "^FF0000" + strcharinfo(0) + "^000000，你擲出了 ^FF0000" + .@player3 + "^000000，現在總點數是 ^FF0000" + .@playertotal + "^000000。現在輪到我了。";
 		}
 		break;
 	case 2:
 		mes "["+ .@npc_name$ +"]";
 		if (.@playersub > .@tablesub) {
-			mes "I see, you don't want to take risk of losing the game. Okay, let me cast dice again.";
+			mes "我明白了，你不想冒著輸掉遊戲的風險。好吧，讓我再擲一次骰子。";
 		}
 		else if (.@playersub == .@tablesub) {
 			if (.@tablesub > 8) {
-				mes "I see, you don't want to take risk of losing this game. Neither do I, let's end this game in a draw. Let's play again some other time~";
+				mes "我明白了，你不想冒著輸掉這場遊戲的風險。我也一樣，就讓這場遊戲以平手結束吧。下次再一起玩～";
 				close2;
 				getitem 512,.@amount; //Apple
 				end;
 			}
-			mes "Alright.";
-			mes "Let me cast the dice again.";
+			mes "好吧。";
+			mes "讓我再擲一次骰子。";
 		}
 		else {
-			mes "It couldn't hurt to try.";
-			mes "Well, I win this time.";
-			mes "I'm sorry, let's try play";
-			mes "again sometime.";
+			mes "試試看也無妨。";
+			mes "嗯，這次是我贏了。";
+			mes "抱歉，我們下次再";
+			mes "找時間玩吧。";
 			close;
 		}
 		break;
 	}
 	next;
-	mes "^3355FF*Rolling and rumbling*^000000";
+	mes "^3355FF*骰子滾動聲*^000000";
 	set .@table3, rand(1,6);
 	set .@tabletotal, .@tabletotal + .@table3;
 	next;
 	mes "["+ .@npc_name$ +"]";
 	if (.@tabletotal > 12) {
-		mes "I got ^0000FF" + .@table3 + "^000000 and the total is now ^0000FF" + .@tabletotal + "^000000. I lost this game since my total exceeded 12. Let me give you my apples. Congratulations, that was a great game.";
+		mes "我擲出了 ^0000FF" + .@table3 + "^000000，現在總點數是 ^0000FF" + .@tabletotal + "^000000。我的總點數超過 12，因此輸掉了這場遊戲。這些蘋果還給你。恭喜你，玩得真精彩。";
 		close2;
 		getitem 512,.@giveapple; //Apple
 		end;
 	}
 	else if (.@playertotal > .@tabletotal) {
-		mes "I got ^0000FF" + .@table3 + "^000000 and the total is now ^0000FF" + .@tabletotal + "^000000. With total ^FF0000" + .@playertotal + "^000000 you won this game, ^FF0000" + strcharinfo(0) + "^000000. Let me give you my apples. It was a great game and I hope we will play again some other time.";
+		mes "我擲出了 ^0000FF" + .@table3 + "^000000，現在總點數是 ^0000FF" + .@tabletotal + "^000000。你的總點數是 ^FF0000" + .@playertotal + "^000000，你贏得了這場遊戲，^FF0000" + strcharinfo(0) + "^000000。這些蘋果給你。這場遊戲很精彩，希望下次還能再玩。";
 		close2;
 		getitem 512,.@giveapple; //Apple
 		end;
 	}
 	else if (.@playertotal == .@tabletotal) {
-		mes "I got ^0000FF" + .@table3 + "^000000 and the total is now ^0000FF" + .@tabletotal + "^000000. With total ^FF0000" + .@playertotal + "^000000 this game came out even, ^FF0000" + strcharinfo(0) + "^000000. Let me give you your apple back. It was a great game and I hope we will play again some other time.";
+		mes "我擲出了 ^0000FF" + .@table3 + "^000000，現在總點數是 ^0000FF" + .@tabletotal + "^000000。你的總點數是 ^FF0000" + .@playertotal + "^000000，這場遊戲平手，^FF0000" + strcharinfo(0) + "^000000。把你的蘋果還給你。這場遊戲很精彩，希望下次還能再玩。";
 		close2;
 		getitem 512,.@amount; //Apple
 		end;
 	}
 	else if (.@playertotal < .@tabletotal) {
-		mes "I got ^0000FF" + .@table3 + "^000000 and the total is now ^0000FF" + .@tabletotal + "^000000. With total ^FF0000" + .@playertotal + "^000000 you lost this game, ^FF0000" + strcharinfo(0) + "^000000. I am sorry but please try again.";
+		mes "我擲出了 ^0000FF" + .@table3 + "^000000，現在總點數是 ^0000FF" + .@tabletotal + "^000000。你的總點數是 ^FF0000" + .@playertotal + "^000000，你輸掉了這場遊戲，^FF0000" + strcharinfo(0) + "^000000。很抱歉，請再接再厲。";
 		close;
 	}
 }

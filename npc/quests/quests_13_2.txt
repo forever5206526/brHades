@@ -99,8 +99,8 @@ spl_fild02,25,211,4	script	Cat Paw Agent#spl	421,{
 				mes "[Cat Paw Agent]";
 				mes "I'm sorry, but you";
 				mes "need the Novice's";
-				mes "Basic Skill Level 6 to";
-				mes "use the Storage Service.";
+				mes "基本技能等級 6，才能";
+				mes "使用倉庫服務。";
 				close;
 			}
 			else if (Zeny >= 60) {
@@ -143,8 +143,8 @@ spl_fild02,25,211,4	script	Cat Paw Agent#spl	421,{
 				mes "[Cat Paw Agent]";
 				mes "I'm sorry, but you";
 				mes "need the Novice's";
-				mes "Basic Skill Level 6 to";
-				mes "use the Storage Service.";
+				mes "基本技能等級 6，才能";
+				mes "使用倉庫服務。";
 				close;
 			}
 			else if (Zeny >= 60) {
@@ -240,7 +240,7 @@ spl_fild02,25,211,4	script	Cat Paw Agent#spl	421,{
 				mes "I'm sorry, but you're not";
 				mes "eligible to use the warp service.";
 				mes "Please check your points,";
-				mes "and then come back.";
+				mes "然後再回來。";
 				close;
 			}
 		case 4:
@@ -265,8 +265,8 @@ spl_fild02,25,211,4	script	Cat Paw Agent#spl	421,{
 				mes "[Cat Paw Agent]";
 				mes "I'm sorry, but you";
 				mes "need the Novice's";
-				mes "Basic Skill Level 6 to";
-				mes "use the Storage Service.";
+				mes "基本技能等級 6，才能";
+				mes "使用倉庫服務。";
 				close;
 			}
 			else if (Zeny >= 60) {
@@ -356,7 +356,7 @@ spl_fild02,25,211,4	script	Cat Paw Agent#spl	421,{
 				mes "I'm sorry, but you're not";
 				mes "eligible to use the warp service.";
 				mes "Please check your points,";
-				mes "and then come back.";
+				mes "然後再回來。";
 				close;
 			}
 		case 4:
@@ -533,7 +533,7 @@ spl_fild01,170,74,0	duplicate(FishingHole_spl3)	School of Fish#14	844
 //============================================================
 spl_in01,32,306,3	script	Splendide Guard#ep13md01	447,2,2,{
 	if (checkweight(1201,2) == 0) {
-		mes "Wait a moment!!";
+		mes "等一下！！";
 		mes "You have too many items.";
 		mes "You can't receive this.";
 		mes "Lighten your weight and";
@@ -765,7 +765,7 @@ spl_in01,32,306,3	script	Splendide Guard#ep13md01	447,2,2,{
 			next;
 			select("What are you trying to do?");
 			mes "[Arc]";
-			mes "Can't you see?";
+			mes "你沒看到嗎？";
 			mes "I'm going out to look for Terra. She took the Bradium with her, it has got to be something to do with that Sapha.";
 			next;
 			select("Is it okay for you to leave your post?");
@@ -1099,7 +1099,7 @@ OnTouch:
 
 nyd_dun01,58,223,0	script	Petrified Sapha#ep13md03	844,{
 	if (checkweight(1201,2) == 0) {
-		mes "Wait a moment!!";
+		mes "等一下！！";
 		mes "You have too many items.";
 		mes "You can't receive this.";
 		mes "Lighten your weight and";
@@ -1351,7 +1351,7 @@ OnTouch:
 }
 manuk,278,177,5	script	Villager#ep13_11	454,{
 	if (checkweight(1201,2) == 0) {
-		mes "Wait a moment!!";
+		mes "等一下！！";
 		mes "You have too many items.";
 		mes "You can't receive this.";
 		mes "Lighten your weight and";
@@ -1449,7 +1449,7 @@ manuk,278,177,5	script	Villager#ep13_11	454,{
 
 manuk,281,177,3	script	Villager#ep13_12	449,{
 	if (checkweight(1201,2) == 0) {
-		mes "Wait a moment!!";
+		mes "等一下！！";
 		mes "You have too many items.";
 		mes "You can't receive this.";
 		mes "Lighten your weight and";
@@ -1551,7 +1551,7 @@ manuk,281,177,3	script	Villager#ep13_12	449,{
 
 man_in01,175,59,5	script	Snorren#ep13_13	454,{
 	if (checkweight(1201,2) == 0) {
-		mes "Wait a moment!!";
+		mes "等一下！！";
 		mes "You have too many items.";
 		mes "You can't receive this.";
 		mes "Lighten your weight and";
@@ -1656,7 +1656,7 @@ man_in01,175,59,5	script	Snorren#ep13_13	454,{
 					mes "This war with the Laphine... is to protect the bradium from them...";
 					next;
 					mes "[" + strcharinfo(0) + "]";
-					mes "I see...";
+					mes "我看看……";
 					mes "Your people and their people are fighting over the bradium...";
 					next;
 					break;
@@ -1883,7 +1883,7 @@ man_in01,65,125,0	warp	to_out2#ep13mdwarp03	1,1,man_in01,179,58
 
 man_in01,22,126,3	script	Captured Laphine#ep13md	441,{
 	if (checkweight(1201,2) == 0) {
-		mes "Wait a moment!!";
+		mes "等一下！！";
 		mes "You have too many items.";
 		mes "You can't receive this.";
 		mes "Lighten your weight and";
@@ -1902,7 +1902,7 @@ man_in01,22,126,3	script	Captured Laphine#ep13md	441,{
 			mes "chopped and stuffed it into a mouth and paste them on the body...";
 			next;
 			mes "[Wounded Laphine]";
-			mes "Hmm...";
+			mes "嗯……";
 			next;
 			mes "[Luik]";
 			mes "Finally she's coming to.";
@@ -1941,7 +1941,7 @@ man_in01,22,126,3	script	Captured Laphine#ep13md	441,{
 				select("You are Terra. Right?");
 				mes "[Terra]";
 				mes "How...How do you know my name?";
-				mes "Who are you?";
+				mes "你是誰？";
 				next;
 				mes "[" + strcharinfo(0) + "]";
 				mes "Arc asked me to find you. So I came here.";
@@ -1969,7 +1969,7 @@ man_in01,22,126,3	script	Captured Laphine#ep13md	441,{
 			case 2:
 				mes "[Terra]";
 				mes "How...How do you know my name?";
-				mes "Who are you?";
+				mes "你是誰？";
 				next;
 				mes "[" + strcharinfo(0) + "]";
 				mes "I came looking for you on behalf of Arc.";
@@ -2058,7 +2058,7 @@ man_in01,22,126,3	script	Captured Laphine#ep13md	441,{
 
 man_in01,17,128,5	script	Snorren#ep13md_15	454,{
 	if (checkweight(1201,2) == 0) {
-		mes "Wait a moment!!";
+		mes "等一下！！";
 		mes "You have too many items.";
 		mes "You can't receive this.";
 		mes "Lighten your weight and";
@@ -2188,7 +2188,7 @@ man_in01,17,128,5	script	Snorren#ep13md_15	454,{
 
 man_in01,19,126,3	script	Luik#ep13md16	450,{
 	if (checkweight(1201,2) == 0) {
-		mes "Wait a moment!!";
+		mes "等一下！！";
 		mes "You have too many items.";
 		mes "You can't receive this.";
 		mes "Lighten your weight and";
@@ -2365,7 +2365,7 @@ OnTouch:
 
 spl_in02,236,92,5	script	Arc#ep13md_l02	447,{
 	if (checkweight(1201,2) == 0) {
-		mes "Wait a moment!!";
+		mes "等一下！！";
 		mes "You have too many items.";
 		mes "You can't receive this.";
 		mes "Lighten your weight and";
@@ -2388,7 +2388,7 @@ spl_in02,236,92,5	script	Arc#ep13md_l02	447,{
 			mes "You should thank "+((Sex == SEX_MALE)?"him.":"her.");
 			next;
 			mes "[Terra]";
-			mes "Thank you...";
+			mes "謝謝……";
 			mes "I'm sorry Arc... Sorry...";
 			mes "......";
 			next;
@@ -2447,7 +2447,7 @@ spl_in02,236,92,5	script	Arc#ep13md_l02	447,{
 			mes "[Arc]";
 			mes "Get some rest.";
 			mes "I will put in a good word to the superiors...";
-			mes "And " + strcharinfo(0) + "...";
+			mes "以及 " + strcharinfo(0) + "...";
 			mes "Thank you.";
 			next;
 			mes "[Arc]";
@@ -2550,7 +2550,7 @@ spl_in02,236,86,0	warp	terrashome_out	1,1,splendide,285,139
 
 spl_fild01,357,44,0	script	???#ep13mdf01	844,{
 	if (checkweight(1201,2) == 0) {
-		mes "Wait a moment!!";
+		mes "等一下！！";
 		mes "You have too many items.";
 		mes "You can't receive this.";
 		mes "Lighten your weight and";
@@ -2599,7 +2599,7 @@ spl_fild01,357,44,0	script	???#ep13mdf01	844,{
 
 spl_fild01,312,79,0	script	???#ep13mdf02	844,{
 	if (checkweight(1201,2) == 0) {
-		mes "Wait a moment!!";
+		mes "等一下！！";
 		mes "You have too many items.";
 		mes "You can't receive this.";
 		mes "Lighten your weight and";
@@ -2648,7 +2648,7 @@ spl_fild01,312,79,0	script	???#ep13mdf02	844,{
 
 spl_fild01,329,29,0	script	???#ep13mdf03	844,{
 	if (checkweight(1201,2) == 0) {
-		mes "Wait a moment!!";
+		mes "等一下！！";
 		mes "You have too many items.";
 		mes "You can't receive this.";
 		mes "Lighten your weight and";
@@ -2705,7 +2705,7 @@ spl_fild01,329,29,0	script	???#ep13mdf03	844,{
 //============================================================
 manuk,252,116,3	script	Manuk Galtun#ep13_2day	450,{
 	if (checkweight(1201,2) == 0) {
-		mes "Wait a moment!!";
+		mes "等一下！！";
 		mes "You have too many items.";
 		mes "You can't receive this.";
 		mes "Lighten your weight and";
@@ -2715,7 +2715,7 @@ manuk,252,116,3	script	Manuk Galtun#ep13_2day	450,{
 	if ((isequipped(2782) == 1) && (ep13_2_rhea > 99)) {
 		if (ep13_2_days01 == 0) {
 			mes "[Strom]";
-			mes "Hello.";
+			mes "你好。";
 			mes "You're a human right?";
 			mes "My name is Strom.";
 			next;
@@ -2741,7 +2741,7 @@ manuk,252,116,3	script	Manuk Galtun#ep13_2day	450,{
 				next;
 				if (ep13_mdrama > 5) {
 					mes "[Strom]";
-					mes "Anyway...";
+					mes "總之……";
 					mes "Some bad things happened to my one of my colleagues in that cave you found recently.";
 					next;
 					mes "[Strom]";
@@ -2821,7 +2821,7 @@ manuk,252,116,3	script	Manuk Galtun#ep13_2day	450,{
 //============================================================
 man_in01,378,276,3	script	Manuk Engineer#ep13_2	453,{
 	if (checkweight(1201,2) == 0) {
-		mes "Wait a moment!!";
+		mes "等一下！！";
 		mes "You have too many items.";
 		mes "You can't receive this.";
 		mes "Lighten your weight and";
@@ -2863,14 +2863,14 @@ man_in01,378,276,3	script	Manuk Engineer#ep13_2	453,{
 				}
 				else {
 					mes "[Manuk Engineer]";
-					mes "What's up?";
+					mes "怎麼了？";
 					mes "You're not prepared yet.";
 					close;
 				}
 			}
 			else {
 				mes "[Manuk Engineer]";
-				mes "Hello.";
+				mes "你好。";
 				mes "This is where we refine stones.";
 				next;
 				switch(select("About collecting stones.:About the usage of stones.")) {
@@ -2928,7 +2928,7 @@ man_in01,378,276,3	script	Manuk Engineer#ep13_2	453,{
 
 spl_in01,97,313,3	script	Laphine Craftsman#ep13	446,{
 	if (checkweight(1201,2) == 0) {
-		mes "Wait a moment!!";
+		mes "等一下！！";
 		mes "You have too many items.";
 		mes "You can't receive this.";
 		mes "Lighten your weight and";
@@ -3021,7 +3021,7 @@ spl_in01,97,313,3	script	Laphine Craftsman#ep13	446,{
 			next;
 			select("It's a house...?");
 			mes "[Laphine craftsman]";
-			mes "Yes...";
+			mes "是啊……";
 			mes "That's it. We sometimes invite our friends or guests to our Yai.";
 			mes "And decorations for Yai are quite important to us...";
 			next;
@@ -3047,7 +3047,7 @@ spl_in01,97,313,3	script	Laphine Craftsman#ep13	446,{
 
 mid_camp,146,306,3	script	Pet Breeder#ep13_eden01	982,{
 	if (checkweight(1201,2) == 0) {
-		mes "Wait a moment!!";
+		mes "等一下！！";
 		mes "You have too many items.";
 		mes "You can't receive this.";
 		mes "Lighten your weight and";
@@ -3519,8 +3519,8 @@ OnTimer300000:
 mid_camp,197,237,3	script	Schwarzwald Mechanic#1	869,{
 	if( !checkweight(2782,1)) { // Custom weight check.
 		mes "[Mechanic Engineer Dorance]";
-		mes "It looks like you're carrying too many things.";
-		mes "Why not put some of your items in storage and come back?";
+		mes "看起來你攜帶的物品太多了。";
+		mes "何不先把部分物品存進倉庫，再回來呢？";
 		close;
 	}
 	if (ep13_1_edq > 2 || ep13_start == 100) {
@@ -3629,7 +3629,7 @@ mid_camp,197,237,3	script	Schwarzwald Mechanic#1	869,{
 			mes "Well then, I should be working on making a machine to read the magical data in this Gem so we could use them right away.";
 			next;
 			mes "[Mechanic Engineer Dorance]";
-			mes "Hmm...";
+			mes "嗯……";
 			mes "Fortunately, It won't be as hard as we thought.";
 			next;
 			mes "[Mechanic Engineer Dorance]";
@@ -3702,7 +3702,7 @@ mid_camp,197,237,3	script	Schwarzwald Mechanic#1	869,{
 				mes "Once this translator gets popularized, it'd be just a matter of time for us to advance into the other world. Well, the problem is...we don't have enough quantity yet...";
 				next;
 				mes "[Mechanic Engineer Dorance]";
-				mes "Hmm...";
+				mes "嗯……";
 				mes "Anyways, now we've got the idea, I will give you this first piece of work.";
 				next;
 				mes "[Mechanic Engineer Dorance]";
@@ -4274,7 +4274,7 @@ mid_camp,147,256,3	script	Rune-Midgarts Magician#1	735,{
 				mes "- he examined it throughly-";
 				next;
 				mes "[Magician Whisper]";
-				mes "Hmm...";
+				mes "嗯……";
 				mes "There's lots of noises caught in, but I think I could extract a voice in no time.";
 				next;
 				mes "[Magician Whisper]";
@@ -4625,7 +4625,7 @@ mid_camp,7,3,0	script	Translator Preparation#1	708,{
 			mes "Currently the Report Quest's Set Item is "+ep13_1_edq+".";
 			mes "Do you want to proceed?";
 			next;
-			if(select("No:Yes") == 1) {
+			if(select("否:是") == 1) {
 				mes "[EP 13 Translator Quest Preparation]";
 				mes "Cancelled";
 				close;
@@ -4641,7 +4641,7 @@ mid_camp,7,3,0	script	Translator Preparation#1	708,{
 			mes "[EP 13 Translator Quest Preparation]";
 			mes "Do you want to proceed?";
 			next;
-			if(select("No:Yes") == 1) {
+			if(select("否:是") == 1) {
 				mes "[EP 13 Translator Quest Preparation]";
 				mes "Cancelled";
 				close;
@@ -4725,8 +4725,8 @@ man_in01,372,221,5	script	Scientist#lifeguard	449,{
 		}
 		else if ((ep13_2_tre == 1) || (ep13_2_tre == 100)) {
 			if (checkweight(1201,1) == 0) {
-				mes "It looks like you're carrying too many things.";
-				mes "Why not put some of your items in storage and come back?";
+				mes "看起來你攜帶的物品太多了。";
+				mes "何不先把部分物品存進倉庫，再回來呢？";
 				close;
 			}
 			set .@dayq_chk,checkquest(2182,PLAYTIME);
@@ -4790,7 +4790,7 @@ man_in01,372,221,5	script	Scientist#lifeguard	449,{
 				mes "This much will be enough!";
 				next;
 				mes "[Dr. Lifeguard]";
-				mes "I really appreciate your help.";
+				mes "我真的非常感謝你們的幫助。";
 				next;
 				mes "[Dr. Lifeguard]";
 				mes "These are coins of the Manuk.";
@@ -4817,12 +4817,12 @@ man_in01,372,221,5	script	Scientist#lifeguard	449,{
 			}
 		}
 		else {
-			mes "Hmm...";
+			mes "嗯……";
 			close;
 		}
 	}
 	else {
-		mes "[Scientist]";
+		mes "[研究員]";
 		mes "Pdh doud pjfdd";
 		mes "fo pdi Wrdpp doff";
 		mes "WosNuffremu Ha TurAshTi";
@@ -5474,8 +5474,8 @@ spl_in01,30,324,3	script	High Laphine#grenouille	446,{
 	if ((isequipped(2782) == 1) && (ep13_2_rhea == 100)) {
 		if (checkweight(1201,1) == 0) {
 			mes "[Grenouille]";
-			mes "It looks like you're carrying too many things.";
-			mes "Why not put some of your items in storage and come back?";
+			mes "看起來你攜帶的物品太多了。";
+			mes "何不先把部分物品存進倉庫，再回來呢？";
 			close;
 		}
 		set .@dayq_chk,checkquest(2186,PLAYTIME);
@@ -5708,8 +5708,8 @@ spl_in02,139,65,3	script	Middle-Ranked Laphine#la	438,{
 	if ((isequipped(2782) == 1) && (ep13_2_rhea == 100)) {
 		if (checkweight(1201,1) == 0) {
 			mes "[Flowery]";
-			mes "It looks like you're carrying too many things.";
-			mes "Why not put some of your items in storage and come back?";
+			mes "看起來你攜帶的物品太多了。";
+			mes "何不先把部分物品存進倉庫，再回來呢？";
 			close;
 		}
 		if (ep13_2_tre1 == 1) {
@@ -6331,18 +6331,18 @@ mid_camp,283,198,5	script	Bazett Teablack#ep13bs	883,{
 				mes "What about it?";
 				mes "Are you interested?";
 				next;
-				switch(select("Sure.:Not really.")) {
+				switch(select("好啊。:不太想。")) {
 				case 1:
 					mes "[Industrious Man]";
 					mes "Haha... I just know that I'm right!";
-					mes "Hahahaha!!";
+					mes "哈哈哈哈！！";
 					next;
 					mes "[Industrious Man]";
 					mes "So let's work together from this point on. Let me introduce myself.";
 					mes "As you can see from my name tag, my name is ^0000FFBazett Teablack^000000.";
 					next;
 					mes "["+strcharinfo(0)+"]";
-					mes "I am "+strcharinfo(0)+".";
+					mes "我是 "+strcharinfo(0)+".";
 					next;
 					select("OK, so what can I do for you?");
 					mes "[Bazett]";
@@ -6376,14 +6376,14 @@ mid_camp,283,198,5	script	Bazett Teablack#ep13bs	883,{
 			case 2:
 				mes "[Industrious Man]";
 				mes "Haha... I just know that I'm right!";
-				mes "Hahahaha!!";
+				mes "哈哈哈哈！！";
 				next;
 				mes "[Industrious Man]";
 				mes "So let's work together from this point on. Let me introduce myself.";
 				mes "As you can see from my name tag, my name is ^0000FFBazett Teablack^000000.";
 				next;
 				mes "["+strcharinfo(0)+"]";
-				mes "I am "+strcharinfo(0)+".";
+				mes "我是 "+strcharinfo(0)+".";
 				next;
 				select("OK, so what can I do for you?");
 				mes "[Bazett]";
@@ -6460,7 +6460,7 @@ mid_camp,283,198,5	script	Bazett Teablack#ep13bs	883,{
 				next;
 				mes "["+strcharinfo(0)+"]";
 				mes "?????";
-				mes "Huh?";
+				mes "咦？";
 				next;
 				mes "[Industrious Man]";
 				mes "Oh! I must've said it wrong...";
@@ -6484,14 +6484,14 @@ mid_camp,283,198,5	script	Bazett Teablack#ep13bs	883,{
 		case 1:
 			mes "[Industrious Man]";
 			mes "Haha... I just know that I'm right!";
-			mes "Hahahaha!!";
+			mes "哈哈哈哈！！";
 			next;
 			mes "[Industrious Man]";
 			mes "So let's work together from this point on. Let me introduce myself.";
 			mes "As you can see from my name tag, my name is ^0000FFBazett Teablack^000000.";
 			next;
 			mes "["+strcharinfo(0)+"]";
-			mes "I am "+strcharinfo(0)+".";
+			mes "我是 "+strcharinfo(0)+".";
 			next;
 			select("OK, so what can I do for you?");
 			mes "[Bazett]";
@@ -6653,7 +6653,7 @@ manuk,193,135,0	script	Worker#ep13bs	454,{
 				emotion ET_HUK;
 				next;
 				mes "["+strcharinfo(0)+"]";
-				mes "What's up?";
+				mes "怎麼了？";
 				next;
 				mes "[Worker]";
 				mes "You are an outsider.";
@@ -6725,7 +6725,7 @@ manuk,193,135,0	script	Worker#ep13bs	454,{
 				if (countitem(6032) > 29) {
 					mes "[Gill]";
 					mes "You helped me collect all of the Horns of Hillslion?";
-					mes "Thank you so much.";
+					mes "真的非常感謝你。";
 					next;
 					mes "[Gill]";
 					mes "It's all because of you, we are able to prevent anything disastrous.";
@@ -6802,7 +6802,7 @@ manuk,193,135,0	script	Worker#ep13bs	454,{
 				next;
 				mes "[Worker]";
 				mes "......";
-				mes "Well...";
+				mes "嗯……";
 				next;
 				mes "[Worker]";
 				mes "The screw that is used to keep our tent in place is rusting away... we must get a new one.";
@@ -6847,7 +6847,7 @@ manuk,193,135,0	script	Worker#ep13bs	454,{
 				if (countitem(6032) > 29) {
 					mes "[Gill]";
 					mes "You helped me collect all of the Horns of Hillslion?";
-					mes "Thank you so much.";
+					mes "真的非常感謝你。";
 					next;
 					mes "[Gill]";
 					mes "It's all because of you, we are able to prevent anything disastrous.";
@@ -7316,7 +7316,7 @@ nyd_dun02,1,1,0	script	ep13_nd2f_mng	844,{
 	if (callfunc("F_GM_NPC",1854,0) == 1) {
 		mes "Reset Control devices?";
 		next;
-		switch(select("Yes:No")) {
+		switch(select("是:否")) {
 		case 1:
 			donpcevent "ep13_nd2f_mng::OnReset";
 			set $@08_ep13nydun02_in,0;

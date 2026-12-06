@@ -24,62 +24,62 @@
 //callfunc "F_CoolEventCorp","<menu>","<location>","<save map>",<x>,<y>,"<warp map>";
 function	script	F_CoolEventCorp	{
 	cutin "zonda_01",2;
-	mes "[Cool Event Corp. Staff]";
-	mes "Welcome to Cool Event Corp.";
-	mes "Our staff is always working";
-	mes "to surpass your expactations";
-	mes "for quality service. So how";
-	mes "may I assist you today?";
+	mes "[ Cool Event Corp. 職員 ]";
+	mes "歡迎 to Cool Event Corp.";
+	mes "我們的職員始終努力";
+	mes "超越您的期待，";
+	mes "提供最優質的服務。今天有什麼";
+	mes "我能為您效勞嗎？";
 	next;
 	switch(select(getarg(0))) {
 	case 1:
-		mes "[Cool Event Corp. Staff]";
-		mes "Your Respawn Point";
-		mes "has been saved here";
+		mes "[ Cool Event Corp. 職員 ]";
+		mes "您的重生地點";
+		mes "已儲存在此處。";
 		mes getarg(1)+".";
-		mes "Thank you for using the";
-		mes "Cool Event Corp. service~";
+		mes "感謝你使用 the";
+		mes "Cool Event Corp. 的服務～";
 		savepoint getarg(2),getarg(3),getarg(4),1,1;
 		close2;
 		break;
 	case 2:
-		mes "[Cool Event Corp. Staff]";
+		mes "[ Cool Event Corp. 職員 ]";
 		if(!callfunc("F_CanOpenStorage")){
-			mes "I'm sorry, but you";
-			mes "need the Novice's";
-			mes "Basic Skill Level 6 to";
-			mes "use the Storage Service.";
+			mes "抱歉，你似乎";
+			mes "具備 Novice 的";
+			mes "基本技能等級 6，才能";
+			mes "使用倉庫服務。";
 			close2;
 			break;
 		}
 		if(Zeny < 40){
-			mes "I'm sorry, but you don't";
-			mes "have enough Zeny to use";
-			mes "the Storage Service. Our";
-			mes "Storage access fee is 40 Zeny.";
+			mes "抱歉，你似乎 don't";
+			mes "無法使用";
+			mes "倉庫服務。我們的";
+			mes "倉庫使用費為 40 Zeny。";
 			close2;
 			break;
 		}
 		set Zeny, Zeny - 40;
-		mes "Let me open your personal";
-		mes "storage for you right away.";
-		mes "Thanks for supporting Cool";
-		mes "Event Corp. by using our";
-		mes "services. Have a good day~";
+		mes "讓我立即為您開啟";
+		mes "個人倉庫。";
+		mes "感謝您支持 Cool";
+		mes "Event Corp.，使用我們的";
+		mes "服務。祝您有美好的一天～";
 		callfunc("F_CheckKafCode");	//check your storage password, if set
 		close2;
 		openstorage;
 		break;
 	case 3:
-		mes "Please choose";
-		mes "your destination.";
+		mes "請選擇";
+		mes "傳送目的地。";
 		next;
 		if (VIP_SCRIPT && !vip_status(VIP_STATUS_ACTIVE))
 			set .@cost,4400;
 		else
 			set .@cost,2200;
 		.@destination$ = getarg(5);
-		if (select(.@destination$ +" -> "+ .@cost +" z:Cancel") == 1) {
+		if (select(.@destination$ +" -> "+ .@cost +" Zeny:取消") == 1) {
 			if ((countitem(7060) != 0) || (Zeny >= .@cost)) {
 				if (countitem(7060) != 0) {
 					delitem 7060,1; //Warp_Free_Ticket
@@ -93,42 +93,42 @@ function	script	F_CoolEventCorp	{
 				end;
 			}
 			else {
-				mes "[Cool Event Corp. Staff]";
-				mes "I'm sorry, but you don't have";
-				mes "enough zeny for the Teleport";
-				mes "Service. The fee to teleport";
-				mes "to "+ .@destination$ +" is "+.@cost+" zeny.";
+				mes "[ Cool Event Corp. 職員 ]";
+				mes "抱歉，你似乎 don't have";
+				mes "無法支付傳送";
+				mes "服務費用。傳送費用為";
+				mes "前往 "+ .@destination$ +" is "+.@cost+" zeny.";
 			}
 		}
 		close2;
 		break;
 	case 4:
-		mes "[Cool Event Corp. Staff]";
+		mes "[ Cool Event Corp. 職員 ]";
 		if(BaseClass != Job_Merchant){
-			mes "I'm sorry, but the";
-			mes "Pushcart rental service";
+			mes "很抱歉，";
+			mes "手推車租用服務";
 			if (checkre(0))
-				mes "is only available to Merchant classes.";
+				mes "僅限 Merchant 職業使用。";
 			else {
-				mes "is only available to Merchants,";
-				mes "Blacksmiths, White Smiths,";
-				mes "Alchemists and Creators.";
+				mes "僅限 Merchant、";
+				mes "鐵匠、神工匠、";
+				mes "Alchemist 與 Creator。";
 			}
 			close2;
 			break;
 		}
 		if(getskilllv("MC_PUSHCART") == 0){
-			mes "You can only rent a cart after";
-			mes "learning the Pushcart Skill.";
+			mes "你必須先學會 Pushcart 技能，";
+			mes "才能租用手推車。";
 			close2;
 			break;
 		}
 		if(checkcart() == 1){
-			mes "You already have";
-			mes "a Pushcart equipped.";
-			mes "Unfortunately, we can't";
-			mes "rent more than one to";
-			mes "each customer at a time.";
+			mes "你已經";
+			mes "裝備手推車了。";
+			mes "很抱歉，我們無法";
+			mes "在同一時間租給每位顧客";
+			mes "超過一輛手推車。";
 			close2;
 			break;
 		}
@@ -138,17 +138,17 @@ function	script	F_CoolEventCorp	{
 			close2;
 			break;
 		}
-		mes "The Pushcart rental";
-		mes "fee is 800 Zeny. Would";
-		mes "you like to rent a Pushcart?";
+		mes "手推車租用";
+		mes "費用為 800 Zeny。您想";
+		mes "租用手推車嗎？";
 		next;
-		if(select("Rent a Pushcart:Cancel") == 1){
+		if(select("租用手推車:取消") == 1){
 			if(Zeny < 800){
-				mes "[Cool Event Corp. Staff]";
-				mes "I'm sorry, but you";
-				mes "don't have enough";
-				mes "Zeny to pay the Pushcart";
-				mes "rental fee of 800 Zeny.";
+				mes "[ Cool Event Corp. 職員 ]";
+				mes "抱歉，你似乎";
+				mes "你的 Zeny 不足，";
+				mes "無法支付手推車";
+				mes "800 Zeny 的租用費。";
 			} else {
 				set Zeny, Zeny - 800;
 				setcart;
@@ -157,17 +157,17 @@ function	script	F_CoolEventCorp	{
 		close2;
 		break;
 	case 5:
-		callfunc("F_SetKafCode","[Cool Event Corp. Staff]","Cool Event Corp.");
+		callfunc("F_SetKafCode","[ Cool Event Corp. 職員 ]","Cool Event Corp.");
 		//the function closes msg and removes cutins
 	case 6:
 	default:
-		mes "[Cool Event Corp. Staff]";
-		mes "Cool Event Corp. is always";
-		mes "striving to provide the best";
-		mes "services for our customers.";
-		mes "Help us become the best by";
-		mes "providing us with your opinions";
-		mes "and honest feedback. Thank you.";
+		mes "[ Cool Event Corp. 職員 ]";
+		mes "Cool Event Corp. 始終";
+		mes "致力於提供最優質的";
+		mes "顧客服務。";
+		mes "請提供您的意見與";
+		mes "誠實回饋，幫助我們";
+		mes "成為最好的服務公司。謝謝。";
 		close2;
 	}
 	cutin "", 255;

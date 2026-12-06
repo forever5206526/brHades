@@ -49,7 +49,7 @@ ayothaya,233,105,3	script	Powerful-Looking Woman	838,2,2,{
 		mes "is he, then?!";
 		next;
 		mes "[Shuda]";
-		mes "Oh well...";
+		mes "唉……";
 		mes "I'm not sure if I can believe everything you said, but since you found the ring for me, that's good enough. Thank you for your help.";
 		next;
 		mes "[Shuda]";
@@ -63,7 +63,7 @@ ayothaya,233,105,3	script	Powerful-Looking Woman	838,2,2,{
 		close;
 	} else if (thai_find > 2 && thai_find < 14) {
 		mes "[Shuda]";
-		mes "^666666*Sigh...*^000000";
+		mes "^666666*唉……*^000000";
 		mes "You haven't";
 		mes "found Annon yet?";
 		mes "I see. Oh well, it's alright.";
@@ -85,7 +85,7 @@ ayothaya,233,105,3	script	Powerful-Looking Woman	838,2,2,{
 			mes "Thank you so much! In your honor, our first seven kids will be named after you! Oho ho ho ho ho ho ho~";
 			next;
 			mes "[Shuda]";
-			mes "Now...";
+			mes "所以……";
 			mes "All I gotta do";
 			mes "is find Annon.";
 			mes "Where the hell";
@@ -148,7 +148,7 @@ ayothaya,233,105,3	script	Powerful-Looking Woman	838,2,2,{
 			close;
 		} else {
 			mes "[Shuda]";
-			mes "Huh...?";
+			mes "咦……？";
 			mes "Did you find my ring?";
 			mes "Show me, show it to me!";
 			next;
@@ -170,7 +170,7 @@ ayothaya,233,105,3	script	Powerful-Looking Woman	838,2,2,{
 	} else if (thai_find == 1) {
 		mes "[Shuda]";
 		mes "I feel a little bad asking you this, especially since you're";
-		mes "an outsider.";
+		mes "外地人。";
 		next;
 		mes "[Shuda]";
 		mes "But that ring is really important to me. If you could find it for me, I'd be the happiest woman in the whole world.";
@@ -192,7 +192,7 @@ ayothaya,233,105,3	script	Powerful-Looking Woman	838,2,2,{
 			mes "So very busy.";
 			next;
 			mes "[Powerful-Looking Woman]";
-			mes "Huh...?";
+			mes "咦……？";
 			mes "You don't think I look busy just because I'm standing on one spot and not moving at all?! Oh. My. God. You're so rude!";
 			next;
 			mes "[Powerful-Looking Woman]";
@@ -278,7 +278,7 @@ ayothaya,233,105,3	script	Powerful-Looking Woman	838,2,2,{
 					mes "My fiance Annon is always interested in things other than me. I don't understand why, and I don't think I deserve to be ignored!";
 					next;
 					mes "[Shuda]";
-					mes "^666666*Sigh...*^000000";
+					mes "^666666*唉……*^000000";
 					mes "Anyways, we're engaged";
 					mes "and we got rings for each other...";
 					next;
@@ -296,7 +296,7 @@ ayothaya,233,105,3	script	Powerful-Looking Woman	838,2,2,{
 					mes "ring, don't you?";
 					next;
 					mes "[Shuda]";
-					mes "Ah...";
+					mes "啊……";
 					mes "So you know";
 					mes "what I want.";
 					mes "That makes it";
@@ -328,13 +328,13 @@ ayothaya,233,105,3	script	Powerful-Looking Woman	838,2,2,{
 					close;
 				case 2:
 					mes "[Powerful-Looking Woman]";
-					mes "^666666*Sigh...*^000000";
+					mes "^666666*唉……*^000000";
 					mes "Are you gonna just stare and";
 					mes "not help at all? I thought the word adventurer was synonymous";
 					mes "with 'hero,' not 'lazy.'";
 					next;
 					mes "[Powerful-Looking Woman]";
-					mes "Oh I see...";
+					mes "哦，我明白了……";
 					mes "Don't help strangers, do you?";
 					mes "Well, my name is Shuda, a beautiful damsel waiting for her engagement ring to rise up from the water.";
 					next;
@@ -398,7 +398,7 @@ ayothaya,233,105,3	script	Powerful-Looking Woman	838,2,2,{
 			}
 		} else {
 			mes "[Powerful-Looking Woman]";
-			mes "^666666*Sigh...*^000000";
+			mes "^666666*唉……*^000000";
 			mes "Why isn't it coming up from the water? Maybe if I stirred around with a wooden stick...?";
 			next;
 			mes "[Powerful-Looking Woman]";
@@ -421,12 +421,12 @@ ayothaya,233,105,3	script	Powerful-Looking Woman	838,2,2,{
 OnTouch_:
 	if (thai_find == 0) {
 		mes "[Powerful-Looking Woman]";
-		mes "^666666*Sigh...*^000000";
+		mes "^666666*唉……*^000000";
 		mes "Where the";
 		mes "hell is it!?";
 		next;
 		mes "[Powerful-Looking Woman]";
-		mes "What are";
+		mes "你在";
 		mes "you looking at?";
 		mes "Haven't you ever seen a delicate damsel sigh before? Leave me the hell alone!";
 		close;
@@ -457,7 +457,7 @@ if (!$@annonactive) {
 		case 1:
 			if (!rand(0,2)) {
 				mes "[" +strcharinfo(0)+ "]";
-				mes "^666666*Cough cough*^000000";
+				mes "^666666*咳咳*^000000";
 				mes "It's so dusty!";
 				next;
 				mes "[?]";
@@ -466,7 +466,7 @@ if (!$@annonactive) {
 				next;
 				emotion ET_SURPRISE, playerattached();
 				mes "[" +strcharinfo(0)+ "]";
-				mes "Huh...?";
+				mes "咦……？";
 				mes "I heard something";
 				mes "from below! Let's";
 				mes "dig it up!";
@@ -479,7 +479,7 @@ if (!$@annonactive) {
 				set $@annonactive,1;
 				enablenpc "Haggard Man";
 				mes "[Haggard Man]";
-				mes "^666666*Cough cough!*^000000";
+				mes "^666666*咳咳！*^000000";
 				mes "Wh...who's there?";
 				mes "Shuda?! If that's you,";
 				mes "stay back, or I'll kill myself!";
@@ -509,7 +509,7 @@ if (!$@annonactive) {
 				mes "up a large, choking cloud of dust.^000000";
 				next;
 				mes "["+strcharinfo(0)+"]";
-				mes "^666666*Cough cough!*^000000";
+				mes "^666666*咳咳！*^000000";
 				mes "What a large,";
 				mes "choking cloud";
 				mes "of dust!";
@@ -523,7 +523,7 @@ if (!$@annonactive) {
 				set $@annonactive,1;
 				enablenpc "Haggard Man";
 				mes "[?]";
-				mes "^666666*Cough cough*^000000";
+				mes "^666666*咳咳*^000000";
 				mes "...M-my legs!";
 				close;
 			} else {
@@ -549,15 +549,15 @@ OnTouch_:
 		if (!rand(0,2)) {
 			emotion ET_SURPRISE, playerattached();
 			mes "[" +strcharinfo(0)+ "]";
-			mes "Huh...?";
+			mes "咦……？";
 			next;
 			mes "["+strcharinfo(0)+"]";
 			mes "That looks";
 			mes "like blood!";
 			next;
 			mes "["+strcharinfo(0)+"]";
-			mes "Hmm...";
-			mes "Yes...";
+			mes "嗯……";
+			mes "是啊……";
 			mes "That's definitely blood.";
 			next;
 			mes "["+strcharinfo(0)+"]";
@@ -593,7 +593,7 @@ ayo_dun02,91,264,3	script	Haggard Man	841,{
 			next;
 			if (countitem(504)) {
 				mes "["+strcharinfo(0)+"]";
-				mes "Ah...";
+				mes "啊……";
 				mes "Here we are,";
 				mes "a White Potion.";
 				delitem 504,1; //White_Potion
@@ -612,7 +612,7 @@ ayo_dun02,91,264,3	script	Haggard Man	841,{
 				mes "Well, I'm performing a special exercise for my spiritual training. Though, it may be hard to believe.";
 				next;
 				mes "[Annon]";
-				mes "What...?";
+				mes "什麼……？";
 				mes "Shuda sent you?! Oh well...";
 				mes "I thank you for curing me. Now, it's time for me to resume my training.";
 				next;
@@ -634,7 +634,7 @@ ayo_dun02,91,264,3	script	Haggard Man	841,{
 				mes "She probably told you that I ran away out of shame for losing the ring, and that if you got the ring back, I'd be happy to return, right?";
 				next;
 				mes "[Annon]";
-				mes "Well...";
+				mes "嗯……";
 				mes "I threw away";
 				mes "that ring on purpose!";
 				mes "I'm serious about not";
@@ -673,7 +673,7 @@ ayo_dun02,91,264,3	script	Haggard Man	841,{
 					next;
 					select("...Alright, alright.");
 					mes "[Annon]";
-					mes "Thank you so much!";
+					mes "真的非常感謝你！";
 					mes "Now, to pay you back, let me use one of the skills I've learned in my spiritual training.";
 					break;
 				case 2:
@@ -801,7 +801,7 @@ ayo_dun02,91,264,3	script	Haggard Man	841,{
 			mes "Stop disturbing my training!";
 			next;
 			mes "[" +strcharinfo(0)+ "]";
-			mes "Uh...";
+			mes "呃……";
 			mes "Hmm, it doesn't seem like you should be yelling with that kind of wound. You sure you're not Annon?";
 			next;
 			mes "[Haggard Man]";
@@ -847,7 +847,7 @@ ayothaya,253,99,3	script	Fisherman	843,{
 		mes "a rod rental fee of ^3355FF50 Zeny^000000.";
 		next;
 		mes "[Dannai]";
-		mes "Would you";
+		mes "你想";
 		mes "like to try?";
 		next;
 		switch(select("Yes.:No, thanks.")) {
@@ -925,7 +925,7 @@ ayothaya,253,99,3	script	Fisherman	843,{
 			}
 		case 2:
 			mes "[Dannai]";
-			mes "No problem,";
+			mes "沒問題，";
 			mes "come back anytime you";
 			mes "want. Fishing relaxes";
 			mes "the mind and makes you";
@@ -1095,7 +1095,7 @@ OnTouch_:
 					next;
 					mes "["+strcharinfo(0)+"]";
 					mes "^8C1717Wah^000000!";
-					mes "What was that?!";
+					mes "那是什麼？！";
 					next;
 					mes "^3355FFIt was just a rat.";
 					mes "It feels awful silly to be scared by just a little rat, does it not?^000000";
@@ -1156,12 +1156,12 @@ ayothaya,193,171,3	script	Old Man#02	842,{
 		next;
 		mes "[Tham]";
 		emotion ET_SURPRISE;
-		mes "Oh, aren't you";
+		mes "哦，你不就是";
 		mes "from Midgard?";
-		mes "Hello there~";
+		mes "你好呀～";
 		next;
 		mes "[Tham]";
-		mes "Ah...";
+		mes "啊……";
 		mes "You heard me talking to myself? Well, I didn't see who he was but, some guy ran into the forest which leads to the shrine. He seemed really terrified of something.";
 		next;
 		mes "[Tham]";
@@ -1191,7 +1191,7 @@ ayothaya,193,171,3	script	Old Man#02	842,{
 			mes "in a positive way.";
 			next;
 			mes "[Tham]";
-			mes "Ah...";
+			mes "啊……";
 			mes "While you're here,";
 			mes "why don't you taste some";
 			mes "authentic Ayothaya cuisine";
@@ -1208,7 +1208,7 @@ ayothaya,193,171,3	script	Old Man#02	842,{
 			close;
 		} else if (.@randayo > 4 && .@randayo < 7) {
 			mes "[Tham]";
-			mes "Ah~";
+			mes "啊～";
 			mes "I've got this craving for Ms. Mali the Spicy's food, especially her 'Tom Yum Goong.'";
 			next;
 			mes "[Tham]";
@@ -1277,7 +1277,7 @@ ayothaya,83,132,0	script	Dusit#thai	843,{
 			next;
 			if (select("Well, not really.:Yes, I do and I think they're scary!") == 1) {
 				mes "[Dusit]";
-				mes "Umm...";
+				mes "嗯……";
 				mes "Oh well. My late grandfather told me about the Sa-mhing Tiger when";
 				mes "I was a little kid. Of course,";
 				mes "I haven't seen it.";
@@ -1346,7 +1346,7 @@ ayo_in01,181,193,4	script	Shaman#thai	840,{
 		mes "Oooooohhhhhhh!";
 		next;
 		mes "[Boonthom]";
-		mes "Oh...?";
+		mes "哦……？";
 		next;
 		mes "[Boonthom]";
 		mes "...";
@@ -1361,7 +1361,7 @@ ayo_in01,181,193,4	script	Shaman#thai	840,{
 		mes ".........";
 		next;
 		mes "[Boonthom]";
-		mes "Never mind.";
+		mes "算了。";
 		mes "Hah! I've lost my";
 		mes "train of thought.";
 		next;
@@ -1385,7 +1385,7 @@ ayo_in01,181,193,4	script	Shaman#thai	840,{
 		mes "I see that you dread the Sa-mhing Tiger! I haven't heard any news of that monster for a long time...";
 		next;
 		mes "[Boonthom]";
-		mes "A long time ago,";
+		mes "很久以前，";
 		mes "the Sa-mhing Tiger";
 		mes "really did roam the village";
 		mes "and ate innocent people.";
@@ -1410,7 +1410,7 @@ ayo_in01,181,193,4	script	Shaman#thai	840,{
 		switch(select("I want to explore the ancient ruins.:Locked up! Good! I'm not afraid!")) {
 		case 1:
 			mes "[Boonthom]";
-			mes "You...";
+			mes "你……";
 			mes "You are strange.";
 			mes "You want to explore the ancient ruins. Do all adventurers disregard their safety like that?";
 			next;
@@ -1468,7 +1468,7 @@ ayo_in01,181,193,4	script	Shaman#thai	840,{
 			close;
 		}
 		mes "[Boonthom]";
-		mes "Hmmm...";
+		mes "嗯……";
 		mes "Not afraid";
 		mes "of it, are you?";
 		next;
@@ -1479,7 +1479,7 @@ ayo_in01,181,193,4	script	Shaman#thai	840,{
 	} else if (ayodunquest == 2) {
 		if (countitem(.@items[0]) > 0 && countitem(.@items[1]) > 0 && countitem(7190) > 0 && countitem(523) > 0) {
 			mes "[Boonthom]";
-			mes "Excellent!";
+			mes "太好了！";
 			mes "Now you have brought";
 			mes "everything I need. Let me make";
 			mes "the thing for you as promised...";
@@ -1495,7 +1495,7 @@ ayo_in01,181,193,4	script	Shaman#thai	840,{
 			mes "Pffff pffff...";
 			next;
 			mes "[Boonthom]";
-			mes "Here you go.";
+			mes "拿去吧。";
 			mes "Please take these holy threads.";
 			mes "With this, you will be able to enter the ruins with less worry.";
 			delitem .@items[0],1;
@@ -1545,7 +1545,7 @@ ayo_in01,181,193,4	script	Shaman#thai	840,{
 			mes "Pffff pffff...";
 			next;
 			mes "[Boonthom]";
-			mes "Here you go.";
+			mes "拿去吧。";
 			mes "Please take these holy threads.";
 			mes "With this, you will be able to enter the ruins with less worry.";
 			delitem .@items[0],1;
@@ -1612,7 +1612,7 @@ ayo_in01,181,193,4	script	Shaman#thai	840,{
 		mes "[Boonthom]";
 		mes "^3366992 Holy Water^000000,";
 		mes "^3366991 Yggdrasil Leaf^000000,";
-		mes "^3366992 "+getitemname(.@items[0])+"^000000 and";
+		mes "^3366992 "+getitemname(.@items[0])+"^000000，以及";
 		mes "^3366992 "+getitemname(.@items[1])+"^000000.";
 		set ayodunquest,10;
 		changequest 12037,12038;
@@ -1642,7 +1642,7 @@ ayo_in01,181,193,4	script	Shaman#thai	840,{
 			mes "Pffff pffff...";
 			next;
 			mes "[Boonthom]";
-			mes "Here you go.";
+			mes "拿去吧。";
 			mes "Please take these holy threads.";
 			mes "With this, you will be able to enter the ruins with less worry.";
 			delitem .@items[0],2;
@@ -1668,7 +1668,7 @@ ayo_in01,181,193,4	script	Shaman#thai	840,{
 		mes "[Boonthom]";
 		mes "^3366992 Holy Water^000000,";
 		mes "^3366991 Yggdrasil Leaf^000000,";
-		mes "^3366992 "+getitemname(.@items[0])+"^000000 and";
+		mes "^3366992 "+getitemname(.@items[0])+"^000000，以及";
 		mes "^3366992 "+getitemname(.@items[1])+"^000000.";
 		next;
 		mes "[Boonthom]";
@@ -1700,7 +1700,7 @@ ayo_in01,181,193,4	script	Shaman#thai	840,{
 			mes "Pffff pffff...";
 			next;
 			mes "[Boonthom]";
-			mes "Here you go.";
+			mes "拿去吧。";
 			mes "Please take these holy threads.";
 			mes "With this, you will be able to enter the ruins with less worry.";
 			delitem .@items[0],2;
@@ -1720,7 +1720,7 @@ ayo_in01,181,193,4	script	Shaman#thai	840,{
 		mes "[Boonthom]";
 		mes "^3366992 Holy Water^000000,";
 		mes "^3366991 Yggdrasil Leaf^000000,";
-		mes "^3366992 "+getitemname(.@items[0])+"^000000 and";
+		mes "^3366992 "+getitemname(.@items[0])+"^000000，以及";
 		mes "^3366992 "+getitemname(.@items[1])+"^000000.";
 		close;
 	} else if (ayodunquest == 12) {
@@ -1738,7 +1738,7 @@ ayo_in01,181,193,4	script	Shaman#thai	840,{
 		mes "^333333Dear, Boonthom...I was a fool...There is Sa-mhing Tig'...One who ....my remains... Please take...to Boonthom...";
 		next;
 		mes "[Boonthom]";
-		mes "I see...";
+		mes "我看看……";
 		mes "Oh, my dear";
 		mes "old friend...";
 		next;
@@ -1779,7 +1779,7 @@ ayo_in01,181,193,4	script	Shaman#thai	840,{
 			mes "Pffff pffff...";
 			next;
 			mes "[Boonthom]";
-			mes "Here you go.";
+			mes "拿去吧。";
 			mes "Please take these holy threads.";
 			mes "With this, you will be able to enter the ruins with less worry.";
 			delitem .@items[0],2;
@@ -1799,7 +1799,7 @@ ayo_in01,181,193,4	script	Shaman#thai	840,{
 		mes "[Boonthom]";
 		mes "^3366992 Holy Water^000000,";
 		mes "^3366991 Yggdrasil Leaf^000000,";
-		mes "^3366992 "+getitemname(.@items[0])+"^000000 and";
+		mes "^3366992 "+getitemname(.@items[0])+"^000000，以及";
 		mes "^3366992 "+getitemname(.@items[1])+"^000000.";
 		close;
 	}
@@ -1811,7 +1811,7 @@ ayo_in01,181,193,4	script	Shaman#thai	840,{
 ayo_fild01,129,197,0	script	Puraim#thai1	842,{
 	if ((ayodunquest > 2 && countitem(7285) > 0) || (ayodunquest > 2 && countitem(7287) > 0)) {
 		mes "[Puraim]";
-		mes "Huh...?";
+		mes "咦……？";
 		mes "I feel it!";
 		mes "I can feel the";
 		mes "power of holiness!";
@@ -1840,7 +1840,7 @@ ayo_fild01,129,197,0	script	Puraim#thai1	842,{
 		next;
 		if (select("Yes.:No! I'm too afraid of the ruins now.") == 1) {
 			mes "[Puraim]";
-			mes "Hmmm...";
+			mes "嗯……";
 			mes "It seems you adventurers are tempted by the thrill of danger,";
 			mes "or you've all got some death wish.";
 			next;
@@ -1912,7 +1912,7 @@ ayo_fild02,25,154,0	script	Aik#thai	843,{
 		end;
 	}
 	mes "[Aik]";
-	mes "I see.";
+	mes "我明白了。";
 	mes "Take care.";
 	close;
 }
@@ -2131,7 +2131,7 @@ ayothaya,196,265,3	script	Einon#ayo	842,{
 			mes "Now who would be";
 			mes "best for preparing";
 			mes "Tom Yum Goong for you?";
-			mes "Hmmmmm...";
+			mes "嗯嗯嗯……";
 			next;
 			mes "[Einon]";
 			mes "Everyone in the village";
@@ -2150,7 +2150,7 @@ ayothaya,196,265,3	script	Einon#ayo	842,{
 			close;
 		}
 		mes "[Einon]";
-		mes "Oh I see...";
+		mes "哦，我明白了……";
 		mes "However, when you";
 		mes "change your mind,";
 		mes "please come back.";
@@ -2195,7 +2195,7 @@ ayo_in01,145,163,3	script	Cook#ayo	839,{
 		} else {
 			next;
 			mes "[Mali the Spicy]";
-			mes "Oh I see...";
+			mes "哦，我明白了……";
 			mes "You want me to cook";
 			mes "Tom Yum Goong for you,";
 			mes "don't you?";
@@ -2227,7 +2227,7 @@ ayo_in01,145,163,3	script	Cook#ayo	839,{
 				mes "the freshest Shrimp around.";
 				next;
 				mes "[Mali the Spicy]";
-				mes "Hmmm...";
+				mes "嗯……";
 				mes "If you mention";
 				mes "my name, that guy";
 				mes "might give you a discount.";
@@ -2315,7 +2315,7 @@ ayo_in01,145,163,3	script	Cook#ayo	839,{
 				close;
 			}
 			mes "[Mali the Spicy]";
-			mes "Huh...?";
+			mes "咦……？";
 			mes "What did you do";
 			mes "with the Shrimps?";
 			mes "You didn't eat them";
@@ -2384,7 +2384,7 @@ ayo_in01,145,163,3	script	Cook#ayo	839,{
 				close;
 			}
 			mes "[Mali the Spicy]";
-			mes "Huh...?";
+			mes "咦……？";
 			mes "What did you";
 			mes "do with Lemons?";
 			mes "You didn't eat them";
@@ -2392,7 +2392,7 @@ ayo_in01,145,163,3	script	Cook#ayo	839,{
 			close;
 		}
 		mes "[Mali the Spicy]";
-		mes "Alright...";
+		mes "好吧……";
 		mes "I'm counting on you";
 		mes "to get the best Lemons";
 		mes "from the guy that owns that tree.";
@@ -2426,7 +2426,7 @@ ayo_in01,145,163,3	script	Cook#ayo	839,{
 				delitem 7286,30; //Chilli
 				emotion ET_SURPRISE;
 				mes "[Mali the Spicy]";
-				mes "Now...";
+				mes "所以……";
 				mes "Everything is all set!";
 				mes "Before we start, let me";
 				mes "check the materials.";
@@ -2436,7 +2436,7 @@ ayo_in01,145,163,3	script	Cook#ayo	839,{
 				mes "Fish sauce and other little things...";
 				next;
 				mes "[Mali the Spicy]";
-				mes "Perfect!";
+				mes "完美！";
 				mes "Shall we begin?";
 				next;
 				mes "^FF0000*Tuk*^000000";
@@ -2505,13 +2505,13 @@ ayo_in01,145,163,3	script	Cook#ayo	839,{
 			close;
 		}
 		mes "[Mali the Spicy]";
-		mes "Hmm...";
+		mes "嗯……";
 		mes "You seem to be carrying too many things. Why don't you free up some space in your inventory first, and then come back?";
 		close;
 	}
 	emotion ET_KEK;
 	mes "[Mali the Spicy]";
-	mes "Ah...!";
+	mes "啊……！";
 	mes "So busy, so busy!";
 	mes "My customers never get tired of";
 	mes "the taste of my Tom Yum Goong!";
@@ -2521,8 +2521,8 @@ ayo_in01,145,163,3	script	Cook#ayo	839,{
 
 ayothaya,153,86,5	script	Thongpool#ayo	843,{
 	if ((MaxWeight-Weight) < 2000 || checkweight(1201,1) == 0) {
-		mes "- Wait a minute! -";
-		mes "- Currently you're carrying -";
+		mes "－請等一下！－";
+		mes "－你目前攜帶的物品－";
 		mes "- too many items with you. -";
 		mes "- Please enlighten your weight -";
 		mes "- and try again. -";
@@ -2554,7 +2554,7 @@ ayothaya,153,86,5	script	Thongpool#ayo	843,{
 			mes "Oh yes, you will need 20 Shrimps for Ms. Mali's Tom Yum Goong.";
 			mes "I'll even give you a discount:";
 			mes "11,000 zeny for 20 shrimps.";
-			mes "What do you say?";
+			mes "你覺得如何？";
 			next;
 			if (select("I will take them.:I could get 100 Jellopies for that much!") == 1) {
 				if (Zeny > 10999) {
@@ -2569,14 +2569,14 @@ ayothaya,153,86,5	script	Thongpool#ayo	843,{
 						close;
 					}
 					mes "[Thongpool]";
-					mes "Awww...";
+					mes "哎呀……";
 					mes "You're carrying too much stuff with you. I don't think you can carry more than what you have right now.";
 					close;
 				}
 				mes "[Thongpool]";
-				mes "Awww...";
+				mes "哎呀……";
 				mes "You don't have";
-				mes "enough money.";
+				mes "足夠的錢。";
 				close;
 			}
 			mes "[Thongpool]";
@@ -2585,7 +2585,7 @@ ayothaya,153,86,5	script	Thongpool#ayo	843,{
 			close;
 		}
 		mes "[Thongpool]";
-		mes "What...?";
+		mes "什麼……？";
 		mes "Do you think";
 		mes "it's expensive?";
 		mes "But the fantastic taste";
@@ -2594,7 +2594,7 @@ ayothaya,153,86,5	script	Thongpool#ayo	843,{
 		close;
 	} else if (tomyumgoong == 3) {
 		mes "[Thongpool]";
-		mes "Mmm...?";
+		mes "嗯……？";
 		mes "Did you need";
 		mes "more Shrimps?";
 		mes "Would you like";
@@ -2611,14 +2611,14 @@ ayothaya,153,86,5	script	Thongpool#ayo	843,{
 					close;
 				}
 				mes "[Thongpool]";
-				mes "Awww...";
+				mes "哎呀……";
 				mes "You're carrying too much stuff with you. I don't think you can carry more than what you have right now.";
 				close;
 			}
 			mes "[Thongpool]";
-			mes "Awww...";
+			mes "哎呀……";
 			mes "You don't have";
-			mes "enough money.";
+			mes "足夠的錢。";
 			close;
 		}
 		mes "[Thongpool]";
@@ -2634,8 +2634,8 @@ ayothaya,153,86,5	script	Thongpool#ayo	843,{
 
 ayothaya,121,240,7	script	Mr. Jun#ayo	842,1,1,{
 	if (MaxWeight - Weight < 2000 || checkweight(1201,1) == 0) {
-		mes "- Wait a minute! -";
-		mes "- Currently you're carrying -";
+		mes "－請等一下！－";
+		mes "－你目前攜帶的物品－";
 		mes "- too many items with you. -";
 		mes "- Please enlighten your weight -";
 		mes "- and try again. -";
@@ -2682,8 +2682,8 @@ ayothaya,121,240,7	script	Mr. Jun#ayo	842,1,1,{
 
 OnTouch_:
 	if (MaxWeight - Weight < 2000 || checkweight(1201,1) == 0) {
-		mes "- Wait a minute! -";
-		mes "- Currently you're carrying -";
+		mes "－請等一下！－";
+		mes "－你目前攜帶的物品－";
 		mes "- too many items with you. -";
 		mes "- Please enlighten your weight -";
 		mes "- and try again. -";
@@ -2698,7 +2698,7 @@ OnTouch_:
 		next;
 		if (select("I need some Lemons.:No, thanks.") == 1) {
 			mes "[Mr. Jun]";
-			mes "Umm...";
+			mes "嗯……";
 			mes "Lemons?";
 			mes "As you see, I have plenty";
 			mes "of Lemons on my tree.";
@@ -2726,12 +2726,12 @@ OnTouch_:
 				next;
 				mes "[Mr. Jun]";
 				mes "Hahahaha~!";
-				mes "What do you say?";
+				mes "你覺得如何？";
 				mes "Would you like to try?";
 				next;
 				if (select("Sure, why not!:No, thanks.") == 1) {
 					mes "[Mr. Jun]";
-					mes "Good!";
+					mes "很好！";
 					mes "The game I want us";
 					mes "to play is an easy";
 					mes "children's game.";
@@ -2751,10 +2751,10 @@ OnTouch_:
 					mes "Alright, if you win";
 					mes "^3131FF3^000000 out of ^3131FF5^000000 matches,";
 					mes "The Lemons are yours.";
-					mes "Are you ready?";
+					mes "你準備好了嗎？";
 					next;
 					mes "[Mr. Jun]";
-					mes "Okay...";
+					mes "好的……";
 					mes "As you kids say,";
 					mes "^990000Let's get eXtreme!^000000";
 					next;
@@ -2799,7 +2799,7 @@ OnTouch_:
 									set @pc_score,@pc_score + 1;
 									set @user_score,@user_score + 1;
 									mes "[Mr. Jun]";
-									mes "What...?";
+									mes "什麼……？";
 									mes "I don't believe it!";
 									mes "Bah.. !";
 									next;
@@ -2812,7 +2812,7 @@ OnTouch_:
 									set @pc_score,@pc_score + 1;
 									set @user_score,@user_score + 1;
 									mes "[Mr. Jun]";
-									mes "No...!";
+									mes "不……！";
 									mes "Sacrilege!";
 									next;
 								}
@@ -2843,8 +2843,8 @@ OnTouch_:
 									emotion ET_WRAP, playerattached();
 									set @pc_score,@pc_score + 1;
 									mes "[Mr. Jun]";
-									mes "Heh heh~";
-									mes "Young fool!";
+									mes "嘿嘿～";
+									mes "小傻瓜！";
 									next;
 								}
 								else if (.@jun_mark == 2) {
@@ -2893,7 +2893,7 @@ OnTouch_:
 						next;
 						emotion ET_THINK;
 						mes "[Mr. Jun]";
-						mes "Hmm...";
+						mes "嗯……";
 						mes "Looks like you need a lot of them. Oh well, that's fine with me. I had a good time with you.";
 						next;
 						mes "[Mr. Jun]";
@@ -2916,7 +2916,7 @@ OnTouch_:
 				close;
 			}
 			mes "[Mr. Jun]";
-			mes "Hmm...";
+			mes "嗯……";
 			mes "Now what can";
 			mes "I possibly do";
 			mes "with all these";
@@ -2924,7 +2924,7 @@ OnTouch_:
 			close;
 		}
 		mes "[Mr. Jun]";
-		mes "Feel free to";
+		mes "歡迎隨時";
 		mes "ask me for help";
 		mes "any time, okay?";
 		close;
@@ -2938,7 +2938,7 @@ ayothaya,213,94,7	script	Merchant#ayo	841,{
 	if (tomyumgoong == 6) {
 		mes "[Merchant Thongdum]";
 		mes "Hello, there~";
-		mes "Are you looking for";
+		mes "你正在尋找";
 		mes "ingredients to make";
 		mes "Tom Yum Goong?";
 		next;
@@ -2964,8 +2964,8 @@ ayothaya,213,94,7	script	Merchant#ayo	841,{
 					close;
 				}
 				mes "[Merchant Thongdum]";
-				mes "Uh oh...";
-				mes "It looks like";
+				mes "哎呀……";
+				mes "看起來";
 				mes "you're carrying";
 				mes "too much stuff";
 				mes "right now.";
@@ -3003,7 +3003,7 @@ ayothaya,213,94,7	script	Merchant#ayo	841,{
 		mes "Would you like to";
 		mes "buy some more Chilis?";
 		next;
-		if (select("No, thanks.:Yes, please.") == 1) {
+		if (select("不用了，謝謝。:好的，麻煩你。") == 1) {
 			mes "[Merchant Thongdum]";
 			mes "Fare well~";
 			close;
@@ -3013,13 +3013,13 @@ ayothaya,213,94,7	script	Merchant#ayo	841,{
 				set Zeny, Zeny-2000;
 				getitem 7286,30; //Chilli
 				mes "[Merchant Thongdum]";
-				mes "Thank you,";
+				mes "謝謝你，";
 				mes "come again!";
 				close;
 			}
 			mes "[Merchant Thongdum]";
-			mes "Uh oh...";
-			mes "It looks like";
+			mes "哎呀……";
+			mes "看起來";
 			mes "you're carrying";
 			mes "too much stuff";
 			mes "right now.";

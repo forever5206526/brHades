@@ -74,7 +74,7 @@ alberta,26,229,0	script	Kafra Employee#bunny	83,{
 			set BUNYBND,0;
 			next;
 			mes "[Kafra Employee]";
-			mes "Thank you for";
+			mes "感謝你";
 			mes "participating in this";
 			mes "special event and your";
 			mes "continued patronage";
@@ -135,7 +135,7 @@ L_Info:
 	mes "1 Pearl.";
 	next;
 	mes "[Kafra Employee]";
-	mes "When you're ready,";
+	mes "等你準備好了，";
 	mes "come back and bring";
 	mes "those items to me.";
 	mes "(Sponsored by the";

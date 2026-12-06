@@ -297,17 +297,17 @@ static void display_title(void) {
 	const char* git = get_git_hash();
 
 	ShowMessage("\n");
-	ShowMessage("" CL_PASS "     " CL_BOLD "                                                                    " CL_PASS"" CL_CLL "" CL_NORMAL "\n");
-	ShowMessage("" CL_PASS "     " CL_BT_WHITE "                                                                " CL_PASS "" CL_CLL "" CL_NORMAL "\n");
-	ShowMessage("" CL_PASS "     " CL_BOLD "          __          __   __            __                         " CL_PASS "" CL_CLL "" CL_NORMAL "\n");
-	ShowMessage("" CL_PASS "     " CL_BOLD "         / /    _____/ /  / / ___   ____/ /___   ___                " CL_PASS "" CL_CLL "" CL_NORMAL "\n");
-	ShowMessage("" CL_PASS "     " CL_BOLD "        / __ \\ / ___/ /__/ // __ \\ / __  // __ \\/ _ \\ _         " CL_PASS "" CL_CLL "" CL_NORMAL "\n");
-	ShowMessage("" CL_PASS "     " CL_BOLD "       / / / // /  / ___  // /_/ // /_/ // /_/_/ /\\  / \\          " CL_PASS "" CL_CLL "" CL_NORMAL "\n");
-	ShowMessage("" CL_PASS "     " CL_BOLD "       \\____//_/  /_/ /__/ \\____//_____/ \\___\\ \\_\\ \\___/     " CL_PASS "" CL_CLL "" CL_NORMAL "\n");
-	ShowMessage("" CL_PASS "     " CL_BOLD "                                                                    " CL_PASS "" CL_CLL "" CL_NORMAL "\n");
-	ShowMessage("" CL_PASS "     " CL_GREEN "                                                                   " CL_PASS "" CL_CLL "" CL_NORMAL "\n");
-	ShowMessage("" CL_PASS "     " CL_BOLD "                                                                    " CL_PASS "" CL_CLL "" CL_NORMAL "\n");
-
+	ShowMessage("" CL_BG_RED "     " CL_BOLD "                                                                     " CL_BT_WHITE CL_CLL CL_NORMAL "\n");
+	ShowMessage("" CL_BG_RED "     " CL_BT_WHITE "                    HadePanda 開發團隊呈獻                   " CL_BT_WHITE CL_CLL CL_NORMAL "\n");
+	ShowMessage("" CL_BG_RED "     " CL_BT_WHITE "      #   #   ###   ####  #####   ####   ###  #   #  ####   ###       " CL_BT_WHITE CL_CLL CL_NORMAL "\n");
+	ShowMessage("" CL_BG_RED "     " CL_BT_WHITE "      #   #  #   #  #   # #       #   # #   # ##  # #   # #   #      " CL_BT_WHITE CL_CLL CL_NORMAL "\n");
+	ShowMessage("" CL_BG_RED "     " CL_BT_WHITE "      #####  #####  #   # ####    ####  ##### # # # #   # #####      " CL_BT_WHITE CL_CLL CL_NORMAL "\n");
+	ShowMessage("" CL_BG_RED "     " CL_BT_WHITE "      #   #  #   #  #   # #       #     #   # #  ## #   # #   #      " CL_BT_WHITE CL_CLL CL_NORMAL "\n");
+	ShowMessage("" CL_BG_RED "     " CL_BT_WHITE "      #   #  #   #  ####  #####   #     #   # #   # ####  #   #      " CL_BT_WHITE CL_CLL CL_NORMAL "\n");
+	ShowMessage("" CL_BG_RED "     " CL_BT_WHITE "                                                                     " CL_BT_WHITE CL_CLL CL_NORMAL "\n");
+	ShowMessage("" CL_BG_RED "     " CL_GREEN "                    仙境傳說線上  |  自訂核心                  " CL_BT_WHITE CL_CLL CL_NORMAL "\n");
+	ShowMessage("" CL_BG_RED "     " CL_BOLD "                                                                     " CL_BT_WHITE CL_CLL CL_NORMAL "\n");
+	ShowMessage("\n");
 	if( svn[0] != UNKNOWN_VERSION )
 		ShowInfo("SVN 修訂版：'" CL_WHITE "%s" CL_RESET "'\n", svn);
 	else if( git[0] != UNKNOWN_VERSION )

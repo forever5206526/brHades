@@ -4,6 +4,13 @@
 
 #include "clif.hpp"
 
+#include <chrono>
+#include <deque>
+#include <mutex>
+#include <set>
+#include <string_view>
+#include <thread>
+#include <tuple>
 #include <cstdarg>
 #include <cstdio>
 #include <cstdlib>
@@ -12,6 +19,7 @@
 #include <unordered_set>
 
 #include <common/conf.hpp>
+#include <common/encoding.hpp>
 #include <common/cbasetypes.hpp>
 #include <common/ers.hpp>
 #include <common/grfio.hpp>
@@ -86,7 +94,6 @@ unsigned long color_table[COLOR_MAX];
 static bool clif_session_isValid(map_session_data *sd);
 static void clif_loadConfirm( map_session_data *sd );
 static void clif_favorite_item( map_session_data& sd, uint16 index );
-void clif_parse_apitranslate(map_session_data& sd, const std::string text, const uint32 npcid, const int16 header);
 
 #if PACKETVER >= 20150513
 enum mail_type {
@@ -284,12 +291,12 @@ int32 clif_setip(const char* ip) {
 	char ip_str[16];
 	map_ip = host2ip(ip);
 	if (!map_ip) {
-		ShowWarning("Failed to Resolve Map Server Address! (%s)\n", ip);
+		ShowWarning("無法解析地圖伺服器位址！(%s)\n", ip);
 		return 0;
 	}
 
 	safestrncpy(map_ip_str, ip, sizeof(map_ip_str));
-	ShowInfo("Map Server IP Address : '" CL_WHITE "%s" CL_RESET "' -> '" CL_WHITE "%s" CL_RESET "'.\n", ip, ip2str(map_ip, ip_str));
+	ShowInfo("地圖伺服器 IP 位址：'" CL_WHITE "%s" CL_RESET "' -> '" CL_WHITE "%s" CL_RESET "'\n", ip, ip2str(map_ip, ip_str));
 	return 1;
 }
 
@@ -300,7 +307,7 @@ void clif_setbindip(const char* ip)
 		char ip_str[16];
 		ShowInfo("Map Server Bind IP Address : '" CL_WHITE "%s" CL_RESET "' -> '" CL_WHITE "%s" CL_RESET "'.\n", ip, ip2str(bind_ip, ip_str));
 	} else {
-		ShowWarning("Failed to Resolve Map Server Address! (%s)\n", ip);
+		ShowWarning("無法解析地圖伺服器位址！(%s)\n", ip);
 	}
 }
 
@@ -2495,23 +2502,18 @@ void clif_parse_NPCMarketPurchase(int32 fd, map_session_data *sd) {
 /// - if set to clear on next mes, clear contents
 /// - append this text
 void clif_scriptmes( map_session_data& sd, uint32 npcid, const char *mes ){
+	std::string translated_message;
 	PACKET_ZC_SAY_DIALOG* p = reinterpret_cast<PACKET_ZC_SAY_DIALOG*>( packet_buffer );
 
 	if(util::ansi_or_utf_check(mes,npcid))
-		ShowDebug("[brHades] Atencao: o npc: '%s' contem caracteres fora do padrao ANSI. Considere salvar o arquivo como ANSI. \n", map_id2nd(npcid)->name );
+		ShowDebug("[HadePanda] 注意：NPC： '%s' 含有非 ANSI 字元，請考慮將檔案儲存為 ANSI 編碼。 \n", map_id2nd(npcid)->name );
 
-#ifdef TRANSLATION_API
-	if(sd.translation_api.translate_langtype != "en"){
-		if(mes[0] != '[')
-		{
-			std::string result = map_get_translate(mes, sd.translation_api.translate_langtype);
-			if (!result.empty())
-				mes = std::move(result.c_str());
-			else{
-				std::thread thread(clif_parse_apitranslate, std::ref(sd), mes, npcid, HEADER_ZC_SAY_DIALOG);
-				thread.detach(); // Detach the thread to run independently
-				return;
-			}
+#ifdef HADEPANDA_NPC_TRANSLATION_CACHE
+	if (mes[0] != '[') {
+		std::string result = map_get_translate(mes, "zh-TW");
+		if (!result.empty()) {
+			translated_message = std::move(result);
+			mes = translated_message.c_str();
 		}
 	}
 #endif
@@ -2674,6 +2676,7 @@ void clif_sendfakenpc( map_session_data& sd, uint32 npcid ){
 ///    Which suggests their have intertwined behavior. (probably the mouse targeting)
 /// TODO investigate behavior of other windows [FlavioJS]
 void clif_scriptmenu( map_session_data& sd, uint32 npcid, const char* mes ){
+	std::string translated_message;
 	struct block_list *bl = nullptr;
 	
 	if (!sd.state.using_fake_npc && (npcid == fake_nd->bl.id || ((bl = map_id2bl(npcid)) && (bl->m!=sd.bl.m ||
@@ -2681,17 +2684,11 @@ void clif_scriptmenu( map_session_data& sd, uint32 npcid, const char* mes ){
 	   bl->y<sd.bl.y-AREA_SIZE-1 || bl->y>sd.bl.y+AREA_SIZE+1))))
 	   clif_sendfakenpc( sd, npcid );
 
-#ifdef TRANSLATION_API
-	if(sd.translation_api.translate_langtype != "en"){
-			std::string result = map_get_translate(mes, sd.translation_api.translate_langtype);
-			if(result.empty())
-			{
-				std::thread thread(clif_parse_apitranslate, std::ref(sd), mes, npcid, HEADER_ZC_MENU_LIST);
-				thread.detach(); // Detach the thread to run independently
-				return;
-			}
-			else
-				mes = std::move(result.c_str());
+#ifdef HADEPANDA_NPC_TRANSLATION_CACHE
+	std::string result = map_get_translate(mes, "zh-TW");
+	if (!result.empty()) {
+		translated_message = std::move(result);
+		mes = translated_message.c_str();
 	}
 #endif
 
@@ -6949,13 +6946,6 @@ void clif_broadcast2(struct block_list* bl, const char* mes, size_t len, unsigne
 	if (len < 2)
 		return;
 
-#ifdef TRANSLATION_API
-	if(bl->type == BL_PC && reinterpret_cast<TBL_PC*>(bl)->translation_api.translate_langtype != "en"){
-			std::string result = map_get_translate(mes, reinterpret_cast<TBL_PC*>(bl)->translation_api.translate_langtype);
-			if(!result.empty())
-				mes = std::move(result.c_str());
-	}
-#endif
 
 	PACKET_ZC_BROADCAST2* p = reinterpret_cast<PACKET_ZC_BROADCAST2*>( packet_buffer );
 
@@ -10199,9 +10189,16 @@ void clif_name( struct block_list* src, struct block_list *bl, send_target targe
 				case BL_PET:
 					safestrncpy(packet.name, ((TBL_PET *)bl)->pet.name, NAME_LENGTH);
 					break;
-				case BL_NPC:
-					safestrncpy(packet.name, ((TBL_NPC *)bl)->name, NAME_LENGTH);
+				case BL_NPC: {
+					const char* npc_name = ((TBL_NPC *)bl)->name;
+#ifdef HADEPANDA_NPC_TRANSLATION_CACHE
+					std::string translated_npc_name = map_get_translate(npc_name, "zh-TW");
+					if (!translated_npc_name.empty())
+						npc_name = translated_npc_name.c_str();
+#endif
+					safestrncpy(packet.name, npc_name, NAME_LENGTH);
 					break;
+				}
 				case BL_ELEM:
 					safestrncpy(packet.name, ((TBL_ELEM *)bl)->db->name.c_str(), NAME_LENGTH);
 					break;
@@ -13475,14 +13472,7 @@ void clif_parse_NpcSelectMenu(int32 fd,map_session_data *sd){
 	if( sd->npc_idle_timer == INVALID_TIMER && !sd->state.ignoretimeout )
 		return;
 #endif
-#ifdef TRANSLATION_API
-	if(sd->st != nullptr){
-		if(sd->st->is_translating){
-			sd->translation_api.resend_state_packet = true;
-			return;
-		}
-	}
-#endif
+
 	if( (select > sd->npc_menu && select != 0xff) || select == 0 ) {
 			TBL_NPC* nd = map_id2nd(npc_id);
 			ShowWarning("Invalid menu selection on npc %d:'%s' - got %d, valid range is [%d..%d] (player AID:%d, CID:%d, name:'%s')!\n", npc_id, (nd)?nd->name:"invalid npc id", select, 1, sd->npc_menu, sd->bl.id, sd->status.char_id, sd->status.name);
@@ -13566,14 +13556,7 @@ void clif_parse_NpcCloseClicked(int32 fd,map_session_data *sd)
 		sd->idletime = last_tick;
 	}
 
-#ifdef TRANSLATION_API
-	if(sd->st != nullptr){
-		if(sd->st->is_translating){
-			sd->translation_api.resend_state_packet = true;
-			return;
-		}
-	}
-#endif
+
 
 	npc_scriptcont(sd, RFIFOL(fd,packet_db[RFIFOW(fd,0)].pos[0]), true);
 }
@@ -26097,91 +26080,6 @@ void clif_emotion_expansion_list(map_session_data *sd, std::vector<PACKET_ZC_EMO
 }
 
 
-#ifdef TRANSLATION_API
-std::string translate_api_call(map_session_data& sd, const std::string& text, const std::string& target_lang){
-
-	std::string result;
-	int estimated_time_ms = std::min(60000, static_cast<int>(text.size() * 100)); // 100 ms por caractere, máximo de 60000 ms
-	int second = estimated_time_ms / 1000;
-	std::string tempbuf = "Tranlating to: "+target_lang + ", Wait...";
-
-	if(sd.st != nullptr){
-		sd.st->is_translating = true;
-	}
-
-	clif_messagecolor_target(&sd.bl, color_table[COLOR_CYAN],tempbuf.c_str(), false, SELF, &sd);
-	clif_progressbar(&sd, strtol("#FFFFFF", (char**)nullptr, 0), second); 
-
-	char buffer[4024];
-
-#ifdef TRANSLATION_API_PY
-	std::string cmd = "python3 tools/translator.py \"" + text + "\" \"en\" \"" + target_lang + "\"";
-#else
-	std::string cmd = "translator.exe \"" + text + "\" \"en\" \"" + target_lang + "\"";
-#endif
-
-#if defined(_MSC_VER)
-	std::shared_ptr<FILE> pipe(_popen(cmd.c_str(), "r"), _pclose);
-#else
-	std::shared_ptr<FILE> pipe(popen(cmd.c_str(), "r"), pclose);
-#endif
-
-	if (pipe) {
-		while (fgets(buffer, sizeof(buffer), pipe.get()) != nullptr) {
-			result += buffer;
-		}
-		if (!result.empty() && result.back() == '\n') {
-			while(result.back() == '\n')
-				result.pop_back();
-		}
-		map_set_translate(text, target_lang, result);
-	}
-
-	if( sd.st != nullptr )
-		sd.st->is_translating = false;
-
-	clif_progressbar_abort(&sd);
-
-    if (result.empty()) 
-        return text;
-
-	return result;
-}
-
-void api_restore_npc_state(map_session_data& sd, uint16 npcid){
-	if(sd.st == nullptr || sd.st->state == END || sd.st->state == CLOSE || !sd.st->mes_active){
-		sd.translation_api.resend_state_packet = false;
-		clif_scriptclose( sd, npcid );
-	}
-	else if ((sd.st != nullptr && sd.st->state == STOP) && sd.translation_api.resend_state_packet) {
-		sd.translation_api.resend_state_packet = false;
-		clif_scriptnext( sd, npcid );
-	}
-}
-
-void clif_parse_apitranslate(map_session_data& sd, const std::string text, const uint32 npcid, const int16 header) {
-	std::unique_lock lock(sd.translation_api.api_lock);
-	switch(header){
-		case HEADER_ZC_MENU_LIST:
-		{
-			std::string result = translate_api_call(std::ref(sd), text, sd.translation_api.translate_langtype);
-			map_set_translate(text, sd.translation_api.translate_langtype, result);
-			clif_scriptmenu(std::ref(sd), npcid, text.c_str());
-			api_restore_npc_state(std::ref(sd), npcid);					
-			break;
-		}
-		case HEADER_ZC_SAY_DIALOG:
-		{
-			std::string result = translate_api_call(std::ref(sd), text, sd.translation_api.translate_langtype);
-			map_set_translate(text, sd.translation_api.translate_langtype, result);
-			clif_scriptmes(std::ref(sd), npcid, text.c_str());
-			api_restore_npc_state(std::ref(sd), npcid);		
-			break;
-		}
-		default: ShowFatalError("Packet desconhecido foi chamado no tradutor \n"); break;
-	}
-}
-#endif
 
 #if (PACKETVER_MAIN_NUM >= 20240516)
 struct e_adventure_guide
@@ -26424,12 +26322,12 @@ void packetdb_readdb(){
 #include "clif_packetdb.hpp"
 #include "clif_shuffle.hpp"
 
-	ShowStatus("Usando versao do pacote: " CL_WHITE "%d" CL_RESET ".\n", PACKETVER);
+	ShowStatus("使用封包版本： " CL_WHITE "%d" CL_RESET ".\n", PACKETVER);
 
 #ifdef PACKET_OBFUSCATION
-	ShowStatus("Ofuscacao de pacotes: " CL_GREEN "Habilitado" CL_RESET ". Chaves: " CL_WHITE "0x%08X, 0x%08X, 0x%08X" CL_RESET "\n", clif_cryptKey[0], clif_cryptKey[1], clif_cryptKey[2]);
+	ShowStatus("封包混淆： " CL_GREEN "已啟用" CL_RESET "。金鑰：" CL_WHITE "0x%08X, 0x%08X, 0x%08X" CL_RESET "\n", clif_cryptKey[0], clif_cryptKey[1], clif_cryptKey[2]);
 #else
-	ShowStatus("Ofuscacao de pacotes: " CL_RED "Desabilitado" CL_RESET ".\n");
+	ShowStatus("封包混淆： " CL_RED "已停用" CL_RESET ".\n");
 #endif
 }
 

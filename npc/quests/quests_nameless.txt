@@ -109,7 +109,7 @@ cmd_in02,174,89,7	script	Ordinary Man#pc1	97,{
 		mes "completely lost track!";
 		mes "I've got to win sometime...";
 		next;
-		select("Excuse me.");
+		select("不好意思。");
 		mes "[Larjes]";
 		mes "Oh! Uh... Hmm...";
 		mes "How may I help you?";
@@ -145,7 +145,7 @@ cmd_in02,174,89,7	script	Ordinary Man#pc1	97,{
 cmd_in02,111,52,3	script	Ordinary Man#pc2	97,{
 	if (aru_monas < 3) {
 		mes "[Larjes]";
-		mes "^666666*Sigh...*^000000";
+		mes "^666666*唉……*^000000";
 		mes "This isn't good at all.";
 		mes "I don't know what to do...";
 		close;
@@ -207,7 +207,7 @@ cmd_in02,111,52,3	script	Ordinary Man#pc2	97,{
 ra_in01,308,59,1	script	Waiter#pc	930,{
 	if (aru_monas < 7) {
 		mes "[Waiter]";
-		mes "Welcome to";
+		mes "歡迎來到";
 		mes "Rachel's Palate, one";
 		mes "of Rachel's finest and";
 		mes "most exquisite restraunts.";
@@ -224,7 +224,7 @@ ra_in01,308,59,1	script	Waiter#pc	930,{
 			next;
 			if (select("I'd like to order.:Yes, I've come for another reason.") == 1) {
 				mes "[Waiter]";
-				mes "Sure, no problem.";
+				mes "當然，沒問題。";
 				mes "Did you come alone?";
 				next;
 				select("Yes.");
@@ -750,7 +750,7 @@ ve_in,239,115,0	script	Drunkard#Aru	943,{
 
 ve_in,238,120,4	script	Drunkard#Aru1	940,{
 	mes "[Drunkard]";
-	mes "Hohohoho~";
+	mes "呵呵呵呵～";
 	mes "Oh~ Hohohoho~";
 	next;
 	mes "[" + strcharinfo(0) + "]";
@@ -1212,7 +1212,7 @@ nameless_i,259,218,3	script	Larjes#Aru	97,{
 		mes "but did you want to leave";
 		mes "this place for a while?";
 		next;
-		if(select("Yes:No")==1) {
+		if(select("是:否")==1) {
 			mes "[Larjes]";
 			mes "Alight, let's go.";
 			close2;
@@ -1230,7 +1230,7 @@ nameless_i,259,218,3	script	Larjes#Aru	97,{
 		mes "Did you still want to";
 		mes "investigate the island?";
 		next;
-		if (select("No:Yes") == 1) {
+		if (select("否:是") == 1) {
 			mes "[Larjes]";
 			mes "Alright, let's go.";
 			close2;
@@ -1256,7 +1256,7 @@ nameless_n,259,218,3	script	Larjes#Boat1	97,{
 			mes "but did you want to leave";
 			mes "this place for a while?";
 			next;
-			switch(select("Yes:No")) {
+			switch(select("是:否")) {
 			case 1:
 				mes "[Larjes]";
 				mes "Alright, let's go.";
@@ -1272,7 +1272,7 @@ nameless_n,259,218,3	script	Larjes#Boat1	97,{
 			}
 		} else {
 			mes "[Larjes]";
-			mes "I don't believe it...";
+			mes "我不敢相信……";
 			mes "That guy was Tristam III?!";
 			mes "This explains a lot, I suppose.";
 			mes "I'll report this along with the";
@@ -1301,7 +1301,7 @@ nameless_n,259,218,3	script	Larjes#Boat1	97,{
 	mes "Did you still want to";
 	mes "investigate the island?";
 	next;
-	switch(select("No:Yes")) {
+	switch(select("否:是")) {
 	case 1:
 		mes "[Larjes]";
 		mes "Alright, let's go.";
@@ -2121,7 +2121,7 @@ ra_temple,165,57,5	script	Niren#ss	915,{
 				mes "meet us in the ^3131FFSky Garden^000000.";
 				next;
 				mes "["+strcharinfo(0)+"]";
-				mes "Yes!";
+				mes "是！";
 				next;
 				mes "[High Priestess Niren]";
 				mes "We need to hurry and";
@@ -2219,7 +2219,7 @@ ra_temple,168,54,3	script	Sippie#ss	917,{
 	else if (aru_em == 11) {
 		next;
 		mes "[Sippie]";
-		mes "Excuse me, but are you";
+		mes "不好意思，請問你是";
 		mes "a friend of our pope?";
 		mes "I think I saw you talk";
 		mes "to her a while ago...";
@@ -2398,7 +2398,7 @@ moc_ruins,77,167,4	script	Foreign Merchant#aru1	880,5,5,{
 				mes "Heh, understood.";
 				mes "Now why don't you";
 				mes "speak to him now?";
-				mes "Good luck!";
+				mes "祝你好運！";
 				set aru_em,8;
 				changequest 2130,2131;
 				close;
@@ -3470,7 +3470,7 @@ comodo,224,187,3	script	Muff	86,{
 		switch(select("Accept His Request:Decline His Request")) {
 		case 1:
 			mes "[Muff]";
-			mes "Thank you so much!";
+			mes "真的非常感謝你！";
 			mes "Please talk to Inventor";
 			mes "Dorian in Izlude, and ask";
 			mes "him to restore my bond of";
@@ -3502,7 +3502,7 @@ comodo,224,187,3	script	Muff	86,{
 		switch(select("Accept His Request:Decline His Request")) {
 		case 1:
 			mes "[Muff]";
-			mes "Thank you so much!";
+			mes "真的非常感謝你！";
 			mes "Please talk to Inventor";
 			mes "Dorian in Izlude, and ask";
 			mes "him to restore my bond of";
@@ -3586,7 +3586,7 @@ comodo,224,187,3	script	Muff	86,{
 	mes "borrow from someone";
 	mes "more reputable than...";
 	mes "Well, you know my story.";
-	mes "*Sigh*";
+	mes "*唉*";
 	close;
 }
 
@@ -3671,7 +3671,7 @@ alberta,127,143,3	script	Belder	85,{
 		mes "[Belder]";
 		mes "What's with that dirty look?";
 		mes "I've got nothing to hide!";
-		mes "Can't you see that I'm";
+		mes "你沒看到我正在";
 		mes "the victim here? Me!";
 		mes "Just... Scram before you";
 		mes "make me more upset.";
@@ -4044,7 +4044,7 @@ cmd_fild01,55,160,0	script	Heap of Earth	844,{
 		mes "I shall forgive you.";
 		next;
 		mes "[Dorian]";
-		mes "Alright then. Please";
+		mes "那麼，請繼續使用";
 		mes "listen carefully this time,";
 		mes "and don't insult my pride";
 		mes "again. When you are ready,";
@@ -4645,7 +4645,7 @@ OnTouch:
 		close;
 	}
 	mes "[Dorian]";
-	mes "Who are you?";
+	mes "你是誰？";
 	mes "Don't you dare lay";
 	mes "a hand on my precious";
 	mes "masterpiece inventions! ";
@@ -4954,7 +4954,7 @@ moc_ruins,152,147,5	script	Ibrahim	732,3,3,{
 		mes "Thank God, I finally";
 		mes "have this back! Ah, and";
 		mes "as for your payment...";
-		mes "Well, I don't know if";
+		mes "嗯，我不知道是否有人";
 		mes "it's enough for what you";
 		mes "did, but I hope you like it.";
 		completequest 3118;
@@ -5280,7 +5280,7 @@ alberta,102,80,3	script	Jhonnita	86,{
 					next;
 					mes "[Jhonnita]";
 					mes "......";
-					mes "Umm...";
+					mes "嗯……";
 					next;
 					mes "[Jhonnita]";
 					mes "...........................Um.";
@@ -6031,7 +6031,7 @@ in_rogue,366,46,3	script	Rogue Investigator	828,{
 	if ((diamond_edq == 22) && (BaseJob == Job_Rogue)) {
 		mes "[Investigator]";
 		mes "Oh, remember me?";
-		mes "It's been a long time";
+		mes "我已經很久沒有";
 		mes "so I can't blame you:";
 		mes "I was there when you";
 		mes "first joined our guild!";
@@ -6317,7 +6317,7 @@ cmd_in02,69,188,1	script	Small Safe	844,{
 		close;
 	}
 	mes "[" + strcharinfo(0) + "]";
-	mes "What is this?";
+	mes "這是什麼？";
 	mes "Oh well, I don't";
 	mes "think it's important.";
 	close;
@@ -6535,7 +6535,7 @@ prontera,148,326,3	script	Chief Officer#edq	734,{
 			mes "need help to catch them.";
 			next;
 			mes "[Chief Officer]";
-			mes "If you want to learn";
+			mes "如果你想多了解";
 			mes "more about the Z Gang,";
 			mes "I suggest talking to";
 			mes "a knight named Valdes.";
@@ -6872,7 +6872,7 @@ OnTouch:
 		mes "Why should I even care";
 		mes "about them?! They're not";
 		mes "my problem anymore...";
-		mes "^666666*Hiccup*^000000";
+		mes "^666666*打嗝*^000000";
 		close;
 	}
 	end;
@@ -7580,7 +7580,7 @@ payon,244,62,3	script	Moonho Ahn	897,{
 					mes "and its authenticity.";
 					next;
 					mes "[" + strcharinfo(0) + "]";
-					mes "Thank you so much";
+					mes "非常感謝你";
 					mes "for the fun game!";
 					mes "I better get going now,";
 					mes "but maybe we can play";
@@ -7717,7 +7717,7 @@ payon,244,62,3	script	Moonho Ahn	897,{
 						mes "and its authenticity.";
 						next;
 						mes "[" + strcharinfo(0) + "]";
-						mes "Thank you so much";
+						mes "非常感謝你";
 						mes "for the fun game!";
 						mes "I better get going now,";
 						mes "but maybe we can play";
@@ -7963,7 +7963,7 @@ payon,192,176,3	script	Gooho Ahn	903,{
 			mes "^0000ffwlil eb kckide on htier ssa!^000000";
 			next;
 			mes "[" + strcharinfo(0) + "]";
-			mes "What...?";
+			mes "什麼……？";
 			next;
 			mes "[Gooho Ahn] ";
 			mes "That's the nature";
@@ -8692,7 +8692,7 @@ z_agit,97,101,3	script	Louis	931,{
 		mes "spawn minions of doom!";
 		next;
 		mes "[" + strcharinfo(0) + "]";
-		mes "I don't think";
+		mes "我想我們";
 		mes "they're coming.";
 		next;
 		mes "[Louis]";
@@ -8773,7 +8773,7 @@ OnInit:
 z_agit,99,101,3	script	Martha	101,{
 	if (checkweight(907,200) == 0) {
 		mes "[Martha]";
-		mes "Hey, you're carrying";
+		mes "嘿，你攜帶的";
 		mes "too much stuff. You'd";
 		mes "better put some of your";
 		mes "items away first in Kafra";
@@ -8815,7 +8815,7 @@ z_agit,99,101,3	script	Martha	101,{
 		mes "spawn minions of doom!";
 		next;
 		mes "[" + strcharinfo(0) + "]";
-		mes "I don't think";
+		mes "我想我們";
 		mes "they're coming.";
 		next;
 		mes "[Louis]";
@@ -8935,7 +8935,7 @@ z_agit,95,101,3	script	Catfoii	876,{
 		mes "spawn minions of doom!";
 		next;
 		mes "[" + strcharinfo(0) + "]";
-		mes "I don't think";
+		mes "我想我們";
 		mes "they're coming.";
 		next;
 		mes "[Louis]";
@@ -9637,7 +9637,7 @@ morocc,102,298,3	script	Man#zgang	98,{
 	}
 	else if ((treasure_nd == 9) || (treasure_nd == 10)) {
 		mes "[Man]";
-		mes "Now that I think about it,";
+		mes "現在仔細想想，";
 		mes "maybe the treasure can be";
 		mes "obtained by two people?";
 		mes "I mean, they planned for";
@@ -10317,7 +10317,7 @@ alberta_in,70,109,5	script	Shaman	788,{
 		mes "Remember the items";
 		mes "I tell you to bring, and";
 		mes "come back with them";
-		mes "as quickly as you can!";
+		mes "把這些材料收集齊全！";
 		mes "Both of our lives are in";
 		mes "danger until you do!";
 		next;
@@ -10538,7 +10538,7 @@ alberta_in,70,109,5	script	Shaman	788,{
 	}
 	else {
 		mes "[Shaman]";
-		mes "It's been a long time";
+		mes "我已經很久沒有";
 		mes "since I've done these";
 		mes "rituals. I feel thoroughly";
 		mes "drained of my spiritual energy.";
@@ -10611,7 +10611,7 @@ yuno_in04,38,48,3	script	Archeologist	55,{
 				close;
 			case 2:
 				mes "[Archeologist]";
-				mes "Wow...";
+				mes "哇……";
 				mes "That jewel sure";
 				mes "is freakin' huge...";
 				close;
@@ -10868,7 +10868,7 @@ prontera,140,304,5	script	Old Soldier	901,{
 			switch(select("I feel so sorry for him.:Do you believe the jewel is really cursed?")) {
 			case 1:
 				mes "[Retired Soldier]";
-				mes "Well...";
+				mes "嗯……";
 				mes "I don't know what to tell";
 				mes "you. I mean, you can't really";
 				mes "put the blame on anybody.";
@@ -11202,7 +11202,7 @@ gef_fild08,182,185,0	script	The Wanderer	739,{
 		next;
 		emotion ET_THINK;
 		mes "[The Wanderer]";
-		mes "I'm not sure what";
+		mes "我不太清楚你";
 		mes "happened. There was";
 		mes "blood coming into my eyes...";
 		mes "I remember slashing, and";
@@ -11284,7 +11284,7 @@ gef_fild08,182,185,0	script	The Wanderer	739,{
 		next;
 		emotion ET_THINK;
 		mes "[The Wanderer]";
-		mes "I'm not sure what";
+		mes "我不太清楚你";
 		mes "happened. There was";
 		mes "blood coming into my eyes...";
 		mes "I remember slashing, and";
@@ -11321,7 +11321,7 @@ gef_fild08,182,185,0	script	The Wanderer	739,{
 		next;
 		emotion ET_THINK;
 		mes "[The Wanderer]";
-		mes "I'm not sure what";
+		mes "我不太清楚你";
 		mes "happened. There was";
 		mes "blood coming into my eyes...";
 		mes "I remember slashing, and";
@@ -11346,7 +11346,7 @@ gef_fild08,182,185,0	script	The Wanderer	739,{
 	}
 	else if (jewel_nd == 29) {
 		mes "[The Wanderer]";
-		mes "Leave me alone!";
+		mes "別煩我！";
 		close;
 	}
 	else if (jewel_nd > 29) {
@@ -11955,7 +11955,7 @@ geffen,91,36,5	script	Rogue Guild Agent#nd1	828,{
 		mes "take a look-see~";
 		next;
 		mes "[Agent]";
-		mes "Umm...";
+		mes "嗯……";
 		next;
 		if (zdan_edq > 12) {
 			mes "[Agent]";
@@ -12254,7 +12254,7 @@ payon,209,44,5	script	Rogue Guild Agent#nd2	828,{
 		mes "That guy's a moron!";
 		next;
 		mes "[Agent]";
-		mes "Uh...";
+		mes "呃……";
 		mes "You mind reading";
 		mes "this note to me?";
 		set rumour_nd,7;
@@ -12275,7 +12275,7 @@ payon,209,44,5	script	Rogue Guild Agent#nd2	828,{
 			close;
 		case 2:
 			mes "[Agent]";
-			mes "You...";
+			mes "你……";
 			mes "You can't read either?";
 			next;
 			mes "[Agent]";
@@ -12312,7 +12312,7 @@ payon,209,44,5	script	Rogue Guild Agent#nd2	828,{
 			close;
 		case 2:
 			mes "[Agent]";
-			mes "You...";
+			mes "你……";
 			mes "You can't read either?";
 			next;
 			mes "[Agent]";
@@ -12462,7 +12462,7 @@ payon,209,44,5	script	Rogue Guild Agent#nd2	828,{
 	}
 	else if (rumour_nd == 11) {
 		mes "[Agent]";
-		mes "Hey, you know what?";
+		mes "嘿，你知道嗎？";
 		mes "The well water is still";
 		mes "black. That means...";
 		mes "If the herb we used is";
@@ -12519,7 +12519,7 @@ payon,209,44,5	script	Rogue Guild Agent#nd2	828,{
 		mes "[Agent]";
 		mes "Everything's ready";
 		mes "except for the Alcohol.";
-		mes "Did you bring it?";
+		mes "你帶來了嗎？";
 		next;
 		if (countitem(970) > 0) {
 			mes "[Agent]";
@@ -12542,7 +12542,7 @@ payon,209,44,5	script	Rogue Guild Agent#nd2	828,{
 		mes "[Agent]";
 		mes "Everything's ready";
 		mes "except for the Alcohol.";
-		mes "Did you bring it?";
+		mes "你帶來了嗎？";
 		next;
 		if (countitem(970) > 0) {
 			mes "[Agent]";
@@ -12759,7 +12759,7 @@ comodo,233,199,5	script	Rogue Guild Agent#nd3	810,{
 			close;
 		case 2:
 			mes "[Agent]";
-			mes "What do you think";
+			mes "你覺得我們這座城市";
 			mes "you're doin'? I'm";
 			mes "pretty insulted, seeing";
 			mes "as you're all defiant like";
@@ -12792,7 +12792,7 @@ comodo,233,199,5	script	Rogue Guild Agent#nd3	810,{
 			(countitem(5176) > 0) || (countitem(5203) > 0) || (countitem(5098) > 0) || (countitem(5121) > 0) || 
 			(countitem(5130) > 0) || (countitem(5177) > 0) || (countitem(5169) > 0) || (countitem(5143) > 0)) {
 				mes "[Agent]";
-				mes "Excellent!";
+				mes "太好了！";
 				next;
 				mes "[Agent]";
 				mes "Look, I know I gave you";
@@ -13042,7 +13042,7 @@ morocc,116,39,3	script	Rogue Guild Agent#nd4	779,{
 		next;
 		mes "[Agent]";
 		mes "What are you?";
-		mes "Get lost!";
+		mes "滾開！";
 		close;
 	}
 }

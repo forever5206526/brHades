@@ -63,7 +63,7 @@ yuno,164,200,4	script	Noyee#G	101,{
 
 que_god01,98,98,4	script	Manager#G	69,{
 	if (checkweight(908,500) == 0) {
-		mes "^3355FFWait a second! Right now, you're carrying too many items with you. Please come back after putting some of your things into Kafra Storage.^000000";
+		mes "^3355FF等一下！你目前攜帶的物品太多了。請先將部分物品存入卡普拉倉庫，再回來找我。^000000";
 		close;
 	}
 	if (BaseLevel < 70) {
@@ -133,7 +133,7 @@ que_god01,98,98,4	script	Manager#G	69,{
 				mes "Let me give you a temporary admission pass. Thank you";
 				mes "so much for your help~";
 				next;
-				mes "^3355FFYou've received";
+				mes "^3355FF你收到了";
 				mes "a temporary";
 				mes "admission pass.^000000";
 				set god_sl_1,2;
@@ -174,7 +174,7 @@ que_god01,98,98,4	script	Manager#G	69,{
 		else if (god_sl_1 == 50) {
 			cutin "god_kukur02",2;
 			mes "[Cukure]";
-			mes "Ah...";
+			mes "啊……";
 			mes "You really helped us out a lot. Thank you for all you have done.";
 			next;
 			mes "[Cukure]";
@@ -437,7 +437,7 @@ que_god01,98,98,4	script	Manager#G	69,{
 			mes "Ah, I'll also need to take back that temporary pass I gave to you. I'm sorry, but it's protocol we have to follow...";
 			next;
 			mes "[Cukure]";
-			mes "Once again,";
+			mes "再一次，";
 			mes "thank you for";
 			mes "all your help~";
 			close2;
@@ -525,7 +525,7 @@ que_god01,66,125,6	script	Researcher#G1	89,{
 				mes "But if you don't mind helping us out by doing little, menial tasks, then it'd probably bring some relief to our workload.";
 				next;
 				mes "[Hallandaute]";
-				mes "Now...";
+				mes "所以……";
 				mes "What would be";
 				mes "a good job for you?";
 				mes "Let me think...";
@@ -553,7 +553,7 @@ que_god01,66,125,6	script	Researcher#G1	89,{
 				}
 				else if (metto_q < 9) {
 					mes "[Hallandaute]";
-					mes "Hmmm...";
+					mes "嗯……";
 					mes "So how's Metto?";
 					mes "Hmm? It seems like";
 					mes "he has changed...";
@@ -561,7 +561,7 @@ que_god01,66,125,6	script	Researcher#G1	89,{
 				}
 				else {
 					mes "[Hallandaute]";
-					mes "Hmmm...";
+					mes "嗯……";
 					mes "So how's Metto?";
 					next;
 					mes "[Hallandaute]";
@@ -580,7 +580,7 @@ que_god01,66,125,6	script	Researcher#G1	89,{
 			else if (god_sl_2 == 2) {
 				if (rand(1,10) == 7) {
 					mes "[Hallandaute]";
-					mes "Ah...";
+					mes "啊……";
 					mes "You came back.";
 					mes "Alright, let me give you the gist of what I'm researching.";
 					next;
@@ -588,7 +588,7 @@ que_god01,66,125,6	script	Researcher#G1	89,{
 					mes "I'm trying to learn more about the '^FF0000Wheel of the Unknown^000000,' which was discovered to be a piece of the artifact known as ^FF0000Sleipnir^000000.";
 					next;
 					mes "[Hallandaute]";
-					mes "It looks like";
+					mes "看起來";
 					mes "a normal cogwheel...";
 					mes "But I can't figure out how it's supposed to work.";
 					next;
@@ -636,7 +636,7 @@ que_god01,66,125,6	script	Researcher#G1	89,{
 			}
 			else {
 				mes "[Hallandaute]";
-				mes "Hmmm...";
+				mes "嗯……";
 				mes "How does this work?";
 				mes "There's still too much we don't know about the godly artifacts. ^333333*Sigh*^000000";
 				close;
@@ -683,15 +683,15 @@ que_god01,11,136,6	script	Researcher#G2	742,{
 				mes "[Aadin]";
 				mes "^333333*Yawn~*^000000";
 				mes "Hmmmmm?";
-				mes "Ah...";
+				mes "啊……";
 				next;
 				mes "[Aadin]";
-				mes "Nice to meet you.";
+				mes "很高興認識你。";
 				mes "You're the temporary assistant, right? That's great, all of us are having a hard time working";
 				mes "without much help.";
 				next;
 				mes "[Aadin]";
-				mes "Okay...";
+				mes "好的……";
 				mes "Let me explain";
 				mes "to you the project";
 				mes "that I'm working on.";
@@ -731,7 +731,7 @@ que_god01,11,136,6	script	Researcher#G2	742,{
 			}
 			else if (god_sl_2 == 1) {
 				mes "[Aadin]";
-				mes "Mmm...?";
+				mes "嗯……？";
 				mes "You haven't left for Payon yet to find the man who knows of Sleipnir's origin?";
 				next;
 				mes "[Aadin]";
@@ -749,7 +749,7 @@ que_god01,11,136,6	script	Researcher#G2	742,{
 				mes "I know it'd be much easier if this tale was already written, but you must understand that many stories regarding the gods are only orally transmitted.";
 				next;
 				mes "[Aadin]";
-				mes "Alright,";
+				mes "好吧，";
 				mes "I'm listening.";
 				mes "Please let me";
 				mes "know what you've learned.";
@@ -805,7 +805,7 @@ que_god01,11,136,6	script	Researcher#G2	742,{
 				mes "I know it'd be much easier if this tale was already written, but you must understand that many stories regarding the gods are only orally transmitted.";
 				next;
 				mes "[Aadin]";
-				mes "Alright,";
+				mes "好吧，";
 				mes "I'm listening.";
 				mes "Please let me";
 				mes "know what you've learned.";
@@ -842,7 +842,7 @@ que_god01,11,136,6	script	Researcher#G2	742,{
 					break;
 				case 2:
 					mes "[Aadin]";
-					mes "Ah~";
+					mes "啊～";
 					mes "I stand corrected.";
 					mes "Thank you for pointing";
 					mes "out my error in judgment.";
@@ -940,8 +940,8 @@ que_god01,55,47,3	script	Researcher#G3	803,{
 			}
 			else if (god_sl_2 == 1) {
 				mes "[Kurdt]";
-				mes "Ah, you've returned.";
-				mes "Okay, let me check";
+				mes "啊，你回來了。";
+				mes "好，讓我確認一下";
 				mes "what you brought to me. Hmm...";
 				next;
 				mes "[Kurdt]";
@@ -1022,7 +1022,7 @@ que_god01,55,47,3	script	Researcher#G3	803,{
 					mes "[Kurdt]";
 					mes "You really were";
 					mes "such a great help.";
-					mes "Thank you so much!";
+					mes "真的非常感謝你！";
 					mes "Hahaha....!";
 					next;
 					mes "[Kurdt]";
@@ -1168,7 +1168,7 @@ que_god01,14,47,3	script	Researcher#G4	713,{
 				mes "[Pavel]";
 				mes "^333333*Sniff sniff*...";
 				mes "*Achoo!*^000000 Huh?";
-				mes "Who are you?";
+				mes "你是誰？";
 				next;
 				mes "[Pavel]";
 				mes "Oh, sorry.";
@@ -1524,7 +1524,7 @@ payon,79,171,4	script	Friar#G5	95,{
 						mes "In return, the stranger would be paid as he had asked if he could fulfill those conditions. Since he was just a man, it seemed impossible.";
 						next;
 						mes "[Lania]";
-						mes "Hmmm...";
+						mes "嗯……";
 						mes "I know this story is quite long. Did you want to listen some more, or did you need a break?";
 						next;
 						switch(select("Let me take down some notes first.:I need a break!:No, please go ahead.")) {
@@ -1608,7 +1608,7 @@ payon,79,171,4	script	Friar#G5	95,{
 						mes "his work by himself.";
 						next;
 						mes "[Lania]";
-						mes "Hmmm...";
+						mes "嗯……";
 						mes "Are you still listening? If you're tired, I understand and we can";
 						mes "stop for now.";
 						next;
@@ -1672,7 +1672,7 @@ payon,79,171,4	script	Friar#G5	95,{
 							break;
 						}
 						mes "[Lania]";
-						mes "Anyway...";
+						mes "總之……";
 						mes "The stranger turned out";
 						mes "to be a giant training in";
 						mes "stone masonry. Although he was invading Asgard, the gods didn't worry.";
@@ -1735,7 +1735,7 @@ payon,79,171,4	script	Friar#G5	95,{
 							mes "Oh, I guess my story wasn't really that interesting. But if you want to listen to this story again, please come visit me again.";
 							next;
 							mes "[Lania]";
-							mes "Okay then,";
+							mes "那麼，";
 							mes "travel safely~";
 							close;
 						case 3:

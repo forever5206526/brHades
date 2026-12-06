@@ -342,7 +342,7 @@ pvp_room,54,85,4	script	Registration Staff#1	105,{
 		if (select("Yes!:No!") == 1) {
 			mes "[PVP Combat Square Register Staff]";
 			mes "OK! I will send you inside";
-			mes "Good luck!";
+			mes "祝你好運！";
 			close2;
 			delitem 7028,1; //Invite_For_Duel
 			set .@rand, rand(.@size);

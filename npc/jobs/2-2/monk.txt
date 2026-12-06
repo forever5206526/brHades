@@ -1,121 +1,121 @@
-//===== rAthena Script ======================================= 
+//===== rAthena Script =======================================
 //= Monk Job Quest
 //===== By: ==================================================
 //= Dino9021, Edited / Translated by Celest
-//===== Current Version: ===================================== 
+//===== Current Version: =====================================
 //= 2.5
-//===== Compatible With: ===================================== 
+//===== Compatible With: =====================================
 //= rAthena Project
-//===== Description: ========================================= 
+//===== Description: =========================================
 //= [Official Conversion]
 //= Job quest for Monk classes
-//===== Additional Comments: ================================= 
+//===== Additional Comments: =================================
 //= 2.2 Rescripted to Aegis 10.3 stadards. [L0ne_W0lf]
 //=     No longer uses function "F_BlockHigh"
 //= 2.3 Corrected NPC names to fall within proper restrictions. [L0ne_W0lf]
 //= 2.3a Deleted unused variables. [Samuray22]
 //= 2.4 Added Quest Log commands. [Kisuka]
 //= 2.5 Removed the need for use of 'goto.' [L0ne_W0lf]
-//============================================================ 
+//============================================================
 
 prt_monk,59,247,1	script	Guarding Monk#mk	120,6,2,{
 	if (Upper == 1) {
 		mes "[Tohobu]";
-		mes "Hmm? What business do you have here?";
-		mes "If you wish to enter this sacred area,";
-		mes "you must give me your name and job level!";
+		mes "嗯？你來這裡有什麼事？";
+		mes "如果你想進入這片神聖區域，";
+		mes "就必須告訴我你的姓名與職業等級！";
 		next;
 		mes "[Tohobu]";
-		mes "....Eh?";
-		mes "Oh!^FF0000gosh^000000! I am sorry, I think I misunderstood you from someone I know.";
+		mes "……咦？";
+		mes "哦！^FF0000天啊^000000！很抱歉，我想我把你誤認成某位熟人了。";
 		next;
 		mes "[Tohobu]";
 		mes ".......";
 		mes "........";
 		next;
 		mes "[Tohobu]";
-		mes "It is odd...I never misunderstand people...oh, well. Have a good day.";
+		mes "真奇怪……我從來不會認錯人……算了。祝你今天愉快。";
 		close;
 	}
 	if (BaseJob == Job_Acolyte && MONK_Q == 0) {
 		mes "[Tohobu]";
-		mes "Hmm? What business do you have here?";
-		mes "If you wish to enter this sacred area,";
-		mes "you must give me your name and job level!";
+		mes "嗯？你來這裡有什麼事？";
+		mes "如果你想進入這片神聖區域，";
+		mes "就必須告訴我你的姓名與職業等級！";
 		next;
 		mes "[Tohobu]";
-		mes "Now, please tell me your name and job level.";
+		mes "現在，請告訴我你的姓名與職業等級。";
 		next;
-		if (select("Ignore him.:Tell him.") == 1) {
+		if (select("不理會他。:告訴他。") == 1) {
 			mes "[Tohobu]";
-			mes "To ignore another is disrespectful, get out!";
+			mes "無視他人是失禮的行為，出去！";
 			close2;
 			warp "prt_fild03",357,256;
 			end;
 		}
 		mes "[Tohobu]";
-		mes "Hmm... " + strcharinfo(0) + " is your name?";
-		mes "...did I say it right?";
-		mes "Okay, and your job level is " + JobLevel + " correct?";
+		mes "嗯……" + strcharinfo(0) + "是你的名字嗎？";
+		mes "……我說對了嗎？";
+		mes "好的，那麼你的職業等級是 " + JobLevel + "對嗎？";
 		next;
 		mes "[Tohobu]";
-		mes "Very well... why have you come here";
+		mes "很好……你為什麼來到這裡？";
 		mes "" + strcharinfo(0) + "?";
 		next;
-		switch(select("To visit and learn about monks.:I wish to become a monk...:I'm tired and need to rest...")) {
+		switch(select("來參觀並了解武僧。:我想成為武僧……:我累了，需要休息……")) {
 		case 1:
 			mes "[Tohobu]";
-			mes "I see...";
-			mes "We monks live our lives for spiritual enlightenment.";
-			mes "We improve our bodies as well as our minds to reach true inner peace.";
-			mes "May you find your inner peace as well.";
+			mes "我看看……";
+			mes "我們武僧一生都在追求心靈開悟。";
+			mes "我們鍛鍊身體，也磨練心智，以達到真正的內心平靜。";
+			mes "願你也能找到內心的平靜。";
 			set MONK_Q,1;
 			close;
 		case 2:
 			if (BaseJob == Job_Acolyte && JobLevel > 39) {
 				mes "[Tohobu]";
-				mes "Hmm you seem as though you have been training for this...";
-				mes "That is good. Go see our sensei Moohae. Speak with him.";
-				mes "He will help you start your training.";
+				mes "嗯，看來你一直在為此接受訓練……";
+				mes "很好。去找我們的師範 Moohae，和他談談。";
+				mes "他會協助你開始訓練。";
 				set MONK_Q,2;
 				setquest 3016;
 				close;
 			}
 			else if (BaseJob == Job_Acolyte && JobLevel < 40) {
 				mes "[Tohobu]";
-				mes "Hmm, you do not seem ready to become a monk.";
-				mes "To become a monk you must be,";
-				mes "at least a job level 40 Acolyte.";
-				mes "If not, you are not yet ready to become a monk.";
+				mes "嗯，看來你還沒有準備好成為武僧。";
+				mes "想成為武僧，你必須是";
+				mes "職業等級至少 40 級的服事。";
+				mes "否則，你還沒有資格成為武僧。";
 				next;
 				mes "[Tohobu]";
-				mes "Come back to me when you have trained more";
-				mes "and I will let you know if you are ready.";
+				mes "等你接受更多訓練後，再回來找我，";
+				mes "我會告訴你是否已經準備好了。";
 				next;
 				mes "[Tohobu]";
-				mes "I hope that you will soon join us on our";
-				mes "path of inner peace and enlightenment.";
-				mes "I'll be waiting here for you.";
+				mes "希望你很快就能加入我們，一同踏上";
+				mes "追求內心平靜與開悟的道路。";
+				mes "我會在這裡等你。";
 				set MONK_Q,1;
 				close;
 			}
 			else {
 				mes "[Tohobu]";
-				mes "Hahahha that was a good joke!";
+				mes "哈哈哈，真是個好笑的玩笑！";
 				close;
 			}
 		case 3:
 			mes "[Tohobu]";
-			mes "Yes, we all need to take a rest once in a while...";
-			mes "It is a good idea not to stress your self.";
-			mes "Come in and make yourself comfortable.";
-			mes "Rest as long as you need to.";
+			mes "是啊，我們偶爾都需要休息一下……";
+			mes "別讓自己承受太大壓力，這是個好主意。";
+			mes "進來吧，請放輕鬆。";
+			mes "你想休息多久都可以。";
 			next;
 			mes "[Tohobu]";
-			mes "I hope that you become energized";
-			mes "when observing our brothers in their";
-			mes "pursuit of spiritual enlightenment.";
-			mes "I hope you reach it too.";
+			mes "希望你能重新恢復精神，";
+			mes "並在觀察同門師兄弟追求";
+			mes "心靈開悟的過程中獲得力量。";
+			mes "希望你也能達到這個境界。";
 			set MONK_Q,1;
 			close;
 		}
@@ -123,171 +123,171 @@ prt_monk,59,247,1	script	Guarding Monk#mk	120,6,2,{
 	else {
 		if (MONK_Q == 1 && BaseJob == Job_Acolyte) {
 			mes "[Tohobu]";
-			mes "What do you think? Did your visit reveal anything to your spirit?";
+			mes "你覺得如何？這次造訪是否讓你的心靈有所領悟？";
 			next;
-			switch(select("No...:I wish to become a monk.:I need to rest...")) {
+			switch(select("沒有……:我想成為武僧。:我需要休息……")) {
 			case 1:
 				mes "[Tohobu]";
-				mes "I see, there is no shame in that.";
-				mes "I hope that your experience here with";
-				mes "our brothers has helped you become one";
-				mes "step closer to true enlightenment.";
+				mes "我明白了，這並不可恥。";
+				mes "希望你在這裡與";
+				mes "我們同門相處的經驗，能讓你更";
+				mes "接近真正的開悟。";
 				set MONK_Q,1;
 				close;
 			case 2:
 				if (BaseJob == Job_Acolyte && JobLevel > 39) {
 					mes "[Tohobu]";
-					mes "Hmm you seem as though you have been training for this...";
-					mes "That is good. Go see our sensei Moohae. Speak with him.";
-					mes "He will help you start your training.";
+					mes "嗯，看來你一直在為此接受訓練……";
+					mes "很好。去找我們的師範 Moohae，和他談談。";
+					mes "他會協助你開始訓練。";
 					set MONK_Q,2;
 					setquest 3016;
 					close;
 				}
 				else if (BaseJob == Job_Acolyte && JobLevel < 40) {
 					mes "[Tohobu]";
-					mes "Hmm, you do not seem ready to become a monk.";
-					mes "To become a monk you must be,";
-					mes "at least a job level 40 Acolyte.";
-					mes "If not, you are not yet ready to become a monk.";
+					mes "嗯，看來你還沒有準備好成為武僧。";
+					mes "想成為武僧，你必須是";
+					mes "職業等級至少 40 級的服事。";
+					mes "否則，你還沒有資格成為武僧。";
 					next;
 					mes "[Tohobu]";
-					mes "Come back to me when you have trained more on your own";
-					mes "and I will let you know if you are ready.";
+					mes "等你自行接受更多訓練後，再回來找我，";
+					mes "我會告訴你是否已經準備好了。";
 					next;
 					mes "[Tohobu]";
-					mes "I hope that you will soon join us in our";
-					mes "path to inner peace and enlightenment.";
-					mes "I'll be waiting here for you.";
+					mes "希望你很快就能加入我們，一同踏上";
+					mes "追求內心平靜與開悟的道路。";
+					mes "我會在這裡等你。";
 					set MONK_Q,1;
 					close;
 				}
 				else {
 					mes "[Tohobu]";
-					mes "Hahahha that was a good joke!";
+					mes "哈哈哈，真是個好笑的玩笑！";
 					close;
 				}
 			case 3:
 				mes "[Tohobu]";
-				mes "Yes, we all need to take a rest once in a while...";
-				mes "It is a good idea not to stress your self.";
-				mes "Come in and make yourself comfortable.";
-				mes "Rest as long as you need to.";
+				mes "是啊，我們偶爾都需要休息一下……";
+				mes "別讓自己承受太大壓力，這是個好主意。";
+				mes "進來吧，請放輕鬆。";
+				mes "你想休息多久都可以。";
 				next;
 				mes "[Tohobu]";
-				mes "I hope that you become energized";
-				mes "when observing our brothers in their";
-				mes "pursuit of spiritual enlightenment.";
-				mes "I hope you reach it too.";
+				mes "希望你能重新恢復精神，";
+				mes "並在觀察同門師兄弟追求";
+				mes "心靈開悟的過程中獲得力量。";
+				mes "希望你也能達到這個境界。";
 				set MONK_Q,1;
 				close;
 			}
 		}
 		if (MONK_Q == 0) {
 			mes "[Tohobu]";
-			mes "Hmm? What business do you have here?";
-			mes "If you wish to enter this sacred area,";
-			mes "You must give me your name, job level, and level!";
+			mes "嗯？你來這裡有什麼事？";
+			mes "如果你想進入這片神聖區域，";
+			mes "你必須告訴我你的姓名、職業等級與角色等級！";
 			next;
 			mes "[Tohobu]";
-			mes "Now, please tell me your name as well as your job level!";
+			mes "現在，請告訴我你的姓名與職業等級！";
 			next;
-			if (select("Ignore.:Tell him.") == 1) {
+			if (select("不理會。:告訴他。") == 1) {
 				mes "[Tohobu]";
-				mes "To ignore another is disrespectful, get out!";
+				mes "無視他人是失禮的行為，出去！";
 				close2;
 				warp "prt_fild03",357,256;
 				end;
 			}
 			mes "[Tohobu]";
-			mes "Hmm... " + strcharinfo(0) + " is your name?";
-			mes "...did I say it right?";
-			mes "Okay, and your job level is " + JobLevel + " correct?";
+			mes "嗯……" + strcharinfo(0) + "是你的名字嗎？";
+			mes "……我說對了嗎？";
+			mes "好的，那麼你的職業等級是 " + JobLevel + "對嗎？";
 			next;
 			mes "[Tohobu]";
-			mes "Okay, Now, why have you come here";
+			mes "好了，那麼你為什麼來到這裡？";
 			mes "" + strcharinfo(0) + "?";
 			next;
-			switch(select("To visit and learn about monks.:I wish to become a monk...:I'm tired and need to rest...")) {
+			switch(select("來參觀並了解武僧。:我想成為武僧……:我累了，需要休息……")) {
 			case 1:
 				mes "[Tohobu]";
-				mes "I see...";
-				mes "We monks live our lives for God and spiritual enlightenment.";
-				mes "We improve our bodies as well as our minds to reach true inner peace.";
-				mes "May you find your inner peace as well.";
+				mes "我看看……";
+				mes "我們武僧一生都奉獻給神與心靈開悟。";
+				mes "我們鍛鍊身體，也磨練心智，以達到真正的內心平靜。";
+				mes "願你也能找到內心的平靜。";
 				set MONK_Q,1;
 				close;
 			case 2:
 				if (BaseJob == Job_Acolyte && JobLevel > 39) {
 					mes "[Tohobu]";
-					mes "Hmm you seem as though you have been training for this...";
-					mes "That is good. Go see our sensei Moohae, speak with him";
-					mes "and he will help you start new training.";
+					mes "嗯，看來你一直在為此接受訓練……";
+					mes "很好。去找我們的師範 Moohae，和他交談，";
+					mes "他會協助你開始新的訓練。";
 					set MONK_Q,2;
 					setquest 3016;
 					close;
 				}
 				else if (BaseJob == Job_Acolyte && JobLevel < 40) {
 					mes "[Tohobu]";
-					mes "Hmm, you do not seem ready to become a monk.";
-					mes "To become a monk you must be,";
-					mes "at least a job level 40 Acolyte.";
-					mes "If not, you are not yet ready to become a monk.";
+					mes "嗯，看來你還沒有準備好成為武僧。";
+					mes "想成為武僧，你必須是";
+					mes "職業等級至少 40 級的服事。";
+					mes "否則，你還沒有資格成為武僧。";
 					next;
 					mes "[Tohobu]";
-					mes "Come back to me when you have trained more on your own";
-					mes "and I will let you know if you are ready.";
+					mes "等你自行接受更多訓練後，再回來找我，";
+					mes "我會告訴你是否已經準備好了。";
 					next;
 					mes "[Tohobu]";
-					mes "I hope that you will soon join us in our";
-					mes "path to inner peace and enlightenment.";
-					mes "I'll be waiting here for you.";
+					mes "希望你很快就能加入我們，一同踏上";
+					mes "追求內心平靜與開悟的道路。";
+					mes "我會在這裡等你。";
 					set MONK_Q,1;
 					close;
 				}
 				else {
 					mes "[Tohobu]";
-					mes "Hahahha that was a good joke!";
+					mes "哈哈哈，真是個好笑的玩笑！";
 					close;
 				}
 			case 3:
 				mes "[Tohobu]";
-				mes "Yes, we all need to take a rest once in a while...";
-				mes "It is a good idea not to stress your self.";
-				mes "Come in and make yourself comfortable.";
-				mes "Rest as long as you need to.";
+				mes "是啊，我們偶爾都需要休息一下……";
+				mes "別讓自己承受太大壓力，這是個好主意。";
+				mes "進來吧，請放輕鬆。";
+				mes "你想休息多久都可以。";
 				next;
 				mes "[Tohobu]";
-				mes "I hope that you become energized";
-				mes "when observing our brothers in their";
-				mes "pursuit of spiritual enlightenment.";
-				mes "I hope you reach it too.";
+				mes "希望你能重新恢復精神，";
+				mes "並在觀察同門師兄弟追求";
+				mes "心靈開悟的過程中獲得力量。";
+				mes "希望你也能達到這個境界。";
 				set MONK_Q,1;
 				close;
 			}
 		}
 		else if (MONK_Q == 1) {
 			mes "[Tohobu]";
-			mes "Listen carefully on your journey.";
-			mes "There is much to learn.";
+			mes "在旅途中請仔細聆聽。";
+			mes "還有許多東西值得學習。";
 			close;
 		}
 		else if (BaseJob == Job_Acolyte && MONK_Q == 2) {
 			mes "[Tohobu]";
-			mes "Hmm... would you like to meet sensei Moohae?";
-			mes "He is in the south east area in 'The Hall of Monks'.";
+			mes "嗯……你想見見師範 Moohae 嗎？";
+			mes "他在「武僧大殿」東南方的區域。";
 			close;
 		}
 		else if (BaseJob == Job_Acolyte && MONK_Q > 2) {
 			mes "[Tohobu]";
-			mes "I hope you do well in your training and I look forward to seeing you again.";
+			mes "希望你的訓練一切順利，期待再次見到你。";
 			close;
 		}
 		else {
 			mes "[Tohobu]";
-			mes "Welcome to the central chamber of our Church.";
-			mes "Please, try not to disturb the other monks.";
-			mes "Even if you are a monk yourself.";
+			mes "歡迎來到我們教會的中央大廳。";
+			mes "請盡量不要打擾其他武僧。";
+			mes "即使你自己也是武僧。";
 			close;
 		}
 	}
@@ -295,29 +295,29 @@ prt_monk,59,247,1	script	Guarding Monk#mk	120,6,2,{
 OnTouch_:
 	if (MONK_Q == 0) {
 		mes "[Tohobu]";
-		mes "How dare you set foot in";
-		mes "this holy building! ! !";
-		mes "Where is your respect?!";
+		mes "你竟敢踏進";
+		mes "這座神聖的建築！！！";
+		mes "你的尊重在哪裡？！";
 		next;
 		mes "[Tohobu]";
-		mes "Leave this place ! ! !";
+		mes "離開這裡！！！";
 		close;
 	}
 	if (MONK_Q == 1) {
 		mes "[Tohobu]";
-		mes "Hmmm... come in.";
-		mes "You may learn something...";
+		mes "嗯……進來吧。";
+		mes "或許你能學到一些東西……";
 		close;
 	}
 	if (BaseJob == Job_Acolyte && MONK_Q == 2) {
 		mes "[Tohobu]";
-		mes "Hmm.....you wish to see our sensei Moohae?";
-		mes "He is in the south east section of this building.";
+		mes "嗯……你想見我們的師範 Moohae 嗎？";
+		mes "他就在這棟建築的東南側。";
 		close;
 	}
 	if (BaseJob == Job_Acolyte && MONK_Q > 2) {
 		mes "[Tohobu]";
-		mes "I look forward to seeing you become a monk and joining us.";
+		mes "我期待看到你成為武僧並加入我們。";
 		close;
 	}
 	end;
@@ -325,59 +325,59 @@ OnTouch_:
 
 monk_in,99,58,1	script	Sensei Moohae#mk	60,{
 	mes "[Sensei Moohae]";
-	mes "Greetings, you seem to be on a pure path.";
-	mes "Come in, come in, what can I do for you today?";
+	mes "你好，看來你正走在純淨的道路上。";
+	mes "進來吧，進來吧。今天有什麼事需要我幫忙？";
 	next;
 	if (SkillPoint) {
 		mes "[Sensei Moohae]";
-		mes "If you have free skill points, you will lose them during a job change.";
-		mes "Make sure to use any skill points you have.";
+		mes "如果你還有未使用的技能點數，轉職時就會失去它們。";
+		mes "請務必先用完所有技能點數。";
 		close;
 	}
 	if (BaseJob == Job_Acolyte && MONK_Q == 2 && JobLevel > 39) {
 		mes "[Sensei Moohae]";
-		mes "I sense a fighting spirit, do you wish to become a monk? ";
+		mes "我感受到你的戰意，你想成為武僧嗎？";
 		next;
-		if (select("Yes.:No.") == 2) {
+		if (select("是。:否。") == 2) {
 			mes "[Sensei Moohae]";
-			mes "My apologies... It has been some time since";
-			mes "I have sensed someone with your strength.";
-			mes "I hope you find your path young one.";
+			mes "抱歉……我已經有一段時間";
+			mes "沒有感受到像你這樣強大的力量了。";
+			mes "年輕人，希望你能找到自己的道路。";
 			close;
 		}
 		mes "[Sensei Moohae]";
-		mes "There are still those who wish to follow the old ways.";
+		mes "仍然有人希望遵循古老的修行之道。";
 		if (Sex == SEX_MALE)
-			mes "A strong young man. I am pleased of your will to join us.";
+			mes "真是個強壯的年輕人。我很高興你有意願加入我們。";
 		else
-			mes "Such a delicate flower. I am pleased to see your will to join us.";
+			mes "真是朵纖細的花。我很高興看到你有意願加入我們。";
 		next;
 		mes "[Sensei Moohae]";
-		mes "Oh, you are the new pupil that wishes to join us...";
-		mes "Well there are a few things that you should know prior to beginning your training.";
+		mes "哦，你就是那位想加入我們的新弟子……";
+		mes "在開始訓練之前，有幾件事你應該先了解。";
 		next;
 		mes "[Sensei Moohae]";
-		mes "We monks are on a path of inner peace and enlightenment.";
-		mes "We strive to bring such peace to all others with great care.";
+		mes "我們武僧走在追求內心平靜與開悟的道路上。";
+		mes "我們努力將這份平靜傳遞給所有人。";
 		next;
 		mes "[Sensei Moohae]";
-		mes "We monks achieve this from mental and physical training.";
-		mes "We search for enlightenment in our surroundings and in nature.";
+		mes "我們武僧透過精神與身體的訓練達成這個目標。";
+		mes "我們從周遭環境與大自然中尋找開悟的契機。";
 		next;
 		mes "[Sensei Moohae]";
-		mes "It is, of course, important to always keep our original faith in God.";
+		mes "當然，始終保持對神的信仰也很重要。";
 		next;
 		mes "[Sensei Moohae]";
-		mes "This is not an easy life and the true test of becoming a monk is having the ability to endure all of which I said...";
-		mes "The life of a monk is not for everybody, only those strong enough can become a monk.";
+		mes "這並不是一條輕鬆的道路。成為武僧真正的考驗，就是能夠忍受我剛才所說的一切……";
+		mes "武僧的生活並不適合每個人，只有足夠堅強的人才能成為武僧。";
 		next;
 		mes "[Sensei Moohae]";
-		mes "Now, that you understand all of this,";
-		mes "prepare yourself to train";
-		mes "your strength and spirit.";
+		mes "現在，既然你已經了解這一切，";
+		mes "就準備好鍛鍊";
+		mes "你的力量與精神。";
 		next;
 		mes "[Sensei Moohae]";
-		mes "Let us start with a simple task.";
+		mes "讓我們從一項簡單的任務開始。";
 		next;
 		switch(rand(1,7)) {
 		case 1: setarray .@items[0], 938,5, 1055,10, 511,20, 3; changequest 3016,3017; break;
@@ -392,34 +392,34 @@ monk_in,99,58,1	script	Sensei Moohae#mk	60,{
 		mes .@items[1]+" "+getitemname(.@items[0])+",";
 		mes .@items[3]+" "+getitemname(.@items[2])+",";
 		mes .@items[5]+" "+getitemname(.@items[4])+".";
-		mes "Find these items and return to me.";
+		mes "找齊這些道具後，再回來找我。";
 		set MONK_Q,.@items[6];
 		next;
 		mes "[Sensei Moohae]";
 		switch (.@items[6]) {
-		case 3: mes "Why the face? This is a test of your abilities."; break; 
-		case 4: mes "What's wrong? This is a test of your abilities."; break; 
-		case 5: mes "You do understand don't you? This is a test of your abilities."; break; 
-		case 6: mes "Don't look at me like that. This is a test of your abilities."; break; 
-		case 7: mes "You don't seem concerned, this is a test of your abilities You should take this seriously."; break; 
-		case 8: mes "It is a test of your abilities so make sure you acquire these on your own."; break; 
-		case 9: mes "Don't be concerned, I believe you can do it. This is only to test your abilities."; break; 
+		case 3: mes "為什麼愁眉苦臉？這是對你能力的考驗。"; break;
+		case 4: mes "怎麼了？這是對你能力的考驗。"; break;
+		case 5: mes "你明白吧？這是對你能力的考驗。"; break;
+		case 6: mes "別那樣看著我。這是對你能力的考驗。"; break;
+		case 7: mes "你似乎不太在意。這是對你能力的考驗，你應該認真看待。"; break;
+		case 8: mes "這是對你能力的考驗，所以務必親自取得這些道具。"; break;
+		case 9: mes "別擔心，我相信你做得到。這只是為了測試你的能力。"; break;
 		}
 		next;
 		mes "[Sensei Moohae]";
-		mes "If you are unable to return with these items, you are not yet ready to become a monk.";
-		mes "Be sure to collect all the items I listed.";
-		mes "May God be with you.";
+		mes "如果你無法帶回這些道具，就表示你還沒有準備好成為武僧。";
+		mes "請務必收集我列出的所有道具。";
+		mes "願神與你同在。";
 		close;
 	}
 	else if (MONK_Q == 3) {
 		mes "[Sensei Moohae]";
-		mes "You are back, did you bring what I asked?";
+		mes "你回來了，有帶來我要的東西嗎？";
 		next;
 		if (countitem(938) > 4 && countitem(1055) > 9 && countitem(511) > 19) {
 			mes "[Sensei Moohae]";
-			mes "Well done, you found all the items.";
-			mes "I will tell this to the elders.";
+			mes "做得好，你找齊了所有道具。";
+			mes "我會把這件事告訴長老們。";
 			set MONK_Q,10;
 			changequest 3017,3024;
 			delitem 938,5; //Sticky_Mucus
@@ -427,30 +427,30 @@ monk_in,99,58,1	script	Sensei Moohae#mk	60,{
 			delitem 511,20; //Green_Herb
 			next;
 			mes "[Sensei Moohae]";
-			mes "Let's see who is to see you next..";
-			mes "Ah... go find elder Touha.";
-			mes "He is in the north west.";
+			mes "讓我看看下一位該找誰……";
+			mes "啊……去找 Touha 長老。";
+			mes "他在西北方。";
 			close;
 		}
 		else {
 			mes "[Sensei Moohae]";
-			mes "How can you think to be done?";
-			mes "You do not have what I asked for!";
-			mes "5 Sticky Mucus,";
-			mes "10 Earthworm Peeling,";
-			mes "20 Green Herb.";
-			mes "These are the items I require, go find them all.";
+			mes "你怎麼會以為已經完成了？";
+			mes "你還沒有帶來我要的東西！";
+			mes "5 個 Sticky Mucus，";
+			mes "10 個 Earthworm Peeling，";
+			mes "20 個 Green Herb。";
+			mes "這些就是我需要的道具，全部找齊吧。";
 			close;
 		}
 	}
 	else if (MONK_Q == 4) {
 		mes "[Sensei Moohae]";
-		mes "...eh?";
+		mes "……呃？";
 		next;
 		if (countitem(942) > 19 && countitem(1002) > 4 && countitem(510) > 2) {
 			mes "[Sensei Moohae]";
-			mes "Very good, you found all the items.";
-			mes "I will tell this to the elders.";
+			mes "很好，你找齊了所有道具。";
+			mes "我會把這件事告訴長老們。";
 			set MONK_Q,10;
 			changequest 3018,3024;
 			delitem 942,20; //Yoyo_Tail
@@ -458,30 +458,30 @@ monk_in,99,58,1	script	Sensei Moohae#mk	60,{
 			delitem 510,3; //Blue_Herb
 			next;
 			mes "[Sensei Moohae]";
-			mes "Let's see who is to see you next..";
-			mes "Ah... go find elder Touha.";
-			mes "He is in the north west.";
+			mes "讓我看看下一位該找誰……";
+			mes "啊……去找 Touha 長老。";
+			mes "他在西北方。";
 			close;
 		}
 		else {
 			mes "[Sensei Moohae]";
-			mes "Why did you return?";
-			mes "You do not have what I asked for!";
-			mes "20 Yoyo Tail,";
-			mes "5 Iron Ore,";
-			mes "3 Blue Herb.";
-			mes "These are the items I require, go find them all.";
+			mes "你為什麼回來了？";
+			mes "你還沒有帶來我要的東西！";
+			mes "20 個 Yoyo Tail，";
+			mes "5 個 Iron Ore，";
+			mes "3 個 Blue Herb。";
+			mes "這些就是我需要的道具，全部找齊吧。";
 			close;
 		}
 	}
 	else if (MONK_Q == 5) {
 		mes "[Sensei Moohae]";
-		mes "Hmm?";
+		mes "嗯？";
 		next;
 		if (countitem(905) > 29 && countitem(909) > 4 && countitem(955) > 9) {
 			mes "[Sensei Moohae]";
-			mes "See, that wasn't so bad you real found all the items.";
-			mes "I will tell this to the elders.";
+			mes "你看，這並不難嘛，你真的把所有道具都找齊了。";
+			mes "我會把這件事告訴長老們。";
 			set MONK_Q,10;
 			changequest 3019,3024;
 			delitem 905,30; //Stem
@@ -489,30 +489,30 @@ monk_in,99,58,1	script	Sensei Moohae#mk	60,{
 			delitem 955,10; //Worm_Peelings
 			next;
 			mes "[Sensei Moohae]";
-			mes "The next step will be given";
-			mes "to you by Touha.";
-			mes "He is in the north west.";
+			mes "下一個步驟會由";
+			mes "Touha 告訴你。";
+			mes "他在西北方。";
 			close;
 		}
 		else {
 			mes "[Sensei Moohae]";
-			mes "How can you think to be done?";
-			mes "You do not have what I asked for!";
-			mes "30 Stem,";
-			mes "5 Jellopy";
-			mes "10 Worm Peelings";
-			mes "These are the items I require, go find them all.";
+			mes "你怎麼會以為已經完成了？";
+			mes "你還沒有帶來我要的東西！";
+			mes "30 根 Stem，";
+			mes "5 個 Jellopy";
+			mes "10 個 Worm Peeling";
+			mes "這些就是我需要的道具，全部找齊吧。";
 			close;
 		}
 	}
 	else if (MONK_Q == 6) {
 		mes "[Sensei Moohae]";
-		mes "I have been waiting for you.";
+		mes "我一直在等你。";
 		next;
 		if (countitem(943) > 4 && countitem(935) > 19 && countitem(912) > 4) {
 			mes "[Sensei Moohae]";
-			mes "Impressive, you really found all the items.";
-			mes "I will tell this to the elders.";
+			mes "真令人佩服，你真的找齊了所有道具。";
+			mes "我會把這件事告訴長老們。";
 			set MONK_Q,10;
 			changequest 3020,3024;
 			delitem 943,5; //Solid_Shell
@@ -520,30 +520,30 @@ monk_in,99,58,1	script	Sensei Moohae#mk	60,{
 			delitem 912,5; //Zargon
 			next;
 			mes "[Sensei Moohae]";
-			mes "Your next step will be with..";
-			mes "elder Touha. Go find him.";
-			mes "He is in the north west.";
+			mes "你的下一個步驟要去找……";
+			mes "Touha 長老。去找他吧。";
+			mes "他在西北方。";
 			close;
 		}
 		else {
 			mes "[Sensei Moohae]";
-			mes "How can you think to be done?";
-			mes "You do not have what I asked for!";
-			mes "5 Solid Shell,";
-			mes "20 Shell,";
-			mes "5 Zargon.";
-			mes "These are the items I require, go find them all.";
+			mes "你怎麼會以為已經完成了？";
+			mes "你還沒有帶來我要的東西！";
+			mes "5 個 Solid Shell，";
+			mes "20 個 Shell，";
+			mes "5 個 Zargon。";
+			mes "這些就是我需要的道具，全部找齊吧。";
 			close;
 		}
 	}
 	else if (MONK_Q == 7) {
 		mes "[Sensei Moohae]";
-		mes "Hello again. Back so soon?";
+		mes "又見面了。這麼快就回來了？";
 		next;
 		if (countitem(7053) > 4 && countitem(509) > 9 && countitem(508) > 9) {
 			mes "[Sensei Moohae]";
-			mes "Very nice, you found all the items.";
-			mes "I will tell this to the elders.";
+			mes "很好，你找齊了所有道具。";
+			mes "我會把這件事告訴長老們。";
 			set MONK_Q,10;
 			changequest 3021,3024;
 			delitem 7053,5; //Cyfar
@@ -551,30 +551,30 @@ monk_in,99,58,1	script	Sensei Moohae#mk	60,{
 			delitem 508,10; //Yellow_Herb
 			next;
 			mes "[Sensei Moohae]";
-			mes "Let's see who is to see you next..";
-			mes "Ah... go find elder Touha.";
-			mes "He is in the north west.";
+			mes "讓我看看下一位該找誰……";
+			mes "啊……去找 Touha 長老。";
+			mes "他在西北方。";
 			close;
 		}
 		else {
 			mes "[Sensei Moohae]";
-			mes "Where are the items...?";
-			mes "You do not have what I asked for!";
-			mes "5 Cyfar,";
-			mes "10 White Herb,";
-			mes "10 Yellow Herb.";
-			mes "These are the items I require, go find them all.";
+			mes "道具在哪裡……？";
+			mes "你還沒有帶來我要的東西！";
+			mes "5 個 Cyfar，";
+			mes "10 個 White Herb，";
+			mes "10 個 Yellow Herb。";
+			mes "這些就是我需要的道具，全部找齊吧。";
 			close;
 		}
 	}
 	else if (MONK_Q == 8) {
 		mes "[Sensei Moohae]";
-		mes "Hmm?";
+		mes "嗯？";
 		next;
 		if (countitem(913) > 9 && countitem(948) > 4 && countitem(7033) > 19) {
 			mes "[Sensei Moohae]";
-			mes "Excellent, all the items I asked for.";
-			mes "I will tell this to the elders.";
+			mes "太好了，這就是我要的所有道具。";
+			mes "我會把這件事告訴長老們。";
 			set MONK_Q,10;
 			changequest 3022,3024;
 			delitem 913,10; //Tooth_Of_Bat
@@ -582,30 +582,30 @@ monk_in,99,58,1	script	Sensei Moohae#mk	60,{
 			delitem 7033,20; //Poison_Spore
 			next;
 			mes "[Sensei Moohae]";
-			mes "Let's see who is to see you next..";
-			mes "Ah... go find elder Touha.";
-			mes "He is in the north west.";
+			mes "讓我看看下一位該找誰……";
+			mes "啊……去找 Touha 長老。";
+			mes "他在西北方。";
 			close;
 		}
 		else {
 			mes "[Sensei Moohae]";
-			mes "How can you think to be done?";
-			mes "You do not have what I asked for!";
-			mes "10 Tooth of Bat,";
-			mes "5 Bear's Foot skin";
-			mes "20 Poison Spore";
-			mes "These are the items I require, go find them all.";
+			mes "你怎麼會以為已經完成了？";
+			mes "你還沒有帶來我要的東西！";
+			mes "10 個 Tooth of Bat，";
+			mes "5 個 Bear's Foot Skin";
+			mes "20 個 Poison Spore";
+			mes "這些就是我需要的道具，全部找齊吧。";
 			close;
 		}
 	}
 	else if (MONK_Q == 9) {
 		mes "[Sensei Moohae]";
-		mes "Welcome back.";
+		mes "歡迎回來。";
 		next;
 		if (countitem(1027) > 4 && countitem(1025) > 19 && countitem(1042) > 9) {
 			mes "[Sensei Moohae]";
-			mes "Wow, you found all the items!!";
-			mes "I will tell this to the elders.";
+			mes "哇，你找齊了所有道具！！";
+			mes "我會把這件事告訴長老們。";
 			set MONK_Q,10;
 			changequest 3023,3024;
 			delitem 1027,5; //Porcupine_Spike
@@ -613,260 +613,260 @@ monk_in,99,58,1	script	Sensei Moohae#mk	60,{
 			delitem 1042,10; //Short_Leg
 			next;
 			mes "[Sensei Moohae]";
-			mes "Let's see who is to see you next..";
-			mes "Ah... go find elder Touha.";
-			mes "He is in the north west.";
+			mes "讓我看看下一位該找誰……";
+			mes "啊……去找 Touha 長老。";
+			mes "他在西北方。";
 			close;
 		}
 		else {
 			mes "[Sensei Moohae]";
-			mes "How can you think to be done?";
-			mes "You do not have what I asked for!";
-			mes "5 Porcupine Quill,";
-			mes "20 Cobweb,";
-			mes "10 Bug Leg.";
-			mes "These are the items I require, go find them all.";
+			mes "你怎麼會以為已經完成了？";
+			mes "你還沒有帶來我要的東西！";
+			mes "5 根 Porcupine Quill，";
+			mes "20 個 Cobweb，";
+			mes "10 個 Bug Leg。";
+			mes "這些就是我需要的道具，全部找齊吧。";
 			close;
 		}
 	}
 	else if (MONK_Q > 9 && MONK_Q < 14) {
 		mes "[Sensei Moohae]";
-		mes "I told you already.";
-		mes "Go find ^CC0000Touha^000000.";
-		mes "He is a little north west of here.";
+		mes "我已經告訴過你了。";
+		mes "去找 ^CC0000Touha^000000。";
+		mes "他就在這裡稍微偏西北的地方。";
 		close;
 	}
 	else if (MONK_Q > 13 && MONK_Q < 26) {
 		mes "[Sensei Moohae]";
-		mes "Oh, are you still in the process of training?";
-		mes "Hurry and finish!";
+		mes "哦，你還在接受訓練嗎？";
+		mes "快點完成吧！";
 		close;
 	}
 	else if (MONK_Q > 25 && MONK_Q < 27) {
 		mes "[Sensei Moohae]";
-		mes "I hear good things coming from your training.";
-		mes "Good luck and work hard. You will do great things as a monk.";
+		mes "我聽說你的訓練成果相當不錯。";
+		mes "祝你好運，繼續努力。你成為武僧後一定能成就一番事業。";
 		close;
 	}
 	else if (MONK_Q == 27 && BaseJob == Job_Acolyte) {
 		mes "[Sensei Moohae]";
-		mes ".......Hmmm.....";
-		mes "Go to Tomoon, get a special potion from him. It will look like a green potion, but it isn't. Bring it to me...";
+		mes "……嗯……";
+		mes "去找 Tomoon，向他取得一瓶特殊藥水。它看起來像綠色藥水，但其實不是。把它帶來給我……";
 		close;
 	}
 	else if (MONK_Q == 28 && BaseJob == Job_Acolyte) {
 		if (countitem(506) > 0) {
 			mes "[Sensei Moohae]";
-			mes "Do you still have the medicine you were supposed to bring?";
-			mes "You must drink that green potion to strengthen yourself for becoming a monk.";
+			mes "你還留著原本應該帶來的藥水嗎？";
+			mes "你必須喝下那瓶綠色藥水，強化自己，為成為武僧做好準備。";
 		}
 		else if (countitem(506) == 0) {
 			mes "[Sensei Moohae]";
-			mes "Have you finished the task? Good, so you do have what it takes to become a monk.";
-			mes "You didn't throw away the precious potion did you?";
+			mes "你完成任務了嗎？很好，看來你確實具備成為武僧的條件。";
+			mes "你沒有把那瓶珍貴的藥水丟掉吧？";
 			next;
 			mes "[Sensei Moohae]";
-			mes "The potion you drank earlier must be taking its effect by now.";
-			mes "Now that you drank the potion your training to become a monk will begin shortly...";
+			mes "你稍早喝下的藥水，現在應該已經開始發揮效果了。";
+			mes "既然你已經喝下藥水，成為武僧的訓練很快就會開始……";
 			next;
 			mes "[Sensei Moohae]";
-			mes "But first, answer me these questions.";
-			mes "Do you dedicate the remainder of your life to the pursuit of purity?";
+			mes "不過在那之前，先回答我這些問題。";
+			mes "你是否願意將餘生奉獻給追求純淨的道路？";
 			next;
-			if (select("Yes.:No.") == 2) {
+			if (select("是。:否。") == 2) {
 				mes "[Sensei Moohae]";
-				mes "....with that kind of reply...";
-				mes "Have you not enough heart to become a monk?";
-				mes "Do you feel you have not suffered enough?";
+				mes "……如果你是這樣回答……";
+				mes "難道你沒有足夠的決心成為武僧嗎？";
+				mes "你覺得自己受的苦還不夠嗎？";
 				next;
 				mes "[Sensei Moohae]";
-				mes "Think about it a little more and return!";
-				mes "We cannot accept a monk who is tainted with doubt...";
+				mes "再多想一想，然後回來！";
+				mes "我們無法接納心中充滿懷疑的武僧……";
 				close;
 			}
 			mes "[Sensei Moohae]";
-			mes "Will you take advantage of the abilities gained through our training to use for personal benefit?";
+			mes "你是否會利用透過訓練獲得的能力，謀取個人利益？";
 			next;
-			if (select("Yes.:No.") == 1) {
+			if (select("是。:否。") == 1) {
 				mes "[Sensei Moohae]";
-				mes "...then we cannot accept you as a monk. We, monks do not practice for personal benefit.";
-				mes "We lead our lives honorably and as holy executioners to the damned.";
+				mes "……那麼我們就不能接納你成為武僧。我們修行並不是為了個人利益。";
+				mes "我們以榮譽度過一生，並作為神聖的執行者，制裁罪惡之人。";
 				next;
 				mes "[Sensei Moohae]";
-				mes "Go back where you're from and reconsider what it means to be a monk...";
-				mes "How you stand before me now, you will never last as a monk and will be tainted by that which is evil...";
+				mes "回到你來的地方，重新思考成為武僧的真正意義……";
+				mes "以你現在的心態，絕不可能長久維持武僧身分，終將受到邪惡污染……";
 				close;
 			}
 			mes "[Sensei Moohae]";
-			mes "Will you punishing those who are against";
-			mes "veritas and aequitas? ^CCCCCC(Truth and Justice)^000000";
+			mes "你是否願意懲治那些違背";
+			mes "veritas 與 aequitas（真理與正義）的人？";
 			next;
-			if (select("Yes.:No.") == 2) {
+			if (select("是。:否。") == 2) {
 				mes "[Sensei Moohae]";
-				mes "Who do you think we, the monks are for!";
-				mes "Any creature that is against the will of such spawns from the dregs of the world!";
-				mes "They are not worthy to exist!";
+				mes "你以為我們武僧是為了什麼而存在！";
+				mes "任何違背這種意志的生物，都是從世界的污穢中誕生的！";
+				mes "牠們根本不配存在！";
 				next;
 				mes "[Sensei Moohae]";
-				mes "Return when you are ready to face and eliminate that which is evil.";
-				mes "Then you will know what you have to do next without my instructions.";
+				mes "等你準備好面對並消滅邪惡時，再回來吧。";
+				mes "到時即使沒有我的指示，你也會知道下一步該怎麼做。";
 				close;
 			}
 			mes "[Sensei Moohae]";
-			mes "Will you cooperate with others who have the same goal as yours and sacrifice yourself as a means to an end?";
+			mes "你是否願意與志同道合的人合作，並為了共同目標犧牲自己？";
 			next;
-			if (select("Yes.:No.") == 2) {
+			if (select("是。:否。") == 2) {
 				mes "[Sensei Moohae]";
-				mes "Did you say no...? This is unacceptable...";
-				mes "If you can help your comrades by sacrificing yourself that is a true display of purity.";
+				mes "你說不願意……？這無法接受……";
+				mes "如果你能透過犧牲自己來幫助同伴，那才是真正純潔的表現。";
 				next;
 				mes "[Sensei Moohae]";
-				mes "Go back and contemplate upon what it means to sacrifice yourself for those you care for.";
-				mes "Sacrificing yourself for others may seem easy, but it's the most difficult thing to do as a human being.";
+				mes "回去好好思考，為自己在乎的人犧牲究竟意味著什麼。";
+				mes "為他人犧牲自己看似簡單，卻是身為人類最困難的事。";
 				close;
 			}
 			mes "[Sensei Moohae]";
-			mes "Will you assist your comrades by gathering monsters to follow you?";
+			mes "你是否願意引誘魔物跟隨自己，以此協助同伴？";
 			next;
-			if (select("Yes.:No.") == 1) {
+			if (select("是。:否。") == 1) {
 				mes "[Sensei Moohae]";
-				mes "That is not acceptable. Purposely taunting monsters to follow you can be very dangerous and harmful to others. This is not the way of a monk.";
-				mes "... that behavior is regarded as careless and is not tolerated.";
+				mes "這是不能接受的。故意挑釁魔物並引誘牠們跟隨，可能非常危險，也會傷害他人。這不是武僧應有的行為。";
+				mes "……這種行為被視為粗心大意，絕不容許。";
 				next;
 				mes "[Sensei Moohae]";
-				mes "Even though you may be nearly invincible when hardening your body that skill is meant to be used for emergency situation not to be used for such disrespectful use!";
+				mes "即使你在強化身體時幾乎刀槍不入，那項技能也是用於緊急情況，而不是讓你如此輕率地使用！";
 				next;
 				mes "[Sensei Moohae]";
-				mes "You might feel that's helping others, but it's not true.";
-				mes "Consider what it is you must do as a monk for others again.";
+				mes "你或許覺得這是在幫助別人，但事實並非如此。";
+				mes "重新思考身為武僧，究竟應該如何幫助他人。";
 				close;
 			}
 			mes "[Sensei Moohae]";
-			mes "Will you yell and shout the same things over and over again in towns or in fields?";
+			mes "你是否會在城鎮或原野中，一遍又一遍地大聲喊叫相同的話？";
 			next;
-			if (select("Yes.:No.") == 1) {
+			if (select("是。:否。") == 1) {
 				mes "[Sensei Moohae]";
-				mes "You are not allowed to do so. This doesn't apply only to monks but to everyone.";
-				mes "Nobody wants their peace disturbed!";
-				mes "Even if you mean well by it, it is disrespectful and not allowed.";
+				mes "你不可以這麼做。這項規定不只適用於武僧，也適用於所有人。";
+				mes "沒有人希望自己的安寧受到打擾！";
+				mes "即使你的出發點是善意，這仍然是不尊重他人的行為，而且不被允許。";
 				close;
 			}
 			mes "[Sensei Moohae]";
-			mes "Are you willing to die for others on your monk's path of being a holy executioner?";
+			mes "在成為神聖執行者的武僧道路上，你是否願意為他人犧牲生命？";
 			next;
-			if (select("Yes.:No.") == 2) {
+			if (select("是。:否。") == 2) {
 				mes "[Sensei Moohae]";
-				mes "You cannot become a monk with such an attitude!!!";
-				mes "If we can eliminate at least one more enemy of ours by sacrificing ourselves, that's what is expected of you as a holy executioner in whom we are trained to be.";
+				mes "抱持這種態度，你絕對無法成為武僧！！！";
+				mes "如果犧牲自己能讓我們至少再消滅一名敵人，這就是我們訓練你成為神聖執行者時，對你所抱持的期望。";
 				next;
 				mes "[Sensei Moohae]";
-				mes "If you are unwilling to sacrifice yourself for those you care about,";
-				mes "how can you expect to reach true enlightenment?";
-				mes "Ponder upon the real meaning of life and death!!";
+				mes "如果你不願意為自己在乎的人犧牲，";
+				mes "又怎能期待自己達到真正的開悟？";
+				mes "仔細思考生與死的真正意義！！";
 				close;
 			}
-			mes "Lastly, make your oath that you will keep these vows.";
+			mes "最後，立下誓言，承諾遵守這些誓約。";
 			next;
-			if (select(" I vow to keep these oaths.:...eh...no...") == 2) {
+			if (select("我發誓遵守這些誓約。:……呃……不……") == 2) {
 				mes "[Sensei Moohae]";
 				mes "..............";
 				next;
 				mes "[Sensei Moohae]";
-				mes "Then your training isn't completed.";
+				mes "那麼，你的訓練還沒有完成。";
 				if (Sex == SEX_MALE)
-					mes "You will not be accepted as a monk my boy.";
+					mes "孩子，我們不會接納你成為武僧。";
 				else
-					mes "You will not be accepted as a monk little girl.";
+					mes "小姑娘，我們不會接納你成為武僧。";
 				next;
 				mes "[Sensei Moohae]";
-				mes "In light of this, your training will start again from the beginning....";
+				mes "因此，你的訓練將從頭開始……";
 				next;
-				mes "Calm down yourself... I reconsidered... perhaps you are simply not ready for the commitment yet.";
-				mes "Come back later when you're ready...";
+				mes "冷靜下來……我重新考慮過了……或許你只是還沒準備好承擔這份責任。";
+				mes "等你準備好後再回來……";
 				next;
 				mes "[Sensei Moohae]";
 				if (Sex == SEX_MALE)
-					mes "I hope that you are able to realize what you are to become soon my boy...";
+					mes "孩子，希望你很快就能明白自己將成為怎樣的人……";
 				else
-					mes "I hope that you are able to realize what you are to become soon my girl...";
+					mes "姑娘，希望你很快就能明白自己將成為怎樣的人……";
 				close;
 			}
 			mes "[Sensei Moohae]";
-			mes "Then your training is complete...";
-			mes "Please come closer.";
+			mes "那麼，你的訓練已經完成了……";
+			mes "請再靠近一些。";
 			if (Sex == SEX_MALE)
-				mes "We welcome you brother, in our holy battle against evil!";
+				mes "兄弟，歡迎你加入我們對抗邪惡的神聖戰鬥！";
 			else
-				mes "We welcome you sister, in our holy battle against evil!";
+				mes "姊妹，歡迎你加入我們對抗邪惡的神聖戰鬥！";
 			next;
 			mes "[Sensei Moohae]";
 			if (Sex == SEX_MALE)
-				mes "My brother, your oath has been heard by all around us.";
+				mes "我的兄弟，你的誓言已被在場所有人聽見。";
 			else
-				mes "My sister, your oath has been heard by all around us.";
+				mes "我的姊妹，你的誓言已被在場所有人聽見。";
 			next;
 			mes "[Sensei Moohae]";
-			mes "I will now perform the ultimate techniques upon your body...";
+			mes "現在，我將對你的身體施展最終技法……";
 			next;
 			mes "[Sensei Moohae]";
-			mes "I will use these ancient techniques to amplify your strength through the use of pressure points on your body.";
+			mes "我將運用這些古老技法，刺激你身上的穴道，增強你的力量。";
 			next;
 			mes "[Sensei Moohae]";
-			mes "Close your eyes.........";
+			mes "閉上眼睛……";
 			next;
 			mes "[Sensei Moohae]";
-			mes "And relax your body.......";
+			mes "放鬆你的身體……";
 			next;
 			mes "["+ strcharinfo(0) +"]";
-			mes "^00CCCC- You breathe in deeply -^000000";
+			mes "^00CCCC- 你深深地吸了一口氣 -^000000";
 			next;
 			mes "["+ strcharinfo(0) +"]";
-			mes "^CC0000- You feel fingers poking you all over your body with swiftness -^000000";
+			mes "^CC0000- 你感覺到手指迅速地按壓全身各處 -^000000";
 			next;
 			mes "[Sensei Moohae]";
-			mes "Kiiii~~~Yahahhhhhhh!!!";
+			mes "咿呀～～呀啊啊啊！！！";
 			next;
 			mes "[Sensei Moohae]";
-			mes "Ooooohaaa!!!";
+			mes "喔喔喔啊！！！";
 			next;
 			mes "[Sensei Moohae]";
-			mes "Kiii~~~Yahahhhhhhh!!!";
+			mes "咿呀～～呀啊啊啊！！！";
 			next;
 			mes "[Sensei Moohae]";
-			mes "Haa~ Haa~ Haa~!!!!!";
+			mes "哈啊～哈啊～哈啊～！！！！！";
 			next;
 			mes "[Sensei Moohae]";
-			mes ".... now open your eyes......";
+			mes "……現在睜開眼睛……";
 			next;
 			mes "[Sensei Moohae]";
-			mes "....and see life through the eyes of a monk.";
+			mes "……用武僧的眼光看待這個世界吧。";
 			next;
 			set .@jlevel,JobLevel;
 			completequest 3032;
 			callfunc "Job_Change",Job_Monk;
 			callfunc "F_ClearJobVar";
 			mes "[Sensei Moohae]";
-			mes "....You are a monk.";
+			mes "……你已經成為武僧了。";
 			next;
 			mes "[Sensei Moohae]";
-			mes "...heh.";
+			mes "……嘿。";
 			next;
 			mes "[Sensei Moohae]";
-			mes "Well...I guess I am too old to do that anymore...I was better when I was younger...";
+			mes "嗯……我想我已經太老，無法再做那種事了……年輕時我的身手可好多了……";
 			next;
 			mes "[Sensei Moohae]";
-			mes "...anyways, you are a monk now.";
-			mes "Welcome!";
+			mes "……總之，你現在已經是武僧了。";
+			mes "歡迎！";
 			next;
 			mes "[Sensei Moohae]";
-			mes "I hope you will keep your vow..";
+			mes "希望你能遵守自己的誓言……";
 			next;
 			mes "[Sensei Moohae]";
-			mes "continue your training on your path and practice harder.";
+			mes "繼續走在修行的道路上，並更加努力地練習。";
 			next;
 			mes "[Sensei Moohae]";
-			mes "Now...you may leave where the wind may take you.";
-			mes "Oh and I have a gift for you before you leave.";
+			mes "現在……你可以離開了，隨風前往任何地方吧。";
+			mes "哦，在你離開之前，我還有一份禮物要送給你。";
 			if (.@jlevel == 50)
 				getitem 1804,1; //Knuckle_Duster_
 			else
@@ -876,29 +876,29 @@ monk_in,99,58,1	script	Sensei Moohae#mk	60,{
 	}
 	else if (BaseJob == Job_Acolyte) {
 		mes "[Sensei Moohae]";
-		mes "You are...an acolyte..?";
-		mes "If you seek consultation, go to the Sanctuary in Prontera. This place is for Monks, not for you.";
-		mes "Unless you intend to become a monk....please leave.";
+		mes "你是……服事……？";
+		mes "如果你需要諮詢，請前往 Prontera 的聖堂。這裡是武僧的地方，不適合你。";
+		mes "除非你打算成為武僧……否則請離開。";
 		close;
 	}
 	else if (BaseJob == Job_Monk) {
 		mes "[Sensei Moohae]";
-		mes "How's your practice going?";
-		mes "I hope you are still training and keeping your vows.";
+		mes "你的修行進展如何？";
+		mes "希望你仍持續訓練，並遵守自己的誓言。";
 		next;
 		mes "[Sensei Moohae]";
-		mes "We must always continue our training in life and stay true to our path.";
-		mes "Otherwise evil will come and taint our mind with impurities.";
+		mes "我們一生都必須持續訓練，堅守自己的道路。";
+		mes "否則邪惡就會趁虛而入，以污穢玷染我們的心靈。";
 		next;
 		mes "[Sensei Moohae]";
-		mes "Don't forget your vows, stay on your path and";
-		mes "do not let any evil taint your pure heart.";
+		mes "別忘記你的誓言，堅守自己的道路，並且";
+		mes "不要讓任何邪惡玷污純潔的心。";
 		close;
 	}
 	else {
 		mes "[Sensei Moohae]";
-		mes "If you seek consultation, go to the Sanctuary in Prontera.";
-		mes "We do not have anything of interest to you here, please leave and do not disturb the other monks.";
+		mes "如果你需要諮詢，請前往 Prontera 的聖堂。";
+		mes "這裡沒有你感興趣的東西，請離開，不要打擾其他武僧。";
 		close;
 	}
 }
@@ -907,69 +907,69 @@ prt_monk,251,255,1	script	Touha#mk	79,{
 	if (MONK_Q >= 10 && MONK_Q < 14) {
 		if (MONK_Q == 10) {
 			mes "[Touha]";
-			mes "What brings you to me.";
-			mes "Do you wish to share a conversation with me?";
+			mes "你為什麼來找我？";
+			mes "你想和我聊聊嗎？";
 			next;
 			mes "[Touha]";
-			mes "Oh, I see. You're on the monk in training.";
-			mes "You already possess a similar spirit as a monk's.";
+			mes "哦，我明白了。你正在接受武僧訓練。";
+			mes "你已經具備與武僧相近的精神。";
 			next;
 			mes "[Touha]";
-			mes "By the looks of you, it seems, you";
-			mes "have already visited Sensei Moohae. Good.";
+			mes "看你的樣子，似乎你";
+			mes "已經拜訪過 Moohae 師範了。很好。";
 			next;
 			mes "[Touha]";
-			mes "Let me inform you about certain things you must know as a monk.";
-			mes "Then I will help you to strengthen your body so that you can bear your next training.";
+			mes "讓我告訴你一些身為武僧必須知道的事。";
+			mes "接著，我會幫你強化身體，讓你能承受下一階段的訓練。";
 			next;
 			mes "[Touha]";
-			mes "Calm your mind.";
-			mes "Relax your body...are you ready?";
+			mes "讓心靈平靜下來。";
+			mes "放鬆身體……你準備好了嗎？";
 			next;
-			if (select("Yes.:No.") == 2) {
+			if (select("是。:否。") == 2) {
 				mes "[Touha]";
-				mes "Please come back when you're ready.";
+				mes "準備好後再回來。";
 				close;
 			}
 			mes "[Touha]";
-			mes "Ok...then.";
+			mes "好吧……那麼。";
 			next;
 			mes "[Touha]";
-			mes "Please repeat after me.";
+			mes "請跟著我覆誦。";
 			next;
 			changequest 3024,3025;
 		}
 		else {
 			mes "[Touha]";
-			mes "Now, pay attention this time...";
+			mes "這次請仔細聽……";
 			next;
 		}
 		mes "[Touha]";
 		set .@rand,rand(1,3);
 		if ((.@rand == 1) || (MONK_Q == 11)) {
 			set MONK_Q,11;
-			mes "I seek the path";
+			mes "我追尋這條道路";
 			next;
 			mes "[Touha]";
-			mes "of enlightenment.";
+			mes "追求開悟。";
 			next;
 			mes "[Touha]";
-			mes "We monks";
+			mes "我們武僧";
 			next;
 			mes "[Touha]";
-			mes "shall hold true";
+			mes "並將堅守";
 			next;
 			mes "[Touha]";
-			mes "to what we believe";
+			mes "我們所信仰的一切";
 			next;
 			mes "[Touha]";
-			mes "and will help protect others";
+			mes "並盡力保護他人";
 			next;
 			mes "[Touha]";
-			mes "through the teachings";
+			mes "透過這些教誨";
 			next;
 			mes "[Touha]";
-			mes "we learn through our lives.";
+			mes "我們將在一生中學習並實踐。";
 			next;
 			mes "[Touha]";
 			mes "In nomine Patris, et Filii";
@@ -979,28 +979,28 @@ prt_monk,251,255,1	script	Touha#mk	79,{
 		}
 		else if ((.@rand == 2) || (MONK_Q == 12)) {
 			set MONK_Q,12;
-			mes "I commit myself to";
+			mes "我將奉獻自己，遵守";
 			next;
 			mes "[Touha]";
-			mes "veritas and aequitas.";
+			mes "真理與正義。";
 			next;
 			mes "[Touha]";
-			mes "I will follow my path";
+			mes "我將堅守自己的道路";
 			next;
 			mes "[Touha]";
-			mes "to enlightenment and purity.";
+			mes "追求開悟與純淨。";
 			next;
 			mes "[Touha]";
-			mes "I will protect my";
+			mes "我將以生命保護";
 			next;
 			mes "[Touha]";
-			mes "brothers with my life.";
+			mes "我的同門兄弟。";
 			next;
 			mes "[Touha]";
-			mes "Evil shall never be";
+			mes "邪惡絕不會";
 			next;
 			mes "[Touha]";
-			mes "victorious while I breathe.";
+			mes "在我尚有一息時獲勝。";
 			next;
 			mes "[Touha]";
 			mes "In nomine Patris, et Filii";
@@ -1042,27 +1042,27 @@ prt_monk,251,255,1	script	Touha#mk	79,{
 		next;
 		if (MONK_Q == 10) {
 			mes "[Touha]";
-			mes "Ok, that is all. Now repeat what I have spoken.";
-			mes "" + strcharinfo(0) + ", your turn.";
+			mes "好了，以上就是全部內容。現在請覆誦我剛才說的話。";
+			mes "" + strcharinfo(0) + "，輪到你了。";
 			next;
 		}
 		if (MONK_Q == 11) {
-			switch(select("shall hold true:We monks:and will help protect others:through the teachings:In nomine Patris, et Filii:to what we believe:I seek the path:we learn through our lives.:et Spiritus Sancti.:of enlightenment.")) {
+			switch(select("並將堅守:我們武僧:並盡力保護他人:透過這些教誨:In nomine Patris, et Filii:我們所信仰的一切:我追尋這條道路:我們將在一生中學習並實踐。:et Spiritus Sancti.:追求開悟。")) {
 			case 1:
 				mes "[" + strcharinfo(0) + "]";
-				mes "shall hold true";
+				mes "並將堅守";
 				break;
 			case 2:
 				mes "[" + strcharinfo(0) + "]";
-				mes "We monks";
+				mes "我們武僧";
 				break;
 			case 3:
 				mes "[" + strcharinfo(0) + "]";
-				mes "and will help protect others";
+				mes "並盡力保護他人";
 				break;
 			case 4:
 				mes "[" + strcharinfo(0) + "]";
-				mes "through the teachings";
+				mes "透過這些教誨";
 				break;
 			case 5:
 				mes "[" + strcharinfo(0) + "]";
@@ -1070,16 +1070,16 @@ prt_monk,251,255,1	script	Touha#mk	79,{
 				break;
 			case 6:
 				mes "[" + strcharinfo(0) + "]";
-				mes "to what we believe";
+				mes "我們所信仰的一切";
 				break;
 			case 7:
 				set .@monk_t,.@monk_t+10;
 				mes "[" + strcharinfo(0) + "]";
-				mes "I seek the path";
+				mes "我追尋這條道路";
 				break;
 			case 8:
 				mes "[" + strcharinfo(0) + "]";
-				mes "we learn through our lives.";
+				mes "我們將在一生中學習並實踐。";
 				break;
 			case 9:
 				mes "[" + strcharinfo(0) + "]";
@@ -1087,139 +1087,139 @@ prt_monk,251,255,1	script	Touha#mk	79,{
 				break;
 			case 10:
 				mes "[" + strcharinfo(0) + "]";
-				mes "of enlightenment.";
+				mes "追求開悟。";
 				break;
 			}
-			switch(select("We monks:In nomine Patris, et Filii:I seek the path:shall hold true:of enlightenment.:and will help protect others:we learn through our lives.:through the teachings:to what we believe:et Spiritus Sancti.")) {
-			case 1: mes "We monks"; break;
+			switch(select("我們武僧:In nomine Patris, et Filii:我追尋這條道路:並將堅守:追求開悟。:並盡力保護他人:我們將在一生中學習並實踐。:透過這些教誨:我們所信仰的一切:et Spiritus Sancti.")) {
+			case 1: mes "我們武僧"; break;
 			case 2: mes "In nomine Patris, et Filii"; break;
-			case 3: mes "I seek the path"; break;
-			case 4: mes "shall hold true"; break;
+			case 3: mes "我追尋這條道路"; break;
+			case 4: mes "並將堅守"; break;
 			case 5:
 				set .@monk_t,.@monk_t+10;
-				mes "of enlightenment.";
+				mes "追求開悟。";
 				break;
-			case 6: mes "and will help protect others";  break;
-			case 7: mes "we learn through our lives."; break;
-			case 8: mes "through the teachings"; break;
-			case 9: mes "to what we believe"; break;
+			case 6: mes "並盡力保護他人";  break;
+			case 7: mes "我們將在一生中學習並實踐。"; break;
+			case 8: mes "透過這些教誨"; break;
+			case 9: mes "我們所信仰的一切"; break;
 			case 10: mes "et Spiritus Sancti."; break;
 			}
-			switch(select("to what we believe:We monks:I seek the path:shall hold true:of enlightenment.:we learn through our lives.:In nomine Patris, et Filii:and will help protect others:through the teachings:et Spiritus Sancti.")) {
-			case 1: mes "to what we believe"; break;
+			switch(select("我們所信仰的一切:我們武僧:我追尋這條道路:並將堅守:追求開悟。:我們將在一生中學習並實踐。:In nomine Patris, et Filii:並盡力保護他人:透過這些教誨:et Spiritus Sancti.")) {
+			case 1: mes "我們所信仰的一切"; break;
 			case 2:
 				set .@monk_t,.@monk_t+10;
-				mes "We monks";
+				mes "我們武僧";
 				break;
-			case 3: mes "I seek the path"; break;
-			case 4: mes "shall hold true"; break;
-			case 5: mes "of enlightenment."; break;
-			case 6: mes "we learn through our lives."; break;
+			case 3: mes "我追尋這條道路"; break;
+			case 4: mes "並將堅守"; break;
+			case 5: mes "追求開悟。"; break;
+			case 6: mes "我們將在一生中學習並實踐。"; break;
 			case 7: mes "In nomine Patris, et Filii"; break;
-			case 8: mes "and will help protect others"; break;
-			case 9: mes "through the teachings"; break;
+			case 8: mes "並盡力保護他人"; break;
+			case 9: mes "透過這些教誨"; break;
 			case 10: mes "et Spiritus Sancti."; break;
 			}
-			switch(select("shall hold true:I seek the path:We monks:In nomine Patris, et Filii:of enlightenment.:et Spiritus Sancti.:to what we believe:we learn through our lives.:and will help protect others:through the teachings")) {
+			switch(select("並將堅守:我追尋這條道路:我們武僧:In nomine Patris, et Filii:追求開悟。:et Spiritus Sancti.:我們所信仰的一切:我們將在一生中學習並實踐。:並盡力保護他人:透過這些教誨")) {
 			case 1:
 				set .@monk_t,.@monk_t+10;
-				mes "shall hold true";
+				mes "並將堅守";
 				break;
-			case 2: mes "I seek the path"; break;
-			case 3: mes "We monks";
+			case 2: mes "我追尋這條道路"; break;
+			case 3: mes "我們武僧";
 				break;
 			case 4: mes "In nomine Patris, et Filii"; break;
-			case 5: mes "of enlightenment."; break;
+			case 5: mes "追求開悟。"; break;
 			case 6: mes "et Spiritus Sancti."; break;
-			case 7: mes "to what we believe"; break;
-			case 8: mes "we learn through our lives."; break;
-			case 9: mes "and will help protect others"; break;
-			case 10: mes "through the teachings"; break;
+			case 7: mes "我們所信仰的一切"; break;
+			case 8: mes "我們將在一生中學習並實踐。"; break;
+			case 9: mes "並盡力保護他人"; break;
+			case 10: mes "透過這些教誨"; break;
 			}
-			switch(select("of enlightenment.:I seek the path:We monks:shall hold true:and will help protect others:through the teachings:we learn through our lives.:In nomine Patris, et Filii:to what we believe:et Spiritus Sancti.")) {
-			case 1: mes "of enlightenment."; break;
-			case 2: mes "I seek the path"; break;
-			case 3: mes "We monks"; break;
-			case 4: mes "shall hold true"; break;
-			case 5: mes "and will help protect others"; break;
-			case 6: mes "through the teachings"; break;
-			case 7: mes "we learn through our lives."; break;
+			switch(select("追求開悟。:我追尋這條道路:我們武僧:並將堅守:並盡力保護他人:透過這些教誨:我們將在一生中學習並實踐。:In nomine Patris, et Filii:我們所信仰的一切:et Spiritus Sancti.")) {
+			case 1: mes "追求開悟。"; break;
+			case 2: mes "我追尋這條道路"; break;
+			case 3: mes "我們武僧"; break;
+			case 4: mes "並將堅守"; break;
+			case 5: mes "並盡力保護他人"; break;
+			case 6: mes "透過這些教誨"; break;
+			case 7: mes "我們將在一生中學習並實踐。"; break;
 			case 8: mes "In nomine Patris, et Filii"; break;
 			case 9:
 				set .@monk_t,.@monk_t+10;
-				mes "to what we believe";
+				mes "我們所信仰的一切";
 				break;
 			case 10: mes "et Spiritus Sancti."; break;
 			}
-			switch(select("I seek the path:through the teachings:and will help protect others:of enlightenment.:shall hold true:et Spiritus Sancti.:In nomine Patris, et Filii:to what we believe:We monks:we learn through our lives.")) {
-			case 1: mes "I seek the path"; break;
-			case 2: mes "through the teachings"; break;
+			switch(select("我追尋這條道路:透過這些教誨:並盡力保護他人:追求開悟。:並將堅守:et Spiritus Sancti.:In nomine Patris, et Filii:我們所信仰的一切:我們武僧:我們將在一生中學習並實踐。")) {
+			case 1: mes "我追尋這條道路"; break;
+			case 2: mes "透過這些教誨"; break;
 			case 3:
 				set .@monk_t,.@monk_t+10;
-				mes "and will help protect others";
+				mes "並盡力保護他人";
 				break;
-			case 4: mes "of enlightenment."; break;
-			case 5: mes "shall hold true"; break;
+			case 4: mes "追求開悟。"; break;
+			case 5: mes "並將堅守"; break;
 			case 6: mes "et Spiritus Sancti."; break;
 			case 7: mes "In nomine Patris, et Filii"; break;
-			case 8: mes "to what we believe"; break;
-			case 9: mes "We monks"; break;
-			case 10: mes "we learn through our lives."; break;
+			case 8: mes "我們所信仰的一切"; break;
+			case 9: mes "我們武僧"; break;
+			case 10: mes "我們將在一生中學習並實踐。"; break;
 			}
-			switch(select("we learn through our lives.:In nomine Patris, et Filii:et Spiritus Sancti.:I seek the path:of enlightenment.:to what we believe:We monks:shall hold true:and will help protect others:through the teachings")) {
-			case 1: mes "we learn through our lives."; break;
+			switch(select("我們將在一生中學習並實踐。:In nomine Patris, et Filii:et Spiritus Sancti.:我追尋這條道路:追求開悟。:我們所信仰的一切:我們武僧:並將堅守:並盡力保護他人:透過這些教誨")) {
+			case 1: mes "我們將在一生中學習並實踐。"; break;
 			case 2: mes "In nomine Patris, et Filii"; break;
 			case 3: mes "et Spiritus Sancti."; break;
-			case 4: mes "I seek the path"; break;
-			case 5: mes "of enlightenment."; break;
-			case 6: mes "to what we believe"; break;
-			case 7: mes "We monks"; break;
-			case 8: mes "shall hold true"; break;
-			case 9: mes "and will help protect others"; break;
+			case 4: mes "我追尋這條道路"; break;
+			case 5: mes "追求開悟。"; break;
+			case 6: mes "我們所信仰的一切"; break;
+			case 7: mes "我們武僧"; break;
+			case 8: mes "並將堅守"; break;
+			case 9: mes "並盡力保護他人"; break;
 			case 10:
 				set .@monk_t,.@monk_t+10;
-				mes "through the teachings";
+				mes "透過這些教誨";
 				break;
 			}
-			switch(select("we learn through our lives.:In nomine Patris, et Filii:through the teachings:I seek the path:We monks:shall hold true:to what we believe:and will help protect others:of enlightenment.:et Spiritus Sancti.")) {
+			switch(select("我們將在一生中學習並實踐。:In nomine Patris, et Filii:透過這些教誨:我追尋這條道路:我們武僧:並將堅守:我們所信仰的一切:並盡力保護他人:追求開悟。:et Spiritus Sancti.")) {
 			case 1:
 				set .@monk_t,.@monk_t+10;
-				mes "we learn through our lives.";
+				mes "我們將在一生中學習並實踐。";
 				break;
 			case 2: mes "In nomine Patris, et Filii"; break;
-			case 3: mes "through the teachings"; break;
-			case 4: mes "I seek the path"; break;
-			case 5: mes "We monks"; break;
-			case 6: mes "shall hold true"; break;
-			case 7: mes "to what we believe"; break;
-			case 8: mes "and will help protect others"; break;
-			case 9: mes "of enlightenment."; break;
+			case 3: mes "透過這些教誨"; break;
+			case 4: mes "我追尋這條道路"; break;
+			case 5: mes "我們武僧"; break;
+			case 6: mes "並將堅守"; break;
+			case 7: mes "我們所信仰的一切"; break;
+			case 8: mes "並盡力保護他人"; break;
+			case 9: mes "追求開悟。"; break;
 			case 10: mes "et Spiritus Sancti."; break;
 			}
-			switch(select("I seek the path:of enlightenment.:We monks:shall hold true:to what we believe:et Spiritus Sancti.:and will help protect others:through the teachings:we learn through our lives.:In nomine Patris, et Filii")) {
-			case 1: mes "I seek the path"; break;
-			case 2: mes "of enlightenment."; break;
-			case 3: mes "We monks"; break;
-			case 4: mes "shall hold true"; break;
-			case 5: mes "to what we believe"; break;
+			switch(select("我追尋這條道路:追求開悟。:我們武僧:並將堅守:我們所信仰的一切:et Spiritus Sancti.:並盡力保護他人:透過這些教誨:我們將在一生中學習並實踐。:In nomine Patris, et Filii")) {
+			case 1: mes "我追尋這條道路"; break;
+			case 2: mes "追求開悟。"; break;
+			case 3: mes "我們武僧"; break;
+			case 4: mes "並將堅守"; break;
+			case 5: mes "我們所信仰的一切"; break;
 			case 6: mes "et Spiritus Sancti."; break;
-			case 7: mes "and will help protect others"; break;
-			case 8: mes "through the teachings"; break;
-			case 9: mes "we learn through our lives."; break;
+			case 7: mes "並盡力保護他人"; break;
+			case 8: mes "透過這些教誨"; break;
+			case 9: mes "我們將在一生中學習並實踐。"; break;
 			case 10:
 				set .@monk_t,.@monk_t+10;
 				mes "In nomine Patris, et Filii";
 				break;
 			}
-			switch(select("I seek the path:of enlightenment.:We monks:shall hold true:to what we believe:and will help protect others:through the teachings:we learn through our lives.:In nomine Patris, et Filii:et Spiritus Sancti.")) {
-			case 1: mes "I seek the path"; break;
-			case 2: mes "of enlightenment."; break;
-			case 3: mes "We monks"; break;
-			case 4: mes "shall hold true"; break;
-			case 5: mes "to what we believe"; break;
-			case 6: mes "and will help protect others"; break;
-			case 7: mes "through the teachings"; break;
-			case 8: mes "we learn through our lives."; break;
+			switch(select("我追尋這條道路:追求開悟。:我們武僧:並將堅守:我們所信仰的一切:並盡力保護他人:透過這些教誨:我們將在一生中學習並實踐。:In nomine Patris, et Filii:et Spiritus Sancti.")) {
+			case 1: mes "我追尋這條道路"; break;
+			case 2: mes "追求開悟。"; break;
+			case 3: mes "我們武僧"; break;
+			case 4: mes "並將堅守"; break;
+			case 5: mes "我們所信仰的一切"; break;
+			case 6: mes "並盡力保護他人"; break;
+			case 7: mes "透過這些教誨"; break;
+			case 8: mes "我們將在一生中學習並實踐。"; break;
 			case 9: mes "In nomine Patris, et Filii"; break;
 			case 10:
 				set .@monk_t,.@monk_t+10;
@@ -1228,39 +1228,39 @@ prt_monk,251,255,1	script	Touha#mk	79,{
 			}
 		}
 		else if (MONK_Q == 12) {
-			switch(select("I will follow my path:veritas and aequitas.:to enlightenment and purity.:I commit myself to:I will protect my:victorious while I breathe.:brothers with my life.:Evil shall never be:In nomine Patris, et Filii:et Spiritus Sancti.")) {
+			switch(select("我將堅守自己的道路:真理與正義。:追求開悟與純淨。:我將奉獻自己，遵守:我將以生命保護:在我尚有一息時獲勝。:我的同門兄弟。:邪惡絕不會:In nomine Patris, et Filii:et Spiritus Sancti.")) {
 			case 1:
 				mes "[" + strcharinfo(0) + "]";
-				mes "I will follow my path";
+				mes "我將堅守自己的道路";
 				break;
 			case 2:
 				mes "[" + strcharinfo(0) + "]";
-				mes "veritas and aequitas.";
+				mes "真理與正義。";
 				break;
 			case 3:
 				mes "[" + strcharinfo(0) + "]";
-				mes "to enlightenment and purity.";
+				mes "追求開悟與純淨。";
 				break;
 			case 4:
 				mes "[" + strcharinfo(0) + "]";
 				set .@monk_t,.@monk_t+10;
-				mes "I commit myself to";
+				mes "我將奉獻自己，遵守";
 				break;
 			case 5:
 				mes "[" + strcharinfo(0) + "]";
-				mes "I will protect my";
+				mes "我將以生命保護";
 				break;
 			case 6:
 				mes "[" + strcharinfo(0) + "]";
-				mes "victorious while I breathe.";
+				mes "在我尚有一息時獲勝。";
 				break;
 			case 7:
 				mes "[" + strcharinfo(0) + "]";
-				mes "brothers with my life.";
+				mes "我的同門兄弟。";
 				break;
 			case 8:
 				mes "[" + strcharinfo(0) + "]";
-				mes "Evil shall never be";
+				mes "邪惡絕不會";
 				break;
 			case 9:
 				mes "[" + strcharinfo(0) + "]";
@@ -1271,135 +1271,135 @@ prt_monk,251,255,1	script	Touha#mk	79,{
 				mes "et Spiritus Sancti.";
 				break;
 			}
-			switch(select("I will follow my path:I will protect my:brothers with my life.:to enlightenment and purity.:Evil shall never be:victorious while I breathe.:et Spiritus Sancti.:I commit myself to:veritas and aequitas.:In nomine Patris, et Filii")) {
-			case 1: mes "I will follow my path"; break;
-			case 2: mes "I will protect my"; break;
-			case 3: mes "brothers with my life."; break;
-			case 4: mes "to enlightenment and purity."; break;
-			case 5: mes "Evil shall never be"; break;
-			case 6: mes "victorious while I breathe."; break;
+			switch(select("我將堅守自己的道路:我將以生命保護:我的同門兄弟。:追求開悟與純淨。:邪惡絕不會:在我尚有一息時獲勝。:et Spiritus Sancti.:我將奉獻自己，遵守:真理與正義。:In nomine Patris, et Filii")) {
+			case 1: mes "我將堅守自己的道路"; break;
+			case 2: mes "我將以生命保護"; break;
+			case 3: mes "我的同門兄弟。"; break;
+			case 4: mes "追求開悟與純淨。"; break;
+			case 5: mes "邪惡絕不會"; break;
+			case 6: mes "在我尚有一息時獲勝。"; break;
 			case 7: mes "et Spiritus Sancti."; break;
-			case 8: mes "I commit myself to"; break;
+			case 8: mes "我將奉獻自己，遵守"; break;
 			case 9:
 				set .@monk_t,.@monk_t+10;
-				mes "veritas and aequitas.";
+				mes "真理與正義。";
 				break;
 			case 10: mes "In nomine Patris, et Filii"; break;
 			}
-			switch(select("I will follow my path:veritas and aequitas.:I commit myself to:et Spiritus Sancti.:Evil shall never be:to enlightenment and purity.:In nomine Patris, et Filii:I will protect my:brothers with my life.:victorious while I breathe.")) {
+			switch(select("我將堅守自己的道路:真理與正義。:我將奉獻自己，遵守:et Spiritus Sancti.:邪惡絕不會:追求開悟與純淨。:In nomine Patris, et Filii:我將以生命保護:我的同門兄弟。:在我尚有一息時獲勝。")) {
 			case 1:
 				set .@monk_t,.@monk_t+10;
-				mes "I will follow my path";
+				mes "我將堅守自己的道路";
 				break;
-			case 2: mes "veritas and aequitas."; break;
-			case 3: mes "I commit myself to"; break;
+			case 2: mes "真理與正義。"; break;
+			case 3: mes "我將奉獻自己，遵守"; break;
 			case 4: mes "et Spiritus Sancti."; break;
-			case 5: mes "Evil shall never be"; break;
-			case 6: mes "to enlightenment and purity."; break;
+			case 5: mes "邪惡絕不會"; break;
+			case 6: mes "追求開悟與純淨。"; break;
 			case 7: mes "In nomine Patris, et Filii"; break;
-			case 8: mes "I will protect my"; break;
-			case 9: mes "brothers with my life."; break;
-			case 10: mes "victorious while I breathe."; break;
+			case 8: mes "我將以生命保護"; break;
+			case 9: mes "我的同門兄弟。"; break;
+			case 10: mes "在我尚有一息時獲勝。"; break;
 			}
-			switch(select("veritas and aequitas.:Evil shall never be:I will follow my path:I will protect my:victorious while I breathe.:to enlightenment and purity.:brothers with my life.:In nomine Patris, et Filii:et Spiritus Sancti.:I commit myself to")) {
-			case 1: mes "veritas and aequitas."; break;
-			case 2: mes "Evil shall never be"; break;
-			case 3: mes "I will follow my path"; break;
-			case 4: mes "I will protect my"; break;
-			case 5: mes "victorious while I breathe."; break;
+			switch(select("真理與正義。:邪惡絕不會:我將堅守自己的道路:我將以生命保護:在我尚有一息時獲勝。:追求開悟與純淨。:我的同門兄弟。:In nomine Patris, et Filii:et Spiritus Sancti.:我將奉獻自己，遵守")) {
+			case 1: mes "真理與正義。"; break;
+			case 2: mes "邪惡絕不會"; break;
+			case 3: mes "我將堅守自己的道路"; break;
+			case 4: mes "我將以生命保護"; break;
+			case 5: mes "在我尚有一息時獲勝。"; break;
 			case 6:
 				set .@monk_t,.@monk_t+10;
-				mes "to enlightenment and purity.";
+				mes "追求開悟與純淨。";
 				break;
-			case 7: mes "brothers with my life."; break;
+			case 7: mes "我的同門兄弟。"; break;
 			case 8: mes "In nomine Patris, et Filii"; break;
 			case 9: mes "et Spiritus Sancti."; break;
-			case 10: mes "I commit myself to"; break;
+			case 10: mes "我將奉獻自己，遵守"; break;
 			}
-			switch(select("victorious while I breathe.:I commit myself to:to enlightenment and purity.:brothers with my life.:Evil shall never be:In nomine Patris, et Filii:et Spiritus Sancti.:I will follow my path:veritas and aequitas.:I will protect my")) {
-			case 1: mes "victorious while I breathe."; break;
-			case 2: mes "I commit myself to"; break;
-			case 3: mes "to enlightenment and purity."; break;
-			case 4: mes "brothers with my life."; break;
-			case 5: mes "Evil shall never be"; break;
+			switch(select("在我尚有一息時獲勝。:我將奉獻自己，遵守:追求開悟與純淨。:我的同門兄弟。:邪惡絕不會:In nomine Patris, et Filii:et Spiritus Sancti.:我將堅守自己的道路:真理與正義。:我將以生命保護")) {
+			case 1: mes "在我尚有一息時獲勝。"; break;
+			case 2: mes "我將奉獻自己，遵守"; break;
+			case 3: mes "追求開悟與純淨。"; break;
+			case 4: mes "我的同門兄弟。"; break;
+			case 5: mes "邪惡絕不會"; break;
 			case 6: mes "In nomine Patris, et Filii"; break;
 			case 7: mes "et Spiritus Sancti."; break;
-			case 8: mes "I will follow my path"; break;
-			case 9: mes "veritas and aequitas."; break;
+			case 8: mes "我將堅守自己的道路"; break;
+			case 9: mes "真理與正義。"; break;
 			case 10:
 				set .@monk_t,.@monk_t+10;
-				mes "I will protect my";
+				mes "我將以生命保護";
 				break;
 			}
-			switch(select("to enlightenment and purity.:I will follow my path:veritas and aequitas.:I commit myself to:brothers with my life.:I will protect my:victorious while I breathe.:Evil shall never be:et Spiritus Sancti.:In nomine Patris, et Filii")) {
-			case 1: mes "to enlightenment and purity."; break;
-			case 2: mes "I will follow my path"; break;
-			case 3: mes "veritas and aequitas."; break;
-			case 4: mes "I commit myself to"; break;
+			switch(select("追求開悟與純淨。:我將堅守自己的道路:真理與正義。:我將奉獻自己，遵守:我的同門兄弟。:我將以生命保護:在我尚有一息時獲勝。:邪惡絕不會:et Spiritus Sancti.:In nomine Patris, et Filii")) {
+			case 1: mes "追求開悟與純淨。"; break;
+			case 2: mes "我將堅守自己的道路"; break;
+			case 3: mes "真理與正義。"; break;
+			case 4: mes "我將奉獻自己，遵守"; break;
 			case 5:
 				set .@monk_t,.@monk_t+10;
-				mes "brothers with my life.";
+				mes "我的同門兄弟。";
 				break;
-			case 6: mes "I will protect my"; break;
-			case 7: mes "victorious while I breathe."; break;
-			case 8: mes "Evil shall never be"; break;
+			case 6: mes "我將以生命保護"; break;
+			case 7: mes "在我尚有一息時獲勝。"; break;
+			case 8: mes "邪惡絕不會"; break;
 			case 9: mes "et Spiritus Sancti."; break;
 			case 10: mes "In nomine Patris, et Filii"; break;
 			}
-			switch(select("veritas and aequitas.:Evil shall never be:brothers with my life.:victorious while I breathe.:I will follow my path:to enlightenment and purity.:I will protect my:In nomine Patris, et Filii:et Spiritus Sancti.:I commit myself to")) {
-			case 1: mes "veritas and aequitas."; break;
+			switch(select("真理與正義。:邪惡絕不會:我的同門兄弟。:在我尚有一息時獲勝。:我將堅守自己的道路:追求開悟與純淨。:我將以生命保護:In nomine Patris, et Filii:et Spiritus Sancti.:我將奉獻自己，遵守")) {
+			case 1: mes "真理與正義。"; break;
 			case 2:
 				set .@monk_t,.@monk_t+10;
-				mes "Evil shall never be";
+				mes "邪惡絕不會";
 				break;
-			case 3: mes "brothers with my life."; break;
-			case 4: mes "victorious while I breathe."; break;
-			case 5: mes "I will follow my path"; break;
-			case 6: mes "to enlightenment and purity."; break;
-			case 7: mes "I will protect my"; break;
+			case 3: mes "我的同門兄弟。"; break;
+			case 4: mes "在我尚有一息時獲勝。"; break;
+			case 5: mes "我將堅守自己的道路"; break;
+			case 6: mes "追求開悟與純淨。"; break;
+			case 7: mes "我將以生命保護"; break;
 			case 8: mes "In nomine Patris, et Filii"; break;
 			case 9: mes "et Spiritus Sancti."; break;
-			case 10: mes "I commit myself to"; break;
+			case 10: mes "我將奉獻自己，遵守"; break;
 			}
-			switch(select("victorious while I breathe.:to enlightenment and purity.:I will protect my:veritas and aequitas.:brothers with my life.:I will follow my path:Evil shall never be:In nomine Patris, et Filii:I commit myself to:et Spiritus Sancti.")) {
+			switch(select("在我尚有一息時獲勝。:追求開悟與純淨。:我將以生命保護:真理與正義。:我的同門兄弟。:我將堅守自己的道路:邪惡絕不會:In nomine Patris, et Filii:我將奉獻自己，遵守:et Spiritus Sancti.")) {
 			case 1:
 				set .@monk_t,.@monk_t+10;
-				mes "victorious while I breathe.";
+				mes "在我尚有一息時獲勝。";
 				break;
-			case 2: mes "to enlightenment and purity."; break;
-			case 3: mes "I will protect my"; break;
-			case 4: mes "veritas and aequitas."; break;
-			case 5: mes "brothers with my life."; break;
-			case 6: mes "I will follow my path"; break;
-			case 7: mes "Evil shall never be"; break;
+			case 2: mes "追求開悟與純淨。"; break;
+			case 3: mes "我將以生命保護"; break;
+			case 4: mes "真理與正義。"; break;
+			case 5: mes "我的同門兄弟。"; break;
+			case 6: mes "我將堅守自己的道路"; break;
+			case 7: mes "邪惡絕不會"; break;
 			case 8: mes "In nomine Patris, et Filii"; break;
-			case 9: mes "I commit myself to"; break;
+			case 9: mes "我將奉獻自己，遵守"; break;
 			case 10: mes "et Spiritus Sancti."; break;
 			}
-			switch(select("I commit myself to:I will follow my path:veritas and aequitas.:I will protect my:to enlightenment and purity.:brothers with my life.:Evil shall never be:In nomine Patris, et Filii:victorious while I breathe.:et Spiritus Sancti.")) {
-			case 1: mes "I commit myself to"; break;
-			case 2: mes "I will follow my path"; break;
-			case 3: mes "veritas and aequitas."; break;
-			case 4: mes "I will protect my"; break;
-			case 5: mes "to enlightenment and purity."; break;
-			case 6: mes "brothers with my life."; break;
-			case 7: mes "Evil shall never be"; break;
+			switch(select("我將奉獻自己，遵守:我將堅守自己的道路:真理與正義。:我將以生命保護:追求開悟與純淨。:我的同門兄弟。:邪惡絕不會:In nomine Patris, et Filii:在我尚有一息時獲勝。:et Spiritus Sancti.")) {
+			case 1: mes "我將奉獻自己，遵守"; break;
+			case 2: mes "我將堅守自己的道路"; break;
+			case 3: mes "真理與正義。"; break;
+			case 4: mes "我將以生命保護"; break;
+			case 5: mes "追求開悟與純淨。"; break;
+			case 6: mes "我的同門兄弟。"; break;
+			case 7: mes "邪惡絕不會"; break;
 			case 8:
 				set .@monk_t,.@monk_t+10;
 				mes "In nomine Patris, et Filii";
 				break;
-			case 9: mes "victorious while I breathe."; break;
+			case 9: mes "在我尚有一息時獲勝。"; break;
 			case 10: mes "et Spiritus Sancti."; break;
 			}
-			switch(select("I commit myself to:veritas and aequitas.:I will follow my path:to enlightenment and purity.:I will protect my:brothers with my life.:Evil shall never be:victorious while I breathe.:In nomine Patris, et Filii:et Spiritus Sancti.")) {
-			case 1: mes "I commit myself to"; break;
-			case 2: mes "veritas and aequitas."; break;
-			case 3: mes "I will follow my path"; break;
-			case 4: mes "to enlightenment and purity."; break;
-			case 5: mes "I will protect my"; break;
-			case 6: mes "brothers with my life."; break;
-			case 7: mes "Evil shall never be"; break;
-			case 8: mes "victorious while I breathe."; break;
+			switch(select("我將奉獻自己，遵守:真理與正義。:我將堅守自己的道路:追求開悟與純淨。:我將以生命保護:我的同門兄弟。:邪惡絕不會:在我尚有一息時獲勝。:In nomine Patris, et Filii:et Spiritus Sancti.")) {
+			case 1: mes "我將奉獻自己，遵守"; break;
+			case 2: mes "真理與正義。"; break;
+			case 3: mes "我將堅守自己的道路"; break;
+			case 4: mes "追求開悟與純淨。"; break;
+			case 5: mes "我將以生命保護"; break;
+			case 6: mes "我的同門兄弟。"; break;
+			case 7: mes "邪惡絕不會"; break;
+			case 8: mes "在我尚有一息時獲勝。"; break;
 			case 9: mes "In nomine Patris, et Filii"; break;
 			case 10:
 				set .@monk_t,.@monk_t+10;
@@ -1592,92 +1592,92 @@ prt_monk,251,255,1	script	Touha#mk	79,{
 		mes "...";
 		next;
 		mes "[Touha]";
-		mes "Hmm...";
+		mes "嗯……";
 		next;
 		if (.@monk_t > 90) {
 			set MONK_Q,14;
 			changequest 3025,3026;
 			mes "[Touha]";
-			mes "...well done, that was perfect. You pay attention well...";
+			mes "……做得很好，完全正確。你很專心……";
 			next;
 			mes "[Touha]";
-			mes "However, now is not the time to relax. Your path is still long ahead of you.";
+			mes "不過，現在還不是放鬆的時候。你的道路仍然漫長。";
 			next;
 			mes "[Touha]";
-			mes "Now as I promised, I will help strengthen your body.";
+			mes "現在，依照我的承諾，我會幫你強化身體。";
 			next;
-			mes "Focus your mind and do not move.";
+			mes "集中精神，不要動。";
 			next;
-			mes "^33CCFFYou feel wind all around your body.^000000";
+			mes "^33CCFF你感覺到氣流環繞著全身。^000000";
 			next;
-			mes "^33CCFFAn energy within you grows.^000000";
-			next;
-			mes "[Touha]";
-			mes "I feel what grows within you.";
-			mes "You may now continue on...";
+			mes "^33CCFF你體內的能量逐漸增強。^000000";
 			next;
 			mes "[Touha]";
-			mes "...the next course will be with Boohae.";
+			mes "我感受到你體內正在增長的力量。";
+			mes "現在你可以繼續前進了……";
 			next;
 			mes "[Touha]";
-			mes "I wish you well on your journey.";
-			mes "Don't forget, his name is ^CC0000Boohae^000000.";
+			mes "……下一階段要去找 Boohae。";
+			next;
+			mes "[Touha]";
+			mes "祝你旅途順利。";
+			mes "別忘了，他的名字是 ^CC0000Boohae^000000。";
 			close;
 		}
 		else {
 			mes "[Touha]";
-			mes "I see you did not pay attention.. If you wish to become a monk, you must take this seriously.";
+			mes "看來你沒有專心……如果你想成為武僧，就必須認真看待訓練。";
 			next;
 			mes "[Touha]";
-			mes "Perhaps the path of a monk is too difficult for you?";
-			mes "You must take this seriously if you wish to continue...";
+			mes "或許武僧的道路對你來說太困難了？";
+			mes "如果你想繼續，就必須認真以對……";
 			next;
 			mes "[Touha]";
-			mes "I will give you another chance.";
+			mes "我再給你一次機會。";
 			next;
 			mes "[Touha]";
-			mes "If you cannot pay attention and repeat what I ask you to, I will not allow you to continue your training here..";
+			mes "如果你無法專心，也無法覆誦我要求的內容，我就不會讓你繼續在這裡受訓。";
 			close;
 		}
 	}
 	else if (MONK_Q == 14) {
 		mes "[Touha]";
-		mes "Hmm... did you forget who to visit?";
+		mes "嗯……你忘了該去拜訪誰嗎？";
 		next;
 		mes "[Touha]";
-		mes "I wonder about your abilities if you cannot remember such a simple thing.";
+		mes "如果這麼簡單的事都記不住，我真懷疑你的能力。";
 		next;
 		mes "[Touha]";
-		mes "...are you testing my patience?";
+		mes "……你是在考驗我的耐心嗎？";
 		next;
 		mes "[Touha]";
-		mes "You wear my patience thin...";
-		mes "... go visit Boohae.";
+		mes "你快把我的耐心磨光了……";
+		mes "……去找 Boohae。";
 		close;
 	}
 	else if (MONK_Q > 14 && BaseJob == Job_Acolyte) {
 		mes "[Touha]";
-		mes "...do your best for the final test.";
+		mes "……最後一項測驗也要全力以赴。";
 		close;
 	}
 	else {
 		mes "[Touha]";
-		mes "Never shall innocent blood be shed.";
+		mes "絕不讓無辜者流血。";
 		next;
 		mes "[Touha]";
-		mes "Yet the blood of the wicked shall flow like a river.";
+		mes "然而，邪惡之人的鮮血必將如河流般奔湧。";
 		next;
 		mes "[Touha]";
-		mes "We shall spread our blackened wings and be the vengeful striking hammer of god.";
+		mes "我們將展開漆黑的羽翼，成為神明復仇的鐵鎚。";
 		next;
 		mes "[Touha]";
-		mes "We shall flow a river forth to thee, and teeming with souls shall it ever be.";
+		mes "我們將為你引出一條河流，使其永遠充滿靈魂。";
 		next;
 		mes "[Touha]";
 		mes "In nomine Patris, et Filii, et Spiritus Sancti.";
 		next;
 		mes "[Touha]";
-		mes "...You don't have to be afraid of me...";
+		mes "……你不必害怕我……";
 		close;
 	}
 }
@@ -1696,187 +1696,187 @@ prt_monk,57,179,1	script	Boohae#mk	110,{
 		mes "[Boohae]";
 		mes "............";
 		next;
-		select("...excuse me...?");
+		select("……不好意思……？");
 		mes "[Boohae]";
 		mes "...";
-		mes "You just interrupted my meditation, I should break your legs...";
+		mes "你竟然打斷我的冥想，我應該打斷你的腿……";
 		next;
 		mes "[Boohae]";
 		mes "........";
-		mes "I will give you a chance to explain why you interrupted me.";
+		mes "我給你一次機會，解釋為什麼打斷我。";
 		next;
 		mes "[Boohae]";
 		mes ".....";
 		next;
 		mes "[Boohae]";
-		mes "Well, start explaining... or you'll be crawling soon...";
+		mes "好了，開始解釋……否則你很快就得爬著離開……";
 		next;
-		if (select("Touha sent me.:Sorry, nothing.") == 2) {
+		if (select("Touha 派我來的。:抱歉，沒什麼。") == 2) {
 			mes "[Boohae]";
 			mes "........";
-			mes "...you must have a death wish to have interrupted me intentionally...";
+			mes "……你竟敢故意打斷我，想必是活得不耐煩了……";
 			close;
 		}
 		mes "[Boohae]";
-		mes "I see...";
-		mes "Well then, let's see....";
+		mes "我看看……";
+		mes "那麼，讓我看看……";
 		next;
 		mes "[Boohae]";
-		mes "....your body seems..";
-		mes "strengthened. Good...";
+		mes "……你的身體似乎……";
+		mes "已經強化了。很好……";
 		next;
 		mes "[Boohae]";
-		mes "What did you do with Touha?";
+		mes "Touha 對你做了什麼？";
 		next;
-		switch(select("Umm... well...ah..:We recited a holy pledge.:He diagnosed my physical status.")) {
+		switch(select("嗯……這個……啊……:我們一起宣讀了神聖誓詞。:他診斷了我的身體狀況。")) {
 		case 1:
 			mes "[Boohae]";
-			mes "You are not ready if you";
-			mes "cannot answer a simple question.";
-			mes "Leave me to my prayers.";
+			mes "如果你連簡單的問題都";
+			mes "無法回答，就表示你還沒準備好。";
+			mes "別打擾我祈禱。";
 			close;
 		case 2:
 			mes "[Boohae]";
-			mes "... I see...";
-			mes "Didn't he do anything for you?";
+			mes "……我明白了……";
+			mes "他沒有對你做任何事嗎？";
 			next;
-			switch(select("Umm... well...ah..:He diagnosed my physical status.:He taught me about being a monk.:He modified my body.")) {
+			switch(select("嗯……這個……啊……:他診斷了我的身體狀況。:他教了我成為武僧的知識。:他改造了我的身體。")) {
 			case 1:
 				mes "[Boohae]";
-				mes "You are not ready if you";
-				mes "cannot answer a simple question.";
-				mes "Leave me to my prayers.";
+				mes "如果你連簡單的問題都";
+				mes "無法回答，就表示你還沒準備好。";
+				mes "別打擾我祈禱。";
 				close;
 			case 2:
 				mes "[Boohae]";
-				mes "That is unimportant to me...";
-				mes "Stop disturbing me and go away!";
+				mes "那對我來說並不重要……";
+				mes "別再打擾我，快走！";
 				close;
 			case 3:
 				mes "[Boohae]";
-				mes "The teachings of becoming a monk are learned after becoming one.";
-				mes "This is not what I am looking for...";
+				mes "成為武僧之後，才會真正學到武僧的教誨。";
+				mes "這不是我想知道的……";
 				close;
 			case 4:
 				mes "[Boohae]";
-				mes "Very well, you seem to realize your body has something new inside.";
-				mes "Well then, we shall move on to the next step...";
+				mes "很好，看來你已經察覺身體裡有了新的力量。";
+				mes "那麼，我們進入下一個步驟……";
 				next;
 				break;
 			}
 			break;
 		case 3:
 			mes "[Boohae]";
-			mes "...You interrupted me to tell me that...?";
-			mes "Get lost before I break your legs...";
+			mes "……你打斷我，就是為了告訴我這個……？";
+			mes "趁我還沒打斷你的腿，快滾……";
 			close;
 		}
 		mes "[Boohae]";
-		mes "Alright... well we have two tests...";
-		mes "Choose which one you want to do...";
+		mes "好吧……我們有兩項測驗……";
+		mes "選擇你想參加哪一項……";
 		next;
-		if (select("Gathering mushrooms:Marathon") == 1) {
+		if (select("採集蘑菇:馬拉松") == 1) {
 			set MONK_Q,15;
 			changequest 3026,3027;
 			mes "[Boohae]";
-			mes "Hmm....gathering mushrooms. So you want to test your tolerance huh?";
-			mes "Go prepare and come back later when you're ready.";
+			mes "嗯……採集蘑菇。你想測試自己的忍耐力，是嗎？";
+			mes "先做好準備，準備好後再回來。";
 			close;
 		}
 		set MONK_Q,16;
 		changequest 3026,3028;
 		mes "[Boohae]";
-		mes "Good choice. Forcing your physical limits to their boundaries and grants a higher amount of self control.";
-		mes "Go prepare and come back later when you're ready.";
+		mes "選得好。突破身體極限，能讓你獲得更強的自制力。";
+		mes "先做好準備，準備好後再回來。";
 		close;
 	}
 	if (MONK_Q == 15) {
 		mes "[Boohae]";
-		mes "So, are you ready? You won't need anything but a great deal of determination.";
+		mes "那麼，你準備好了嗎？你不需要任何道具，只需要堅定的決心。";
 		next;
 		mes "[Boohae]";
-		mes "The gathering mushroom test is intended,";
-		mes "to test your patience.";
+		mes "採集蘑菇測驗的目的，";
+		mes "是考驗你的耐心。";
 		next;
 		mes "[Boohae]";
-		mes "Go inside the building near this abbey.";
+		mes "進入這座修道院附近的建築。";
 		next;
 		mes "[Boohae]";
-		mes "Other monk candidates will be with you for the same test,";
+		mes "其他武僧候選人也會和你一起參加測驗，";
 		next;
 		mes "[Boohae]";
-		mes "The more people that are there, the less mushrooms they'll find.";
-		mes "So I hope you will understand that they are testing their patience, just like you.";
+		mes "參加的人越多，每個人能找到的蘑菇就越少。";
+		mes "所以，希望你能理解，他們和你一樣也在接受耐心的考驗。";
 		close;
 	}
 	if (MONK_Q == 16) {
 		mes "[Boohae]";
-		mes "Welcome back, did you prepare? You won't need anything except strong legs.";
+		mes "歡迎回來，你準備好了嗎？除了強健的雙腿，你不需要其他東西。";
 		next;
 		mes "[Boohae]";
-		mes "The marathon is intended,";
-		mes "to test your self-control ability.";
+		mes "馬拉松測驗的目的，";
+		mes "是考驗你的自制能力。";
 		next;
 		mes "[Boohae]";
-		mes "Go inside the building near this abbey.";
+		mes "進入這座修道院附近的建築。";
 		next;
 		mes "[Boohae]";
-		mes "All you have to do is run around the building as many times as you're required.";
-		mes "Well... get going.";
+		mes "你只需要依照要求，繞著建築物跑指定的圈數。";
+		mes "好了……出發吧。";
 		close;
 	}
 	if (MONK_Q == 17) {
 		mes "[Boohae]";
-		mes "Now, go visit 'Tomoon'. How many times should I tell you this?";
-		mes "Now you have a lot of chance to damage your body because you're so exhausted right now.";
-		mes "'Tomoon' is staying in a deepest place inside a building near this abbey.";
+		mes "現在去找 Tomoon。我到底要說幾次？";
+		mes "你現在已經筋疲力盡，很容易讓身體受到傷害。";
+		mes "Tomoon 就在這座修道院附近建築物最深處的房間裡。";
 		close;
 	}
 	if (MONK_Q > 17 && MONK_Q < 24) {
 		mes "[Boohae]";
 		mes "...........";
 		next;
-		mes "-He seems to be in meditation.-";
+		mes "- 他似乎正在冥想。 -";
 		close;
 	}
 	else {
 		mes "[Boohae]";
-		mes "Hmmmm....!!";
+		mes "嗯嗯……！！";
 		next;
-		mes "-He seems to be in meditation.-";
+		mes "- 他似乎正在冥想。 -";
 		close;
 	}
 }
 
 prt_monk,199,169,3	script	Door Keeper#mk	746,{
 	mes "[Keeper Chorip]";
-	mes "....this place is for those";
-	mes " in testing for becoming a monk.";
+	mes "……這裡是提供給";
+	mes "正在接受武僧轉職測驗的人使用的地方。";
 	next;
 	if (MONK_Q == 14) {
 		mes "[Keeper Chorip]";
-		mes "Huh? Did you just say Boohae?";
+		mes "咦？你剛才說 Boohae 嗎？";
 		next;
 		mes "[Keeper Chorip]";
-		mes "Boohae... tends to hide in some quite places, so you might not be able to find him. For instance... a corner...";
+		mes "Boohae……總是躲在安靜的地方，所以你可能找不到他。例如……某個角落……";
 		close;
 	}
 	else if (MONK_Q > 14 && MONK_Q < 25) {
 		mes "[Keeper Chorip]";
-		mes "Is your name " + strcharinfo(0) + "?";
+		mes "你的名字是 " + strcharinfo(0) + "?";
 		next;
-		if (select("Yes.:No.") == 1) {
+		if (select("是。:否。") == 1) {
 			mes "[Keeper Chorip]";
-			mes "Alright you're cool... go on in. Your test is waiting for you. Good luck.";
+			mes "好了，你沒問題……進去吧。測驗正在等著你。祝你好運。";
 			close;
 		}
 		mes "[Keeper Chorip]";
-		mes "Yeah right, I know who you are... get in there... your test is ready.";
+		mes "好啦，我知道你是誰……進去吧……測驗已經準備好了。";
 		close;
 	}
 	else {
 		mes "[Keeper Chorip]";
-		mes "...please be quiet inside.";
+		mes "……裡面請保持安靜。";
 		close;
 	}
 }
@@ -1885,76 +1885,76 @@ monk_test,329,61,3	script	Bashu#mk	753,{
 	if (MONK_Q > 14 && MONK_Q < 25) {
 		if (MONK_Q == 15) {
 			mes "[Bashu]";
-			mes "So, which test do you want to do...?";
+			mes "那麼，你想參加哪一項測驗……？";
 			next;
 			mes "[Bashu]";
-			mes "From what I've heard, you chose the mushroom test...";
-			mes "Oh well, it's still your choice.";
+			mes "我聽說你選擇了蘑菇測驗……";
+			mes "嗯，反正這是你自己的選擇。";
 		}
 		else if (MONK_Q == 16) {
 			mes "[Bashu]";
-			mes "Which test hall do you wish to enter?";
+			mes "你想進入哪一間測驗場？";
 			next;
 			mes "[Bashu]";
-			mes "Well, as far as I've been told, you chose the marathon test...";
-			mes "Oh well, it's your choice.";
+			mes "嗯，據我所知，你選擇了馬拉松測驗……";
+			mes "嗯，這是你自己的選擇。";
 		}
 		else {
 			mes "[Bashu]";
-			mes "Which test hall do you wish to enter?";
-			mes "You can choose which one you want.";
+			mes "你想進入哪一間測驗場？";
+			mes "你可以選擇想參加的測驗。";
 			next;
 		}
 		next;
-		if (select("Tolerance - Gathering Mushrooms:Self-Control - Marathon") == 1) {
-			mes "You have decided to take the test of tolerance by ^FF0000gathering mushrooms^000000.";
+		if (select("忍耐力－採集蘑菇:自制力－馬拉松") == 1) {
+			mes "你決定透過 ^FF0000採集蘑菇^000000 來接受忍耐力測驗。";
 			close2;
 			warp "job_monk",226,175;
 			end;
 		}
-		mes "You have decided to take the test of self control by taking a ^FF0000marathon^000000.";
+		mes "你決定透過 ^FF0000馬拉松^000000 來接受自制力測驗。";
 		close2;
 		warp "monk_test",386,387;
 		end;
 	}
 	else {
 		mes "[Bashu]";
-		mes "Welcome... this place is a training place for monks, Saint Capitolina Abbey.";
-		mes "When you go inside....you will meet Tomoon the oldest monk who succeeds to the predecessors,";
+		mes "歡迎……這裡是武僧的訓練場所，聖卡皮托利納修道院。";
+		mes "進去之後……你會見到 Tomoon，他是承襲前代傳統、年紀最長的武僧，";
 		next;
 		mes "[Bashu]";
-		mes "Please be advised and do not touch anything.";
-		mes "And please avoid talking loud in front of Tomoon.";
+		mes "請注意，不要觸碰任何東西。";
+		mes "另外，在 Tomoon 面前請避免大聲說話。";
 		next;
 		mes "[Bashu]";
-		mes "I hope you will have a great time in here.";
+		mes "希望你在這裡度過愉快的時光。";
 		close;
 	}
 }
 
 monk_test,386,388,4	script	Apprentice Monk#mk	110,{
 	mes "[Monk Apprentice]";
-	mes "W... welcome!";
-	mes "Th... this place is for testing the tolerance of monk candidates!";
+	mes "歡、歡迎！";
+	mes "這、這裡是測試武僧候選人忍耐力的地方！";
 	next;
 	mes "[Monk Apprentice]";
-	mes "Ju... just run...";
-	mes "until you're told to stop,";
-	mes "Ru...ruu....run!";
+	mes "只、只管跑……";
+	mes "直到有人叫你停下，";
+	mes "跑、跑……快跑！";
 	next;
 	mes "[Monk Apprentice]";
-	mes "M... m... me? I'll run one of these days!";
+	mes "我、我嗎？總有一天我也會跑的！";
 	next;
 	mes "[Monk Apprentice]";
-	mes "M... monk... are you going to be... a... m...m...monk??";
+	mes "武、武僧……你要成為……武、武僧嗎？？";
 	next;
 	mes "[Monk Apprentice]";
-	mes "Ar...are...you...sure you are.. aren't... going to quit?";
+	mes "你、你確定……不、不會放棄嗎？";
 	next;
-	if (select("Quit.:Keep running.") == 1) {
+	if (select("放棄。:繼續跑。") == 1) {
 		mes "[Monk Apprentice]";
-		mes "" + strcharinfo(0) + "...q.q..q. .quit! ...the marathon!! Y...you do not have what it takes to be a m... monk!";
-		mapannounce "monk_test","" + strcharinfo(0) + "...q.q..q. .quit! ...the marathon!! Y...you do not have what it takes to be a m... monk!",bc_map;
+		mes "" + strcharinfo(0) + "……放、放棄！……馬拉松！！你、你沒有成為武、武僧的資格！";
+		mapannounce "monk_test","" + strcharinfo(0) + "……放、放棄！……馬拉松！！你、你沒有成為武、武僧的資格！",bc_map;
 		close2;
 		set MONK_Q,15;
 		changequest 3028,3027;
@@ -1962,8 +1962,8 @@ monk_test,386,388,4	script	Apprentice Monk#mk	110,{
 		end;
 	}
 	mes "[Monk Apprentice]";
-	mes "Until you're told to stop,";
-	mes "Ru...ruu....run!";
+	mes "直到有人叫你停下，";
+	mes "跑、跑……快跑！";
 	close;
 }
 
@@ -1983,8 +1983,8 @@ OnTouch_:
 	}
 	else if (MONK_Q == 25) {
 		mes "[Supervisor]";
-		mes "Now...you may go visit Tomoon.";
-		mes "Tomoon is in the deepest room inside a building near this abbey.";
+		mes "現在……你可以去拜訪 Tomoon 了。";
+		mes "Tomoon 就在這座修道院附近建築物最深處的房間裡。";
 		mapannounce "monk_test","Congratulations!" + strcharinfo(0) +"!! You completed the marathon!",bc_map;
 		close2;
 		warp "prt_monk",194,168;
@@ -2028,18 +2028,18 @@ monk_test,389,42,0	duplicate(MonkTrap)	Trap#t_monk7_4	-1
 job_monk,225,180,1	script	Hyunmoo#mk	89,{
 	if ((countitem(1069) > 0 || countitem(1070) > 0) && countitem(1069) < 30 && countitem(1070) < 30) {
 		mes "[Hyunmoo]";
-		mes "You didn't bring enough mushrooms... go get some more.";
+		mes "你帶來的蘑菇不夠……再去找一些。";
 		next;
 		mes "[Hyunmoo]";
-		mes "Or is it you want to quit... do you want to quit?";
+		mes "還是你想放棄……你想放棄嗎？";
 		next;
-		switch(select("No.:Yes.") == 1) {
+		switch(select("否。:是。") == 1) {
 			mes "[Hyunmoo]";
-			mes "Then move!";
+			mes "那就動起來！";
 			close;
 		}
 		mes "[Hyunmoo]";
-		mes ".....I figured as much....you don't have a spirit.";
+		mes "……我早就料到了……你缺乏毅力。";
 		mapannounce "job_monk","" + strcharinfo(0) + ", has quit his testing to become a monk.",bc_map;
 		close2;
 		set MONK_Q,16;
@@ -2049,40 +2049,40 @@ job_monk,225,180,1	script	Hyunmoo#mk	89,{
 	}
 	else if (MONK_Q > 14 && MONK_Q < 25 && (countitem(1069) == 0 || countitem(1070)  == 0)) {
 		mes "[Hyunmoo]";
-		mes "Nice to meet you. My name is Hyunmoo. I am in charge of the mushroom test.";
+		mes "很高興認識你。我叫 Hyunmoo，負責蘑菇測驗。";
 		next;
 		mes "[Hyunmoo]";
-		mes "Your task will be to gather mushrooms.";
-		mes "Understand?";
+		mes "你的任務是收集蘑菇。";
+		mes "明白嗎？";
 		next;
 		mes "[Hyunmoo]";
-		mes "Picking the mushrooms is to train your tolerance.";
-		mes "We planted a garden in order to survive as well as to discipline our minds.";
+		mes "採集蘑菇是為了訓練你的忍耐力。";
+		mes "我們種植菜園，不僅是為了維持生活，也是為了鍛鍊心志。";
 		next;
 		mes "[Hyunmoo]";
-		mes "I believe there is no better way to find true inner peace then to be one with nature.";
-		mes "So we created our garden, however these mushrooms started sprouting up everywhere!";
+		mes "我相信，與大自然融為一體，是尋找真正內心平靜的最佳方式。";
+		mes "因此我們開闢了菜園，但這些蘑菇卻開始到處冒出來！";
 		next;
 		mes "[Hyunmoo]";
-		mes "What we ask of you as part of your training is to remove these mushrooms.";
-		mes "Go help the others remove as many mushrooms as you can and bring me back";
-		mes "enough ^FF0000Orange Net Mushrooms^000000 and ^FF0000Orange Gooey Mushroom^000000 as proof.";
+		mes "作為訓練的一部分，我們要你把這些蘑菇清除掉。";
+		mes "去幫助其他人，盡可能清除更多蘑菇，並帶回足夠的";
+		mes "^FF0000Orange Net Mushroom^000000 和 ^FF0000Orange Gooey Mushroom^000000 作為證明。";
 		next;
 		mes "[Hyunmoo]";
-		mes "Now, go get some mushrooms.";
-		mes "Check back with me when you have picked some, I will tell you if it is enough.";
-		mes "And remember, find peace when gardening.";
+		mes "現在去收集一些蘑菇吧。";
+		mes "採集一些後再回來找我，我會告訴你數量是否足夠。";
+		mes "記住，園藝時也要保持內心平靜。";
 		next;
 		mes "[Hyunmoo]";
-		mes "...or do you want to quit?";
+		mes "……還是你想放棄？";
 		next;
-		if (select("No.:Yes.") == 1) {
+		if (select("否。:是。") == 1) {
 			mes "[Hyunmoo]";
-			mes "Alright then, keep going.";
+			mes "好吧，那就繼續吧。";
 			close;
 		}
 		mes "[Hyunmoo]";
-		mes ".....yeah I thought as much....you don't have the spirit needed to become a monk.";
+		mes "……嗯，我早就料到了……你缺乏成為武僧所需的精神。";
 		mapannounce "job_monk","" + strcharinfo(0) + ", has quit his testing to become a monk.",bc_map;
 		delitem 1069,countitem(1069); //Mushroom_Of_Thief_1
 		delitem 1070,countitem(1070); //Mushroom_Of_Thief_2
@@ -2095,12 +2095,12 @@ job_monk,225,180,1	script	Hyunmoo#mk	89,{
 	}
 	else if (MONK_Q > 14 && MONK_Q < 25 && (countitem(1069) > 29 || countitem(1070) > 29)) {
 		mes "[Hyunmoo]";
-		mes "...hmm... not bad.";
-		mes "Ok, you passed.";
+		mes "……嗯……還不錯。";
+		mes "好了，你通過了。";
 		next;
 		mes "[Hyunmoo]";
-		mes "Go meet Tomoon for your next test.";
-		mes "Tomoon is staying in the deepest room inside a building near this abbey.";
+		mes "去找 Tomoon 參加下一項測驗。";
+		mes "Tomoon 就在這座修道院附近建築物最深處的房間裡。";
 		set MONK_Q,25;
 		changequest 3027,3029;
 		delitem 1069,countitem(1069); //Mushroom_Of_Thief_1
@@ -2111,8 +2111,8 @@ job_monk,225,180,1	script	Hyunmoo#mk	89,{
 	}
 	else if (MONK_Q > 24) {
 		mes "[Hyunmoo]";
-		mes "Didn't I tell you to go meet ^FF0000Tomoon^000000? Or do you want to pick some more mushrooms?";
-		mes "Tomoon is staying in the deepest room inside a building near this abbey.";
+		mes "我不是叫你去找 ^FF0000Tomoon^000000 嗎？還是你想再採一些蘑菇？";
+		mes "Tomoon 就在這座修道院附近建築物最深處的房間裡。";
 		close;
 	}
 }
@@ -2120,40 +2120,40 @@ job_monk,225,180,1	script	Hyunmoo#mk	89,{
 prt_monk,225,180,1	script	Hyunmoo#mk2	89,{
 	if (MONK_Q < 25) {
 		mes "[Hyunmoo]";
-		mes "As I see vegetables growing, I feel myself growing within.";
+		mes "看著蔬菜成長，我也感覺自己的內在隨之成長。";
 		next;
 		mes "[Hyunmoo]";
-		mes "As I see other monks working hard on growing vegetables,";
-		mes "it warms my heart to see others enjoying gardening as I do.";
+		mes "看著其他武僧努力種植蔬菜，";
+		mes "看到他們也和我一樣享受園藝，讓我感到很溫暖。";
 		next;
 		mes "[Hyunmoo]";
-		mes "To be honest with you, I think gardening is the greatest thing ever...";
-		mes "We should give thanks to the brothers who prepare our food for us through their hard work.";
+		mes "老實說，我覺得園藝是世界上最棒的事……";
+		mes "我們應該感謝那些辛勤為我們準備食物的師兄弟。";
 		next;
 		mes "[Hyunmoo]";
-		mes "Don't forget to thank them as you go by for their hard work.";
+		mes "經過他們身邊時，別忘了感謝他們的辛勞。";
 		close;
 	}
 	else if (MONK_Q > 24 && BaseJob == Job_Acolyte) {
 		mes "[Hyunmoo]";
-		mes "Didn't I tell you to go meet Tomoon? Or do you want to pick more mushrooms?";
-		mes "Tomoon is staying in the deepest room inside a building near this abbey.";
+		mes "我不是叫你去找 Tomoon 嗎？還是你想再採一些蘑菇？";
+		mes "Tomoon 就在這座修道院附近建築物最深處的房間裡。";
 		close;
 	}
 	else {
 		mes "[Hyunmoo]";
-		mes "As I see vegetables growing, I feel myself growing within.";
+		mes "看著蔬菜成長，我也感覺自己的內在隨之成長。";
 		next;
 		mes "[Hyunmoo]";
-		mes "As I see other monks working hard on growing vegetables,";
-		mes "it warms my heart to see others enjoying gardening as I do.";
+		mes "看著其他武僧努力種植蔬菜，";
+		mes "看到他們也和我一樣享受園藝，讓我感到很溫暖。";
 		next;
 		mes "[Hyunmoo]";
-		mes "To be honest with you, I think gardening is the greatest thing ever...";
-		mes "We should give thanks to the brothers who prepare our food for us through their hard work.";
+		mes "老實說，我覺得園藝是世界上最棒的事……";
+		mes "我們應該感謝那些辛勤為我們準備食物的師兄弟。";
 		next;
 		mes "[Hyunmoo]";
-		mes "Don't forget to thank them as you go by for their hard work.";
+		mes "經過他們身邊時，別忘了感謝他們的辛勞。";
 		close;
 	}
 }
@@ -2161,27 +2161,27 @@ prt_monk,225,180,1	script	Hyunmoo#mk2	89,{
 monk_test,319,139,1	script	Tomoon#mk	52,{
 	if (MONK_Q == 25) {
 		mes "[Tomoon]";
-		mes "Welcome young one.";
-		mes "My name is Tomoon, I am in charge of the last test of spiritual training!";
+		mes "歡迎你，年輕人。";
+		mes "我叫 Tomoon，負責最後一項精神修行測驗！";
 		next;
 		mes "[Tomoon]";
-		mes "Now you don't need to be instructed any more than this:";
-		mes "^990000Terminate every living thing in your way!^000000 That's all!";
+		mes "現在，你只需要記住這一點：";
+		mes "^990000消滅所有阻擋你去路的生物！^000000 就這樣！";
 		next;
 		mes "[Tomoon]";
-		mes "While you're wandering around within the maze, if you encounter any evil creatures, just kill them! Release their tortured souls!!";
+		mes "在迷宮中徘徊時，如果遇到任何邪惡生物，就把牠們消滅！解放牠們受折磨的靈魂！！";
 		next;
 		mes "[Tomoon]";
-		mes "Do not compare us to the weakling priests! We are monks and we will always be the strongest!!";
+		mes "別把我們和軟弱的祭司相提並論！我們是武僧，永遠都是最強的！！";
 		next;
 		mes "[Tomoon]";
-		mes "We are not like priests who cower behind the strength of others!";
+		mes "我們不像祭司那樣躲在別人的力量背後！";
 		next;
 		mes "[Tomoon]";
-		mes "Now, focus!! Keep your fists tight and your eyes open! It's time to show me what you got.";
+		mes "現在，集中精神！！握緊拳頭，睜大眼睛！是時候讓我看看你的實力了。";
 		next;
 		mes "[Tomoon]";
-		mes "Let's see if you got what it takes to be a true monk!!";
+		mes "讓我看看你是否具備成為真正武僧的資格！！";
 		close2;
 		set MONK_Q,26;
 		changequest 3029,3031;
@@ -2190,73 +2190,73 @@ monk_test,319,139,1	script	Tomoon#mk	52,{
 	}
 	else if (MONK_Q == 26) {
 		mes "[Tomoon]";
-		mes "Hmm... you failed?";
-		mes "Cheer up! Failure is but a process to success!";
-		mes "Go! Start again! Kill them all!!";
+		mes "嗯……你失敗了嗎？";
+		mes "振作起來！失敗只是通往成功的過程！";
+		mes "去吧！重新開始！把牠們全部消滅！！";
 		close2;
 		warp "monk_test",88,74;
 		end;
 	}
 	else if (MONK_Q == 27) {
 		mes "[Tomoon]";
-		mes "Excellent job!!";
-		mes "I knew you'd make it through!";
-		mes "Now...I will give you a secret potion which will double your physical strength.";
+		mes "做得非常好！！";
+		mes "我就知道你一定能通過！";
+		mes "現在……我要給你一瓶秘藥，能讓你的體力加倍。";
 		next;
 		getitem 506,1; //Green_Potion
-		mes "Drink this potion and you will be able to become a monk!!!";
-		mes "... now go back to sensei Moohae!!!";
+		mes "喝下這瓶藥水，你就能成為武僧了！！！";
+		mes "……現在回去找 Moohae 師範！！！";
 		set MONK_Q,28;
 		changequest 3031,3032;
 		close;
 	}
 	else if (MONK_Q == 28) {
 		mes "[Tomoon]";
-		mes "I already told you, go back to sensei Moohae!!!";
+		mes "我已經告訴過你了，回去找 Moohae 師範！！！";
 		close;
 	}
 	else {
 		mes "[Tomoon]";
-		mes "....be quiet.";
+		mes "……安靜。";
 		mes ".....";
 		next;
 		mes "[Tomoon]";
-		mes "I will not allow anyone to cause any trouble in this abbey.";
+		mes "我不允許任何人在這座修道院裡惹事。";
 		next;
 		mes "[Tomoon]";
-		mes "You'd better not be thinking about causing any trouble.";
+		mes "你最好別打算在這裡惹麻煩。";
 		close;
 	}
 }
 
 monk_test,82,85,1	script	Proctor#mk	95,{
 	mes "[Proctor]";
-	mes "So, are you ready to undergo the spiritual training?";
+	mes "那麼，你準備好接受精神修行了嗎？";
 	next;
-	switch(select("Yes!:No.:What do I have to do?")) {
+	switch(select("是！:否。:我必須做什麼？")) {
 	case 1:
 		mes "[Proctor]";
-		mes "Alright! I wish you luck. If you get lost and can't find a way out, simply log out and log back in.";
-		mes "Then you will return to your save point. What's that mean? Heck if I know, I'm just told to say that. Oh yes and also, please cooperate with your comrades.";
+		mes "好！祝你好運。如果你迷路而找不到出口，只要登出遊戲再重新登入即可。";
+		mes "接著你就會回到存檔點。那是什麼意思？我也不知道，我只是被交代這樣說。對了，還有，請與同伴合作。";
 		close2;
 		set MONK_Q,26;
 		warp "monk_test",125,277;
 		end;
 	case 2:
 		mes "[Proctor]";
-		mes "I see. Take your time.";
+		mes "我明白了。慢慢來。";
 		close;
 	case 3:
 		mes "[Proctor]";
-		mes "Inside this test hall is the maze of spirits.";
-		mes "There are spirits inside which will block you from moving freely.";
+		mes "這座測驗場內有一座靈魂迷宮。";
+		mes "裡面有靈體會阻擋你自由移動。";
 		next;
 		mes "[Proctor]";
-		mes "If you want to exit the test hall, you must make your way to the warp portal located at the opposite side from the start point.";
+		mes "如果你想離開測驗場，就必須前往位於起點另一側的傳送門。";
 		next;
 		mes "[Proctor]";
-		mes "....Oh yes and also there are monsters wandering around in the maze, please clear them.";
-		mes "Good luck.";
+		mes "……對了，迷宮裡還有魔物四處遊蕩，請將牠們清除。";
+		mes "祝你好運。";
 		close;
 	}
 }
@@ -2324,7 +2324,7 @@ OnDisable:
 monk_test,166,278,0	script	exit_monk#1	45,1,1,{
 OnTouch_:
 	mes "[Proctor]";
-	mes "You did well. Please return to Tomoon, he's waiting for you.";
+	mes "你做得很好。請回去找 Tomoon，他正在等你。";
 	set MONK_Q,27;
 	donpcevent "mob_monk#1_5::OnDisable";
 	donpcevent "mob_monk#1_4::OnDisable";
@@ -2338,32 +2338,32 @@ OnTouch_:
 
 monk_test,88,91,1	script	Proctor#mk2	52,{
 	mes "[Proctor]";
-	mes "So, are you ready to undergo this spiritual training?";
+	mes "那麼，你準備好接受這項精神修行了嗎？";
 	next;
-	switch(select("Yes!:No.:Check the caution for the test.")) {
+	switch(select("是！:否。:查看測驗注意事項。")) {
 	case 1:
 		mes "[Proctor]";
-		mes "Alright! I wish you luck. If you get lost and can't find a way out, simply log out and log back in.";
-		mes "Then you will return to your save point. What's that mean? Heck if I know, I'm just told to say that. Oh yes and also, please cooperate with your comrades.";
+		mes "好！祝你好運。如果你迷路而找不到出口，只要登出遊戲再重新登入即可。";
+		mes "接著你就會回到存檔點。那是什麼意思？我也不知道，我只是被交代這樣說。對了，還有，請與同伴合作。";
 		close2;
 		set MONK_Q,26;
 		warp "monk_test",125,177;
 		end;
 	case 2:
 		mes "[Proctor]";
-		mes "I see. Take your time.";
+		mes "我明白了。慢慢來。";
 		close;
 	case 3:
 		mes "[Proctor]";
-		mes "Inside this test hall is the maze of spirits.";
-		mes "There are spirits inside which will block you from moving freely.";
+		mes "這座測驗場內有一座靈魂迷宮。";
+		mes "裡面有靈體會阻擋你自由移動。";
 		next;
 		mes "[Proctor]";
-		mes "If you want to exit the test hall, you must make your way to the warp portal located at the opposite side from the start point.";
+		mes "如果你想離開測驗場，就必須前往位於起點另一側的傳送門。";
 		next;
 		mes "[Proctor]";
-		mes "....Oh yes and also there are monsters wandering around in the maze, please clear them.";
-		mes "Good luck.";
+		mes "……對了，迷宮裡還有魔物四處遊蕩，請將牠們清除。";
+		mes "祝你好運。";
 		close;
 	}
 }
@@ -2431,7 +2431,7 @@ OnDisable:
 monk_test,166,178,0	script	exit_monk#2	45,1,1,{
 OnTouch_:
 	mes "[Proctor]";
-	mes "You did well. Please return to Tomoon, he's waiting for you.";
+	mes "你做得很好。請回去找 Tomoon，他正在等你。";
 	set MONK_Q,27;
 	donpcevent "mob_monk#2_5::OnDisable";
 	donpcevent "mob_monk#2_4::OnDisable";
@@ -2445,32 +2445,32 @@ OnTouch_:
 
 monk_test,95,85,1	script	Proctor#btl#3	79,{
 	mes "[Proctor]";
-	mes "So, are you ready to undergo this spiritual training?";
+	mes "那麼，你準備好接受這項精神修行了嗎？";
 	next;
-	switch(select("Yes!:No.:Check the caution for the test.")) {
+	switch(select("是！:否。:查看測驗注意事項。")) {
 	case 1:
 		mes "[Proctor]";
-		mes "Alright! I wish you luck. If you get lost and can't find a way out, simply log out and log back in.";
-		mes "Then you will return to your save point. What's that mean? Heck if I know, I'm just told to say that. Oh yes and also, please cooperate with your comrades.";
+		mes "好！祝你好運。如果你迷路而找不到出口，只要登出遊戲再重新登入即可。";
+		mes "接著你就會回到存檔點。那是什麼意思？我也不知道，我只是被交代這樣說。對了，還有，請與同伴合作。";
 		close2;
 		set MONK_Q,26;
 		warp "monk_test",230,277;
 		end;
 	case 2:
 		mes "[Proctor]";
-		mes "I see. Take your time.";
+		mes "我明白了。慢慢來。";
 		close;
 	case 3:
 		mes "[Proctor]";
-		mes "Inside this test hall is the maze of spirits.";
-		mes "There are spirits inside which will block you from moving freely.";
+		mes "這座測驗場內有一座靈魂迷宮。";
+		mes "裡面有靈體會阻擋你自由移動。";
 		next;
 		mes "[Proctor]";
-		mes "If you want to exit the test hall, you must make your way to the warp portal located at the opposite side from the start point.";
+		mes "如果你想離開測驗場，就必須前往位於起點另一側的傳送門。";
 		next;
 		mes "[Proctor]";
-		mes "....Oh yes and also there are monsters wandering around in the maze, please clear them.";
-		mes "Good luck.";
+		mes "……對了，迷宮裡還有魔物四處遊蕩，請將牠們清除。";
+		mes "祝你好運。";
 		close;
 	}
 }
@@ -2538,7 +2538,7 @@ OnDisable:
 monk_test,270,278,0	script	exit_monk#3	45,1,1,{
 OnTouch_:
 	mes "[Proctor]";
-	mes "You did well. Please return to Tomoon, he's waiting for you.";
+	mes "你做得很好。請回去找 Tomoon，他正在等你。";
 	set MONK_Q,27;
 	donpcevent "mob_monk#3_5::OnDisable";
 	donpcevent "mob_monk#3_4::OnDisable";
@@ -2578,9 +2578,9 @@ OnEnable:
 }
 
 monk_test,137,338,1	script	switchreset#monkmonk	79,{
-	mes "Grrrr...";
-	mes "All monsters in the monk job chance place have been reset.";
-	mes "Timer's activated.";
+	mes "咕嚕……";
+	mes "武僧轉職場地內的所有魔物已重置。";
+	mes "計時器已啟動。";
 	donpcevent "mob_monk#1_1::OnDisable";
 	donpcevent "mob_monk#1_2::OnDisable";
 	donpcevent "mob_monk#1_3::OnDisable";
@@ -2600,15 +2600,15 @@ monk_test,137,338,1	script	switchreset#monkmonk	79,{
 	close;
 }
 
-//============================================================ 
+//============================================================
 // Monsters of Mushroom Collecting
-//============================================================ 
+//============================================================
 job_monk,0,0	monster	Thief Mushroom	1182,70
 job_monk,0,0	monster	Thief Bug Larva	1051,20
 
-//============================================================ 
+//============================================================
 // Old changelog
-//============================================================ 
+//============================================================
 //= 1.1 Fixed missing '";'. Now it's loading fine [Lupus]
 //= 1.1+ Edited/Translated 5% [Celest]
 //= 1.2 Made Poetry Quiz passable, Fixed Marathon Part [Lupus]
@@ -2623,4 +2623,4 @@ job_monk,0,0	monster	Thief Bug Larva	1051,20
 //= 1.9b Fixed another bug in Fuhai. [Zephiris]
 //= 2.0 Changed numbers to constants. [Vicious]
 //= 2.1 Removed Duplicates [Silent]
-//============================================================ 
+//============================================================

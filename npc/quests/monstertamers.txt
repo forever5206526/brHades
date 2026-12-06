@@ -90,7 +90,7 @@ alberta_in,173,76,4	script	Monster Tamer#alb	125,{
 			mes "I have mastered the recipe for Monster Juice!";
 			next;
 			mes "[Iwado]";
-			mes "If you bring me";
+			mes "如果你帶給我";
 			mes "^3355FF1 Animal Gore^000000 and";
 			mes "^3355FF2 Apple^000000";
 			mes "With all my pride as a monster tamer, I will make it for you!";
@@ -132,7 +132,7 @@ alberta_in,173,76,4	script	Monster Tamer#alb	125,{
 			mes "1 Singing Flower!";
 			next;
 			mes "[Iwado]";
-			mes "If you bring me";
+			mes "如果你帶給我";
 			mes "^3355FF1 Singing Plant ^000000,";
 			mes "With all my pride as a monster tamer, I will make one for you right away!";
 			close;
@@ -177,7 +177,7 @@ alberta_in,173,76,4	script	Monster Tamer#alb	125,{
 		}
 	case 5:
 		mes "[Iwado]";
-		mes "Ah...!";
+		mes "啊……！";
 		mes "You must have not decided which Monster you want to raise.";
 		next;
 		mes "[Iwado]";
@@ -456,7 +456,7 @@ aldeba_in,168,175,4	script	Monster Tamer#alde	125,{
 		}
 	case 8:
 		mes "[YuU]";
-		mes "Ah...!";
+		mes "啊……！";
 		mes "You must have not decided which Monster you want to raise.";
 		next;
 		mes "[YuU]";
@@ -612,7 +612,7 @@ aldeba_in,168,175,4	script	Monster Tamer#alde	125,{
 		}
 	case 5:
 		mes "[Shogo]";
-		mes "Ah...!";
+		mes "啊……！";
 		mes "You must have not decided which Monster you want to raise.";
 		next;
 		mes "[Shogo]";
@@ -691,7 +691,7 @@ comodo,112,182,0	script	Munak's Grandma	103,{
 				switch(select("No way.:Ok, I will.")) {
 				case 1:
 					mes "[Munak's Grandma]";
-					mes "Oh...?";
+					mes "哦……？";
 					if (Sex == SEX_MALE) {
 						mes "Alright, young man.";
 						mes "Thank you anyway.";
@@ -712,17 +712,17 @@ comodo,112,182,0	script	Munak's Grandma	103,{
 					mes "[Munak's Grandma]";
 					if (Sex == SEX_MALE) {
 						mes "Oh!";
-						mes "Thank you,";
+						mes "謝謝你，";
 						mes "young man~!";
 					}
 					else {
 						mes "Goodness!";
-						mes "Thank you,";
+						mes "謝謝你，";
 						mes "young lady...";
 					}
 					next;
 					mes "[Munak's Grandma]";
-					mes "Alright...";
+					mes "好吧……";
 					mes "I'll read this.";
 					mes "Let me see...";
 					next;

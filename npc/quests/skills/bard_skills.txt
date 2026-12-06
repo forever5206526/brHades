@@ -49,7 +49,7 @@ prontera,174,328,3	script	Young Man#bard_q1	89,3,3,{
 			mes "J-just s-stay away!";
 			next;
 			mes "[" + strcharinfo(0) + "]";
-			mes "Um...";
+			mes "嗯……";
 			mes "I'm not really trying";
 			mes "to do anything. Why";
 			mes "don't you relax, and--";
@@ -407,7 +407,7 @@ morocc_in,169,72,7	script	Spiteful-Looking Bard#bs	741,3,3,{
 				next;
 				if (select("No, thanks.:Thanks, I'd appreciate that.") == 1) {
 					mes "[Riott]";
-					mes "What...?";
+					mes "什麼……？";
 					mes "You really don't";
 					mes "want to learn it?";
 					mes "I assure you there's";
@@ -657,7 +657,7 @@ morocc_in,169,72,7	script	Spiteful-Looking Bard#bs	741,3,3,{
 			emotion ET_KIK;
 			next;
 			mes "[" + strcharinfo(0) + "]";
-			mes "Um...";
+			mes "嗯……";
 			mes "What's so funny?";
 			next;
 			if (gef_bard_q == 30 || gef_bard_q == 31) {
@@ -690,7 +690,7 @@ morocc_in,169,72,7	script	Spiteful-Looking Bard#bs	741,3,3,{
 				mes "about those two guys?";
 				next;
 				mes "[Riott]";
-				mes "Just...";
+				mes "只是……";
 				mes "Keep watching.";
 				next;
 				mes "^3355FFRiott stared intensely";
@@ -702,7 +702,7 @@ morocc_in,169,72,7	script	Spiteful-Looking Bard#bs	741,3,3,{
 				next;
 				mes "[Little Bit Drunken Guy]";
 				mes "H-hey...! ^333333*Hiccup!*^000000";
-				mes "What are you doing?!";
+				mes "你在做什麼？！";
 				mes "K-keep your hands to";
 				mes "yourself! Do I look";
 				mes "like a woman to you?";
@@ -785,7 +785,7 @@ morocc_in,169,72,7	script	Spiteful-Looking Bard#bs	741,3,3,{
 						mes "I pretty much almost died.";
 						next;
 						mes "[Riott]";
-						mes "Alright...";
+						mes "好吧……";
 						mes "So don't forget";
 						mes "to come back here";
 						mes "and bring me back";
@@ -842,7 +842,7 @@ morocc_in,169,72,7	script	Spiteful-Looking Bard#bs	741,3,3,{
 		emotion ET_KIK;
 		next;
 		mes "[" + strcharinfo(0) + "]";
-		mes "Um...";
+		mes "嗯……";
 		mes "What's so funny?";
 		next;
 		if (gef_bard_q == 30 || gef_bard_q == 31) {
@@ -875,7 +875,7 @@ morocc_in,169,72,7	script	Spiteful-Looking Bard#bs	741,3,3,{
 			mes "about them?";
 			next;
 			mes "[Riott]";
-			mes "Just...";
+			mes "只是……";
 			mes "Keep watching.";
 			close;
 		}
@@ -1045,7 +1045,7 @@ OnTouch:
 //============================================================ 
 morocc_in,178,73,3	script	Customer#bard_skill01	54,{
 	mes "[Little Bit Drunken Guy]";
-	mes "What do you think";
+	mes "你覺得我們這座城市";
 	mes "is the best drink in";
 	mes "all the world? I think";
 	mes "the Tri-- Tristan? What";
@@ -1069,7 +1069,7 @@ morocc_in,178,73,3	script	Customer#bard_skill01	54,{
 	next;
 	mes "[Little Bit Drunken Guy]";
 	mes "H-hey...! ^333333*Hiccup!*^000000";
-	mes "What are you doing?!";
+	mes "你在做什麼？！";
 	mes "K-keep your hands to";
 	mes "yourself! Do I look";
 	mes "like a woman to you?";
@@ -1105,7 +1105,7 @@ morocc_in,178,73,3	script	Customer#bard_skill01	54,{
 
 morocc_in,175,70,7	script	Customer#bard_skill02	50,{
 	mes "[Little Bit Drunken Guy]";
-	mes "What do you think";
+	mes "你覺得我們這座城市";
 	mes "is the best drink in";
 	mes "all the world? I think";
 	mes "the Tri-- Tristan? What";
@@ -1129,7 +1129,7 @@ morocc_in,175,70,7	script	Customer#bard_skill02	50,{
 	next;
 	mes "[Little Bit Drunken Guy]";
 	mes "H-hey...! ^333333*Hiccup!*^000000";
-	mes "What are you doing?!";
+	mes "你在做什麼？！";
 	mes "K-keep your hands to";
 	mes "yourself! Do I look";
 	mes "like a woman to you?";
@@ -1171,14 +1171,14 @@ morocc_in,166,76,7	script	Bartender#bard_qskill	46,{
 		mes "You're carrying too many items and don't have enough inventory space to receive any rewards. Please make more inventory space available and come back to take this challenge.";
 		close;
 	}
-	mes "[Bartender]";
+	mes "[酒保]";
 	mes "So what would";
 	mes "you like to order?";
 	next;
 	switch(select("Tropical Sograt:Vermilion on the Beach:Nothing, thanks.")) {
 	case 1:
 		if (MaxWeight - Weight < 2000) {
-			mes "[Bartender]";
+			mes "[酒保]";
 			mes "You sure you can carry";
 			mes "any more stuff with you?";
 			mes "Damn, it doesn't look that";
@@ -1188,7 +1188,7 @@ morocc_in,166,76,7	script	Bartender#bard_qskill	46,{
 			close;
 		}
 		if (Zeny < 1000) {
-			mes "[Bartender]";
+			mes "[酒保]";
 			mes " You sure you can afford";
 			mes "this now? This drink's";
 			mes "1,000 zeny, so you better";
@@ -1197,7 +1197,7 @@ morocc_in,166,76,7	script	Bartender#bard_qskill	46,{
 			mes "later when you have the money.";
 			close;
 		}
-		mes "[Bartender]";
+		mes "[酒保]";
 		mes "Here you are,";
 		mes "1 Tropical Sograt.";
 		mes "It tastes sweet and";
@@ -1210,7 +1210,7 @@ morocc_in,166,76,7	script	Bartender#bard_qskill	46,{
 
 	case 2:
 		if (MaxWeight - Weight < 2000) {
-			mes "[Bartender]";
+			mes "[酒保]";
 			mes "You sure you can carry";
 			mes "any more stuff with you?";
 			mes "Damn, it doesn't look that";
@@ -1220,7 +1220,7 @@ morocc_in,166,76,7	script	Bartender#bard_qskill	46,{
 			close;
 		}
 		if (Zeny < 1000) {
-			mes "[Bartender]";
+			mes "[酒保]";
 			mes "You sure you can afford";
 			mes "this now? This drink's";
 			mes "1,000 zeny, so you better";
@@ -1229,8 +1229,8 @@ morocc_in,166,76,7	script	Bartender#bard_qskill	46,{
 			mes "later when you have the money.";
 			close;
 		}
-		mes "[Bartender]";
-		mes "Here you go.";
+		mes "[酒保]";
+		mes "拿去吧。";
 		mes "Be sure that you";
 		mes "enjoy your drinking";
 		mes "without going crazy.";
@@ -1239,7 +1239,7 @@ morocc_in,166,76,7	script	Bartender#bard_qskill	46,{
 		close;
 
 	case 3:
-		mes "[Bartender]";
+		mes "[酒保]";
 		mes "Alright, then.";
 		mes "I'll see you around.";
 		close;

@@ -61,9 +61,9 @@ moro_cav,41,73,4	script	Guardian Nidhogg#epeom01	4_F_NYDHOG,{
 			close3;
 		}
 		if (instance_create("Temple of the Demon God") < 1) {	// todo, custom text
-			mes "Party Name: " + getpartyname(.@party_id);
-			mes "Party Leader: " + strcharinfo(0);
-			mes "^0000ff" + .@md_name$ + " ^000000 - Reservation Failed.";
+			mes "隊伍名稱：" + getpartyname(.@party_id);
+			mes "隊伍隊長：" + strcharinfo(0);
+			mes "^0000ff" + .@md_name$ + " ^000000－預約失敗。";
 			close;
 		}
 		if (isbegin_quest(7596) == 1)
@@ -281,7 +281,7 @@ OnInstanceInit:
 	// if (is_party_leader() == false || checkquest(7593,HUNTING) != 1 || isbegin_quest(7596) != 0) {	// quest to 'var for reload
 	if (is_party_leader() == false || checkquest(7593,HUNTING) != 1 || 'step != 0) {
 		mes "[Ahat]";
-		mes "Welcome";
+		mes "歡迎";
 		mes "to the Temple of the Demon God.";
 		mes "It's my honor to be your host today.";
 		close3;

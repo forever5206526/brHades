@@ -19,51 +19,51 @@
 prontera,182,214,4	script	Lauds#Memorial	58,{
 	if (Memorial08 < 1) {
 		mes "[Mad Sago Lauds]";
-		mes "Hey, yo!";
-		mes "What are you doing there!?";
+		mes "嘿，喲！";
+		mes "你在那裡做什麼！？";
 		next;
 		mes "[Mad Sago Lauds]";
-		mes "Do you know what day it is!?";
-		mes "It's a very important date!";
-		mes "A very important date to remember!";
+		mes "你知道今天是什麼日子嗎！？";
+		mes "今天是個非常重要的日子！";
+		mes "是個值得永遠銘記的重要日子！";
 		next;
 		mes "[Mad Sago Lauds]";
-		mes "What is this!?";
+		mes "這是什麼！？";
 		emotion ET_SURPRISE;
 		next;
 		mes "[Mad Sago Lauds]";
-		mes "Where is your towel!?";
+		mes "你的毛巾在哪裡！？";
 		next;
 		mes "[" + strcharinfo(0) + "]";
-		mes "My what?";
+		mes "我的什麼？";
 		next;
 		mes "[Mad Sago Lauds]";
-		mes "How are you supposed to go on your trip without your towel!?";
+		mes "沒有毛巾，你要怎麼踏上旅程！？";
 		next;
 		mes "[Mad Sago Lauds]";
-		mes "If you think this is just another holiday, I'm not going to waste my breath.";
-		mes "But if you like to pay a tribute to great soldiers, I will help you ready yourself.";
+		mes "如果你認為這只是另一個普通節日，那我也懶得多費唇舌。";
+		mes "但如果你想向偉大的士兵致敬，我可以幫你做好準備。";
 		next;
-		if (select("I guess so...:Are you crazy or something?") == 2) {
+		if (select("我想是吧……:你是不是瘋了？") == 2) {
 			mes "[Mad Sago Lauds]";
-			mes "Fine, be unprepared!";
+			mes "好吧，那就繼續毫無準備吧！";
 			next;
 			mes "[Mad Sago Lauds]";
-			mes "^FF0000YOU WILL RUE THE DAY!^000000";
+			mes "^FF0000你一定會為今天的決定後悔！^000000";
 			close;
 		}
 		mes "[Mad Sago Lauds]";
-		mes "Great!";
-		mes "Then listen to me carefully.";
+		mes "很好！";
+		mes "那就仔細聽我說。";
 		next;
 		mes "[Mad Sago Lauds]";
-		mes "Now before you can pay tribute to the fallen soldiers you must be properly equipped.";
-		mes "Without your towel you will be lost!";
-		mes "If you bring me the materials, I can make you a towel.";
+		mes "在向陣亡的士兵致敬之前，你必須先準備好適當的裝備。";
+		mes "沒有你的毛巾，你一定會不知所措！";
+		mes "只要你帶來材料，我就能替你製作一條毛巾。";
 		next;
 		mes "[Mad Sago Lauds]";
-		mes "Listen closely.";
-		mes "Bring me ^FF000030 Fabric and 20 Fluffs^000000.";
+		mes "仔細聽好。";
+		mes "帶給我 ^FF000030 個 Fabric 和 20 個 Fluff^000000。";
 		set Memorial08,1;
 		close;
 	}
@@ -71,23 +71,23 @@ prontera,182,214,4	script	Lauds#Memorial	58,{
 	else if (Memorial08 == 1) {
 		if (countitem(1059) < 30 || countitem(914) < 20) {
 			mes "[Mad Sago Lauds]";
-			mes "What are these? They aren't enough?!";
-			mes "*Sigh* Do I really have to tell you again?!";
-			mes "Bring me ^FF000030 Fabric and 20 Fluffs^000000.";
+			mes "這些是什麼？還是不夠嗎？！";
+			mes "*嘆氣* 我真的得再說一次嗎？！";
+			mes "帶給我 ^FF000030 個 Fabric 和 20 個 Fluff^000000。";
 			close;
 		} else {
-			mes "***Mad Sago Lauds appears to be muttering to himself***";
+			mes "***Mad Sago Lauds 似乎正在自言自語***";
 			next;
 			mes "[Mad Sago Lauds]";
-			mes "So, did you bring the towel materials?";
+			mes "那麼，你把製作毛巾的材料帶來了嗎？";
 			next;
 			mes "[Mad Sago Lauds]";
-			mes "Excellent; you've brought them all.";
-			mes "Then I shall make you a Towel of Memory as I promised.";
-			mes "Give me a moment.";
+			mes "太好了，你把材料都帶齊了。";
+			mes "那麼，我就依照約定替你製作 Towel of Memory。";
+			mes "請稍等一下。";
 			next;
 			mes "[Mad Sago Lauds]";
-			mes "There you go!";
+			mes "好了，完成了！";
 			delitem 1059,30;
 			delitem 914,20;
 			getitem 6025,1;
@@ -99,65 +99,65 @@ prontera,182,214,4	script	Lauds#Memorial	58,{
 	
 	else if (Memorial08 == 2) {
 		mes "[Mad Sago Lauds]";
-		mes "Ah, you have fluffy new towel now I even put your name on it";
+		mes "啊，你現在有一條蓬鬆的新毛巾了，我甚至還把你的名字繡在上面。";
 		next;
 		mes "[Mad Sago Lauds]";
-		mes "Say, how do you like to go on a journey to pay a tribute to Memorial Day?";
+		mes "對了，你想不想踏上一趟旅程，向 Memorial Day 致敬？";
 		next;
-		if (select("Sure.:No, I'm Busy.") == 2) {
+		if (select("當然。:不了，我很忙。") == 2) {
 			mes "[Mad Sago Lauds]";
-			mes "Don't come crying to me if someone decides to build a highway through your home!";
+			mes "如果有人決定在你家上面蓋高速公路，可別哭著來找我！";
 			close;
 		}
 		mes "[Mad Sago Lauds]";
-		mes "Good. By the way, do you even know what the towel is for?";
+		mes "很好。順帶一問，你知道這條毛巾的用途嗎？";
 		next;
 		mes "[Mad Sago Lauds]";
-		mes "It seems you're just carrying it without understanding its meaning.";
-		mes "What a shame! You should go speak to ^FF0000Grast in Prontera^000000.";
+		mes "看來你只是帶著它，卻不明白它的意義。";
+		mes "真可惜！你應該去找 ^FF0000Prontera 的 Grast^000000 談談。";
 		set Memorial08,3;
 		close;
 	}
 
 	else if (Memorial08 == 3) {
 		mes "[Mad Sago Lauds]";
-		mes "What are you still doing here?";
-		mes "I told you to go speak to Grast in Prontera!";
+		mes "你還待在這裡做什麼？";
+		mes "我不是叫你去 Prontera 找 Grast 嗎！";
 		close;
 	}
 
 	else if (Memorial08 == 4 || Memorial08 == 5 || Memorial08 == 6) {
 		mes "[Mad Sago Lauds]";
-		mes "Go help Grast, and then come back.";
+		mes "先去幫助 Grast，再回來找我。";
 		close;
 	}
 
 	else if (Memorial08 == 7) {
 		mes "[Mad Sago Lauds]";
-		mes "Oh, you've brought them all.";
-		mes "Hahaha!";
-		mes "HAHAHAHAHAHA!!!! cough cough";
+		mes "喔，你把東西都帶來了。";
+		mes "哈哈哈！";
+		mes "哈哈哈哈哈哈！！！！咳、咳。";
 		next;
 		mes "[Mad Sago Lauds]";
-		mes "Please give them to me. Thank you for your hard work, by the way.";
-		mes "Say, have you learned anything from the journey?";
-		mes "Now is to go visit the plaque at 12 o'clock direction in Prontera.";
+		mes "請把它們交給我。順便說聲，辛苦你了。";
+		mes "對了，你在這趟旅程中學到了什麼嗎？";
+		mes "接下來，前往 Prontera 十二點鐘方向拜訪那塊紀念碑。";
 		next;
 		mes "[Mad Sago Lauds]";
-		mes "What do you mean you were just there?";
+		mes "你說你剛才已經去過了？";
 		next;
 		mes "[Mad Sago Lauds]";
-		mes "What? Why are you giving me your garbage!";
-		mes "Those items are not useful to me at all.";
-		mes "You should be going to the plaque!";
+		mes "什麼？你為什麼把垃圾拿給我！";
+		mes "那些東西對我完全沒有用。";
+		mes "你應該去那塊紀念碑才對！";
 		set Memorial08,8;
 		close;
 	}
 
 	else if (Memorial08 == 8) {
 		mes "[Mad Sago Lauds]";
-		mes "Stop trying to give me your garbage!";
-		mes "Go to the plaque at 12 o'clock direction in Prontera for your journey!";
+		mes "別再試圖把垃圾拿給我了！";
+		mes "去 Prontera 十二點鐘方向的紀念碑，完成你的旅程！";
 		close;
 	}
 	
@@ -165,19 +165,19 @@ prontera,182,214,4	script	Lauds#Memorial	58,{
 		set .@RandomMsg, rand(1,5);
 		if (.@RandomMsg == 1) {
 			mes "[Mad Sago Lauds]";
-			mes "Don't panic!";
+			mes "別慌！";
 			emotion ET_SURPRISE;
 			close;
 		}
 		else if (.@RandomMsg == 2) {
 			mes "[Mad Sago Lauds]";
-			mes "Life... is like a grapefruit.";
-			mes "It's orange and squishy, and has a few pips in it, and some folks have half a one for breakfast.";
+			mes "人生……就像葡萄柚。";
+			mes "它呈橘色、柔軟多汁，裡面有幾顆籽，有些人早餐會吃半顆。";
 			close;
 		}
 		else if (.@RandomMsg == 3) {
 			mes "[Mad Sago Lauds]";
-			mes "There was a point to this story, but it has temporarily escaped the chronicler's mind.";
+			mes "這個故事原本有個重點，但記錄者暫時想不起來了。";
 			close;
 		}
 		else if (.@RandomMsg == 4) {
@@ -187,7 +187,7 @@ prontera,182,214,4	script	Lauds#Memorial	58,{
 		}
 		else if (.@RandomMsg == 5) {
 			mes "[Mad Sago Lauds]";
-			mes "It is a mistake to think you can solve any major problems just with potatoes.";
+			mes "以為只靠馬鈴薯就能解決所有重大問題，是一種錯誤。";
 			close;
 		}
 	}
@@ -198,15 +198,15 @@ prontera,182,214,4	script	Lauds#Memorial	58,{
 prontera,153,286,4	script	Memorial Plaque#Memorial	857,{
 	if (Memorial08 < 8) {
 		mes "[" + strcharinfo(0) + "]";
-		mes "- It's a dusty old plaque.-";
+		mes "－這是一塊佈滿灰塵的古老紀念碑。－";
 		close;
 	}
 	
 	else if (Memorial08 == 8) {
 		mes "[" + strcharinfo(0) + "]";
-		mes "- It's a dusty old plaque.-";
-		mes "'This must be what Lauds was talking about.'";
-		mes "'Let's dust it off with the towel.'";
+		mes "－這是一塊佈滿灰塵的古老紀念碑。－";
+		mes "「這一定就是 Lauds 所說的東西。」";
+		mes "「用毛巾把上面的灰塵擦掉吧。」";
 		next;
 		set Memorial08,9;
 		getexp 93750,43750;
@@ -218,31 +218,31 @@ prontera,153,286,4	script	Memorial Plaque#Memorial	857,{
 	}
 	
 	L_CleanPlaque:
-		mes "- You see a message from the cleaned plaque.-";
+		mes "－你看見清理後的紀念碑上刻著一段文字。－";
 		next;
-		mes "-Although no sculptured marble should rise to their memory,-";
-		mes "-nor engraved stone bear record of their deeds,-";
-		mes "-yet will their remembrance be as lasting as the land they honored.-";
-		mes "-Daniel Webster-";
+		mes "－即使沒有雕刻的大理石紀念碑紀念他們，－";
+		mes "－也沒有刻字的石碑記錄他們的功績，－";
+		mes "－他們的英名仍將與他們守護的土地一樣長存。－";
+		mes "－Daniel Webster－";
 		if (Memorial08 == 9) {
 			getexp 93750,43750;
 		}
 		next;
-		mes "-There's another message.-";
+		mes "－還有另一段文字。－";
 		next;
-		mes "-I may not have gone where I intended to go,-";
-		mes "-but I think I have ended up where I needed to be.-";
-		mes "- Douglas Adams.-";
+		mes "－我或許沒有前往原本打算去的地方，－";
+		mes "－但我想，我最後抵達了自己真正需要去的地方。－";
+		mes "－Douglas Adams－";
 		if (Memorial08 == 9) { 
 			getexp 93750,43750;
 		}
 		next;
-		mes "-This is the last message.-";
+		mes "－這是最後一段文字。－";
 		next;
-		mes "-True heroism is remarkably sober, very undramatic.-";
-		mes "-It is not the urge to surpass all others at whatever cost,-";
-		mes "- but the urge to serve others at whatever cost. -";
-		mes "- Arthur Ashe -";
+		mes "－真正的英雄氣概往往十分沉穩，一點也不戲劇化。－";
+		mes "－不是不惜任何代價超越所有人的衝動，－";
+		mes "－而是不惜一切代價為他人服務的心志。－";
+		mes "－Arthur Ashe－";
 		if (Memorial08 == 9) { 
 			getexp 93750,43750;
 			set Memorial08,10;
@@ -255,25 +255,25 @@ prontera,153,286,4	script	Memorial Plaque#Memorial	857,{
 prontera,150,270,4	script	Grast#Memorial	900,{
 	if (Memorial08 < 3) {
 		mes "[Grast]";
-		mes "Memorial Day is a sad and yet glorious day.";
-		mes "I wonder how many people remember them...";
+		mes "Memorial Day 是個令人哀傷、卻也值得榮耀的日子。";
+		mes "不知道還有多少人記得他們……";
 		close;
 	}
 	
 	else if (Memorial08 == 3) {
 		mes "[Grast]";
-		mes "Oh, isn't that a Towel of Memory?";
-		mes "I'm so glad to meet someone who understands the meaning of Memorial Day.";
+		mes "喔，那不是 Towel of Memory 嗎？";
+		mes "很高興遇見真正理解 Memorial Day 意義的人。";
 		next;
 		mes "[Grast]";
-		mes "It is very important to know what we're celebrating today, don't you think?";
+		mes "了解我們今天紀念的是什麼，非常重要，你不覺得嗎？";
 		next;
 		mes "[Grast]";
-		mes "If you like to go on a journey to pay a tribute to Memorial Day, you should bring me some materials I ask.";
+		mes "如果你想踏上旅程向 Memorial Day 致敬，就請帶來我要求的材料。";
 		next;
 		mes "[Grast]";
-		mes "Please bring me ^FF0000one of each Red Potion, Green Potion, Awakening Potion, and Butterfly Wing^000000.";
-		mes "I'll be waiting for your return.";
+		mes "請各帶給我 ^FF0000一個 Red Potion、Green Potion、Awakening Potion 和 Butterfly Wing^000000。";
+		mes "我會等你回來。";
 		set Memorial08,4;
 		close;
 	}
@@ -281,29 +281,29 @@ prontera,150,270,4	script	Grast#Memorial	900,{
 	else if (Memorial08 == 4) {
 		if (countitem(501) < 1 || countitem(506) < 1 || countitem(656) < 1 || countitem(602) < 1) {
 			mes "[Grast]";
-			mes "Oops, you haven't brought all materials.";
-			mes "Please make sure you need to bring me";
-			mes "^FF0000one of each Red Potion, Green Potion, Awakening Potion, and Butteryfly Wing^000000.";
+			mes "哎呀，你還沒有帶齊所有材料。";
+			mes "請確認你需要帶給我";
+			mes "^FF0000各一個 Red Potion、Green Potion、Awakening Potion 和 Butterfly Wing^000000。";
 			next;
 			mes "[Grast]";
-			mes "You'll have to bring me more materials afterwards.";
-			mes "If you feel too burdened to gather them all,";
-			mes "I can provide you all the materials.";
+			mes "之後你還需要再帶來更多材料。";
+			mes "如果你覺得收集這些材料太麻煩，";
+			mes "我可以直接提供所有材料。";
 			next;
-			if (select("I'll gather the rest.:Give me the materials.") == 2) {
+			if (select("我自己收集剩下的材料。:把材料交給我。") == 2) {
 				goto L_GiveUp;
 			}
 			goto L_Continue;
 		} else {
 			mes "[Grast]";
-			mes "Oh, you've brought the materials I asked.";
+			mes "喔，你帶來我要求的材料了。";
 			next;
 			mes "[Grast]";
-			mes "Hmm, you will need some more things still...";
+			mes "嗯，你還需要再準備一些東西……";
 			next;
 			mes "[Grast]";
-			mes "Please bring me ^FF0000one of each Trap, Yggdrasil Leaf, Blue Gemstone, Crystal Mirror, Meat, and Carrot.^000000";
-			mes "I'll be waiting for your return.";
+			mes "請各帶給我 ^FF0000一個 Trap、Yggdrasil Leaf、Blue Gemstone、Crystal Mirror、Meat 和 Carrot^000000。";
+			mes "我會等你回來。";
 			set Memorial08,5;
 			close;
 		}
@@ -312,25 +312,25 @@ prontera,150,270,4	script	Grast#Memorial	900,{
 	else if (Memorial08 == 5) {
 		if (countitem(1065) < 1 || countitem(610) < 1 || countitem(717) < 1 || countitem(747) < 1 || countitem(517) < 1 || countitem(515) < 1) {
 			mes "[Grast]";
-			mes "Oops, you haven't brought all materials.";
-			mes "Please make sure you'll have to bring me";
-			mes "^FF0000one of each Trap, Yggdrasil Leaf, Blue Gemstone, Crystal Mirror, Meat, and Carrot^000000.";
+			mes "哎呀，你還沒有帶齊所有材料。";
+			mes "請確認你必須帶給我";
+			mes "^FF0000各一個 Trap、Yggdrasil Leaf、Blue Gemstone、Crystal Mirror、Meat 和 Carrot^000000。";
 			next;
 			mes "[Grast]";
-			mes "You'll have to bring me more materials afterwards.";
-			mes "If you feel too burdened to gather them all, I can provide you all the materials.";
+			mes "之後你還需要再帶來更多材料。";
+			mes "如果你覺得收集這些材料太麻煩，我可以直接提供所有材料。";
 			next;
-			if (select("I'll gather the rest.:Give me the materials.") == 2) {
+			if (select("我自己收集剩下的材料。:把材料交給我。") == 2) {
 				goto L_GiveUp;
 			}
 			goto L_Continue;
 		} else {
 			mes "[Grast]";
-			mes "Oh, you've brought everything I asked.";
-			mes "Hmm, I think you need just a little bit more.";
+			mes "喔，你已經把我要求的東西全部帶來了。";
+			mes "嗯，我想你還需要再準備一點東西。";
 			next;
 			mes "[Grast]";
-			mes "Please bring me ^FF0000one of each Pet Incubator, Firecracker, Poring Doll, and Bouquet^000000.";
+			mes "請各帶給我 ^FF0000一個 Pet Incubator、Firecracker、Poring Doll 和 Bouquet^000000。";
 			set Memorial08,6;
 			close;
 		}
@@ -339,52 +339,52 @@ prontera,150,270,4	script	Grast#Memorial	900,{
 	else if (Memorial08 == 6) {
 		if (countitem(643) < 1 || countitem(12018) < 1 || countitem(741) < 1 || countitem(745) < 1) {
 			mes "[Grast]";
-			mes "Oops, you haven't brought all materials.";
-			mes "Please make sure you need to bring me";
-			mes "^FF0000one of each Pet Incubator, Firecracker, Poring Doll and Bouquet";
+			mes "哎呀，你還沒有帶齊所有材料。";
+			mes "請確認你需要帶給我";
+			mes "^FF0000各一個 Pet Incubator、Firecracker、Poring Doll 和 Bouquet";
 			next;
 			mes "[Grast]";
-			mes "They are the last batch of materials.";
-			mes "If you feel too burdened to gather them all, I can provide you all the materials.";
+			mes "這些就是最後一批材料。";
+			mes "如果你覺得收集這些材料太麻煩，我可以直接提供所有材料。";
 			next;
 			mes "[Grast]";
-			mes "If I provide you all materials, however, I won't have to thank you for your service.";
-			mes "It's your call, " + strcharinfo(0) + ".";
+			mes "不過，如果所有材料都由我提供，我就沒有理由感謝你的付出了。";
+			mes "由你決定，" + strcharinfo(0) + ".";
 			next;
-			if (select("I'll gather the rest.:Give me the materials.") == 2) {
+			if (select("我自己收集剩下的材料。:把材料交給我。") == 2) {
 				goto L_GiveUp;
 			}
 			goto L_Continue;
 		} else {
 			mes "[Grast]";
-			mes "Have you brought the materials I asked?";
-			mes "Ah, thank you for your hard work you've brought all of them.";
+			mes "你把我要求的材料帶來了嗎？";
+			mes "啊，謝謝你的辛勞，你已經把材料全部帶齊了。";
 			next;
 			mes "[Grast]";
-			mes "I hope you'll learn a valuable lesson while gathering these materials.";
-			mes "I like to give you a small gift for your service.";
+			mes "希望你在收集這些材料的過程中，學到寶貴的一課。";
+			mes "我想送你一份小禮物，感謝你的幫忙。";
 			next;
 			mes "[Grast]";
-			mes "You see, I have two different gifts in my each hand.";
-			mes "A best thing would be giving you both of them, but...";
-			mes "How do you like to test your luck, " + strcharinfo(0) + "?";
+			mes "你看，我左右手各拿著不同的禮物。";
+			mes "最好的做法當然是兩份都送給你，不過……";
+			mes "你想不想試試自己的運氣，" + strcharinfo(0) + "?";
 			next;
 			mes "[Grast]";
-			mes "Okay, which hand would you like to pick?";
+			mes "好了，你想選哪一隻手？";
 			next;
-			if (select("Left hand.:Right hand.") == 2) {
+			if (select("左手。:右手。") == 2) {
 				mes "[Grast]";
-				mes "You've selected my right hand.";
-				mes "Here's the gift for you.";
-				mes "Now, please bring all these materials to Lauds.";
+				mes "你選了我的右手。";
+				mes "這是送給你的禮物。";
+				mes "現在，請把這些材料全部交給 Lauds。";
 				set Memorial08, 7;
 				getitem 617,1;
 				close;
 			}
 			mes "[Grast]";
-			mes "You've selected my left hand.";
-			mes "Here's the gift for you.";
-			mes "Now, please bring all these materials to Lauds.";
+			mes "你選了我的左手。";
+			mes "這是送給你的禮物。";
+			mes "現在，請把這些材料全部交給 Lauds。";
 			set Memorial08, 7;
 			getitem 12109,1;
 			close;
@@ -393,38 +393,38 @@ prontera,150,270,4	script	Grast#Memorial	900,{
 	
 	else if (Memorial08 == 7) {
 		mes "[Grast]";
-		mes "Have you met Lauds?";
-		mes "I hope you'll remember your freedom and happiness are built on thousands of lives sacrificed in war.";
+		mes "你見過 Lauds 了嗎？";
+		mes "希望你能記住，你如今的自由與幸福，是由無數在戰爭中犧牲的生命所換來的。";
 		close;
 	}
 
 	else if (Memorial08 >= 8) {
 		mes "[Grast]";
-		mes "A towel is about the most massively useful thing an adventurer can have.";
+		mes "毛巾大概是冒險者能擁有的最實用物品。";
 		close;
 	}
 
 	L_GiveUp:
 		mes "[Grast]";
-		mes "Oh, I see. I guess you're quite busy nowadays, huh?";
-		mes "No problem; I'll give you all the supplies...";
+		mes "喔，我明白了。看來你最近很忙，是吧？";
+		mes "沒問題，我會把所有材料都給你……";
 		next;
 		mes "[Grast]";
-		mes "There you go.";
-		mes "I crushed all the items together into a more compact form for you.";
-		mes "You can thank me later for that extra service.";
-		mes "Please bring them to Lauds.";
+		mes "拿去吧。";
+		mes "我已經把所有物品壓縮成更方便攜帶的形式了。";
+		mes "這項額外服務，你以後再謝我就好。";
+		mes "請把它們交給 Lauds。";
 		set Memorial08,7;
 		getitem 7126,1;
 		next;
 		mes "[Grast]";
-		mes "By the way, he had an unfortunate accident, and has kind of lost his mind.";
-		mes "Please don't be alarmed even if he starts babbling.";
+		mes "對了，他之前遭遇了一場意外，精神似乎有點失常。";
+		mes "即使他開始胡言亂語，也請不要太驚訝。";
 		close;
 	
 	L_Continue:
 		mes "[Grast]";
-		mes "That's a good idea.";
-		mes "Then I'll be waiting for your return.";
+		mes "這是個好主意。";
+		mes "那麼，我會等你回來。";
 		close;
 }

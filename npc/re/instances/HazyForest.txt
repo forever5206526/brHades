@@ -84,7 +84,7 @@ bif_fild01,158,340,5	script	Laphine Soldier#mist	447,{
 			mes "Party Name "+getpartyname(.@party_id)+"...";
 			mes "Party Leader "+strcharinfo(0)+"...";
 			if (instance_create(.@md_name$) < 0) {
-				mes "Hmm...";
+				mes "嗯……";
 				next;
 				mes "[Laphine Soldier]";
 				if (.@playtime == -1)
@@ -104,7 +104,7 @@ bif_fild01,158,340,5	script	Laphine Soldier#mist	447,{
 			mes "[Laphine Soldier]";
 			mes "We can't go against the forest,";
 			mes "but maybe you humans can.";
-			mes "Good luck!";
+			mes "祝你好運！";
 			close;
 		case 2:
 			mes "[Laphine Soldier]";
@@ -568,7 +568,7 @@ OnTimer3000:
 		mes "If you are determined to pass through here,";
 		mes "I will ask for your help with something.";
 		next;
-		select("Who are you?");
+		select("你是誰？");
 		mes "[Loki]";
 		mes "Loki... from the Assassin's Guild.";
 		mes "That's my name.";
@@ -784,7 +784,7 @@ mora,46,152,5	script	Flower Smelling Lady	510,{
 		next;
 		mes "[Nydhogg the Guardian]";
 		mes "Are you...?";
-		mes "I see...";
+		mes "我看看……";
 		mes "I thought I was forsaken...";
 		next;
 		mes "The Guardian slowly looked away as if deep in thought.";
@@ -885,7 +885,7 @@ mora,48,152,3	script	Sharp Eyed Man	512,{
 		switch(select("You're not alone.:Those are very important duties.")) {
 		case 1:
 			mes "[Nydhogg the Guardian]";
-			mes "You're right.";
+			mes "你說得對。";
 			mes "It may be why I haven't been forsaken - to realize that I'm not alone.";
 			mes "You are a kind soul.";
 			next;

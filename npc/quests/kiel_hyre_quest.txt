@@ -411,7 +411,7 @@ yuno_in01,35,179,4	script	Pub Master#kh	46,5,5,{
 			next;
 			mes "[Vandt]";
 			mes "There you go!";
-			mes "Thank you so much";
+			mes "非常感謝你";
 			mes "for helping me out~";
 			getitem 7487,1; //Tavern_Wine
 			set Zeny, Zeny+1000;
@@ -508,7 +508,7 @@ yuno,217,114,6	script	Little Kid#kh	96,{
 			case 2:
 				mes "[Cezu]";
 				mes "Okay okay~";
-				mes "Please come again!";
+				mes "歡迎再次光臨！";
 				close;
 			}
 		}
@@ -638,7 +638,7 @@ lighthalzen,366,289,2	script	Windmill Owner's Helper	97,{
 	}
 	else {
 		mes "[Cutz]";
-		mes "Hey, you're from";
+		mes "嘿，你是來自";
 		mes "Cezu's toast stand,";
 		mes "right? How is cute";
 		mes "little Cezu doing?";
@@ -773,7 +773,7 @@ yuno_fild08,158,194,6	script	Security Guard#1::KHAGuard	852,{
 			end;
 		case 2:
 			mes "[Security Guard]";
-			mes "If you don't have";
+			mes "如果你沒有";
 			mes "an appoointment, then";
 			mes "don't loiter around in";
 			mes "front of the academy!";
@@ -991,7 +991,7 @@ kh_school,179,39,0	script	Cute Student#kh	895,{
 				mes "you can help me with this";
 				mes "huge problem that I have?";
 				next;
-				switch(select("Accept:Decline")) {
+				switch(select("接受:拒絕")) {
 				case 1:
 					cutin "kh_elly02",2;
 					mes "How Wonderful!";
@@ -1181,7 +1181,7 @@ kh_school,179,39,0	script	Cute Student#kh	895,{
 			case 1:
 				cutin "kh_elly02",2;
 				mes "[Elly]";
-				mes "Oh, "+strcharinfo(0)+"!";
+				mes "哦，"+strcharinfo(0)+"!";
 				mes "Thank you so much, I knew";
 				mes "you'd understand! Would you";
 				mes "please bring the cookies to";
@@ -1821,7 +1821,7 @@ kh_school,175,176,0	script	Cookie Basket#kh	111,{
 		mes "in this basket are";
 		mes "stale! Well, it shouldn't";
 		mes "come as a surprise.";
-		mes "It's been a long time";
+		mes "我已經很久沒有";
 		mes "since they were baked.^000000";
 		close;
 	}
@@ -1875,7 +1875,7 @@ yuno_fild08,71,170,0	script	Grave#kh	111,{
 				mes "an automated voice that asks:^000000";
 				next;
 				mes "[Security System]";
-				mes "Please enter the password.";
+				mes "請輸入密碼。";
 				next;
 				input .@KHInput$;
 				next;
@@ -1892,7 +1892,7 @@ yuno_fild08,71,170,0	script	Grave#kh	111,{
 				}
 				else {
 					mes "[Security System]";
-					mes "Incorrect password.";
+					mes "密碼錯誤。";
 					mes "Please try again.";
 					close;
 				}
@@ -1909,7 +1909,7 @@ yuno_fild08,71,170,0	script	Grave#kh	111,{
 		mes "^3355FFThe door to the";
 		mes "factory is wide open.^000000";
 		next;
-		switch(select("Enter:Cancel")) {
+		switch(select("進入:取消")) {
 		case 1:
 			warp "kh_dun01",3,230;
 			end;
@@ -1987,7 +1987,7 @@ yuno_fild02,93,210,4	script	Cottage Keeper#kh	85,{
 			mes "Master Kiel Hyre?";
 			mes "Um, are you sure?";
 			next;
-			switch(select("Yes:No")) {
+			switch(select("是:否")) {
 			case 1:
 				mes "[Cottage Keeper]";
 				mes "There must be some sort";
@@ -2007,7 +2007,7 @@ yuno_fild02,93,210,4	script	Cottage Keeper#kh	85,{
 			}
 		case 2:
 			mes "[Cottage Keeper]";
-			mes "Goodbye.";
+			mes "再見。";
 			close;
 		}
 	}
@@ -2057,7 +2057,7 @@ yuno_fild02,75,218,0	script	Door#kh2	111,{
 	else {
 		mes "^3355FFThe door is open.^000000";
 		next;
-		switch(select("Enter:Cancel")) {
+		switch(select("進入:取消")) {
 		case 1:
 			warp "kh_vila",188,18;
 			end;
@@ -2115,7 +2115,7 @@ kh_vila,191,14,0	script	Wall#kh	139,1,1,{
 		mes "open, revealing";
 		mes "a secret path.^000000";
 		next;
-		switch(select("Enter:Cancel")) {
+		switch(select("進入:取消")) {
 		case 1:
 			warp "kh_vila",17,177;
 			end;
@@ -2409,7 +2409,7 @@ kh_vila,33,184,0	script	Pot#khp1	111,{
 		case 2:
 			mes "^3355FFNo, no...";
 			mes "We'd better try";
-			mes "something else.^000000";
+			mes "其他材料。^000000";
 			close;
 		}
 	}
@@ -3134,7 +3134,7 @@ kh_vila,136,68,0	script	Sword Hilt#kh	111,{
 		mes "path that leads to";
 		mes "the secret laboratory.^000000";
 		next;
-		switch(select("Enter:Cancel")) {
+		switch(select("進入:取消")) {
 		case 1:
 			warp "kh_vila",178,72;
 			end;
@@ -3853,7 +3853,7 @@ kh_mansion,78,55,5	script	Steward#kh	109,{
 		mes "once again. Would you";
 		mes "like to see my master?";
 		next;
-		switch(select("Yes:No")) {
+		switch(select("是:否")) {
 		case 1:
 			mes "[Steward]";
 			mes "Very well.";
@@ -3864,7 +3864,7 @@ kh_mansion,78,55,5	script	Steward#kh	109,{
 		case 2:
 			mes "[Steward]";
 			mes "Very well.";
-			mes "Please make";
+			mes "請讓自己";
 			mes "yourself at home.";
 			close;
 		}
@@ -4018,7 +4018,7 @@ kh_mansion,22,28,4	script	Kiel Hyre#kh	903,{
 			}
 			if (.@KHQRead == 3) {
 				mes "[Kiel Hyre]";
-				mes "If you don't have";
+				mes "如果你沒有";
 				mes "anymore questions for me,";
 				mes "then would you please";
 				mes "let me rest?? I'm still not";
@@ -4043,7 +4043,7 @@ kh_mansion,22,28,4	script	Kiel Hyre#kh	903,{
 	}
 	else if ((KielHyreQuest >= 50) && (KielHyreQuest < 64)) {
 		mes "[Kiel Hyre]";
-		mes "If you don't have";
+		mes "如果你沒有";
 		mes "anymore questions for me,";
 		mes "then would you please";
 		mes "let me rest?? I'm still not";
@@ -4184,7 +4184,7 @@ kh_mansion,22,28,4	script	Kiel Hyre#kh	903,{
 		next;
 		cutin "kh_Kyel03",2;
 		mes "[Kiel Hyre]";
-		mes "*Sigh...*";
+		mes "*唉……*";
 		mes "You got me, you got me.";
 		mes "I didn't want you to learn";
 		mes "the truth. You are correct.";
@@ -4261,7 +4261,7 @@ kh_mansion,22,28,4	script	Kiel Hyre#kh	903,{
 		mes "look at this note right here!";
 		next;
 		mes "[Kiel Hyre]";
-		mes "What?!";
+		mes "什麼？！";
 		next;
 		select("Show James's Note");
 		mes "[Kiel Hyre]";
@@ -4526,7 +4526,7 @@ kh_mansion,22,28,4	script	Kiel Hyre#kh	903,{
 		next;
 		select("Accept:Okay:Nod");
 		mes "[Kiel Hyre]";
-		mes "Thank you so much!";
+		mes "真的非常感謝你！";
 		mes "You can find Kiehl";
 		mes "in the underground";
 		mes "level in this mansion.";
@@ -4584,7 +4584,7 @@ kh_mansion,22,28,4	script	Kiel Hyre#kh	903,{
 		mes "to confront";
 		mes "Kiehl now?";
 		next;
-		switch(select("Yes:No")) {
+		switch(select("是:否")) {
 		case 1:
 			mes "[Kiel Hyre]";
 			mes "There... the secret";
@@ -4685,7 +4685,7 @@ kh_mansion,22,28,4	script	Kiel Hyre#kh	903,{
 kh_mansion,18,30,4	script	Allysia	894,{
 	if (KielHyreQuest < 46) {
 		mes "[Allysia]";
-		mes "Who are you?";
+		mes "你是誰？";
 		mes "How did you get here?";
 		mes "Go away";
 		close;
@@ -4699,7 +4699,7 @@ kh_mansion,18,30,4	script	Allysia	894,{
 		mes "would be easier to understand";
 		mes "if I explained about robots?";
 		next;
-		switch(select("Yes:No")) {
+		switch(select("是:否")) {
 		case 1:
 			mes "[Allysia]";
 			mes "The robots you've been";
@@ -5085,13 +5085,13 @@ OnTouch:
 	}
 	else if (KielHyreQuest == 54) {
 		mes "[Mitchell]";
-		mes "Are you ready?";
+		mes "你準備好了嗎？";
 		mes "I'll let you board";
 		mes "the federal Airship so";
 		mes "you can get to Juno, and";
 		mes "finish your mission quickly.";
 		next;
-		switch(select("Yes:No")) {
+		switch(select("是:否")) {
 		case 1:
 			mes "[Mitchell]";
 			mes "Good luck. Once you";
@@ -6425,7 +6425,7 @@ kh_kiehl01,166,187,0	script	Big Door#BigDoorKHQ5	111,{
 				mes "is wide open, and.";
 				mes "you may now enter.^000000";
 				next;
-				switch(select("Yes:No")) {
+				switch(select("是:否")) {
 				case 1:
 					close2;
 					donpcevent "Big_Door_5_Warp::OnEnable";
@@ -6766,7 +6766,7 @@ kh_kiehl02,50,52,4	script	Kiehl#Original	902,{
 		mes "use my other trump card.";
 		next;
 		mes "[Mitchell]";
-		mes "What...?";
+		mes "什麼……？";
 		mes "How many trump";
 		mes "cards do you have?";
 		next;

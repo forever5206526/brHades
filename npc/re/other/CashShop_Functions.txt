@@ -23,7 +23,7 @@ function	script	VIP_Third_Class	{
 			mes "[Voice from nowhere]";
 			mes "Would you like to participate in this quest for 1 ^0000CCReset Stone^000000?";
 			next;
-			switch(select("Yes:No")) {
+			switch(select("是:否")) {
 			case 1:
 				mes "[Voice from nowhere]";
 				mes "Good luck, adventurer.";

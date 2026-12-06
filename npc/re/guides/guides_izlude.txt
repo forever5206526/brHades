@@ -174,7 +174,7 @@
 			break;
 		case 4:
 			mes "[Izlude Guide]";
-			mes "Enjoy your stay.";
+			mes "祝你入住愉快。";
 			mes "Bye~!";
 			close2;
 			cutin "prt_soldier",255;

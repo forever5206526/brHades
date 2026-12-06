@@ -9,8 +9,10 @@
 #include <string>
 #include <filesystem>
 #include <thread>
+#include <sstream>
 
 #include <common/cli.hpp>
+#include <common/encoding.hpp>
 #include <common/core.hpp>
 #include <common/malloc.hpp>
 #include <common/md5calc.hpp>
@@ -69,22 +71,30 @@ std::string web_server_id = "ragnarok";
 std::string web_server_pw = "";
 std::string web_server_db = "ragnarok";
 
-std::string default_codepage = "";
-
 Sql * login_handle = nullptr;
 Sql * char_handle = nullptr;
 Sql * map_handle = nullptr;
 Sql * web_handle = nullptr;
 
-char login_table[32] = "login";
-char guild_emblems_table[32] = "guild_emblems";
-char user_configs_table[32] = "user_configs";
-char char_configs_table[32] = "char_configs";
-char merchant_configs_table[32] = "merchant_configs";
-char party_table[32] = "party";
-char partybookings_table[32] = "party_bookings";
-char guild_db_table[32] = "guild";
-char char_db_table[32] = "char";
+char login_table[256] = "login";
+char guild_emblems_table[256] = "guild_emblems";
+char user_configs_table[256] = "user_configs";
+char char_configs_table[256] = "char_configs";
+char merchant_configs_table[256] = "merchant_configs";
+char party_table[256] = "party";
+char partybookings_table[256] = "party_bookings";
+char guild_db_table[256] = "guild";
+char char_db_table[256] = "char";
+
+static bool web_table_name_to_utf8(char* destination, size_t destination_size, const char* source) {
+	std::string utf8;
+	if (!hadepanda_codepage_to_utf8(source, 0, utf8) || utf8.size() >= destination_size) {
+		ShowError("網頁 SQL 資料表名稱無法轉換為 UTF-8 或超過緩衝區容量。\n");
+		return false;
+	}
+	safestrncpy(destination, utf8.c_str(), destination_size);
+	return true;
+}
 
 int32 parse_console(const char * buf) {
 	return 1;
@@ -112,12 +122,19 @@ void web_do_final_msg(void){
  */
 bool web_config_read(const char* cfgName, bool normal) {
 	char line[1024], w1[32], w2[1024];
-	FILE* fp = fopen(cfgName, "r");
-	if (fp == nullptr) {
-		ShowError("找不到設定檔（%s）。\n", cfgName);
+	std::string fileText;
+	if (!hadepanda_read_text_file(cfgName, fileText)) {
+		ShowError("無法讀取或辨識設定檔（%s）。\n", cfgName);
 		return false;
 	}
-	while (fgets(line, sizeof(line), fp)) {
+	std::istringstream stream(fileText);
+	std::string rawLine;
+	while (std::getline(stream, rawLine)) {
+		if (rawLine.size() >= sizeof(line)) {
+			ShowWarning("Web 設定檔 %s 存在過長的資料行，已略過。\n", cfgName);
+			continue;
+		}
+		safestrncpy(line, rawLine.c_str(), sizeof(line));
 		if (line[0] == '/' && line[1] == '/')
 			continue;
 		
@@ -159,7 +176,6 @@ bool web_config_read(const char* cfgName, bool normal) {
 		else if (!strcmpi(w1, "allow_gifs"))
 			web_config.allow_gifs = config_switch(w2) == 1;
 	}
-	fclose(fp);
 	ShowInfo("已完成讀取設定檔：%s。\n", cfgName);
 	return true;
 }
@@ -170,15 +186,19 @@ bool web_config_read(const char* cfgName, bool normal) {
 int32 inter_config_read(const char* cfgName)
 {
 	char line[1024];
-	FILE* fp;
-
-	fp = fopen(cfgName, "r");
-	if(fp == nullptr) {
-		ShowError("找不到檔案：%s。\n", cfgName);
+	std::string fileText;
+	if (!hadepanda_read_text_file(cfgName, fileText)) {
+		ShowError("無法讀取或辨識設定檔：%s。\n", cfgName);
 		return 1;
 	}
-
-	while(fgets(line, sizeof(line), fp)) {
+	std::istringstream stream(fileText);
+	std::string rawLine;
+	while (std::getline(stream, rawLine)) {
+		if (rawLine.size() >= sizeof(line)) {
+			ShowWarning("Web SQL 設定檔 %s 存在過長的資料行，已略過。\n", cfgName);
+			continue;
+		}
+		safestrncpy(line, rawLine.c_str(), sizeof(line));
 		char w1[24], w2[1024];
 
 		if (line[0] == '/' && line[1] == '/')
@@ -187,7 +207,12 @@ int32 inter_config_read(const char* cfgName)
 		if (sscanf(line, "%23[^:]: %1023[^\r\n]", w1, w2) != 2)
 			continue;
 
-		if (!strcmpi(w1, "emblem_transparency_limit"))
+		if (!strcmpi(w1, "sql_db_id")) { login_server_id = char_server_id = map_server_id = web_server_id = w2; }
+        else if (!strcmpi(w1, "sql_db_pw")) { login_server_pw = char_server_pw = map_server_pw = web_server_pw = w2; }
+        else if (!strcmpi(w1, "sql_db_db")) { login_server_db = char_server_db = map_server_db = web_server_db = w2; }
+        else if (!strcmpi(w1, "sql_db_ip")) { login_server_ip = char_server_ip = map_server_ip = web_server_ip = w2; }
+        else if (!strcmpi(w1, "sql_db_port")) { login_server_port = char_server_port = map_server_port = web_server_port = (uint16)strtoul(w2, nullptr, 10); }
+        else if (!strcmpi(w1, "emblem_transparency_limit"))
 			inter_config.emblem_woe_change = atoi(w2);
 		else if (!strcmpi(w1, "emblem_transparency_limit"))
 			inter_config.emblem_woe_change = config_switch(w2) == 1;
@@ -231,26 +256,33 @@ int32 inter_config_read(const char* cfgName)
 			web_server_pw = w2;
 		else if(!strcmpi(w1,"web_server_db"))
 			web_server_db = w2;
-		else if(!strcmpi(w1,"default_codepage"))
-			default_codepage = w2;
-		else if (!strcmpi(w1, "user_configs"))
-			safestrncpy(user_configs_table, w2, sizeof(user_configs_table));
-		else if (!strcmpi(w1, "char_configs"))
-			safestrncpy(char_configs_table, w2, sizeof(char_configs_table));
-		else if (!strcmpi(w1, "merchant_configs"))
-			safestrncpy(merchant_configs_table, w2, sizeof(merchant_configs_table));
-		else if (!strcmpi(w1, "party_db"))
-			safestrncpy(party_table, w2, sizeof(party_table));
-		else if (!strcmpi(w1, "partybookings_table"))
-			safestrncpy(partybookings_table, w2, sizeof(partybookings_table));
-		else if (!strcmpi(w1, "guild_emblems"))
-			safestrncpy(guild_emblems_table, w2, sizeof(guild_emblems_table));
-		else if (!strcmpi(w1, "login_server_account_db"))
-			safestrncpy(login_table, w2, sizeof(login_table));
-		else if (!strcmpi(w1, "guild_db"))
-			safestrncpy(guild_db_table, w2, sizeof(guild_db_table));
-		else if (!strcmpi(w1, "char_db"))
-			safestrncpy(char_db_table, w2, sizeof(char_db_table));
+		else if (!strcmpi(w1, "user_configs")) {
+			if (!web_table_name_to_utf8(user_configs_table, sizeof(user_configs_table), w2)) return 1;
+		}
+		else if (!strcmpi(w1, "char_configs")) {
+			if (!web_table_name_to_utf8(char_configs_table, sizeof(char_configs_table), w2)) return 1;
+		}
+		else if (!strcmpi(w1, "merchant_configs")) {
+			if (!web_table_name_to_utf8(merchant_configs_table, sizeof(merchant_configs_table), w2)) return 1;
+		}
+		else if (!strcmpi(w1, "party_db")) {
+			if (!web_table_name_to_utf8(party_table, sizeof(party_table), w2)) return 1;
+		}
+		else if (!strcmpi(w1, "partybookings_table")) {
+			if (!web_table_name_to_utf8(partybookings_table, sizeof(partybookings_table), w2)) return 1;
+		}
+		else if (!strcmpi(w1, "guild_emblems")) {
+			if (!web_table_name_to_utf8(guild_emblems_table, sizeof(guild_emblems_table), w2)) return 1;
+		}
+		else if (!strcmpi(w1, "login_server_account_db")) {
+			if (!web_table_name_to_utf8(login_table, sizeof(login_table), w2)) return 1;
+		}
+		else if (!strcmpi(w1, "guild_db")) {
+			if (!web_table_name_to_utf8(guild_db_table, sizeof(guild_db_table), w2)) return 1;
+		}
+		else if (!strcmpi(w1, "char_db")) {
+			if (!web_table_name_to_utf8(char_db_table, sizeof(char_db_table), w2)) return 1;
+		}
 		else if(!strcmpi(w1,"import")){
 			if (std::filesystem::exists(w2)) {
 				inter_config_read(w2);
@@ -259,8 +291,6 @@ int32 inter_config_read(const char* cfgName)
 			}
 		}	
 	}
-	fclose(fp);
-
 	ShowInfo ("已完成讀取設定檔：%s。\n", cfgName);
 
 	return 0;
@@ -286,7 +316,7 @@ int32 web_sql_init(void) {
 	login_handle = Sql_Malloc();
 	ShowInfo("正在連線至登入資料庫……\n");
 
-	if (SQL_ERROR == Sql_Connect(login_handle, login_server_id.c_str(), login_server_pw.c_str(), login_server_ip.c_str(), login_server_port, login_server_db.c_str())) {
+	if (SQL_ERROR == Sql_Connect(login_handle, login_server_id.c_str(), login_server_pw.c_str(), login_server_ip.c_str(), login_server_port, login_server_db.c_str(), true)) {
 		ShowError("無法連線至資料庫（使用者：'%s'，主機：'%s'，連接埠：'%hu'，資料庫：'%s'）。\n",
 			login_server_id.c_str(), login_server_ip.c_str(), login_server_port, login_server_db.c_str());
 		Sql_ShowDebug(login_handle);
@@ -295,15 +325,10 @@ int32 web_sql_init(void) {
 	}
 	ShowStatus("登入伺服器資料庫連線成功！\n");
 
-	if (!default_codepage.empty()) {
-		if (SQL_ERROR == Sql_SetEncoding(login_handle, default_codepage.c_str()))
-			Sql_ShowDebug(login_handle);
-	}
-
 	char_handle = Sql_Malloc();
 	ShowInfo("正在連線至角色資料庫……\n");
 
-	if (SQL_ERROR == Sql_Connect(char_handle, char_server_id.c_str(), char_server_pw.c_str(), char_server_ip.c_str(), char_server_port, char_server_db.c_str())) {
+	if (SQL_ERROR == Sql_Connect(char_handle, char_server_id.c_str(), char_server_pw.c_str(), char_server_ip.c_str(), char_server_port, char_server_db.c_str(), true)) {
 		ShowError("無法連線至資料庫（使用者：'%s'，主機：'%s'，連接埠：'%hu'，資料庫：'%s'）。\n",
 			char_server_id.c_str(), char_server_ip.c_str(), char_server_port, char_server_db.c_str());
 		Sql_ShowDebug(char_handle);
@@ -312,15 +337,10 @@ int32 web_sql_init(void) {
 	}
 	ShowStatus("角色伺服器資料庫連線成功！\n");
 
-	if (!default_codepage.empty()) {
-		if (SQL_ERROR == Sql_SetEncoding(char_handle, default_codepage.c_str()))
-			Sql_ShowDebug(char_handle);
-	}
-
 	map_handle = Sql_Malloc();
 	ShowInfo("正在連線至地圖資料庫……\n");
 
-	if (SQL_ERROR == Sql_Connect(map_handle, map_server_id.c_str(), map_server_pw.c_str(), map_server_ip.c_str(), map_server_port, map_server_db.c_str())) {
+	if (SQL_ERROR == Sql_Connect(map_handle, map_server_id.c_str(), map_server_pw.c_str(), map_server_ip.c_str(), map_server_port, map_server_db.c_str(), true)) {
 		ShowError("無法連線至資料庫（使用者：'%s'，主機：'%s'，連接埠：'%hu'，資料庫：'%s'）。\n",
 			map_server_id.c_str(), map_server_ip.c_str(), map_server_port, map_server_db.c_str());
 		Sql_ShowDebug(map_handle);
@@ -329,15 +349,10 @@ int32 web_sql_init(void) {
 	}
 	ShowStatus("地圖伺服器資料庫連線成功！\n");
 
-	if (!default_codepage.empty()) {
-		if (SQL_ERROR == Sql_SetEncoding(map_handle, default_codepage.c_str()))
-			Sql_ShowDebug(map_handle);
-	}
-
 	web_handle = Sql_Malloc();
 	ShowInfo("正在連線至網頁伺服器資料庫……\n");
 
-	if (SQL_ERROR == Sql_Connect(web_handle, web_server_id.c_str(), web_server_pw.c_str(), web_server_ip.c_str(), web_server_port, web_server_db.c_str())) {
+	if (SQL_ERROR == Sql_Connect(web_handle, web_server_id.c_str(), web_server_pw.c_str(), web_server_ip.c_str(), web_server_port, web_server_db.c_str(), true)) {
 		ShowError("無法連線至資料庫（使用者：'%s'，主機：'%s'，連接埠：'%hu'，資料庫：'%s'）。\n",
 			web_server_id.c_str(), web_server_ip.c_str(), web_server_port, web_server_db.c_str());
 		Sql_ShowDebug(web_handle);
@@ -345,12 +360,6 @@ int32 web_sql_init(void) {
 		exit(EXIT_FAILURE);
 	}
 	ShowStatus("網頁伺服器資料庫連線成功！\n");
-
-	if (!default_codepage.empty()) {
-		if (SQL_ERROR == Sql_SetEncoding(web_handle, default_codepage.c_str()))
-			Sql_ShowDebug(web_handle);
-	}
-
 
 	return 0;
 }
@@ -487,7 +496,7 @@ bool WebServer::initialize( int32 argc, char* argv[] ){
 
 		if (http_server->is_running())
 			break;
-		ShowDebug("Servidor web nao esta em execucao, hibernando por 1 segundo.\n");
+		ShowDebug("Web 伺服器未執行，暫停 1 秒。\n");
 		std::this_thread::sleep_for(std::chrono::seconds(1));
 	}
 

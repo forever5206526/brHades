@@ -290,7 +290,7 @@ moro_vol,95,108,7	script	Hishieh#143hisie01	4_M_FARIY_HISIE,{
 		select("What happened to Avant?");
 		cutin "hisie02.bmp",0;
 		mes "[Hishieh]";
-		mes "Hm...";
+		mes "嗯……";
 		mes "We're using his knowledge.";
 		mes "We could have killed him, but that would've been too easy.";
 		next;
@@ -648,7 +648,7 @@ moro_vol,110,90,3	script	Adjutant Abidal#14302	4_M_SAGE_C,{
 			mes "[Abidal]";
 			mes "You did it!";
 			mes "I knew you would!";
-			mes "Congratulations!";
+			mes "恭喜你！";
 			next;
 			mes "[Abidal]";
 			mes "But I'm afraid this is not over yet.";
@@ -1001,7 +1001,7 @@ moro_vol,136,84,3	script	Jeruth Hesranta#ep143	4_MAN_JERUTOO,{
 	next;
 	if (select( "I'll get on with it.", "I'll come back later." ) == 2) {
 		mes "[Jeruth Hesranta]";
-		mes "No problem.";
+		mes "沒問題。";
 		mes "Come back whenever you can.";
 		next;
 		mes "[Jeruth Hesranta]";
@@ -1010,7 +1010,7 @@ moro_vol,136,84,3	script	Jeruth Hesranta#ep143	4_MAN_JERUTOO,{
 		close3;
 	}
 	mes "[Jeruth Hesranta]";
-	mes "That's the spirit!";
+	mes "這才像話！";
 	mes "hunt Rampaging Boxes and collect Bradiums.";
 	setquest 7579;// Collecting Bradiums
 	close3;
@@ -1346,7 +1346,7 @@ moro_vol,103,83,1	script	Rune-Midgarts Knight#mid03	4_M_KNIGHT_SILVER,{
 	else if (.@ttemp == 2)
 		npctalk "Fighting the Demon God is like every knight's wet dream has come true.";
 	else if (.@ttemp == 3)
-		npctalk "Hmm...";
+		npctalk "嗯……";
 	else if (.@ttemp == 4)
 		npctalk "Tension in the battlefield always thrills me.";
 	else
@@ -2078,7 +2078,7 @@ morocc,138,238,4	script	Piled Rags#ep14bs	4_M_DIEMAN,{
 			close;
 		}
 		mes "[???]";
-		mes "Ugh...";
+		mes "呃……";
 		next;
 		mes "- A moan is heard underneath the pile of rags. -";
 		next;
@@ -2091,13 +2091,13 @@ morocc,138,238,4	script	Piled Rags#ep14bs	4_M_DIEMAN,{
 		mes "wake up!";
 		next;
 		mes "[???]";
-		mes "Ugh...";
+		mes "呃……";
 		next;
 		mes "[" + strcharinfo(0) + "]";
 		mes "Are you all right?";
 		next;
 		mes "[???]";
-		mes "Ugh...";
+		mes "呃……";
 		mes "I n-need food...";
 		mes "I could even eat ^0000FFMonster's Feed^000000. Please...";
 		next;
@@ -2115,7 +2115,7 @@ morocc,138,238,4	script	Piled Rags#ep14bs	4_M_DIEMAN,{
 				close;
 			}
 			mes "[???]";
-			mes "Ugh...";
+			mes "呃……";
 			next;
 			if (select( "Leave it.", "Give Monster's Feed." ) == 1) {
 				mes "[???]";
@@ -2123,7 +2123,7 @@ morocc,138,238,4	script	Piled Rags#ep14bs	4_M_DIEMAN,{
 				close;
 			}
 			mes "[???]";
-			mes "Ugh...";
+			mes "呃……";
 			mes "Yuck!";
 			cutin "ep143_tadir.bmp",2;
 			delitem 528,1;// Monster's Feed
@@ -2500,7 +2500,7 @@ dali02,90,62,0	script	Sand Mound#ep14bs	4_SOIL,{
 		mes "- A mound of sand stands awkwardly, looking out of place. -";
 		next;
 		mes "[Tamarin]";
-		mes "Whew!";
+		mes "呼！";
 		mes "I'm glad you've found me.";
 		cutin "ep143_tasmi.bmp",2;
 		next;
@@ -2554,7 +2554,7 @@ moro_vol,137,136,0	script	Sand Mound#ep14bs_	4_SOIL,{
 moro_vol,132,140,4	script	Tamarin#ep14bs_ju	4_M_TAMARIN,{
 	if (ep14_3_newerabs == 9) {
 		mes "[Tamarin]";
-		mes "Whoa!";
+		mes "哇！";
 		mes "I didn't expect to see so many people.";
 		cutin "ep143_tahuk.bmp",2;
 		next;
@@ -2651,7 +2651,7 @@ moro_vol,132,140,4	script	Tamarin#ep14bs_ju	4_M_TAMARIN,{
 		close3;
 	}
 	mes "[Tamarin]";
-	mes "Ugh...";
+	mes "呃……";
 	mes "I was the first to come to this place!";
 	cutin "ep143_taang.bmp",2;
 	close3;
@@ -2762,7 +2762,7 @@ moro_vol,142,131,5	script	Barget Tiblack#ep14bs	4_M_ALCHE_D,{
 		mes "Come back safely.";
 		next;
 		mes "[Tamarin]";
-		mes "Hm...";
+		mes "嗯……";
 		mes "" + strcharinfo(0) + ", wait!";
 		cutin "ep143_tahuk.bmp",2;
 		close3;
@@ -2888,7 +2888,7 @@ moro_vol,142,131,5	script	Barget Tiblack#ep14bs	4_M_ALCHE_D,{
 moro_vol,198,179,4	script	Tamarin#ep14bs_st	4_M_TAMARIN,{
 	if (ep14_3_newerabs < 18) {
 		mes "[Tamarin]";
-		mes "Hm...";
+		mes "嗯……";
 		mes "We don't have time for this!";
 		cutin "ep143_taang.bmp",2;
 		close3;
@@ -2965,7 +2965,7 @@ moro_vol,198,179,4	script	Tamarin#ep14bs_st	4_M_TAMARIN,{
 	next;
 	if (select( "Enter.", "Quit." ) == 2) {
 		mes "[Tamarin]";
-		mes "Ah...";
+		mes "啊……";
 		cutin "ep143_taang.bmp",2;
 		close3;
 	}
@@ -3037,7 +3037,7 @@ moro_vol,105,71,5	script	Instructor Rugen#ep14bs	4_M_YOUNGKNIGHT,{
 		mes "Can you see me?";
 		next;
 		mes "[Otto]";
-		mes "Ugh...";
+		mes "呃……";
 		next;
 		mes "[Instructor Rugen]";
 		mes "Oh!";
@@ -3077,7 +3077,7 @@ moro_vol,105,71,5	script	Instructor Rugen#ep14bs	4_M_YOUNGKNIGHT,{
 moro_vol,104,70,4	script	Intoxicated Patient#ep14bs	4_M_LIEMAN,{
 	if (ep14_3_newerabs == 21) {
 		mes "[Poisoned Patient]";
-		mes "Ugh...";
+		mes "呃……";
 		next;
 		mes "- You feed him a Sonia stem. The color instantly returns to his face. -";
 		erasequest 11360;// Antidote
@@ -3087,20 +3087,20 @@ moro_vol,104,70,4	script	Intoxicated Patient#ep14bs	4_M_LIEMAN,{
 	}
 	if (ep14_3_newerabs == 22) {
 		mes "[Poisoned Patient]";
-		mes "Ugh...";
+		mes "呃……";
 		next;
 		mes "- You feed him a Sonia stem. The color instantly returns to his face. -";
 		mes "- Talk to Instructor Rugen. -";
 		close;
 	}
 	mes "[Poisoned Patient]";
-	mes "Ugh...";
+	mes "呃……";
 	close;
 }
 
 moro_vol,101,72,4	script	Patient#ep14bs1	4_M_PATIENT,{
 	mes "[Patient]";
-	mes "Ugh...";
+	mes "呃……";
 	close;
 }
 
@@ -3596,7 +3596,7 @@ moro_vol,234,301,3	script	Scout#bl	4_M_CRU_SOLD,{
 		if (select("Stay chilling then.", "Let's go back with me.") == 1) {
 			mes "[Scout]";
 			mes "You're afraid I might ask for help,";
-			mes "I see.";
+			mes "我明白了。";
 			close;
 		}
 		mes "[Scout]";
@@ -3762,7 +3762,7 @@ moro_vol,91,197,3	script	Doom Prayers Leader#bl	4_M_BELIEVER01,{
 		mes "The gun is good!";
 		mes "The HODE is evil!";
 		next;
-		switch( select( "What god do you serve?", "Who are you?", "Go back!" ) ) {
+		switch( select( "What god do you serve?", "你是誰？", "Go back!" ) ) {
 		case 1:
 			mes "[Doom Prayers Leader]";
 			mes "We serve the God of Destruction!";
@@ -3818,10 +3818,10 @@ moro_vol,91,197,3	script	Doom Prayers Leader#bl	4_M_BELIEVER01,{
 			mes "Destruction is a blessing!";
 			next;
 			select("Doomsland?");
-			mes "[Guard]";
+			mes "[守衛]";
 			mes "That's what those crazy people call this Flaming Basin.";
 			next;
-			mes "[Guard]";
+			mes "[守衛]";
 			mes "And what they call ^FF0000Blessing Stones^000000 are simply the debris fell off ^0000FFFire Golems^000000.";
 			next;
 			mes "The only way to send away these crazy people must be prove them they're wrong.";
@@ -3974,7 +3974,7 @@ moro_vol,91,197,3	script	Doom Prayers Leader#bl	4_M_BELIEVER01,{
 		mes "That heretic has fooled us with the wrong stones!";
 		next;
 		mes "[Doom Prayers]";
-		mes "I knew it!";
+		mes "我就知道！";
 		next;
 		mes "[Doom Prayers]";
 		mes "Boo!";
@@ -4006,7 +4006,7 @@ moro_vol,91,197,3	script	Doom Prayers Leader#bl	4_M_BELIEVER01,{
 		mes "Bring the blood of the monsters that roam Doomsland.";
 		mes "I shall drink it and levitate to guide you all to the true faith!";
 		next;
-		mes "[Guard]";
+		mes "[守衛]";
 		mes "He means the ^FF0000Monster Bloods^000000";
 		mes "from ^0000FFFire Frilldoras^000000 and and ^0000FFFire Sandmen^000000.";
 		mes "I presume 30 bottles should suffice.";
@@ -4072,7 +4072,7 @@ moro_vol,91,197,3	script	Doom Prayers Leader#bl	4_M_BELIEVER01,{
 		next;
 		mes "[Doom Prayers Leader]";
 		mes "...";
-		mes "Ugh...";
+		mes "呃……";
 		emotion 4;
 		next;
 		mes "The color drains from his face.";
@@ -4475,7 +4475,7 @@ moro_vol,5,1,3	script	#timemaster	CLEAR_NPC,{
 		end;
 	mes "Current server experience status: " + $ep143_3_expbuff;
 	mes "Currently elapsed: " + $ep143_3_exptime;
-	mes "What do you want to do?";
+	mes "你想怎麼做？";
 	next;
 	switch( select( "Adjust the timer", "Pause timer", "Restart timer", "Initialization" ) ) {
 	case 1:
@@ -4515,7 +4515,7 @@ moro_vol,1,3,4	script	Perishing Blessing Assistant#bl	4_FROG,{
 		"Blessing Stone 40", "Monster Blood 30", "Final Reward", "Before the door of blessing is opened" ) ) {
 	case 1:
 		mes "[Perishing Blessing Assistant]";
-		mes "Done!";
+		mes "完成了！";
 		ep14_3_fall_bless = 0;
 		for ( .@i = 1264; .@i <= 1275; .@i++ ) {
 			if (isbegin_quest(.@i) > 0)
@@ -4526,17 +4526,17 @@ moro_vol,1,3,4	script	Perishing Blessing Assistant#bl	4_FROG,{
 		close;
 	case 2:
 		mes "[Perishing Blessing Assistant]";
-		mes "Done!";
+		mes "完成了！";
 		getitem 6691,15;// BurningFeather
 		close;
 	case 3:
 		mes "[Perishing Blessing Assistant]";
-		mes "Done!";
+		mes "完成了！";
 		getitem 6692,20;// PatrolLog
 		close;
 	case 4:
 		mes "[Perishing Blessing Assistant]";
-		mes "Done!";
+		mes "完成了！";
 		setquest 1268;
 		setquest 1269;
 		for ( .@i = 1264; .@i <= 1267; .@i++ ) {
@@ -4553,23 +4553,23 @@ moro_vol,1,3,4	script	Perishing Blessing Assistant#bl	4_FROG,{
 		close;
 	case 5:
 		mes "[Perishing Blessing Assistant]";
-		mes "Done!";
+		mes "完成了！";
 		getitem 6693,40;// Stone_Of_Blessing
 		close;
 	case 6:
 		mes "[Perishing Blessing Assistant]";
-		mes "Done!";
+		mes "完成了！";
 		getitem 6694,30;// Monster_Blood
 		close;
 	case 7:
 		mes "[Perishing Blessing Assistant]";
-		mes "Done!";
+		mes "完成了！";
 		getitem 6695,30;// ToothOfFlameGolem
 		getitem 6696,30;// ToothOfFlameFrilldora
 		close;
 	case 8:
 		mes "[Perishing Blessing Assistant]";
-		mes "Done!";
+		mes "完成了！";
 		setquest 1274;
 		ep14_3_fall_bless = 11;
 		for ( .@i = 1264; .@i <= 1273; .@i++ ) {

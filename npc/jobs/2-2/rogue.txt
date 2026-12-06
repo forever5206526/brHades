@@ -15,7 +15,7 @@
 //= 2.4a Deleted unused variables. [Samuray22]
 //= 2.4b Changed a Problem with JobLevel what made 
 //=     impossible get a Gladius [3]. (bugreport:481) [Samuray22]
-//= 2.4c Corrected a Typo error ";;" and a typo error with "rouge". (bugreport:909) [Samuray22]
+//= 2.4c Corrected a Typo error ";;" 和 a typo error with "rouge". (bugreport:909) [Samuray22]
 //= 2.5 Added dummy "OnMyMobDead" labels. (bugreport:1100) [L0ne_W0lf]
 //= 2.6 Fixed a few bugs in the Rogue Guildsman. [L0ne_W0lf]
 //= 2.7 Fixed a bug on Markie question 5, bugreport:1600 [Brainstorm]
@@ -25,150 +25,150 @@
 
 moc_ruins,86,103,1	script	Thug#rg	118,{
 	mes "[Thug]";
-	mes "*Sigh...*";
-	mes "What is life?";
-	mes "And what use";
-	mes "is money? ...Damn.";
-	mes "Damn this worthless life!";
+	mes "*唉……*";
+	mes "人生是什麼？";
+	mes "而金錢又有";
+	mes "什麼用？……可惡。";
+	mes "這該死又毫無價值的人生！";
 	next;
 	mes "[Thug]";
-	mes "Hey, kid.";
-	mes "What the hell";
-	mes "are you lookin' at?";
+	mes "嘿，小子。";
+	mes "你到底在";
+	mes "看什麼看？";
 	next;
-	if (select("Me? N-nothing!':........") == 1) {
+	if (select("我？沒、沒什麼！:……") == 1) {
 		mes "[Thug]";
-		mes "Then get the";
-		mes "hell out of my face!";
-		mes "Didn't you hear me?";
-		mes "Get lost!";
+		mes "那就給我";
+		mes "滾遠一點！";
+		mes "你沒聽見我說話嗎？";
+		mes "滾開！";
 		close;
 	}
 	mes "[Thug]";
-	mes "Hmmm...";
-	mes "Maybe I'll swing by the ^0000FFRogue Guild^000000 in ^0000FFParos Lighthouse^000000...";
+	mes "嗯……";
+	mes "或許我該去 ^0000FFParos Lighthouse^000000 的 ^0000FF流氓公會^000000 走一趟……";
 	next;
 	mes "[Thug]";
-	mes "I needz my money,";
-	mes "and they best have it...";
+	mes "我的錢呢，";
+	mes "他們最好乖乖交出來……";
 	close;
 }
 
 in_rogue,363,122,4	script	Rogue Guildsman#rg	747,{
 	if (Upper == 1) {
 		mes "[Markie]";
-		mes "Eh? You...you...?!";
-		mes "Hey, haven't we met before?";
+		mes "咦？你……你……？！";
+		mes "嘿，我們是不是在哪裡見過？";
 		next;
 		mes "[Markie]";
 		mes "..............";
-		mes "Awww, ^FF0000I am sorry^000000! I think I misunderstood you from someone I know.";
+		mes "啊，^FF0000真是抱歉^000000！我想我把你誤認成某位熟人了。";
 		next;
 		mes "[Markie]";
 		mes ".......";
-		mes "........It is strange though. Umm.";
+		mes "……不過，真奇怪。嗯。";
 		next;
 		mes "[Markie]";
-		mes "I never misunderstand people...oh well, be safe anyway!";
+		mes "我從來不會認錯人……算了，總之你自己小心！";
 		close;
 	}
 	if (BaseJob == Job_Thief) {
 		if (SkillPoint) {
 			mes "[Rogue Guildsman]";
-			mes "Yo, what are you doin'?!";
-			mes "You can't change your job if you got unused skill points, so use 'em all up. You bettah check yo-self before you wreck yo-self.";
+			mes "喂，你在做什麼？！";
+			mes "還有未使用的技能點數就不能轉職，所以把它們全部用完。先管好自己，免得惹出麻煩。";
 			close;
 		}
 		if (JobLevel > 39) {
 			if (ROGUE_Q == 0) {
 				mes "[Rogue Guildsman]";
-				mes "So what's a kid";
-				mes "like you doin' here?";
+				mes "那麼，你這小鬼";
+				mes "來這裡做什麼？";
 				if (Sex == SEX_MALE) {
-					mes "Oh, I get it now...";
-					mes "The widdle boy wants";
+					mes "哦，我明白了……";
+					mes "這個小男孩想";
 				}
 				else {
-					mes "Oh, I see...";
-					mes "Lil' cutie wants ";
+					mes "哦，我明白了……";
+					mes "這位小可愛想";
 				}
-				mes "to be a ^800000Rogue^000000.";
+				mes "成為 ^800000流氓^000000。";
 				next;
 				mes "[Rogue Guildsman]";
-				mes "Eh, nice meetin' you, I guess. I'm Markie, and I do work for the Rogue Guild, a philanthro-- *ahem* a ^800000feelanthropist^000000 group, as you can see. So what's your name?";
+				mes "嗯，算是很高興認識你吧。我叫 Markie，在流氓公會工作。我們是一群慈善——*咳* 一群 ^800000感善家^000000，正如你所見。那麼，你叫什麼名字？";
 				next;
 				mes "[Markie]";
 				mes "..." + strcharinfo(0) + "?";
-				mes "Heh heh! Cool name.";
-				mes "If it was dorky, we'd";
-				mes "make you change it,";
-				mes "so you're in luck.";
+				mes "嘿嘿！名字不錯。";
+				mes "如果名字太蠢，我們就會";
+				mes "叫你改掉，";
+				mes "所以你算走運了。";
 				next;
 				mes "[Markie]";
-				mes "So why you wanna join up with the Rogues? I guess you gave me your real name, so you'd be an honest Rogue. Not many of those around, heh heh~";
+				mes "那麼，你為什麼想加入流氓公會？既然你把真名告訴我，想必你會是個誠實的流氓。這種人可不多見，嘿嘿～";
 				next;
 				mes "[Markie]";
-				mes "Rule number 1 for Rogues...";
-				mes "Never give out your real identity to most people, most of the time. It's just a little backup measure we like to use.";
+				mes "流氓守則第一條……";
+				mes "絕大多數時候，絕對不要向別人透露真實身分。這只是我們習慣採用的一點自保措施。";
 				next;
 				mes "[Markie]";
-				mes "Right. I'm officially accepting your application, so now you gotta take a test. Don't sweat it, this first one is real simple.";
+				mes "好。我正式接受你的申請，現在你得參加測驗。別緊張，第一項測驗非常簡單。";
 				next;
 				mes "[Markie]";
-				mes "Alright...";
-				mes "Let's get started!";
+				mes "好吧……";
+				mes "開始吧！";
 				next;
 			}
 			else if (ROGUE_Q == 1) {
 				mes "[Markie]";
-				mes "You again?";
-				mes "Okay, you probably screwed up last time 'cuz you were way too nervous. So just chill and pass";
-				mes "this test, okay?";
+				mes "又是你？";
+				mes "好吧，你上次大概是太緊張才搞砸的。放輕鬆，這次把測驗通過，";
+				mes "好嗎？";
 				next;
 			}
 			else if (ROGUE_Q == 2) {
 				mes "[Markie]";
-				mes "Go talk to Smith. His test might be pretty hard. He's one of the guys who makes sure that people pay up their debts to us. So yeah, he might be a bit of a hard case.";
+				mes "去找 Smith 交談。他的測驗可能有點難。他負責確保欠我們債的人乖乖還錢，所以嘛，他可能有點難搞。";
 				next;
 				mes "[Markie]";
-				mes "Yeah...";
-				mes "That guy can be pretty anal, but we need a guy like him in our guild. Anyway, be careful. Lots of luck to you, pal.";
+				mes "是啊……";
+				mes "那傢伙有時候真的很龜毛，但公會需要他這種人。總之，小心一點。祝你好運，夥伴。";
 				close;
 			}
 			else if (ROGUE_Q > 2 && ROGUE_Q < 16) {
 				mes "[Markie]";
-				mes "Hey yo...";
-				mes "Do your best.";
+				mes "嘿，喲……";
+				mes "盡力而為吧。";
 				next;
 				mes "[Markie]";
-				mes "Heh heh...";
-				mes "Fresh meat. This'll be";
-				mes "a cinch to--Wait! Er, I wasn't talkin' about you! I meant the other fresh meat~";
+				mes "嘿嘿……";
+				mes "新來的菜鳥。這次一定";
+				mes "輕而易舉——等等！呃，我不是在說你！我是指另一個菜鳥～";
 				close;
 			}
 			else if (ROGUE_Q == 16 || ROGUE_Q == 17) {
 				changequest 2026,2027;
 				mes "[Markie]";
 				if (ROGUE_Q == 16) {
-					mes "Oh hey, it's you!";
-					mes "You did a good job, guy.";
-					mes "Now, lemme change your";
-					mes "job to Rogue. You earned it!";
+					mes "哦，嘿，是你啊！";
+					mes "你做得不錯，夥計。";
+					mes "現在，讓我幫你把職業";
+					mes "轉成流氓。這是你應得的！";
 					next;
 					mes "[Markie]";
-					mes "Congrats~!";
-					mes "You look";
-					mes "sooo dope!";
+					mes "恭喜～！";
+					mes "你看起來";
+					mes "超有型！";
 				}
 				else {
-					mes "Oh! It's you!";
-					mes "You were actually able to put up with that guy? Good stuff! Must've had a rough time collect all those items, eh?";
+					mes "哦！是你啊！";
+					mes "你居然真的忍受得了那傢伙？真不簡單！收集那些道具一定吃了不少苦頭吧？";
 					next;
 					mes "[Markie]";
-					mes "Hey hey~";
-					mes "Congrats!";
-					mes "You've been";
-					mes "doin' a great job~";
+					mes "嘿，嘿～";
+					mes "恭喜！";
+					mes "你一直都";
+					mes "做得很棒～";
 				}
 				set .@jlevel,JobLevel;
 				callfunc "Job_Change",Job_Rogue;
@@ -176,13 +176,13 @@ in_rogue,363,122,4	script	Rogue Guildsman#rg	747,{
 				completequest 2027;
 				next;
 				mes "[Markie]";
-				mes "Now...";
-				mes "It's time";
-				mes "for me to make";
-				mes "a speech~ *Ahem*";
+				mes "所以……";
+				mes "是時候";
+				mes "讓我可以幫你";
+				mes "發表一段演說了～*清了清喉嚨*";
 				next;
 				mes "[Markie]";
-				mes "Enjoy your freedom as a Rogue. Just remember that you gotta be free and responsible at the same time. So treat other guys the way you wanna be treated, kay? Alright, seeya round.";
+				mes "好好享受身為流氓的自由吧。只要記住，自由也伴隨著責任。用你希望別人對待你的方式去對待他人，懂嗎？好了，回頭見。";
 				close2;
 				if (.@jlevel == 50) {
 					getitem 1220,1; //Gladius_
@@ -191,136 +191,136 @@ in_rogue,363,122,4	script	Rogue Guildsman#rg	747,{
 				}
 				end;
 			}
-			if (select("I'm ready.:Hold on, I need to get ready!") == 2) {
+			if (select("我準備好了。:等等，我還需要準備一下！") == 2) {
 				mes "[Markie]";
-				mes "Get ready...?";
-				mes "Fine, fine.";
-				mes "Take your sweet";
-				mes "time, why don't you?";
-				mes "But hurry up and";
-				mes "come back, got it?";
+				mes "準備好了嗎……？";
+				mes "好啦，好啦。";
+				mes "你就慢慢";
+				mes "來吧，怎麼樣？";
+				mes "不過，快點";
+				mes "回來，知道嗎？";
 				close;
 			}
 			next;
 			mes "[Markie]";
-			mes "Listen carefully, and";
-			mes "pick the right answer.";
-			mes "Capish? Now, lemme";
-			mes "read these questions...";
+			mes "仔細聽好，然後";
+			mes "選出正確答案。";
+			mes "懂了嗎？好了，讓我";
+			mes "念出這些問題……";
 			next;
 			switch(rand(1,3)) {
 			case 1:
 				mes "[Markie]";
-				mes "1. Choose the skill necessary for learning ^880000Stalk^000000.";
+				mes "1. 選擇學習 ^880000Stalk^000000 所需的技能。";
 				next;
 				if (select("^880000Hiding^000000:^880000Steal^000000:^880000Improve Dodge^000000:^880000Bash^000000") == 1)
 					set .@assassin_t,.@assassin_t+10;
 
 				mes "[Markie]";
-				mes "2. In comparison to the Merchant's Level 10 ^880000Discount^000000 skill, how much more of a discount, in terms of percent, can a Rogue get with Level 10 ^880000Haggle^000000 skill?";
+				mes "2. 與商人的 ^880000Discount^000000 Lv 10 相比，流氓使用 ^880000Haggle^000000 Lv 10 時，折扣百分比會再增加多少？";
 				next;
 				if (select("3 %:2 %:1 %:0 %") == 3)
 					set .@assassin_t,.@assassin_t+10;
 
 				mes "[Markie]";
-				mes "3. What is the correct description for the skill, ^880000Mug^000000?";
+				mes "3. 下列哪一項是技能 ^880000Mug^000000 的正確說明？";
 				next;
-				if (select("Steal items from players:Steal items from monsters:Steal Zeny from monsters:Steal Zeny from players") == 3)
+				if (select("偷取玩家的道具:偷取魔物的道具:偷取魔物的 Zeny:偷取玩家的 Zeny") == 3)
 					set .@assassin_t,.@assassin_t+10;
 
 				mes "[Markie]";
-				mes "4. How many Rogues does it require to activate the skill, ^880000Slyness^000000?";
+				mes "4. 啟動技能 ^880000Slyness^000000 需要多少名流氓？";
 				next;
-				if (select("1 Rogues + 2 Assassin:1 Thief + 2 Rogue:4 Thieves:2 Rogues") == 4)
+				if (select("1 名流氓 + 2 名刺客:1 名盜賊 + 2 名流氓:4 名盜賊:2 名流氓") == 4)
 					set .@assassin_t,.@assassin_t+10;
 
 				mes "[Markie]";
-				mes "5. Choose the skill that you can learn at Level 5 ^880000Divest Helm^000000.";
+				mes "5. 選擇在 ^880000Divest Helm^000000 Lv 5 時可以學習的技能。";
 				next;
 				if (select("^880000Envenom^000000:^880000Strip Tease^000000:^880000Venom Splasher^000000:^880000Divest Shield^000000") == 4)
 					set .@assassin_t,.@assassin_t+10;
 
 				mes "[Markie]";
-				mes "6. Choose the skill which allows its user to move while hiding.";
+				mes "6. 選擇能讓使用者在隱匿狀態下移動的技能。";
 				next;
 				if (select("^880000Hiding^000000:^880000Back Slide^000000:^880000Stalk^000000:^880000Sand Attack^000000") == 3)
 					set .@assassin_t,.@assassin_t+10;
 
 				mes "[Markie]";
-				mes "7. Choose the card that increases the accuracy rate of its owner.";
+				mes "7. 選擇能提高持有者命中率的卡片。";
 				next;
 				if (select("Andre Card.:Familiar Card.:Mummy Card.:Marina Card.") == 3)
 					set .@assassin_t,.@assassin_t+10;
 
 				mes "[Markie]";
-				mes "8. Choose the monster that receives more damage when it's attacked by a weapon with the Vadon card (20 % more damage on Fire property).";
+				mes "8. 選擇受到裝有 Vadon Card 的武器攻擊時，會承受更多傷害的魔物（火屬性傷害增加 20%）。";
 				next;
 				if (select("Vadon:Deviruchi:Elder Willow:Baphomet") == 3)
 					set .@assassin_t,.@assassin_t+10;
 
 				mes "[Markie]";
-				mes "9. How much SP does the skill ^880000Double Attack^000000 require when used with a Dagger?";
+				mes "9. 使用短劍施展 ^880000Double Attack^000000 時，需要消耗多少 SP？";
 				next;
-				if (select("15:Passive skill, no SP required.:Passive skill, 10 SP:54") == 2)
+				if (select("15:被動技能，不需要 SP。:被動技能，消耗 10 SP:54") == 2)
 					set .@assassin_t,.@assassin_t+10;
 
 				mes "[Markie]";
-				mes "10. Choose the most efficient dagger to use in the Byalan Dungeon.";
+				mes "10. 選擇在 Byalan Dungeon 使用時效率最高的短劍。";
 				next;
 				if (select("Wind Main-Gauche:Ice Main-Gauche:Earth Main-Gauche:Fire Main-Gauche") == 1)
 					set .@assassin_t,.@assassin_t+10;
 				break;
 			case 2:
 				mes "[Markie]";
-				mes "1. Which monster drops a slotted Gladius?";
+				mes "1. 哪一種魔物會掉落有洞的 Gladius？";
 				next;
 				if (select("Thief Bug:Peco Peco:Desert Wolf:Kobold") == 4)
 					set .@assassin_t,.@assassin_t+10;
 
 				mes "[Markie]";
-				mes "2. Which monster drops a slotted Main-Gauche?";
+				mes "2. 哪一種魔物會掉落有洞的 Main-Gauche？";
 				next;
 				if (select("Hornet:Desert Wolf:Marionette:Myst") == 1)
 					set .@assassin_t,.@assassin_t+10;
 
 				mes "[Markie]";
-				mes "3. Choose the class that is able to create unique potions.";
+				mes "3. 選擇能夠製作特殊藥水的職業。";
 				next;
-				if (select("Merchant:Alchemist:Blacksmith:Priest") == 2)
+				if (select("商人:煉金術師:鐵匠:祭司") == 2)
 					set .@assassin_t,.@assassin_t+10;
 
 				mes "[Markie]";
-				mes "4. Choose the weapon that Rogues aren't allowed to use.";
+				mes "4. 選擇流氓不能使用的武器。";
 				next;
 				if (select("Gakkung:Crossbow:Gladius:Katar") == 4)
 					set .@assassin_t,.@assassin_t+10;
 
 				mes "[Markie]";
-				mes "5. Choose the property that the monster Hode possesses.";
+				mes "5. 選擇魔物 Hode 所具有的屬性。";
 				next;
-				if (select("Water:Fire:Wind:Earth") == 4)
+				if (select("水屬性:火屬性:風屬性:地屬性") == 4)
 					set .@assassin_t,.@assassin_t+10;
 
 				mes "[Markie]";
-				mes "6. Choose the monster that is unable to be tamed for as a Cute Pet.";
+				mes "6. 選擇無法被馴服為可愛寵物的魔物。";
 				next;
 				if (select("Poporing:Creamy:Orc:Poison Spore") == 2)
 					set .@assassin_t,.@assassin_t+10;
 
 				mes "[Markie]";
-				mes "7. Choose the monster that receives more damage from a Dagger with the Fire property.";
+				mes "7. 選擇受到火屬性短劍攻擊時，會承受更多傷害的魔物。";
 				next;
 				if (select("Dagger Goblin:Mace Goblin:Morning Star Goblin:Hammer Goblin") == 4)
 					set .@assassin_t,.@assassin_t+10;
 
 				mes "[Markie]";
-				mes "8. Choose the town that doesn't have any guild castles.";
+				mes "8. 選擇沒有任何公會城堡的城鎮。";
 				next;
 				if (select("Prontera:Al De Baran:Alberta:Payon") == 3)
 					set .@assassin_t,.@assassin_t+10;
 
 				mes "[Markie]";
-				mes "9. Choose the plant that drops Blue Herbs.";
+				mes "9. 選擇會掉落 Blue Herb 的植物。";
 				next;
 				switch(select("Green Plant:Yellow Plant:Blue Plant:Shining Plant")) {
 				default:
@@ -333,52 +333,52 @@ in_rogue,363,122,4	script	Rogue Guildsman#rg	747,{
 					break;
 				}
 				mes "[Markie]";
-				mes "10. Choose the monster that does not have the Undead property.";
+				mes "10. 選擇不具有不死屬性的魔物。";
 				next;
 				if (select("Zombie:Megalodon:Familiar:Khalitzburg") == 3)
 					set .@assassin_t,.@assassin_t+10;
 				break;
 			case 3:
 				mes "[Markie]";
-				mes "1. By what percentage is the flee rate increased when a Thief masters the ^880000Improve Dodge^000000?";
+				mes "1. 盜賊將 ^880000Improve Dodge^000000 練至滿級後，迴避率會增加百分之多少？";
 				next;
 				if (select("30:40:160:20") == 1)
 					set .@assassin_t,.@assassin_t+10;
 
 				mes "[Markie]";
-				mes "2. Choose the monster that detects a characters using the Hiding or Cloaking skill.";
+				mes "2. 選擇能察覺使用 Hiding 或 Cloaking 技能角色的魔物。";
 				next;
 				if (select("Worm Tail:Argos:Mummy:Soldier Skeleton") == 2)
 					set .@assassin_t,.@assassin_t+10;
 
 				mes "[Markie]";
-				mes "3. Choose the location where Thieves can change their jobs to Rogues.";
+				mes "3. 選擇盜賊可以轉職成流氓的地點。";
 				next;
 				if (select("Comodo:Kokomo Beach:Paros Lighthouse:Morocc") == 3)
 					set .@assassin_t,.@assassin_t+10;
 
 				mes "[Markie]";
-				mes "4. In which town can Novices change their jobs to Thieves?";
+				mes "4. 初學者可以在哪個城鎮轉職成盜賊？";
 				next;
 				if (select("Comodo:Lutie:Alberta:Morocc") == 4)
 					set .@assassin_t,.@assassin_t+10;
 
 				mes "[Markie]";
-				mes "5. Choose the card that does not affect the DEX stat.";
+				mes "5. 選擇不會影響 DEX 數值的卡片。";
 				next;
 				if (select("Rocker Card:Mummy Card:Zerom Card:Drops Card") == 2)
 					set .@assassin_t,.@assassin_t+10;
 
 				mes "[Markie]";
-				mes "6. So what's cool about being a Rogue?";
+				mes "6. 那麼，成為流氓有什麼酷的地方？";
 				next;
-				select("Being totally badass.:The clothes, the style.:Getting to call other people, 'foo'':Excellent attack strength");
+				select("超級有型、霸氣十足。:服裝與風格。:可以叫別人「老兄」。:出色的攻擊力。");
 				set .@assassin_t,.@assassin_t+10;
 
 				mes "[Markie]";
-				mes "7. When is it possible to change jobs from Thief to Rogue?";
+				mes "7. 盜賊在什麼職業等級時可以轉職成流氓？";
 				next;
-				switch(select("At job Level 30:At job Level 35:At Job Level 40:At Job Level 50")) {
+				switch(select("職業等級 30:職業等級 35:職業等級 40:職業等級 50")) {
 				default:
 					break;
 				case 3:
@@ -389,13 +389,13 @@ in_rogue,363,122,4	script	Rogue Guildsman#rg	747,{
 					break;
 				}
 				mes "[Markie]";
-				mes "8. You want to dye your hair blue. What town do you go to, and in which direction, with 12 o' clock being North.";
+				mes "8. 如果你想把頭髮染成藍色，應該前往哪個城鎮、往哪個方向？以 12 點鐘方向為北方。";
 				next;
-				if (select("Morocc, 7 o'clock:Prontera, 7 o'clock:Morocc, 5 o'clock:Prontera, 1 o'clock") == 2)
+				if (select("Morocc，7 點鐘方向:Prontera，7 點鐘方向:Morocc，5 點鐘方向:Prontera，1 點鐘方向") == 2)
 					set .@assassin_t,.@assassin_t+10;
 
 				mes "[Markie]";
-				mes "9. Choose the mushroom that is required on the Thief job change quest.";
+				mes "9. 選擇盜賊轉職任務所需的蘑菇。";
 				next;
 				switch(select("Orange Gooey Mushroom:Red Hairy Mushroom:Orange Net Mushroom:Orange Sticky Mushroom")) {
 				default:
@@ -406,85 +406,85 @@ in_rogue,363,122,4	script	Rogue Guildsman#rg	747,{
 					break;
 				}
 				mes "[Markie]";
-				mes "10. Choose the card that least benefits the Rogue class.";
+				mes "10. 選擇對流氓職業幫助最小的卡片。";
 				next;
 				if (select("Whisper Card:Elder Willow Card:Zerom Card:Matyr Card") == 2)
 					set .@assassin_t,.@assassin_t+10;
 			}
 			mes "[Markie]";
-			mes "*Whew~*";
-			mes "Finally.";
-			mes "We're done.";
+			mes "*呼～*";
+			mes "終於。";
+			mes "完成了。";
 			next;
 			mes "[Markie]";
-			mes "Let's see.";
-			mes "You got...";
-			mes "" + .@assassin_t + " points.";
+			mes "讓我看看。";
+			mes "你拿到……";
+			mes "" + .@assassin_t + " 分。";
 			if (.@assassin_t > 80) {
 				set ROGUE_Q,2;
 				setquest 2017;
-				mes "Good. You passed.";
-				mes "We don't gotta";
-				mes "do that again.";
+				mes "很好，你通過了。";
+				mes "我們不用再";
+				mes "重做一次了。";
 				next;
 				mes "[Markie]";
-				mes "But don't get too comfortable just yet, you got more o' these tests. Your next one will be from Smith.";
+				mes "不過先別太放鬆，你還有其他測驗要做。下一項由 Smith 負責。";
 				next;
 				mes "[Markie]";
-				mes "So...";
-				mes "Go find Smith and finish up this test, yeah? Be careful though, Smith's a pretty anal guy.";
+				mes "那麼……";
+				mes "去找 Smith 完成這項測驗，知道嗎？不過要小心，Smith 這個人很龜毛。";
 				close;
 			}
 			else {
 				set ROGUE_Q,1;
-				mes "Aw crud... You failed!";
+				mes "啊，真糟……你失敗了！";
 				next;
 				mes "[Markie]";
-				mes "Man, you shoulda learned more when you had the chance. Thanks for wasting my time.";
+				mes "老兄，你早該趁有機會時多學一點。謝謝你浪費我的時間。";
 				next;
 				mes "[Markie]";
-				mes "*Sigh...* Lemme give you some tips, yeah? I'm supposed to tell you about some kind of ^990000iro.ragnarokonline.com^000000 to help you learn what you need to know.";
+				mes "*嘆氣……* 我給你一些提示吧，好嗎？我被交代要告訴你一個網站 ^990000iro.ragnarokonline.com^000000，讓你學習需要的知識。";
 				next;
 				mes "[Markie]";
-				mes "Of course, I don't know what the heck it means, but if you understand it, it'll probably help you out a lot.";
+				mes "當然，我也不知道那到底是什麼意思，但如果你看得懂，應該會對你很有幫助。";
 				close;
 			}
 		}
 		else if (JobLevel < 40) {
 			mes "[Rogue Guildsman]";
-			mes "Whoa, slow down newbie. We only accept people who are at least Thief Job Level 40. I ain't risking myself by letting you in before you're ready. Got it?";
+			mes "喂，慢著，新手。我們只接受盜賊職業等級至少 40 級的人。在你準備好之前，我可不會冒險讓你進來。懂了嗎？";
 			close;
 		}
 	}
 	else if (BaseJob == Job_Assassin) {
 		mes "[Rogue Guildsman]";
-		mes "Huh...?";
-		mes "What's an Assassin doin' here? Uh, you haven't been assigned to kill someone in the Rogue Guild, are you?";
+		mes "咦……？";
+		mes "刺客來這裡做什麼？呃，你不是被派來暗殺流氓公會裡的某個人吧？";
 		next;
 		mes "[Rogue Guildsman]";
-		mes "In any case, don't mess with us! You can't catch me... I'm a smooth criminal!";
+		mes "總之，別來惹我們！你抓不到我的……我可是個身手俐落的罪犯！";
 		next;
 		mes "[Rogue Guildsman]";
-		mes "Don't get it, huh? It's something I always used to say to Huey. If you're in the Assassin Guild, you oughta have met him...";
+		mes "聽不懂嗎？這是我以前常對 Huey 說的話。如果你在刺客公會，應該見過他才對……";
 		close;
 	}
 	else if (BaseJob == Job_Rogue) {
 		mes "[Markie]";
-		mes "Hey hey~";
-		mes "Long time no see.";
-		mes "Eh, right now we don't";
-		mes "any requests from the";
-		mes "guild for you, so just";
-		mes "check back again later.";
+		mes "嘿，嘿～";
+		mes "好久不見。";
+		mes "呃，目前公會沒有";
+		mes "交給你的任何";
+		mes "委託，所以你就";
+		mes "晚點再回來看看。";
 		close;
 	}
 	else {
 		mes "[Rogue Guildsman]";
-		mes "Hey you...";
-		mes "Get your ugly";
-		mes "ass out of here";
-		mes "before I redecorate";
-		mes "that face of yours!";
+		mes "嘿，你……";
+		mes "帶著你那張醜臉";
+		mes "給我滾出去，";
+		mes "在我把這裡重新裝潢之前";
+		mes "別再讓我看到你那張臉！";
 		close;
 	}
 }
@@ -492,21 +492,21 @@ in_rogue,363,122,4	script	Rogue Guildsman#rg	747,{
 in_rogue,376,23,1	script	Mr. Smith#rg	57,{
 	if (ROGUE_Q == 2) {
 		mes "[Mr. Smith]";
-		mes "Welcome to";
-		mes "the Rogue guild.";
-		mes "From here on, I will";
-		mes "verify your qualification.";
+		mes "歡迎來到";
+		mes "流氓公會。";
+		mes "從現在開始，我會";
+		mes "確認你的資格。";
 		next;
 		mes "[Mr. Smith]";
-		mes "Before we get started,";
-		mes "I want you to know";
-		mes "about something...";
+		mes "開始之前，";
+		mes "我想先讓你知道";
+		mes "關於某件事……";
 		next;
 		mes "[Mr. Smith]";
-		mes "All new Rogues are required to pay an application fee, so I hope you take care of that first.";
+		mes "所有新加入的流氓都必須繳交申請費，所以請先準備好。";
 		next;
 		mes "[Mr. Smith]";
-		mes "What you have to understand is that the Rogue Guild does a lot of business, ^666666sometimes illegally^000000, that needs financial backup.";
+		mes "你必須了解，流氓公會經營許多生意，^666666有時甚至涉及非法活動^000000，因此需要資金支援。";
 		next;
 		set .@item_need,rand(1,15);
 		if (.@item_need > 0 && .@item_need < 6) callsub S_Req,"10 Skel-bone","6 Blue Herb","10 Decayed Nail","10 Horrendous Mouth",3;
@@ -514,22 +514,22 @@ in_rogue,376,23,1	script	Mr. Smith#rg	57,{
 		else if (.@item_need > 10 && .@item_need < 15) callsub S_Req,"10 Yellow Herb","10 Shell","10 Grasshopper's Leg","10 Bear's Footskin",5;
 		else if (.@item_need == 15) {
 			mes "[Mr. Smith]";
-			mes "I will let you know...";
+			mes "我會再告訴你……";
 			set ROGUE_Q,6;
 			changequest 2017,2021;
 			next;
 			mes "[Mr. Smith]";
-			mes "I will let you know......";
+			mes "我會再告訴你……";
 			next;
 			mes "[Mr. Smith]";
-			mes "I will let you know........";
-			mes "By the way.....";
+			mes "我會再告訴你……";
+			mes "順帶一提……";
 			next;
 			mes "[Mr. Smith]";
-			mes "Oh man...";
-			mes "This is...";
-			mes "Damn...";
-			mes "Annoying!";
+			mes "天啊……";
+			mes "這是……";
+			mes "可惡……";
+			mes "真煩人！";
 			next;
 			mes "[Mr. Smith]";
 			mes "...";
@@ -544,111 +544,111 @@ in_rogue,376,23,1	script	Mr. Smith#rg	57,{
 			mes ".........";
 			next;
 			mes "[Mr. Smith]";
-			mes "Today, I'm in a pissed off mood, ya' know why?! I haven't collected any bills! God! Idiot Thieves coming at me all the time, wanting to become Rogues!";
+			mes "我今天心情超差，你知道為什麼嗎？！我一張帳單都還沒收回來！天啊！一堆笨盜賊整天跑來找我，說想成為流氓！";
 			next;
 			mes "[Mr. Smith]";
-			mes "Jesus! Now I understand why our leader told us that working as customer support sucks.";
+			mes "天啊！我現在終於懂了，為什麼老大說客服工作爛透了。";
 			next;
 			mes "[Mr. Smith]";
-			mes "That god damn guild master assigned me to this shitty job. I'm better than this F$@king job!";
+			mes "那個該死的公會會長竟然把這種爛差事丟給我。我才不該做這種鬼工作！";
 			mapannounce "in_rogue","That god damn guild master assigned me to this shitty job! That Bastard!",bc_map;
-			mes "That bastard should go to F$@king hell, I'm gonna kick that mother F$@kers ass! F#%k F#%k F#%k !!!";
-			mapannounce "in_rogue","That bastard should go to F$@king hell, I'm gonna kick that mother F$@kers ass! F#%k F#%k F#%k !!!",bc_map;
+			mes "那個混帳應該下地獄！我要狠狠教訓那個王八蛋！可惡、可惡、可惡！！！";
+			mapannounce "in_rogue","那個混帳應該下地獄！我要狠狠教訓那個王八蛋！可惡、可惡、可惡！！！",bc_map;
 			next;
 			mes "[Mr. Smith]";
-			mes "That dipshit who just tried to change his job, the one before you...";
-			mapannounce "in_rogue","That dipshit who just tried to change his job, the one before you...",bc_map;
-			mes "You know what the f#@k he talked to me about?!?";
-			mapannounce "in_rogue","You know what the f#@k he talked to me about?!?",bc_map;
-			mes "F#$@%#$*#$%@#$!!";
-			mapannounce "in_rogue","F#$@%#$*#$%@#$!!",bc_map;
+			mes "剛才那個想轉職的白痴，就是你前面那個……";
+			mapannounce "in_rogue","剛才那個想轉職的白痴，就是你前面那個……",bc_map;
+			mes "你知道那傢伙到底跟我說了什麼鬼話嗎？！";
+			mapannounce "in_rogue","你知道那傢伙到底跟我說了什麼鬼話嗎？！",bc_map;
+			mes "可惡！！";
+			mapannounce "in_rogue","可惡！！",bc_map;
 			next;
 			mes "[Mr. Smith]";
-			mes "What the--?! What's with this chat filter?! Stop #*!@$ing me! you stupid F#$%*! Let me talk!!!";
-			mapannounce "in_rogue","What the--?! What's with this chat filter?! Stop #*!@$ing me! you stupid F#$%*! Let me talk!!!",bc_map;
+			mes "搞什麼——？！這個聊天過濾器是怎麼回事？！別再過濾我的話了！你這該死的東西！讓我說話！！！";
+			mapannounce "in_rogue","搞什麼——？！這個聊天過濾器是怎麼回事？！別再過濾我的話了！你這該死的東西！讓我說話！！！",bc_map;
 			next;
 			mes "[Mr. Smith]";
-			mes "What the f#@k you looking at...? " + strcharinfo(0) + "? That's your name!?";
-			mapannounce "in_rogue","What the f#@k you looking at...? " + strcharinfo(0) + "? That's your name!?",bc_map;
+			mes "你他媽在看什麼……？" + strcharinfo(0) + "？那是你的名字！？";
+			mapannounce "in_rogue","你他媽在看什麼……？" + strcharinfo(0) + "？那是你的名字！？",bc_map;
 			mes " ";
 			mes "[" + strcharinfo(0) + "]";
-			mes "Umm...";
-			mes "Sir...?";
-			mes "I didn't mean to make you upset. I just came here to so I could become a Rogue.";
+			mes "嗯……";
+			mes "先生……？";
+			mes "我不是故意惹你生氣的。我只是來這裡，希望能成為流氓。";
 			next;
 			mes "[Mr. Smith]";
-			mes "Holy shit on a stick, what the f#$k was I just f!#king talking about, you moron!";
-			mapannounce "in_rogue","Holy shit on a stick, what the f#$k was I just f!#king talking about, you moron!",bc_map;
+			mes "搞什麼鬼，我剛才到底在說什麼啊，你這笨蛋！";
+			mapannounce "in_rogue","搞什麼鬼，我剛才到底在說什麼啊，你這笨蛋！",bc_map;
 			next;
 			mes "[Mr. Smith]";
-			mes "Just leave me alone! Just leave alone! Just leave me alone!";
-			mapannounce "in_rogue","Just leave me alone! Just leave alone! Just leave me alone!",bc_map;
+			mes "別煩我！離我遠一點！別再來煩我！";
+			mapannounce "in_rogue","別煩我！離我遠一點！別再來煩我！",bc_map;
 			next;
 			mes "[Mr. Smith]";
-			mes "Do whatever you want, okay? Just do whatever the F$!!K you want...!!";
-			mapannounce "in_rogue","Do whatever you want, okay? Just do whatever the F$!!K you want...!!",bc_map;
+			mes "隨便你想怎樣，好嗎？愛怎麼做就怎麼做……！！";
+			mapannounce "in_rogue","隨便你想怎樣，好嗎？愛怎麼做就怎麼做……！！",bc_map;
 			next;
 			mes "[Mr. Smith]";
-			mes "Your application fee... ^FF000010,000 zeny^000000!!";
+			mes "你的申請費是……^FF000010,000 Zeny^000000！！";
 			next;
 			mes "[Mr. Smith]";
 			mes "^FF00005 Crysalis^000000!";
-			mes "^FF00005 Empty Bottle^000000!";
-			mes "^FF00005 Iron Ore^000000!";
-			mes "^FF00005 Stone Heart^000000!!";
+			mes "^FF00005 個 Empty Bottle^000000！";
+			mes "^FF00005 個 Iron Ore^000000！";
+			mes "^FF00005 個 Stone Heart^000000！！";
 			next;
 			mes "[Mr. Smith]";
-			mes "^FF00005 Red Herb^000000!";
-			mes "^FF00005 Animal Skin^000000!!";
-			mes "^FF00005 Yellow Gemstone^000000!!";
+			mes "^FF00005 個 Red Herb^000000！";
+			mes "^FF00005 張 Animal Skin^000000！！";
+			mes "^FF00005 個 Yellow Gemstone^000000！！";
 			next;
 			mes "[Mr. Smith]";
-			mes "^FF00005 Tooth of Bat^000000!";
-			mes "^FF00005 Scorpion Tail^000000!!";
-			mes "^FF00005 Yoyo Tail^000000!!";
+			mes "^FF00005 個 Tooth of Bat^000000！";
+			mes "^FF00005 個 Scorpion Tail^000000！！";
+			mes "^FF00005 個 Yoyo Tail^000000！！";
 			next;
 			mes "[Mr. Smith]";
-			mes "^FF00005 Monster's Feed^000000!";
+			mes "^FF00005 個 Monster's Feed^000000！";
 			mes "^FF00005 Fluff^000000!!";
 			mes "^FF00005 Clover^000000!!";
 			next;
 			mes "[Mr. Smith]";
-			mes "^FF00005 Feather of Birds^000000!";
+			mes "^FF00005 根 Feather of Birds^000000！";
 			mes "^FF00005 Talon^000000!!";
 			mes "^FF00005 Spawn^000000!!";
 			next;
 			mes "[Mr. Smith]";
-			mes "Don't even think about coming back until you've got all those or I'll kill you where you stand.";
+			mes "在你把這些東西全部帶來之前，別想再回來，否則我就在這裡宰了你。";
 			next;
 			mes "[Mr. Smith]";
-			mes "What the F$@k? Did you just say I'm annoying you? Shut up, you ungrateful prick!";
+			mes "你他媽說我很煩？！閉嘴，你這不知感恩的混蛋！";
 			next;
 			mes "[Mr. Smith]";
-			mes "I just added ^FF000010 Raccoon Leaf^000000 to the list. You better get it!";
+			mes "我剛把 ^FF000010 個 Raccoon Leaf^000000 加進清單了。你最好也把它弄來！";
 			next;
 			mes "[Mr. Smith]";
-			mes "F%$#*&#@$%#@$@#$%@$%&*k! Haven't you ever thought about how hard it would be to be an NPC!?!";
-			mapannounce "in_rogue","F%$#*&#@$%#@$@#$%@$%&*k! Haven't you ever thought about how hard it would be to be an NPC!?!",bc_map;
+			mes "可惡！你難道沒想過，當 NPC 有多辛苦嗎！？";
+			mapannounce "in_rogue","可惡！你難道沒想過，當 NPC 有多辛苦嗎！？",bc_map;
 			close;
 		}
 	}
 	else if (ROGUE_Q < 2) {
 		mes "[Mr. Smith]";
-		mes "Three thousand, two hundred seventy two. Three thousand, two hundred seventy three. Three thousand, two hundred seventy four...";
+		mes "三千兩百七十二。三千兩百七十三。三千兩百七十四……";
 		next;
 		mes "[Mr. Smith]";
-		mes "Uhh...";
-		mes "Headache...";
-		mes "This is too much";
-		mes "zeny to count.";
+		mes "呃……";
+		mes "頭好痛……";
+		mes "這麼多 Zeny，";
+		mes "實在很難清點。";
 		next;
 		mes "[Mr. Smith]";
-		mes "Uh...?";
-		mes "What are you doing here? If you're going to talk about the job change, you need to speak to the other guy first.";
+		mes "嗯……？";
+		mes "你在這裡做什麼？如果你是來談轉職的，得先去找另一個人。";
 		next;
 		mes "[Mr. Smith]";
-		mes "...Shit!";
-		mes "I lost count!";
+		mes "……可惡！";
+		mes "我數到哪裡了！";
 		close;
 	}
 	else if (ROGUE_Q > 2) {
@@ -662,7 +662,7 @@ in_rogue,376,23,1	script	Mr. Smith#rg	57,{
 			countitem(914) > 4 && countitem(705) > 4 && countitem(916) > 4 && countitem(917) > 4 &&
 			countitem(908) > 4 && countitem(945) > 4) {
 				mes "[Mr. Smith]";
-				mes "Ummm...let's see...";
+				mes "嗯……讓我看看……";
 				set Zeny, Zeny-10000;
 				delitem 915,5; //Chrysalis
 				delitem 713,5; //Empty_Bottle
@@ -684,78 +684,78 @@ in_rogue,376,23,1	script	Mr. Smith#rg	57,{
 				set ROGUE_Q,8;
 				next;
 				mes "[Mr. Smith]";
-				mes "Wow, you've brought each and every single thing I asked you to. Good work... I salute you.";
+				mes "哇，你把我要求的每一樣東西都帶來了。做得好……我向你致敬。";
 				next;
-				mes "^CCCCCC- Middle Finger -^000000'";
-				mes "*Grins*";
+				mes "^CCCCCC- 豎起中指 -^000000'";
+				mes "*咧嘴笑*";
 				set ROGUE_Q,8;
 				changequest 2021,2025;
 				next;
 				mes "[Mr. Smith]";
-				mes "Since you showed such great effort, I'm going to write a recommendation letter for you. I usually don't do that, you know.";
+				mes "既然你展現了這麼大的努力，我就為你寫一封推薦信吧。要知道，我平常可不會這麼做。";
 				next;
 				mes "[Mr. Smith]";
-				mes "But I'm sure you'll be a great asset to the Rogue Guild. Hmm, I don't have a blank piece of paper right now, so take this instead...";
+				mes "不過，我相信你會成為流氓公會的重要人才。嗯，我現在沒有空白紙張，就先拿這個代替吧……";
 				getitem 1097,1; //Worn_Out_Page
 				next;
 				mes "[Mr. Smith]";
-				mes "*Sigh...*";
-				mes "I know, I know. I'm supposed to control myself in the work place. Getting enraged is a bad habit...";
+				mes "*唉……*";
+				mes "我知道，我知道。我應該在工作場所控制自己的情緒。動不動就發怒可不是好習慣……";
 				next;
 				mes "[Mr. Smith]";
-				mes "*Mumble mumble...*";
-				mes "How was I... *Mumble...*";
-				mes "How did... I remember...";
-				mes "*Sigh* It was all because of my bad temper!";
+				mes "*喃喃自語……*";
+				mes "我剛才是怎麼了……*喃喃自語……*";
+				mes "我怎麼會……我想起來了……";
+				mes "*嘆氣* 都是因為我的壞脾氣！";
 				next;
 				mes "[Mr. Smith]";
-				mes "Wah....!!!";
+				mes "哇……！！！";
 				next;
-				mes "^3355FFIt might be a better";
-				mes "idea to come back later.^000000";
+				mes "^3355FF或許最好";
+				mes "晚點再回來。^000000";
 				close;
 			}
 			mes "[Mr. Smith]";
-			mes "Listen this time!";
-			mes "Application fee:";
-			mes "^FF000010000 zeny^000000,";
+			mes "這次給我仔細聽！";
+			mes "申請費：";
+			mes "^FF000010,000 Zeny^000000，";
 			mes "^FF00005 Crysalis^000000!";
-			mes "^FF00005 Empty Bottle^000000!";
-			mes "^FF00005 Iron Ore^000000!";
+			mes "^FF00005 個 Empty Bottle^000000！";
+			mes "^FF00005 個 Iron Ore^000000！";
 			next;
 			mes "[Mr. Smith]";
-			mes "^FF00005 Stone Heart^000000!!";
-			mes "^FF00005 Red Herb^000000!";
-			mes "^FF00005 Animal Skin^000000!!";
-			mes "^FF00005 Yellow Gemstone^000000!!";
+			mes "^FF00005 個 Stone Heart^000000！！";
+			mes "^FF00005 個 Red Herb^000000！";
+			mes "^FF00005 張 Animal Skin^000000！！";
+			mes "^FF00005 個 Yellow Gemstone^000000！！";
 			next;
 			mes "[Mr. Smith]";
-			mes "^FF00005 Tooth of Bat^000000!";
-			mes "^FF00005 Scorpion Tail^000000!!";
-			mes "^FF00005 Yoyo Tail^000000!!";
+			mes "^FF00005 個 Tooth of Bat^000000！";
+			mes "^FF00005 個 Scorpion Tail^000000！！";
+			mes "^FF00005 個 Yoyo Tail^000000！！";
 			next;
 			mes "[Mr. Smith]";
-			mes "^FF00005 Monster's Feed^000000!";
+			mes "^FF00005 個 Monster's Feed^000000！";
 			mes "^FF00005 Fluff^000000!!";
 			mes "^FF00005 Clover^000000!!";
 			next;
 			mes "[Mr. Smith]";
-			mes "^FF00005 Feather of Birds^000000!";
+			mes "^FF00005 根 Feather of Birds^000000！";
 			mes "^FF00005 Talon^000000!!";
 			mes "^FF00005 Spawn^000000!!";
-			mes "^FF000010 Raccoon Leaf^000000!!";
+			mes "^FF000010 個 Raccoon Leaf^000000！！";
 			next;
 			mes "[Mr. Smith]";
-			mes "Don't even think";
-			mes "of coming back";
-			mes "without them!";
+			mes "別想著";
+			mes "再回來，";
+			mes "沒有那些東西！";
 			close;
 		}
 		else if (ROGUE_Q == 7) {
 			mes "[Mr. Smith]";
-			mes "Let me see...";
-			mes "Who would should";
-			mes "I send you to...?";
+			mes "讓我看看……";
+			mes "我該派你去";
+			mes "找誰呢……？";
 			switch(rand(1,3)) {
 			case 1:
 				set ROGUE_Q,9;
@@ -770,29 +770,29 @@ in_rogue,376,23,1	script	Mr. Smith#rg	57,{
 				}
 				next;
 				mes "[Mr. Smith]";
-				mes "Right! I know";
-				mes "just the guy~!";
+				mes "對了！我知道";
+				mes "正好就是他～！";
 				next;
 				mes "[Mr. Smith]";
-				mes "Go visit Aragham Junior who lives South of the Sandarman Fortress. That area is located one field east from here.";
+				mes "去拜訪住在 Sandarman Fortress 南方的 Aragham Junior。那個地區就在這裡往東一張地圖的地方。";
 				next;
 				mes "[Mr. Smith]";
-				mes "He's a pretty nice guy, you know. He works hard and is really good at bill collecting.";
+				mes "他是個不錯的人喔。他工作認真，而且非常擅長收帳。";
 				next;
 				mes "[Mr. Smith]";
-				mes "Before he joined the Rogue Guild, people have been trying to kill him for something his father did in the past. So, he became a runaway.";
+				mes "加入流氓公會之前，因為他父親過去做過的事，有人一直想殺他。因此他才逃亡到這裡。";
 				next;
 				mes "[Mr. Smith]";
-				mes "Well anyway, that's why he's been with us. We've been helping him hide from his enemies.";
+				mes "總之，這就是他加入我們的原因。我們一直幫他躲避仇家的追殺。";
 				next;
 				mes "[Mr. Smith]";
-				mes "Ah, you might want to remember the password if you want to meet him. He doesn't let anybody in his house without the password.";
+				mes "啊，如果你想見他，最好記住通關密語。沒有密語，他不會讓任何人進屋。";
 				next;
 				mes "[Mr. Smith]";
-				mes "The password is ^0000FFAragham never hoarded upgrade items^000000.";
+				mes "通關密語是 ^0000FFAragham never hoarded upgrade items^000000。";
 				next;
 				mes "[Mr. Smith]";
-				mes "Well, I will wish you luck. His place isn't that far from here, so come back as soon as possible. Being swift... That is the spirit of the Rogue.";
+				mes "祝你好運。他住的地方離這裡不遠，請盡快回來。迅捷……這就是流氓的精神。";
 				close;
 			case 2:
 				set ROGUE_Q,10;
@@ -807,28 +807,28 @@ in_rogue,376,23,1	script	Mr. Smith#rg	57,{
 				}
 				next;
 				mes "[Mr. Smith]";
-				mes "Hmm...";
-				mes "This guy might be";
-				mes "good for you, but...";
-				mes "He's a little dangerous.";
+				mes "嗯……";
+				mes "這個人或許";
+				mes "很適合你，不過……";
+				mes "他有點危險。";
 				next;
 				mes "[Mr. Smith]";
-				mes "I want you to meet Antonio Junior, son of Antonio the first. For some reason people have been trying to kill him because of something his father did in the past.";
+				mes "我要你去見 Antonio 一世的兒子 Antonio Junior。不知為何，因為他父親過去做過的事，有人一直想殺他。";
 				next;
 				mes "[Mr. Smith]";
-				mes "He was brought up in Payon, but he's staying in an empty house near the Kokomo beach at the moment.";
+				mes "他在 Payon 長大，目前住在 Kokomo Beach 附近的一棟空屋裡。";
 				next;
 				mes "[Mr. Smith]";
-				mes "I've heard lately that he's been complaining a lot about the noise outside of his house, and he fears an assassination attempt. Anyway...";
+				mes "我最近聽說，他一直抱怨屋外的噪音，而且擔心有人企圖暗殺他。總之……";
 				next;
 				mes "[Mr. Smith]";
-				mes "He's kind of tense, so he throws a dagger at anyone who approaches his house. He has a violent personality.";
+				mes "他神經相當緊繃，所以任何人靠近他的房子，他都會丟出短劍。他的個性很暴躁。";
 				next;
 				mes "[Mr. Smith]";
-				mes "However, he does have magnificent business skills. And he also loves gambling. Once you get to know him, he'll take care of your Rogue training really well.";
+				mes "不過，他的生意手腕確實高明，而且也很喜歡賭博。只要你和他熟識，他就會好好指導你的流氓訓練。";
 				next;
 				mes "[Mr. Smith]";
-				mes "Ah, you might want to remember the password to meet him in person. The password is ^0000FFAntonio doesn't enjoy destroying upgrade items^000000.";
+				mes "啊，想親自見他，最好記住通關密語。密語是 ^0000FFAntonio doesn't enjoy destroying upgrade items^000000。";
 				close;
 			case 3:
 				set ROGUE_Q,11;
@@ -843,91 +843,91 @@ in_rogue,376,23,1	script	Mr. Smith#rg	57,{
 				}
 				next;
 				mes "[Mr. Smith]";
-				mes "Hmm...";
-				mes "This guy might be";
-				mes "good for you, but...";
-				mes "He's a little dangerous.";
+				mes "嗯……";
+				mes "這個人或許";
+				mes "很適合你，不過……";
+				mes "他有點危險。";
 				next;
 				mes "[Mr. Smith]";
-				mes "His name is";
-				mes "Hollgrehenn Junior,";
-				mes "a genius at manipulation.";
+				mes "他的名字是";
+				mes "Hollgrehenn Junior，";
+				mes "操縱人心的天才。";
 				next;
 				mes "[Mr. Smith]";
-				mes "However, because of something his father did long ago, people have been trying to kill him. Because of this, he is very high strung and will throw daggers at people he doesn't trust.";
+				mes "不過，因為他父親很久以前做過的事，有人一直想殺他。因此他非常神經質，會向不信任的人丟短劍。";
 				next;
 				mes "[Mr. Smith]";
-				mes "Our leader has been able to get him to join our guild, and his brilliant mind has been an asset to us. Once you get to know him, he'll take care of your Rogue training really well.";
+				mes "我們的老大成功邀請他加入公會，他聰明的頭腦也成為公會的重要資產。只要你和他熟識，他就會好好指導你的流氓訓練。";
 				next;
 				mes "[Mr. Smith]";
-				mes "Ah, you might want to remember the password to meet him in person. The password is ^0000FFMy father never hoarded upgrade items^000000.";
+				mes "啊，想親自見他，最好記住通關密語。密語是 ^0000FFMy father never hoarded upgrade items^000000。";
 				close;
 			}
 		}
 		else if (ROGUE_Q == 8) {
 			mes "[Mr. Smith]";
-			mes "Alright... Now that I've calmed down, I can inform you of your next destination. *Whew*";
+			mes "好了……我冷靜下來了，可以告訴你下一個目的地。*呼*";
 			next;
 			mes "[Mr. Smith]";
-			mes "Go and find Hermanthorn Junior, who is living near the ^0000FFthe checkpoint of Paros Lighthouse^000000, which is at the border between Morocc and Comodo.";
+			mes "去找住在 ^0000FFParos Lighthouse 檢查哨^000000 附近的 Hermanthorn Junior，那裡位於 Morocc 與 Comodo 的交界處。";
 			next;
 			mes "[Mr. Smith]";
-			mes "Ah...almost forgot, keep in mind not to mention anything about upgrading items. This is very important.";
+			mes "啊……差點忘了，記住，絕對不要提到任何關於強化道具的事。這非常重要。";
 			close;
 		}
 		else if (ROGUE_Q == 9) {
 			mes "[Mr. Smith]";
-			mes "What...?";
-			mes "Did you just";
-			mes "say that you";
-			mes "forgot where to go?";
+			mes "什麼……？";
+			mes "你剛才是不是";
+			mes "說你";
+			mes "忘記該怎麼走了嗎？";
 			next;
 			mes "[Mr. Smith]";
-			mes "Head one field East and enter the building that is South of the Sandarman Fortress to meet Aragham Junior.";
+			mes "往東走一張地圖，進入 Sandarman Fortress 南方的建築，就能找到 Aragham Junior。";
 			next;
 			mes "[Mr. Smith]";
-			mes "The password is ^0000FFAragham never hoarded upgrade items^000000.";
+			mes "通關密語是 ^0000FFAragham never hoarded upgrade items^000000。";
 			close;
 		}
 		else if (ROGUE_Q == 10) {
 			mes "[Mr. Smith]";
-			mes "What...?";
-			mes "Did you just";
-			mes "say that you";
-			mes "forgot where to go?";
+			mes "什麼……？";
+			mes "你剛才是不是";
+			mes "說你";
+			mes "忘記該怎麼走了嗎？";
 			next;
 			mes "[Mr. Smith]";
-			mes "Go to the building";
-			mes "at Kokomo Beach,";
-			mes "which is on the way";
-			mes "to Comodo, to meet";
-			mes "Antonio Junior.";
+			mes "前往位於";
+			mes "Kokomo Beach 的建築，";
+			mes "它就在前往";
+			mes "Comodo 的路上，去找";
+			mes "Antonio Junior。";
 			next;
 			mes "[Mr. Smith]";
-			mes "The password is ^0000FF'Antonio doesn't enjoy destroying upgrade items'^000000.";
+			mes "通關密語是 ^0000FF'Antonio doesn't enjoy destroying upgrade items'^000000。";
 			close;
 		}
 		else if (ROGUE_Q == 11) {
 			mes "[Mr. Smith]";
-			mes "What...?";
-			mes "Did you just";
-			mes "say that you";
-			mes "forgot where to go?";
+			mes "什麼……？";
+			mes "你剛才是不是";
+			mes "說你";
+			mes "忘記該怎麼走了嗎？";
 			next;
 			mes "[Mr. Smith]";
-			mes "Go to the field South of Sandarman Fortress, which is on the way to Morocc from here, to meet Hollgrehenn Junior.";
+			mes "前往 Sandarman Fortress 南方的原野，從這裡往 Morocc 的路上就能找到 Hollgrehenn Junior。";
 			next;
 			mes "[Mr. Smith]";
-			mes "The password is ^0000FFMy father never hoarded upgrade items^000000.";
+			mes "通關密語是 ^0000FFMy father never hoarded upgrade items^000000。";
 			close;
 		}
 		else if (ROGUE_Q > 11) {
 			mes "[Mr. Smith]";
-			mes "Hmmm...?";
-			mes "Don't you have";
-			mes "to go somewhere";
-			mes "else to complete";
-			mes "your Rogue training?";
+			mes "嗯……？";
+			mes "你不是還有";
+			mes "其他地方要去";
+			mes "完成你的";
+			mes "流氓訓練嗎？";
 			close;
 		}
 	}
@@ -935,16 +935,16 @@ in_rogue,376,23,1	script	Mr. Smith#rg	57,{
 
 S_Req:
 	mes "[Mr. Smith]";
-	mes "First, the";
-	mes "application fee:";
-	mes "^FF000010,000 zeny^000000.";
+	mes "首先，";
+	mes "申請費：";
+	mes "^FF000010,000 Zeny^000000。";
 	next;
 	mes "[Mr. Smith]";
-	mes "We also need";
-	mes "you to bring";
+	mes "我們還需要";
+	mes "你帶來";
 	mes "^FF0000"+getarg(0)+"^000000,";
 	mes "^FF0000"+getarg(1)+"^000000,";
-	mes "^FF0000"+getarg(2)+"^000000 and";
+	mes "^FF0000"+getarg(2)+"^000000，以及";
 	mes "^FF0000"+getarg(3)+"^000000.";
 	.@var = getarg(4);
 	ROGUE_Q = .@var;
@@ -959,17 +959,17 @@ S_Req:
 	}
 	next;
 	mes "[Mr. Smith]";
-	mes "Hmm...?";
-	mes "What was that?";
-	mes "Did you just say that";
-	mes "you're willing to donate";
-	mes "more for the guild?";
+	mes "嗯……？";
+	mes "你剛才說什麼？";
+	mes "你剛才是不是說";
+	mes "你願意捐出更多";
+	mes "資金給公會？";
 	next;
 	mes "[Mr. Smith]";
-	mes "That sounds sweet,";
-	mes "I appreciate that.";
-	mes "But come back when";
-	mes "you're ready.";
+	mes "聽起來很不錯，";
+	mes "我很感激。";
+	mes "不過等你準備好";
+	mes "再回來。";
 	close;
 
 
@@ -979,7 +979,7 @@ S_CheckItems:
 
 	if (Zeny > 9999 && countitem(.@item_req[0]) >= .@amount[0] && countitem(.@item_req[1]) >= .@amount[1] && countitem(.@item_req[2]) >= .@amount[2] && countitem(.@item_req[3]) >= .@amount[3]) {
 		mes "[Mr. Smith]";
-		mes "Okay, we've got the application fee, ^FF000010,000 zeny^000000, "+ .@amount[0] +" "+ getitemname(.@item_req[0]) +", "+ .@amount[1] +" "+ getitemname(.@item_req[1]) +", "+ .@amount[2] +" "+ getitemname(.@item_req[2]) +" and "+ .@amount[3] +" "+ getitemname(.@item_req[3]) +"...";
+		mes "好了，申請費 ^FF000010,000 Zeny^000000 已經收到了，"+ .@amount[0] +" "+ getitemname(.@item_req[0]) +", "+ .@amount[1] +" "+ getitemname(.@item_req[1]) +", "+ .@amount[2] +" "+ getitemname(.@item_req[2]) +" 和 "+ .@amount[3] +" "+ getitemname(.@item_req[3]) +"...";
 		set Zeny, Zeny-10000;
 		delitem .@item_req[0],.@amount[0];
 		delitem .@item_req[1],.@amount[1];
@@ -988,39 +988,39 @@ S_CheckItems:
 		set ROGUE_Q,7;
 		next;
 		mes "[Mr. Smith]";
-		mes "Great, great...";
-		mes "I think you";
-		mes "brought everything.";
+		mes "太好了，太好了……";
+		mes "我想你";
+		mes "把東西都帶齊了。";
 		set ROGUE_Q,7;
 		next;
 		mes "[Mr. Smith]";
-		mes "Alright, wait just a moment while";
-		mes "I prepare these things. Let's see... Your next test is...";
+		mes "好了，稍等一下，趁這段時間";
+		mes "我來準備這些東西。讓我看看……你的下一項測驗是……";
 		close;
 	}
 	mes "[Mr. Smith]";
-	mes "What the f$@k!? You didn't bring all the required items?! Are you telling me that you need to check the requirements again!?";
+	mes "搞什麼鬼！？你沒有帶齊所有必要道具？！你是要我再把要求說一次嗎！？";
 	next;
 	mes "[Mr. Smith]";
-	mes "Now listen...!";
-	mes "Bring ^FF000010,000 zeny^000000,";
-	mes "and the following items...";
+	mes "現在聽好……！";
+	mes "帶來 ^FF000010,000 Zeny^000000，";
+	mes "以及以下道具……";
 	next;
 	mes "[Mr. Smith]";
 	mes "^FF0000 "+ .@amount[0] +" "+ getitemname(.@item_req[0]) +"^000000,";
 	mes "^FF0000 "+ .@amount[1] +" "+ getitemname(.@item_req[1]) +"^000000,";
 	mes "^FF0000 "+ .@amount[2] +" "+ getitemname(.@item_req[2]) +"^000000,";
 	mes "^FF0000 "+ .@amount[3] +" "+ getitemname(.@item_req[3]) +"^000000,";
-	mes "You got it this time?";
+	mes "這次記清楚了嗎？";
 	close;
 }
 
 cmd_fild09,106,195,0	script	Warp#1	45,1,1,{
 OnTouch_:
 	mes "[???]";
-	mes "Who's there?!";
-	mes "Who would dare";
-	mes "intrude my territory?";
+	mes "誰在那裡？！";
+	mes "誰敢擅闖";
+	mes "我的地盤？";
 	next;
 	switch(select("My father:Aragham:Aragon:Legolas")) {
 	case 1:
@@ -1071,16 +1071,16 @@ OnTouch_:
 	}
 	next;
 	if (.@rogue_t > 30) {
-		mes "^3355FF*Creeeeak*";
-		mes "The door slowly opens.^000000";
+		mes "^3355FF*嘎吱……*";
+		mes "門緩緩打開。^000000";
 		close2;
 		warp "in_rogue",246,25;
 		end;
 	}
 	else {
 		mes "[???]";
-		mes "What the...?";
-		mes "Get lost!";
+		mes "什麼……？";
+		mes "滾開！";
 		close;
 	}
 }
@@ -1088,9 +1088,9 @@ OnTouch_:
 cmd_fild09,335,143,0	script	Warp#2	45,1,1,{
 OnTouch_:
 	mes "[???]";
-	mes "Who's there?!";
-	mes "Who would dare";
-	mes "intrude my territory?";
+	mes "誰在那裡？！";
+	mes "誰敢擅闖";
+	mes "我的地盤？";
 	next;
 	switch(select("My father:Aragham:Aragon:Legolas")) {
 	case 1:
@@ -1141,16 +1141,16 @@ OnTouch_:
 	}
 	next;
 	if (.@rogue_t > 30) {
-		mes "^3355FF*Creeeeak*";
-		mes "The door slowly opens.^000000";
+		mes "^3355FF*嘎吱……*";
+		mes "門緩緩打開。^000000";
 		close2;
 		warp "in_rogue",169,34;
 		end;
 	}
 	else {
 		mes "[???]";
-		mes "What the...?";
-		mes "Get lost!";
+		mes "什麼……？";
+		mes "滾開！";
 		close;
 	}
 }
@@ -1158,9 +1158,9 @@ OnTouch_:
 cmd_fild04,304,180,0	script	Warp#3	45,1,1,{
 OnTouch_:
 	mes "[???]";
-	mes "Who's there?!";
-	mes "Who would dare";
-	mes "intrude my territory?";
+	mes "誰在那裡？！";
+	mes "誰敢擅闖";
+	mes "我的地盤？";
 	next;
 	switch(select("Anntonio:Aragham:Antonio:Hollgrehenn")) {
 	case 1:
@@ -1212,15 +1212,15 @@ OnTouch_:
 	}
 	next;
 	if (.@rogue_t > 30) {
-		mes "^3355FF*Creeeeak*";
-		mes "The door slowly opens.^000000";
+		mes "^3355FF*嘎吱……*";
+		mes "門緩緩打開。^000000";
 		close2;
 		warp "in_rogue",164,106;
 		end;
 	}
 	else {
 		mes "[???]";
-		mes ".....Get lost!";
+		mes "……滾開！";
 		close;
 	}
 }
@@ -1228,69 +1228,69 @@ OnTouch_:
 in_rogue,272,135,1	script	Hermanthorn Jr#rg	85,{
 	if (ROGUE_Q == 8) {
 		mes "[HermanthornJr.]";
-		mes "I see...";
-		mes "You must be from";
-		mes "the Rogue guild.";
-		mes "You must be one of the";
-		mes "ones Mr. Smith wasn't";
-		mes "too happy with...";
+		mes "我看看……";
+		mes "你一定是來自";
+		mes "流氓公會。";
+		mes "你一定是其中一個";
+		mes "讓 Mr. Smith";
+		mes "很不高興的傢伙……";
 		next;
 		mes "[HermanthornJr.]";
-		mes "He threw a fit and you brought him all the items he asked for, didn't you? Well, I can see that you're still pretty naive. Hahaha~";
+		mes "他大發雷霆，而你還是把他要求的道具全帶來了，對吧？看來你還真是天真。哈哈哈～";
 		next;
 		mes "[HermanthornJr.]";
-		mes "I suppose he suckered you into gathering those items, and then passed you on to me. Sad, really.";
+		mes "我想他是騙你去收集那些道具，接著才把你交給我。真可憐。";
 		next;
 		mes "[HermanthornJr.]";
-		mes "Well, since you were tortured by him, I'll try to be especially generous to you. My test for you will be simple, so simple.";
+		mes "既然你已經被他折磨過了，我就對你特別寬容一點。我要給你的測驗很簡單，非常簡單。";
 		next;
 		mes "[HermanthornJr.]";
-		mes "All you have to do is go through an underground tunnel, and walk all the way back to the Rogue Guild.";
+		mes "你只需要穿過一條地下隧道，再一路走回流氓公會。";
 		next;
 		mes "[HermanthornJr.]";
-		mes "There is one thing I should tell you, though. You might want to be careful inside, alright?";
+		mes "不過，有件事我得先提醒你。進去之後最好小心一點，知道嗎？";
 		next;
 		mes "[HermanthornJr.]";
-		mes "A bunch of pricks have been throwing Dead Branches and casting Hocus Pocus all over the place...";
+		mes "有一群混蛋一直在裡面使用 Dead Branch 和 Hocus Pocus，把整個地方搞得亂七八糟……";
 		next;
 		mes "[HermanthornJr.]";
-		mes "Well...";
-		mes "Just make it back to the Rogue Guild alive. That's all you have to do!";
+		mes "嗯……";
+		mes "只要活著回到流氓公會就行了。你只需要做到這一點！";
 		set ROGUE_Q,12;
 		changequest 2025,2026;
 		close;
 	}
 	else if (ROGUE_Q == 12) {
 		mes "[HermanthornJr.]";
-		mes "Oh right. This is really important. You need a password to enter the tunnel. To unlock the door, the four number combination is ^0000FF3019^000000.";
+		mes "對了，這件事非常重要。進入隧道需要通關密碼。開門的四位數密碼是 ^0000FF3019^000000。";
 		close;
 	}
 	else {
 		mes "[HermanthornJr.]";
-		mes "Huh...?";
-		mes "What the hell";
-		mes "are you doing here.";
-		mes "Scram, why don't you?";
+		mes "咦……？";
+		mes "你到底在";
+		mes "你在這裡做什麼。";
+		mes "還不快滾？";
 		close;
 	}
 }
 
 in_rogue,270,130,0	script	he_to_rogue#rg	45,1,1,{
 OnTouch_:
-	mes "^3355FFThe door is locked. You'll need to enter the four number combination to open it.^000000";
+	mes "^3355FF門是鎖著的。你必須輸入四位數密碼才能打開。^000000";
 	next;
 	input .@input;
 	if (.@input < 1 || .@input > 10000) {
 		if (ROGUE_Q == 12)
-			mes "^3355FFIt didn't work. Please re-enter the four number combination.^000000";
+			mes "^3355FF密碼錯誤。請重新輸入四位數密碼。^000000";
 		else 
-			mes "^3355FFPlease enter a combination of four numbers.^000000";
+			mes "^3355FF請輸入四位數密碼。^000000";
 		close;
 	}
 	else if (.@input == 3019) {
 		if (ROGUE_Q == 12) {
-			mes "^3355FFThe door";
-			mes "has opened.^000000";
+			mes "^3355FF門";
+			mes "已經打開了。^000000";
 			close2;
 			warp "in_rogue",10,21;
 			set ROGUE_Q,12;
@@ -1298,16 +1298,16 @@ OnTouch_:
 		}
 		else {
 			mes "[HermanthornJr.]";
-			mes "Well...";
-			mes "Didn't I tell you";
-			mes "that I changed the";
-			mes "password? *Wink Wink*";
+			mes "嗯……";
+			mes "我不是告訴過你";
+			mes "我已經更改";
+			mes "密碼了嗎？*眨眼*";
 			close;
 		}
 	}
 	else {
-		mes "^3355FFThe door";
-		mes "is still locked.^000000";
+		mes "^3355FF門";
+		mes "仍然是鎖著的。^000000";
 		close;
 	}
 }
@@ -1399,34 +1399,34 @@ OnTouch_:
 in_rogue,244,39,1	script	Aragham Junior#rg	99,{
 	if (ROGUE_Q == 9) {
 		mes "[Aragham Jr.]";
-		mes "Oh, you must be";
-		mes "from the Rogue Guild...";
+		mes "哦，你一定是";
+		mes "來自流氓公會……";
 		next;
 		mes "[Aragham Jr.]";
-		mes "My name is";
+		mes "我的名字是";
 		mes "Aragham Junior,";
-		mes "Rogue of the Desert.";
-		mes "Are you ready to learn";
-		mes "how to be a Rogue?";
+		mes "沙漠流氓。";
+		mes "你準備好學習";
+		mes "如何成為流氓了嗎？";
 		next;
 		mes "[Aragham Jr.]";
-		mes "See, as a Rogue, our motto is, '^0000FFAvoid the strong! Be malicious to the weak!^000000' That rule especially goes true for monsters.";
+		mes "身為流氓，我們的座右銘是：'^0000FF避開強者！欺負弱者！^000000'。這條規則對魔物尤其適用。";
 		next;
 		mes "[Aragham Jr.]";
-		mes "Avoid the strong!";
-		mes "Be malicious to the weak!";
-		mes "It's a simple rule...";
+		mes "避開強者！";
+		mes "欺負弱者！";
+		mes "這是很簡單的規則……";
 		next;
 		mes "[Aragham Jr.]";
-		mes "Now, remember it as you go through ^0000FFthe Underground Tunnel^000000. Try to walk all the way to the Rogue Guild.";
+		mes "現在，穿過 ^0000FF地下隧道^000000 時記住這條規則。試著一路走回流氓公會。";
 		next;
 		mes "[Aragham Jr.]";
-		mes "There will be a few monsters, but don't worry. I know you're strong. Alright, are you ready to go or what?";
+		mes "裡面會有一些魔物，不過別擔心，我知道你很強。好了，你到底準備好出發了沒？";
 		next;
-		if (select("Yes, let's go.:Nah~") == 1) {
+		if (select("好，出發吧。:不了～") == 1) {
 			mes "[Aragham Jr.]";
-			mes "Alright...";
-			mes "Good luck, then.";
+			mes "好吧……";
+			mes "那麼，祝你好運。";
 			close2;
 			warp "in_rogue",15,105;
 			set ROGUE_Q,13;
@@ -1434,50 +1434,50 @@ in_rogue,244,39,1	script	Aragham Junior#rg	99,{
 			end;
 		}
 		mes "[Aragham Jr.]";
-		mes "Fine, fine.";
-		mes "Take your time";
-		mes "and come back";
-		mes "when you're ready.";
+		mes "好啦，好啦。";
+		mes "慢慢來，";
+		mes "等你準備好";
+		mes "再回來。";
 		close;
 	}
 	else if (ROGUE_Q == 13) {
 		mes "[Aragham Jr.]";
-		mes "Oh, you're back.";
-		mes "I think you'll do well this time. Another motto Rogues have is '^0000FFFailure teaches success^000000.' Well, then again...";
+		mes "哦，你回來了。";
+		mes "我想這次你會表現得很好。流氓的另一句座右銘是：'^0000FF失敗乃成功之母^000000'。不過話說回來……";
 		next;
-		if (select("Re-Test:Cancel") == 1) {
+		if (select("重新測驗:取消") == 1) {
 			mes "[Aragham Jr.]";
-			mes "Good luck.";
+			mes "祝你好運。";
 			close2;
 			warp "in_rogue",15,105;
 			end;
 		}
 		mes "[Aragham Jr.]";
-		mes "Fine, fine.";
-		mes "Take your time";
-		mes "and come back";
-		mes "when you're ready.";
+		mes "好啦，好啦。";
+		mes "慢慢來，";
+		mes "等你準備好";
+		mes "再回來。";
 		close;
 	}
 	else if (BaseJob != Job_Rogue) {
 		mes "[Aragham Jr.]";
-		mes "Huh...?";
-		mes "Who are you?!";
-		mes "You're not from";
-		mes "the Rogue Guild!!";
+		mes "咦……？";
+		mes "你是誰？！";
+		mes "你不是來自";
+		mes "流氓公會！！";
 		next;
 		mes "[Aragham Jr.]";
-		mes "You've come here to kill me, haven't you? N-no! I'm can't die yet! Get lost! Otherwise, I'll kill you first!";
+		mes "你是來殺我的，對吧？不、不！我還不能死！快滾！否則我就先殺了你！";
 		close;
 	}
 	else {
 		mes "[Aragham Jr.]";
-		mes "Hey...";
-		mes "what brings";
-		mes "you back here?";
-		mes "Why don't you";
-		mes "take a rest";
-		mes "before you leave?";
+		mes "嘿……";
+		mes "你來這裡做什麼";
+		mes "又回來了？";
+		mes "你何不";
+		mes "休息一下";
+		mes "離開前先休息一下？";
 		close;
 	}
 }
@@ -1485,29 +1485,29 @@ in_rogue,244,39,1	script	Aragham Junior#rg	99,{
 in_rogue,160,34,1	script	Hollgrehenn junior#rg	85,{
 	if (ROGUE_Q == 11) {
 		mes "[Hollgrehenn Jr.]";
-		mes "Huh...";
-		mes "From the";
-		mes "Rogue guild, huh?";
+		mes "咦……";
+		mes "來自……";
+		mes "流氓公會，是嗎？";
 		next;
 		mes "[Hollgrehenn Jr.]";
-		mes "I'm Hollgrehenn Junior. I tend to a lot of our underground business. So are you ready to take on my test?";
+		mes "我是 Hollgrehenn Junior，負責公會許多地下業務。那麼，你準備好接受我的測驗了嗎？";
 		next;
 		mes "[Hollgrehenn Jr.]";
-		mes "We Rogues share this motto: ^0000FFAvoid the strong! Be malicious to the weak!^000000 This rule applies to any threat, especially monsters.";
+		mes "我們流氓有一句共同座右銘：^0000FF避開強者！欺負弱者！^000000 這條規則適用於所有威脅，尤其是魔物。";
 		next;
 		mes "[Hollgrehenn Jr.]";
-		mes "It's easy to remember.";
-		mes "Just don't forget to put it into practice. You got it?";
+		mes "這句話很容易記住。";
+		mes "只要記得付諸實行就好。懂了嗎？";
 		next;
 		mes "[Hollgrehenn Jr.]";
-		mes "For my test, you'll go through the ^0000FFUnderground Tunnel^000000. Follow it all the way back to the Rogue Guild.";
+		mes "我的測驗要求你穿過 ^0000FF地下隧道^000000，沿著隧道一路走回流氓公會。";
 		next;
 		mes "[Hollgrehenn Jr.]";
-		mes "There are some monsters there, but that'll be part of your training. Now, are you ready to go or not?";
+		mes "裡面有一些魔物，但那也是訓練的一部分。好了，你到底準備好出發了沒？";
 		next;
-		if (select("Yes, I am.:Nah~") == 1) {
+		if (select("是，我準備好了。:不了～") == 1) {
 			mes "[Hollgrehenn Jr.]";
-			mes "Good luck.";
+			mes "祝你好運。";
 			close2;
 			warp "in_rogue",15,105;
 			set ROGUE_Q,15;
@@ -1515,55 +1515,55 @@ in_rogue,160,34,1	script	Hollgrehenn junior#rg	85,{
 			end;
 		}
 		mes "[Hollgrehenn Jr.]";
-		mes "Take your time.";
-		mes "Come back here";
-		mes "when you're ready.";
+		mes "慢慢來。";
+		mes "回到這裡";
+		mes "再回來。";
 		close;
 	}
 	else if (ROGUE_Q == 15) {
 		mes "[Hollgrehenn Jr.]";
-		mes "Huh.";
-		mes "You failed.";
-		mes "Gonna try again?";
+		mes "哼。";
+		mes "你失敗了。";
+		mes "還要再試一次嗎？";
 		next;
-		if (select("Re-Test:Cancel.") == 1) {
+		if (select("重新測驗:取消。") == 1) {
 			mes "[Hollgrehenn Jr.]";
-			mes "Good luck.";
+			mes "祝你好運。";
 			close2;
 			warp "in_rogue",15,105;
 			end;
 		}
 		mes "[Hollgrehenn Jr.]";
-		mes "Take your time.";
-		mes "Come back here";
-		mes "when you're ready.";
+		mes "慢慢來。";
+		mes "回到這裡";
+		mes "再回來。";
 		close;
 	}
 	else if (BaseJob != Job_Rogue) {
 		mes "[Hollgrehenn Jr.]";
-		mes "Huh...?";
-		mes "You're not from";
-		mes "the Rogue Guild...";
+		mes "咦……？";
+		mes "你不是來自";
+		mes "流氓公會……";
 		next;
 		mes "[Hollgrehenn Jr.]";
-		mes "You better get out";
-		mes "of here right now";
-		mes "if you know what's";
-		mes "good for you...";
+		mes "你最好立刻離開";
+		mes "這個地方，";
+		mes "如果你還想";
+		mes "保住自己的小命……";
 		next;
 		mes "[Hollgrehenn Jr.]";
-		mes "Now...";
-		mes "Beat it before";
-		mes "I change my mind";
-		mes "about killing you.";
+		mes "所以……";
+		mes "趁我還沒改變主意，";
+		mes "快點滾，否則我會改變";
+		mes "殺你的主意。";
 		close;
 	}
 	else {
 		mes "[Hollgrehenn Jr.]";
-		mes "Hey...";
-		mes "Come to visit?";
-		mes "We Rogues gotta";
-		mes "stick together, huh?";
+		mes "嘿……";
+		mes "來找人嗎？";
+		mes "我們流氓得";
+		mes "互相照應，對吧？";
 		close;
 	}
 }
@@ -1571,30 +1571,30 @@ in_rogue,160,34,1	script	Hollgrehenn junior#rg	85,{
 in_rogue,177,109,1	script	Antonio junior#rg	88,{
 	if (ROGUE_Q == 10) {
 		mes "[Antonio Jr.]";
-		mes "You're from";
-		mes "the Rogue guild?";
-		mes "If you wanna learn";
-		mes "about becoming a Rogue,";
-		mes "then shut up and stay put.";
+		mes "你是來自";
+		mes "流氓公會的人嗎？";
+		mes "如果你想學習";
+		mes "如何成為流氓，";
+		mes "就閉上嘴，乖乖待著。";
 		next;
 		mes "[Antonio Jr.]";
-		mes "^0000FFAvoid the strong! Be malicious to the weak!^000000 That's our motto for battling monsters.";
+		mes "^0000FF避開強者！欺負弱者！^000000 這就是我們對付魔物的座右銘。";
 		next;
 		mes "[Antonio Jr.]";
-		mes "Show no mercy when you fight weaker monsters, and try to keep away from stronger monsters.";
+		mes "對付較弱的魔物時不要手下留情，並盡量避開較強的魔物。";
 		next;
 		mes "[Antonio Jr.]";
-		mes "Now, I want you to walk all the way to the Rogue Guild through this ^0000FFUnderground Tunnel^000000.";
+		mes "現在，我要你穿過這條 ^0000FF地下隧道^000000，走回流氓公會。";
 		next;
 		mes "[Antonio Jr.]";
-		mes "There are monsters there, but if you avoid the strong and be malicious to the weak, you'll be fine.";
+		mes "裡面有魔物，但只要避開強者、欺負弱者，你就不會有事。";
 		next;
-		if (select("Let's go!:W-wait~") == 1) {
+		if (select("出發吧！:等、等一下～") == 1) {
 			mes "[Antonio Jr.]";
-			mes "I hope you do";
-			mes "not fail this test";
-			mes "You can only become";
-			mes "a Rogue if you pass...";
+			mes "希望你不要";
+			mes "在這項測驗中失敗，";
+			mes "只有通過測驗，";
+			mes "你才能成為流氓……";
 			close2;
 			warp "in_rogue",15,105;
 			set ROGUE_Q,14;
@@ -1602,53 +1602,53 @@ in_rogue,177,109,1	script	Antonio junior#rg	88,{
 			end;
 		}
 		mes "[Antonio Jr.]";
-		mes "I don't have time";
-		mes "to fool around with";
-		mes "you. Hurry up, get";
-		mes "ready, then take";
-		mes "the test.";
+		mes "我沒時間";
+		mes "陪你胡鬧，";
+		mes "快點準備好，";
+		mes "然後開始";
+		mes "測驗。";
 		close;
 	}
 	else if (ROGUE_Q == 14) {
 		mes "[Antonio Jr.]";
-		mes "You failed...?";
-		mes "I guess that's life.";
-		mes "Are you gonna try";
-		mes "again or what?";
+		mes "你失敗了……？";
+		mes "人生就是這樣吧。";
+		mes "你還要不要";
+		mes "再試一次？";
 		next;
-		if (select("Re-test:Cancel") == 1) {
+		if (select("重新測驗:取消") == 1) {
 			mes "[Antonio Jr.]";
-			mes "Remember, I'm doing";
-			mes "you a favor here...";
-			mes "Now, don't come back";
-			mes "until you're a Rogue.";
+			mes "記住，我這麼做";
+			mes "幫你一個忙……";
+			mes "現在，在你成為流氓之前，";
+			mes "別再回來了。";
 			close2;
 			warp "in_rogue",15,105;
 			end;
 		}
 		mes "[Antonio Jr.]";
-		mes "I don't have time";
-		mes "to fool around with";
-		mes "you. Hurry up, get";
-		mes "ready, then take";
-		mes "the test.";
+		mes "我沒時間";
+		mes "陪你胡鬧，";
+		mes "快點準備好，";
+		mes "然後開始";
+		mes "測驗。";
 		close;
 	}
 	else if (BaseJob != Job_Rogue) {
-		mes "Huh...?";
-		mes "Who are you?!";
-		mes "You're not from";
-		mes "the Rogue Guild!!";
+		mes "咦……？";
+		mes "你是誰？！";
+		mes "你不是來自";
+		mes "流氓公會！！";
 		next;
 		mes "[Antonio Jr.]";
-		mes "You've come here to kill me?! I won't let you!! Come on, give me your best shot! You can't fight if I rip out your eyes!";
+		mes "你是來殺我的嗎？！我不會讓你得逞！！來吧，使出全力！把你的眼睛挖掉，看你還怎麼戰鬥！";
 		close;
 	}
 	else {
 		mes "[Antonio Jr.]";
-		mes "Hey, how's it goin'?";
-		mes "Take it easy, and just";
-		mes "relax before you leave.";
+		mes "嘿，最近過得怎麼樣？";
+		mes "放輕鬆，";
+		mes "離開前好好休息一下。";
 		close;
 	}
 }
@@ -1995,10 +1995,10 @@ OnInit:
 }
 
 in_rogue,399,286,1	script	switch#rogreset	88,{
-	mes "^F08080Tah dah~";
-	mes "Monsters for the";
-	mes "Rogue Job Change";
-	mes "have been reset^000000.";
+	mes "^F08080鏘鏘～";
+	mes "流氓轉職測驗場的";
+	mes "魔物";
+	mes "已經重置^000000。";
 	donpcevent "mob_rogue#1::OnDisable";
 	donpcevent "mob_rogue#2::OnDisable";
 	donpcevent "mob_rogue#3::OnDisable";

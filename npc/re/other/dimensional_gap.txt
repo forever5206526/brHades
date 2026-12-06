@@ -257,7 +257,7 @@ OnTimer48000:
 OnTimer49500:
 	emotion ET_ANGER, getnpcid(0, "Party Member#GUILL");
 	npctalk "No!!!!!!!!!", "Party Member#GUILL";
-	npctalk "Whatever~", "Party Member#MONK";
+	npctalk "隨便啦～", "Party Member#MONK";
 	end;
 OnTimer51000:
 	emotion ET_CRY, getnpcid(0, "Party Leader#dali2");

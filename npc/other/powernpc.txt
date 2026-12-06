@@ -15,7 +15,7 @@
 gonryun,180,118,4	script	Iron man#gnp	85,{
 	if (checkweight(1201,1) == 0) {
 		mes "- Wait a minute !! -";
-		mes "- Currently you're carrying -";
+		mes "－你目前攜帶的物品－";
 		mes "- too many items with you. -";
 		mes "- Please try again -";
 		mes "- after you lose some weight. -";
@@ -124,7 +124,7 @@ gon_test,50,14,4	script	Administrator#gnp	780,{
 		mes "Try again later.";
 		close;
 	}
-	mes "Are you ready?";
+	mes "你準備好了嗎？";
 	mes " ";
 	mes "Remember, you have to pay";
 	mes "500z to fight.";
@@ -160,7 +160,7 @@ gon_test,42,89,4	script	Summoner#gnp	774,{
 		mes "with other monsters.";
 		close;
 	}
-	mes "Welcome.";
+	mes "歡迎光臨。";
 	mes "Which monster will you recall?";
 	next;
 	set .@gnpGroup, select("Group 1:Group 2:Group 3:Group 4:Group 5:Group 6:Group 7:Group 8:Group 9:Group 10:Group 11");

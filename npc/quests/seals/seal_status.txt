@@ -16,22 +16,22 @@
 //============================================================ 
 
 prontera,113,294,3	script	Sign Post#god	837,{
-	mes "======== God Seal Status ========";
+	mes "======== 神器封印狀態 ========";
 	setarray .@seal$[1], "Sleipnir","Megingjard","Brisingamen","Mjolnir";
 	for(set .@i,1; .@i<=4; set .@i,.@i+1) {
 		set .@val, getd("$God"+.@i);
 		if (.@val == 0)
-			set .@status$,"Unseen";
+			set .@status$,"尚未現身";
 		else if (.@val < $@god_check1)
-			set .@status$,"Active";
+			set .@status$,"進行中";
 		else if (.@val < $@god_check2)
-			set .@status$,"Appeared";
+			set .@status$,"已現身";
 		else
-			set .@status$,"Released";
-		mes .@seal$[.@i]+" Seal: "+.@status$;
+			set .@status$,"已釋放";
+		mes .@seal$[.@i]+" 封印狀態："+.@status$;
 	}
 	mes " ";
-	mes "======= Your Seal Status ========";
+	mes "======= 你的封印狀態 ========";
 	if (god_sl_1 < 51)
 		mes "^ff0000Sleipnir Seal: Not Completed^000000";
 	else

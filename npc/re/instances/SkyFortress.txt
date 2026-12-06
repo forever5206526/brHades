@@ -101,7 +101,7 @@ prt_q,249,79,4	script	Scientist Doyeon#a1	4_M_MAYOR,{
 					mes "destroy the fortress and";
 					mes "get back our Prontera.";
 					next;
-					if (select( "No", "Yes" ) == 1) {
+					if (select( "否", "是" ) == 1) {
 						mes "[Scientist Doyeon]";
 						mes "Come back";
 						mes "if you change your mind...";
@@ -115,8 +115,8 @@ prt_q,249,79,4	script	Scientist Doyeon#a1	4_M_MAYOR,{
 					mes "only for a limited period of time.";
 					mes "Step inside it, quick!";
 					if (instance_create("Sky Fortress Invasion") < 0) {
-						mes "Party Name: " + .@party_name$;
-						mes "Party Leader: " + strcharinfo(0);
+						mes "隊伍名稱：" + .@party_name$;
+						mes "隊伍隊長：" + strcharinfo(0);
 						mes "^0000ffSky Fortress Invasion ^000000- Reservation Failed!";
 						close;
 					}
@@ -208,8 +208,8 @@ prt_q,249,79,4	script	Scientist Doyeon#a1	4_M_MAYOR,{
 				mes "only for a limited period of time.";
 				mes "Step inside it, quick!";
 				if (instance_create("Sky Fortress Invasion") < 0) {
-					mes "Party Name: " + .@party_name$;
-					mes "Party Leader: " + strcharinfo(0);
+					mes "隊伍名稱：" + .@party_name$;
+					mes "隊伍隊長：" + strcharinfo(0);
 					mes "^0000ffSky Fortress Invasion ^000000- Reservation Failed!";
 					close;
 				}
@@ -227,7 +227,7 @@ prt_q,249,79,4	script	Scientist Doyeon#a1	4_M_MAYOR,{
 		mes "Thanks so much!";
 		next;
 		mes "[Scientist Doyeon]";
-		mes "But still...";
+		mes "但是……";
 		mes "A ton of undead monsters kept swarming about";
 		mes "from that entrance seen behind me";
 		mes "as if the sap monster spits out the sap.";
@@ -252,7 +252,7 @@ prt_q,249,79,4	script	Scientist Doyeon#a1	4_M_MAYOR,{
 		if (is_party_leader() == true) {
 			.@party_name$ = getpartyname(getcharid(1));
 			next;
-			if (select( "No", "Yes" ) == 1) {
+			if (select( "否", "是" ) == 1) {
 				mes "[Scientist Doyeon]";
 				mes "Come back";
 				mes "if you change your mind...";
@@ -266,8 +266,8 @@ prt_q,249,79,4	script	Scientist Doyeon#a1	4_M_MAYOR,{
 			mes "only for a limited period of time.";
 			mes "Step inside it, quick!";
 			if (instance_create("Sky Fortress Invasion") < 0) {
-				mes "Party Name: " + .@party_name$;
-				mes "Party Leader: " + strcharinfo(0);
+				mes "隊伍名稱：" + .@party_name$;
+				mes "隊伍隊長：" + strcharinfo(0);
 				mes "^0000ffSky Fortress Invasion ^000000- Reservation Failed!";
 				close;
 			}
@@ -624,8 +624,8 @@ dali02,122,63,2	script	Scientist Doyeon#a2	4_M_MAYOR,{
 		mes "only for a limited period of time.";
 		mes "Step inside it, quick!";
 		if (instance_create("Sky Fortress Invasion") < 0) {
-			mes "Party Name: " + .@party_name$;
-			mes "Party Leader: " + strcharinfo(0);
+			mes "隊伍名稱：" + .@party_name$;
+			mes "隊伍隊長：" + strcharinfo(0);
 			mes "^0000ffSky Fortress Invasion ^000000- Reservation Failed!";
 			close;
 		}

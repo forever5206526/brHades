@@ -18,108 +18,108 @@
 // Prontera
 prontera,111,99,5	script	Egg Salesman#prt::EggVendor	98,{
 	mes "[Egg Salesman]";
-	mes "^FF0000Chicken Eggs^000000! Come and";
-	mes "buy as many Chicken Eggs";
-	mes "as you want, whenever you";
-	mes "want! Hey buddy, you wanna";
-	mes "take a look at the Chicken";
-	mes "Eggs that I'm selling?";
+	mes "^FF0000Chicken Eggs^000000！快來看看，";
+	mes "想買多少 Chicken Eggs";
+	mes "都可以，想買的時候隨時";
+	mes "都能買！嘿，朋友，你想";
+	mes "看看我賣的 Chicken";
+	mes "Eggs 嗎？";
 	next;
 	while(1) {
-		switch(select("What are you doing?:Why Chicken Eggs?:Sure, I'll buy some.:Never mind.")) {
+		switch(select("你在做什麼？:為什麼是 Chicken Eggs？:好，我買一些。:算了。")) {
 		case 1:
 			mes "[Egg Salesman]";
-			mes "What am I--? I'm";
-			mes "selling Chicken Eggs!";
-			mes "For this special event";
-			mes "period, I'm selling as many";
-			mes "Chicken Eggs as you could";
-			mes "want for only 500 zeny each!";
+			mes "我在做什麼——？我是在";
+			mes "販售 Chicken Eggs！";
+			mes "為了配合這次特別活動，";
+			mes "我會販售大量的";
+			mes "Chicken Eggs，數量任你";
+			mes "挑選，每個只要 500 zeny！";
 			next;
 			mes "[Egg Salesman]";
-			mes "Boys, girls, friends,";
-			mes "family, old people, young";
-			mes "people, um, maybe not most";
-			mes "vegetarians or raw foodists,";
-			mes "but almost everyone likes eggs!";
+			mes "男孩、女孩、朋友、";
+			mes "家人、老人、年輕人，";
+			mes "嗯，或許不是所有";
+			mes "素食者或生食主義者，";
+			mes "但幾乎每個人都喜歡蛋！";
 			next;
 			mes "[Egg Salesman]";
-			mes "Can you imagine a world";
-			mes "without eggs? There'd be";
-			mes "no bread, pastries, cake";
-			mes "or frosting... Ice cream";
-			mes "would be a lot runnier...";
-			mes "Pranks wouldn't be as fun...";
+			mes "你能想像一個沒有蛋的";
+			mes "世界嗎？那樣就不會有";
+			mes "麵包、糕點、蛋糕";
+			mes "或糖霜……冰淇淋";
+			mes "也會變得稀稀水水……";
+			mes "惡作劇也會少了很多樂趣……";
 			next;
 			break;
 		case 2:
 			mes "[Egg Salesman]";
-			mes "I'm not really sure why, but";
-			mes "Chicken Eggs are popular";
-			mes "around this time of year.";
-			mes "They're hot items right";
-			mes "now, and I aim to cash in!";
+			mes "我也不太清楚原因，";
+			mes "但 Chicken Eggs 在";
+			mes "每年這個時節特別受歡迎。";
+			mes "現在正是熱門商品，";
+			mes "我當然要趁機大賺一筆！";
 			next;
 			break;
 		case 3:
 			mes "[Egg Salesman]";
-			mes "Great! How many do you";
-			mes "want? Remember that each";
-			mes "Chicken Egg is 500 zeny.";
-			mes "Remember that you won't";
-			mes "always be able to buy";
-			mes "Chicken Eggs so easily!";
+			mes "太好了！你想買";
+			mes "幾個？記住，每個";
+			mes "Chicken Egg 售價 500 zeny。";
+			mes "記住，你可不是隨時都能";
+			mes "這麼輕易地買到";
+			mes "Chicken Eggs！";
 			next;
 			while(1) {
 				input .@input;
 				if (.@input == 0) {
 					mes "[Egg Salesman]";
-					mes "Hey, if you're not";
-					mes "going to buy anything,";
-					mes "then would you mind getting";
-					mes "out of the way so I can";
-					mes "help out my customers?";
+					mes "嘿，如果你不打算";
+					mes "買東西，";
+					mes "能不能請你讓開一點，";
+					mes "這樣我才能";
+					mes "繼續招呼其他客人？";
 					close;
 				}
 				else if (.@input < 0 || .@input > 1000) {
 					mes "[Egg Salesman]";
-					mes "Hey, you mind giving";
-					mes "me a real number? I also";
-					mes "can't sell you more than";
-					mes "1,000 Chicken Eggs at a time,";
-					mes "you know. C'mon, tell me how";
-					mes "many you want for real now.";
+					mes "嘿，可以給我";
+					mes "一個確切的數字嗎？而且";
+					mes "我一次最多只能賣給你";
+					mes "1,000 個 Chicken Eggs，";
+					mes "知道嗎？快告訴我，你到底";
+					mes "真正想買多少個。";
 					next;
 				}
 				else {
 					set .@egg_zeny,.@input*500;
 					if (Zeny < .@egg_zeny) {
 						mes "[Egg Salesman]";
-						mes "You don't have enough Zeny.";
+						mes "你的 Zeny 不夠。";
 						next;
 						mes "[Egg Salesman]";
-						mes "No discount, go and get enough Zeny.";
+						mes "不打折，去準備足夠的 Zeny 再來。";
 						close;
 					}
 					else {
 						if (checkweight(7605,.@input) == 0) {
 							mes "[Egg Salesman]";
-							mes "Hey, I know you really";
-							mes "want to buy some Chicken";
-							mes "Eggs, but you won't be able";
-							mes "to carry that much now. Why";
-							mes "don't you free up some";
-							mes "Inventory space first?.";
+							mes "嘿，我知道你真的";
+							mes "很想買一些 Chicken";
+							mes "Eggs，但你現在沒辦法";
+							mes "攜帶那麼多。何不先";
+							mes "清出一些";
+							mes "背包空間呢？";
 							close;
 						}
 						else {
 							mes "[Egg Salesman]";
-							mes "Here's your Chicken Eggs!";
-							mes "I guess there's some festival";
-							mes "happening where you'll need";
-							mes "them, but I don't know anything";
-							mes "about that. Well, have a good";
-							mes "time, and I'll see you again!";
+							mes "這是你的 Chicken Eggs！";
+							mes "我想最近應該有什麼";
+							mes "需要用到這些蛋的";
+							mes "祭典吧，不過我對此";
+							mes "一無所知。總之，祝你";
+							mes "玩得愉快，下次再見！";
 							set Zeny, Zeny-.@egg_zeny;
 							getitem 7605,.@input; //Chicken_Egg
 							close;
@@ -129,12 +129,12 @@ prontera,111,99,5	script	Egg Salesman#prt::EggVendor	98,{
 			}
 		case 4:
 			mes "[Egg Salesman]";
-			mes "Not interested in buying";
-			mes "Chicken Eggs, huh? Well,";
-			mes "word's going around that";
-			mes "there's some kind of festival";
-			mes "where they'll come in handy...";
-			mes "Can you really pass this up?";
+			mes "不想買 Chicken Eggs";
+			mes "嗎？好吧，";
+			mes "最近大家都在傳，";
+			mes "好像有某種祭典";
+			mes "會用得上這些蛋……";
+			mes "你真的要錯過這個機會嗎？";
 			close;
 		}
 	}
@@ -142,37 +142,37 @@ prontera,111,99,5	script	Egg Salesman#prt::EggVendor	98,{
 
 prontera,113,98,0	script	Dowdy Matron#prt::EggMatron	701,{
 	mes "[Dowdy Matron]";
-	mes "This festival is going";
-	mes "to be so much fun! Ooh!";
-	mes "I should buy some Chicken";
-	mes "Eggs to make some decorations.";
+	mes "這場祭典一定會";
+	mes "非常有趣！喔！";
+	mes "我應該買一些 Chicken";
+	mes "Eggs 來製作裝飾品。";
 	next;
 	mes "[Dowdy Matron]";
-	mes "Speaking of which,";
-	mes "I've heard the nun that";
-	mes "can make Holy Eggs is back";
-	mes "in Prontera. Though, I think";
-	mes "she's using Chicken Eggs rather";
-	mes "than regular Eggs to make them.";
+	mes "說到這個，";
+	mes "我聽說那位能夠";
+	mes "製作 Holy Eggs 的修女";
+	mes "已經回到 Prontera 了。不過我想";
+	mes "她使用的是 Chicken Eggs，";
+	mes "而不是一般的 Eggs。";
 	close;
 }
 
 prontera,108,96,5	script	Cantankerous Geezer#prt::EggGeezer	709,{
 	mes "[Cantankerous Geezer]";
-	mes ".Hey, do you know how";
-	mes "Chicken Eggs got to be so";
-	mes "expensive? I mean, 500 zeny";
-	mes "is a lot! I think it's because";
-	mes "some guy in Morocc is trying";
-	mes "to amass a ton of Holy Eggs!";
+	mes "嘿，你知道為什麼";
+	mes "Chicken Eggs 會變得這麼";
+	mes "貴嗎？我是說，500 zeny";
+	mes "可不是小數目！我想是因為";
+	mes "Morocc 有個男人正試圖";
+	mes "大量收集 Holy Eggs！";
 	next;
 	mes "[Cantankerous Geezer]";
-	mes "I don't know what he's";
-	mes "offering for those Holy";
-	mes "Eggs, but adventurers are";
-	mes "coming to him with Holy Eggs";
-	mes "in droves. I wonder what he's";
-	mes "giving to them in return?";
+	mes "我不知道他";
+	mes "願意拿什麼來交換那些 Holy";
+	mes "Eggs，但冒險者們正";
+	mes "帶著 Holy Eggs";
+	mes "成群結隊地去找他。我很好奇他";
+	mes "到底會給他們什麼回報？";
 	close2;
 	if (easter2008 < 1) {
 		set easter2008,1;
@@ -203,78 +203,78 @@ alberta,88,52,5	duplicate(EggGeezer)	Cantankerous Geezer#alb	709
 // Create Holy Eggs
 prontera,230,312,3	script	Nerlen#es07	79,{
 	mes "[Nerlen]";
-	mes "Hello! If you'd like,";
-	mes "I can take your Chicken";
-	mes "Eggs and transform them";
-	mes "into Holy Eggs. It's something";
-	mes "I do for others in celebration";
-	mes "of this holy season.";
+	mes "你好！如果你願意，";
+	mes "我可以幫你把 Chicken";
+	mes "Eggs，並將它們轉化成";
+	mes "Holy Eggs。這是我在";
+	mes "這個神聖季節裡，為大家";
+	mes "慶祝時所做的事。";
 	next;
 	mes "[Nerlen]";
-	mes "Holy Eggs represent";
-	mes "rebirth and, fittingly,";
-	mes "can be used to restore";
-	mes "life to your friends.";
-	mes "Would you like me to";
-	mes "make some for you?";
+	mes "Holy Eggs 象徵著";
+	mes "重生，也因此";
+	mes "可以用來恢復";
+	mes "你朋友的生命。";
+	mes "你想讓我";
+	mes "替你製作一些嗎？";
 	next;
-	switch(select("What do I need to make Holy Eggs?:I want to make Holy Eggs.:Maybe next time.")) {
+	switch(select("製作 Holy Eggs 需要什麼？:我要製作 Holy Eggs。:下次再說。")) {
 	case 1:
 		mes "[Nerlen]";
-		mes "For each Holy Egg";
-		mes "that you want me to";
-		mes "make, you will need";
-		mes "to bring me...";
+		mes "每製作一個 Holy Egg，";
+		mes "你需要為我";
+		mes "準備以下";
+		mes "材料……";
 		next;
 		mes "[Nerlen]";
-		mes "^4D4DFF1 White Herb^000000,";
-		mes "^4D4DFF1 Green Herb^000000,";
-		mes "^4D4DFF1 Yellow Herb^000000,";
-		mes "^4D4DFF1 Holy Water^000000, and";
-		mes "^4D4DFF1 Chicken Egg^000000.";
+		mes "^4D4DFF1 個 White Herb^000000，";
+		mes "^4D4DFF1 個 Green Herb^000000，";
+		mes "^4D4DFF1 個 Yellow Herb^000000，";
+		mes "^4D4DFF1 個 Holy Water^000000，以及";
+		mes "^4D4DFF1 個 Chicken Egg^000000。";
 		close;
 	case 2:
 		mes "[Nerlen]";
-		mes "Alright, how many";
-		mes "Holy Eggs would you";
-		mes "like me to make you?";
-		mes "I can only make up to";
-		mes "10 Holy Eggs at a time.";
-		mes "Enter ''0'' to cancel.";
+		mes "好了，你想讓我";
+		mes "製作幾個";
+		mes "Holy Egg 給你呢？";
+		mes "我一次最多只能製作";
+		mes "10 個 Holy Eggs。";
+		mes "輸入「0」即可取消。";
 		next;
 		while(1) {
 			input .@input;
 			if (.@input == 0) {
 				mes "[Nerlen]";
-				mes "Oh, you changed your";
-				mes "mind? Feel free to visit me";
-				mes "whenever you want me to";
-				mes "make you some Holy Eggs~";
+				mes "喔，你改變主意了嗎？";
+				mes "想再製作時，隨時歡迎來找我，";
+				mes "我會替你";
+				mes "製作 Holy Eggs～";
 				close;
 			}
 			else if (.@input < 0 || .@input > 10) {
 				mes "[Nerlen]";
-				mes "I'm sorry, but I can only";
-				mes "make up to 10 Holy Eggs";
-				mes "at a time. If you wanted to";
-				mes "cancel, then just enter ''0.''";
+				mes "抱歉，我一次最多只能";
+				mes "製作 10 個 Holy Eggs。";
+				mes "如果你想取消，";
+				mes "只要輸入「0」即可。";
 				next;
 			}
 			else {
 				if ((countitem(509) < .@input) || (countitem(511) < .@input) || (countitem(508) < .@input) || (countitem(523) < .@input) || (countitem(7605) < .@input)) {
 					mes "[Nerlen]";
-					mes "I'm sorry, but you don't";
-					mes "have enough items to make";
-					mes "Holy Eggs. You need the";
-					mes "following for me to create";
-					mes "each Holy Egg for you.";
+					mes "抱歉，你沒有足夠的";
+					mes "材料來製作";
+					mes "Holy Eggs。每製作一個";
+					mes "Holy Egg，你都需要";
+					mes "準備以下材料。";
 					next;
 					mes "[Nerlen]";
-					mes "^4D4DFF1 White Herb^000000,";
-					mes "^4D4DFF1 Green Herb^000000,";
-					mes "^4D4DFF1 Yellow Herb^000000,";
-					mes "^4D4DFF1 Holy Water^000000, and";
-					mes "^4D4DFF1 Chicken Egg^000000.";
+					mes "^4D4DFF1 個 White Herb^000000，";
+					mes "^4D4DFF1 個 Green Herb^000000，";
+					mes "^4D4DFF1 個 Yellow Herb^000000，";
+					mes "^4D4DFF1 個 Holy Water^000000，以及";
+					mes "^4D4DFF1 個 Chicken Egg^000000。";
 					close;
 				}
 				else {
@@ -284,11 +284,11 @@ prontera,230,312,3	script	Nerlen#es07	79,{
 		}
 		if (checkweight(12019,.@input) == 0) {
 			mes "[Nerlen]";
-			mes "I'm sorry, but you";
-			mes "won't be able to carry";
-			mes "that many Holy Eggs now...";
-			mes "You'd better free up more";
-			mes "space in your Inventory first.";
+			mes "抱歉，你現在";
+			mes "無法攜帶那麼多";
+			mes "Holy Eggs……";
+			mes "你最好先清出更多";
+			mes "背包空間。";
 			close;
 		}
 		else {
@@ -299,16 +299,16 @@ prontera,230,312,3	script	Nerlen#es07	79,{
 			delitem 7605,.@input; //Egg
 			getitem 12019,.@input; //Holy_Egg
 			mes "[Nerlen]";
-			mes "Thank you!";
-			mes "I hope you enjoy";
-			mes "these Holy Eggs~";
-			mes "Hope you to be with God's love.";
+			mes "謝謝你！";
+			mes "希望你會喜歡";
+			mes "這些 Holy Eggs～";
+			mes "願你常伴隨著上帝的慈愛。";
 			close;
 		}
 	case 3:
 		mes "[Nerlen]";
-		mes "Alright, I understand.";
-		mes "May God bless you.";
+		mes "好的，我明白了。";
+		mes "願上帝保佑你。";
 		close;
 	}
 }
@@ -317,284 +317,284 @@ prontera,230,312,3	script	Nerlen#es07	79,{
 morocc,131,26,5	script	Secret Corps#egg	880,{
 	if (easter2008 == 1) {
 		mes "[Corps Member]";
-		mes "How are you doing?";
-		mes "Death... It's inescapable.";
-		mes "Even you'll die someday. But...";
+		mes "你最近過得如何？";
+		mes "死亡……是無法逃避的。";
+		mes "即使是你，終有一天也會死去。但是……";
 		next;
 		if (countitem(12019) > 0) {
 			mes "[Corps Member]";
-			mes "Oh, yes. That's it.";
-			mes "You have it. The egg you";
-			mes "hold has a secret power.";
-			mes "I think that... Yes. Someone";
-			mes "like you would understand";
-			mes "us, fit well into our group.";
+			mes "喔，對了。就是這樣。";
+			mes "你手上有它。你拿著的蛋";
+			mes "蘊藏著一種神祕力量。";
+			mes "我想……沒錯。像你這樣的人";
+			mes "應該能理解我們，";
+			mes "也很適合加入我們的團體。";
 			next;
 			mes "[Corps Member]";
-			mes "Why don't";
-			mes "you... Join us?";
+			mes "為什麼不";
+			mes "……加入我們呢？";
 			next;
-			switch(select("What for?:Um... But you're suspicious!")) {
+			switch(select("加入要做什麼？:嗯……可是你們看起來很可疑！")) {
 			case 1:
 				mes "[Corps Member]";
-				mes "I see I've caught your";
-				mes "interest! Well, if you'd";
-				mes "like to join us and learn";
-				mes "more, then why don't you";
-				mes "bring me 10 Holy Eggs?";
-				mes "That is my condition.";
+				mes "看來我引起你的";
+				mes "興趣了！如果你想";
+				mes "加入我們並了解更多，";
+				mes "不妨先";
+				mes "帶給我 10 個 Holy Eggs？";
+				mes "這就是我的條件。";
 				set easter2008,2;
 				close;
 			case 2:
 				mes "[Corps Member]";
-				mes "Really? Well, I suppose";
-				mes "I can't help it. Let me";
-				mes "assure you that our";
-				mes "organization works";
-				mes "for the greater good.";
+				mes "真的嗎？嗯，我想";
+				mes "也只能這樣了。讓我";
+				mes "向你保證，我們的";
+				mes "組織所做的一切";
+				mes "為了更崇高的目標而戰。";
 				close;
 			}
 		}
 		else {
 			mes "[Corps Member]";
-			mes "We should all enjoy";
-			mes "life while we still can.";
-			mes "Who knows? Perhaps";
-			mes "there will be other lives";
-			mes "to live after this one.";
-			mes "Perhaps, perhaps....";
+			mes "我們都應該好好享受";
+			mes "還能活著的時光。";
+			mes "誰知道呢？也許";
+			mes "在這一生之後，";
+			mes "還有其他生命等著我們。";
+			mes "也許吧，也許……";
 			close;
 		}
 	}
 	else if (easter2008 == 2) {
 		mes "[Corps Member]";
-		mes "Ah, you have returned.";
-		mes "Did you still wish to";
-		mes "join our ranks? If so,";
-		mes "I hope you brought the";
-		mes "10 Holy Eggs I require.";
+		mes "啊，你回來了。";
+		mes "你還想";
+		mes "加入我們嗎？如果是，";
+		mes "希望你已經帶來";
+		mes "我要求的 10 個 Holy Eggs。";
 		next;
-		switch(select("Give Holy Eggs:Don't Give Holy Eggs")) {
+		switch(select("交出 Holy Eggs：不交出 Holy Eggs")) {
 		case 1:
 			mes "[Corps Member]";
-			mes "So you do wish to";
-			mes "join our organization.";
-			mes "First, let me check if you";
-			mes "brought the Holy Eggs...";
+			mes "看來你確實想";
+			mes "加入我們的組織。";
+			mes "首先，讓我確認你是否";
+			mes "帶來了 Holy Eggs……";
 			next;
 			if (countitem(12019) > 9) {
 				mes "[Corps Member]";
-				mes "Very well. In return";
-				mes "for these Holy Eggs, let";
-				mes "me give you a small present";
-				mes "for joining us. Now, I can";
-				mes "tell you about what we do.";
+				mes "很好。作為交換，";
+				mes "我會因為這些 Holy Eggs";
+				mes "送你一份小禮物，";
+				mes "歡迎你加入我們。現在我可以";
+				mes "告訴你我們的工作內容了。";
 				delitem 12019,10; //Holy_Egg
 				set easter2008,3;
 				getitem 644,2; //Gift_Box
 				next;
 				mes "[Corps Member]";
-				mes "^333333*Cough Cough*^000000";
-				mes "Excuse me, I've got--";
-				mes "^333333*Cough!*^000000 A... A bit of a";
-				mes "sore throat. Give me a sec...";
+				mes "^333333*咳、咳*^000000";
+				mes "抱歉，我有點——";
+				mes "^333333*咳！*^000000 有……有點";
+				mes "喉嚨痛。請等我一下……";
 				close;
 			}
 			else {
 				mes "[Corps Member]";
-				mes "Hm. You don't have enough";
-				mes "Holy Eggs to meet the condition";
-				mes "I set for you. Did you leave";
-				mes "them in your Storage?";
+				mes "嗯。你的 Holy Eggs 數量";
+				mes "還不足以達到我提出的條件。";
+				mes "你是不是把一些留在";
+				mes "倉庫裡了？";
 				close;
 			}
 		case 2:
 			mes "[Corps Member]";
-			mes "Hm? I suppose I can't";
-			mes "blame you for being a bit";
-			mes "suspicious of us. Let me";
-			mes "assure you that ours is";
-			mes "a mission of holiness.";
+			mes "嗯？我想我不能";
+			mes "責怪你對我們有些";
+			mes "懷疑。讓我";
+			mes "向你保證，我們的";
+			mes "使命是神聖的。";
 			close;
 		}
 	}
 	else if (easter2008 == 3) {
 		mes "[Corps Member]";
-		mes "We are an organization";
-		mes "that is dedicated to...";
-		mes "Resurrecting dead heroes!";
+		mes "我們是一個";
+		mes "致力於……";
+		mes "讓死去的英雄復活！";
 		next;
 		mes "[Corps Member]";
-		mes "Those Holy Eggs that you've";
-		mes "brought have the power to";
-		mes "restore life to the dead.";
-		mes "In large quantities...";
-		mes "They can even revive";
-		mes "ancient fallen heroes!";
+		mes "你帶來的那些 Holy Eggs";
+		mes "擁有讓死者";
+		mes "重獲生命的力量。";
+		mes "只要數量足夠多……";
+		mes "甚至能讓古代逝去的";
+		mes "英雄復活！";
 		next;
 		mes "[Corps Member]";
-		mes "When you bring me";
-		mes "33 Holy Eggs, I will";
-		mes "enchant them so that you";
-		mes "can use them on areas where";
-		mes "ancient heroes had died.";
+		mes "當你帶給我";
+		mes "33 個 Holy Eggs 時，我會";
+		mes "為它們注入魔力，讓你";
+		mes "可以在古代英雄";
+		mes "殞落的地點使用它們。";
 		next;
 		mes "[Corps Member]";
-		mes "Go and bring me";
-		mes "33 Holy Eggs! I shall be";
-		mes "waiting here for your return...";
+		mes "去收集並帶給我";
+		mes "33 個 Holy Eggs！我會";
+		mes "在這裡等你回來……";
 		set easter2008,4;
 		close;
 	}
 	else if (easter2008 == 4) {
 		mes "[Corps Member]";
-		mes "Ah, you've returned";
-		mes "Now, did you bring me";
-		mes "33 Holy Eggs for your task?";
+		mes "啊，你回來了，";
+		mes "那麼，你帶來了";
+		mes "執行任務所需的 33 個 Holy Eggs 嗎？";
 		next;
-		switch(select("Give Holy Eggs:Don't Give Holy Eggs")) {
+		switch(select("交出 Holy Eggs：不交出 Holy Eggs")) {
 		case 1:
 			if (countitem(12019) > 32) {
 				mes "[Corps Member]";
-				mes "Ah, these will do!";
-				mes "Now, make a note of the";
-				mes "destination I describe as";
-				mes "I infuse these Holy Eggs";
-				mes "with additional magic.";
+				mes "啊，這些數量足夠了！";
+				mes "現在，記下我接下來";
+				mes "告訴你的目的地，";
+				mes "我正在為這些 Holy Eggs";
+				mes "注入額外的魔力。";
 				next;
 				if (BaseLevel < 41) {
 					mes "[Corps Member]";
-					mes "You must go to the";
-					mes "entrance of Payon Dungeon,";
-					mes "where a nimble hero has fallen.";
-					mes "Sacrifice the Holy Eggs there,";
-					mes "and then return to me. Now...";
-					mes "Go, and bring him back to life!";
+					mes "你必須前往";
+					mes "Payon Dungeon 的入口，";
+					mes "那裡有一位敏捷的英雄殞落。";
+					mes "在那裡獻上 Holy Eggs，";
+					mes "然後回來找我。現在……";
+					mes "去吧，讓他重獲新生！";
 					set easter2008,5;
 					close;
 				}
 				else if ((BaseLevel > 40) && (BaseLevel < 61)) {
 					mes "[Corps Member]";
-					mes "Go to the 3rd level of";
-					mes "Izlude dungeon... A hero.";
-					mes "that sought wisdom perished";
-					mes "at the entrance to the 4th";
-					mes "level. Sacrifice the Holy Eggs";
-					mes "there, and return him to life!";
+					mes "前往 Izlude 地下城的";
+					mes "第三層……有一位英雄";
+					mes "為了追尋智慧而殞落，";
+					mes "就在第四層入口";
+					mes "附近。獻上 Holy Eggs，";
+					mes "讓他重獲新生！";
 					set easter2008,6;
 					close;
 				}
 				else if ((BaseLevel > 60) && (BaseLevel < 81)) {
 					mes "[Corps Member]";
-					mes "Go to the abandoned mine";
-					mes "dungeon where a brave hero";
-					mes "died to protect his comrades.";
-					mes "Sacrifice the Holy Eggs as soon";
-					mes "as you get to the 3rd floor.";
-					mes "Go, and bring him back to life!";
+					mes "前往廢棄礦坑";
+					mes "地下城，那裡有一位勇敢的英雄";
+					mes "為了保護同伴而犧牲。";
+					mes "抵達第三層後，立即";
+					mes "獻上 Holy Eggs。";
+					mes "去吧，讓他重獲新生！";
 					set easter2008,7;
 					close;
 				}
 				else {
 					mes "[Corps Member]";
-					mes "Go to Glastheim, and";
-					mes "sacrifice the Holy Eggs";
-					mes "as soon as you enter the";
-					mes "2nd floor. A hero perished";
-					mes "there, but you shall bring";
-					mes "him back to the living!";
+					mes "前往 Glastheim，並在";
+					mes "進入第二層時";
+					mes "立即獻上 Holy Eggs。";
+					mes "有一位英雄在那裡殞落，";
+					mes "而你將讓他";
+					mes "重返人世！";
 					set easter2008,8;
 					close;
 				}
 			}
 			else {
 				mes "[Corps Member]";
-				mes "Hm? This isn't";
-				mes "33 Holy Eggs. Did you";
-				mes "leave some in your Storage?";
+				mes "嗯？這不是";
+				mes "33 個 Holy Eggs。你是不是";
+				mes "把一些留在倉庫裡了？";
 				close;
 			}
 		case 2:
 			mes "[Corps Member]";
-			mes "Don't you understand";
-			mes "the righteousness of";
-			mes "our cause? Returning fallen";
-			mes "heroes will bring peace to";
-			mes "our lands much more quickly!";
+			mes "你難道不明白";
+			mes "我們這項使命";
+			mes "的正義性嗎？讓殞落的";
+			mes "英雄復活，能讓我們的土地";
+			mes "更快迎來和平！";
 			close;
 		}
 	}
 	else if (easter2008 >= 5 && easter2008 <= 8) {
 		mes "[Corps Member]";
-		mes "Did you forget";
-		mes "where you must go?";
-		mes "Let me remind you";
-		mes "so that you do not";
-		mes "lose your way...";
+		mes "你忘記了";
+		mes "自己必須去哪裡嗎？";
+		mes "讓我提醒你，";
+		mes "免得你";
+		mes "迷失方向……";
 		next;
 		mes "[Corps Member]";
 		switch(easter2008) {
 		case 5:
 			mes "[Corps Member]";
-			mes "You must go to the";
-			mes "entrance of Payon Dungeon,";
-			mes "where a nimble hero has fallen.";
-			mes "Sacrifice the Holy Eggs there,";
-			mes "and then return to me. Now...";
-			mes "Go, and bring him back to life!";
+			mes "你必須前往";
+			mes "Payon Dungeon 的入口，";
+			mes "那裡有一位敏捷的英雄殞落。";
+			mes "在那裡獻上 Holy Eggs，";
+			mes "然後回來找我。現在……";
+			mes "去吧，讓他重獲新生！";
 			close;
 		case 6:
 			mes "[Corps Member]";
-			mes "Go to the 3rd level of";
-			mes "Izlude dungeon... A hero.";
-			mes "that sought wisdom perished";
-			mes "at the entrance to the 4th";
-			mes "level. Sacrifice the Holy Eggs";
-			mes "there, and return him to life!";
+			mes "前往 Izlude 地下城的";
+			mes "第三層……有一位英雄";
+			mes "為了追尋智慧而殞落，";
+			mes "就在第四層入口";
+			mes "附近。獻上 Holy Eggs，";
+			mes "讓他重獲新生！";
 			close;
 		case 7:
 			mes "[Corps Member]";
-			mes "Go to the abandoned mine";
-			mes "dungeon where a brave hero";
-			mes "died to protect his comrades.";
-			mes "Sacrifice the Holy Eggs as soon";
-			mes "as you get to the 3rd floor.";
-			mes "Go, and bring him back to life!";
+			mes "前往廢棄礦坑";
+			mes "地下城，那裡有一位勇敢的英雄";
+			mes "為了保護同伴而犧牲。";
+			mes "抵達第三層後，立即";
+			mes "獻上 Holy Eggs。";
+			mes "去吧，讓他重獲新生！";
 			close;
 		case 8:
-			mes "Go to Glastheim, and";
-			mes "sacrifice the Holy Eggs";
-			mes "as soon as you enter the";
-			mes "2nd floor. A hero perished";
-			mes "there, but you shall bring";
-			mes "him back to the living!";
+			mes "前往 Glastheim，並在";
+			mes "進入第二層時";
+			mes "立即獻上 Holy Eggs。";
+			mes "有一位英雄在那裡殞落，";
+			mes "而你將讓他";
+			mes "重返人世！";
 			close;
 		}
 	}
 	else if (easter2008 == 9) {
 		mes "[Corps Member]";
-		mes "Ah, I hope you've come";
-		mes "back with good news.";
-		mes "So did it work?";
+		mes "啊，希望你這次";
+		mes "帶回了好消息。";
+		mes "那麼，成功了嗎？";
 		next;
 		mes "[" + strcharinfo(0) + "]";
-		mes "Actually...";
-		mes "Nothing happened....";
+		mes "其實……";
+		mes "什麼事也沒有發生……";
 		next;
 		mes "[Corps Member]";
-		mes "What? It can't be.";
-		mes "The magic... It should";
-		mes "have been powerful enough...";
-		mes "Well, it's too bad that we";
-		mes "failed. Even so, I am grateful";
-		mes "for all your help thus far...";
+		mes "什麼？這不可能。";
+		mes "魔法……它應該";
+		mes "有足夠強大的力量才對……";
+		mes "唉，很遺憾我們";
+		mes "還是失敗了。即便如此，我仍然感謝";
+		mes "你到目前為止所提供的一切協助……";
 		next;
 		mes "[Corps Member]";
-		mes "We'll investigate what";
-		mes "could have gone wrong,";
-		mes "and then try again next year.";
-		mes "Farewell, my friend, and I hope";
-		mes "that you'll assist us again.";
+		mes "我們會調查究竟";
+		mes "是哪裡出了問題，";
+		mes "然後明年再試一次。";
+		mes "再見了，我的朋友，希望";
+		mes "你下次還能再幫助我們。";
 		set easter2008,10;
 		if (BaseLevel < 41) {
 			getexp 5000,0;
@@ -622,8 +622,8 @@ morocc,131,26,5	script	Secret Corps#egg	880,{
 	}
 	else {
 		mes "[Corps Member]";
-		mes "Shh! Tell no one";
-		mes "that I am here.";
+		mes "噓！不要告訴任何人";
+		mes "我在這裡。";
 		close;
 	}
 }
@@ -631,20 +631,20 @@ morocc,131,26,5	script	Secret Corps#egg	880,{
 pay_dun00,22,127,0	script	Trace#egg1	844,{
 	if (easter2008 == 5) {
 		mes "[" + strcharinfo(0) + "]";
-		mes "Well...";
-		mes "This is the place";
-		mes "the Corps Member";
-		mes "wanted me to find...";
-		mes "Time to use all of";
-		mes "these Holy Eggs.";
+		mes "嗯……";
+		mes "這就是那個";
+		mes "組織成員";
+		mes "要我找的地方……";
+		mes "是時候使用所有";
+		mes "這些 Holy Eggs 了。";
 		next;
 		if (countitem(12019) > 32) {
 			mes "[" + strcharinfo(0) + "]";
-			mes "Here we go...";
-			mes "Will this really bring";
-			mes "this ancient hero";
-			mes "back to life? I'm...";
-			mes "I'm kind of scared!";
+			mes "開始吧……";
+			mes "這真的能讓這位";
+			mes "古代英雄";
+			mes "重獲新生嗎？我……";
+			mes "我有點害怕！";
 			next;
 			mes "[" + strcharinfo(0) + "]";
 			mes "...............................";
@@ -654,10 +654,10 @@ pay_dun00,22,127,0	script	Trace#egg1	844,{
 			mes "...............................";
 			next;
 			mes "[" + strcharinfo(0) + "]";
-			mes "^333333*Whew!*^000000 Nothing happened!";
-			mes "I guess I better go back to";
-			mes "that Corps Member and let";
-			mes "him know that it didn't work.";
+			mes "^333333*呼！*^000000 什麼事也沒有發生！";
+			mes "我想我最好回去找";
+			mes "那位組織成員，告訴";
+			mes "他儀式沒有成功。";
 			close2;
 			delitem 12019,33; //Holy_Egg
 			set easter2008,9;
@@ -665,17 +665,17 @@ pay_dun00,22,127,0	script	Trace#egg1	844,{
 		}
 		else {
 			mes "[" + strcharinfo(0) + "]";
-			mes "Huh? Where did I put";
-			mes "those 33 Holy Eggs";
-			mes "that I needed for this?";
+			mes "咦？我把";
+			mes "那 33 個 Holy Eggs";
+			mes "放到哪裡去了？";
 			close;
 		}
 	}
 	else {
 		mes "[" + strcharinfo(0) + "]";
-		mes "There was something";
-		mes "here, but I can't tell";
-		mes "for sure what it was...";
+		mes "這裡原本有個東西，";
+		mes "但我已經無法確定";
+		mes "它究竟是什麼了……";
 		close;
 	}
 }
@@ -683,20 +683,20 @@ pay_dun00,22,127,0	script	Trace#egg1	844,{
 iz_dun02,340,346,0	script	Trace#egg	844,{
 	if (easter2008 == 6) {
 		mes "[" + strcharinfo(0) + "]";
-		mes "Well...";
-		mes "This is the place";
-		mes "the Corps Member";
-		mes "wanted me to find...";
-		mes "Time to use all of";
-		mes "these Holy Eggs.";
+		mes "嗯……";
+		mes "這就是那個";
+		mes "組織成員";
+		mes "要我找的地方……";
+		mes "是時候使用所有";
+		mes "這些 Holy Eggs 了。";
 		next;
 		if (countitem(12019) > 32) {
 			mes "[" + strcharinfo(0) + "]";
-			mes "Here we go...";
-			mes "Will this really bring";
-			mes "this ancient hero";
-			mes "back to life? I'm...";
-			mes "I'm kind of scared!";
+			mes "開始吧……";
+			mes "這真的能讓這位";
+			mes "古代英雄";
+			mes "重獲新生嗎？我……";
+			mes "我有點害怕！";
 			next;
 			mes "[" + strcharinfo(0) + "]";
 			mes "...............................";
@@ -706,10 +706,10 @@ iz_dun02,340,346,0	script	Trace#egg	844,{
 			mes "...............................";
 			next;
 			mes "[" + strcharinfo(0) + "]";
-			mes "^333333*Whew!*^000000 Nothing happened!";
-			mes "I guess I better go back to";
-			mes "that Corps Member and let";
-			mes "him know that it didn't work.";
+			mes "^333333*呼！*^000000 什麼事也沒有發生！";
+			mes "我想我最好回去找";
+			mes "那位組織成員，告訴";
+			mes "他儀式沒有成功。";
 			close2;
 			delitem 12019,33; //Holy_Egg
 			set easter2008,9;
@@ -717,17 +717,17 @@ iz_dun02,340,346,0	script	Trace#egg	844,{
 		}
 		else {
 			mes "[" + strcharinfo(0) + "]";
-			mes "Huh? Where did I put";
-			mes "those 33 Holy Eggs";
-			mes "that I needed for this?";
+			mes "咦？我把";
+			mes "那 33 個 Holy Eggs";
+			mes "放到哪裡去了？";
 			close;
 		}
 	}
 	else {
 		mes "[" + strcharinfo(0) + "]";
-		mes "There was something";
-		mes "here, but I can't tell";
-		mes "for sure what it was...";
+		mes "這裡原本有個東西，";
+		mes "但我已經無法確定";
+		mes "它究竟是什麼了……";
 		close;
 	}
 }
@@ -735,20 +735,20 @@ iz_dun02,340,346,0	script	Trace#egg	844,{
 mjo_dun03,308,256,0	script	Trace#egg2	844,{
 	if (easter2008 == 7) {
 		mes "[" + strcharinfo(0) + "]";
-		mes "Well...";
-		mes "This is the place";
-		mes "the Corps Member";
-		mes "wanted me to find...";
-		mes "Time to use all of";
-		mes "these Holy Eggs.";
+		mes "嗯……";
+		mes "這就是那個";
+		mes "組織成員";
+		mes "要我找的地方……";
+		mes "是時候使用所有";
+		mes "這些 Holy Eggs 了。";
 		next;
 		if (countitem(12019) > 32) {
 			mes "[" + strcharinfo(0) + "]";
-			mes "Here we go...";
-			mes "Will this really bring";
-			mes "this ancient hero";
-			mes "back to life? I'm...";
-			mes "I'm kind of scared!";
+			mes "開始吧……";
+			mes "這真的能讓這位";
+			mes "古代英雄";
+			mes "重獲新生嗎？我……";
+			mes "我有點害怕！";
 			next;
 			mes "[" + strcharinfo(0) + "]";
 			mes "...............................";
@@ -758,10 +758,10 @@ mjo_dun03,308,256,0	script	Trace#egg2	844,{
 			mes "...............................";
 			next;
 			mes "[" + strcharinfo(0) + "]";
-			mes "^333333*Whew!*^000000 Nothing happened!";
-			mes "I guess I better go back to";
-			mes "that Corps Member and let";
-			mes "him know that it didn't work.";
+			mes "^333333*呼！*^000000 什麼事也沒有發生！";
+			mes "我想我最好回去找";
+			mes "那位組織成員，告訴";
+			mes "他儀式沒有成功。";
 			close2;
 			delitem 12019,33; //Holy_Egg
 			set easter2008,9;
@@ -769,17 +769,17 @@ mjo_dun03,308,256,0	script	Trace#egg2	844,{
 		}
 		else {
 			mes "[" + strcharinfo(0) + "]";
-			mes "Huh? Where did I put";
-			mes "those 33 Holy Eggs";
-			mes "that I needed for this?";
+			mes "咦？我把";
+			mes "那 33 個 Holy Eggs";
+			mes "放到哪裡去了？";
 			close;
 		}
 	}
 	else {
 		mes "[" + strcharinfo(0) + "]";
-		mes "There was something";
-		mes "here, but I can't tell";
-		mes "for sure what it was...";
+		mes "這裡原本有個東西，";
+		mes "但我已經無法確定";
+		mes "它究竟是什麼了……";
 		close;
 	}
 }
@@ -787,20 +787,20 @@ mjo_dun03,308,256,0	script	Trace#egg2	844,{
 gl_prison,157,176,0	script	Trace#egg3	844,{
 	if (easter2008 == 8) {
 		mes "[" + strcharinfo(0) + "]";
-		mes "Well...";
-		mes "This is the place";
-		mes "the Corps Member";
-		mes "wanted me to find...";
-		mes "Time to use all of";
-		mes "these Holy Eggs.";
+		mes "嗯……";
+		mes "這就是那個";
+		mes "組織成員";
+		mes "要我找的地方……";
+		mes "是時候使用所有";
+		mes "這些 Holy Eggs 了。";
 		next;
 		if (countitem(12019) > 32) {
 			mes "[" + strcharinfo(0) + "]";
-			mes "Here we go...";
-			mes "Will this really bring";
-			mes "this ancient hero";
-			mes "back to life? I'm...";
-			mes "I'm kind of scared!";
+			mes "開始吧……";
+			mes "這真的能讓這位";
+			mes "古代英雄";
+			mes "重獲新生嗎？我……";
+			mes "我有點害怕！";
 			next;
 			mes "[" + strcharinfo(0) + "]";
 			mes "...............................";
@@ -810,10 +810,10 @@ gl_prison,157,176,0	script	Trace#egg3	844,{
 			mes "...............................";
 			next;
 			mes "[" + strcharinfo(0) + "]";
-			mes "^333333*Whew!*^000000 Nothing happened!";
-			mes "I guess I better go back to";
-			mes "that Corps Member and let";
-			mes "him know that it didn't work.";
+			mes "^333333*呼！*^000000 什麼事也沒有發生！";
+			mes "我想我最好回去找";
+			mes "那位組織成員，告訴";
+			mes "他儀式沒有成功。";
 			close2;
 			delitem 12019,33; //Holy_Egg
 			set easter2008,9;
@@ -821,17 +821,17 @@ gl_prison,157,176,0	script	Trace#egg3	844,{
 		}
 		else {
 			mes "[" + strcharinfo(0) + "]";
-			mes "Huh? Where did I put";
-			mes "those 33 Holy Eggs";
-			mes "that I needed for this?";
+			mes "咦？我把";
+			mes "那 33 個 Holy Eggs";
+			mes "放到哪裡去了？";
 			close;
 		}
 	}
 	else {
 		mes "[" + strcharinfo(0) + "]";
-		mes "There was something";
-		mes "here, but I can't tell";
-		mes "for sure what it was...";
+		mes "這裡原本有個東西，";
+		mes "但我已經無法確定";
+		mes "它究竟是什麼了……";
 		close;
 	}
 }

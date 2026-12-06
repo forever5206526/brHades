@@ -203,7 +203,7 @@ alberta,23,238,4	script	Guide#01alberta::AlbertaGuide	105,{
 			break;
 		case 5:
 			mes "[Alberta Guide]";
-			mes "Enjoy your stay.";
+			mes "祝你入住愉快。";
 			close2;
 			cutin "prt_soldier",255;
 			end;

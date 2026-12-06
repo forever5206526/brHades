@@ -3376,7 +3376,7 @@ prt_in,164,102,4	script	Monster Encyclopedia#7pr	HIDDEN_NPC,{
 				mes "Baphomet Jrs.";
 				mes "^0099FFItem Drops^000000: Evil Horn,";
 				mes "Yggdrasilberry, Animal Skin,";
-				mes "Oridecon";
+				mes "奧利安特";
 				next;
 				break;
 			case 3:

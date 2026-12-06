@@ -201,7 +201,7 @@
 					switch(select("Sure, why not.:I'm sorry, but no.")) {
 					case 1:
 						mes "[Rebarev Doug]";
-						mes "Excellent!";
+						mes "太好了！";
 						mes "All I want you to do is find my old comrades, and inform me of how";
 						mes "they are doing.";
 						next;
@@ -260,7 +260,7 @@
 					mes "of responsibility. I remain here, helping inquisitive adventurers for the sake of King and country.";
 					next;
 					mes "[Rebarev Doug]";
-					mes "Still...";
+					mes "不過……";
 					mes "Know this.";
 					mes "Although the results may not be immediate, you will always be rewarded when you help others.";
 					next;
@@ -286,7 +286,7 @@
 					switch(select("Where should I go?:I am about to leave.:What do you mean by final mission?")) {
 					case 1:
 						mes "[Rebarev Doug]";
-						mes "Well...";
+						mes "嗯……";
 						mes "You should be able";
 						mes "find some clue as to";
 						mes "where to find them through";
@@ -349,7 +349,7 @@
 					switch(select("Where should I go?:I am about to leave.")) {
 					case 1:
 						mes "[Rebarev Doug]";
-						mes "Well...";
+						mes "嗯……";
 						mes "You should be able";
 						mes "find some clue as to";
 						mes "where to find them through";
@@ -369,7 +369,7 @@
 			}
 			else if (god_eremes > 3 && god_eremes < 18) {
 				mes "[Rebarev Doug]";
-				mes "Huh...?";
+				mes "咦……？";
 				mes "The librarian";
 				mes "didn't let you";
 				mes "read the records?";
@@ -843,7 +843,7 @@ prt_in,172,106,0	script	Librarian#megin	833,{
 							set god_eremes,6;
 							next;
 							mes "[Librarian Jekan]";
-							mes "Thank you...";
+							mes "謝謝……";
 							mes "Now I won't have to";
 							mes "worry so much about";
 							mes "finding that file.";
@@ -858,7 +858,7 @@ prt_in,172,106,0	script	Librarian#megin	833,{
 					else if (god_eremes > 5) {
 						next;
 						mes "[Librarian Jekan]";
-						mes "Thank you...";
+						mes "謝謝……";
 						mes "The stuff you let";
 						mes "me borrow will really";
 						mes "help me in looking for";
@@ -921,7 +921,7 @@ prt_in,172,106,0	script	Librarian#megin	833,{
 						mes "insane looking for this file...!";
 						next;
 						mes "[Librarian Jekan]";
-						mes "Huh...?";
+						mes "咦……？";
 						mes "Did you just say";
 						mes "that you wanted to";
 						mes "help me? I-I'd appreciate it.";
@@ -1023,7 +1023,7 @@ prt_in,172,106,0	script	Librarian#megin	833,{
 		else if (god_eremes == 12) {
 			mes "[Librarian Jekan]";
 			mes "Ah! There it is!";
-			mes "Thank you so much!";
+			mes "真的非常感謝你！";
 			mes "I'm glad to see that there are still kind and thoughtful people like you in the world.";
 			next;
 			mes "[Librarian Jekan]";
@@ -1099,7 +1099,7 @@ prt_in,172,106,0	script	Librarian#megin	833,{
 				mes "20 Blue Gemstones.";
 				next;
 				mes "[Librarian Jekan]";
-				mes "Please come";
+				mes "請稍後再來";
 				mes "back with those items";
 				mes "as soon as you can.";
 				close;
@@ -1164,7 +1164,7 @@ prt_in,172,106,0	script	Librarian#megin	833,{
 								if (compare(.@input$,"1st_squad") == 1) {
 									mes "^663300[Keyword: ^9966331st Squad^663300]";
 									mes "1st Squad.";
-									mes "Complete";
+									mes "完成";
 									mes "Member Roster";
 									mes "...^000000";
 									next;
@@ -1256,7 +1256,7 @@ prt_in,172,106,0	script	Librarian#megin	833,{
 							if (compare(.@input$,"1st_squad") == 1) {
 								mes "^663300[Keyword: ^9966331st Squad^663300]";
 								mes "1st Squad.";
-								mes "Complete";
+								mes "完成";
 								mes "Member Roster";
 								mes "...^000000";
 								next;
@@ -1432,7 +1432,7 @@ prt_in,172,106,0	script	Librarian#megin	833,{
 					close;
 				case 3:
 					mes "[Librarian Jekan]";
-					mes "Well...";
+					mes "嗯……";
 					mes "This is a pretty";
 					mes "obsolete version";
 					mes "of Search Magic,";
@@ -1440,7 +1440,7 @@ prt_in,172,106,0	script	Librarian#megin	833,{
 					mes "it's giving you trouble.";
 					next;
 					mes "[Librarian Jekan]";
-					mes "Now...";
+					mes "所以……";
 					mes "First, if you're going to enter a single search term, like someone's name, you would enter '^660000lee_hester^000000' if you were looking up 'Lee Hester.'";
 					next;
 					mes "[Librarian Jekan]";
@@ -1550,7 +1550,7 @@ geffen_in,109,161,3	script	Crusader#God1	751,{
 			next;
 			mes "[Zan.Huadoku]";
 			mes "Hey...";
-			mes "Can I help you";
+			mes "有什麼我能";
 			mes "with anything?";
 			next;
 			switch(select("Ask him about the 1st Squad.:Ask him how he's been doing.:Ask him about the 1st Squad's last mission.")) {
@@ -1639,7 +1639,7 @@ geffen_in,109,161,3	script	Crusader#God1	751,{
 					mes "The last mission...";
 					next;
 					mes "[Zan.Huadoku]";
-					mes "Umm...";
+					mes "嗯……";
 					mes "Huh. I don't";
 					mes "remember anything.";
 					mes "That's weird. Maybe";
@@ -1680,7 +1680,7 @@ geffen_in,109,161,3	script	Crusader#God1	751,{
 					mes "The last mission...";
 					next;
 					mes "[Zan.Huadoku]";
-					mes "Umm...";
+					mes "嗯……";
 					mes "Huh. I don't";
 					mes "remember anything.";
 					mes "That's weird. Maybe";
@@ -1733,7 +1733,7 @@ geffen_in,109,161,3	script	Crusader#God1	751,{
 	}
 	else {
 		mes "[Zan.Huadoku]";
-		mes "Good day!";
+		mes "你好！";
 		mes "Do you know the";
 		mes "importance of supply?";
 		next;
@@ -1772,7 +1772,7 @@ geffen_in,109,161,3	script	Crusader#God1	751,{
 		case 2:
 			mes "[Zan.Huadoku]";
 			mes "Oh...";
-			mes "Well then.";
+			mes "那麼。";
 			mes "In that case.";
 			next;
 			mes "[Zan.Huadoku]";
@@ -1799,9 +1799,9 @@ morocc_in,146,179,0	script	Employee#megin1	66,{
 			mes "eyes you suspiciously.^000000";
 			next;
 			mes "[Inn Employee]";
-			mes "Excuse me.";
-			mes "How can I help you?";
-			mes "Are you looking for";
+			mes "不好意思。";
+			mes "有什麼需要我幫忙的嗎？";
+			mes "你正在尋找";
 			mes "someone...?";
 			next;
 			input @str$;
@@ -1810,7 +1810,7 @@ morocc_in,146,179,0	script	Employee#megin1	66,{
 				mes "Do you happen to know a person named " + @str$ + " ...?";
 				if (god_eremes == 18) {
 					mes "[Inn Employee]";
-					mes "I don't think";
+					mes "我想我們";
 					mes "I know that person.";
 					mes "I guess that guy left";
 					mes "before I started working";
@@ -1856,7 +1856,7 @@ morocc_in,146,179,0	script	Employee#megin1	66,{
 							mes "of the rumors we're spreading around. Is already deperate enough to send his men?!";
 							next;
 							mes "[Ms. Scary Inn Employee]";
-							mes "Hmm...";
+							mes "嗯……";
 							mes "It might not be a bad idea to let someone like you talk to Cuaque Donon. You don't seem like the bad sort...";
 							next;
 							mes "[Ms. Scary Inn Employee]";
@@ -1919,7 +1919,7 @@ morocc_in,146,179,0	script	Employee#megin1	66,{
 							mes "I'm not in the mood";
 							mes "to guide you over to";
 							mes "Cuaque Donon...";
-							mes "Heh heh heh...";
+							mes "嘿嘿嘿……";
 							next;
 							mes "^3355FFThe Inn Employee";
 							mes "knocks you out~^000000";
@@ -1952,7 +1952,7 @@ morocc_in,146,179,0	script	Employee#megin1	66,{
 			}
 			else {
 				mes "[Inn Employee]";
-				mes "What...?";
+				mes "什麼……？";
 				mes "I don't know";
 				mes "anyone named that.";
 				mes "If that's even a name...";
@@ -2158,7 +2158,7 @@ in_rogue,243,61,0	script	Suspicious Man#megin	748,{
 					close;
 				case 3:
 					mes "[Cuaque Donon]";
-					mes "I don't know...";
+					mes "我不知道……";
 					mes "I can't even remember.";
 					if (god_megin_2 == 3) {
 						next;
@@ -2365,14 +2365,14 @@ alberta,196,146,0	script	Crusader#megin2	751,{
 					close;
 				case 3:
 					mes "[Jack O]";
-					mes "Huh...?";
+					mes "咦……？";
 					mes "Why would";
 					mes "you want to know?";
 					next;
 					mes "^3355FFYou tell him what you've read in the records for the 1st Squad. Afterwards, Jack O looks a little confused.^000000";
 					next;
 					mes "[Jack O]";
-					mes "Huh...?";
+					mes "咦……？";
 					mes "I might not be able to remember";
 					mes "a whole lot from back then, but the part about ^0000FFinsubordination^000000 can't be right. I'm sure of that.";
 					if (god_megin_3 == 0) {
@@ -2443,7 +2443,7 @@ alberta,196,146,0	script	Crusader#megin2	751,{
 			mes "It's quiet and boring, as per usual. Let's see if there's any Swordmen I can recruit today.";
 			next;
 			mes "[Jack O]";
-			mes "Huh...?";
+			mes "咦……？";
 			mes "Are you interested in knowing more about Crusaders? Hahaha, I guess that must be the case.";
 			next;
 			mes "[Jack O]";
@@ -2763,7 +2763,7 @@ cmd_in02,190,94,3	script	Man#megin	828,{
 			else if (god_megin_6 > 0) {
 				mes "[Royal Myst]";
 				mes "Hmm?";
-				mes "What's up?";
+				mes "怎麼了？";
 				next;
 			}
 			else {
@@ -2798,7 +2798,7 @@ cmd_in02,190,94,3	script	Man#megin	828,{
 						mes "he pays me...";
 						next;
 						mes "[Royal Myst]";
-						mes "Yeah...";
+						mes "是啊……";
 						mes "I just don't";
 						mes "care anymore.";
 						close;
@@ -3146,7 +3146,7 @@ niflheim,109,254,0	script	Egnigem	796,{
 						break;
 					case 4:
 						mes "[Egnigem]";
-						mes "Thank you for";
+						mes "感謝你";
 						mes "listening to me...";
 						if (god_eremes == 21) {
 							set god_eremes,23;
@@ -3167,7 +3167,7 @@ niflheim,109,254,0	script	Egnigem	796,{
 			mes "what you have done for me.";
 			next;
 			mes "[Egnigem]";
-			mes "Listen...";
+			mes "聽著……";
 			mes "I'm going to";
 			mes "imbue you with the";
 			mes "^666666last vestiges of my strength^000000...";
@@ -3225,7 +3225,7 @@ niflheim,109,254,0	script	Egnigem	796,{
 			mes "what you have done for me.";
 			next;
 			mes "[Egnigem]";
-			mes "Listen...";
+			mes "聽著……";
 			mes "I'm going to";
 			mes "imbue you with the";
 			mes "^666666last vestiges of my strength^000000...";

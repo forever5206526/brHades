@@ -18,90 +18,90 @@
 //============================================================
 
 alberta,88,193,5	script	Sunglasses Trader	73,{
-	mes "[Sunglasses Trader]";
+	mes "[ 太陽眼鏡商人 ]";
 	if(SG_QUEST1 == 1) {
-		mes "There is nothing more I can tell you.";
+		mes "我沒有其他事情可以告訴你了。";
 		next;
-		mes "[Sunglasses Trader]";
-		mes "Go see Maseph. She is somewhere north of Morocc.";
+		mes "[ 太陽眼鏡商人 ]";
+		mes "去找 Maseph。她應該在 Morocc 北方某處。";
 		close; }
-	mes "Hello. What can I do for you?";
+	mes "你好，有什麼能為你效勞？";
 	next;
-	if(select("I heard that you can make ^0000FFSlotted Sunglasses^000000.:Nothing, sorry to bother you.")==2) {
-		mes "[Sunglasses Trader]";
-		mes "Come back to me than you are ready.";
+	if(select("我聽說你會製作 ^0000FF有插槽的太陽眼鏡^000000。:沒事，抱歉打擾了。")==2) {
+		mes "[ 太陽眼鏡商人 ]";
+		mes "準備好之後再回來找我。";
 		close; }
-	mes "[Sunglasses Trader]";
-	mes "I do not make them, but I can tell you where to find the person who does. For a small fee...";
+	mes "[ 太陽眼鏡商人 ]";
+	mes "我不會製作這種眼鏡，但我可以告訴你去哪裡找會製作的人。當然，要收取一點費用……";
 	next;
-	if(select("How much?:No way, I will find her myself!")==2) {
-		mes "[Sunglasses Trader]";
-		mes "Suit yourself, the Maker will not make you ^0000FFSlotted Sunglasses^000000 unless she knows that you are coming.";
-		mes "Only I can tell her you are coming.";
+	if(select("要多少錢？:不可能，我自己去找她！")==2) {
+		mes "[ 太陽眼鏡商人 ]";
+		mes "隨你的便。如果製作者不知道你會去找她，就不會替你製作 ^0000FF有插槽的太陽眼鏡^000000。";
+		mes "只有我能通知她你要過去。";
 		next;
-		mes "[Sunglasses Trader]";
-		mes "Come back to me when you have given up. Hahaha...";
+		mes "[ 太陽眼鏡商人 ]";
+		mes "等你放棄時再回來找我吧。哈哈哈……";
 		close; }
-	mes "[Sunglasses Trader]";
-	mes "In order for me to tell you information on ^0000FFSlotted Sunglasses^000000 you need to get me:";
-	mes " - ^0000881 Carat Diamond^000000";
-	mes " - ^00008850 Feathers^000000";
+	mes "[ 太陽眼鏡商人 ]";
+	mes "若想讓我告訴你 ^0000FF有插槽的太陽眼鏡^000000 的情報，你必須先交給我：";
+	mes "－^0000881 克拉鑽石^000000";
+	mes "－^00008850 根羽毛^000000";
 	mes " - ^000088100000z^000000";
 	next;
-	if(select("Alright, here.:That's too much!")==2) {
-		mes "[Sunglasses Trader]";
-		mes "Suit yourself.";
+	if(select("好，拿去。:太貴了！")==2) {
+		mes "[ 太陽眼鏡商人 ]";
+		mes "隨你的便。";
 		close; }
-	mes "[Sunglasses Trader]";
+	mes "[ 太陽眼鏡商人 ]";
 	if (countitem(730) < 1 || countitem(949) < 50 || Zeny < 100000) {
-		mes "You're missing something. Come back when you've gathered all the materials.";
+		mes "你還缺少一些材料。收集齊全後再回來。";
 		close; }
 	delitem 730,1;
 	delitem 949,50;
 	set Zeny, Zeny-100000;
 	set SG_QUEST1,1;
-	mes "[Sunglasses Trader]";
-	mes "Great. Now, listen carefully.";
+	mes "[ 太陽眼鏡商人 ]";
+	mes "很好。現在仔細聽好。";
 	next;
-	mes "[Sunglasses Trader]";
-	mes "Look for someone named Maseph somewhere north of Morocc.";
-	mes "I will send her a message to let her know that you are coming.";
+	mes "[ 太陽眼鏡商人 ]";
+	mes "去 Morocc 北方尋找一位名叫 Maseph 的人。";
+	mes "我會先傳訊息通知她你要過去。";
 	close;
 }
 
 moc_fild07,334,186,5	script	Maseph	702,{
 	mes "[Maseph]";
 	if(SG_QUEST1 != 1) {
-		mes "Lovely day, isn't it ?";
+		mes "今天真是美好的一天，不是嗎？";
 		close; }
-	mes "Hello there.";
-	mes "You came for the ^000088Slotted Sunglasses^000000, right?";
+	mes "你好。";
+	mes "你是來拿 ^000088有插槽的太陽眼鏡^000000 的，對吧？";
 	next;
-	if(select("Yes:No, sorry to bother you.")==2) {
+	if(select("是的:不了，抱歉打擾了。")==2) {
 		mes "[Maseph]";
-		mes "Off you go, then.";
+		mes "那麼，你可以出發了。";
 		close; }
 	mes "[Maseph]";
-	mes "To make one, I will need one pair of ^000088Sunglasses^000000 and 400000z.";
+	mes "製作一副需要一副 ^000088太陽眼鏡^000000 和 400,000 Zeny。";
 	next;
-	if(select("Here you go.:No, thanks.")==2) {
+	if(select("給你。:不了，謝謝。")==2) {
 		mes "[Maseph]";
-		mes "As you wish.";
+		mes "隨你所願。";
 		close; }
 	mes "[Maseph]";
 	if (countitem(2201) < 1) {
-		mes "I need one pair of ^000088Sunglasses^000000. Come back to me when you have one.";
+		mes "我需要一副 ^000088太陽眼鏡^000000。準備好後再回來找我。";
 		close; }
 	if (Zeny < 400000) {
-		mes "You do not have enough Zeny. Come back to me when you do.";
+		mes "你的 Zeny 不足。準備足夠後再回來。";
 		close; }
 	delitem 2201,1;
 	set Zeny, Zeny-400000;
-	mes "Thank you. I will get on it right away...";
+	mes "謝謝你。我馬上開始製作……";
 	next;
 	mes "[Maseph]";
-	mes "Here you go, my friend.";
-	mes "Enjoy your ^000088Slotted Sunglasses^000000.";
+	mes "朋友，這是你的眼鏡。";
+	mes "好好享用你的 ^000088有插槽的太陽眼鏡^000000。";
 	getitem 2202,1;
 	set SG_QUEST1,0;
 	close;

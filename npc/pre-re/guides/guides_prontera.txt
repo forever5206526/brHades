@@ -36,7 +36,7 @@ prontera,154,187,4	script	Guide#prt::PrtGuide	105,{
 		switch(select("City Guide.:Remove Marks from Mini-Map:Notice:Cancel")) {
 		case 1:
 			mes "[Prontera Guide]";
-			mes "Please select";
+			mes "請選擇";
 			mes "a location from";
 			mes "the following menu.";
 			if (.@compass_check == 0) {
@@ -44,7 +44,7 @@ prontera,154,187,4	script	Guide#prt::PrtGuide	105,{
 				mes "to mark locations";
 				mes "on your Mini-Map?";
 				next;
-				if (select("Yes:No") == 1) set .@compass_check,1;
+				if (select("是:否") == 1) set .@compass_check,1;
 			}
 			set .@loop2,1;
 			while (.@loop2) {

@@ -690,7 +690,7 @@ void do_init_vending_autotrade(void)
 			}
 			dbi_destroy(iter);
 
-			ShowStatus("Carregamento concluido de '" CL_WHITE "%d" CL_RESET "' vendedores automaticos com '" CL_WHITE "%d" CL_RESET "' itens.\n", db_size(vending_autotrader_db), items);
+			ShowStatus("已完成載入 '" CL_WHITE "%d" CL_RESET "' 個自動販售商店，包含 '" CL_WHITE "%d" CL_RESET "' 件道具。\n", db_size(vending_autotrader_db), items);
 		}
 	}
 

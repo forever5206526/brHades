@@ -138,50 +138,50 @@ OnTouch:
 // Instance
 prt_fild05,145,235,5	script	Emily#0	4_GEFFEN_03,4,4,{
 	if (BaseLevel < 30) {
-		mes "[Emily]";
+		mes "[艾蜜莉]";
 		mes "Wow~ You look like a novice. I do want to adventure with you someday when you grow up!";
 		close;
 	}
 	if (BaseLevel > 60) {
-		mes "[Emily]";
+		mes "[艾蜜莉]";
 		mes "Oh, now you are stronger than me. How did you grow so fast?";
 		next;
-		mes "[Emily]";
+		mes "[艾蜜莉]";
 		mes "I should find another adventurer who is similar with my level. It's been nice knowing you.";
 		close;
 	}
 	if (isbegin_quest(12416) == 0) {
-		mes "[Emily]";
+		mes "[艾蜜莉]";
 		mes "My name is Emily. I was waiting for someone who will go on adventures with me!";
 		next;
 		select("Who said I will adventure with you?");
-		mes "[Emily]";
+		mes "[艾蜜莉]";
 		mes "Well, come one. Don't be stern. Listen, you can decide after listening to my story. Of course, I can give you a proper reward.";
 		next;
 		if (select( "Proper Reward?", "I'm not interested." ) == 2) {
-			mes "[Emily]";
+			mes "[艾蜜莉]";
 			mes "How square! It's much better to be together!";
 			close;
 		}
-		mes "[Emily]";
+		mes "[艾蜜莉]";
 		mes "Yes! Proper Reward.";
 		next;
-		mes "[Emily]";
+		mes "[艾蜜莉]";
 		mes "It seems this Poring Village can be defeated by beginners just like us. It's just a wild guess though...";
 		next;
-		mes "[Emily]";
+		mes "[艾蜜莉]";
 		mes "Well, actually I cannot give you the reward officially through adventurer association. But we can separate the income after hunting.";
 		next;
 		select("But 50-50 sounds fair to me.");
-		mes "[Emily]";
+		mes "[艾蜜莉]";
 		mes "No way. 70-30. And I'm 70 of course.";
 		next;
 		select("It's gotta be 50-50 or it's no good");
-		mes "[Emily]";
+		mes "[艾蜜莉]";
 		mes "How about 60-40!!";
 		next;
 		select("50-50 ...");
-		mes "[Emily]";
+		mes "[艾蜜莉]";
 		mes "This drives me crazy. OK, 50-50. Let's go with this.";
 		setquest 12416;	// Contract with Emily
 		completequest 12416;
@@ -196,13 +196,13 @@ prt_fild05,145,235,5	script	Emily#0	4_GEFFEN_03,4,4,{
 		next;
 		mes "^ff0000In beginner mode, the player transforms into a monster. Please note that the existing transformation effect disappears when entering and proceeding.^000000";
 		next;
-		mes "[Emily]";
-		mes "So, are you ready?";
+		mes "[艾蜜莉]";
+		mes "那麼，準備好了嗎？";
 		next;
-		mes "[Emily]";
+		mes "[艾蜜莉]";
 		mes "You look very tired.";
 		next;
-		mes "[Emily]";
+		mes "[艾蜜莉]";
 		mes "Why don't you come back after a while? Take a break for now.";
 		close;
 	case 2:
@@ -210,8 +210,8 @@ prt_fild05,145,235,5	script	Emily#0	4_GEFFEN_03,4,4,{
 		next;
 		mes "^ff0000In beginner mode, the player transforms into a monster. Please note that the existing transformation effect disappears when entering and proceeding. ^000000";
 		next;
-		mes "[Emily]";
-		mes "So, are you ready?";
+		mes "[艾蜜莉]";
+		mes "那麼，準備好了嗎？";
 		next;
 		mes "^0000ffAll Traces of the Poring Village quest were removed. Now, talk to Emily again to enter^000000";
 		erasequest 12417;
@@ -221,13 +221,13 @@ prt_fild05,145,235,5	script	Emily#0	4_GEFFEN_03,4,4,{
 	next;
 	mes "^ff0000In beginner mode, the player transforms into a monster. Please note that the existing transformation effect disappears when entering and proceeding.^000000";
 	next;
-	mes "[Emily]";
-	mes "So, are you ready?";
+	mes "[艾蜜莉]";
+	mes "那麼，準備好了嗎？";
 	if (isbegin_quest(12418) == 0)
 		setquest 12418;	// First Visit to Poring Village
 	next;
 	if (getcharid(1) < 1) {
-		mes "[Emily]";
+		mes "[艾蜜莉]";
 		mes "Hmm you should create a party first to start this grand adventure.";
 		close;
 	}
@@ -238,9 +238,9 @@ prt_fild05,145,235,5	script	Emily#0	4_GEFFEN_03,4,4,{
 	if (instance_live_info(ILI_NAME, instance_id(IM_PARTY)) == .@md_name$)
 		.@menu$[1] = "Enter the dungeon";
 
-	switch( select( .@menu$[0], .@menu$[1], "Cancel" ) ) {
+	switch( select( .@menu$[0], .@menu$[1], "取消" ) ) {
 	case 1:
-		mes "[Emily]";
+		mes "[艾蜜莉]";
 		mes "Now I'm looking for the entrance, please talk to me again after it's totally open.";
 		instance_create(.@md_name$);
 		close;
@@ -296,7 +296,7 @@ OnInstanceInit:
 }
 
 1@begi,106,30,5	script	#start_wp1_1	4_GEFFEN_03,{
-	mes "[Emily]";
+	mes "[艾蜜莉]";
 	mes "Let's go forward.";
 	close;
 
@@ -312,7 +312,7 @@ OnStart:
 }
 
 1@begi,140,37,5	script	#start_wp1_2	4_GEFFEN_03,{
-	mes "[Emily]";
+	mes "[艾蜜莉]";
 	mes "I'm going to start slowly now...";
 	close;
 
@@ -664,11 +664,11 @@ OnTouch:
 
 
 1@begi,199,186,5	script	#gift	4_GEFFEN_03,{
-	mes "[Emily]";
+	mes "[艾蜜莉]";
 	mes "You can have all of the items you find in this dungeon. I already have some.";
 	next;
 	if (isbegin_quest(12418) == 1) {
-		mes "[Emily]";
+		mes "[艾蜜莉]";
 		mes "Ah, I found some items. Let me give you one of them. Just to celebrate your first visit!";
 		next;
 		if (rand(100) < 50)
@@ -677,7 +677,7 @@ OnTouch:
 			getitem 19239,1;	// PoringTownCarrot
 		completequest 12418;
 	}
-	mes "[Emily]";
+	mes "[艾蜜莉]";
 	mes "I don't need this novice box. You can take it. Now, let's go out side!";
 	close2;
 	getitem 23302,1;	// PoringsPreciousBox

@@ -213,7 +213,7 @@ umbala,139,227,3	script	Priest#arch	60,{
 		mes "Hello. are you... Priest Dayan?";
 		next;
 		mes "[Priest]";
-		mes "Huh?";
+		mes "咦？";
 		next;
 		mes "He turns his head towards you.";
 		next;
@@ -365,7 +365,7 @@ umbala,139,227,3	script	Priest#arch	60,{
 			mes "If your prayer is truthful, Odin will lend you his wisdom.";
 			next;
 			mes "[Priest Dayan]";
-			mes "Are you ready?";
+			mes "你準備好了嗎？";
 			mes "Okay, it's time to leave and exculpate yourself.";
 			mes "If your prayer is finished, let's talk.";
 			close;
@@ -614,7 +614,7 @@ hu_in01,205,204,7	script	Praying Nun#benew	79,{
 		mes "Umbala has the vital power of nature!";
 		next;
 		mes "[Vinue]";
-		mes "Ah...";
+		mes "啊……";
 		mes "He's very kind. As are you "+(Sex == SEX_MALE?"brother":"sister")+".";
 		next;
 		mes "[Vinue]";
@@ -644,7 +644,7 @@ hu_in01,205,204,7	script	Praying Nun#benew	79,{
 		mes "Valkyrie?";
 		next;
 		mes "[Vinue]";
-		mes "Yeah...";
+		mes "是啊……";
 		mes "She was crying in a pitch-black room.";
 		mes "Hanging down like a bird that had its wings cut.";
 		next;
@@ -804,7 +804,7 @@ job3_arch01,29,34,3	script	Valkyrie#arch	403,{
 			mes "Are you here to ridicule my grim fate?";
 			next;
 			mes "[" + strcharinfo(0) + "]";
-			mes "No way!";
+			mes "不可能！";
 			mes "But it's true that I'm here for you.";
 			next;
 			mes "[Valkyrie Anguhilde]";
@@ -837,7 +837,7 @@ job3_arch01,29,34,3	script	Valkyrie#arch	403,{
 			mes "[Valkyrie Anguhilde]";
 			mes "Human, answer me. Are you here to sincerely help me?";
 			next;
-			if(select("Yes:No") == 2) {
+			if(select("是:否") == 2) {
 				mes "[Valkyrie Anguhilde]";
 				mes "I knew that I couldn't trust a human!";
 				close2;

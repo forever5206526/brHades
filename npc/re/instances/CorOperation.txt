@@ -162,12 +162,12 @@ OnTouch:
 		next;
 		mes "[Elena Volkova]";
 		mes "Everyone, to your position! Start the operation!";
-		npctalk "Yes!",instance_npcname("Rebellion#171_cmd_0");
+		npctalk "是！",instance_npcname("Rebellion#171_cmd_0");
 		npctalk ".....",instance_npcname("Rebellion#171_cmd_1");
-		npctalk "Yes!",instance_npcname("Rebellion#171_cmd_2");
-		npctalk "Yes!",instance_npcname("Rebellion#171_cmd_3");
-		npctalk "Yes!",instance_npcname("Rebellion#171_cmd_4");
-		npctalk "Yes!",instance_npcname("Rebellion#171_cmd_5");
+		npctalk "是！",instance_npcname("Rebellion#171_cmd_2");
+		npctalk "是！",instance_npcname("Rebellion#171_cmd_3");
+		npctalk "是！",instance_npcname("Rebellion#171_cmd_4");
+		npctalk "是！",instance_npcname("Rebellion#171_cmd_5");
 		next;
 		cutin "162elena_02",2;
 		mes "[Elena Volkova]";

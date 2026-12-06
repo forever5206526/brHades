@@ -32,7 +32,7 @@ prontera,124,297,3	script	Tialfi	706,{
 	if ($God3 < $@god_check1) {
 		cutin "god_tialpi01",2;
 		mes "[Tialfi]";
-		mes "Hmmm...";
+		mes "嗯……";
 		mes "I can feel a strange force growing stronger and stronger, somewhere in Midgard.";
 		next;
 		mes "[Tialfi]";
@@ -107,7 +107,7 @@ prontera,124,297,3	script	Tialfi	706,{
 					switch(select("An item that I can use.:An item that my friend can use.")) {
 					case 1:
 						mes "[Tialfi]";
-						mes "I see...";
+						mes "我看看……";
 						mes "Give me a moment";
 						mes "to find a suitable";
 						mes "item for you.";
@@ -115,7 +115,7 @@ prontera,124,297,3	script	Tialfi	706,{
 					case 2:
 						set .@gift,rand(1,13);
 						mes "[Tialfi]";
-						mes "I see...";
+						mes "我看看……";
 						mes "Give me a moment";
 						mes "to find a suitable";
 						mes "item for your friend.";
@@ -243,7 +243,7 @@ prontera,124,297,3	script	Tialfi	706,{
 		}
 		else if (god_mjo_1 == 3 || god_mjo_2 == 3 || god_mjo_3 == 3 || god_mjo_4 == 3) {
 			mes "[Tialfi]";
-			mes "Hmm...";
+			mes "嗯……";
 			mes "The Dwarven Blacksmiths";
 			mes "must be upset at you for";
 			mes "some reason.";
@@ -340,7 +340,7 @@ prontera,124,297,3	script	Tialfi	706,{
 				case 2:
 					cutin "god_tialpi01",2;
 					mes "[Tialfi]";
-					mes "Thank you,";
+					mes "謝謝你，";
 					mes "thank you so much!";
 					mes "Even though it won't be easy, I have faith that if the Dwarven Blacksmiths do exist, you'll be able to find them.";
 					next;
@@ -457,7 +457,7 @@ mjolnir_11,149,247,5	script	Dwarf Blacksmith#east	826,{
 			}
 			else if (god_mjo_1 == 2) {
 				mes "[Austri]";
-				mes "What...?";
+				mes "什麼……？";
 				mes "I have nothing";
 				mes "to say to you.";
 				close;
@@ -476,7 +476,7 @@ mjolnir_11,149,247,5	script	Dwarf Blacksmith#east	826,{
 				case 2:
 					set god_mjo_1,3;
 					mes "[Austri]";
-					mes "What...?!";
+					mes "什麼……？！";
 					mes "Do not greet the";
 					mes "Dwarves lightly,";
 					mes "mortal!";
@@ -734,7 +734,7 @@ mjolnir_11,149,247,5	script	Dwarf Blacksmith#east	826,{
 				case 2:
 					set god_mjo_4,3;
 					mes "[Austri]";
-					mes "What?!";
+					mes "什麼？！";
 					mes "Leave immediately and go study your english properly!";
 					close;
 				}
@@ -967,7 +967,7 @@ mjolnir_11,149,247,5	script	Dwarf Blacksmith#east	826,{
 		}
 		else if (god_mjo_0 == 0) {
 			mes "[Austri]";
-			mes "Ah...";
+			mes "啊……";
 			mes "It feels like today's going to be a great day.";
 			next;
 			mes "[Austri]";
@@ -1035,7 +1035,7 @@ mjolnir_09,209,341,3	script	Dwarf Blacksmith#south	826,{
 			else if (god_mjo_1 == 0 || god_mjo_1 == 1 || god_mjo_3 != 0 || god_mjo_4 != 0) {
 				mes "[Sudri]";
 				mes "So...";
-				mes "What brings";
+				mes "你來這裡";
 				mes "you here?";
 				next;
 				switch(select("Nothing.:Excuse me, sir.")) {
@@ -1359,7 +1359,7 @@ mjolnir_09,209,341,3	script	Dwarf Blacksmith#south	826,{
 					mes "I'm impressed! Alright, I'll tell my friends good things about you. Hopefully, my brothers will give you the help you're looking for.";
 					next;
 					mes "[Sudri]";
-					mes "Okay then,";
+					mes "那麼，";
 					mes "be safe on";
 					mes "your travels!";
 					close;
@@ -1368,7 +1368,7 @@ mjolnir_09,209,341,3	script	Dwarf Blacksmith#south	826,{
 			else if (god_mjo_2 == 0) {
 				mes "[Sudri]";
 				mes "So...";
-				mes "What brings";
+				mes "你來這裡";
 				mes "you here, human?";
 				next;
 				switch(select("Nothing.:Excuse me, sir.")) {
@@ -1458,7 +1458,7 @@ mjolnir_09,209,341,3	script	Dwarf Blacksmith#south	826,{
 					mes "[Sudri]";
 					mes "Why should";
 					mes "I excuse you?";
-					mes "Do you want to";
+					mes "你想要";
 					mes "fight with me, huh?";
 					close;
 				}
@@ -1766,7 +1766,7 @@ mjolnir_09,209,341,3	script	Dwarf Blacksmith#south	826,{
 					mes "I'm impressed! Alright, I'll tell my friends good things about you. Hopefully, my brothers will give you the help you're looking for.";
 					next;
 					mes "[Sudri]";
-					mes "Okay then,";
+					mes "那麼，";
 					mes "be safe on";
 					mes "your travels!";
 					close;
@@ -1958,7 +1958,7 @@ mjolnir_01,35,136,7	script	Dwarf Blacksmith#west	826,{
 
 				if (getequipisenableref(.@part) == 0) {
 					mes "[Vestri]";
-					mes "What...?!";
+					mes "什麼……？！";
 					mes "This isn't upgradable!";
 					mes "What the hell do you want";
 					mes "me to do with this?";
@@ -2051,7 +2051,7 @@ mjolnir_01,35,136,7	script	Dwarf Blacksmith#west	826,{
 					next;
 					emotion ET_SMILE;
 					mes "[Vestri]";
-					mes "Mwahahaha~";
+					mes "哇哈哈哈～";
 					mes "I've still got it!";
 					mes "So aren't you happy";
 					mes "with an even more";
@@ -2183,7 +2183,7 @@ mjolnir_01,35,136,7	script	Dwarf Blacksmith#west	826,{
 
 				if (getequipisenableref(.@part) == 0) {
 					mes "[Vestri]";
-					mes "What...?!";
+					mes "什麼……？！";
 					mes "This isn't upgradable!";
 					mes "What the hell do you want";
 					mes "me to do with this?";
@@ -2270,7 +2270,7 @@ mjolnir_01,35,136,7	script	Dwarf Blacksmith#west	826,{
 					next;
 					emotion ET_SMILE;
 					mes "[Vestri]";
-					mes "Mwahahaha~";
+					mes "哇哈哈哈～";
 					mes "I've still got it!";
 					mes "So aren't you happy";
 					mes "with an even more";
@@ -2361,7 +2361,7 @@ mjolnir_01,35,136,7	script	Dwarf Blacksmith#west	826,{
 mjolnir_12,18,18,7	script	Dwarf Blacksmith#north	826,{
 	if ($God3 < $@god_check1) {
 		mes "[Nordri]";
-		mes "What...?";
+		mes "什麼……？";
 		mes "I don't have any";
 		mes "Eluniums or Oridecons!";
 		next;
@@ -2387,7 +2387,7 @@ mjolnir_12,18,18,7	script	Dwarf Blacksmith#north	826,{
 		}
 		else if (god_mjo_0 == 10) {
 			mes "[Nordri]";
-			mes "What...?";
+			mes "什麼……？";
 			mes "I don't have any";
 			mes "Eluniums or Oridecons!";
 			next;
@@ -2438,7 +2438,7 @@ mjolnir_12,18,18,7	script	Dwarf Blacksmith#north	826,{
 				if (countitem(501) > 0) {
 					delitem 501,1;  //Red_Potion
 					mes "[Nordri]";
-					mes "Ah, you've brought";
+					mes "啊，你帶來了";
 					mes "me a Red Potion, just";
 					mes "like I asked. In return,";
 					mes "I will tell you an old story.";
@@ -2534,7 +2534,7 @@ mjolnir_12,18,18,7	script	Dwarf Blacksmith#north	826,{
 						}
 						if (.@talk_not == 1) {
 							mes "[Nordri]";
-							mes "Huh...?";
+							mes "咦……？";
 							mes "I don't think that's right. Let me think, maybe I can remember it. Hopefully, it'll come to me sooner or later...";
 							next;
 							mes "[Nordri]";
@@ -2628,7 +2628,7 @@ mjolnir_12,18,18,7	script	Dwarf Blacksmith#north	826,{
 
 					delitem 501,1;  //Red_Potion
 					mes "[Nordri]";
-					mes "Ah, you've brought";
+					mes "啊，你帶來了";
 					mes "me a Red Potion...?";
 					mes "In return, I will";
 					mes "tell you an old story.";
@@ -2695,7 +2695,7 @@ mjolnir_12,18,18,7	script	Dwarf Blacksmith#north	826,{
 							mes "Although Alvis answered all of Thor's questions, he didn't notice the sun was rising.";
 							next;
 							mes "[Nordri]";
-							mes "Yes...";
+							mes "是啊……";
 							mes "Thor prolonged his test so that Alvis would be turned to stone";
 							mes "once the sun rose.";
 							next;
@@ -2720,7 +2720,7 @@ mjolnir_12,18,18,7	script	Dwarf Blacksmith#north	826,{
 						}
 						if (.@talk_not == 1) {
 							mes "[Nordri]";
-							mes "Huh...?";
+							mes "咦……？";
 							mes "I don't think that's right. Let me think, maybe I can remember it. Hopefully, it'll come to me sooner or later...";
 							next;
 							mes "[Nordri]";

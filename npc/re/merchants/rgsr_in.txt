@@ -241,7 +241,7 @@ rgsr_in,131,187,5	script	Ore Researcher#rg02	MD_ED_M_SCIENCE,{
 		mes "Let's see...";
 		mes "Now there are these things.";
 		next;
-		switch( select( "Gemstone refining", "Top ore exchange", "Buy additional ore", "Cancel" ) ) {
+		switch( select( "Gemstone refining", "Top ore exchange", "Buy additional ore", "取消" ) ) {
 		case 1:
 			mes "[Grid]";
 			mes "Gemstone refining.";

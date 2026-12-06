@@ -682,7 +682,7 @@ prontera,269,326,3	script	Clanux Heffron#hellion	50,{
 	}
 	if (HELLIONQ < 36) {
 		mes "[Clanux Heffron]";
-		mes "What's wrong with";
+		mes "喝酒和在街上";
 		mes "this map?! I can't";
 		mes "find a blasted thing";
 		mes "on it! How can finding";
@@ -956,7 +956,7 @@ prontera,269,326,3	script	Clanux Heffron#hellion	50,{
 			mes "unless you know anything...";
 			next;
 			mes "[Clanux Heffron]";
-			mes "Bah!";
+			mes "呸！";
 			mes "Freakin' useless!";
 			mes "What kind of assistant";
 			mes "are you anyway, huh?";
@@ -1229,12 +1229,12 @@ prt_in,128,79,0	script	Unknown Machine#prt_key	111,{
 				close;
 			}
 			mes "["+ strcharinfo(0) +"]";
-			mes "Eh...";
+			mes "呃……";
 			mes "Forget it.";
 			close;
 		}
 		mes "[" + strcharinfo(0) + "]";
-		mes "Uh oh...";
+		mes "哎呀……";
 		mes "Where did I put";
 		mes "the cogwheel that";
 		mes "Clanux Heffron gave me?";
@@ -1295,7 +1295,7 @@ payon,182,132,3	script	Grout'he Tuccok#hellion	48,{
 	if (HELLIONQ < 47) {
 		mes "[Grout'he]";
 		mes "Hey...";
-		mes "Hey you!";
+		mes "喂，你！";
 		mes "What are you";
 		mes "looking at?!";
 		mes "Get outta my";
@@ -1304,7 +1304,7 @@ payon,182,132,3	script	Grout'he Tuccok#hellion	48,{
 	}
 	else if (HELLIONQ == 47) {
 		mes "[Grout'he]";
-		mes "What...?";
+		mes "什麼……？";
 		mes "You got something";
 		mes "to tell me or are you";
 		mes "just bein' a rude prick";
@@ -1426,7 +1426,7 @@ payon,182,132,3	script	Grout'he Tuccok#hellion	48,{
 		viewpoint 1,101,190,1,0xFFFF00;
 		next;
 		mes "[Grout'he]";
-		mes "Alright...";
+		mes "好吧……";
 		mes "Good luck out there.";
 		mes "I really hope you can";
 		mes "keep the gem out of the";
@@ -1483,7 +1483,7 @@ payon,182,132,3	script	Grout'he Tuccok#hellion	48,{
 			mes "Huh. It doesn't make sense.";
 			next;
 			mes "[" + strcharinfo(0) + "]";
-			mes "What...?";
+			mes "什麼……？";
 			mes "I could have";
 			mes "told you that!";
 			next;
@@ -2163,14 +2163,14 @@ geffen,110,200,3	script	Sage Welshyun#hellion	754,3,3,{
 			next;
 			mes "[Welshyun]";
 			mes "...";
-			mes "Okay...";
+			mes "好的……";
 			mes "That was tough.";
 			specialeffect EF_SPELLBREAKER;
 			next;
 			mes "[Welshyun]";
 			mes "That was tough";
 			mes "complete tablet.";
-			mes "Please bring this";
+			mes "請把這封信";
 			mes "safely back to Chilias.";
 			delitem 7333,1; //Piece_Of_Slate_1
 			delitem 7334,1; //Piece_Of_Slate_2
@@ -2238,7 +2238,7 @@ geffen,110,200,3	script	Sage Welshyun#hellion	754,3,3,{
 	}
 	else {
 		mes "[Welshyun]";
-		mes "Heh heh~";
+		mes "嘿嘿～";
 		mes "Enoz must be";
 		mes "panicking right";
 		mes "about now. Oh,";

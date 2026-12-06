@@ -52,7 +52,7 @@ function	script	F_AvenBoard	{
 			mes "[Monster Information Retrieval System]";
 			mes "Would you like to search for other monster information?";
 			next;
-			if (select( "Search","Cancel" ) == 1)
+			if (select( "Search","取消" ) == 1)
 				continue;
 			mes "[Monster Information Retrieval System]";
 			mes "Monster search system will now shut down.";
@@ -104,7 +104,7 @@ cmd_fild08,326,357,0	script	Signpost#Ant Hell 1	2_BULLETIN_BOARD,{
 			mes "Ant Hell dungeon is infested with gigantic insects, when one is attacked others may join the fight.";
 			next;
 			while(1) {
-				switch( select( "Ant Hell B1","Ant Hell B2","Cancel" ) ) {
+				switch( select( "Ant Hell B1","Ant Hell B2","取消" ) ) {
 				case 1:
 					mes "[Ant Hell B1]";
 					mes "------------ Monster ------------";
@@ -170,7 +170,7 @@ gef_tower,55,142,0	script	Signposts#Geffen Dungeon	2_BULLETIN_BOARD,{
 			mes "Which part of the dungeon would you like to read about?";
 			next;
 			while(1) {
-				switch( select( "Geffen Dungeon B1","Geffen Dungeon B2","Geffen Dungeon B3","Cancel" ) ) {
+				switch( select( "Geffen Dungeon B1","Geffen Dungeon B2","Geffen Dungeon B3","取消" ) ) {
 				case 1:
 					mes "[Geffen Dungeon B1]";
 					mes "------------ Monster ------------";
@@ -268,7 +268,7 @@ glast_01,372,298,0	script	Signposts#Glastheim	2_BULLETIN_BOARD,{
 			mes "The dungeons consist of several underground levels connected by ancient tunnels. Be prepared for attacks from Undead or demonic monsters within.";
 			next;
 			while(1) {
-				switch( select( "Cancel","Glastheim Indoor","Glastheim Level B1","Glastheim Level B2","Glastheim Chivalry B1","Glastheim Chivalry B2","Glastheim St. Abbey","Glastheim Churchyard","Glastheim Cave B1","Glastheim Cave B2","Glast Heim Underprison B1","Glast Heim Underprison B2","Glastheim Culvert B1","Glastheim Culvert B2","Glastheim Culvert B3","Glastheim Culvert B4","Glastheim Staircase" ) ) {
+				switch( select( "取消","Glastheim Indoor","Glastheim Level B1","Glastheim Level B2","Glastheim Chivalry B1","Glastheim Chivalry B2","Glastheim St. Abbey","Glastheim Churchyard","Glastheim Cave B1","Glastheim Cave B2","Glast Heim Underprison B1","Glast Heim Underprison B2","Glastheim Culvert B1","Glastheim Culvert B2","Glastheim Culvert B3","Glastheim Culvert B4","Glastheim Staircase" ) ) {
 				case 2:
 					mes "[Glastheim Indoor]";
 					mes "------------ Monster ------------";
@@ -507,7 +507,7 @@ yuno_fild03,37,143,0	script	Signposts#Nogg Road	2_BULLETIN_BOARD,{
 			mes "Nogg road is a B2 dungeon that houses fierce monsters. Inexperienced adventurer should not enter this place. Furthermore roads within the dungeon are very narrow, so be careful to not cause inconvenience to other players.";
 			next;
 			while(1) {
-				switch( select( "Magma Dungeon B1","Magma Dungeon B2","Cancel" ) ) {
+				switch( select( "Magma Dungeon B1","Magma Dungeon B2","取消" ) ) {
 				case 1:
 					mes "[Magma Dungeon B1]";
 					mes "------------ Monster ------------";
@@ -560,7 +560,7 @@ mjolnir_02,76,362,0	script	Signposts#Mjolnir Dead	2_BULLETIN_BOARD,{
 			mes "Mjolnir Dead Pit is a dungeon comprised of B3 levels. This place is designed for beginner to intermediate adventurers. Adventurers may want to visit this dungeon to obtain Various ores can be found in this dungeon.";
 			next;
 			while(1) {
-				switch( select( "Mjolnir Dead Pit B1","Mjolnir Dead Pit B2","Mjolnir Dead Pit B3","Cancel" ) ) {
+				switch( select( "Mjolnir Dead Pit B1","Mjolnir Dead Pit B2","Mjolnir Dead Pit B3","取消" ) ) {
 				case 1:
 					mes "[Mjolnir Dead Pit B1]";
 					mes "------------ Monster ------------";
@@ -652,7 +652,7 @@ prt_fild01,139,369,0	script	Signposts#Prontera_Laby	2_BULLETIN_BOARD,{
 			mes "Forest of Labyrinth is comprised of B3 floors, where various monsters reside in 1, 2, B3. Be well prepared before venturing to this dungeon.";
 			next;
 			while(1) {
-				switch( select( "Forest of Labyrinth B1","Forest of Labyrinth B2","Forest of Labyrinth B3","Cancel" ) ) {
+				switch( select( "Forest of Labyrinth B1","Forest of Labyrinth B2","Forest of Labyrinth B3","取消" ) ) {
 				case 1:
 					mes "[Forest of Labyrinth B1]";
 					mes "------------ Monster ------------";
@@ -774,7 +774,7 @@ mjolnir_12,40,18,0	script	Signposts#Alde_Laby	2_BULLETIN_BOARD,{
 			mes "Forest of Labyrinth is comprised of B3 floors, where various monsters reside in 1, 2, B3. Be well prepared before venturing to this dungeon.";
 			next;
 			while(1) {
-				switch( select( "Forest of Labyrinth B1","Forest of Labyrinth B2","Forest of Labyrinth B3","Cancel" ) ) {
+				switch( select( "Forest of Labyrinth B1","Forest of Labyrinth B2","Forest of Labyrinth B3","取消" ) ) {
 				case 1:
 					mes "[Forest of Labyrinth B1]";
 					mes "------------ Monster ------------";
@@ -869,7 +869,7 @@ moc_fild19,107,101,0	script	Signposts#Sphinx	2_BULLETIN_BOARD,{
 			mes "Sphinx is comprised of 5 underground floors. This dungeon's difficulty is appropriate for intermediate to expert adventurers. All monsters in this dungeon are aggressive, so adventurers are advised to have a method to escape in emergencies.";
 			next;
 			while(1) {
-				switch( select( "Sphinx B1","Sphinx B2","Sphinx B3","Sphinx B4","Sphinx B5","Cancel" ) ) {
+				switch( select( "Sphinx B1","Sphinx B2","Sphinx B3","Sphinx B4","Sphinx B5","取消" ) ) {
 				case 1:
 					mes "[Sphinx B1]";
 					mes "------------ Monster ------------";
@@ -961,7 +961,7 @@ aldebaran,136,133,0	script	Signposts#Clock Tower	2_BULLETIN_BOARD,{
 			mes "Clock Tower Dungeon is comprised of B4 ground floors and B4 underground floors. Warp points inside the dungeon are complex, sending adventurers to random locations. Exercise caution to not get lost inside the dungeon.";
 			next;
 			while(1) {
-				switch( select( "Ground Floor B1","Ground Floor B2","Ground Floor B3","Ground Floor B4","Underground Floor B1","Underground Floor B2","Underground Floor B3","Underground Floor B4","Cancel" ) ) {
+				switch( select( "Ground Floor B1","Ground Floor B2","Ground Floor B3","Ground Floor B4","Underground Floor B1","Underground Floor B2","Underground Floor B3","Underground Floor B4","取消" ) ) {
 				case 1:
 					mes "[Clock Tower Dungeon Ground Floor B1]";
 					mes "------------ Monster ------------";
@@ -1074,7 +1074,7 @@ gef_fild10,69,340,0	script	Signposts#Orc Dungeon	2_BULLETIN_BOARD,{
 			mes "Orc Dungeon is comprised of 2 floors. Monsters that appear in this dungeon are not strong individually, but adventurers may be overwhelmed by the number. Holy element weapons will make adventurer's life easier in this dungeon. You can also utilize Priest skill, Aspersio.";
 			next;
 			while(1) {
-				switch( select( "Orc Dungeon B1","Orc Dungeon B2","Cancel" ) ) {
+				switch( select( "Orc Dungeon B1","Orc Dungeon B2","取消" ) ) {
 				case 1:
 					mes "[Orc Dungeon B1]";
 					mes "------------ Monster ------------";
@@ -1129,7 +1129,7 @@ jupe_cave,35,57,0	script	Signposts#Juperos Ruins	2_BULLETIN_BOARD,{
 			mes "Juperos Ruins is comprised to 2 floors that can be accessed normally, and 1 center floor that can only be accessed by completing specific challenges.";
 			next;
 			while(1) {
-				switch( select( "Juperos Ruins B1","Juperos Ruins B2","Juperos Ruins Center","Cancel" ) ) {
+				switch( select( "Juperos Ruins B1","Juperos Ruins B2","Juperos Ruins Center","取消" ) ) {
 				case 1:
 					mes "[Juperos Ruins B1]";
 					mes "------------ Monster ------------";
@@ -1210,7 +1210,7 @@ izlu2dun,111,87,0	script	Signposts#Izlude	2_BULLETIN_BOARD,{
 			mes "Byalan Island's Undersea Tunnel is comprised of 6 floors. This dungeon is appropriate for beginners to expert adventurers. Most monsters in this dungeon are water element, therefore having wind element weapons will prove to be helpful.";
 			next;
 			while(1) {
-				switch( select( "Izlude Undersea Tunnel B1","Izlude Undersea Tunnel B2","Izlude Undersea Tunnel B3","Izlude Undersea Tunnel B4","Izlude Undersea Tunnel B5","Izlude Undersea Tunnel B6","Cancel" ) ) {
+				switch( select( "Izlude Undersea Tunnel B1","Izlude Undersea Tunnel B2","Izlude Undersea Tunnel B3","Izlude Undersea Tunnel B4","Izlude Undersea Tunnel B5","Izlude Undersea Tunnel B6","取消" ) ) {
 				case 1:
 					mes "[Izlude Undersea Tunnel B1]";
 					mes "------------ Monster ------------";
@@ -1314,7 +1314,7 @@ xmas,147,311,0	script	Signposts#Toy Factory	2_BULLETIN_BOARD,{
 			mes "Toy Factory is comprised of 2 floors. Strong monsters sometimes appear within the dungeon. This dungeon is appropriate for leisure adventure experience, however some caution should be exercised.";
 			next;
 			while(1) {
-				switch( select( "Toy Factory B1","Toy Factory B2","Cancel" ) ) {
+				switch( select( "Toy Factory B1","Toy Factory B2","取消" ) ) {
 				case 1:
 					mes "[Toy Factory B1]";
 					mes "------------ Monster ------------";
@@ -1374,7 +1374,7 @@ alb2trea,75,101,0	script	Signposts#Sunken Ship	2_BULLETIN_BOARD,{
 			mes "Sunken Ship is not completely submerged in water, allowing access to a total of 2 floors. Despite the size of the map, many monsters appear in this dungeon. Exercise caution inside the dungeon.";
 			next;
 			while(1) {
-				switch( select( "Sunken Ship B1","Sunken Ship B2","Cancel" ) ) {
+				switch( select( "Sunken Ship B1","Sunken Ship B2","取消" ) ) {
 				case 1:
 					mes "[Sunken Ship B1]";
 					mes "------------ Monster ------------";
@@ -1534,7 +1534,7 @@ pay_arche,39,134,0	script	Signposts#Payon Cave	2_BULLETIN_BOARD,{
 			mes "Payon Cave is comprised of 5 floors. Most monsters are Undead or Demon. Holy property weapons will prove to be useful in this dungeon.";
 			next;
 			while(1) {
-				switch( select( "Payon Cave B1","Payon Cave B2","Payon Cave B3","Payon Cave B4","Payon Cave B5","Cancel" ) ) {
+				switch( select( "Payon Cave B1","Payon Cave B2","Payon Cave B3","Payon Cave B4","Payon Cave B5","取消" ) ) {
 				case 1:
 					mes "[Payon Cave B1]";
 					mes "------------ Monster ------------";
@@ -1632,7 +1632,7 @@ moc_ruins,61,164,0	script	Signposts#Pyramid	2_BULLETIN_BOARD,{
 			mes "Pyramid is comprised of B4 ground floors and B3 underground floors. This dungeon is appropriate for beginner to expert adventurers. Thief Guild is located in underground B1 floor.";
 			next;
 			while(1) {
-				switch( select( "Pyramid Ground Floor B1","Pyramid Ground Floor B2","Pyramid Ground Floor B3","Pyramid Ground Floor B4","Pyramid Underground Floor B2","Pyramid Underground Floor B3","Cancel" ) ) {
+				switch( select( "Pyramid Ground Floor B1","Pyramid Ground Floor B2","Pyramid Ground Floor B3","Pyramid Ground Floor B4","Pyramid Underground Floor B2","Pyramid Underground Floor B3","取消" ) ) {
 				case 1:
 					mes "[Pyramid Ground Floor B1]";
 					mes "------------ Monster ------------";
@@ -1731,7 +1731,7 @@ hu_fild05,188,210,0	script	Signpost#Abyss Lake	2_BULLETIN_BOARD,{
 			mes "Abyss Lake Dungeon is comprised of B3 floors, and monsters in this dungeon are mostly Dragon race. Prepare yourself before venturing into this dungeon.";
 			next;
 			while(1) {
-				switch( select( "Abyss Lake Dungeon B1","Abyss Lake Dungeon B2","Abyss Lake Dungeon B3","Cancel" ) ) {
+				switch( select( "Abyss Lake Dungeon B1","Abyss Lake Dungeon B2","Abyss Lake Dungeon B3","取消" ) ) {
 				case 1:
 					mes "[Abyss Lake Dungeon B1]";
 					mes "------------ Monster ------------";
@@ -1805,7 +1805,7 @@ einbech,142,250,0	script	Signpost#Einbech Dungeon	2_BULLETIN_BOARD,{
 			mes "Einbech Dungeon is comprised of 2 floors, and most of the monsters that appear in this dungeon are Formless. Prepare before venturing into this dungeon.";
 			next;
 			while(1) {
-				switch( select( "Einbech Dungeon 1f","Einbech Dungeon 2f","Cancel" ) ) {
+				switch( select( "Einbech Dungeon 1f","Einbech Dungeon 2f","取消" ) ) {
 				case 1:
 					mes "[Einbech Dungeon 1f]";
 					mes "------------ Monster ------------";
@@ -1857,7 +1857,7 @@ ra_fild01,228,330,0	script	Signpost#Ice Cave	2_BULLETIN_BOARD,{
 			mes "Ice Cave is comprised of B3 floors, and most monsters within the dungeon are Water element. Prepare before venturing into this dungeon.";
 			next;
 			while(1) {
-				switch( select( "Ice Cave B1","Ice Cave B2","Ice Cave B3","Cancel" ) ) {
+				switch( select( "Ice Cave B1","Ice Cave B2","Ice Cave B3","取消" ) ) {
 				case 1:
 					mes "[Ice Cave B1]";
 					mes "------------ Monster ------------";
@@ -1920,7 +1920,7 @@ ve_fild03,172,239,0	script	Signpost#Thor Volcano	2_BULLETIN_BOARD,{
 			mes "Thor Volcano Dungeon is comprised of B3 floors, and the monsters that appear in this dungeon are mostly Fire element. Prepare before venturing into this dungeon.";
 			next;
 			while(1) {
-				switch( select( "Thor Volcano Dungeon B1","Thor Volcano Dungeon B2","Thor Volcano Dungeon B3","Cancel" ) ) {
+				switch( select( "Thor Volcano Dungeon B1","Thor Volcano Dungeon B2","Thor Volcano Dungeon B3","取消" ) ) {
 				case 1:
 					mes "[Thor Volcano Dungeon B1]";
 					mes "------------ Monster ------------";
@@ -1991,7 +1991,7 @@ odin_tem01,111,141,0	script	Signpost#Odin Temple	2_BULLETIN_BOARD,{
 			mes "Odin Temple is comprised of 3 areas , and most monsters that appear here have fast movement speed. Be prepared to get ambushed by multiple monsters.";
 			next;
 			while(1) {
-				switch( select( "Odin Temple West","Odin Temple South","Odin Temple North","Cancel" ) ) {
+				switch( select( "Odin Temple West","Odin Temple South","Odin Temple North","取消" ) ) {
 				case 1:
 					mes "[Odin Temple West]";
 					mes "------------ Monster ------------";
@@ -2057,7 +2057,7 @@ malangdo,77,238,0	script	Signpost#Starlight Reef	2_BULLETIN_BOARD,{
 			mes "Starlight Reef introduces rather weak monsters. Be careful around Red Eruma monsters as it will assist other monsters in its vicinity. Prepare before venturing into this dungeon.";
 			next;
 			while(1) {
-				if (select( "Starlight Reef","Cancel" ) == 2)
+				if (select( "Starlight Reef","取消" ) == 2)
 					break;
 				mes "[Starlight Reef]";
 				mes "------------ Monster ------------";
@@ -2100,7 +2100,7 @@ gefenia01,61,173,0	script	Signpost#Geffenia1	2_BULLETIN_BOARD,{
 			mes "Ancient Elf's lost city, Geffenia is comprised of 4 sections. Most monsters that appear in this dungeon are strong, so be prepared before you venture into this dungeon.";
 			next;
 			while(1) {
-				switch( select( "Geffenia Section 1","Geffenia Section 2","Geffenia Section 3","Geffenia Section 4","Cancel" ) ) {
+				switch( select( "Geffenia Section 1","Geffenia Section 2","Geffenia Section 3","Geffenia Section 4","取消" ) ) {
 				case 1:
 					mes "[Geffenia Section 1]";
 					mes "------------ Monster ------------";
@@ -2198,7 +2198,7 @@ nameless_n,259,213,0	script	Signpost#Nameless Island	2_BULLETIN_BOARD,{
 			mes "Nameless Island St. Abbey is comprised of 3 floors, and most monsters that appear in this dungeon are Undead or demon. Prepare before venturing into this dungeon.";
 			next;
 			while(1) {
-				switch( select( "Nameless Island St. Abbey 1F","Nameless Island St. Abbey 2F","Nameless Island St. Abbey 3F","Cancel" ) ) {
+				switch( select( "Nameless Island St. Abbey 1F","Nameless Island St. Abbey 2F","Nameless Island St. Abbey 3F","取消" ) ) {
 				case 1:
 					mes "[Nameless Island St. Abbey 1F]";
 					mes "------------ Monster ------------";
@@ -2276,7 +2276,7 @@ lhz_cube,234,97,0	script	Signpost#Somatology	2_BULLETIN_BOARD,{
 			mes "Somatology Laboratory is comprised of 3 floors, and monsters that appear are mostly Demi-human. These monsters are very powerful so be sure to explore with another adventurer.";
 			next;
 			while(1) {
-				switch( select( "Somatology Laboratory 1F","Somatology Laboratory 2F","Somatology Laboratory 3F","Cancel" ) ) {
+				switch( select( "Somatology Laboratory 1F","Somatology Laboratory 2F","Somatology Laboratory 3F","取消" ) ) {
 				case 1:
 					mes "[Somatology Laboratory 1F]";
 					mes "------------ Monster ------------";
@@ -2357,7 +2357,7 @@ ra_temin,31,316,0	script	Signpost#Holy Ground	2_BULLETIN_BOARD,{
 			mes "Holy Ground is comprised of 5 floors, and monsters that appear in this dungeon use magic skills. Prepare before venturing into this dungeon.";
 			next;
 			while(1) {
-				switch( select( "Holy Ground 1F","Holy Ground 2F","Holy Ground 3F","Holy Ground 4F","Holy Ground 5F","Cancel" ) ) {
+				switch( select( "Holy Ground 1F","Holy Ground 2F","Holy Ground 3F","Holy Ground 4F","Holy Ground 5F","取消" ) ) {
 				case 1:
 					mes "[Holy Ground 1F]";
 					mes "------------ Monster ------------";
@@ -2448,7 +2448,7 @@ yuno_fild08,82,178,2	script	Signpost#Robot Factory	4_BULLETIN_BOARD2,{
 			mes "Robot Factory is comprised of 2 floors, and monsters that appear here are mostly formless. Constant monster self destructs to repel any invaders, so be cautious.";
 			next;
 			while(1) {
-				switch( select( "Robot Factory 1F","Robot Factory 2F","Cancel" ) ) {
+				switch( select( "Robot Factory 1F","Robot Factory 2F","取消" ) ) {
 				case 1:
 					mes "[Robot Factory 1F]";
 					mes "------------ Monster ------------";
@@ -2531,7 +2531,7 @@ tha_t01,142,78,0	script	Guide#Thanatos1	CLEAR_NPC,{
 			mes "Please choose an appropriate floor for monster information.";
 			next;
 			while(1) {
-				switch( select( "Cancel","Thanatos Tower 1F","Thanatos Tower 2F","Thanatos Tower 3F","Thanatos Tower 4F","Thanatos Tower 5F","Thanatos Tower 6F","Thanatos Tower 7F","Thanatos Tower 8F","Thanatos Tower 9F","Thanatos Tower 10F","Thanatos Tower 11F","Thanatos Tower 12F","Thanatos Tower Top Floor" ) ) {
+				switch( select( "取消","Thanatos Tower 1F","Thanatos Tower 2F","Thanatos Tower 3F","Thanatos Tower 4F","Thanatos Tower 5F","Thanatos Tower 6F","Thanatos Tower 7F","Thanatos Tower 8F","Thanatos Tower 9F","Thanatos Tower 10F","Thanatos Tower 11F","Thanatos Tower 12F","Thanatos Tower Top Floor" ) ) {
 				case 2:
 					mes "[Thanatos Tower 1F]";
 					mes "------------ Monster ------------";
@@ -2748,7 +2748,7 @@ prt_fild05,278,220,0	script	Signpost#Culvert	2_BULLETIN_BOARD,{
 			mes "Prontera Culvert is comprised of B4 floors. This dungeon is appropriate for beginner adventurers and most monsters that appear here will assist others monsters with the same name.";
 			next;
 			while(1) {
-				switch( select( "Prontera Culvert 1F","Prontera Culvert 2F","Prontera Culvert 3F","Prontera Culvert 4F","Cancel" ) ) {
+				switch( select( "Prontera Culvert 1F","Prontera Culvert 2F","Prontera Culvert 3F","Prontera Culvert 4F","取消" ) ) {
 				case 1:
 					mes "[Prontera Culvert 1F]";
 					mes "------------ Monster ------------";
@@ -2826,7 +2826,7 @@ tur_dun01,158,241,0	script	Signpost#Turtle Island	2_BULLETIN_BOARD,{
 			mes "Turtle Island is comprised of 3 floors, and the monsters that appear here are mostly brute. Prepare before venturing into this dungeon.";
 			next;
 			while(1) {
-				switch( select( "Turtle Island","Turtles Village","Turtle Palace","Cancel" ) ) {
+				switch( select( "Turtle Island","Turtles Village","Turtle Palace","取消" ) ) {
 				case 1:
 					mes "[Turtle Island]";
 					mes "------------ Monster ------------";
@@ -2889,7 +2889,7 @@ ama_dun01,233,14,0	script	Signpost#Amatsu Dungeon	2_BULLETIN_BOARD,{
 			mes "Amatsu Dungeon is comprised of 3 floors. This dungeon's maze is very complex and fly wings cannot be used. Prepare before venturing into this dungeon.";
 			next;
 			while(1) {
-				switch( select( "Amatsu Dungeon - Tatami Maze","Amatsu Dungeon - Battle Field in the Underground Forest","Amatsu Dungeon - Amatsu Underground Shrine","Cancel" ) ) {
+				switch( select( "Amatsu Dungeon - Tatami Maze","Amatsu Dungeon - Battle Field in the Underground Forest","Amatsu Dungeon - Amatsu Underground Shrine","取消" ) ) {
 				case 1:
 					mes "[Amatsu Dungeon - Tatami Maze]";
 					mes "------------ Monster ------------";
@@ -2952,7 +2952,7 @@ gonryun,155,198,0	script	Signpost#Kunlun Dungeon	2_BULLETIN_BOARD,{
 			mes "Kunlun Dungeon is comprised of 3 floors. Royal Jelly and Dead Branch items can be obtained from monsters in this dungeon.";
 			next;
 			while(1) {
-				switch( select( "Kunlun Dungeon - Shrine of Kunlun Queen","Kunlun Dungeon - Hermit's Checkers","Kunlun Dungeon - Arcadia","Cancel" ) ) {
+				switch( select( "Kunlun Dungeon - Shrine of Kunlun Queen","Kunlun Dungeon - Hermit's Checkers","Kunlun Dungeon - Arcadia","取消" ) ) {
 				case 1:
 					mes "[Kunlun Dungeon - Shrine of Kunlun Queen]";
 					mes "------------ Monster ------------";
@@ -3015,7 +3015,7 @@ louyang,37,276,0	script	Signpost#Luoyang Dungeon	2_BULLETIN_BOARD,{
 			mes "Luoyang Dungeon is comprised of 3 floors and the monsters that appear here tend to overpower adventurers in mass numbers. Prepare before venturing into this dungeon.";
 			next;
 			while(1) {
-				switch( select( "Luoyang Dungeon - Suei Long Gon","Luoyang Dungeon - The Royal Tomb","Luoyang Dungeon - Inside the Royal Tomb","Cancel" ) ) {
+				switch( select( "Luoyang Dungeon - Suei Long Gon","Luoyang Dungeon - The Royal Tomb","Luoyang Dungeon - Inside the Royal Tomb","取消" ) ) {
 				case 1:
 					mes "[Luoyang Dungeon - Suei Long Gon]";
 					mes "------------ Monster ------------";
@@ -3075,7 +3075,7 @@ ayo_fild02,279,147,0	script	Signpost#Ayothaya	2_BULLETIN_BOARD,{
 			mes "Ayothaya Dungeon is comprised of 2 floors. Monsters in this dungeon can be found hiding in the labyrinth.";
 			next;
 			while(1) {
-				switch( select( "Ayothaya Dungeon - Ancient Shrine Maze","Ayothaya Dungeon - Inside Ancient Shrine","Cancel" ) ) {
+				switch( select( "Ayothaya Dungeon - Ancient Shrine Maze","Ayothaya Dungeon - Inside Ancient Shrine","取消" ) ) {
 				case 1:
 					mes "[Ayothaya Dungeon - Ancient Shrine Maze]";
 					mes "------------ Monster ------------";
@@ -3124,7 +3124,7 @@ mosk_fild02,187,251,0	script	Signpost#Moscovia	2_BULLETIN_BOARD,{
 			mes "Moscovia Dungeon is comprised of 3 areas, introducing passive and aggressive monsters in each areas. Prepare before venturing into this area.";
 			next;
 			while(1) {
-				switch( select( "Moscovia Dungeon - Forest","Moscovia Dungeon - Deep within the Forest","Moscovia Dungeon - Extremely Deep within the forest","Cancel" ) ) {
+				switch( select( "Moscovia Dungeon - Forest","Moscovia Dungeon - Deep within the Forest","Moscovia Dungeon - Extremely Deep within the forest","取消" ) ) {
 				case 1:
 					mes "[Moscovia Dungeon - Forest]";
 					mes "------------ Monster ------------";
@@ -3181,7 +3181,7 @@ bra_dun01,208,109,0	script	Signpost#Brasilis	2_BULLETIN_BOARD,{
 			mes "Brasilis Dungeon is comprised of 2 floors, and the monsters that appear in this dungeon are mostly water element. Wind element weapon will prove to be exceptional useful in this dungeon.";
 			next;
 			while(1) {
-				switch( select( "Brasilis Dungeon Entrance","Brasilis Dungeon Interior","Cancel" ) ) {
+				switch( select( "Brasilis Dungeon Entrance","Brasilis Dungeon Interior","取消" ) ) {
 				case 1:
 					mes "[Brasilis Dungeon Entrance]";
 					mes "------------ Monster ------------";
@@ -3303,7 +3303,7 @@ dic_dun01,30,208,0	script	Signpost#Kamidal	2_BULLETIN_BOARD,{
 			mes "This tunnel consists of two floors, and most monsters that appear here are insect-type.";
 			next;
 			while(1) {
-				switch( select( "Kamidal Tunnel","Scaraba Hall","Cancel" ) ) {
+				switch( select( "Kamidal Tunnel","Scaraba Hall","取消" ) ) {
 				case 1:
 					mes "[Kamidal Tunnel]";
 					mes "------------ Monster ------------";

@@ -1,5 +1,5 @@
 //===== rAthena Script ======================================= 
-//= Orc's Memory
+//= 獸人回憶
 //===== By: ================================================== 
 //= L0ne_W0lf
 //===== Current Version: ===================================== 
@@ -38,28 +38,28 @@
 gef_fild10,242,202,0	script	Dimensional Gorge Piece	406,{
 
 	set .@party_id,getcharid(1);
-	set .@md_name$,"Orc's Memory";
+	set .@md_name$,"獸人回憶";
 
 	if (!instance_check_party(.@party_id,2,30,80)) {
-		mes "Only users between Levels ^ff000030 ~ 80^000000 can enter this Dungeon.";
+		mes "只有等級介於 ^ff000030～80^000000 的玩家才能進入此副本。";
 		close;
 	}
 
 	set .@orctime,checkquest(12059,PLAYTIME);
 	if (.@orctime == -1) {
 		if (is_party_leader() == true) {
-			mes "Party status confirmed. Would you like to book entrance to the "+.@md_name$+"?";
+			mes "已確認隊伍狀態。你要預約進入"+.@md_name$+"嗎？";
 			next;
-			switch(select("Reserve the "+.@md_name$+":Enter the Dungeon:Cancel")) {
+			switch(select("預約"+.@md_name$+":進入副本:取消")) {
 			case 1:
 				if (instance_create(.@md_name$) < 0) {
-					mes "Party Name: "+ getpartyname(.@party_id);
-					mes "Party Leader: "+strcharinfo(0);
-					mes "^0000ff"+.@md_name$+" ^000000 - Reservation Failed.";
+					mes "隊伍名稱："+ getpartyname(.@party_id);
+					mes "隊伍隊長："+strcharinfo(0);
+					mes "^0000ff"+.@md_name$+" ^000000－預約失敗。";
 					close;
 				}
-				mes "^0000ff"+.@md_name$+"^000000- Attempting to book an entrance";
-				mes "After making a reservation, you have to select 'Enter the Dungeon' from the menu if you wish to enter the "+.@md_name$+".";
+				mes "^0000ff"+.@md_name$+"^000000－正在嘗試預約入口";
+				mes "預約完成後，若要進入"+.@md_name$+".";
 				close;
 			case 2:
 				callsub L_Enter,0;
@@ -67,36 +67,36 @@ gef_fild10,242,202,0	script	Dimensional Gorge Piece	406,{
 				close;
 			}
 		}
-		if(select(.@md_name$ + " Enter the Memorial Dungeon:Cancel") == 2)
+		if(select(.@md_name$ + " 進入紀念副本:取消") == 2)
 			end;
 		callsub L_Enter,1;
 	} else if (.@orctime == 0 || .@orctime == 1) {
-		mes "You can enter the Dungeon if it has been generated.";
+		mes "如果副本已建立，你就可以進入。";
 		next;
-		if(select("Enter the Dungeon "+.@md_name$+":Cancel") == 2)
+		if(select("Enter the Dungeon "+.@md_name$+":取消") == 2)
 			close;
 		callsub L_Enter,0;
 	} else if (.@orctime == 2) {
-		mes "^0000ffAll records and after-effects related to the Orc's Memory Dungeon are deleted. You can now regenerate or re-enter the dungeon.^000000";
+		mes "^0000ff與獸人回憶副本相關的紀錄及後續效果已全部清除。現在可以重新建立或再次進入副本。^000000";
 		erasequest 12059;
 		close;
 	}
-	mes "In order to generate a dungeon you must be the Party Leader and have at least 2 members in the party.";
+	mes "若要建立副本，你必須是隊伍隊長，而且隊伍至少要有 2 名成員。";
 	close;
 L_Enter:
-	switch(instance_enter("Orc's Memory")) {
+	switch(instance_enter("獸人回憶")) {
 	case IE_OTHER:
-		mes "An unknown error has occurred.";
+		mes "發生未知錯誤。";
 		close;
 	case IE_NOINSTANCE:
-		mes "Memorial Dungeon Orc's Memory does not exist.";
-		mes "Memorial Dungeon has been destroyed by the Party Leader, or because of the time limit. Please try again after 2 hours.";
+		mes "紀念副本「獸人回憶」不存在。";
+		mes "紀念副本已被隊伍隊長摧毀，或因時間限制而消失。請在 2 小時後再試一次。";
 		close;
 	case IE_NOMEMBER:
-		mes "Only a member of the party can enter the Memorial Dungeon.";
+		mes "只有隊伍成員才能進入紀念副本。";
 		close;
 	case IE_OK:
-		mapannounce "gef_fild10", getpartyname( getcharid(1) ) +" party's member "+strcharinfo(0)+" has entered the Orc's Memory.",bc_map,"0x00ff99";
+		mapannounce "gef_fild10", getpartyname( getcharid(1) ) +" party's member "+strcharinfo(0)+" has entered the 獸人回憶.",bc_map,"0x00ff99";
 		if (checkquest(12059) == -1) setquest 12059;
 		//warp "1@orcs",179,15;
 		if (getarg(0) == 0) close;
@@ -107,56 +107,56 @@ L_Enter:
 
 gef_fild10,238,202,6	script	Mad Scientist#orc	865,{
 	if (BaseLevel < 50) {
-		mes "The Mad Scientist doesn't seem to notice you and keeps mumbling to himself...";
+		mes "瘋狂科學家似乎沒有注意到你，仍然自言自語……";
 		close;
 	}
 	if (mad == 0) {
-		mes "[Mad Scientist]";
-		mes "Haha, no Orcs are coming near me!";
-		mes "The power of the Dimensional Gorge is undefeatable!!";
+		mes "[瘋狂科學家]";
+		mes "哈哈，沒有獸人敢靠近我！";
+		mes "次元裂縫的力量是無敵的！！";
 		next;
-		switch(select("Orcs don't attack you?:You wish!")) {
+		switch(select("獸人不會攻擊你嗎？:你想得美！")) {
 		case 1:
-			mes "[Mad Scientist]";
-			mes "Yeah, yeah.. I know it's hard to belive. I don't blame ya.";
-			mes "I used to study the Dimensional Gorge discovered near Morocc.";
-			mes "According to my research, the minerals found there have enormous power inside them!";
+			mes "[瘋狂科學家]";
+			mes "是啊，是啊……我知道這很難相信，我不怪你。";
+			mes "我以前研究過在夢羅克附近發現的次元裂縫。";
+			mes "根據我的研究，那裡發現的礦物蘊含著巨大的能量！";
 			next;
 			break;
 		case 2:
-			mes "[Mad Scientist]";
-			mes "You are a pretty distrustful person, huh?";
+			mes "[瘋狂科學家]";
+			mes "你這個人還真多疑啊？";
 			next;
 			break;
 		}
-		select("Oh? Like what, travel to alternate space?");
-		mes "[Mad Scientist]";
-		mes "Very smart! I have actually just done that! See that statue over there? It's not your normal Monolith!";
+		select("哦？像什麼？穿越到另一個空間嗎？");
+		mes "[瘋狂科學家]";
+		mes "真聰明！我其實已經做到了！看到那邊的雕像了嗎？那可不是普通的巨石像！";
 		next;
-		mes "[Mad Scientist]";
-		mes "I have created it with a combination of our technology and the unlimited energy I discovered from the Gorge! Want to try it?";
+		mes "[瘋狂科學家]";
+		mes "我結合我們的科技，以及從裂縫中發現的無限能量，創造了它！想試試看嗎？";
 		next;
-		select("...Um, that doesn't sound legal?");
-		mes "[Mad Scientist]";
-		mes "Hey, since when did something so interesting have to be legal!? How about it! You can talk to the Orcs! C'mon!";
+		select("……呃，聽起來不太合法吧？");
+		mes "[瘋狂科學家]";
+		mes "嘿，這麼有趣的事什麼時候需要合法了！？怎麼樣！你可以和獸人交談！來吧！";
 		next;
-		mes "[Mad Scientist]";
-		mes "Chances are they'll just give you lots of instructions once they see you, so just wing it! They're always saying the same thing, to the point where I memorized them!";
+		mes "[瘋狂科學家]";
+		mes "他們一看到你，大概就會給你一堆指示，到時候隨機應變就好！他們老是說一樣的話，我都背起來了！";
 		next;
-		switch(select("Alright... What do I do?:Umm, maybe not.")) {
+		switch(select("好吧……我要怎麼做？:嗯，還是算了。")) {
 		case 1:
-			mes "[Mad Scientist]";
-			mes "Very good! Just sit in the hands of this statue! And try to act natural when you're in there!";
+			mes "[瘋狂科學家]";
+			mes "很好！坐到這座雕像的手掌上就行了！進去之後記得表現自然一點！";
 			set mad,1;
 			close;
 		case 2:
-			mes "[Mad Scientist]";
-			mes "Oh fine, be that way!";
+			mes "[瘋狂科學家]";
+			mes "好吧，隨便你！";
 			close;
 		}
 	} else if (mad == 1) {
-		mes "[Mad Scientist]";
-		mes "Hmm? Put your hand on that Monemus Statue if you want to experience traveling through dimensions!";
+		mes "[瘋狂科學家]";
+		mes "嗯？如果你想體驗穿越次元，就把手放到那座 Monemus 雕像上！";
 		close;
 	} else {
 		set mad,1;
@@ -164,7 +164,7 @@ gef_fild10,238,202,6	script	Mad Scientist#orc	865,{
 	}
 }
 
-// Orc's Memory Floor 1
+// 獸人回憶 Floor 1
 //============================================================
 1@orcs,180,30,0	script	#Resurrect Monsters1	844,{
 	end;
@@ -511,7 +511,7 @@ OnMyMobDead3:
 	end;
 }
 
-// Orc's Memory Floor 2
+// 獸人回憶 Floor 2
 //============================================================
 2@orcs,36,171,0	script	#2Resurrect Monsters1	844,{
 	end;
@@ -868,32 +868,32 @@ OnTouch_:
 2@orcs,172,13,0	script	Kruger#	434,{
 	if (yong_odun < 2) {
 		mes "[Kruger]";
-		mes "*Coughing*";
-		mes ""+strcharinfo(0)+", it's you...";
+		mes "*咳嗽*";
+		mes ""+strcharinfo(0)+"，是你啊……";
 		next;
 		mes "["+strcharinfo(0)+"] ";
-		mes "Don't move! You are wounded!";
+		mes "別動！你受傷了！";
 		next;
 		mes "[Kruger]";
-		mes "It's... all right.. I'm dying...";
+		mes "沒……沒關係……我快死了……";
 		mes "....";
-		mes "The Shaman? What about the Shaman?";
+		mes "薩滿呢？薩滿怎麼了？";
 		next;
 		mes "["+strcharinfo(0)+"] ";
-		mes "The Shaman's dead now. Who was that Shaman really?";
+		mes "薩滿已經死了。那個薩滿究竟是什麼人？";
 		next;
-		mes "Kruger seemed to be relieved as he hears of the death of the Shaman, but you notice the bitter expression on his face.";
+		mes "Kruger 聽見薩滿死亡的消息後，似乎鬆了一口氣，但你注意到他臉上仍帶著苦澀的表情。";
 		next;
 		mes "[Kruger]";
-		mes "I.. I just couldn't kill my own daughter...";
-		mes "Thank you, I'm sure she's finally free from the nightmare that used to choke her soul.";
+		mes "我……我就是無法親手殺死自己的女兒……";
+		mes "謝謝你，我相信她終於擺脫了那個曾經束縛她靈魂的夢魘。";
 		next;
-		mes "Kruger was about to say something more, but he breathed his last breath before he could...";
+		mes "Kruger 原本還想說些什麼，卻在開口前嚥下了最後一口氣……";
 		set yong_odun,2;
 		close;
 	}
 	else {
-		mes "You can see the dead body of Kruger, peacefully lying on the ground.";
+		mes "你看見 Kruger 的遺體安詳地躺在地上。";
 		close;
 	}
 

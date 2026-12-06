@@ -18,7 +18,7 @@
 prt_in,234,133,4	script	Nami	66,{
 	if ((Class == Job_Novice || Class == Job_Baby) && (JobLevel > 3 || BaseLevel > 11) && (skill_nov < 3)) {
 		mes "[Nami]";
-		mes "Hello!";
+		mes "你好！";
 		mes "I want to be a nurse so bad!";
 		mes "I always go and try to learn more.";
 		mes "Actually, I'm really good.";
@@ -141,7 +141,7 @@ prt_in,234,133,4	script	Nami	66,{
 						set skill_nov,3;
 						mes "[Nami]";
 						mes "Yes yes, that's right!";
-						mes "Now that you have this";
+						mes "現在你已經取得";
 						mes "skill, I hope that it helps you";
 						mes "in the future.";
 						mes "Thank you and have a great day !~~~";

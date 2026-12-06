@@ -42,8 +42,14 @@ call :stopWeb
 call :stopMap
 goto :EOF
 
+:PrepareNpcTranslation
+call :getMapStatus
+if "%map_running%" == "false" call "%SOURCE_DIR%npc_translation\prepare.bat"
+goto :EOF
+
 :Watch
 REM this is to align terminology with athena-start, (start with restart mode)
+call :PrepareNpcTranslation
 echo "正在啟動所有伺服器"
 set "restart_mode=on"
 call :startLogin
@@ -53,6 +59,7 @@ call :startMap
 goto :EOF
 
 :Start
+call :PrepareNpcTranslation
 echo "正在啟動所有伺服器"
 set "restart_mode=off"
 call :startLogin

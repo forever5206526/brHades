@@ -18,7 +18,7 @@ glast_01,210,273,5	script	Hugin's Butler#pa0829	1_F_04,{
 	mes "[Hugin's Butler]";
 	mes "Bring Temporal Crystal items for various Temporal boots items. Pick something you want.";
 	next;
-	switch( select( "Cancel", "Buy Temporal Boots (Need 1 Temporal Crystal)", "Upgrade Temporal Boots (Need 5 Temporal Crystals)", "Upgrade Modified Boots (Need 5 Temporal Crystals)" ) ) {
+	switch( select( "取消", "Buy Temporal Boots (Need 1 Temporal Crystal)", "Upgrade Temporal Boots (Need 5 Temporal Crystals)", "Upgrade Modified Boots (Need 5 Temporal Crystals)" ) ) {
 	case 1:
 		mes "[Hugin's Butler]";
 		mes "Come back whenever you want.";
@@ -72,7 +72,7 @@ glast_01,210,273,5	script	Hugin's Butler#pa0829	1_F_04,{
 	mes "[Hugin's Butler]";
 	mes "You can trade ^0000FF1 Temporal Boots and 5 Temporal Crystals^000000 for 1 of the following items. ^FF0000Previous refine rate will not be retained with these new ones^000000.";
 	next;
-	.@s = select( "Cancel", "Str Boots", "Int Boots", "Agi Boots", "Vit Boots", "Dex Boots", "Luk Boots" ) - 2;
+	.@s = select( "取消", "Str Boots", "Int Boots", "Agi Boots", "Vit Boots", "Dex Boots", "Luk Boots" ) - 2;
 	if (.@s == -1) {
 		mes "[Hugin's Butler]";
 		mes "Come back anytime you want.";
@@ -267,7 +267,7 @@ glast_01,210,270,0	script	Hugin's Craftsman#pa0829	4_F_JOB_BLACKSMITH,{
 	mes "[Hugin's Craftsman]";
 	mes "Bring me ^0000FF5 Temporal Crystals^000000, and I will try to put a slot into your advanced Temporal Boots. But, it's possible to ^FF0000fail and break the item^000000. Is that ok?";
 	next;
-	if (select( "Cancel", "Take the risk and try to add a slot" ) == 1) {
+	if (select( "取消", "Take the risk and try to add a slot" ) == 1) {
 		mes "[Hugin's Craftsman]";
 		mes "Ok, come back anytime you want.";
 		close;
@@ -304,7 +304,7 @@ S_Slot:
 	mes "And ^FF0000all enchant or refine rates will be lost if you fail this.^000000";
 	mes "Still want to risk it?";
 	next;
-	if (select( "Cancel", "I am ok with it!" ) == 1) {
+	if (select( "取消", "I am ok with it!" ) == 1) {
 		mes "[Hugin's Craftsman]";
 		mes "Ok, come back anytime you want.";
 		close;
@@ -313,7 +313,7 @@ S_Slot:
 	mes "Once again, ^FF0000That Magician won't enchant any item with a slot.^000000";
 	mes "Still want to proceed?";
 	next;
-	if (select( "Cancel", "I understand. Try to slot it." ) == 1) {
+	if (select( "取消", "I understand. Try to slot it." ) == 1) {
 		mes "[Hugin's Craftsman]";
 		mes "Ok, come back anytime you want.";
 		close;
@@ -540,7 +540,7 @@ glast_01,216,292,5	script	Portrait collector#0002	4_M_OILMAN,{
 	mes "[Portrait collector]";
 	mes "Hey, do you have a lot of " + getitemname(.@polluted_id) + " or " + getitemname(.@coagulated_id) + "? If so, why don't you trade a nice portrait that I have?";
 	next;
-	switch( select( "Cancel", "Exchange for " + getitemname(.@white_card), "Exchange for " + getitemname(.@khalitzburg_card) ) ) {
+	switch( select( "取消", "Exchange for " + getitemname(.@white_card), "Exchange for " + getitemname(.@khalitzburg_card) ) ) {
 	case 1:
 		mes "[Portrait collector]";
 		mes "Well, OK. Come back when you are ready.";
@@ -563,7 +563,7 @@ glast_01,216,292,5	script	Portrait collector#0002	4_M_OILMAN,{
 		.@color$[0] = "^666666";
 	if (countitem(.@polluted_id) < .@amount_polluted)
 		.@color$[1] = "^666666";
-	switch( select( "Cancel", sprintf("%s%s %s^000000", .@color$[0], callfunc("F_InsertComma",.@amount_coag), getitemname(.@coagulated_id)), sprintf("%s%s %s^000000", .@color$[1], callfunc("F_InsertComma",.@amount_polluted), getitemname(.@polluted_id)) ) ) {
+	switch( select( "取消", sprintf("%s%s %s^000000", .@color$[0], callfunc("F_InsertComma",.@amount_coag), getitemname(.@coagulated_id)), sprintf("%s%s %s^000000", .@color$[1], callfunc("F_InsertComma",.@amount_polluted), getitemname(.@polluted_id)) ) ) {
 	case 1:
 		mes "[Portrait collector]";
 		mes "Well, OK. Come back when you are ready.";
@@ -585,7 +585,7 @@ glast_01,216,292,5	script	Portrait collector#0002	4_M_OILMAN,{
 	mes "[Portrait collector]";
 	mes "Are you sure that you won't regret it?";
 	next;
-	if (select( "Cancel", "Sure" ) == 1) {
+	if (select( "取消", "Sure" ) == 1) {
 		mes "[Portrait collector]";
 		mes "Well, OK. Come back when you are ready.";
 		close;

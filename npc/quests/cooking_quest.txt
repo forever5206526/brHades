@@ -347,7 +347,7 @@
 			mes "a cool, refreshing drink.";
 			next;
 			mes "[Charles Orleans]";
-			mes "Please bring";
+			mes "請把";
 			mes "^4D4DFF3 Grapes^000000, and";
 			mes "^4D4DFF2 Red Potions^000000";
 			mes "so that we can";
@@ -381,7 +381,7 @@
 			mes "actually quite scrumptious.";
 			next;
 			mes "[Charles Orleans]";
-			mes "Well then,";
+			mes "那麼，";
 			mes "please bring me";
 			mes "^4D4DFF1 Bag of Grain^000000,";
 			mes "^4D4DFF10 Spawns^000000, and";
@@ -1019,7 +1019,7 @@
 		next;
 		cutin "orleans_6",0;
 		mes "[Charles Orleans]";
-		mes "Ah...";
+		mes "啊……";
 		mes "There goes a true";
 		mes "lady... Madam Wickebine...";
 		goto L_End;
@@ -1099,7 +1099,7 @@
 			if (.@new_book < 0 || .@new_book > 5) {
 				cutin "orleans_5",0;
 				mes "[Charles Orleans]";
-				mes "Hmm...";
+				mes "嗯……";
 				mes "I asked to you to";
 				mes "enter a level from";
 				mes "1 to 5. Those are the";
@@ -1352,7 +1352,7 @@
 					else {
 						mes "[Charles Orleans]";
 						mes "Oh...";
-						mes "It's been so long";
+						mes "已經過了好久！";
 						mes "since I've had a taste";
 						mes "of that delicious Bao.";
 						mes "I'd cook it myself, but";
@@ -2184,7 +2184,7 @@ payon,209,127,3	script	Servant	88,{
 	}
 	else if (cooking_q == 9) {
 		mes "[Chulsoo]";
-		mes "How would you like";
+		mes "你想不想";
 		mes "to buy a Rice Cake?";
 		mes "It's only 200 zeny, but";
 		mes "it's oh-so-delicious~";
@@ -2356,7 +2356,7 @@ payon,209,127,3	script	Servant	88,{
 	}
 	else {
 		mes "[Chulsoo]";
-		mes "How would you like";
+		mes "你想不想";
 		mes "to buy a Rice Cake?";
 		mes "It's only 200 zeny, but";
 		mes "it's oh-so-delicious~";

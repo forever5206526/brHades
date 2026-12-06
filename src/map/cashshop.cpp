@@ -145,25 +145,25 @@ static bool sale_parse_dbrow( char* fields[], int32 columns, int32 current ){
 	struct sale_item_data* sale_item = nullptr;
 
 	if( !item_db.exists(nameid) ){
-		ShowWarning( "sale_parse_dbrow: ID invalido %u na linha '%d', pulando...\n",nameid, current );
+		ShowWarning( "sale_parse_dbrow: ID %u 無效（行號：'%d'），略過……\n",nameid, current );
 		return false;
 	}
 
 	// Check if the item exists in the sales tab
 	if( cash_shop_db.findItemInTab( CASHSHOP_TAB_SALE, nameid ) == nullptr ){
-		ShowWarning( "sale_parse_dbrow: ID %u nao esta registrado na aba Venda na linha '%d', pulando...\n", nameid, current );
+		ShowWarning( "sale_parse_dbrow: ID %u 未登錄於販售分頁（行號：'%d'），略過……\n", nameid, current );
 		return false;
 	}
 
 	// Check if the end is after the start
 	if( start >= end ){
-		ShowWarning( "sale_parse_dbrow: A venda do item %u foi ignorada porque o periodo nao estava correto.\n", nameid );
+		ShowWarning( "sale_parse_dbrow: 道具 %u 的販售資料因期間設定不正確而遭忽略。\n", nameid );
 		return false;
 	}
 
 	// Check if it is already in the past
 	if( end < now ){
-		ShowWarning( "sale_parse_dbrow: Uma venda desatualizada para o item %u foi ignorada.\n", nameid );
+		ShowWarning( "sale_parse_dbrow: 道具 %u 的過期販售資料已遭忽略。\n", nameid );
 		return false;
 	}
 
@@ -210,7 +210,7 @@ static void sale_read_db_sql( void ){
 		}
 
 		if( !sale_parse_dbrow( str, 4, lines ) ){
-			ShowError( "sale_read_db_sql: Nao e possivel processar a tabela '%s' na linha '%d', ignorando...\n", sales_table, lines );
+			ShowError( "sale_read_db_sql: 無法處理資料表 '%s'（行號：'%d'），略過……\n", sales_table, lines );
 			continue;
 		}
 
@@ -219,7 +219,7 @@ static void sale_read_db_sql( void ){
 
 	Sql_FreeResult(mmysql_handle);
 
-	ShowStatus( "Concluida a leitura de '" CL_WHITE "%u" CL_RESET "' entradas em '" CL_WHITE "%s" CL_RESET "'.\n", count, sales_table );
+	ShowStatus( "已完成讀取 '" CL_WHITE "%u" CL_RESET "'筆資料，來源： '" CL_WHITE "%s" CL_RESET "'.\n", count, sales_table );
 }
 
 static TIMER_FUNC(sale_end_timer){

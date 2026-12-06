@@ -772,7 +772,7 @@ tur_d03_i,125,186,5	script	Orian#orian	4_M_LGTPOOR,{
 		end;
 	if (isbegin_quest(3470) == 0) {
 		mes "[Orian]";
-		mes "Hello!";
+		mes "你好！";
 		next;
 		mes "[Orian]";
 		mes "I'm Orian, a contract worker in the Illusion Investigation Corps.";
@@ -792,7 +792,7 @@ tur_d03_i,125,186,5	script	Orian#orian	4_M_LGTPOOR,{
 	}
 	if (isbegin_quest(3458) == 0) {
 		mes "[Orian]";
-		mes "Hello!";
+		mes "你好！";
 		next;
 		mes "[Orian]";
 		mes "I'm Orian, a contract worker in the Illusion Investigation Corps.";
@@ -921,7 +921,7 @@ ant_d02_i,167,184,5	script	Sheshin#sesin	1_M_MOC_LORD,{
 		end;
 	if (isbegin_quest(3470) == 0) {
 		mes "[Sheshin]";
-		mes "Nice to meet you.";
+		mes "很高興認識你。";
 		next;
 		mes "[Sheshin]";
 		mes "I am Sheshin belonging to the Illusion Investigation Corps.";
@@ -947,7 +947,7 @@ ant_d02_i,167,184,5	script	Sheshin#sesin	1_M_MOC_LORD,{
 	}
 	if (isbegin_quest(3507) == 0) {
 		mes "[Sheshin]";
-		mes "Nice to meet you.";
+		mes "很高興認識你。";
 		next;
 		mes "[Sheshin]";
 		mes "I am Sheshin belonging to the Illusion Investigation Corps.";
@@ -1085,7 +1085,7 @@ com_d02_i,253,232,3	script	Cassis#kesis	4_M_KHBOY,{
 		end;
 	if (isbegin_quest(3470) == 0) {
 		mes "[Cassis]";
-		mes "Hello.";
+		mes "你好。";
 		next;
 		mes "[Cassis]";
 		mes "This is Cassis of the Illusion Investigation Corps.";

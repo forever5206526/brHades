@@ -57,7 +57,7 @@ gef_tower,57,170,3	script	Marry Jay	4_F_JOB_BLACKSMITH,{
 	if (is_party_leader() == true)
 		.@menu$ = "Prepare Friday Memorial";
 
-	switch( select( .@menu$, "Enter Friday Memorial", "Cancel" ) ) {
+	switch( select( .@menu$, "Enter Friday Memorial", "取消" ) ) {
 	case 1:
 		instance_create(.@md_name$);
 		mes "[Marry Jay]";
@@ -110,7 +110,7 @@ gef_tower,57,170,3	script	Marry Jay	4_F_JOB_BLACKSMITH,{
 	mes "Before we start setting up the environment here, we'll give you the chance to choose an appropriate difficulty level.";
 	mes "I could make my own choice, but each person handles it differently based on their abilities.";
 	next;
-	switch( select( "Cancel", "LV130 ~ 199", "LV200 + " ) ) {
+	switch( select( "取消", "LV130 ~ 199", "LV200 + " ) ) {
 	case 1:
 		close;
 	case 2:
@@ -136,7 +136,7 @@ gef_tower,57,170,3	script	Marry Jay	4_F_JOB_BLACKSMITH,{
 	close2;
 	npctalk "Now, this place is about to become a hunting ground. I'll get out and close the front door.";
 	sleep 4000;
-	npctalk "Good Luck~";
+	npctalk "祝你好運～";
 	sleep 3000;
 	if ('step == 0) {
 		'step = 1;
@@ -579,7 +579,7 @@ gef_tower,57,167,3	script	Amateur Collector#pa0829	1_F_01,{
 				mes "Are you sure to enhance the " + mesitemlink(.@equip_id, false) + "?";
 				mes "^0000FFThere is a no chance of failure^000000.";
 				next;
-				if (select( "Yes, please proceed", "Cancel" ) == 2)
+				if (select( "Yes, please proceed", "取消" ) == 2)
 					end;
 			}
 			if (countitem(25235) < 10) {
@@ -617,7 +617,7 @@ gef_tower,57,167,3	script	Amateur Collector#pa0829	1_F_01,{
 			mes "Are you sure you want to enhance the " + mesitemlink(.@equip_id, false) + "?";
 			mes "^0000FFThere is a no chance of failure^000000.";
 			next;
-			if (select( "Yes, please proceed", "Cancel") == 2)
+			if (select( "Yes, please proceed", "取消") == 2)
 				end;
 			if (countitem(25235) < 10) {
 				mes "[Amateur Collector]";

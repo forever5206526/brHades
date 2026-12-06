@@ -205,7 +205,7 @@ moc_prydb1,39,129,2	script	Thief Guide	69,{
 		mes "here to this rathole?";
 	}
 	else {
-		mes "Ah...";
+		mes "啊……";
 		mes "You came back.";
 		mes "Are you sure you're";
 		mes "ready to try again?";
@@ -217,7 +217,7 @@ moc_prydb1,39,129,2	script	Thief Guide	69,{
 			mes "Heh, I like your confidence. Still, you know being a Thief isn't all what it's cracked up to be.";
 			next;
 			mes "[Thief Guide]";
-			mes "Still...";
+			mes "不過……";
 			mes "Do you really";
 			mes "want to be";
 			mes "a Thief?";
@@ -229,7 +229,7 @@ moc_prydb1,39,129,2	script	Thief Guide	69,{
 				break;
 			case 2:
 				mes "[Thief Guide]";
-				mes "Yeah...";
+				mes "是啊……";
 				mes "I can see that.";
 				break;
 			case 3:
@@ -280,7 +280,7 @@ moc_prydb1,39,129,2	script	Thief Guide	69,{
 		}
 		else {
 			mes "[Thief Guide]";
-			mes "Okay...";
+			mes "好的……";
 			mes "Give me";
 			mes "one second.";
 			next;
@@ -356,7 +356,7 @@ moc_prydb1,42,133,2	script	Comrade	118,{
 	}
 	else if (BaseJob != Job_Novice && BaseJob != Job_Thief) {
 		mes "[Comrade]";
-		mes "Um...";
+		mes "嗯……";
 		mes "You don't look";
 		mes "like a Thief.";
 		next;
@@ -407,7 +407,7 @@ moc_prydb1,42,133,2	script	Comrade	118,{
 		mes "Hmmm. " + .@total_thief + " degrees, multiplied by the speed of light, divided by the integral of pi times height plus the absolute value of politics...";
 		next;
 		mes "[Comrade]";
-		mes "Okay!";
+		mes "好！";
 		mes "I got it.";
 		next;
 		mes "[Comrade]";
@@ -499,7 +499,7 @@ moc_ruins,141,125,3	script	Mr. Irrelevant	83,{
 	}
 	else if (job_thief_q == 2) {
 		mes "[Mr. Irrelevant]";
-		mes "Hmm...";
+		mes "嗯……";
 		mes "You've come to take the test, right? I can see in your eyes that you know something.";
 		next;
 		mes "[Mr. Irrelevant]";

@@ -88,7 +88,7 @@ prt_cas_q,21,39,3	script	Nihil M. Heine#ep162_01	4_EP16_NIHIL,{
 		unittalk getcharid(3), "" + strcharinfo(0) + " : ... Until when?", bc_self;
 		sleep2 2000;
 		npctalk "She has arrived.", "Nihil M. Heine#ep162_01", bc_self;
-		npctalk "Thank you for coming.", "Spica Nerius#ep162_01", bc_self;
+		npctalk "感謝你的光臨。", "Spica Nerius#ep162_01", bc_self;
 		cloakoffnpcself( "Spica Nerius#ep162_01" );
 		terra_gloria_main = 1;
 		sleep2 2000;
@@ -286,7 +286,7 @@ prt_cas_q,21,39,3	script	Nihil M. Heine#ep162_01	4_EP16_NIHIL,{
 		next;
 		cutin "ep16_spica_nerius01.bmp",1;
 		mes "[Spica]";
-		mes "I see.";
+		mes "我明白了。";
 		mes "Crux must go to Skia immediately.";
 		mes "And I must go to Yuno.";
 		next;
@@ -405,7 +405,7 @@ prt_cas_q,23,36,3	script	Spica Nerius#ep162_01	4_EP16_SPICA,{
 		next;
 		cutin "ep16_spica_nerius07.bmp",1;
 		mes "[Spica]";
-		mes "As you wish.";
+		mes "隨你所願。";
 		mes "This is the report from Crux.";
 		mes "I don't like outside missions. So I will just stick to my room. Hahaha ...";
 		next;
@@ -896,7 +896,7 @@ OnTouch:
 		sleep2 1000;
 		npctalk "Hey, get rid of him.", "Scientist#ep162_01", bc_self;
 		sleep2 2000;
-		npctalk "Yes", "Man#ep162_01", bc_self;
+		npctalk "是", "Man#ep162_01", bc_self;
 		sleep2 1000;
 		unittalk getcharid(3), "" + strcharinfo(0) + " : (Who was that person? I only heard a voice.)", bc_self;
 		sleep2 2000;
@@ -1455,7 +1455,7 @@ einbroch,239,269,3	script	Unusual person#16nego01	4_M_LAZY,{
 		emotion ET_QUESTION;
 		next;
 		mes "[" + strcharinfo(0) + "]";
-		mes "I am " + strcharinfo(0) + " that person. But...";
+		mes "我是 " + strcharinfo(0) + " that person. But...";
 		next;
 		cutin "16lei_01.bmp",2;
 		mes "[???]";
@@ -1869,7 +1869,7 @@ einbech,46,208,3	script	Lazy#16nego01	4_M_LAZY,{
 		next;
 		emotion ET_SWEAT, playerattached();
 		mes "[" + strcharinfo(0) + "]";
-		mes "I see.";
+		mes "我明白了。";
 		unittalk getcharid(3), "" + strcharinfo(0) + " : I never expected.", bc_self;
 		next;
 		cutin "16lei_02.bmp",2;
@@ -2265,7 +2265,7 @@ rebel_in,21,45,5	script	Lazy#16nego04	4_M_LAZY,{
 		mes "Is this a firearm store?";
 		unittalk getcharid(3), "" + strcharinfo(0) + " : Why are we in a firearm store..? I already have a weapon.", bc_self;
 		next;
-		mes "[Shopkeeper]";
+		mes "[店員]";
 		mes "A real customer?";
 		emotion ET_HUK, getnpcid(0, "Eri#16nego01");
 		npctalk "I told you there would be a customer.", "Nemi#16nego01", bc_self;
@@ -2273,10 +2273,10 @@ rebel_in,21,45,5	script	Lazy#16nego04	4_M_LAZY,{
 		npctalk "I thought it was someone who stopped to ask the way.", "Eri#16nego01", bc_self;
 		next;
 		cutin "",255;
-		mes "[Shopkeeper]";
+		mes "[店員]";
 		mes "Welcome. This is ^0000cdClana Nemieri^000000 and we handle various firearms.";
 		next;
-		mes "[Shopkeeper]";
+		mes "[店員]";
 		mes "Take a look around and tell me if there is anything you are looking for.";
 		npctalk "Don't we have to call inside?", "Nemi#16nego01", bc_self;
 		sleep2 300;
@@ -2286,7 +2286,7 @@ rebel_in,21,45,5	script	Lazy#16nego04	4_M_LAZY,{
 		mes "[Lazy]";
 		mes "Yeah.. I hope we have what you're looking for.";
 		next;
-		mes "[Shopkeeper]";
+		mes "[店員]";
 		mes "By the way... How did you find us? This is a small store that only limited people visit.";
 		npctalk "What are you saying?", "Eri#16nego01", bc_self;
 		next;
@@ -2294,7 +2294,7 @@ rebel_in,21,45,5	script	Lazy#16nego04	4_M_LAZY,{
 		mes "I wanted to buy a self-defense gun. And someone recommended me this store.";
 		next;
 		emotion ET_SWEAT, getnpcid(0, "Nemi#16nego01");
-		mes "[Shopkeeper]";
+		mes "[店員]";
 		mes "Who.. was it?";
 		next;
 		cutin "16lei_02.bmp",2;
@@ -2305,7 +2305,7 @@ rebel_in,21,45,5	script	Lazy#16nego04	4_M_LAZY,{
 		mes "[Lazy]";
 		mes "Wow, this looks cool. Is this the way you hold it?";
 		next;
-		mes "[Shopkeeper]";
+		mes "[店員]";
 		mes "Sir. That stuff is quite sensitive and you shouldn't tough it inconsiderately.";
 		npctalk "Please take your hands away from there.", "Eri#16nego01", bc_self;
 		next;
@@ -2313,7 +2313,7 @@ rebel_in,21,45,5	script	Lazy#16nego04	4_M_LAZY,{
 		mes "[Lazy]";
 		mes "Didn't you tell me to look all I want? This is so small! Can it ever fire a bullet? Look at the dust here. I guess you're out of business here.";
 		next;
-		mes "[Shopkeeper]";
+		mes "[店員]";
 		mes "Oh.. That's one of the most popular products in our store.";
 		emotion ET_ANGER, getnpcid(0, "Nemi#16nego01");
 		next;
@@ -2321,7 +2321,7 @@ rebel_in,21,45,5	script	Lazy#16nego04	4_M_LAZY,{
 		mes "[Lazy]";
 		mes "Is this a popular product? I can imagine the quality of this store.";
 		next;
-		mes "[Shopkeeper]";
+		mes "[店員]";
 		mes "What did you say? Are you insulting my gun now?";
 		npctalk "I won't take it any more! Leave me alone!", "Nemi#16nego01", bc_self;
 		emotion ET_ANGER, getnpcid(0, "Nemi#16nego01");
@@ -2329,7 +2329,7 @@ rebel_in,21,45,5	script	Lazy#16nego04	4_M_LAZY,{
 		mes "[Lazy]";
 		mes "No, I don't mean it. But if you heard it that way, then it's an insult.";
 		next;
-		mes "[Shopkeeper]";
+		mes "[店員]";
 		mes "Calm down, Nemi. He's a customer.";
 		npctalk "Sir.", "Eri#16nego01", bc_self;
 		next;
@@ -2337,7 +2337,7 @@ rebel_in,21,45,5	script	Lazy#16nego04	4_M_LAZY,{
 		mes "[Lazy]";
 		mes "Hmm... This looks quite good. How much is it?";
 		next;
-		mes "[Shopkeeper]";
+		mes "[店員]";
 		mes "3.4 million Zeny.";
 		next;
 		cutin "16lei_03.bmp",2;
@@ -2345,7 +2345,7 @@ rebel_in,21,45,5	script	Lazy#16nego04	4_M_LAZY,{
 		mes "That's the price of a snack. Give me one.";
 		unittalk getcharid(3), "" + strcharinfo(0) + " : Which snack is that expensive?", bc_self;
 		next;
-		mes "[Shopkeeper]";
+		mes "[店員]";
 		mes "Since it is a display product, we have to place an order. There are too many orders and you have to wait for eight months. Can you wait?";
 		next;
 		cutin "16lei_02.bmp",2;
@@ -2356,7 +2356,7 @@ rebel_in,21,45,5	script	Lazy#16nego04	4_M_LAZY,{
 		unittalk getcharid(3), "" + strcharinfo(0) + " : Are you conducting psychological warfare?", bc_self;
 		next;
 		emotion ET_ANGER, getnpcid(0, "Nemi#16nego01");
-		mes "[Shopkeeper]";
+		mes "[店員]";
 		mes "Calm down, Nemi.";
 		next;
 		cutin "16lei_03.bmp",2;
@@ -2364,7 +2364,7 @@ rebel_in,21,45,5	script	Lazy#16nego04	4_M_LAZY,{
 		mes "Rather than these, show me what you actually sell here. For example, ^0000cdFast Grinder Cutting through the Wind^000000?";
 		unittalk getcharid(3), "" + strcharinfo(0) + " : Is 'Grinder' the name of a bullet?", bc_self;
 		next;
-		mes "[Shopkeeper]";
+		mes "[店員]";
 		mes "Hey, who the hell are you?";
 		npctalk "I recognized it at once!", "Nemi#16nego01", bc_self;
 		sleep2 300;
@@ -2385,13 +2385,13 @@ rebel_in,21,45,5	script	Lazy#16nego04	4_M_LAZY,{
 		sleep2 500;
 		unittalk getcharid(3), "" + strcharinfo(0) + " : Hey, you're going too far!", bc_self;
 		next;
-		mes "[Shopkeeper]";
+		mes "[店員]";
 		mes "Which tourist comes all the way to the weapon store in a mining village where there is nothing to see? Where do you come from?";
 		next;
 		mes "[Lazy]";
 		mes "I just arrived from Yuno. I went there and it was so~ wonderful.";
 		next;
-		mes "[Shopkeeper]";
+		mes "[店員]";
 		mes "Go back. We don't have what you want.";
 		npctalk "Even if we had one, we would not sell it to you.", "Nemi#16nego01", bc_self;
 		next;
@@ -2400,7 +2400,7 @@ rebel_in,21,45,5	script	Lazy#16nego04	4_M_LAZY,{
 		mes "So you're kicking us out? Mr. Nemieri. You can't do this.";
 		emotion ET_HNG;
 		next;
-		mes "[Shopkeeper]";
+		mes "[店員]";
 		mes "Why can't I kick you out? Go away before call someone.";
 		next;
 		cutin "16lei_03.bmp",2;
@@ -2408,14 +2408,14 @@ rebel_in,21,45,5	script	Lazy#16nego04	4_M_LAZY,{
 		mes "You'd better take a look who's out there. His name was... ^0000cdGonie^000000. Right?";
 		unittalk getcharid(3), "" + strcharinfo(0) + " : Who?", bc_self;
 		next;
-		mes "[Shopkeeper]";
+		mes "[店員]";
 		mes "What are you talking about?";
 		emotion ET_QUESTION, getnpcid(0, "Nemi#16nego01");
 		next;
 		mes "[Lazy]";
 		mes "Just go outside and check it yourself.";
 		next;
-		mes "[Shopkeeper]";
+		mes "[店員]";
 		mes "I won't tolerate you if you're playing shallow tricks.";
 		cloakonnpcself( "Nemi#16nego01" );
 		next;
@@ -2438,14 +2438,14 @@ rebel_in,21,45,5	script	Lazy#16nego04	4_M_LAZY,{
 		next;
 		cloakoffnpcself( "Nemi#16nego01" );
 		cloakoffnpcself( "Gonie#16nego03" );
-		mes "[Shopkeeper]";
+		mes "[店員]";
 		mes "Arrgh...";
 		next;
 		emotion ET_HUK, getnpcid(0, "Eri#16nego01");
-		mes "[Shopkeeper]";
+		mes "[店員]";
 		mes "Oh, my goodness. Gonie! What happened!";
 		next;
-		mes "[Shopkeeper]";
+		mes "[店員]";
 		mes "Eri. Go and bring ^0000cdLucky^000000.";
 		next;
 		cutin "16lei_03.bmp",2;
@@ -2454,14 +2454,14 @@ rebel_in,21,45,5	script	Lazy#16nego04	4_M_LAZY,{
 		emotion ET_QUESTION;
 		next;
 		cloakonnpcself( "Eri#16nego01" );
-		mes "[Shopkeeper]";
+		mes "[店員]";
 		mes "Hey, what did you to this guy?";
 		next;
 		cutin "16lei_03.bmp",2;
 		mes "[Lazy]";
 		mes "Well, we did something. He was nearly dead and we brought him all the way here by keeping him alive. That was a great job.";
 		next;
-		mes "[Shopkeeper]";
+		mes "[店員]";
 		mes "Didn't you hurt him to take him as a hostage?";
 		unittalk getcharid(3), "" + strcharinfo(0) + " : What kind of thug do you take me for!", bc_self;
 		sleep2 300;
@@ -2493,7 +2493,7 @@ rebel_in,21,45,5	script	Lazy#16nego04	4_M_LAZY,{
 		emotion ET_STARE_ABOUT, getnpcid(0, "Lucky#16nego01");
 		npctalk "Dead? What a gossip.", "", bc_self;
 		next;
-		mes "[Shopkeeper]";
+		mes "[店員]";
 		mes "No, he's not.";
 		emotion ET_SCRATCH, getnpcid(0, "Nemi#16nego01");
 		next;
@@ -2618,10 +2618,10 @@ rebel_in,21,45,5	script	Lazy#16nego04	4_M_LAZY,{
 		npctalk "I wanted to deal with customers. But I have no choice now.", "Nemi#16nego01", bc_self;
 		next;
 		emotion ET_ANGER, getnpcid(0, "Nemi#16nego01");
-		mes "[Shopkeeper]";
+		mes "[店員]";
 		mes "you! It's because of you! You just can't lift him! Come on. Let's carry him together. You are so weak that you cannot lift anything heavier than a spoon.";
 		next;
-		mes "[Shopkeeper]";
+		mes "[店員]";
 		mes "Don't give Lucky too much pressure.";
 		next;
 		cutin "16lei_03.bmp",2;
@@ -2662,7 +2662,7 @@ rebel_in,21,45,5	script	Lazy#16nego04	4_M_LAZY,{
 		mes "You are sending us back after giving some money? You can't do this! At least, you should give me a cup of tea!";
 		next;
 		emotion ET_ANGER;
-		mes "[Shopkeeper]";
+		mes "[店員]";
 		mes "Please, customer. You shouldn't do this.";
 		next;
 		emotion ET_FRET;
@@ -2681,7 +2681,7 @@ rebel_in,21,45,5	script	Lazy#16nego04	4_M_LAZY,{
 		mes "I'm feeling ashamed...";
 		npctalk "Are you ashamed of me?", "", bc_self;
 		next;
-		mes "[Shopkeeper]";
+		mes "[店員]";
 		mes "Be quiet. If you keep making a fuss, I will call someone to get you out of here.";
 		next;
 		emotion ET_FRET;
@@ -2714,7 +2714,7 @@ rebel_in,21,45,5	script	Lazy#16nego04	4_M_LAZY,{
 		mes "[Lucky]";
 		mes "I see. Come in. We can give you a cup of tea as you wish.";
 		next;
-		mes "[Shopkeeper]";
+		mes "[店員]";
 		mes "Are you sure it's okay?";
 		next;
 		cutin "16loo_03.bmp",0;
@@ -2839,7 +2839,7 @@ rebel_in,65,46,5	script	Rebellion Squadder#ep16	4_M_GUNSLINGER2,3,3,{
 		completequest 14615;// Between negotiation and deception
 		terra_gloria_main = 18;
 		next;
-		.@s = select( "Yes!", "We will go on our own." );
+		.@s = select( "是！", "We will go on our own." );
 		mes "[Squadder]";
 		mes "From Einbech station to Einbroch, you go on your own.";
 		mes "Now you know the direction.";
@@ -3112,7 +3112,7 @@ ein_in01,269,285,5	script	Nihil#ep162_02	4_EP16_NIHIL,{
 		next;
 		cutin "ep16_tes01.bmp",0;
 		mes "[Tess]";
-		mes "Of course.";
+		mes "當然。";
 		mes "And please call me Tess.";
 		mes "The Rebellion will be in charge of the military operation. But ...";
 		next;
@@ -3484,7 +3484,7 @@ que_swat,150,58,3	script	Rookie#ep162_03	4_M_ROOKIE,{
 		end;
 	}
 	mes "[Rookie]";
-	mes "Shall we leave now?";
+	mes "我們現在出發嗎？";
 	cutin "16loo_01.bmp",2;
 	next;
 	switch( select( "About the monster in the central room", "Leave.", "Stay.", "About YSF01" ) ) {
@@ -3516,7 +3516,7 @@ que_swat,150,58,3	script	Rookie#ep162_03	4_M_ROOKIE,{
 		switch( checkquest(7742,HUNTING) ) {
 		case -1:
 			mes "[Rookie]";
-			mes "Welcome.";
+			mes "歡迎光臨。";
 			mes "Without any further ado,";
 			mes "We would like to hunt the ^4d4dffpet child^000000 guy. Will you join us?";
 			next;
@@ -3988,7 +3988,7 @@ rebel_in,70,78,3	script	Elena Volkova#16.2rm	4_F_ELENA,{
 			case 0:
 				cutin "162elena_01.bmp",2;
 				mes "[USU commander Elena]";
-				mes "Are you ready?";
+				mes "你準備好了嗎？";
 				mes "Shall we go to the waiting room now?";
 				next;
 				switch( select( "Go to the waiting room", "Don't go to the waiting room." ) ) {
@@ -4087,7 +4087,7 @@ rebel_in,70,78,3	script	Elena Volkova#16.2rm	4_F_ELENA,{
 					next;
 					cutin "162elena_01.bmp",2;
 					mes "[USU commander Elena]";
-					mes "No problem.";
+					mes "沒問題。";
 					mes "Since you are our cooperator now, go around and see if there is anyone who has any problem.";
 					next;
 					mes "[USU commander Elena]";
@@ -4344,7 +4344,7 @@ rebel_in,70,78,3	script	Elena Volkova#16.2rm	4_F_ELENA,{
 		switch( isbegin_quest(16011) ) {
 		case 0:
 			mes "[USU commander Elena]";
-			mes "Are you ready?";
+			mes "你準備好了嗎？";
 			mes "Shall we go to the waiting room now?";
 			next;
 			if (select( "Go to the waiting room", "Don't go to the waiting room." ) == 1) {
@@ -4365,7 +4365,7 @@ rebel_in,70,78,3	script	Elena Volkova#16.2rm	4_F_ELENA,{
 			}
 			mes "[USU commander Elena]";
 			mes "Aren't you going to fight me?";
-			mes "Hm...";
+			mes "嗯……";
 			next;
 			mes "[USU commander Elena]";
 			mes "Will you give up the fight?";
@@ -4790,7 +4790,7 @@ rebel_in,70,78,3	script	Elena Volkova#16.2rm	4_F_ELENA,{
 			next;
 			cutin "",255;
 			mes "[Lebedev twins]";
-			mes "Yes!";
+			mes "是！";
 			next;
 			cloakonnpcself( "Ilya Lebedev#16.2rms" );
 			cloakonnpcself( "Jana Levedeva#16.2rms" );
@@ -4990,7 +4990,7 @@ OnTouch:
 rebel_in,122,71,3	script	Rebellion leader#162gmb	4_M_RUPERT,{
 	if (terra_gloria_main < 16) {
 		mes "[Rebellion leader]";
-		mes "Who are you?";
+		mes "你是誰？";
 		next;
 		mes "[Rebellion leader]";
 		mes "If you are lost, go downstairs and talk to others.";
@@ -4999,7 +4999,7 @@ rebel_in,122,71,3	script	Rebellion leader#162gmb	4_M_RUPERT,{
 	}
 	if (terra_gloria_lady_part == 0) {
 		mes "[Rebellion leader]";
-		mes "Who are you?";
+		mes "你是誰？";
 		next;
 		mes "[Rebellion leader]";
 		mes "If you are lost, go downstairs and talk to the others.";
@@ -5066,7 +5066,7 @@ rebel_in,122,71,3	script	Rebellion leader#162gmb	4_M_RUPERT,{
 		emotion ET_AHA;
 		next;
 		mes "[Rebellion leader]";
-		mes "Haha!";
+		mes "哈哈！";
 		mes "This fellow is full of chivalry! It's difficult to find people like this nowadays.";
 		mes "Normally they just pass by......";
 		next;
@@ -5074,7 +5074,7 @@ rebel_in,122,71,3	script	Rebellion leader#162gmb	4_M_RUPERT,{
 		mes "Especially after finding that he was wearing a Rebellion suit.";
 		next;
 		mes "[Rebellion leader]";
-		mes "What do you say?";
+		mes "你覺得如何？";
 		next;
 		mes "[Rebellion leader]";
 		mes "By looking at your eyes, I see you haven't come to hear gratitude from us.";
@@ -5422,7 +5422,7 @@ rebel_in,122,71,3	script	Rebellion leader#162gmb	4_M_RUPERT,{
 			cutin "",255;
 			next;
 			mes "[Rebellion senior Dien]";
-			mes "Here you go.";
+			mes "拿去吧。";
 			emotion ET_HNG, getnpcid(0, "Dien#162gmbs2");
 			cutin "ep162_dn03.bmp",2;
 			next;
@@ -5440,7 +5440,7 @@ rebel_in,122,71,3	script	Rebellion leader#162gmb	4_M_RUPERT,{
 			cloakonnpcself( "Rebellion Guard leader#4" );
 		}
 		mes "[Rebellion leader Rupert]";
-		mes "No...";
+		mes "不……";
 		mes "Guard leader!";
 		mes "Tell each senior and commander to gather now.";
 		next;
@@ -6850,7 +6850,7 @@ function	script	F_TerraGloria_Lady	{
 		mes "[Rebellion guard]";
 		mes "What's wrong with that guy?";
 		mes "Although he sent you here, you cannot enter.";
-		mes "Please go back.";
+		mes "請返回。";
 		next;
 		cloakoffnpcself( "Rebellion Guard leader#1" );
 		mes "[Rebellion Guard leader]";
@@ -7145,7 +7145,7 @@ rebel_in,166,88,3	script	Cotnes#162gmbs	4_F_COATNEIS,{
 	if (terra_gloria_lady_part < 3) {
 		cutin "ep162_ctn01.bmp",2;
 		mes "[Cotnes]";
-		mes "Nice to meet you.";
+		mes "很高興認識你。";
 		mes "Take a seat and have some cookies.";
 		close3;
 	}
@@ -7191,7 +7191,7 @@ rebel_in,164,88,5	script	Dien#162gmbs	4_F_DIENE,4,4,{
 	if (terra_gloria_lady_part < 3) {
 		cutin "ep162_dn01.bmp",2;
 		mes "[Dien]";
-		mes "Welcome.";
+		mes "歡迎光臨。";
 		next;
 		mes "[Dien]";
 		mes "Don't just be standing there. Sit down here.";
@@ -7319,7 +7319,7 @@ rebel_in,164,88,5	script	Dien#162gmbs	4_F_DIENE,4,4,{
 	}
 	// if (terra_gloria_lady_part == 11) {// 12 - 13
 	mes "[Rebellion senior Dien]";
-	mes "Welcome.";
+	mes "歡迎光臨。";
 	mes "Since most of the kids are busy these days, I feel somewhat bored.";
 	npctalk "Dien : I have many things to prepare.", "Dien#162gmbs", bc_self;
 	cutin "ep162_dn01.bmp",2;
@@ -7387,7 +7387,7 @@ OnTouch:
 		next;
 		mes "[Dien]";
 		mes "Oh! Right!";
-		mes "Yes!";
+		mes "是！";
 		cutin "ep162_dn01.bmp",2;
 		next;
 		mes "[Dien]";
@@ -7442,7 +7442,7 @@ OnTouch:
 		cutin "ep162_dn01.bmp",2;
 		next;
 		mes "[Dien]";
-		mes "Ah~";
+		mes "啊～";
 		mes "The kids are struggling......";
 		next;
 		mes "[Dien]";
@@ -7465,7 +7465,7 @@ OnTouch:
 		cutin "",255;
 		select("Talk about cooperation.");
 		mes "[???]";
-		mes "What?!";
+		mes "什麼？！";
 		cutin "ep162_rds02.bmp",0;
 		next;
 		mes "[???]";
@@ -7552,7 +7552,7 @@ OnTouch:
 		mes "You are the ones who abandoned us in suffering!";
 		next;
 		mes "[Ridsh]";
-		mes "Rune-Midgarts?";
+		mes "盧恩米德加茲嗎？";
 		mes "I don't care what happens to their royal family!";
 		next;
 		mes "[Ridsh]";
@@ -7774,7 +7774,7 @@ rebel_in,210,89,5	script	Special Force commander	4_F_ESTLOVELOY,{
 	if (terra_gloria_lady_part < 4) {
 		cutin "ep162_est01.bmp",2;
 		mes "[Rebellion Special Force commander]";
-		mes "Who are you?";
+		mes "你是誰？";
 		npctalk "Special Force commander : Who are you?", "", bc_self;
 		next;
 		mes "[Rebellion Special Force commander]";
@@ -9056,7 +9056,7 @@ rebel_in,91,67,3	script	Ericsson Adler#16.2rm	4_MAL_CAPTAIN,{
 	if (lebedev_quest_16_2 == 6) {
 		mes "[Detached Force commander Ericsson]";
 		mes "You... You're the adventurer who showed up with the Secret Wings.";
-		mes "What can I do for you?";
+		mes "有什麼可以為你效勞的嗎？";
 		next;
 		mes "You told him what you heard from Elena Volkova and asked him for a consultation.";
 		next;
@@ -9140,7 +9140,7 @@ rebel_in,91,67,3	script	Ericsson Adler#16.2rm	4_MAL_CAPTAIN,{
 		case 0:
 			mes "[Detached Force commander Ericsson]";
 			mes "...?";
-			mes "You...";
+			mes "你……";
 			next;
 			mes "[Detached Force commander Ericsson]";
 			mes "You are the adventurer who created a huge noise in our hideout.";
@@ -9443,7 +9443,7 @@ einbroch,162,153,3	script	Huge Tree#16.2rm	4_BULLETIN_BOARD2,{
 		mes "[Grandma Lucy]";
 		mes "At this time of year, Adler is the children who come to me always at this time of year, but this year I will not be able to candles.";
 		next;
-		if (select( "Goodbye.", "Report on Commander Ericsson and Mrs. Irene." ) == 1) {
+		if (select( "再見。", "Report on Commander Ericsson and Mrs. Irene." ) == 1) {
 			mes "[Grandma Lucy]";
 			mes "Bye. Thank you for coming all the way to this countryside.";
 			next;
@@ -10859,7 +10859,7 @@ S_Quest:
 	mes "You have brought " + .@count_req_string$ + " " + getitemname(.@item_req) + " that I asked you for? Thank you very much!";
 	mes "Are you sure you are giving them to me?";
 	next;
-	if (select( "Of course.", "Sorry. I need it." ) == 2) {
+	if (select( "當然。", "Sorry. I need it." ) == 2) {
 		mes "[Rachel Smith]";
 		mes "Yeah. I am just requesting you.";
 		mes "If you have more important thing to do, don't worry about me.";
@@ -11123,7 +11123,7 @@ rebel_in,90,40,5	script	Hogar#pa0829	4_M_MASKMAN,{
 		mes "[Hogar]";
 		mes "For the Consultation Robe and Agenda Robe, you need 20 Schwartz Honor Tokens for each slot. Are you sure you want to upgrade it?";
 		next;
-		if (select( "No", "Let's do it" ) == 1) {
+		if (select( "否", "Let's do it" ) == 1) {
 			mes "[Hogar]";
 			mes "Since I am busy, do not talk to me pointlessly from now on.";
 			close;
@@ -11198,7 +11198,7 @@ rebel_in,90,40,5	script	Hogar#pa0829	4_M_MASKMAN,{
 		mes "[Hogar]";
 		mes "You need five Schwartz Honor Tokens to upgrade a slot of Mercenary Ring type A and B equipped on your left slot. Are you sure you want to upgrade it?";
 		next;
-		if (select( "No", "Let's do it" ) == 1) {
+		if (select( "否", "Let's do it" ) == 1) {
 			mes "[Hogar]";
 			mes "Since I am busy, do not talk to me pointlessly from now on.";
 			close;
@@ -11266,7 +11266,7 @@ rebel_in,90,40,5	script	Hogar#pa0829	4_M_MASKMAN,{
 		mes "[Hogar]";
 		mes "To initialize the Consultation Robe or Agenda Robe, you need 10 Schwartz Honor Tokens. The gear itself will not be destroyed. The card you already inserted and its smelting level will be safe as well.";
 		next;
-		if (select( "No", "Let's do it" ) == 1) {
+		if (select( "否", "Let's do it" ) == 1) {
 			mes "[Hogar]";
 			mes "Since I am busy, do not talk to me pointlessly from now on.";
 			close;
@@ -11316,7 +11316,7 @@ rebel_in,90,40,5	script	Hogar#pa0829	4_M_MASKMAN,{
 		mes "[Hogar]";
 		mes "As I explained before, the initialization of rings is quite hard. ^ff0000The success rate is 80 percent.^000000 If it fails, the item is gone. Are you sure you want to do this?";
 		next;
-		if (select( "No", "Let's do it" ) == 1) {
+		if (select( "否", "Let's do it" ) == 1) {
 			mes "[Hogar]";
 			mes "Since I am busy, do not talk to me pointlessly from now on.";
 			close;
@@ -11324,7 +11324,7 @@ rebel_in,90,40,5	script	Hogar#pa0829	4_M_MASKMAN,{
 		mes "[Hogar]";
 		mes "I am telling you in advance. Every time you initialize the ring, there is a 20 percent probability of destruction. Are you sure you want to continue?";
 		next;
-		if (select( "Stop", "Continue" ) == 1) {
+		if (select( "Stop", "繼續" ) == 1) {
 			mes "[Hogar]";
 			mes "Yes. Good idea.";
 			close;
@@ -11387,7 +11387,7 @@ rebel_in,100,40,4	script	Butterfly Merchant#rebel_in	4_M_ORIENT02,{
 
 rebel_in,99,51,3	script	Imperial Operator#ext162	4_M_REPAIR,{
 	mes "[Imperial Operator]";
-	mes "Hello.";
+	mes "你好。";
 	mes "We have ^4d4dffImperial^000000 equipment that can be exchanged for " + mesitemlink( 6919, false ) + ".";
 	mes "I will guide you to exchange items according to your job.";
 	close2;
@@ -11524,7 +11524,7 @@ rebel_in,74,67,5	script	Strasse#rebel_in	4_M_TATIO,{
 	mes "You need " + .@item[.@s+1] + " Schwartz Honor Tokens.";
 	mes "Are you sure you want this?";
 	next;
-	if (select( "Yes", "No" ) == 2) {
+	if (select( "是", "否" ) == 2) {
 		mes "[Strasse]";
 		mes "Please come back after you decided.";
 		close;
@@ -11556,12 +11556,12 @@ rebel_in,104,39,5	duplicate(dummy_cloaked_npc)	Trainee#16nego02	4_M_GUNSLINGER3
 rebel_in,108,36,3	script	Master#16nego02	4_F_HUWOMAN,{
 	if (checkweight(25155,3) == 0 || (MaxWeight - Weight) < 1000) {
 		emotion ET_OHNO;
-		mes "[Master]";
+		mes "[主持人]";
 		mes "You have too many items in your inventory. Why don't you come back after making it lighter? It looks too heavy.";
 		close;
 	}
 	if (terra_gloria_main < 17) {
-		mes "[Master]";
+		mes "[主持人]";
 		mes "Authorized Personnel Only. Stay away.";
 		close;
 	}
@@ -11570,20 +11570,20 @@ rebel_in,108,36,3	script	Master#16nego02	4_F_HUWOMAN,{
 		break;
 	case 0:
 	case 1:
-		mes "[Master]";
+		mes "[主持人]";
 		mes "Adventurer, please take a good rest today. You must take of yourself.";
 		next;
-		mes "[Master]";
+		mes "[主持人]";
 		mes "I will see you tomorrow.";
 		close;
 	case 2:
-		mes "[Master]";
+		mes "[主持人]";
 		mes "Welcome back, adventurer. Did you have a good rest mentally and physically?";
 		next;
-		mes "[Master]";
+		mes "[主持人]";
 		mes "Last night, many weapons were not returned. I really have to teach these guys some lesson...";
 		next;
-		mes "[Master]";
+		mes "[主持人]";
 		mes "Anyway, I will count on you. ^0000cdGo down from Einbech and find Suspicious Heap of Earth^000000 and investigate it. Then ^0000cdbring about three broken guns^000000 please.";
 		erasequest 14612;// Time for repair
 		setquest 14611;// Gun recycling
@@ -11595,49 +11595,49 @@ rebel_in,108,36,3	script	Master#16nego02	4_F_HUWOMAN,{
 	case 0:
 		break;
 	case 1:
-		mes "[Master]";
+		mes "[主持人]";
 		mes "Ha........... There are so many guys who did not return their weapons.";
 		next;
 		emotion ET_OHNO;
 		mes "[" + strcharinfo(0) + "]";
-		mes "Well...";
+		mes "嗯……";
 		next;
-		mes "[Master]";
+		mes "[主持人]";
 		mes "Welcome, adventurer. You came back earlier than we expected. Didn't the Grudges attack you?";
 		next;
-		mes "[Master]";
+		mes "[主持人]";
 		mes "So you've brought what I told you? Let's see...";
 		next;
 		if (countitem(25153) < 3) {
-			mes "[Master]";
+			mes "[主持人]";
 			mes "Hmm.. Not enough. I asked you to bring ^0000cdthree Broken Gun^000000.";
 			next;
-			mes "[Master]";
+			mes "[主持人]";
 			mes "^0000cdGo down from Einbech^000000 and investigate ^0000cdSuspicious Heap of earth^000000 in several places. Then you can find them.";
 			next;
-			mes "[Master]";
+			mes "[主持人]";
 			mes "Since there are Grudges, I know it's not easy. But we will count on you.";
 			close;
 		}
 		if (checkquest(14611,HUNTING) != 2) {
-			mes "[Master]";
+			mes "[主持人]";
 			mes "You've brought enough broken guns. But we cannot use them.";
 			next;
-			mes "[Master]";
+			mes "[主持人]";
 			mes "I guess you have to search at least five Heap of Earth and defeat about five Grudge.";
 			next;
-			mes "[Master]";
+			mes "[主持人]";
 			mes "I know you worked hard for us to bring them. Sorry to ask you once again.";
 			close;
 		}
-		mes "[Master]";
+		mes "[主持人]";
 		mes "My god... It's amazing. You've reclaimed all these weapons in that short time. They've been hiding so many weapons everywhere.";
 		next;
-		mes "[Master]";
+		mes "[主持人]";
 		mes "Adventurer, you must be tired today. Take a rest and come back after the ^0000cddawn^000000 tomorrow.";
 		next;
-		mes "[Master]";
-		mes "Thank you so much.";
+		mes "[主持人]";
+		mes "真的非常感謝你。";
 		erasequest 14611;// Gun recycling
 		delitem 25153,3;// Broken_Gun_Wreck
 		setquest 14612;// Time for repair
@@ -11654,88 +11654,88 @@ rebel_in,108,36,3	script	Master#16nego02	4_F_HUWOMAN,{
 		mes "[" + strcharinfo(0) + "]";
 		mes "Hello? can I take a look around?";
 		next;
-		mes "[Master]";
+		mes "[主持人]";
 		mes "Oh, you are the famous adventurer.";
 		next;
 		mes "[" + strcharinfo(0) + "]";
 		mes "What am I famous for?";
 		next;
-		mes "[Master]";
+		mes "[主持人]";
 		mes "They say we had an outsider after a long time. And the outsider persuaded us to cooperate with the government.";
 		next;
 		mes "[" + strcharinfo(0) + "]";
 		mes "I haven't done so much.";
 		next;
-		mes "[Master]";
+		mes "[主持人]";
 		mes "But that's what I heard.";
 		next;
 		mes "[" + strcharinfo(0) + "]";
 		mes "By the way, what is this place? Since there are so many guns, I guess this is an armory.";
 		next;
-		mes "[Master]";
+		mes "[主持人]";
 		mes "Sort of. We lend weapons for Rebellions here.";
 		next;
 		emotion ET_QUESTION, playerattached();
 		mes "[" + strcharinfo(0) + "]";
 		mes "They have their own weapons. And you lend them more?";
 		next;
-		mes "[Master]";
+		mes "[主持人]";
 		mes "You are right. But according to the task and circumstance, sometimes we need additional weapons";
 		next;
-		mes "[Master]";
+		mes "[主持人]";
 		mes "And for newbies, we don't know which gun is suitable for each of them. So they have to try many different guns.";
 		next;
 		mes "[" + strcharinfo(0) + "]";
 		mes "So they can borrow them here.";
 		next;
-		mes "[Master]";
+		mes "[主持人]";
 		mes "Yes. They must write down the period, names and the purpose on the ledger. When returning them, they only have to sign.";
 		next;
 		mes "[" + strcharinfo(0) + "]";
 		mes "It's inconvenient. I thought you would just lend them without any procedure.";
 		next;
-		mes "[Master]";
+		mes "[主持人]";
 		mes "Originally, they used to borrow and returned guns without having to write anything. But almost nobody returned them. We have limited resources so we cannot just keep producing and purchasing our weapons.";
 		next;
-		mes "[Master]";
+		mes "[主持人]";
 		mes "That's how we developed a system like this. It's due to the guys living here.";
 		next;
 		mes "[" + strcharinfo(0) + "]";
 		mes "This is the ledger...";
 		next;
-		mes "[Master]";
+		mes "[主持人]";
 		mes "Don't scrutinize it. Just in case you forgot, you are an outsider.";
 		next;
-		mes "[Master]";
+		mes "[主持人]";
 		mes "Please keep in mind that we have been the most mysterious and exclusive organization in Schwaltzvalt lately.";
 		next;
 		mes "[" + strcharinfo(0) + "]";
 		mes "It's amazing. What are these red lines?";
 		next;
-		mes "[Master]";
+		mes "[主持人]";
 		mes "Ha.......................................";
 		emotion ET_OTL;
 		next;
-		mes "[Master]";
+		mes "[主持人]";
 		mes "Those who did not return weapons.";
 		next;
 		mes "[" + strcharinfo(0) + "]";
 		mes "So many of them.. Even if you manage it thoroughly?";
 		next;
-		mes "[Master]";
+		mes "[主持人]";
 		mes "Since these are not their private firearms, they handle them carelessly. They don't realize that they have to handle things with care.";
 		next;
-		mes "[Master]";
+		mes "[主持人]";
 		mes "Once they are broken, they must bring them here to repair. But they just throw them away. They don't bring them back here even though we give them penalty, claiming that they lost them.";
 		next;
-		mes "[Master]";
+		mes "[主持人]";
 		mes "Oh! Great! Adventurer, if you have time, could you help us?";
 		next;
 		if (select( "I always like working.", "Sorry. I can't" ) == 2) {
 			mes "[" + strcharinfo(0) + "]";
 			mes "All of a sudden? Maybe not now...";
 			next;
-			mes "[Master]";
+			mes "[主持人]";
 			mes "Well, it's not urgent. Please find them when you have time.";
 			next;
 			mes "[" + strcharinfo(0) + "]";
@@ -11745,101 +11745,101 @@ rebel_in,108,36,3	script	Master#16nego02	4_F_HUWOMAN,{
 		mes "[" + strcharinfo(0) + "]";
 		mes "All of a sudden? Well, I always like working.";
 		next;
-		mes "[Master]";
+		mes "[主持人]";
 		mes "It's good attitude. Please take a look the guys with red lines. And reclaim those weapons that they threw away.";
 		next;
-		mes "[Master]";
+		mes "[主持人]";
 		mes "While they are on mission, most of them reclaim their weapons once they are broken. By the time they arrive at Einbech, they think of me who scolds them and just throw the weapons away.";
 		next;
-		mes "[Master]";
+		mes "[主持人]";
 		mes "Sometimes I reclaim them when I have time. Sometimes I send newbies to bring the. But as you see, we have been quite busy lately.";
 		next;
-		mes "[Master]";
+		mes "[主持人]";
 		mes "And once you touch the wreckage...";
 		next;
 		mes "[" + strcharinfo(0) + "]";
 		mes "What happens?";
 		next;
 		emotion ET_KEK;
-		mes "[Master]";
+		mes "[主持人]";
 		mes "Oh... Grudges of guns come out and attack you. You have to see them yourself. Seeing is believing.";
 		next;
-		mes "[Master]";
+		mes "[主持人]";
 		mes "Go around ^0000cdseveral places in the field below Einbech ^000000 and reclaim ^0000cdBroken Guns^000000 inside Suspicious Heap of Earth.";
 		next;
-		mes "[Master]";
+		mes "[主持人]";
 		mes "Let me see from the newest one... Bring ^0000cdabout three of them^000000 please. If you bring too many of them, it will be hard to repair.";
 		setquest 14610;// Gun recycling
 		close;
 	case 1:
-		mes "[Master]";
+		mes "[主持人]";
 		mes "Welcome back. Have you brought what I ask you for?";
 		next;
 		if (countitem(25153) < 3) {
-			mes "[Master]";
+			mes "[主持人]";
 			mes "Hmm.. Not enough. I asked you to bring three Broken Gun.";
 			next;
-			mes "[Master]";
+			mes "[主持人]";
 			mes "Go down from Einbech and investigate Suspicious Heap of Earth in several places. Then you can find them.";
 			next;
-			mes "[Master]";
+			mes "[主持人]";
 			mes "Since there are Grudges, I know it's not easy. But we will count on you.";
 			close;
 		}
 		if (checkquest(14610,HUNTING) != 2) {
-			mes "[Master]";
+			mes "[主持人]";
 			mes "You've brought enough broken guns. But we cannot use them.";
 			next;
-			mes "[Master]";
+			mes "[主持人]";
 			mes "I guess you have to search at least five Heap of Earth and defeat about five Grudge.";
 			next;
-			mes "[Master]";
+			mes "[主持人]";
 			mes "I know you worked hard for us to bring them. Sorry to ask you once again.";
 			close;
 		}
-		mes "[Master]";
+		mes "[主持人]";
 		mes "You have brought enough amount. Thank you so much.";
 		next;
-		mes "[Master]";
+		mes "[主持人]";
 		mes "By the way, he should be here now.";
 		next;
 		cloakoffnpcself( "Daryl#16nego01" );
 		mes "[Daryl]";
 		mes "I'm here.";
 		next;
-		mes "[Master]";
+		mes "[主持人]";
 		mes "And your weapon?";
 		next;
 		mes "[Daryl]";
 		mes "I don't have it.";
 		next;
-		mes "[Master]";
-		mes "Why not?";
+		mes "[主持人]";
+		mes "為什麼不呢？";
 		next;
 		mes "[Daryl]";
 		mes "I lost it.";
 		next;
-		mes "[Master]";
+		mes "[主持人]";
 		mes "Heck, good job.";
 		next;
 		mes "[Daryl]";
 		mes "Well, not such a good job.";
 		next;
 		emotion ET_OK;
-		mes "[Master]";
+		mes "[主持人]";
 		mes "You did a great job. So you'll lose your weapon again, won't you?";
 		next;
 		mes "[Daryl]";
 		mes "No.";
 		next;
-		mes "[Master]";
+		mes "[主持人]";
 		mes "What did I tell you? You can lost yourself, but never lose your weapon!";
 		next;
 		mes "[Daryl]";
 		mes "Sorry.";
 		emotion ET_SORRY, getnpcid(0, "Daryl#16nego01");
 		next;
-		mes "[Master]";
+		mes "[主持人]";
 		mes "It doesn't look like an attitude of someone who's sorry. You lost something you borrowed. Now give me yours.";
 		next;
 		mes "[Daryl]";
@@ -11852,45 +11852,45 @@ rebel_in,108,36,3	script	Master#16nego02	4_F_HUWOMAN,{
 		mes "[Daryl]";
 		mes "No, you can't! I don't know who you are. But please save me!";
 		next;
-		mes "[Master]";
+		mes "[主持人]";
 		mes "Right! We have to compensate you. First, let's see who threw this away.";
 		next;
-		mes "[Master]";
+		mes "[主持人]";
 		mes "Let's see... Who threw this away..? The serial numbers are...";
 		next;
-		mes "[Master]";
+		mes "[主持人]";
 		mes "... Daryl?";
 		next;
 		mes "[Daryl]";
 		mes "Yeah, huh?";
 		next;
-		mes "[Master]";
+		mes "[主持人]";
 		mes "The weapon you borrowed last time.. You said you lost it, didn't you?";
 		next;
 		emotion ET_SCRATCH, getnpcid(0, "Daryl#16nego01");
 		mes "[Daryl]";
 		mes "My god. Why is it there...";
 		next;
-		mes "[Master]";
+		mes "[主持人]";
 		mes "You begged me for the weapon!! Just because it's not yours, you broke it like this and threw it away? Why didn't you do this to your own weapon?";
 		next;
 		mes "[Daryl]";
 		mes "My Lady!! I have to treasure it!!!";
 		next;
-		mes "[Master]";
+		mes "[主持人]";
 		mes "This is not the first time and I have the smoking gun here. You have nothing to say now!";
 		next;
-		mes "[Master]";
+		mes "[主持人]";
 		mes "We will keep your Lady for a while. You reflect on yourself in the training room for some time!";
 		next;
 		cloakoffnpcself( "Trainee#16nego01" );
 		cloakoffnpcself( "Trainee#16nego02" );
-		mes "[Master]";
+		mes "[主持人]";
 		mes "Trainees!!!";
 		npctalk "Yes!!", "Trainee#16nego01", bc_self;
 		npctalk "Yes!!", "Trainee#16nego02", bc_self;
 		next;
-		mes "[Master]";
+		mes "[主持人]";
 		mes "Come and drag him out!";
 		next;
 		mes "[Daryl]";
@@ -11905,12 +11905,12 @@ rebel_in,108,36,3	script	Master#16nego02	4_F_HUWOMAN,{
 		cloakonnpcself( "Trainee#16nego01" );
 		cloakonnpcself( "Trainee#16nego02" );
 		cloakonnpcself( "Daryl#16nego01" );
-		mes "[Master]";
+		mes "[主持人]";
 		mes "You must be so tired by now. Take some rest. Can we count on you tomorrow? If you are interested, come back to us after the dawn.";
 		emotion ET_SWEAT, playerattached();
 		next;
-		mes "[Master]";
-		mes "Thank you so much.";
+		mes "[主持人]";
+		mes "真的非常感謝你。";
 		erasequest 14610;// Gun recycling
 		setquest 14612;// Time for repair
 		delitem 25153,3;// Broken_Gun_Wreck
@@ -12303,7 +12303,7 @@ rebel_in,88,61,5	script	Rookie#16nego02	4_M_ROOKIE,{
 			mes "So you're going to the mine?";
 			next;
 			mes "[Denny]";
-			mes "No...";
+			mes "不……";
 			next;
 			mes "[" + strcharinfo(0) + "]";
 			mes "Now that you mention it... I will go. What do you need?";
@@ -13487,7 +13487,7 @@ slabw01,235,137,3	script	Suspicious cabinet#hide01	4_ENERGY_WHITE,{
 	progressbar "000000",3;
 	disablenpc();
 	enablenpc "Hiding researcher#" + strnpcinfo(2);
-	npctalk "Arrrgh!", "Hiding researcher#" + strnpcinfo(2);
+	npctalk "啊啊啊！", "Hiding researcher#" + strnpcinfo(2);
 	cutin "16loo_02.bmp",0;
 	mes "[Rookie]";
 	mes "Let me take him out!";
@@ -13768,7 +13768,7 @@ rebel_in,109,54,3	script	Jana Levedeva#16.2rm	4_F_ANYA,{
 		next;
 		npctalk "Ilya Lebedev: Don't worry, Jana.", "Ilya Lebedev#16.2rm", bc_self;
 		mes "[Ilya Lebedev]";
-		mes "Please leave.";
+		mes "請離開。";
 		mes "We don't want to talk to you any more.";
 		next;
 		mes "[" + strcharinfo(0) + "]";
@@ -13786,7 +13786,7 @@ rebel_in,109,54,3	script	Jana Levedeva#16.2rm	4_F_ANYA,{
 		mes "Ah, Ilya. That person keeps irritating me.";
 		next;
 		mes "[Ilya Lebedev]";
-		mes "Please leave.";
+		mes "請離開。";
 		mes "I won't forgive you if you distress Jana.";
 		close;
 	}
@@ -14005,7 +14005,7 @@ rebel_in,109,54,3	script	Jana Levedeva#16.2rm	4_F_ANYA,{
 		mes "I'm coming with you. I will defend you.";
 		next;
 		mes "[Ilya Lebedev]";
-		mes "Thank you...";
+		mes "謝謝……";
 		mes "...I hope Jana cheers up.";
 		erasequest 16018;// Encourage instead of punishment
 		setquest 16019;// Elena Volkova's Solution

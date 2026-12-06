@@ -107,7 +107,7 @@ que_job01,75,96,3	script	Guild Member#3rdgc01	997,{
 			mes "[Ahcart]";
 			mes "Hmm, you are my peer.";
 			mes "I'm Ahcart. I'm from Veins.";
-			mes "Hmm...";
+			mes "嗯……";
 			next;
 			mes "[Ahcart]";
 			mes "Of course, a chapter of the assassin guild is not only in Morocc. If you have a chance to go there, visit there.";
@@ -117,7 +117,7 @@ que_job01,75,96,3	script	Guild Member#3rdgc01	997,{
 		}
 		mes "[A man of a sharp impression]";
 		mes "....";
-		mes "What the...?";
+		mes "什麼……？";
 		mes "You are not an assassin.";
 		close;
 	} else if (job_3rd_gc == 1) {
@@ -233,7 +233,7 @@ function	script	func_3rdgc	{
 		}
 	}
 	mes .@n$;
-	mes "Umm...";
+	mes "嗯……";
 	mes "Do I need more information? I think something more is needed.";
 	close;
 }
@@ -389,7 +389,7 @@ job3_guil01,82,95,3	script	Daora#3rdgc02	940,{
 			mes "Go to the master's room.";
 			close;
 		} else if (job_3rd_gc > 4 && job_3rd_gc < 18) {
-			mes "What do you need?";
+			mes "你需要什麼？";
 			mes "We don't sell to anyone who has started the special task.";
 			next;
 			switch(select("....:Give me 1 glass.:Then, can you give milk?")) {
@@ -635,7 +635,7 @@ job3_guil01,82,95,3	script	Daora#3rdgc02	940,{
 						mes "[Daora]";
 						mes "It's a symbol of shrines";
 						mes "and has a showy pattern.";
-						mes "Hmm...";
+						mes "嗯……";
 						next;
 						mes "[Daora]";
 						mes "So, you want to know this key's use?";
@@ -687,7 +687,7 @@ job3_guil01,82,95,3	script	Daora#3rdgc02	940,{
 						next;
 						mes "[Daora]";
 						mes "The location?";
-						mes "Well...";
+						mes "嗯……";
 						mes "It's in the northwest field of Veins.";
 						mes "You can go through a narrow road to northeast.";
 						setquest 7095;
@@ -914,7 +914,7 @@ job3_guil01,16,20,4	script	Mayshell#3rdgc03	894,{
 		mes "She may be helpful to you.";
 		close;
 	} else if (job_3rd_gc == 14) {
-		mes "Welcome.";
+		mes "歡迎光臨。";
 		mes "How was your day?";
 		mes "I heard about your activity.";
 		next;
@@ -1136,7 +1136,7 @@ ve_in,228,108,3	script	Waitress#3rdgc04	80,{
 					close;
 				}
 			} else {
-				mes "Welcome.";
+				mes "歡迎光臨。";
 				mes "Are you ready to order?";
 				next;
 				switch(select("You are...:Your name is..?:Water, please.")) {
@@ -1225,7 +1225,7 @@ ve_in,228,108,3	script	Waitress#3rdgc04	80,{
 					close;
 				}
 			} else {
-				mes "Welcome.";
+				mes "歡迎光臨。";
 				mes "Are you ready to order?";
 				next;
 				switch(select("Suspicious people?:Which one is the best food?")) {
@@ -1447,7 +1447,7 @@ ve_in,246,303,3	script	Young Merchant#3rdgc05	930,{
 				}
 			} else {
 				mes "[Young Merchant]";
-				mes "What's wrong?";
+				mes "怎麼了？";
 				mes "I'm a merchant, but not a retail merchant.";
 				mes "If you want to buy things, go to the others.";
 				next;
@@ -1651,7 +1651,7 @@ veins,291,215,3	script	Vigilante#3rdgc06	939,{
 			} else {
 				mes "[Trovan]";
 				mes "I'm Trovan, a guard of Veins.";
-				mes "What's wrong?";
+				mes "怎麼了？";
 				next;
 				switch(select("Is there a wanted man?:Nothing.")) {
 				case 1:
@@ -1661,7 +1661,7 @@ veins,291,215,3	script	Vigilante#3rdgc06	939,{
 					next;
 					mes "[Trovan]";
 					mes "Did you find any suspicious people entering this village lately?";
-					mes "Umm...";
+					mes "嗯……";
 					next;
 					mes "[Trovan]";
 					mes "Recently, there's been a man in this village wearing a hood.";
@@ -1810,7 +1810,7 @@ veins,187,143,5	script	Peddler#3rdgc07	892,{
 }
 
 veins,235,126,3	script	Old Man#3rdgc07	945,{
-	mes "[Old Man]";
+	mes "[老人]";
 	if (job_3rd_gc < 6) {
 		mes "Haha... I can remember my past when I see a young adventurer like you...";
 		close2;
@@ -1838,50 +1838,50 @@ veins,235,126,3	script	Old Man#3rdgc07	945,{
 				next;
 				switch(select("Suspicious person...:You look good.")) {
 				case 1:
-					mes "[Old Man]";
+					mes "[老人]";
 					mes "A suspicious person?";
 					mes "Well, Trovan may know more about her than me.";
 					close;
 				case 2:
-					mes "[Old Man]";
+					mes "[老人]";
 					mes "Thanks anyway.";
 					mes "I'll just sit down here...";
 					next;
-					mes "[Old Man]";
+					mes "[老人]";
 					mes "I look around at people who pass by here all the time.";
 					mes "I can find out where they're from easily by watching what they wear.";
 					next;
-					mes "[Old Man]";
+					mes "[老人]";
 					mes "I can't forget her at all because of her funny outfit.";
 					mes "It's not difficult to forget a person wearing a formal dress.";
 					next;
 					select("Then what's funny?");
-					mes "[Old Man]";
+					mes "[老人]";
 					mes "Umm, this village is not funny anymore.";
 					mes "I know everything~ I even found out everyone's job.";
 					next;
-					mes "[Old Man]";
+					mes "[老人]";
 					mes "But...";
 					mes "Recently, a girl showed up.";
 					mes "In the morning, she buys some food from a peddler and then disappears.";
 					next;
-					mes "[Old Man]";
+					mes "[老人]";
 					mes "And in the afternoon she usually buys the necessities of life.";
 					mes "A little bit at a time.";
 					mes "And then she goes somewhere after...";
 					next;
-					mes "[Old Man]";
+					mes "[老人]";
 					mes "I figure that she must be preparing something.";
 					mes "If she buys a lot of stuff, then she can be found easily.";
 					next;
-					mes "[Old Man]";
+					mes "[老人]";
 					mes "I think she stocks up heavily on foods that help during battles.";
 					next;
-					mes "[Old Man]";
+					mes "[老人]";
 					mes "She just recently started this routine.";
 					mes "Is she a newcomer?";
 					next;
-					mes "[Old Man]";
+					mes "[老人]";
 					mes "I'm going to watch you for a while.";
 					mes "Ah, why am I bothering you with this story?";
 					setquest 7116;
@@ -1903,10 +1903,10 @@ veins,235,126,3	script	Old Man#3rdgc07	945,{
 		mes "You want to know something?";
 		mes "We have a marvelous girl in our village.";
 		next;
-		mes "[Old Man]";
+		mes "[老人]";
 		mes "I don't know what kind of gift she has, but she knows how to find people.";
 		next;
-		mes "[Old Man]";
+		mes "[老人]";
 		mes "If you want to find her, ask that kid.";
 		close;
 	} else {
@@ -2016,7 +2016,7 @@ veins,223,180,3	script	Girl#3rdgc09	941,{
 					mes "Got it!";
 					mes "I know her.";
 					mes "Her name is ^4d4dffEstillda^000000.";
-					mes "Right?";
+					mes "對吧？";
 					next;
 					mes "[Melissa]";
 					mes "Why are you looking for her? Is she your friend?";
@@ -2053,7 +2053,7 @@ veins,223,180,3	script	Girl#3rdgc09	941,{
 					}
 				} else {
 					mes "[Melissa]";
-					mes "Umm...";
+					mes "嗯……";
 					mes "That person who has those characteristics is...";
 					next;
 					mes "[Melissa]";
@@ -2111,7 +2111,7 @@ OnTouch:
 				next;
 				mes "[Estillda]";
 				mes "Ahhhh!";
-				mes "Who are you?";
+				mes "你是誰？";
 				mes "What are you doing?";
 				next;
 				if(select("Who sent you?:Who's from Rachel?") == 2) {
@@ -2158,7 +2158,7 @@ OnTouch:
 				next;
 				mes "[Estillda]";
 				mes "You promise, right?";
-				mes "How can I help you?";
+				mes "有什麼需要我幫忙的嗎？";
 				next;
 				select("When are you supposed to meet?");
 				mes "[Estillda]";
@@ -2192,7 +2192,7 @@ OnTouch:
 				close;
 			}
 		} else {
-			mes "An error has occurred.";
+			mes "發生錯誤。";
 			mes "Please contact the GM team to fix this situation.";
 			close;
 		}
@@ -2360,7 +2360,7 @@ OnTouch_:
 			mes "I have enough time for meeting.";
 			close;
 		} else {
-			mes "An error has occurred.";
+			mes "發生錯誤。";
 			mes "Contact the GM team to resolve the situation.";
 			close;
 		}
@@ -2443,7 +2443,7 @@ OnTouch_:
 	mes "[A man with black clothes]";
 	mes "Who... who are you?!";
 	mes "A... Assassin Guild?!";
-	mes "What?!";
+	mes "什麼？！";
 	mes "When did I give you a clue?!";
 	next;
 	select("You lost your head...");
@@ -2456,7 +2456,7 @@ OnTouch_:
 	mes "You... I'll make you close your eyes forever!";
 	next;
 	mes "["+strcharinfo(0)+"]";
-	mes "What?!";
+	mes "什麼？！";
 	close2;
 	donpcevent "A man with black clothes::OnDisable";
 	monster "job3_guil02",51,43,"Dandelion",2031,1,"A man with black clothes::OnMyMobDead";
@@ -2643,7 +2643,7 @@ ra_in01,175,196,3	script	Oresa Rava#3rdgc13	866,{
 		next;
 		select("That should be enough.");
 		mes "[Oresa Rava]";
-		mes "Are you sure?";
+		mes "你確定嗎？";
 		mes "You are so kind.";
 		mes "Send over that key.";
 		next;
@@ -3484,7 +3484,7 @@ job3_guil03,111,51,7	script	Priest from Rachel	928,{
 		monster "job3_guil03",111,51,"Priest from Rachel",2030,1,"Priest from Rachel::OnMyMobDead";
 		close;
 	}
-	mes "Who are you?";
+	mes "你是誰？";
 	mes "Get out of here.";
 	close2;
 	warp "ve_fild02",330,379;	//Pre-RE: ve_fild05 (341,303)
@@ -3710,7 +3710,7 @@ job3_guil01,148,53,3	script	Bercasell#3rdgc16	467,{
 				}
 			}
 			mes "......";
-			mes "What can I do for you?";
+			mes "有什麼可以為你效勞的嗎？";
 			next;
 			switch(select("I want to be a Guillotine.:Nothing.")) {
 			case 1:
@@ -3850,7 +3850,7 @@ OnTouch:
 
 job3_guil02,1,3,0	script	#GMhelper01_gc	844,{
 	callfunc "F_GM_NPC";
-	mes "What can I do for you?";
+	mes "有什麼可以為你效勞的嗎？";
 	next;
 	if (callfunc("F_GM_NPC",1854,0) == 1) {
 		set .@room01, $@3rdgc_room01;
@@ -3889,7 +3889,7 @@ job3_guil02,1,3,0	script	#GMhelper01_gc	844,{
 
 job3_guil03,1,8,0	script	#GMhelper02_gc	844,{
 	callfunc "F_GM_NPC";
-	mes "What can I do for you?";
+	mes "有什麼可以為你效勞的嗎？";
 	next;
 	if (callfunc("F_GM_NPC",1854,0) == 1) {
 		set .@room02, $@3rdgc_room02;

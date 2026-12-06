@@ -34,7 +34,7 @@ um_fild01,34,281,5	script	Lilla#Dryad_Hunt	724,{
 				mes "Are you sure that you want to stop hunting?";
 				mes "Any progress that you've made will be erased";
 				next;
-				switch(select("Yes:No")) {
+				switch(select("是:否")) {
 				case 1:
 					mes "[Lilla]";
 					mes "Ok then, well come back here if you change your mind.";
@@ -74,7 +74,7 @@ um_fild01,34,281,5	script	Lilla#Dryad_Hunt	724,{
 				mes "Are you sure that you want to stop hunting?";
 				mes "Any progress that you've made will be erased";
 				next;
-				switch(select("Yes:No")) {
+				switch(select("是:否")) {
 				case 1:
 					mes "[Lilla]";
 					mes "Ok then, well come back here if you change your mind.";
@@ -115,7 +115,7 @@ um_fild01,34,281,5	script	Lilla#Dryad_Hunt	724,{
 				mes "Are you sure that you want to stop hunting?";
 				mes "Any progress that you've made will be erased";
 				next;
-				switch(select("Yes:No")) {
+				switch(select("是:否")) {
 				case 1:
 					mes "[Lilla]";
 					mes "Ok then, well come back here if you change your mind.";

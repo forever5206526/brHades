@@ -213,7 +213,7 @@ hu_in01,387,245,0	script	Allen Schuwell	849,2,2,{
 			close;
 		} else if (hg_herb == 4) {
 			mes "[Allen]";
-			mes "No...!";
+			mes "不……！";
 			mes "There's a light at the";
 			mes "the end of the tunnel!";
 			mes "Please, adventurer! C-come";
@@ -300,7 +300,7 @@ hu_in01,387,245,0	script	Allen Schuwell	849,2,2,{
 			mes "^333333*Gulp gulp gulp*^000000";
 			next;
 			mes "[Allen]";
-			mes "W-wait...";
+			mes "等、等等……";
 			mes "Something's not";
 			mes "right. Bunkoll A";
 			mes "doesn't taste like this...";
@@ -564,7 +564,7 @@ OnTouch_:
 			mes "the pages are old and worn.^000000";
 			next;
 			mes "[" +strcharinfo(0)+ "]";
-			mes "Let's see, let's see...";
+			mes "讓我看看，讓我看看……";
 			mes "Rekenber Corporation...";
 			mes "Something about the Slums....";
 			mes "Enormous funds... Experiments.";
@@ -615,7 +615,7 @@ OnTouch_:
 			mes "the pages are old and worn.^000000";
 			next;
 			mes "[" +strcharinfo(0)+ "]";
-			mes "Let's see, let's see...";
+			mes "讓我看看，讓我看看……";
 			mes "Rekenber Corporation...";
 			mes "Something about the Slums....";
 			mes "Enormous funds... Experiments.";
@@ -668,7 +668,7 @@ OnTouch_:
 			mes "the pages are old and worn.^000000";
 			next;
 			mes "[" +strcharinfo(0)+ "]";
-			mes "Let's see, let's see...";
+			mes "讓我看看，讓我看看……";
 			mes "Rekenber Corporation...";
 			mes "Something about the Slums....";
 			mes "Enormous funds... Experiments.";
@@ -770,7 +770,7 @@ ein_in01,16,36,3	script	Morriphen	86,{
 			mes "*Cough-cough-cooooooough!*^000000";
 			next;
 			mes "["+strcharinfo(0)+"]";
-			mes "Hmm...";
+			mes "嗯……";
 			mes "What should I do?";
 			next;
 			switch(select("Leave him:Help him")) {
@@ -782,7 +782,7 @@ ein_in01,16,36,3	script	Morriphen	86,{
 				mes "way that I can help you...";
 				next;
 				mes "[Morriphen]";
-				mes "^333333*Cough cough*^000000";
+				mes "^333333*咳咳*^000000";
 				mes "Don't worry, I'll be";
 				mes "just fine. You take care";
 				mes "of yourself, you hear?";
@@ -794,7 +794,7 @@ ein_in01,16,36,3	script	Morriphen	86,{
 				mes "you'll be alright?";
 				next;
 				mes "[Morriphen]";
-				mes "^333333*Cough cough*^000000";
+				mes "^333333*咳咳*^000000";
 				mes "Don't worry, I'll be";
 				mes "just fine. You take care";
 				mes "of yourself, you hear?";
@@ -1002,7 +1002,7 @@ ein_in01,16,36,3	script	Morriphen	86,{
 		mes "your humble servant from now on. What is your command, oh master?";
 		next;
 		mes "["+strcharinfo(0)+"]";
-		mes "That's...";
+		mes "那是……";
 		mes "That's going too far.";
 		mes "Becoming my servant for";
 		mes "life isn't necessary, you know.";
@@ -1260,7 +1260,7 @@ hu_in01,326,307,3	script	Siria	90,{
 	if (hg_bio == 1) {
 		mes "[Siria]";
 		mes "Oh, hello there.";
-		mes "Can I help you";
+		mes "有什麼我能";
 		mes "with anything?";
 		mes "It looks like you want";
 		mes "to ask me something...";
@@ -1317,7 +1317,7 @@ hu_in01,326,307,3	script	Siria	90,{
 		mes "to sweat profusely.^000000";
 		next;
 		mes "["+strcharinfo(0)+"]";
-		mes "Um...";
+		mes "嗯……";
 		mes "Are you feeling";
 		mes "alright? You're not";
 		mes "sick too, are you?";
@@ -1343,7 +1343,7 @@ hu_in01,326,307,3	script	Siria	90,{
 		mes "Morriphen can trust you";
 		mes "to come here, then I'll";
 		mes "trust you too. ^333333*Cough*^000000";
-		mes "Thank you so much...";
+		mes "非常感謝你……";
 		set hg_bio,2;
 		changequest 11009,11010;
 		close;
@@ -1429,7 +1429,7 @@ hu_in01,326,307,3	script	Siria	90,{
 	} else if (hg_bio == 9) {
 		mes "[Siria]";
 		mes "Oh, welcome~";
-		mes "Thank you so much";
+		mes "非常感謝你";
 		mes "for helping me and";
 		mes "Morriphen. You've been";
 		mes "a real godsend, you know?";
@@ -1437,7 +1437,7 @@ hu_in01,326,307,3	script	Siria	90,{
 	} else {
 		mes "[Siria]";
 		mes "Oh, hello there.";
-		mes "Can I help you";
+		mes "有什麼我能";
 		mes "with anything?";
 		close;
 	}
@@ -2066,7 +2066,7 @@ hugel,70,137,5	script	Shede	879,{
 		mes "[Shede]";
 		mes "Oh! You came back earlier than I thought.";
 		mes "Now, I can bake the Mushroom Flavor Cookies for uncle Hollun.";
-		mes "Thank you so much.";
+		mes "真的非常感謝你。";
 		emotion ET_SMILE;
 		set hg_tre,40;
 		close2;
@@ -2076,7 +2076,7 @@ hugel,70,137,5	script	Shede	879,{
 		mes "[Shede]";
 		mes "Oh! You came back earlier than I thought.";
 		mes "Now, I can bake the best cookies of mine and compete with Agette!";
-		mes "Thank you so much.";
+		mes "真的非常感謝你。";
 		emotion ET_SMILE;
 		set hg_tre,40;
 		close2;
@@ -2086,7 +2086,7 @@ hugel,70,137,5	script	Shede	879,{
 		mes "[Shede]";
 		mes "Oh! You came back earlier than I thought.";
 		mes "Now, I can bake Devil's Cookies to confess my love to the gentleman.";
-		mes "Thank you so much.";
+		mes "真的非常感謝你。";
 		emotion ET_SMILE;
 		next;
 		mes "["+strcharinfo(0)+"]";
@@ -2153,7 +2153,7 @@ hu_in01,256,40,3	script	Herico	897,{
 		mes "The weather is beautiful today. *Sigh* But my body aches too badly to go out...";
 		next;
 		mes "["+strcharinfo(0)+"]";
-		mes "Hello!";
+		mes "你好！";
 		next;
 		mes "[Herico]";
 		mes "Shede?";
@@ -2961,7 +2961,7 @@ lhz_in03,39,44,3	script	Enquro Carson	97,{
 			mes "I don't know if they are still alive or not...";
 			next;
 			mes "["+strcharinfo(0)+"]";
-			mes "Thank you so much!";
+			mes "真的非常感謝你！";
 			next;
 			mes "[Enquro Carson]";
 			mes "Wait, wait, I didn't say that I would release their information yet.";
@@ -3085,7 +3085,7 @@ hu_in01,310,380,5	script	Girl#hugel	891,{
 		mes "There is no man named Wintzil Trony.";
 		next;
 		mes "["+strcharinfo(0)+"]";
-		mes "Huh?";
+		mes "咦？";
 		next;
 		mes "[Girl]";
 		mes "I am the Wintzil Trony.";
@@ -4423,7 +4423,7 @@ hugel,191,172,3	script	Manainne	892,1,{
 		mes "can fly freely in my arms...''";
 		next;
 		mes "[El Schatt]";
-		mes "Huh...?!";
+		mes "咦……？！";
 		next;
 		mes "[Manainne]";
 		mes "''My soul is just";
@@ -4936,7 +4936,7 @@ hugel,107,67,3	script	Torpy	706,{
 					mes "for your parents. I'm";
 					mes "sure that I can find at";
 					mes "least one of them just";
-					mes "outside of town.";
+					mes "城鎮外處理。";
 					set hg_ubu01,1;
 					setquest 12044;
 					close;
@@ -5575,7 +5575,7 @@ hu_in01,15,372,3	script	Cellette Lavit	74,{
 				} else {
 					mes "[Cellette]";
 					mes "Oh, what's this?";
-					mes "You don't have enough";
+					mes "你的數量不足";
 					mes "money? Well, come back";
 					mes "after you save 100 zeny.";
 					mes "That's a really good price";
@@ -6511,7 +6511,7 @@ que_bingo,53,190,7	script	Eukran	778,{
 		mes "in the bingo room?";
 		mes "I hope you enjoyed";
 		mes "the game. Now, can";
-		mes "I help you with anything?";
+		mes "什麼需要我幫忙的嗎？";
 		next;
 		select("Talk about Euslan");
 		mes "^3355FFYou tell Eukran about his";
@@ -6564,7 +6564,7 @@ OnTouch:
 		mes "seen anything that even";
 		mes "resembles real results!";
 		next;
-		mes "[Young Man]";
+		mes "[年輕男子]";
 		mes "I'm telling you, this isn't";
 		mes "like the last project. There's";
 		mes "no other way around it, it's";
@@ -6578,7 +6578,7 @@ OnTouch:
 		mes "can you really afford to wait";
 		mes "this long? Think about it.";
 		next;
-		mes "[Young Man]";
+		mes "[年輕男子]";
 		mes "......";
 		mes ".........";
 		mes "............";
@@ -6590,7 +6590,7 @@ OnTouch:
 		mes "And your own sake.";
 		mes "Catch my meaning?";
 		next;
-		mes "[Young Man]";
+		mes "[年輕男子]";
 		mes "...I understand.";
 		next;
 		mes "^3355FFYou hear the sound of";
@@ -6620,7 +6620,7 @@ OnInit:
 
 odin_tem01,130,134,4	script	Young Man#Hu_Quest	774,{
 	if (hg_ma1 == 8) {
-		mes "[Young Man]";
+		mes "[年輕男子]";
 		mes "Hm? Oh, an adventurer.";
 		mes "There's more and more";
 		mes "of you coming to visit this";
@@ -6878,7 +6878,7 @@ OnTouch:
 		mes "know when you";
 		mes "want him dead.";
 		mes "Then I'll kill him.";
-		mes "No problem.";
+		mes "沒問題。";
 		next;
 		mes "^3355FFThis isn't good!";
 		mes "Thierry's in danger, so";
@@ -6925,7 +6925,7 @@ hugel,56,104,3	script	Kurupe	709,3,3,{
 			close;
 		case 2:
 			mes "[Kurupe]";
-			mes "N-no...!";
+			mes "不、不行……！";
 			mes "If I can't find";
 			mes "Burupu, then there's no";
 			mes "way I'd be able to deliver";
@@ -7701,13 +7701,13 @@ hu_in01,19,161,0	script	Alex	803,{
 		mes "[Alex]";
 		mes "Whatever you're";
 		mes "trying to sell me,";
-		mes "I'm not interested!";
+		mes "我沒興趣！";
 		mes "Now get out of here!";
 		close;
 	} else if (hg_odin == 1) {
 		cutin "hu_alex01.bmp",2;
 		mes "[Alex]";
-		mes "Huh...?";
+		mes "咦……？";
 		mes "What do you want?";
 		next;
 		switch(select("Excuse me...:I saw the recruitment notice and...")) {
@@ -7715,7 +7715,7 @@ hu_in01,19,161,0	script	Alex	803,{
 			mes "[Alex]";
 			mes "Whatever you're";
 			mes "trying to sell me,";
-			mes "I'm not interested!";
+			mes "我沒興趣！";
 			mes "Now get out of here!";
 			close2;
 			cutin "",255;
@@ -7901,7 +7901,7 @@ hu_in01,19,161,0	script	Alex	803,{
 		case 1:
 			cutin "hu_alex02.bmp",2;
 			mes "[Alex]";
-			mes "Wh-what?!";
+			mes "什、什麼？！";
 			mes "You came here just to";
 			mes "tell me that? Come back";
 			mes "when you're done and";
@@ -8131,7 +8131,7 @@ hu_in01,14,11,4	script	Laura	70,{
 		next;
 		emotion ET_SMILE, getnpcid(0, "Ashe");
 		mes "[Ashe]";
-		mes "Hello!";
+		mes "你好！";
 		next;
 		mes "[Laura]";
 		mes "As you may already know,";
@@ -8180,7 +8180,7 @@ hu_in01,14,11,4	script	Laura	70,{
 			if(select("But you can't pay me.:Alright, I'll do it.") == 1) {
 				cutin "hu_laura04.bmp",2;
 				mes "[Laura]";
-				mes "You're right.";
+				mes "你說得對。";
 				mes "It's like I said";
 				mes "before. I don't have";
 				mes "anything to pay you.";
@@ -8265,7 +8265,7 @@ hu_in01,14,11,4	script	Laura	70,{
 			next;
 			emotion ET_SMILE, getnpcid(0, "Ashe");
 			mes "[Ashe]";
-			mes "Hello!";
+			mes "你好！";
 			next;
 			mes "[Laura]";
 			mes "If you'd rather do";
@@ -8363,7 +8363,7 @@ hu_in01,14,11,4	script	Laura	70,{
 		next;
 		select("Yeah, yeah, whatever.:I see.:You're right, Ma'am.");
 		mes "[Laura]";
-		mes "Well, then.";
+		mes "那麼，";
 		mes "Did you happen to";
 		mes "find anything while";
 		mes "you were there?";
@@ -8864,7 +8864,7 @@ hu_in01,14,11,4	script	Laura	70,{
 	} else if (hg_odin == 20) {
 		cutin "hu_laura01.bmp",2;
 		mes "[Laura]";
-		mes "I wonder...";
+		mes "真不知道……";
 		mes "What could be going on?";
 		mes "Hopefully I'll be able";
 		mes "to find the answers...";
@@ -9132,7 +9132,7 @@ hu_in01,159,84,3	script	Laura#2	70,{
 		cutin "hu_laura03.bmp",2;
 		emotion ET_FRET, getnpcid(0, "Laura#2");
 		mes "[Laura]";
-		mes "Wh-what...?!";
+		mes "什、什麼……？！";
 		mes "Does this mean";
 		mes "that everyone has";
 		mes "had me fooled this";
@@ -9199,7 +9199,7 @@ hu_in01,159,84,3	script	Laura#2	70,{
 		next;
 		emotion ET_HUK, getnpcid(0, "Julian#2");
 		mes "[Julian]";
-		mes "What...?";
+		mes "什麼……？";
 		mes "Argh, that's--!";
 		next;
 		emotion ET_ANGER, getnpcid(0, "Laura#2");
@@ -9281,7 +9281,7 @@ hu_in01,159,84,3	script	Laura#2	70,{
 		cutin "hu_laura03.bmp",2;
 		emotion ET_FRET, getnpcid(0, "Laura#2");
 		mes "[Laura]";
-		mes "Hah...!";
+		mes "哈……！";
 		mes "Did you...";
 		mes "Just hit me?";
 		next;
@@ -9300,7 +9300,7 @@ hu_in01,158,84,5	duplicate(Laura#2)	Alex#2	803
 hu_in01,162,85,4	script	Ashe#2	95,{
 	if (hg_odin == 22 || hg_odin == 23) {
 		mes "[Ashe]";
-		mes "This...";
+		mes "這個……";
 		mes "This doesn't";
 		mes "look good at all!";
 		close;
@@ -9465,7 +9465,7 @@ OnTouch_:
 		mes "organization that's scattered";
 		mes "now, but some of the members";
 		mes "are still active. Just consider us enemies of Rekenber Corporation";
-		mes "in the Schwarzwald Republic.";
+		mes "提供傳送服務。";
 		next;
 		mes "[???]";
 		mes "Everything you saw and";
@@ -9799,7 +9799,7 @@ OnTouch_:
 					mes "^FF0000Thud!^000000";
 					next;
 					mes "["+strcharinfo(0)+"]";
-					mes "What...?";
+					mes "什麼……？";
 					mes "What was";
 					mes "that noise?!";
 					next;
@@ -9838,7 +9838,7 @@ que_hugel,163,178,0	script	object#3	139,3,3,{
 OnTouch_:
 	if (hg_odin == 22) {
 		mes "["+strcharinfo(0)+"]";
-		mes "Huh?";
+		mes "咦？";
 		mes "What's happening?";
 		next;
 		mes "["+strcharinfo(0)+"]";

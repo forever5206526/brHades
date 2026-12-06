@@ -1,9 +1,12 @@
 // Copyright (c) rAthena Dev Teams - Licensed under GNU GPL
 // For more information, see LICENCE in the main folder
 
+#include "encoding.hpp"
 #include "socket.hpp"
 
 #include <cstdlib>
+#include <sstream>
+#include <string>
 
 #ifdef WIN32
 	#include "winapi.hpp"
@@ -629,7 +632,7 @@ int32 make_connection(uint32 ip, uint16 port, bool silent,int32 timeout) {
 	remote_address.sin_port        = htons(port);
 
 	if( !silent )
-		ShowStatus("Conectando a %d.%d.%d.%d:%i\n", CONVIP(ip), port);
+		ShowStatus("正在連線至 %d.%d.%d.%d:%i\n", CONVIP(ip), port);
 #ifdef WIN32
 	// On Windows we have to set the socket non-blocking before the connection to make timeout work. [Lemongrass]
 	set_nonblocking(fd, 1);
@@ -1296,16 +1299,20 @@ int32 access_ipmask(const char* str, AccessControl* acc)
 int32 socket_config_read(const char* cfgName)
 {
 	char line[1024],w1[1024],w2[1024];
-	FILE *fp;
-
-	fp = fopen(cfgName, "r");
-	if(fp == nullptr) {
-		ShowError("File not found: %s\n", cfgName);
+	std::string fileText;
+	if (!hadepanda_read_text_file(cfgName, fileText)) {
+		ShowError("無法讀取或辨識設定檔：%s\n", cfgName);
 		return 1;
 	}
+	std::istringstream stream(fileText);
+	std::string rawLine;
 
-	while(fgets(line, sizeof(line), fp))
-	{
+	while (std::getline(stream, rawLine)) {
+		if (rawLine.size() >= sizeof(line)) {
+			ShowWarning("設定檔 %s 存在過長的資料行，已略過。\n", cfgName);
+			continue;
+		}
+		safestrncpy(line, rawLine.c_str(), sizeof(line));
 		if(line[0] == '/' && line[1] == '/')
 			continue;
 		if(sscanf(line, "%1023[^:]: %1023[^\r\n]", w1, w2) != 2)
@@ -1365,7 +1372,6 @@ int32 socket_config_read(const char* cfgName)
 			ShowWarning("Unknown setting '%s' in file %s\n", w1, cfgName);
 	}
 
-	fclose(fp);
 	return 0;
 }
 
@@ -1585,20 +1591,20 @@ void socket_init(void)
 #ifndef SOCKET_EPOLL
 	// Select based Event Dispatcher:
 	sFD_ZERO(&readfds);
-	ShowInfo( "Server uses '" CL_WHITE "select" CL_RESET "' as event dispatcher\n" );
+	ShowInfo( "伺服器使用「" CL_WHITE "select" CL_RESET "」作為事件分派器。\n" );
 #else
 	// Epoll based Event Dispatcher
 	epfd = epoll_create( MAXCONN ); // 2.6.8 or newer ignores the expected socket amount argument
 
 	if( epfd == SOCKET_ERROR ){
-		ShowError( "Failed to create epoll event dispatcher: %s\n", error_msg() );
+		ShowError( "無法建立 epoll 事件分派器：%s\n", error_msg() );
 		exit( EXIT_FAILURE );
 	}
 
 	memset( &epevent, 0x00, sizeof( struct epoll_event ) );
 	epevents = (struct epoll_event *)aCalloc( epoll_maxevents, sizeof( struct epoll_event ) );
 
-	ShowInfo( "Server uses '" CL_WHITE "epoll" CL_RESET "' with up to " CL_WHITE "%d" CL_RESET " events per cycle as event dispatcher\n", epoll_maxevents );
+	ShowInfo( "伺服器使用「" CL_WHITE "epoll" CL_RESET "」事件分派器，每個處理週期最多處理 " CL_WHITE "%d" CL_RESET " 個事件。\n", epoll_maxevents );
 #endif
 
 #if defined(SEND_SHORTLIST)
@@ -1621,7 +1627,7 @@ void socket_init(void)
 	add_timer_interval(gettick()+1000, connect_check_clear, 0, 0, 5*60*1000);
 #endif
 
-	ShowInfo("Server supports up to '" CL_WHITE "%u" CL_RESET "' concurrent connections.\n", rlim_cur);
+	ShowInfo("伺服器最多支援 '" CL_WHITE "%u" CL_RESET "' 個同時連線。\n", rlim_cur);
 }
 
 

@@ -19,27 +19,27 @@
 yuno,1,1,0	script	Festival Manager#gq_fes0	891,{
 	callfunc "F_GM_NPC";
 	mes "[Festival Manager]";
-	mes "I am the festival NPC manager for the God SE quest.";
-	mes "Please enter your password.";
+	mes "我是 God SE 任務的祭典 NPC 管理員。";
+	mes "請輸入密碼。";
 	next;
 	if (callfunc("F_GM_NPC","07godsefes",1) == 0) {
 		mes "[Festival Manager]";
-		mes "Password is incorrect.";
+		mes "密碼錯誤。";
 		close;
 	}
 	mes "[Festival Manager]";
-	mes "What would you like to do?";
+	mes "你想進行什麼操作？";
 	next;
-	switch(select("Disable festival NPCs:Enable festival NPCs")) {
+	switch(select("停用祭典 NPC：啟用祭典 NPC")) {
 	case 1:
 		mes "[Festival Manager]";
-		mes "Ending festivals and disabling NPCs.";
+		mes "結束祭典並停用 NPC。";
 		donpcevent "Rmimi Ravies#gq_fes01::Onover";
 		donpcevent "Rmimi Ravies#gq_fes01::Onover";
 		close;
 	case 2:
 		mes "[Festival Manager]";
-		mes "Resetting festivals and enabling NPCs.";
+		mes "重設祭典並啟用 NPC。";
 		donpcevent "Rmimi Ravies#gq_fes01::Onover";
 		donpcevent "Rmimi Ravies#gq_fes01::OnEnable";
 		close;
@@ -49,107 +49,107 @@ yuno,1,1,0	script	Festival Manager#gq_fes0	891,{
 yuno,118,192,5	script	Rmimi Ravies#gq_fes01	891,{
 	if (countitem(7840) > 0) {
 		mes "[Rmimi Ravies]";
-		mes "This is the flower.";
-		mes "This is just a formality, but let me check your qualifications.";
+		mes "這就是那朵花。";
+		mes "雖然只是例行確認，但我還是先檢查一下你的資格。";
 		next;
 		if (is_guild_leader() == true) {
 			mes "[Rmimi Ravies]";
-			mes "Your qualification is verified as a Guild master.";
+			mes "已確認你的資格：公會會長。";
 			next;
 			mes "[Rmimi Ravies]";
-			mes "I wonder if you know what this flower's use is... Let me explain it to you.";
+			mes "不知道你是否了解這朵花的用途……讓我向你說明。";
 			next;
 			mes "[Rmimi Ravies]";
-			mes "This is the holy flower given by the Wish Maiden in Valkyrie, it can summon certain monsters by certain summoners.";
+			mes "這是 Valkyrie 的 Wish Maiden 賜予的聖花，特定的召喚者可以利用它召喚某些魔物。";
 			next;
 			mes "[Rmimi Ravies]";
-			mes "There are only two summoners in this world...";
-			mes "Me and my sister Rhehe...";
+			mes "這個世界上只有兩位召喚者……";
+			mes "就是我和我的妹妹 Rhehe……";
 			next;
 			mes "[Rmimi Ravies]";
-			mes "We are totllly different, but we can...";
+			mes "我們完全不同，不過我們可以……";
 			next;
 			mes "[Rmimi Ravies]";
 			mes "...................................";
 			next;
 			mes "[Rmimi Ravies]";
-			mes "Anyway,";
-			mes "Do you want to summon monsters?";
+			mes "總之，";
+			mes "你想召喚魔物嗎？";
 			next;
-			switch(select("Do not summon:Summon, please")) {
+			switch(select("不要召喚：請開始召喚")) {
 			case 1:
 				mes "[Rmimi Ravies]";
-				mes "I don't like to be interrupted by others..";
+				mes "我不喜歡被別人打擾……";
 				next;
 				mes "[Rmimi Ravies]";
-				mes "But it's just business.";
+				mes "不過，這只是工作。";
 				close;
 			case 2:
 				break;
 			}
 			mes "[Rmimi Ravies]";
-			mes "I will explain to you how to summon monsters.";
-			mes "This flower can summon the monsters 'Valkyrie's Blessing' and 'Valkyrie's Present' for one hour here in Juno.";
+			mes "我來向你說明如何召喚魔物。";
+			mes "使用這朵花，可以在 Juno 召喚名為 Valkyrie's Blessing 和 Valkyrie's Present 的魔物，持續一小時。";
 			next;
 			mes "[Rmimi Ravies]";
-			mes "An announcement will be made stating which monster is summoned.";
-			mes "This festival is given by the Wish maiden for all adventurers to enjoy all over the world.";
+			mes "召喚時會發布公告，告知大家召喚出的是哪一種魔物。";
+			mes "這場祭典由 Wish Maiden 賜予，讓世界各地的冒險者都能一同享受。";
 			next;
 			mes "[Rmimi Ravies]";
-			mes "Now, are you ready to summon monsters?";
+			mes "那麼，你準備好召喚魔物了嗎？";
 			next;
-			switch(select("No, I'm not ready now.:Yes! I'm ready for that.")) {
+			switch(select("不，我還沒準備好。:是的！我已經準備好了。")) {
 			case 1:
 				mes "[Rmimi Ravies]";
-				mes "If you are not ready, why did you come to me?";
+				mes "既然還沒準備好，為什麼要來找我？";
 				next;
 				mes "[Rmimi Ravies]";
-				mes "I'll be waiting until you are ready.";
-				mes "It is just business afterall.";
+				mes "我會一直等到你準備好。";
+				mes "畢竟這也是我的工作。";
 				close;
 			case 2:
 				break;
 			}
 			mes "[Rmimi Ravies]";
-			mes "Now we are ready.";
+			mes "現在都準備好了。";
 			next;
 			if ($@gqse_festival == 0) {
 				mes "[Rmimi Ravies]";
-				mes "Ok, we would ge started to summon monsters.";
+				mes "好，我們現在就開始召喚魔物。";
 				delitem 7840,1; //Valkyrie's_Gift
 				next;
 				mes "[Rmimi Ravies]";
-				mes "Have a good time.";
+				mes "祝你玩得愉快。";
 				donpcevent "Rmimi Ravies#gq_fes01::OnStart";
 				
-				announce "["+ strcharinfo(0) +"] member of ["+ GetGuildName( getcharid(2) ) +"] is summoning a 'Valkyrie's Present' in 'Juno'.",bc_all,"0x70dbdb";
+				announce "["+ strcharinfo(0) +"]（公會：["+ GetGuildName( getcharid(2) ) +"] 正在 Juno 召喚 Valkyrie's Present。",bc_all,"0x70dbdb";
 				close;
 			}
 			else {
 				mes "[Rmimi Ravies]";
-				mes "It seems that a Valkyrie's Blessing summoning ritual is already in progress elsewhere.";
+				mes "看來其他地方已經有人正在進行 Valkyrie's Blessing 的召喚儀式。";
 				next;
 				mes "[Rmimi Ravies]";
-				mes "Please try again later.";
+				mes "請稍後再試。";
 				close;
 			}
 		}
 		else {
 			mes "[Rmimi Ravies]";
-			mes "It seems you are not worthy.";
+			mes "看來你還不具備資格。";
 			next;
 			mes "[Rmimi Ravies]";
-			mes "I don't know how you obtained that flower, but if you're not capable of leading others.. then you cannot continue.";
+			mes "我不知道你是如何取得那朵花的，但如果你沒有領導他人的能力……就不能繼續進行。";
 			next;
 			mes "[Rmimi Ravies]";
-			mes "Too tough?";
-			mes "Well, what can you do, that's part of the job.";
+			mes "太嚴格了嗎？";
+			mes "沒辦法，這就是工作的一部分。";
 			close;
 		}
 	}
 	else {
 		mes "[Rmimi Ravies]";
-		mes "Don't you have any voucher?";
+		mes "你沒有任何憑證嗎？";
 		close;
 	}
 
@@ -206,187 +206,187 @@ OnMyMobDead:
 	end;
 
 OnTimer10000:
-	announce "The summoning ceremony will start in 5 min in Juno.",bc_all,"0x70dbdb";
+	announce "召喚儀式將於 5 分鐘後在 Juno 開始。",bc_all,"0x70dbdb";
 	end;
 
 OnTimer13000:
-	announce "Please come to Juno to encounter the summoning ceremony.",bc_all,"0x70dbdb";
+	announce "請前往 Juno 參加召喚儀式。",bc_all,"0x70dbdb";
 	end;
 
 OnTimer120000:
-	announce "The summoning ceremony will start in 3 min in Juno.",bc_all,"0x70dbdb";
+	announce "召喚儀式將於 3 分鐘後在 Juno 開始。",bc_all,"0x70dbdb";
 	end;
 
 OnTimer123000:
-	announce "Please come to Juno to encounter the summoning ceremony.",bc_all,"0x70dbdb";
+	announce "請前往 Juno 參加召喚儀式。",bc_all,"0x70dbdb";
 	end;
 
 OnTimer240000:
-	announce "The summoning ceremony will start in 1 min in Juno.",bc_all,"0x70dbdb";
+	announce "召喚儀式將於 1 分鐘後在 Juno 開始。",bc_all,"0x70dbdb";
 	end;
 
 OnTimer243000:
-	announce "Please come to Juno to encounter the summoning ceremony.",bc_all,"0x70dbdb";
+	announce "請前往 Juno 參加召喚儀式。",bc_all,"0x70dbdb";
 	end;
 
 OnTimer300000:
-	announce "The first 'Valkyrie's Present' has been summoned here in Juno by the Wish maiden.",bc_all,"0x70dbdb";
+	announce "Wish Maiden 已在 Juno 召喚出第一隻 Valkyrie's Present。",bc_all,"0x70dbdb";
 	donpcevent "Rmimi Ravies#gq_fes01::Oncall";
 	end;
 
 OnTimer303000:
-	announce "The summoning ceremony will be performed 12 times at five-minute intervals for about one hour.",bc_all,"0x70dbdb";
+	announce "召喚儀式將每隔五分鐘進行一次，總共十二次，持續約一小時。",bc_all,"0x70dbdb";
 	end;
 
 OnTimer308000:
-	announce "Please come to Juno to encounter the summoning ceremony.",bc_all,"0x70dbdb";
+	announce "請前往 Juno 參加召喚儀式。",bc_all,"0x70dbdb";
 	end;
 
 OnTimer600000:
-	announce "The second 'Valkyrie's Present' has been summoned here in Juno by the Wish maiden.",bc_all,"0x70dbdb";
+	announce "Wish Maiden 已在 Juno 召喚出第二隻 Valkyrie's Present。",bc_all,"0x70dbdb";
 	donpcevent "Rmimi Ravies#gq_fes01::oncall";
 	end;
 
 OnTimer603000:
-	announce "The summoning ceremony will be performed 12 times at five-minute intervals for about one hour.",bc_all,"0x70dbdb";
+	announce "召喚儀式將每隔五分鐘進行一次，總共十二次，持續約一小時。",bc_all,"0x70dbdb";
 	end;
 
 OnTimer608000:
-	announce "Please come to Juno to encounter the summoning ceremony.",bc_all,"0x70dbdb";
+	announce "請前往 Juno 參加召喚儀式。",bc_all,"0x70dbdb";
 	end;
 
 OnTimer900000:
-	announce "The third 'Valkyrie's Present' has been summoned here in Juno by the Wish maiden.",bc_all,"0x70dbdb";
+	announce "Wish Maiden 已在 Juno 召喚出第三隻 Valkyrie's Present。",bc_all,"0x70dbdb";
 	donpcevent "Rmimi Ravies#gq_fes01::Oncall";
 	end;
 
 OnTimer903000:
-	announce "The summoning ceremony will be performed 12 times at five-minute intervals for about one hour.",bc_all,"0x70dbdb";
+	announce "召喚儀式將每隔五分鐘進行一次，總共十二次，持續約一小時。",bc_all,"0x70dbdb";
 	end;
 
 OnTimer908000:
-	announce "Please come to Juno to encounter the summoning ceremony.",bc_all,"0x70dbdb";
+	announce "請前往 Juno 參加召喚儀式。",bc_all,"0x70dbdb";
 	end;
 
 OnTimer1200000:
-	announce "The fourth 'Valkyrie's Present' has been summoned here in Juno by the Wish maiden.",bc_all,"0x70dbdb";
+	announce "Wish Maiden 已在 Juno 召喚出第四隻 Valkyrie's Present。",bc_all,"0x70dbdb";
 	donpcevent "Rmimi Ravies#gq_fes01::Oncall";
 	end;
 
 OnTimer1203000:
-	announce "The summoning ceremony will be performed 12 times at five-minute intervals for about one hour.",bc_all,"0x70dbdb";
+	announce "召喚儀式將每隔五分鐘進行一次，總共十二次，持續約一小時。",bc_all,"0x70dbdb";
 	end;
 
 OnTimer1208000:
-	announce "Please come to Juno to encounter the summoning ceremony.",bc_all,"0x70dbdb";
+	announce "請前往 Juno 參加召喚儀式。",bc_all,"0x70dbdb";
 	end;
 
 OnTimer1500000:
-	announce "The fifth 'Valkyrie's Present' has been summoned here in Juno by the Wish maiden.",bc_all,"0x70dbdb";
+	announce "Wish Maiden 已在 Juno 召喚出第五隻 Valkyrie's Present。",bc_all,"0x70dbdb";
 	donpcevent "Rmimi Ravies#gq_fes01::Oncall";
 	end;
 
 OnTimer1503000:
-	announce "The summoning ceremony will be performed 12 times at five-minute intervals for about one hour.",bc_all,"0x70dbdb";
+	announce "召喚儀式將每隔五分鐘進行一次，總共十二次，持續約一小時。",bc_all,"0x70dbdb";
 	end;
 
 OnTimer1508000:
-	announce "Please come to Juno to encounter the summoning ceremony.",bc_all,"0x70dbdb";
+	announce "請前往 Juno 參加召喚儀式。",bc_all,"0x70dbdb";
 	end;
 
 OnTimer1800000:
-	announce "The sixth 'Valkyrie's Present' has been summoned here in Juno by the Wish maiden.",bc_all,"0x70dbdb";
+	announce "Wish Maiden 已在 Juno 召喚出第六隻 Valkyrie's Present。",bc_all,"0x70dbdb";
 	donpcevent "Rmimi Ravies#gq_fes01::Oncall";
 	end;
 
 OnTimer1803000:
-	announce "The summoning ceremony will be performed 12 times at five-minute intervals for about one hour.",bc_all,"0x70dbdb";
+	announce "召喚儀式將每隔五分鐘進行一次，總共十二次，持續約一小時。",bc_all,"0x70dbdb";
 	end;
 
 OnTimer1808000:
-	announce "Please come to Juno to encounter the summoning ceremony.",bc_all,"0x70dbdb";
+	announce "請前往 Juno 參加召喚儀式。",bc_all,"0x70dbdb";
 	end;
 
 OnTimer2100000:
-	announce "The seventh 'Valkyrie's Present' has been summoned here in Juno by the Wish maiden.",bc_all,"0x70dbdb";
+	announce "Wish Maiden 已在 Juno 召喚出第七隻 Valkyrie's Present。",bc_all,"0x70dbdb";
 	donpcevent "Rmimi Ravies#gq_fes01::Oncall";
 	end;
 
 OnTimer2103000:
-	announce "The summoning ceremony will be performed 12 times at five-minute intervals for about one hour.",bc_all,"0x70dbdb";
+	announce "召喚儀式將每隔五分鐘進行一次，總共十二次，持續約一小時。",bc_all,"0x70dbdb";
 	end;
 
 OnTimer2108000:
-	announce "Please come to Juno to encounter the summoning ceremony.",bc_all,"0x70dbdb";
+	announce "請前往 Juno 參加召喚儀式。",bc_all,"0x70dbdb";
 	end;
 
 OnTimer2400000:
-	announce "The eighth 'Valkyrie's Present' has been summoned here in Juno by the Wish maiden.",bc_all,"0x70dbdb";
+	announce "Wish Maiden 已在 Juno 召喚出第八隻 Valkyrie's Present。",bc_all,"0x70dbdb";
 	donpcevent "Rmimi Ravies#gq_fes01::Oncall";
 	end;
 
 OnTimer2403000:
-	announce "The summoning ceremony will be performed 12 times at five-minute intervals for about one hour.",bc_all,"0x70dbdb";
+	announce "召喚儀式將每隔五分鐘進行一次，總共十二次，持續約一小時。",bc_all,"0x70dbdb";
 	end;
 
 OnTimer2408000:
-	announce "Please come to Juno to encounter the summoning ceremony.",bc_all,"0x70dbdb";
+	announce "請前往 Juno 參加召喚儀式。",bc_all,"0x70dbdb";
 	end;
 
 OnTimer2700000:
-	announce "The ninth 'Valkyrie's Present' has been summoned here in Juno by the Wish maiden.",bc_all,"0x70dbdb";
+	announce "Wish Maiden 已在 Juno 召喚出第九隻 Valkyrie's Present。",bc_all,"0x70dbdb";
 	donpcevent "Rmimi Ravies#gq_fes01::Oncall";
 	end;
 
 OnTimer2703000:
-	announce "The summoning ceremony will be performed 12 times at five-minute intervals for about one hour.",bc_all,"0x70dbdb";
+	announce "召喚儀式將每隔五分鐘進行一次，總共十二次，持續約一小時。",bc_all,"0x70dbdb";
 	end;
 
 OnTimer2708000:
-	announce "Please come to Juno to encounter the summoning ceremony.",bc_all,"0x70dbdb";
+	announce "請前往 Juno 參加召喚儀式。",bc_all,"0x70dbdb";
 	end;
 
 OnTimer3000000:
-	announce "The first0 'Valkyrie's Present' has been summoned here in Juno by the Wish maiden.",bc_all,"0x70dbdb";
+	announce "Wish Maiden 已在 Juno 召喚出第十隻 Valkyrie's Present。",bc_all,"0x70dbdb";
 	donpcevent "Rmimi Ravies#gq_fes01::Oncall";
 	end;
 
 OnTimer3003000:
-	announce "The summoning ceremony will be performed 12 times at five-minute intervals for about one hour.",bc_all,"0x70dbdb";
+	announce "召喚儀式將每隔五分鐘進行一次，總共十二次，持續約一小時。",bc_all,"0x70dbdb";
 	end;
 
 OnTimer3008000:
-	announce "Please come to Juno to encounter the summoning ceremony.",bc_all,"0x70dbdb";
+	announce "請前往 Juno 參加召喚儀式。",bc_all,"0x70dbdb";
 	end;
 
 OnTimer3300000:
-	announce "The eleventh 'Valkyrie's Present' has been summoned here in Juno by the Wish maiden.",bc_all,"0x70dbdb";
+	announce "Wish Maiden 已在 Juno 召喚出第十一隻 Valkyrie's Present。",bc_all,"0x70dbdb";
 	donpcevent "Rmimi Ravies#gq_fes01::Oncall";
 	end;
 
 OnTimer3303000:
-	announce "The summoning ceremony will be performed 12 times at five-minute intervals for about one hour.",bc_all,"0x70dbdb";
+	announce "召喚儀式將每隔五分鐘進行一次，總共十二次，持續約一小時。",bc_all,"0x70dbdb";
 	end;
 
 OnTimer3308000:
-	announce "Please come to Juno to encounter the summoning ceremony.",bc_all,"0x70dbdb";
+	announce "請前往 Juno 參加召喚儀式。",bc_all,"0x70dbdb";
 	end;
 
 OnTimer3600000:
-	announce "The twelfth 'Valkyrie's Present' has been summoned here in Juno by the Wish maiden.",bc_all,"0x70dbdb";
+	announce "Wish Maiden 已在 Juno 召喚出第十二隻 Valkyrie's Present。",bc_all,"0x70dbdb";
 	donpcevent "Rmimi Ravies#gq_fes01::Oncall";
 	end;
 
 OnTimer3603000:
-	announce "The final ceremony will be performed for 5 minutes.",bc_all,"0x70dbdb";
+	announce "最後一場儀式將持續五分鐘。",bc_all,"0x70dbdb";
 	end;
 
 OnTimer3608000:
-	announce "Please come to Juno to encounter the summoning ceremony.",bc_all,"0x70dbdb";
+	announce "請前往 Juno 參加召喚儀式。",bc_all,"0x70dbdb";
 	end;
 
 OnTimer3900000:
-	announce "The entire ceremony is over now, I am sure all of you had fun.",bc_all,"0x70dbdb";
+	announce "整個儀式已經結束，希望大家都玩得愉快。",bc_all,"0x70dbdb";
 	donpcevent "Rmimi Ravies#gq_fes01::Onover";
 	end;
 }
@@ -396,27 +396,27 @@ OnTimer3900000:
 rachel,1,1,0	script	Festival Manager#gq_fes2	891,{
 	callfunc "F_GM_NPC";
 	mes "[Festival Manager]";
-	mes "I am the festival NPC manager for the God SE quest.";
-	mes "Please enter your password.";
+	mes "我是 God SE 任務的祭典 NPC 管理員。";
+	mes "請輸入密碼。";
 	next;
 	if (callfunc("F_GM_NPC","07godsefes",1) == 0) {
 		mes "[Festival Manager]";
-		mes "Password is incorrect.";
+		mes "密碼錯誤。";
 		close;
 	}
 	mes "[Festival Manager]";
-	mes "What would you like to do?";
+	mes "你想進行什麼操作？";
 	next;
-	switch(select("Disable festival NPCs:Enable festival NPCs")) {
+	switch(select("停用祭典 NPC：啟用祭典 NPC")) {
 	case 1:
 		mes "[Festival Manager]";
-		mes "Ending festivals and disabling NPCs.";
+		mes "結束祭典並停用 NPC。";
 		donpcevent "Rhehe Ravies#gq_fes03::Onover";
 		donpcevent "Rhehe Ravies#gq_fes03::Ondisable";
 		close;
 	case 2:
 		mes "[Festival Manager]";
-		mes "Resetting festivals and enabling NPCs.";
+		mes "重設祭典並啟用 NPC。";
 		donpcevent "Rhehe Ravies#gq_fes03::Onover";
 		donpcevent "Rhehe Ravies#gq_fes03::OnEnable";
 		close;
@@ -426,111 +426,111 @@ rachel,1,1,0	script	Festival Manager#gq_fes2	891,{
 rachel,132,117,3	script	Rhehe Ravies#gq_fes03	891,{
 	if (countitem(7840) > 0) {
 		mes "[Rhehe Ravies]";
-		mes "A flower!!";
-		mes "Shall we proceed?";
+		mes "一朵花！！";
+		mes "我們要繼續嗎？";
 		next;
 		if (is_guild_leader() == true) {
 			mes "[Rhehe Ravies]";
-			mes "Eeeeh, so young and yet you're a guild master? Your guildsmen must be jealous.";
+			mes "咦～你年紀輕輕就當上公會會長了？你的公會成員一定很羨慕吧。";
 			next;
 			mes "[Reumimi Ravies]";
-			mes "I'm not sure if you understand the uses for that flower, so I'll briefly explain.";
+			mes "我不確定你是否了解那朵花的用途，所以簡單說明一下。";
 			next;
 			mes "[Reumimi Ravies]";
-			mes "That flower has been passed down as a gift from the Valkyrie Wish Maiden herself.";
-			mes "It may be used to summon special monsters through summoners in special areas.";
+			mes "那朵花是 Valkyrie Wish Maiden 親自傳承下來的禮物。";
+			mes "可以透過特定地區的召喚者，使用它召喚特殊魔物。";
 			next;
 			mes "[Rhehe Ravies]";
-			mes "There are only two summoners in existence who are capable of using that flower.";
-			mes "One is me, and the other is my twin sister Reumimi.";
+			mes "世上只有兩位召喚者有能力使用那朵花。";
+			mes "其中一位是我，另一位是我的雙胞胎妹妹 Reumimi。";
 			next;
 			mes "[Rhehe Ravies]";
-			mes "Twin sisters, but we do not have much alike, little fingers in front of you ...";
+			mes "我們雖然是雙胞胎姊妹，但其實不太相像……你眼前這雙小手指……";
 			next;
 			mes "[Rhehe Ravies]";
 			mes "..................................";
-			mes ".....Oops! I wasn't supposed to tell anyone...";
+			mes "……糟糕！我不該把這件事告訴任何人……";
 			next;
 			mes "[Rhehe Ravies]";
-			mes "... Hehehe, anyways let's move on.";
-			mes "So do you wish to summon or not!?";
+			mes "……嘿嘿，總之我們繼續吧。";
+			mes "所以，你到底要不要召喚！？";
 			next;
-			switch(select("Do not summon:Summon")) {
+			switch(select("不要召喚：召喚")) {
 			case 1:
 				mes "[Rhehe Ravies]";
-				mes "...*Cries*.";
+				mes "……*哭泣*。";
 				next;
 				mes "[Rhehe Ravies]";
-				mes "If you've got no business with me, please don't start a conversation.";
-				mes "If it were my sister, she would've humiliated you for it.";
+				mes "如果你沒有事情要找我，就請不要開啟對話。";
+				mes "如果是我妹妹，她早就羞辱你一番了。";
 				close;
 			case 2:
 				break;
 			}
 			mes "[Rhehe Ravies]";
-			mes "Okay then, I'll explain a little about the summoning ritual.";
-			mes "Here in Juno, the summoning ritual through the use of that flower will summon Valkyrie's Blessing and Valkyrie's Gift.";
-			mes "The effects of the summoning ritual will last approximately one hour.";
+			mes "好吧，那我就簡單說明一下召喚儀式。";
+			mes "在 Juno 使用那朵花進行召喚儀式，就會召喚 Valkyrie's Blessing 和 Valkyrie's Gift。";
+			mes "召喚儀式的效果大約會持續一小時。";
 			next;
 			mes "[Rhehe Ravies]";
-			mes "During the summoning ritual, continuous broadcasts will be made.";
-			mes "It is a courtesy of the Valkyrie Wish Maiden, in order to unite adventurers from all over to participate in the festival.";
+			mes "召喚儀式進行期間，系統會持續發布公告。";
+			mes "這是 Valkyrie Wish Maiden 的恩典，讓各地冒險者齊聚一堂參與祭典。";
 			next;
 			mes "[Rhehe Ravies]";
-			mes "Are you ready to begin the summoning ritual~?";
+			mes "你準備好開始召喚儀式了嗎～？";
 			next;
-			switch(select("No, not yet.:Yes! I'm ready!")) {
+			switch(select("不，還沒準備好。:是的！我準備好了！")) {
 			case 1:
 				mes "[Rhehe Ravies]";
-				mes "You're not even ready, why bother talking to me?";
+				mes "你根本還沒準備好，何必來找我？";
 				next;
 				mes "[Rhehe Ravies]";
-				mes "Oh well, if you've got other things to do then I'll wait.";
-				mes "After all, that's also part of my job.";
+				mes "好吧，如果你還有其他事情要忙，我就等你。";
+				mes "畢竟這也是我工作的一部分。";
 				close;
 			case 2:
 				break;
 			}
 			mes "[Rhehe Ravies]";
-			mes "Very well, then I will check for a reasonable time to begin the summoning ritual.";
+			mes "很好，那我會確認一個適合開始召喚儀式的時間。";
 			next;
 			if ($@gqse_festival == 0) {
 				mes "[Rhehe Ravies]";
-				mes "Good! Now seems like a good time, so let's begin!";
+				mes "很好！現在似乎是個好時機，那就開始吧！";
 				delitem 7840,1; //Valkyrie_Gift
 				next;
 				mes "[Rhehe Ravies]";
-				mes "I hope you enjoy yourself!";
+				mes "希望你玩得愉快！";
 				donpcevent "Rhehe Ravies#gq_fes03::OnStart";
-				announce "["+ strcharinfo(0) +"] member of ["+ GetGuildName( getcharid(2) ) +"] is summoning a 'Valkyrie's Present' in 'Rachel'.",bc_all,"0x70dbdb";
+				announce "["+ strcharinfo(0) +"]（公會：["+ GetGuildName( getcharid(2) ) +"] 正在 Rachel 召喚 Valkyrie's Present。",bc_all,"0x70dbdb";
 				close;
 			}
 			else {
 				mes "[Rhehe Ravies]";
-				mes "*Cries*";
-				mes "It doesn't seem like now is a good time.";
+				mes "*哭泣*";
+				mes "看來現在不是適合開始的時候。";
 				next;
 				mes "[Rhehe Ravies]";
-				mes "Please try again later.";
+				mes "請稍後再試。";
 				close;
 			}
 		}
 		else {
 			mes "[Rhehe Ravies]";
-			mes "...Seems like you're not in a worthy position for me to talk to?";
+			mes "……看來你的身分還不夠資格讓我和你交談？";
 			next;
 			mes "[Rhehe Ravies]";
-			mes "I don't know how you obtained that flower, but if you're not capable of leading others.. then you cannot continue.";
+			mes "我不知道你是如何取得那朵花的，但如果你沒有領導他人的能力……就不能繼續進行。";
 			next;
 			mes "[Rhehe Ravies]";
-			mes "Too tough?";
-			mes "Well, what can you do, that's part of the job.";
+			mes "太嚴格了嗎？";
+			mes "沒辦法，這就是工作的一部分。";
 			close;
 		}
 	}
 	else {
 		mes "[Rhehe Ravies]";
-		mes "Don't you have anything to give me to prove yourself?";
+		mes "你沒有任何東西可以證明自己的資格嗎？";
 		close;
 	}
 
@@ -587,187 +587,187 @@ OnMyMobDead:
 	end;
 
 OnTimer10000:
-	announce "The summoning ceremony will start in 5 min in Rachel.",bc_all,"0x70dbdb";
+	announce "召喚儀式將於 5 分鐘後在 Rachel 開始。",bc_all,"0x70dbdb";
 	end;
 
 OnTimer13000:
-	announce "Please come to Rachel to encounter the summoning ceremony.",bc_all,"0x70dbdb";
+	announce "請前往 Rachel 參加召喚儀式。",bc_all,"0x70dbdb";
 	end;
 
 OnTimer120000:
-	announce "The summoning of Valkyrie's Gift will begin in approximately 3 min in Rachel.",bc_all,"0x70dbdb";
+	announce "Valkyrie's Gift 的召喚儀式約於 3 分鐘後在 Rachel 開始。",bc_all,"0x70dbdb";
 	end;
 
 OnTimer123000:
-	announce "Please come to Rachel to encounter the summoning ceremony.",bc_all,"0x70dbdb";
+	announce "請前往 Rachel 參加召喚儀式。",bc_all,"0x70dbdb";
 	end;
 
 OnTimer240000:
-	announce "The summoning ceremony will start in 1 min in Rachel.",bc_all,"0x70dbdb";
+	announce "召喚儀式將於 1 分鐘後在 Rachel 開始。",bc_all,"0x70dbdb";
 	end;
 
 OnTimer243000:
-	announce "Please come to Rachel to encounter the summoning ceremony.",bc_all,"0x70dbdb";
+	announce "請前往 Rachel 參加召喚儀式。",bc_all,"0x70dbdb";
 	end;
 
 OnTimer300000:
-	announce "The first 'Valkyrie's Present' has been summoned here in Rachel by the Wish maiden.",bc_all,"0x70dbdb";
+	announce "Wish Maiden 已在 Rachel 召喚出第一隻 Valkyrie's Present。",bc_all,"0x70dbdb";
 	donpcevent "Rhehe Ravies#gq_fes03::Oncall";
 	end;
 
 OnTimer303000:
-	announce "The summoning ceremony will be performed 12 times at five-minute intervals for about one hour.",bc_all,"0x70dbdb";
+	announce "召喚儀式將每隔五分鐘進行一次，總共十二次，持續約一小時。",bc_all,"0x70dbdb";
 	end;
 
 OnTimer308000:
-	announce "Please come to Rachel to encounter the summoning ceremony.",bc_all,"0x70dbdb";
+	announce "請前往 Rachel 參加召喚儀式。",bc_all,"0x70dbdb";
 	end;
 
 OnTimer600000:
-	announce "The second 'Valkyrie's Present' has been summoned here in Rachel by the Wish maiden.",bc_all,"0x70dbdb";
+	announce "Wish Maiden 已在 Rachel 召喚出第二隻 Valkyrie's Present。",bc_all,"0x70dbdb";
 	donpcevent "Rhehe Ravies#gq_fes03::Oncall";
 	end;
 
 OnTimer603000:
-	announce "The summoning ceremony will be performed 12 times at five-minute intervals for about one hour.",bc_all,"0x70dbdb";
+	announce "召喚儀式將每隔五分鐘進行一次，總共十二次，持續約一小時。",bc_all,"0x70dbdb";
 	end;
 
 OnTimer608000:
-	announce "Please come to Rachel to encounter the summoning ceremony.",bc_all,"0x70dbdb";
+	announce "請前往 Rachel 參加召喚儀式。",bc_all,"0x70dbdb";
 	end;
 
 OnTimer900000:
-	announce "The third 'Valkyrie's Present' has been summoned here in Rachel by the Wish maiden.",bc_all,"0x70dbdb";
+	announce "Wish Maiden 已在 Rachel 召喚出第三隻 Valkyrie's Present。",bc_all,"0x70dbdb";
 	donpcevent "Rhehe Ravies#gq_fes03::Oncall";
 	end;
 
 OnTimer903000:
-	announce "The summoning ceremony will be performed 12 times at five-minute intervals for about one hour.",bc_all,"0x70dbdb";
+	announce "召喚儀式將每隔五分鐘進行一次，總共十二次，持續約一小時。",bc_all,"0x70dbdb";
 	end;
 
 OnTimer908000:
-	announce "Please come to Rachel to encounter the summoning ceremony.",bc_all,"0x70dbdb";
+	announce "請前往 Rachel 參加召喚儀式。",bc_all,"0x70dbdb";
 	end;
 
 OnTimer1200000:
-	announce "The fourth 'Valkyrie's Present' has been summoned here in Rachel by the Wish maiden.",bc_all,"0x70dbdb";
+	announce "Wish Maiden 已在 Rachel 召喚出第四隻 Valkyrie's Present。",bc_all,"0x70dbdb";
 	donpcevent "Rhehe Ravies#gq_fes03::Oncall";
 	end;
 
 OnTimer1203000:
-	announce "The summoning ceremony will be performed 12 times at five-minute intervals for about one hour.",bc_all,"0x70dbdb";
+	announce "召喚儀式將每隔五分鐘進行一次，總共十二次，持續約一小時。",bc_all,"0x70dbdb";
 	end;
 
 OnTimer1208000:
-	announce "Please come to Rachel to encounter the summoning ceremony.",bc_all,"0x70dbdb";
+	announce "請前往 Rachel 參加召喚儀式。",bc_all,"0x70dbdb";
 	end;
 
 OnTimer1500000:
-	announce "The fifth 'Valkyrie's Present' has been summoned here in Rachel by the Wish maiden.",bc_all,"0x70dbdb";
+	announce "Wish Maiden 已在 Rachel 召喚出第五隻 Valkyrie's Present。",bc_all,"0x70dbdb";
 	donpcevent "Rhehe Ravies#gq_fes03::Oncall";
 	end;
 
 OnTimer1503000:
-	announce "The summoning ceremony will be performed 12 times at five-minute intervals for about one hour.",bc_all,"0x70dbdb";
+	announce "召喚儀式將每隔五分鐘進行一次，總共十二次，持續約一小時。",bc_all,"0x70dbdb";
 	end;
 
 OnTimer1508000:
-	announce "Please come to Rachel to encounter the summoning ceremony.",bc_all,"0x70dbdb";
+	announce "請前往 Rachel 參加召喚儀式。",bc_all,"0x70dbdb";
 	end;
 
 OnTimer1800000:
-	announce "The sixth 'Valkyrie's Present' has been summoned here in Rachel by the Wish maiden.",bc_all,"0x70dbdb";
+	announce "Wish Maiden 已在 Rachel 召喚出第六隻 Valkyrie's Present。",bc_all,"0x70dbdb";
 	donpcevent "Rhehe Ravies#gq_fes03::Oncall";
 	end;
 
 OnTimer1803000:
-	announce "The summoning ceremony will be performed 12 times at five-minute intervals for about one hour.",bc_all,"0x70dbdb";
+	announce "召喚儀式將每隔五分鐘進行一次，總共十二次，持續約一小時。",bc_all,"0x70dbdb";
 	end;
 
 OnTimer1808000:
-	announce "Please come to Rachel to encounter the summoning ceremony.",bc_all,"0x70dbdb";
+	announce "請前往 Rachel 參加召喚儀式。",bc_all,"0x70dbdb";
 	end;
 
 OnTimer2100000:
-	announce "The seventh 'Valkyrie's Present' has been summoned here in Rachel by the Wish maiden.",bc_all,"0x70dbdb";
+	announce "Wish Maiden 已在 Rachel 召喚出第七隻 Valkyrie's Present。",bc_all,"0x70dbdb";
 	donpcevent "Rhehe Ravies#gq_fes03::Oncall";
 	end;
 
 OnTimer2103000:
-	announce "The summoning ceremony will be performed 12 times at five-minute intervals for about one hour.",bc_all,"0x70dbdb";
+	announce "召喚儀式將每隔五分鐘進行一次，總共十二次，持續約一小時。",bc_all,"0x70dbdb";
 	end;
 
 OnTimer2108000:
-	announce "Please come to Rachel to encounter the summoning ceremony.",bc_all,"0x70dbdb";
+	announce "請前往 Rachel 參加召喚儀式。",bc_all,"0x70dbdb";
 	end;
 
 OnTimer2400000:
-	announce "The eighth 'Valkyrie's Present' has been summoned here in Rachel by the Wish maiden.",bc_all,"0x70dbdb";
+	announce "Wish Maiden 已在 Rachel 召喚出第八隻 Valkyrie's Present。",bc_all,"0x70dbdb";
 	donpcevent "Rhehe Ravies#gq_fes03::Oncall";
 	end;
 
 OnTimer2403000:
-	announce "The summoning ceremony will be performed 12 times at five-minute intervals for about one hour.",bc_all,"0x70dbdb";
+	announce "召喚儀式將每隔五分鐘進行一次，總共十二次，持續約一小時。",bc_all,"0x70dbdb";
 	end;
 
 OnTimer2408000:
-	announce "Please come to Rachel to encounter the summoning ceremony.",bc_all,"0x70dbdb";
+	announce "請前往 Rachel 參加召喚儀式。",bc_all,"0x70dbdb";
 	end;
 
 OnTimer2700000:
-	announce "The ninth 'Valkyrie's Present' has been summoned here in Rachel by the Wish maiden.",bc_all,"0x70dbdb";
+	announce "Wish Maiden 已在 Rachel 召喚出第九隻 Valkyrie's Present。",bc_all,"0x70dbdb";
 	donpcevent "Rhehe Ravies#gq_fes03::Oncall";
 	end;
 
 OnTimer2703000:
-	announce "The summoning ceremony will be performed 12 times at five-minute intervals for about one hour.",bc_all,"0x70dbdb";
+	announce "召喚儀式將每隔五分鐘進行一次，總共十二次，持續約一小時。",bc_all,"0x70dbdb";
 	end;
 
 OnTimer2708000:
-	announce "Please come to Rachel to encounter the summoning ceremony.",bc_all,"0x70dbdb";
+	announce "請前往 Rachel 參加召喚儀式。",bc_all,"0x70dbdb";
 	end;
 
 OnTimer3000000:
-	announce "The tenth 'Valkyrie's Present' has been summoned here in Rachel by the Wish maiden.",bc_all,"0x70dbdb";
+	announce "Wish Maiden 已在 Rachel 召喚出第十隻 Valkyrie's Present。",bc_all,"0x70dbdb";
 	donpcevent "Rhehe Ravies#gq_fes03::Oncall";
 	end;
 
 OnTimer3003000:
-	announce "The summoning ceremony will be performed 12 times at five-minute intervals for about one hour.",bc_all,"0x70dbdb";
+	announce "召喚儀式將每隔五分鐘進行一次，總共十二次，持續約一小時。",bc_all,"0x70dbdb";
 	end;
 
 OnTimer3008000:
-	announce "Please come to Rachel to encounter the summoning ceremony.",bc_all,"0x70dbdb";
+	announce "請前往 Rachel 參加召喚儀式。",bc_all,"0x70dbdb";
 	end;
 
 OnTimer3300000:
-	announce "The eleventh 'Valkyrie's Present' has been summoned here in Rachel by the Wish maiden.",bc_all,"0x70dbdb";
+	announce "Wish Maiden 已在 Rachel 召喚出第十一隻 Valkyrie's Present。",bc_all,"0x70dbdb";
 	donpcevent "Rhehe Ravies#gq_fes03::Oncall";
 	end;
 
 OnTimer3303000:
-	announce "The summoning ceremony will be performed 12 times at five-minute intervals for about one hour.",bc_all,"0x70dbdb";
+	announce "召喚儀式將每隔五分鐘進行一次，總共十二次，持續約一小時。",bc_all,"0x70dbdb";
 	end;
 
 OnTimer3308000:
-	announce "Please come to Rachel to encounter the summoning ceremony.",bc_all,"0x70dbdb";
+	announce "請前往 Rachel 參加召喚儀式。",bc_all,"0x70dbdb";
 	end;
 
 OnTimer3600000:
-	announce "The twelfth 'Valkyrie's Present' has been summoned here in Rachel by the Wish maiden.",bc_all,"0x70dbdb";
+	announce "Wish Maiden 已在 Rachel 召喚出第十二隻 Valkyrie's Present。",bc_all,"0x70dbdb";
 	donpcevent "Rhehe Ravies#gq_fes03::Oncall";
 	end;
 
 OnTimer3603000:
-	announce "The final ceremony will be performed for 5 minutes.",bc_all,"0x70dbdb";
+	announce "最後一場儀式將持續五分鐘。",bc_all,"0x70dbdb";
 	end;
 
 OnTimer3608000:
-	announce "Please come to Rachel to encounter the summoning ceremony.",bc_all,"0x70dbdb";
+	announce "請前往 Rachel 參加召喚儀式。",bc_all,"0x70dbdb";
 	end;
 
 OnTimer3900000:
-	announce "The entire ceremony is over now, I am sure all of you had fun.",bc_all,"0x70dbdb";
+	announce "整個儀式已經結束，希望大家都玩得愉快。",bc_all,"0x70dbdb";
 	donpcevent "Rhehe Ravies#gq_fes03::Onover";
 	end;
 }

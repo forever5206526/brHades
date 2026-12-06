@@ -133,9 +133,9 @@ prontera,146,75,1	script	Zonda Rep#pron	4_F_ZONDAGIRL,{
 		mes "[Belka]";
 		mes "" + .@player_name$ + " has requested to enter the ^6B9900<" + .@instance_name$[.@s] + ">^000000. Please come back when it's your turn to enter.";
 		if (instance_create(.@instance_name$[.@s]) < 0) {
-			mes "Party Name: " + getpartyname( getcharid(1) );
-			mes "Party Leader: " + strcharinfo(0);
-			mes "^0000ff" + .@instance_name$[.@s] + " ^000000 - Reservation Failed.";
+			mes "隊伍名稱：" + getpartyname( getcharid(1) );
+			mes "隊伍隊長：" + strcharinfo(0);
+			mes "^0000ff" + .@instance_name$[.@s] + " ^000000－預約失敗。";
 			close;
 		}
 		close;
@@ -143,7 +143,7 @@ prontera,146,75,1	script	Zonda Rep#pron	4_F_ZONDAGIRL,{
 		switch( instance_enter("Wave Mode - Forest") ) {
 		case IE_OTHER:
 			mes "[Belka]";
-			mes "An unknown error has occurred.";
+			mes "發生未知錯誤。";
 			close;
 		case IE_NOINSTANCE:
 		case IE_NOMEMBER:
@@ -160,7 +160,7 @@ prontera,146,75,1	script	Zonda Rep#pron	4_F_ZONDAGIRL,{
 		switch( instance_enter("Wave Mode - Sky") ) {
 		case IE_OTHER:
 			mes "[Belka]";
-			mes "An unknown error has occurred.";
+			mes "發生未知錯誤。";
 			close;
 		case IE_NOINSTANCE:
 		case IE_NOMEMBER:

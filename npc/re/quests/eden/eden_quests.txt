@@ -32,7 +32,7 @@ moc_para01,25,35,4	script	Instructor Boya#para01	4_M_KNIGHT_GOLD,{
 		close;
 	}
 	if (para_suv01 == 0) {
-		mes "What's up?";
+		mes "怎麼了？";
 		mes "If you have any normal missions use the bulletin board.";
 		next;
 		switch (select("What is your responsibility?:Don't you have equipment?:Ignore.")) {
@@ -70,7 +70,7 @@ moc_para01,25,35,4	script	Instructor Boya#para01	4_M_KNIGHT_GOLD,{
 				close;
 			}
 		case 2:
-			mes "Huh?";
+			mes "咦？";
 			mes "You are so honest!";
 			mes "Gosh. You wanted to know something about equipment?";
 			next;
@@ -87,7 +87,7 @@ moc_para01,25,35,4	script	Instructor Boya#para01	4_M_KNIGHT_GOLD,{
 			mes "[Boya]";
 			mes "Due to emotion.";
 			next;
-			select("What?!");
+			select("什麼？！");
 			mes "[Boya]";
 			mes "So, will you join the training or not?";
 			mes "I look a little bit funny, actually I am really busy I was called shining Rune Knight.";
@@ -129,7 +129,7 @@ moc_para01,25,35,4	script	Instructor Boya#para01	4_M_KNIGHT_GOLD,{
 		next;
 		mes "[Boya]";
 		mes "Completed step 1.";
-		mes "Congratulations.";
+		mes "恭喜你。";
 		mes "We will give you a uniform and some equipment.";
 		next;
 		mes "[Boya]";
@@ -156,7 +156,7 @@ moc_para01,25,35,4	script	Instructor Boya#para01	4_M_KNIGHT_GOLD,{
 		next;
 		mes "[Boya]";
 		mes "Completed step 1.";
-		mes "Congratulations.";
+		mes "恭喜你。";
 		mes "My team will give you a uniform and some equipment.";
 		next;
 		mes "[Boya]";
@@ -448,7 +448,7 @@ S_Quest1:
 		mes "It's just a password that I made up.";
 		next;
 		mes "[Boya]";
-		mes "Anyway...";
+		mes "總之……";
 		mes "That place is nor far from here so, it is a reasonable place for a beginner like you.";
 		mes "Ok, may Freya bless you~!";
 		para_suv01 = 6;
@@ -485,7 +485,7 @@ S_Quest2:
 		mes "We haven't met for a long time that's why I can't remember his name!";
 		next;
 		mes "[Boya]";
-		mes "Anyway...";
+		mes "總之……";
 		mes "That place is not far from here so, come back quickly.";
 		mes "Ok, may Freya bless you~!";
 		para_suv01 = 13;
@@ -520,7 +520,7 @@ S_Quest2:
 		mes "We haven't met for a long time that's why I can't remember his name!";
 		next;
 		mes "[Boya]";
-		mes "Anyway...";
+		mes "總之……";
 		mes "That place is not far from here so, come back quickly.";
 		mes "Ok, blessing you~!!";
 		para_suv01 = 17;
@@ -609,7 +609,7 @@ moc_fild11,180,253,5	script	Talking Dog#para03	972,{
 		mes "bowwow..";
 		next;
 		mes "[Talking Dog]";
-		mes "What's up?";
+		mes "怎麼了？";
 		mes "You are!";
 		mes "A member of the Eden Group.";
 		mes "Have you come to give me a meal? I don't like drinks.";
@@ -1373,7 +1373,7 @@ in_orcs01,38,175,3	script	Eden Member Hooksha	803,{
 			close;
 		}
 		mes "[Hooksha]";
-		mes "Hello.";
+		mes "你好。";
 		mes "Why did you come here?";
 		mes "Umm... Aaaaa...";
 		next;
@@ -1385,7 +1385,7 @@ in_orcs01,38,175,3	script	Eden Member Hooksha	803,{
 	}
 	if (para_suv01 == 24) {
 		mes "[Hooksha]";
-		mes "Hello.";
+		mes "你好。";
 		mes "Are you a trainee?";
 		mes "Yeah I can tell.";
 		mes "So shall we begin?";
@@ -1550,7 +1550,7 @@ in_orcs01,38,175,3	script	Eden Member Hooksha	803,{
 		next;
 		mes "[Hooksha]";
 		mes "They will attack you anywhere without hesitating.";
-		mes "May Freya bless you.";
+		mes "願芙蕾雅保佑您。";
 		set para_suv01,30;
 		changequest 7152,7153;
 		close;
@@ -1985,7 +1985,7 @@ moc_para01,112,96,5	script	Administrator Michael	4_M_RUSMAN1,{
 			next;
 			mes "[Michael]";
 			mes "Sorry, but I can't find any record that you can obtain supplies.";
-			mes "Are you sure?";
+			mes "你確定嗎？";
 		}
 		close;
 	case 2:
@@ -2052,9 +2052,9 @@ moc_para01,112,96,5	script	Administrator Michael	4_M_RUSMAN1,{
 	}
 S_Upgrade:
 	mes "[Michael]";
-	mes "I see.";
+	mes "我明白了。";
 	mes "I will ^4d4dffUpgrade "+ getarg(0) +"^000000.";
-	mes "Are you sure?";
+	mes "你確定嗎？";
 	next;
 	switch (select("Yes I am.:No wait.")) {
 	case 1:
@@ -2157,7 +2157,7 @@ S_Select:
 
 moc_para01,179,44,3	script	Chef	820,{
 	mes "[Chef]";
-	mes "What's up?";
+	mes "怎麼了？";
 	mes "Do you want a Meal? Or do you have other business?";
 	next;
 	switch (select("Order a meal.:Talk.")) {
@@ -2642,7 +2642,7 @@ moc_para01,23,35,5	script	Instructor Ur#2nd01	4_M_KNIGHT_BLACK,{
 			mes "2nd stage training missions start at level 70.";
 			mes "I'll see you then.";
 			mes "Did you pick up the necessary equipment from the storage?";
-			mes "Hahaha!";
+			mes "哈哈哈！";
 		}
 	}
 	else if (para_2nd01 == 10) {
@@ -2833,7 +2833,7 @@ S_Quest7990:
 S_Quest89100:
 	if (BaseLevel < 100) {
 		mes "Uh-huh....";
-		mes "Hmm...";
+		mes "嗯……";
 		mes "You seem like a cool-headed person. What do you think about the ice caves?";
 		next;
 		mes "[Instructor Ur]";
@@ -2863,7 +2863,7 @@ S_Quest89100:
 		mes "It's like a vacation isn't it?";
 		next;
 		mes "[Instructor Ur]";
-		mes "Hahaha!";
+		mes "哈哈哈！";
 		mes ".. Maybe I'll go instead of sending you.";
 		mes "Anyways, their names are Ma~ something... I don't know.";
 		next;
@@ -3279,9 +3279,9 @@ ein_fild08,172,359,3	script	Dispatched Instructor#04	4_M_4THPRIN1,{
 	}
 	else if (para_2nd01 == 14) {
 		if (checkquest(7226,HUNTING) == 2 && checkquest(7227,HUNTING) == 2) {
-			mes "Um...";
+			mes "嗯……";
 			mes "I'm getting it done.";
-			mes "Hmm...";
+			mes "嗯……";
 			mes "I'm still tired to finish...";
 			next;
 			mes "[Kiren]";
@@ -3381,7 +3381,7 @@ ice_dun01,154,13,5	script	Dispatched Instructor#05	4_F_JOB_BLACKSMITH,{
 	else if (para_2nd01 == 18) {
 		if (checkquest(7230,HUNTING) == 2) {
 			mes "Ah... It's over...";
-			mes "Good!";
+			mes "很好！";
 			mes "Your skills have been verified.";
 			next;
 			mes "[Naomi]";
@@ -3665,7 +3665,7 @@ spl_fild02,377,149,3	script	Dispatched Instructor#08	4_M_DST_MASTER,{
 	else if (para_2nd01 == 25) {
 		mes "Oh cruel world...";
 		mes "...";
-		mes "Who are you?";
+		mes "你是誰？";
 		next;
 		if (select( "Margaret sent me.", "Yeah I'm here..." ) == 1) {
 			mes "[Mine]";
@@ -3707,7 +3707,7 @@ spl_fild02,377,149,3	script	Dispatched Instructor#08	4_M_DST_MASTER,{
 	}
 	else if (para_2nd01 == 26) {
 		if (checkquest(7236,HUNTING) == 2) {
-			mes "Excellent!";
+			mes "太好了！";
 			mes "Now I can go back to the camp and...";
 			next;
 			mes "[Mine]";
@@ -4069,7 +4069,7 @@ S_Enchant:
 		mes "Remember the stats that are enhanced will be random.";
 		mes "You sure you want me to enhance this?";
 		next;
-		switch( select( "I changed my mind.", "Yes, enhance it." ) ) {
+		switch( select( "我改變主意了。", "Yes, enhance it." ) ) {
 			mes "[Thorn]";
 		case 1:
 			mes "You sure you don't want to enhance it?";
@@ -4228,7 +4228,7 @@ moc_para01,112,79,3	script	Weapons Expert BK#2nd11	4_M_REPAIR,{
 			next;
 			mes "[BK]";
 			mes "Basically I will add a random monster card with the property type that you choose.";
-			mes "Good luck!";
+			mes "祝你好運！";
 			next;
 			switch( select( "Brute Type", "Plant Type", "Insect Type", "Fish Type", "Dragon Type", "Increased Heal" ) ) {
 			case 1:

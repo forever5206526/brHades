@@ -1,4 +1,4 @@
-//===== rAthena Script =======================================
+﻿//===== rAthena Script =======================================
 //= iRO 2008 Christmas Event
 //===== By: ==================================================
 //= Kisuka
@@ -23,398 +23,398 @@
 prontera,226,306,4	script	Caroller#iROxmas08	79,{
 	if (iROxmas08carol < 1 || iROxmas08carol == 3) {
 		if (iROxmas08carol == 3) {
-			mes "[Caroller]";
+			mes "[報佳音者]";
 			mes "Jingle Bells! Jingle Bells! Jingle all the way!";
 			mes "O' what fun it is to ride in a one-horse open sleeeigh, Hey!";
 			next;
-			mes "[Caroller]";
-			mes "Merry Christmas!";
-			mes "Hey! You! What comes to mind when you think about Christmas?";
+			mes "[報佳音者]";
+			mes "聖誕快樂！";
+			mes "嘿！你！想到聖誕節時，你會想到什麼？";
 			next;
 		} else {
-			mes "[Caroller]";
+			mes "[報佳音者]";
 			mes "Jingle Bells! Jingle Bells! Jingle all the way!";
 			next;
 			specialeffect EF_GLORIA;
-			mes "[Caroller]";
+			mes "[報佳音者]";
 			mes "O' what fun it is to ride in a one-horse open sleigh!";
 			next;
-			mes "[Caroller]";
-			mes "Merry Christmas!";
+			mes "[報佳音者]";
+			mes "聖誕快樂！";
 			if (Sex == SEX_MALE) {
-				mes "Hey, boy! What comes to mind when";
+				mes "嘿，小伙子！想到聖誕節時，";
 			} else {
-				mes "Hey, girl! What comes to mind when";
+				mes "嘿，小姑娘！想到聖誕節時，";
 			}
-			mes "you think about Christmas?";
+			mes "你會想到什麼？";
 			next;
 		}
-		switch(select("Santa Claus:Gift Boxes:Carols:Santa Costumes:Fake Santa Antonio")) {
+		switch(select("聖誕老人:禮物箱:聖誕頌歌:聖誕服裝:假聖誕老人 Antonio")) {
 
 			case 1:
-				mes "[Caroller]";
-				mes "Santa Claus!";
-				mes "You're so innocent!!";
-				mes "Ah!";
+				mes "[報佳音者]";
+				mes "聖誕老人！";
+				mes "你真是天真！！";
+				mes "啊！";
 				next;
-				mes "[Caroller]";
-				mes "Here's a secret!";
-				mes "There's a rumor that Santa Claus lives in a certain village all throughout the year.";
+				mes "[報佳音者]";
+				mes "告訴你一個秘密！";
+				mes "聽說聖誕老人一年到頭都住在某個村莊裡。";
 				next;
-				mes "[Caroller]";
-				mes "But now!!!";
-				mes "In this Christmas season!!";
-				mes "You guys can meet Santa on either of the five possible villages throughout Rune-Midgerts!";
+				mes "[報佳音者]";
+				mes "不過現在！！！";
+				mes "就在這個聖誕季節！！";
+				mes "你們可以在 Rune-Midgerts 的五個村莊之一找到聖誕老人！";
 				next;
-				mes "[Caroller]";
-				mes "If you win over Santa, you can get a gift. Would you go for it?";
+				mes "[報佳音者]";
+				mes "只要你贏過聖誕老人，就能得到禮物。要不要試試？";
 				next;
 				emotion ET_SMILE;
-				mes "[Caroller]";
-				mes "Caroller's hot news! Ha!";
-				mes "Isn't that big news?";
+				mes "[報佳音者]";
+				mes "報佳音者的最新消息！哈！";
+				mes "這可是重大消息，對吧？";
 				close;
 
 			case 2:
-				mes "[Caroller]";
-				mes "Gift boxes?! All right!";
-				mes "Isn't it thrilling to open gifts over your head!!";
+				mes "[報佳音者]";
+				mes "禮物箱？！好啊！";
+				mes "在頭頂上打開禮物，不是很刺激嗎！！";
 				next;
-				mes "[Caroller]";
-				mes "Anyway, did you know...";
-				mes "Some villain, a fake Santa robbed some gifts from the good Santa!";
+				mes "[報佳音者]";
+				mes "對了，你知道嗎……";
+				mes "有個壞蛋，也就是假聖誕老人，從真正的聖誕老人那裡偷走了一些禮物！";
 				next;
-				mes "[Caroller]";
-				mes "Furthermore, he has put bad magic on the gifts so that they become monsters!";
+				mes "[報佳音者]";
+				mes "而且，他還在禮物上施了邪惡魔法，讓它們變成了魔物！";
 				next;
 				emotion ET_SMILE;
-				mes "[Caroller]";
-				mes "Caroller's hot news! Ha!";
-				mes "Isn't it amazing?";
+				mes "[報佳音者]";
+				mes "報佳音者的最新消息！哈！";
+				mes "很驚人吧？";
 				close;
 
 			case 3:
 				if (iROxmas08carol == 3) {
-					mes "[Caroller]";
-					mes "Ah, a music box is useful.";
+					mes "[報佳音者]";
+					mes "啊，音樂盒很實用。";
 					next;
-					mes "[Caroller]";
-					mes "Though we can't all play it around the village as we planned, it's cool that you carry it.";
+					mes "[報佳音者]";
+					mes "雖然我們沒辦法像原先計畫那樣在村莊各處播放，但你願意帶著它也很棒。";
 					next;
-					mes "[Caroller]";
-					mes "We want to enjoy carols all together... I hope to get Crystal Pieces!";
+					mes "[報佳音者]";
+					mes "我們想一起欣賞聖誕頌歌……真希望能拿到 Crystal Pieces！";
 					next;
-					mes "[Caroller]";
-					mes "If you can get ^0000FFSinging Crystal Pieces^000000, give them to me please?";
+					mes "[報佳音者]";
+					mes "如果你拿到 ^0000FFSinging Crystal Pieces^000000，可以交給我嗎？";
 					next;
-					select("Why not? Sure, I can give you some.");
+					select("沒問題！我可以給你一些。");
 					if (countitem(6092) < 6) {
-						mes "[Caroller]";
-						mes "Yes, please.";
+						mes "[報佳音者]";
+						mes "好，拜託你了。";
 						next;
-						mes "[Caroller]";
-						mes "If you can get ^0000FFSinging Crystal Pieces^000000, give them to me please?";
+						mes "[報佳音者]";
+						mes "如果你拿到 ^0000FFSinging Crystal Pieces^000000，可以交給我嗎？";
 						close;
 					} else {
-						mes "[Caroller]";
-						mes "Wow, you have them.";
+						mes "[報佳音者]";
+						mes "哇，你真的拿到了。";
 						next;
-						mes "[Caroller]";
-						mes "I can bake you a cake, and I can carve your name on the cake, if you want!";
+						mes "[報佳音者]";
+						mes "如果你願意，我可以幫你烤一個蛋糕，還能把你的名字刻在上面！";
 						next;
-						if (select("No, thanks.:Please name it for me.") == 2) {
-							mes "[Caroller]";
-							mes "Thank for your help!";
+						if (select("不用了，謝謝。:請幫我刻上名字。") == 2) {
+							mes "[報佳音者]";
+							mes "謝謝你的幫忙！";
 							next;
-							mes "[Caroller]";
-							mes "Many people live in the giant world!";
-							mes "So many people hope to hear Caroller, yet I always lack Crystal pieces.";
+							mes "[報佳音者]";
+							mes "這個廣大的世界裡住著許多人！";
+							mes "有很多人都希望聽見報佳音者的歌聲，但我總是缺少 Crystal Pieces。";
 							next;
-							mes "[Caroller]";
-							mes "If you can get ^0000FFSinging Crystal Pieces^000000, give them to me please?";
+							mes "[報佳音者]";
+							mes "如果你拿到 ^0000FFSinging Crystal Pieces^000000，可以交給我嗎？";
 							next;
 							emotion ET_SMILE;
 							delitem 6092,6;
 							getnameditem 12354,strcharinfo(0);
-							mes "[Caroller]";
-							mes "Let's care about others around you on this Christmas season!";
+							mes "[報佳音者]";
+							mes "在這個聖誕節，讓我們多關心身邊的人吧！";
 							close;
 						} else {
-							mes "[Caroller]";
-							mes "Oh!";
-							mes "Shyness!";
+							mes "[報佳音者]";
+							mes "喔！";
+							mes "真害羞！";
 							next;
-							mes "[Caroller]";
-							mes "Anyway, thanks a lot for your help.";
+							mes "[報佳音者]";
+							mes "總之，非常感謝你的幫忙。";
 							next;
-							mes "[Caroller]";
-							mes "Many people live in the giant world!";
-							mes "So many people hope to hear Caroller, yet I always lack Crystal pieces.";
+							mes "[報佳音者]";
+							mes "這個廣大的世界裡住著許多人！";
+							mes "有很多人都希望聽見報佳音者的歌聲，但我總是缺少 Crystal Pieces。";
 							next;
-							mes "[Caroller]";
-							mes "If you can get ^0000FFSinging Crystal Pieces^000000, give them to me please?";
+							mes "[報佳音者]";
+							mes "如果你拿到 ^0000FFSinging Crystal Pieces^000000，可以交給我嗎？";
 							next;
 							emotion ET_SMILE;
 							delitem 6092,6;
 							getitem 12354,1;
-							mes "[Caroller]";
-							mes "Let's care about others around you on this Christmas season!";
+							mes "[報佳音者]";
+							mes "在這個聖誕節，讓我們多關心身邊的人吧！";
 							close;
 						}
 					}
 				}
-					mes "[Caroller]";
-					mes "You know about Christmas!";
-					mes "Talking about Christmas...";
-					mes "...it's carols!!!";
-					mes "I've been waiting for this for when";
-					mes "Christmas comes around!";
+					mes "[報佳音者]";
+					mes "看來你很了解聖誕節！";
+					mes "說到聖誕節……";
+					mes "……當然就是聖誕頌歌！！！";
+					mes "我一直在等待這個時刻，";
+					mes "等聖誕節到來！";
 					next;
-					mes "[Caroller]";
-					mes "But there's been no caroling here and there like before, so we can't feel the Christmas spirit.";
+					mes "[報佳音者]";
+					mes "但現在不像以前一樣，到處都有人報佳音，所以我們感受不到聖誕氣氛。";
 					next;
-					mes "[Caroller]";
-					mes "So, I installed a Singing Crystal in Prontera...";
+					mes "[報佳音者]";
+					mes "所以，我在 Prontera 安裝了 Singing Crystal……";
 					next;
-					mes "[Caroller]";
-					mes "but that jerk Antonio broke the crystal!";
+					mes "[報佳音者]";
+					mes "結果那個混蛋 Antonio 把水晶打碎了！";
 					next;
-					mes "[Caroller]";
-					mes "The gift boxes have been changing into monsters since Antonio placed some magic on them, so the monsters ate up the crystal fragments!";
+					mes "[報佳音者]";
+					mes "自從 Antonio 對禮物箱施了魔法後，禮物箱就變成了魔物，水晶碎片也被魔物吃掉了！";
 					next;
-					mes "[Caroller]";
-					mes "I am so devastated, since the Singing Crystal has been the hope of many children around the villages.";
+					mes "[報佳音者]";
+					mes "我真的很難過，因為 Singing Crystal 一直是各村莊許多孩子的希望。";
 					next;
-					if (select("There's no other way to carol?:You can hear carols in Lutie.") == 2) {
-						mes "[Caroller]";
-						mes "And just stay there, every Christmas, for your whole life?";
+					if (select("沒有其他報佳音的方法嗎？:你可以在 Lutie 聽聖誕頌歌。") == 2) {
+						mes "[報佳音者]";
+						mes "難道你要每年聖誕節都待在那裡，一輩子不離開嗎？";
 						next;
 						mes "["+strcharinfo(0)+"]";
-						mes "What? What do you mean?";
+						mes "什麼？你這話是什麼意思？";
 						next;
-						mes "[Caroller]";
-						mes "Oh, nevermind.";
-						mes "Ah...";
+						mes "[報佳音者]";
+						mes "喔，沒事。";
+						mes "啊……";
 						close;
 					}
-					mes "[Caroller]";
-					mes "Maybe, it's quite hard to make a jukebox for the villages, but a music box might be possible.";
+					mes "[報佳音者]";
+					mes "或許要在村莊設置點唱機很困難，但製作音樂盒應該可行。";
 					next;
-					mes "[Caroller]";
-					mes "We need the ^0000FFSinging Crystal Pieces^000000 that the monsters ate up.";
+					mes "[報佳音者]";
+					mes "我們需要被魔物吃掉的 ^0000FFSinging Crystal Pieces^000000。";
 					next;
-					mes "[Caroller]";
-					mes "Please bring me ^0000FF6 Singing Crystal Pieces^000000, and you will be rewarded with presents!";
+					mes "[報佳音者]";
+					mes "請帶給我 ^0000FF6 個 Singing Crystal Pieces^000000，我會送你禮物作為獎勵！";
 					next;
-					mes "[Caroller]";
-					mes "Sounds cool, huh!!";
-					next;
-					select("........................");
-					mes "[Caroller]";
-					mes "...Why are you staring at me like that?";
-					next;
-					mes "[Caroller]";
-					mes "You're thinking that we are always getting our plans spoiled, aren't you?";
-					next;
-					mes "[Caroller]";
-					mes "I know that we are not good at controlling stuff, but our rewards are good, right?";
+					mes "[報佳音者]";
+					mes "聽起來很棒吧！！";
 					next;
 					select("........................");
-					mes "[Caroller]";
-					mes "Hey, we treat you good...";
+					mes "[報佳音者]";
+					mes "……你為什麼那樣盯著我看？";
+					next;
+					mes "[報佳音者]";
+					mes "你是不是在想，我們的計畫總是被搞砸？";
+					next;
+					mes "[報佳音者]";
+					mes "我知道我們不太擅長掌控事情，但我們給的獎勵很不錯，對吧？";
 					next;
 					select("........................");
-					mes "[Caroller]";
-					mes "You are so cruel to me!";
-					mes "Bad! Bad!";
+					mes "[報佳音者]";
+					mes "喂，我們對你可不差……";
 					next;
-					mes "[Caroller]";
-					mes "Please, for our children's hope!!!?";
-					mes "Please bring me 6 Singing Crystal Pieces from ^0000FFViolent Gift Boxes^000000!";
+					select("........................");
+					mes "[報佳音者]";
+					mes "你對我太殘忍了！";
+					mes "太過分了！太過分了！";
+					next;
+					mes "[報佳音者]";
+					mes "拜託你，為了孩子們的希望！！！";
+					mes "請從 ^0000FFViolent Gift Boxes^000000 收集 6 個 Singing Crystal Pieces 給我！";
 					next;
 					emotion ET_OK;
-					mes "[Caroller]";
-					mes "They're definitely as harsh as their name.";
-					mes "Go on please!";
+					mes "[報佳音者]";
+					mes "它們果然和名字一樣兇狠。";
+					mes "拜託你了！";
 					set iROxmas08carol,1;
 					close;
 
 			case 4:
-				mes "[Caroller]";
-				mes "Santa costumes!!";
-				mes "You know, the santa costumes that the monsters are wearing now aren't genuine!";
+				mes "[報佳音者]";
+				mes "聖誕服裝！！";
+				mes "你知道嗎？魔物現在穿的聖誕服裝都不是真的！";
 				next;
-				mes "[Caroller]";
-				mes "The rumor 'round here is, Lutie's designer made these costumes.";
+				mes "[報佳音者]";
+				mes "這裡有傳聞說，這些服裝是 Lutie 的設計師製作的。";
 				next;
-				mes "[Caroller]";
-				mes "Every year, adventurers challenge to attack Antonio the fake Santa, but there's no way to catch up to him due to his hat and costume!";
+				mes "[報佳音者]";
+				mes "每年都有冒險者挑戰假聖誕老人 Antonio，但因為他的帽子和服裝，根本沒辦法追上他！";
 				next;
-				mes "[Caroller]";
-				mes "Are there some special abilities within them?";
-				mes "There's still the designer in the Christmas village... How about asking her to make that costume?";
+				mes "[報佳音者]";
+				mes "那些服裝是不是藏有什麼特殊能力？";
+				mes "聖誕村裡還有那位設計師……何不請她幫你製作一套？";
 				next;
 				emotion ET_SMILE;
-				mes "[Caroller]";
-				mes "Caroller's hot news! Ha!";
-				mes "It's hot, huh?";
+				mes "[報佳音者]";
+				mes "報佳音者的最新消息！哈！";
+				mes "很熱門吧？";
 				close;
 
 
 			case 5:
-				mes "[Caroller]";
+				mes "[報佳音者]";
 				mes "A-N-T-O-N-I-O!!!";
-				mes "As I heard, this Antonio is quite different from before.";
+				mes "聽說這個 Antonio 和以前大不相同。";
 				next;
-				mes "[Caroller]";
-				mes "He seems to be quite resolved with himself since he ran away from people before.";
+				mes "[報佳音者]";
+				mes "自從他以前逃離人群後，似乎已經下定決心改變自己。";
 				next;
-				mes "[Caroller]";
-				mes "And he isn't alone anymore... is what I heard...";
+				mes "[報佳音者]";
+				mes "而且聽說他現在不再孤單了……";
 				next;
 				emotion ET_SMILE;
-				mes "[Caroller]";
-				mes "Caroller's hot news! Ha!";
-				mes "Hotness, right?";
+				mes "[報佳音者]";
+				mes "報佳音者的最新消息！哈！";
+				mes "很火熱，對吧？";
 				close;
 		}
 	}
 	
 	if (iROxmas08carol == 1) {
 		if (countitem(6092) < 6) {
-			mes "[Caroller]";
-			mes "Maybe, it's quite hard to make a jukebox for the villages, but a music box might be possible.";
+			mes "[報佳音者]";
+			mes "或許要在村莊設置點唱機很困難，但製作音樂盒應該可行。";
 			next;
-			mes "[Caroller]";
-			mes "We need the ^0000FFSinging Crystal Pieces^000000 that the monsters ate up.";
+			mes "[報佳音者]";
+			mes "我們需要被魔物吃掉的 ^0000FFSinging Crystal Pieces^000000。";
 			next;
-			mes "[Caroller]";
-			mes "Please bring me ^0000FF6 Singing Crystal Pieces^000000, and you will be rewarded with presents!";
+			mes "[報佳音者]";
+			mes "請帶給我 ^0000FF6 個 Singing Crystal Pieces^000000，我會送你禮物作為獎勵！";
 			next;
-			mes "[Caroller]";
-			mes "For all of the children of this world!!!";
-			mes "Please bring me ^0000FFSinging Crystal Pieces^000000 from ^0000FFViolent Gift Boxes^000000!";
+			mes "[報佳音者]";
+			mes "為了這個世界所有的孩子！！！";
+			mes "請從 ^0000FFViolent Gift Boxes^000000 帶回 ^0000FFSinging Crystal Pieces^000000 給我！";
 			next;
 			emotion ET_OK;
-			mes "[Caroller]";
-			mes "Be careful!";
-			mes "They're definitely as harsh as their name.";
-			mes "Take care!!!";
+			mes "[報佳音者]";
+			mes "小心！";
+			mes "它們果然和名字一樣兇狠。";
+			mes "保重！！！";
 			close;
 		} else {
 			specialeffect EF_GLORIA;
-			mes "[Caroller]";
-			mes "Don't cry, don't cry!";
-			mes "Santa won't give you a gift if you're crying.";
+			mes "[報佳音者]";
+			mes "別哭，別哭！";
+			mes "你一直哭的話，聖誕老人就不會送你禮物了。";
 			next;
-			mes "[Caroller]";
-			select("I got them!");
-			mes "[Caroller]";
-			mes "Wow, you got them!";
-			mes "They are so cruel, aren't they?";
-			mes "I'm happy to see you again.";
+			mes "[報佳音者]";
+			select("我拿到了！");
+			mes "[報佳音者]";
+			mes "哇，你真的拿到了！";
+			mes "它們真的很殘暴，對吧？";
+			mes "很高興再次見到你。";
 			next;
-			mes "[Caroller]";
-			mes "Let's count together!";
+			mes "[報佳音者]";
+			mes "我們一起數數吧！";
 			mes "... ...";
-			mes "Six!!";
+			mes "六個！！";
 			next;
-			mes "[Caroller]";
-			mes "All right! We can start to make our music box with crystal fragments.";
+			mes "[報佳音者]";
+			mes "太好了！我們可以開始用水晶碎片製作音樂盒了。";
 			next;
-			mes "[Caroller]";
-			mes "We would amplify the sounds of the crystal fragments to sound through the music box.";
+			mes "[報佳音者]";
+			mes "我們會放大水晶碎片發出的聲音，讓它透過音樂盒播放出來。";
 			next;
-			mes "[Caroller]";
-			mes "You know, a music box that sounds like a jukebox!";
+			mes "[報佳音者]";
+			mes "就是一個聽起來像點唱機的音樂盒！";
 			next;
-			mes "[Caroller]";
-			mes "It's handy. You can carry it, as well as listen to sweet carols anywhere.";
-			mes "Doesn't that sound cool!?";
+			mes "[報佳音者]";
+			mes "它很方便，你可以隨身攜帶，隨時隨地聆聽美妙的聖誕頌歌。";
+			mes "聽起來很棒吧！？";
 			next;
-			mes "[Caroller]";
-			mes "So, we need more of some materials.";
-			mes "^0000FF10 Trunk, 1 Hammer Of Blacksmith, 1 Jubilee, 10 Sticky Mucus, 3carat Diamond^000000!";
+			mes "[報佳音者]";
+			mes "接下來，我們還需要一些材料。";
+			mes "^0000FF10 個 Trunk、1 個 Hammer Of Blacksmith、1 個 Jubilee、10 個 Sticky Mucus、1 顆 3carat Diamond^000000！";
 			next;
 			delitem 6092,6;
 			emotion ET_OK;
 			set iROxmas08carol,2;
-			mes "[Caroller]";
-			mes "Those are all needed.";
-			mes "Isn't that easy?";
+			mes "[報佳音者]";
+			mes "這些就是全部需要的材料。";
+			mes "很簡單吧？";
 			close;
 		}
 	}
 	
 	if (iROxmas08carol == 2) {
 		if (countitem(1019) < 10 || countitem(1005) < 1 || countitem(7312) < 1 || countitem(938) < 10 || countitem(732) < 1) {
-			mes "[Caroller]";
-			mes "We can make a music box with Singing Crystal Pieces.";
-			mes "It's handy, you can hear carols anywhere. Sounds cool?";
+			mes "[報佳音者]";
+			mes "我們可以用 Singing Crystal Pieces 製作音樂盒。";
+			mes "它很方便，讓你隨時隨地都能聽見聖誕頌歌。很棒吧？";
 			next;
-			mes "[Caroller]";
-			mes "So, we need more of some materials.";
-			mes "^0000FF10 Trunk, 1 Hammer Of Blacksmith, 1 Jubilee, 10 Sticky Mucus, 3carat Diamond^000000!";
+			mes "[報佳音者]";
+			mes "接下來，我們還需要一些材料。";
+			mes "^0000FF10 個 Trunk、1 個 Hammer Of Blacksmith、1 個 Jubilee、10 個 Sticky Mucus、1 顆 3carat Diamond^000000！";
 			next;
 			emotion ET_OK;
-			mes "[Caroller]";
-			mes "That's all we need.";
-			mes "Isn't that easy?";
+			mes "[報佳音者]";
+			mes "我們需要的就是這些。";
+			mes "很簡單吧？";
 			close;
 		} else {
 			specialeffect EF_GLORIA;
-			mes "[Caroller]";
+			mes "[報佳音者]";
 			mes "Jingle bells, jingle bells,";
 			mes "jingle all the way!";
 			mes "O what fun it is to ride, in a";
 			mes "one... horse... o-pen... sleigh!!!";
 			next;
-			mes "[Caroller]";
-			mes "Wow!";
-			mes "You came back!";
-			mes "Did you bring all the materials?";
+			mes "[報佳音者]";
+			mes "哇！";
+			mes "你回來了！";
+			mes "你把所有材料都帶來了嗎？";
 			next;
-			mes "[Caroller]";
-			mes "Good!";
-			mes "No need to hesitate! Let's get started to make our music box.";
+			mes "[報佳音者]";
+			mes "很好！";
+			mes "別猶豫了！我們開始製作音樂盒吧。";
 			next;
-			mes "[Caroller]";
+			mes "[報佳音者]";
 			specialeffect EF_REPAIRWEAPON;
-			mes "Blacksmith hammers on trunk... and we shape the frame.";
+			mes "鐵匠之鎚敲打著樹幹……我們將它塑造成框架。";
 			next;
-			mes "[Caroller]";
+			mes "[報佳音者]";
 			//(effect - stones from ground?)
-			mes "Please use the Singing Crystal Pieces for a column, the Diamond as a prop, and the Sticky Mucus as glue.";
+			mes "請用 Singing Crystal Pieces 製作音柱，以 Diamond 作為支架，再用 Sticky Mucus 當作黏著劑。";
 			next;
-			mes "[Caroller]";
+			mes "[報佳音者]";
 			specialeffect EF_HIT2;
-			mes "And now...";
-			mes "we decorate with a Jubilee...";
+			mes "接下來……";
+			mes "我們用 Jubilee 裝飾……";
 			next;
-			mes "[Caroller]";
+			mes "[報佳音者]";
 			specialeffect EF_SUFFRAGIUM;
-			mes "The last step...!";
-			mes "Breating life into it!";
+			mes "最後一步……！";
+			mes "注入生命！";
 			next;
-			mes "[Caroller]";
-			mes "It's done now!!!";
+			mes "[報佳音者]";
+			mes "完成了！！！";
 			next;
-			mes "[Caroller]";
-			mes "It's so cool! Isn't it cute!!?!";
+			mes "[報佳音者]";
+			mes "太棒了！是不是很可愛！！？！";
 			next;
-			mes "[Caroller]";
-			mes "You did as I requested, so I will give you gifts, as promised.";
+			mes "[報佳音者]";
+			mes "你完成了我交代的事，所以我會照約定送你禮物。";
 			next;
-			mes "[Caroller]";
-			mes "One, is this music box.";
-			mes "Please play this music box all over the villages!";
+			mes "[報佳音者]";
+			mes "第一份禮物，就是這個音樂盒。";
+			mes "請帶著這個音樂盒到各個村莊播放音樂！";
 			next;
-			mes "[Caroller]";
-			mes "Another present is a Christmas cake especially shaped like your name!";
-			mes "I made this cake shaped like your name!";
+			mes "[報佳音者]";
+			mes "另一份禮物是特別依照你的名字製作的聖誕蛋糕！";
+			mes "我做了一個依照你名字造型的蛋糕！";
 			next;
-			mes "[Caroller]";
-			mes "Don't worry, it tastes good.";
+			mes "[報佳音者]";
+			mes "放心，味道很好。";
 			next;
 			emotion ET_OK;
 			getitem 2784,1;
@@ -425,10 +425,10 @@ prontera,226,306,4	script	Caroller#iROxmas08	79,{
 			delitem 938,10;
 			delitem 732,1;
 			set iROxmas08carol,3;
-			mes "[Caroller]";
-			mes "Thanks a lot.";
-			mes "Merry Christmas!";
-			mes "Have a good holiday season!";
+			mes "[報佳音者]";
+			mes "非常感謝。";
+			mes "聖誕快樂！";
+			mes "祝你佳節愉快！";
 			close;
 		}
 	}
@@ -437,159 +437,159 @@ prontera,226,306,4	script	Caroller#iROxmas08	79,{
 // Santa Claus - Card Game
 //============================================================
 -	script	Santa Claus#iROxmas08::08santa	718,{
-	mes "[Santa Claus]";
-	mes "Wow! Were you naughty or nice this year?";
-	mes "All right, what comes to your mind when you think about Christmas?";
+	mes "[聖誕老人]";
+	mes "哇！你今年是乖孩子，還是調皮搗蛋呢？";
+	mes "好了，想到聖誕節時，你會想到什麼？";
 	next;
-	switch(select("Carolling:Santa Claus:Gift Boxes:Santa Costume:Not much really...")) {
+	switch(select("報佳音:聖誕老人:禮物箱:聖誕服裝:其實沒什麼特別的……")) {
 	
 	case 1:
-		mes "[Santa Claus]";
-		mes "Carolling! That's good!";
-		mes "A sweet carol always makes Christmas more happy!!!";
+		mes "[聖誕老人]";
+		mes "報佳音！真不錯！";
+		mes "美妙的聖誕頌歌總能讓聖誕節更加歡樂！！！";
 		next;
-		mes "[Santa Claus]";
-		mes "Yes indeed Carolling spreads Joy throughout the world?";
+		mes "[聖誕老人]";
+		mes "沒錯，報佳音能把歡樂傳遍全世界！";
 		close;
 
 	case 2:
-		mes "[Santa Claus]";
+		mes "[聖誕老人]";
 		if (Sex == SEX_MALE) {
-			mes "Ho ho ho! What a good boy!";
+			mes "呵呵呵！真是個乖男孩！";
 		} else {
-			mes "Ho ho ho! What a good girl!";
+			mes "呵呵呵！真是個乖女孩！";
 		}
 		next;
-		mes "[Santa Claus]";
-		mes "But you should be wary of a fake Santa romaing around.";
-		mes "Have you heard of Antonio, who invades villages every Christmas?";
+		mes "[聖誕老人]";
+		mes "不過，你得小心四處遊蕩的假聖誕老人。";
+		mes "你聽說過 Antonio 嗎？他每年聖誕節都會闖入各個村莊。";
 		next;
-		mes "[Santa Claus]";
-		mes "He has stolen my gifts, as well as attacked adventurers around Toy and Lutie field.";
+		mes "[聖誕老人]";
+		mes "他偷走了我的禮物，還在 Toy 和 Lutie field 一帶襲擊冒險者。";
 		next;
-		mes "[Santa Claus]";
-		mes "A bad Santa ruins us good Santa's reputations!";
-		mes "The World Santa Organization is considering this a grave situation.";
+		mes "[聖誕老人]";
+		mes "壞聖誕老人會毀掉我們好聖誕老人的名聲！";
+		mes "世界聖誕老人組織已將此事視為重大危機。";
 		close;
 	
 	case 3:
-		mes "[Santa Claus]";
-		mes "A gift box! That sounds good!";
-		mes "It's so exciting to open gift boxes when you wake up on Christmas morning!!!";
+		mes "[聖誕老人]";
+		mes "禮物箱！聽起來不錯！";
+		mes "聖誕節早上一醒來就能拆禮物箱，真是令人興奮！！！";
 		next;
-		mes "[Santa Claus]";
-		mes "But we have very little gifts now, since Santa Antonio has stolen my gift bag.";
+		mes "[聖誕老人]";
+		mes "不過，因為 Santa Antonio 偷走了我的禮物袋，我現在所剩的禮物不多了。";
 		next;
-		mes "[Santa Claus]";
-		mes "Many adventurers try to catch up to him, but he is not easy to catch.";
+		mes "[聖誕老人]";
+		mes "許多冒險者都試著追捕他，但他可沒那麼容易被抓到。";
 		next;
-		mes "[Santa Claus]";
-		mes "Anyway let those adventurers try to catch him, I have a small game for you.";
+		mes "[聖誕老人]";
+		mes "總之，就讓那些冒險者去追他吧！我這裡有個小遊戲要給你玩。";
 		next;
-		mes "[Santa Claus]";
-		mes "I will give you a small gift if you beat me!";
+		mes "[聖誕老人]";
+		mes "只要你贏過我，我就送你一份小禮物！";
 		next;
-		mes "[Santa Claus]";
-		mes "Do you want to play a game with me?";
+		mes "[聖誕老人]";
+		mes "你想和我玩個遊戲嗎？";
 		next;
-		if (select("No, thanks.:Yes, I would.") == 1) {
-			mes "[Santa Claus]";
-			mes "Aww, don't be afraid.";
-			mes "If you've been a little naughty this year I won't stuff your stockings with coal.";
+		if (select("不用了，謝謝。:好啊，我願意。") == 1) {
+			mes "[聖誕老人]";
+			mes "哎呀，別害怕。";
+			mes "就算你今年有點調皮，我也不會在你的襪子裡塞煤炭。";
 			next;
-			mes "[Santa Claus]";
-			mes "I will stay here throughout the Christmas season, just visit me when you change your mind.";
+			mes "[聖誕老人]";
+			mes "整個聖誕期間我都會待在這裡，改變主意時再來找我吧。";
 			close;
 		}
 		if (gettimetick(2) < SantaCardTime) {
-			mes "[Santa Claus]";
-			mes "Um... You've played the game recently haven't you?";
+			mes "[聖誕老人]";
+			mes "嗯……你最近不是才玩過這個遊戲嗎？";
 			next;
-			mes "[Santa Claus]";
-			mes "You can try the game once a hour.";
-			mes "Please visit me after the one hour has passed.";
+			mes "[聖誕老人]";
+			mes "你每小時只能玩一次。";
+			mes "一小時後再來找我吧。";
 			close;
 		}
 		set .@SantaCardTurn,0;
 		set .@SantaCardWins,0;
-		mes "[Santa Claus]";
-		mes "Wow! You're so cool!";
+		mes "[聖誕老人]";
+		mes "哇！你真厲害！";
 		next;
-		mes "[Santa Claus]";
-		mes "Let me explain how to play this game.";
+		mes "[聖誕老人]";
+		mes "讓我向你說明遊戲規則。";
 		next;
-		mes "[Santa Claus]";
-		mes "It's quite simple.";
-		mes "I will pick one of three cards: Poring Card, Ghostring Card, and Angeling Card.";
-		mes "Guess which card I pick and you're a winner!";
+		mes "[聖誕老人]";
+		mes "非常簡單。";
+		mes "我會從三張卡片中選一張：Poring Card、Ghostring Card 或 Angeling Card。";
+		mes "猜猜我選了哪張卡片，猜對就算你贏！";
 		next;
-		mes "[Santa Claus]";
-		mes "If you guess right 3 times out of 5, I will give you a gift.";
-		mes "Let's get started!";
+		mes "[聖誕老人]";
+		mes "五次之中猜對三次，我就送你一份禮物。";
+		mes "開始吧！";
 		next;
 		while(.@SantaCardTurn != 5) {
 			emotion ET_BLABLA;
-			mes "[Santa Claus]";
-			mes "First let me shuffle up these cards... Ok!!!";
+			mes "[聖誕老人]";
+			mes "首先讓我洗一下這些卡片……好了！！！";
 			next;
 			specialeffect EF_HIT1;
-			mes "[Santa Claus]";
-			mes "One!";
+			mes "[聖誕老人]";
+			mes "一！";
 			next;
 			specialeffect EF_HIT2;
-			mes "[Santa Claus]";
-			mes "Two!";
+			mes "[聖誕老人]";
+			mes "二！";
 			next;
 			specialeffect EF_HIT3;
-			mes "[Santa Claus]";
-			mes "Three!";
+			mes "[聖誕老人]";
+			mes "三！";
 			next;
 			specialeffect EF_STEAL;
-			mes "[Santa Claus]";
-			mes "I'm picking up only one!";
+			mes "[聖誕老人]";
+			mes "我只抽出一張！";
 			next;
 			cutin "sorry",4;
-			mes "[Santa Claus]";
-			mes "I'm picking up only one!";
-			mes "Please guess what is is.";
+			mes "[聖誕老人]";
+			mes "我只抽出一張！";
+			mes "請猜猜這是哪一張。";
 			next;
 			switch(select("Poring:Angeling:Ghostring")) {
 				case 1:
 					mes "["+strcharinfo(0)+"]";
-					mes "Um...I choose Poring!";
+					mes "嗯……我選 Poring！";
 					set .@SantaCardP,1;
 					next;
 					break;
 
 				case 2:
 					mes "["+strcharinfo(0)+"]";
-					mes "Um...I choose Angeling!";
+					mes "嗯……我選 Angeling！";
 					set .@SantaCardP,2;
 					next;
 					break;
 
 				case 3:
 					mes "["+strcharinfo(0)+"]";
-					mes "Um...I choose Ghostring!";
+					mes "嗯……我選 Ghostring！";
 					set .@SantaCardP,3;
 					next;
 			}
-			mes "[Santa Claus]";
-			mes "Let's see!!";
-			mes "One! Two! Three!";
+			mes "[聖誕老人]";
+			mes "讓我看看！！";
+			mes "一！二！三！";
 			set .@SantaCardNpc, rand(1,3);
 			next;
-			mes "[Santa Claus]";
-			mes "Let's see!!";
-			mes "One! Two! Three!";
+			mes "[聖誕老人]";
+			mes "讓我看看！！";
+			mes "一！二！三！";
 			if (.@SantaCardNpc == 1) {
-				cutin "����ī��",4; // Poring Card
+				cutin "ん葭蘋萄",4; // Poring Card
 			}
 			else if (.@SantaCardNpc == 2) {
-				cutin "������ī��",4; // Angeling Card
+				cutin "縛薨葭蘋萄",4; // Angeling Card
 			}
 			else if (.@SantaCardNpc == 3) {
-				cutin "����Ʈ��ī��",4; // Ghostring Card
+				cutin "堅蝶お葭蘋萄",4; // Ghostring Card
 			}
 			next;
 			set .@SantaCardTurn,.@SantaCardTurn+1;
@@ -598,34 +598,34 @@ prontera,226,306,4	script	Caroller#iROxmas08	79,{
 				emotion ET_SURPRISE;
 				emotion ET_AHA, playerattached();
 				cutin "",255;
-				mes "[Santa Claus]";
-				mes "You're lucky.";
-				mes "Can you guess the right card the next time around?";
+				mes "[聖誕老人]";
+				mes "你真幸運。";
+				mes "下一次你還能猜對嗎？";
 				next;
 			} else {
 				emotion ET_SURPRISE;
 				emotion ET_HUK, playerattached();
 				cutin "",255;
-				mes "[Santa Claus]";
-				mes "Aww maybe next time...";
+				mes "[聖誕老人]";
+				mes "唉呀，下次再試試吧……";
 				next;
 			}
 		}
 		if (.@SantaCardWins < 3) {
 			mes "["+strcharinfo(0)+"]";
-			mes "This is just luck.";
-			mes "Let me try again!!";
+			mes "這只是運氣好而已。";
+			mes "讓我再試一次！！";
 			next;
-			mes "[Santa Claus]";
-			mes "Whenever you want.";
+			mes "[聖誕老人]";
+			mes "隨時都可以。";
 			close;
 		} else {
-			mes "[Santa Claus]";
-			mes "You're so good!";
+			mes "[聖誕老人]";
+			mes "你真厲害！";
 			next;
-			mes "[Santa Claus]";
-			mes "Now this gift is for you.";
-			mes "Put your hand into the bag and pick only one.";
+			mes "[聖誕老人]";
+			mes "現在這份禮物就送給你。";
+			mes "把手伸進袋子裡，只能挑一份喔。";
 			set .@SantaCardPrize, rand(1,12);
 			next;
 			if (.@SantaCardPrize == 1) {
@@ -665,46 +665,46 @@ prontera,226,306,4	script	Caroller#iROxmas08	79,{
 				getitem 594,3;
 			}
 			set SantaCardTime,gettimetick(2)+3600;
-			mes "[Santa Claus]";
-			mes "Good job! Thanks for playing the card game with me!";
-			mes "Merry Christmas!";
+			mes "[聖誕老人]";
+			mes "做得好！謝謝你陪我玩卡片遊戲！";
+			mes "聖誕快樂！";
 			close;
 		}
 
 	case 4:
-		mes "[Santa Claus]";
-		mes "Do you mean that ever so fashionable costume for Santa's and youngsters!?!";
-		mes "Light-weight, fashionable, and keeps you warm!";
+		mes "[聖誕老人]";
+		mes "你是說那種非常時髦、適合聖誕老人和年輕人的服裝嗎！？";
+		mes "輕巧、時尚，而且保暖！";
 		next;
-		mes "[Santa Claus]";
-		mes "There used to be designer who visited my house to make my Santa costumes.";
-		mes "Do you have any ideas?";
+		mes "[聖誕老人]";
+		mes "以前曾有一位設計師來我家，專門替我製作聖誕服裝。";
+		mes "你有什麼想法嗎？";
 		close;
 	
 	case 5:
-		mes "[Santa Claus]";
+		mes "[聖誕老人]";
 		mes "........................";
 		next;
-		mes "[Santa Claus]";
+		mes "[聖誕老人]";
 		mes "........................";
 		if (Sex == SEX_MALE) {
-			mes "Oh! Poor boy...";
+			mes "喔！可憐的小伙子……";
 		} else {
-			mes "Oh! Poor girl...";
+			mes "喔！可憐的小姑娘……";
 		}
 		next;
-		mes "[Santa Claus]";
+		mes "[聖誕老人]";
 		mes "........................";
 		if (Sex == SEX_MALE) {
-			mes "Oh! Poor boy...";
+			mes "喔！可憐的小伙子……";
 		} else {
-			mes "Oh! Poor girl...";
+			mes "喔！可憐的小姑娘……";
 		}
 		mes "...";
 		next;
-		mes "[Santa Claus]";
-		mes "You should open your heart to the spirit of Christmas!";
-		mes "Once you do, I know you'll be able to think of something.";
+		mes "[聖誕老人]";
+		mes "你應該敞開心胸，感受聖誕節的精神！";
+		mes "只要你願意，我相信你一定能想到些什麼。";
 		close;
 	}
 }
@@ -719,129 +719,129 @@ morocc,158,104,4	duplicate(08santa)	Santa Claus#0805	718
 //============================================================
 xmas_in,89,92,4	script	Louise Kim#iROxmas08	714,{
 	mes "[Louise Kim]";
-	mes "I always thought about how boring Santa Claus is wearing a too boring costume.";
-	mes "Too boring!";
+	mes "我一直覺得聖誕老人穿的服裝太無聊、太單調了。";
+	mes "實在太無聊了！";
 	next;
 	mes "[Louise Kim]";
-	mes "I could make a glamorous style for him!";
+	mes "我可以替他設計一套華麗的服裝！";
 	next;
 	mes "[Louise Kim]";
-	mes "I once made a costume for the notorious figure Antonio!";
-	mes "The reason catching up to him is so hard, is that his clothes have been given strong power!";
-	mes "I blessed them with good luck!";
+	mes "我曾經替那個臭名昭著的 Antonio 設計過服裝！";
+	mes "之所以很難追上他，是因為他的服裝被施加了強大的力量！";
+	mes "我在服裝上施加了幸運祝福！";
 	next;
 	emotion ET_THROB;
 	mes "[Louise Kim]";
 	mes "Preta Porter!!";
-	mes "Which is quite luxurious but sold at good price ~";
+	mes "雖然相當奢華，價格卻很實惠～";
 	next;
 	mes "[Louise Kim]";
-	mes "Hey loosers!";
-	mes "You can share my sense of fashion and wear my look if you run a light mission for me.";
+	mes "喂，你們這群輸家！";
+	mes "只要替我跑一趟簡單的差事，你就能體驗我的時尚品味，穿上我設計的服裝。";
 	next;
 	mes "[Louise Kim]";
-	mes "Are you interested?";
+	mes "你有興趣嗎？";
 	next;
-	if (select("Nope.:Yes, please.") == 1) {
+	if (select("才不要。:好啊，拜託你了。") == 1) {
 		mes "[Louise Kim]";
-		mes "Ah!";
-		mes "You're silly! You lost your big chance!";
+		mes "啊！";
+		mes "你真傻！你錯失大好機會了！";
 		next;
 		emotion ET_SMILE;
 		mes "[Louise Kim]";
-		mes "Come to me later if you want to get the mission.";
-		mes "I, Louise Kim, am generous enough to accept you next time.";
+		mes "如果你想接下任務，稍後再來找我。";
+		mes "我 Louise Kim 大人很寬宏大量，下次還是會接受你的。";
 		close;
 	}
 	mes "[Louise Kim]";
-	mes "You're so cool.";
+	mes "你真帥氣。";
 	next;
 	mes "[Louise Kim]";
-	mes "Don't worry about this mission.";
-	mes "It's not that difficult.";
-	mes "I'm only in need of some materials. Things that are beyond my ability...";
+	mes "不用擔心這個任務。";
+	mes "這並不困難。";
+	mes "我只是需要一些材料……那些是我自己無法取得的東西。";
 	next;
 	mes "[Louise Kim]";
-	mes "Anyway, can you bring me some stuff?";
+	mes "總之，你能幫我帶些東西來嗎？";
 	next;
-	if (select("Why not? What do you need?:Sorry, no time.") == 2) {
+	if (select("沒問題，你需要什麼？:抱歉，我沒時間。") == 2) {
 		emotion ET_SMILE;
 		mes "[Louise Kim]";
-		mes "What?";
-		mes "You will definitely regret it.";
-		mes "No more chances later.";
+		mes "什麼？";
+		mes "你一定會後悔的。";
+		mes "之後可就沒有機會了。";
 		close;
 	}
 	mes "[Louise Kim]";
-	mes "All right, you're cool!!";
-	mes "You need to bring me: ^0000FFCotton Shirt, 3 Red Potion, Holy Water, 4 Wrapping Paper, Wrapping Lace^000000.";
+	mes "好吧，你很有膽量！！";
+	mes "你需要帶來：^0000FFCotton Shirt、3 個 Red Potion、Holy Water、4 個 Wrapping Paper、Wrapping Lace^000000。";
 	next;
 	mes "[Louise Kim]";
-	mes "If you bring me all that stuff, I can make you a glamorous Santa costume.";
+	mes "只要你把這些材料帶來，我就能替你製作一套華麗的聖誕服裝。";
 	next;
 	if (countitem(2301) < 1 || countitem(501) < 3 || countitem(523) < 1 || countitem(7175) < 4 || countitem(7174) < 1) {
 			mes "[Louise Kim]";
-			mes "If you were to bring me all the stuff, I would make you a wonderful costume, for free...";
+			mes "只要你把所有材料帶來，我就會免費替你製作一套漂亮的服裝……";
 			next;
 			emotion ET_THROB;
 			mes "[Louise Kim]";
-			mes "Please see me again if you are interested.";
+			mes "有興趣的話，再來找我吧。";
 			close;
 	} else {
-		select("Here you are.");
+		select("東西在這裡。");
 		emotion ET_OK;
 		mes "[Louise Kim]";
-		mes "Oh! Good!";
-		mes "Let's not delay.";
-		mes "I will show you my limitless ability.";
+		mes "喔！太好了！";
+		mes "我們別再拖延了。";
+		mes "讓你見識一下我無窮的本領。";
 		next;
-		mes "-She pours everything in a pot-";
-		mes "-even the shirt goes in!-";
-		mes "-She takes it out with skill-";
-		mes "-and many blessings she sings.-";
+		mes "-她把所有材料倒進鍋子裡-";
+		mes "-連襯衫也丟進去了！-";
+		mes "-她熟練地將它撈出來-";
+		mes "-一邊唱著祝福的歌-";
 		next;
 		specialeffect EF_BLESSING;
 		emotion ET_DELIGHT;
 		mes "[Louise Kim]";
-		mes "By artist, Louise Kim!";
-		mes "All over the world will be blessed tonight!";
+		mes "由藝術家 Louise Kim 親手打造！";
+		mes "今晚，全世界都將受到祝福！";
 		next;
-		mes "-Pour red potion in another pot-";
-		mes "-then stir all of its parts.-";
-		mes "-Put the cotton shirts in-";
-		mes "-and dye it for grateful hearts.-";
-		mes "-Thread by thread-";
-		mes "-String by string-";
-		mes "-Count your blessings and sing!-";
+		mes "-把紅色藥水倒進另一個鍋子裡-";
+		mes "-接著攪拌所有材料-";
+		mes "-把棉襯衫放進去-";
+		mes "-為感恩的心染上色彩-";
+		mes "-一針一線-";
+		mes "-一絲一縷-";
+		mes "-數著你的祝福，放聲歌唱！-";
 		next;
 		specialeffect EF_GLORIA;
 		emotion ET_DELIGHT;
 		mes "[Louise Kim]";
-		mes "By artist, Louise Kim!";
-		mes "All over the world will be blessed tonight!";
+		mes "由藝術家 Louise Kim 親手打造！";
+		mes "今晚，全世界都將受到祝福！";
 		next;
-		mes "-She is knitting clothes-";
-		mes "-with a hooked needle-";
-		mes "-with her great skill.-";
-		mes "-Spread your blessings,-";
-		mes "-cheer and goodwill!-";
+		mes "-她正在編織衣裳-";
+		mes "-使用鉤針-";
+		mes "-展現精湛技藝-";
+		mes "-傳播你的祝福-";
+		mes "-帶來歡樂與善意！-";
 		next;
 		specialeffect EF_BENEDICTIO;
 		emotion ET_THROB;
 		mes "[Louise Kim]";
-		mes "This is miraculous!";
-		mes "I am a genius of the world.";
-		mes "Artist, Louise Kim!!!";
+		mes "真是奇蹟！";
+		mes "我是世界級的天才。";
+		mes "藝術家 Louise Kim！！！";
 		next;
 		mes "[Louise Kim]";
-		mes "All right! Isn't it wonderful?";
-		mes "You can call it what you wish.";
-		mes "My fashion is radiant.";
-		mes "I ain't envious of Designer Pierre.";
+		mes "好了！是不是很棒？";
+		mes "你想怎麼稱呼它都可以。";
+		mes "我的時尚品味光彩耀眼。";
+		mes "我才不羨慕設計師 Pierre 呢。";
 		next;
 		emotion ET_SMILE;
 		mes "[Louise Kim]";
-		mes "I am supposed to get paid well, however I will just let it be free, since this is Christmas!";
+		mes "照理說我應該收取高額報酬，不過既然是聖誕節，就免費送給你吧！";
 		next;
 		delitem 2301,1;
 		delitem 501,3;
@@ -850,7 +850,7 @@ xmas_in,89,92,4	script	Louise Kim#iROxmas08	714,{
 		delitem 7174,1;
 		getitem 12132,1;
 		mes "[Louise Kim]";
-		mes "Go brag about these wonderful clothes. There wouldn't be any without me, Louise Kim.";
+		mes "去向大家炫耀這套漂亮服裝吧。要不是我 Louise Kim，你可穿不到這麼棒的衣服。";
 		close;
 	}
 }

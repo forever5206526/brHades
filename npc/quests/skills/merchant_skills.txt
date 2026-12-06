@@ -73,7 +73,7 @@ alberta,83,96,5	script	Necko	98,7,7,{
 			case 1:
 				mes "[Necko]";
 				mes "Ahahahahaha!! Good!!!";
-				mes "That's the spirit!";
+				mes "這才像話！";
 				mes "Here we go!";
 				next;
 				delitem 722,7; //Scarlet_Jewel
@@ -206,7 +206,7 @@ alberta,119,221,6	script	Charlron	107,{
 			mes "Nice to see you fellow merchant";
 			mes "If I remember correctly,";
 			mes "you're that famous merchant";
-			mes "these days.";
+			mes "款式。";
 			next;
 			mes "But your cart doesn't";
 			mes "seem to fit your fame.";
@@ -225,7 +225,7 @@ alberta,119,221,6	script	Charlron	107,{
 					delitem 919,20; //Animal's_Skin
 					skill "MC_CHANGECART",1,SKILL_PERM;
 					mes "[Charlron]";
-					mes "Congratulations.";
+					mes "恭喜你。";
 					mes "You can choose a cart";
 					mes "according to your taste.";
 					mes "And now you don't even need";

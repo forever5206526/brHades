@@ -95,7 +95,7 @@
 	mes "In order to refine the gear you selected you need ^ff9999" + getitemname(.@material) + "^000000 and 20,000 zeny as a fee.";
 	mes "Do you have them ready?";
 	next;
-	if (select("Yes:No") == 2) {
+	if (select("是:否") == 2) {
 		mes "[Blacksmith Mighty Hammer]";
 		mes "I will wait until you are ready.";
 		close;
@@ -149,8 +149,8 @@
 		mes "[Blacksmith Mighty Hammer]";
 		emotion ET_FRET;
 		mes "Wait a second...";
-		mes "Do you think I'm stupid?!";
-		mes "You switched the item while I wasn't looking! Get out of here!";
+		mes "你以為我傻嗎？！";
+		mes "你趁我沒注意時偷偷換了物品！給我滾出去！";
 		close;
 	}
 
@@ -278,10 +278,10 @@ lhz_in02,280,19,3	duplicate(MightyHammer)	Mighty Hammer#lhz	4_M_DWARF
 		.@type$ = "weapon";
 	mes "[Basta]";
 	mes "Hmm... is this the one you want to refine?";
-	mes "To refine this equipment, I need 1 ^ff9999" + getitemname(.@material) + "^000000 and " + callfunc("F_InsertComma",.@price) + " zeny as a fee.";
+	mes "To refine this equipment, I need 1 ^ff9999" + getitemname(.@material) + "^000000，以及 " + callfunc("F_InsertComma",.@price) + " zeny as a fee.";
 	mes "Do you really want to refine this?";
 	next;
-	if (select("Yes:No") == 2) {
+	if (select("是:否") == 2) {
 		mes "[Basta]";
 		mes "Okay. If that's what you want...";
 		close;
@@ -342,8 +342,8 @@ lhz_in02,280,19,3	duplicate(MightyHammer)	Mighty Hammer#lhz	4_M_DWARF
 		mes "[Basta]";
 		emotion ET_FRET;
 		mes "Wait a second...";
-		mes "Do you think I'm stupid?!";
-		mes "You switched the item while I wasn't looking! Get out of here!";
+		mes "你以為我傻嗎？！";
+		mes "你趁我沒注意時偷偷換了物品！給我滾出去！";
 		close;
 	}
 
@@ -377,7 +377,7 @@ lhz_in02,280,19,3	duplicate(MightyHammer)	Mighty Hammer#lhz	4_M_DWARF
 		mes "Aaaaaaaaaaak!!!";
 		next;
 		mes "[Basta]";
-		mes "Damn it!";
+		mes "可惡！";
 		mes "Refining has failed and refine level has decreased!";
 		mes "Even the best blacksmith in the world doesn't guarantee 100% success!";
 	}

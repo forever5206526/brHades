@@ -52,7 +52,7 @@ alberta_in,133,55,3	script	Louitz#cm	84,{
 	}
 	mes "[Merchant Louitz]";
 	mes "Heya.";
-	mes "What's up?";
+	mes "怎麼了？";
 	next;
 	if (countitem(971) > 0 && countitem(972) > 0) {
 		switch(select("Talk:Talk about the solutions.:Cancel")) {
@@ -116,7 +116,7 @@ alberta_in,133,55,3	script	Louitz#cm	84,{
 			close;
 		case 3:
 			mes "[Merchant Louitz]";
-			mes "Um...";
+			mes "嗯……";
 			mes "Good talking";
 			mes "to you pal. Uh,";
 			mes "see ya 'round. Take";
@@ -186,7 +186,7 @@ alberta_in,133,55,3	script	Louitz#cm	84,{
 			close;
 		case 3:
 			mes "[Merchant Louitz]";
-			mes "Um...";
+			mes "嗯……";
 			mes "Good talking";
 			mes "to you pal. Uh,";
 			mes "see ya 'round. Take";
@@ -256,7 +256,7 @@ alberta_in,133,55,3	script	Louitz#cm	84,{
 			close;
 		case 3:
 			mes "[Merchant Louitz]";
-			mes "Um...";
+			mes "嗯……";
 			mes "Good talking";
 			mes "to you pal. Uh,";
 			mes "see ya 'round. Take";
@@ -264,7 +264,7 @@ alberta_in,133,55,3	script	Louitz#cm	84,{
 			close;
 		}
 	}
-	if (select("Talk:Cancel") == 1) {
+	if (select("聊天:取消") == 1) {
 		mes "[Merchant Louitz]";
 		mes "When I was in Geffen";
 		mes "looking for magic items,";
@@ -298,7 +298,7 @@ alberta_in,133,55,3	script	Louitz#cm	84,{
 		close;
 	}
 	mes "[Merchant Louitz]";
-	mes "Um...";
+	mes "嗯……";
 	mes "Good talking";
 	mes "to you pal. Uh,";
 	mes "see ya 'round. Take";
@@ -377,7 +377,7 @@ geffen,181,114,3	script	Aure Dupon#cm	82,{
 			close;
 		}
 	}
-	if (select("Talk:Cancel") == 1) {
+	if (select("聊天:取消") == 1) {
 		mes "[Aure Dupon]";
 		mes "To have goals and focus";
 		mes "is good, but to be obsessive";
@@ -398,7 +398,7 @@ geffen,181,114,3	script	Aure Dupon#cm	82,{
 geffen_in,141,140,3	script	Morgenstein#cm	121,{
 	if (checkweight(1201,1) == 0) {
 		mes "- Wait a minute !! -";
-		mes "- Currently you're carrying -";
+		mes "－你目前攜帶的物品－";
 		mes "- too many items with you. -";
 		mes "- Please try again -";
 		mes "- after you lose some weight. -";
@@ -407,7 +407,7 @@ geffen_in,141,140,3	script	Morgenstein#cm	121,{
 	if (MISC_QUEST & 4) {
 		mes "[Chemist Morgenstein]";
 		mes ".....";
-		mes "Welcome.";
+		mes "歡迎光臨。";
 		mes "Hehehehe....";
 		mes "Heeheeheeheehee....";
 		next;
@@ -443,7 +443,7 @@ geffen_in,141,140,3	script	Morgenstein#cm	121,{
 			switch(select("Counteragent:Mixture")) {
 			case 1:
 				mes "[Chemist Morgenstein]";
-				mes "Ooh...!";
+				mes "哦……！";
 				mes "You want to make a Counteragent? Hohohohoho, let's see what we'll need...";
 				next;
 				mes "[Chemist Morgenstein]";
@@ -487,7 +487,7 @@ geffen_in,141,140,3	script	Morgenstein#cm	121,{
 				close;
 			case 2:
 				mes "[Chemist Morgenstein]";
-				mes "Ooh...!";
+				mes "哦……！";
 				mes "You want to make a Mixture? Hohohohoho, let's see what we'll need...";
 				next;
 				mes "[Chemist Morgenstein]";

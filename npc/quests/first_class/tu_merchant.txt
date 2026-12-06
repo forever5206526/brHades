@@ -109,14 +109,14 @@ alberta_in,70,51,5	script	Guarnien	4W_M_02,{
 			next;
 			mes "[Guarnien]";
 			if((.@chk_vend > 3) && (.@chk_vend < 10)){
-				mes "Excellent!";
+				mes "太好了！";
 				mes "You've taught yourself well. Here, you've earned this little reward~";
 				getexp 186,43;
 			} else if(.@chk_vend == 10){
 				mes "Oh, I see that you're very serious about being a Merchant. I'm proud that you've managed to master this skill! Here, you deserve this reward!";
 				getexp 199,69;
 			} else {
-				mes "Hmm...";
+				mes "嗯……";
 				mes "Haven't learned Level 4 Vending yet, huh? Just keep in mind that being able to vend things is one";
 				mes "of the defining characteristics of being a Merchant!";
 				close;
@@ -202,7 +202,7 @@ alberta_in,70,51,5	script	Guarnien	4W_M_02,{
 				mes "reward for your effort~";
 				getexp 162,52;
 			} else if(.@chk_cart == 10){
-				mes "Excellent!";
+				mes "太好了！";
 				mes "You've actually went above and beyond mastered the Push Cart skill. Great work!";
 				getexp 186,60;
 			} else {
@@ -274,7 +274,7 @@ alberta_in,70,51,5	script	Guarnien	4W_M_02,{
 				mes "take this little reward~";
 				getexp 126,27;
 			} else if(.@chk_over == 10){
-				mes "Whoa...";
+				mes "哇……";
 				mes "You actually";
 				mes "mastered Over Charge?";
 				mes "Most impressive! You deserve a small reward for your work!";
@@ -302,8 +302,8 @@ alberta_in,70,51,5	script	Guarnien	4W_M_02,{
 		mes "pay for these...?";
 		next;
 		mes "[Guarnien]";
-		mes "Ah...!";
-		mes "It looks like...";
+		mes "啊……！";
+		mes "看起來……";
 		mes "You were scammed!";
 		mes "D-don't worry, though,";
 		mes "I won't tell anybody.";
@@ -329,7 +329,7 @@ alberta_in,70,51,5	script	Guarnien	4W_M_02,{
 	case 6:
 	case 7:
 	case 8:
-		mes "Hmm...";
+		mes "嗯……";
 		mes "You'll find some NPCs";
 		mes "selling 10 Red Potions";
 		mes "in Prontera. Your task";
@@ -340,7 +340,7 @@ alberta_in,70,51,5	script	Guarnien	4W_M_02,{
 		mes "First, you'll probably want to research the market price for Red Potions. And always, be careful of scammers and cheats!";
 		close;
 	case 5:
-		mes "Alright...";
+		mes "好吧……";
 		mes "I've given it some thought and I've come up with a little challenge for you. Bring me... 10 Red Potions!";
 		next;
 		mes "[Guarnien]";
@@ -623,10 +623,10 @@ L_Potions:
 	mes "[Sagle]";
 	mes "I will sell you 10 Red Potions for ^871F78"+ .@cost +" zeny^000000. You'd better get them now while they're still here!";
 	next;
-	switch(select("Buy:Cancel")){
+	switch(select("購買:取消")){
 	case 1:
 		mes "[Sagle]";
-		mes "Excellent!";
+		mes "太好了！";
 		mes "You certainly have an eye for bargains. Here you go, 10 Red Potions fresh from the... Potioner...";
 		if(Zeny < .@cost){
 			next;
@@ -652,7 +652,7 @@ L_Potions:
 		close;
 	case 2:
 		mes "[Sagle]";
-		mes "Alright...";
+		mes "好吧……";
 		mes "But don't";
 		mes "complain if";
 		mes "these potions";
@@ -689,12 +689,12 @@ L_Potions:
 	mes "10 Red Potions for "+ .@cost +" Zeny.";
 	mes "Would you like some?";
 	next;
-	switch(select("Buy:Cancel")){
+	switch(select("購買:取消")){
 	case 1:
 		mes "[Kellion]";
 		mes "Good choice~";
-		mes "Thank you for";
-		mes "using my shop.";
+		mes "感謝你";
+		mes "使用我的商店。";
 		if(Zeny < .@cost){
 			next;
 			mes "[Kellion]";
@@ -749,10 +749,10 @@ L_Potions:
 	mes "to buy 10 Red Potions";
 	mes "for "+ .@cost +" Zeny, kind adventurer?";
 	next;
-	switch(select("Buy:Cancel")){
+	switch(select("購買:取消")){
 	case 1:
 		mes "[Aigie]";
-		mes "Thank you so much.";
+		mes "真的非常感謝你。";
 		mes "Now I can finally";
 		mes "afford food again...";
 		if(Zeny < .@cost){
@@ -806,11 +806,11 @@ L_Potions:
 	.@cost = getarg(0);
 	mes "If you've checked out the market for Red Potions, you know that my price is the best. I'm offering 10 Red Potions for only "+ .@cost +" Zeny!";
 	next;
-	switch(select("Buy:Cancel")){
+	switch(select("購買:取消")){
 	case 1:
 		mes "[Jayon]";
 		mes "Heh heh...!";
-		mes "It looks like";
+		mes "看起來";
 		mes "you know your";
 		mes "stuff. You're a";
 		mes "Merchant yourself,";
@@ -878,7 +878,7 @@ L_Potions:
 	mes "I'll sell them to you";
 	mes "for the low price of "+ .@cost +" Zeny~";
 	next;
-	switch(select("Buy:Cancel")){
+	switch(select("購買:取消")){
 	case 1:
 		mes "[Maos]";
 		mes "Excellent choice!";

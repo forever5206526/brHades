@@ -19,111 +19,111 @@
 
 payon,162,176,4	script	Halloween Magician#iRO08	704,{
 	if (Hallow08 < 1) {
-		mes "[Halloween Magician]";
-		mes "Kkkkkkkkk!";
-		mes "I have a special event this Halloween that tests your luck and agility.";
-		mes "Are you interested?";
+		mes "[萬聖節魔法師]";
+		mes "哈哈哈哈！";
+		mes "今年萬聖節我準備了一場特別活動，要考驗你的運氣與敏捷。";
+		mes "你有興趣參加嗎？";
 		next;
-		mes "[Halloween Magician]";
-		mes "Come on! Don't be a wuss!";
-		mes "If you collect enough tickets you can get good prizes!";
-		mes "So what do you say?";
+		mes "[萬聖節魔法師]";
+		mes "來吧！別這麼膽小！";
+		mes "只要收集足夠的票券，就能兌換好獎品！";
+		mes "那麼，你意下如何？";
 		next;
 		goto MainMenu;
 	}
 	if (Hallow08Kill == 1) {
-		mes "[Halloween Magician]";
-		mes "You a 'fraidy cat or something?!";
-		mes "You know you want to try again...";
-		mes "Do you know the rules?";
+		mes "[萬聖節魔法師]";
+		mes "你是膽小鬼嗎？！";
+		mes "我知道你其實還想再試一次……";
+		mes "你知道活動規則嗎？";
 		next;
 		set Hallow08Kill,0;
-		if(select("Yes, I know.:No, I don't know.") == 2) {
+		if(select("我知道。:我不知道。") == 2) {
 			goto Rules;
 		}
 		goto Participate;
 	}
 	if (Hallow08Kill == 2) {
-		mes "[Halloween Magician]";
-		mes "Oh, well done! You are alright!";
-		mes "Isn't it fun with zombies??";
-		mes "You know, zombies were people too!";
-		mes "Ha!";
-		mes "Kkkkkkk.";
+		mes "[萬聖節魔法師]";
+		mes "喔，做得好！你表現得不錯！";
+		mes "和殭屍一起玩不是很有趣嗎？？";
+		mes "你知道嗎，殭屍以前也是人喔！";
+		mes "哈！";
+		mes "哈哈哈哈。";
 		next;
 		getitem 7941,1;
 		set Hallow08Kill,0;
-		mes "[Halloween Magician]";
-		mes "As I promised";
-		mes "You can get Halloween tickets for cool items.";
+		mes "[萬聖節魔法師]";
+		mes "就像我答應你的，";
+		mes "你可以用萬聖節票券兌換很棒的物品。";
 		close;
 	}
 	if (Hallow08 > 0) {
-		mes "[Halloween Magician]";
-		mes "Well, do you want to hear the rules again or, just get back to it...";
+		mes "[萬聖節魔法師]";
+		mes "那麼，你想再聽一次規則，還是直接繼續挑戰……";
 		next;
 		goto MainMenu2;
 	}
 
 		Rules:
-			mes "[Halloween Magician]";
-			mes "This village is like a virtual Payon.";
-			mes "There are zombies and ghouls roaming around and three southern exits, but only one works.";
-			mes "That's up to you to find out.";
+			mes "[萬聖節魔法師]";
+			mes "這座村莊就像一個虛擬的斐揚。";
+			mes "村莊裡有殭屍與食屍鬼四處徘徊，南方有三個出口，但只有一個能通行。";
+			mes "就由你自己找出正確的出口吧。";
 			next;
-			mes "[Halloween Magician]";
-			mes "You can't use any skills to kill the ghouls or zombies.";
-			mes "And one more thing...";
-			mes "you shouldn't forget...";
+			mes "[萬聖節魔法師]";
+			mes "你不能使用任何技能來擊倒食屍鬼或殭屍。";
+			mes "還有一件事……";
+			mes "你可別忘了……";
 			next;
-			mes "[Halloween Magician]";
-			mes "All participants should be wearing nothing.";
-			mes "Put all belongings in your storage and come back here when your weight is '0'.";
+			mes "[萬聖節魔法師]";
+			mes "所有參加者都必須卸下身上的裝備。";
+			mes "請把所有物品存進倉庫，等負重變成「0」後再回來。";
 			next;
-			mes "[Halloween Magician]";
-			mes "Oh and one more thing!";
-			mes "You can't be riding a PecoPeco or have a Cart.";
-			mes "If you are, then I will remove them before you enter.";
-			mes "Got it?";
+			mes "[萬聖節魔法師]";
+			mes "喔，還有一件事！";
+			mes "你不能騎乘大嘴鳥，也不能使用手推車。";
+			mes "如果你有裝備這些，我會在你進入前替你解除。";
+			mes "明白了嗎？";
 			next;
-			mes "[Halloween Magician]";
-			mes "Remember, there are three exits but only one works randomly, the zombies and ghouls roaming around there can't be killed and you can't be wearing anything.";
+			mes "[萬聖節魔法師]";
+			mes "記住，三個出口中只有一個會隨機開啟；殭屍與食屍鬼無法被擊倒，而且你不能穿戴任何裝備。";
 			next;
 			if (Hallow08 > 0) {
-				mes "[Halloween Magician]";
-				mes "Hey...";
-				mes "Come back once you're ready.";
+				mes "[萬聖節魔法師]";
+				mes "喂……";
+				mes "準備好之後再回來。";
 				close;
 			} else {
 				goto MainMenu;
 			}
 
 		Participate:
-			mes "[Halloween Magician]";
-			mes "Ok, you are ready.";
-			mes "Let me check your weight.";
+			mes "[萬聖節魔法師]";
+			mes "好，你已經準備好了。";
+			mes "讓我檢查一下你的負重。";
 			next;
 			if (Weight > 0) {
-				mes "[Halloween Magician]";
-				mes "Gosh!";
-				mes "There's always a black sheep anywhere.";
+				mes "[萬聖節魔法師]";
+				mes "真是受不了！";
+				mes "不管到哪裡，總有人不守規矩。";
 				next;
-				mes "[Halloween Magician]";
-				mes "You think I wouldn't notice that your weight is above '0'?";
-				mes "You're overweight...";
+				mes "[萬聖節魔法師]";
+				mes "你以為我看不出你的負重超過「0」嗎？";
+				mes "你的負重超標了……";
 				close;
 			} else {
-				mes "[Halloween Magician]";
-				mes "You seem good to go, and your weight is just right.";
+				mes "[萬聖節魔法師]";
+				mes "看來你已經準備好了，負重也符合要求。";
 				next;
-				mes "[Halloween Magician]";
-				mes "I was quite swamped with my work, so I'm exhausted.";
+				mes "[萬聖節魔法師]";
+				mes "我的工作實在太忙了，現在累壞了。";
 				next;
-				mes "[Halloween Magician]";
-				mes "I sometimes forget to send you there...";
+				mes "[萬聖節魔法師]";
+				mes "我有時候會忘記把你送過去……";
 				next;
-				mes "[Halloween Magician]";
-				mes "I hope you come back well.";
+				mes "[萬聖節魔法師]";
+				mes "希望你能平安回來。";
 				close2;
 				if (Hallow08 < 1) {
 					set Hallow08,1;
@@ -138,22 +138,22 @@ payon,162,176,4	script	Halloween Magician#iRO08	704,{
 			}
 
 		TicketExchange:
-			mes "[Halloween Magician]";
-			mes "You want to exchange tickets for prizes?";
-			mes "Good job! Kkkkkk!";
+			mes "[萬聖節魔法師]";
+			mes "你想用票券兌換獎品嗎？";
+			mes "做得好！哈哈哈哈！";
 			next;
-			mes "[Halloween Magician]";
-			mes "Lemme tell you what items you can exchange for.";
+			mes "[萬聖節魔法師]";
+			mes "讓我告訴你可以兌換哪些物品。";
 			next;
-			mes "[Halloween Magician]";
-			mes "5 tickets for Pumpkin Pie.";
-			mes "20 tickets for Pumpkin-Head.";
-			mes "50 tickets for Old Blue Box.";
-			mes "70 tickets for Old Purple Box.";
-			mes "200 tickets for Old Card Album.";
+			mes "[萬聖節魔法師]";
+			mes "5 張票券可兌換 Pumpkin Pie。";
+			mes "20 張票券可兌換 Pumpkin-Head。";
+			mes "50 張票券可兌換 Old Blue Box。";
+			mes "70 張票券可兌換 Old Purple Box。";
+			mes "200 張票券可兌換 Old Card Album。";
 			next;
-			mes "[Halloween Magician]";
-			mes "What would you like to exchange for?";
+			mes "[萬聖節魔法師]";
+			mes "你想兌換哪一種物品？";
 			next;
 			switch(select("Pumpkin Pie:Pumpkin-Head:Old Blue Box:Old Purple Box:Old Card Album")) {
 			case 1:
@@ -203,29 +203,29 @@ payon,162,176,4	script	Halloween Magician#iRO08	704,{
 			}
 
 		NextTime:
-			mes "[Halloween Magician]";
-			mes "Ok, see you then.";
-			mes "Kkkkkkkk.";
+			mes "[萬聖節魔法師]";
+			mes "好，那麼再見。";
+			mes "哈哈哈哈。";
 			close;
 
 	MainMenu:
-		menu "Explain it to me.",Rules,"I want to participate.",Participate,"I want to exchange tickets for prizes.",TicketExchange,"I'll come back next time.",NextTime;
+		menu "向我說明規則。",Rules,"我要參加。",Participate,"我要用票券兌換獎品。",TicketExchange,"我下次再來。",NextTime;
 
 	MainMenu2:
-		menu "Get me back there now!",Participate,"Please, tell me the rules",Rules,"I want to exchange tickets for prizes.",TicketExchange,"I'll come back next time.",NextTime;
+		menu "現在就送我回去！",Participate,"請告訴我規則。",Rules,"我要用票券兌換獎品。",TicketExchange,"我下次再來。",NextTime;
 
 	NotEnough:
-		mes "[Halloween Magician]";
-		mes "You don't have enough tickets!";
-		mes "Can't you even count?";
-		mes "Please come here with the right number of tickets.";
+		mes "[萬聖節魔法師]";
+		mes "你的票券不足！";
+		mes "你連數量都算不清楚嗎？";
+		mes "請帶著正確數量的票券再來。";
 		close;
 
 	Enough:
-		mes "[Halloween Magician]";
-		mes "Here it is.";
-		mes "Do you need...";
-		mes "anything else?";
+		mes "[萬聖節魔法師]";
+		mes "給你。";
+		mes "你還需要……";
+		mes "其他東西嗎？";
 		next;
 		if (Hallow08 == 1) {
 			goto MainMenu2;

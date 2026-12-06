@@ -54,7 +54,7 @@ alberta,196,133,4	script	Bard#job_min	486,{
 			mes "??!!";
 			next;
 			mes "[Bard]";
-			mes "Hahaha!";
+			mes "哈哈哈！";
 			mes "Just kidding.";
 			mes "Were you serious? Haha.";
 			next;
@@ -86,7 +86,7 @@ alberta,196,133,4	script	Bard#job_min	486,{
 			mes "...";
 			next;
 			mes "[Karian]";
-			mes "Yes!";
+			mes "是！";
 			mes "I'm looking for '^f57d7dMaestro Song^000000'.";
 			next;
 			mes "["+strcharinfo(0)+"]";
@@ -103,7 +103,7 @@ alberta,196,133,4	script	Bard#job_min	486,{
 			mes "[Karian]";
 			mes "Well?";
 			mes "That's why I tried to go Prontera...";
-			mes "Umm...";
+			mes "嗯……";
 			next;
 			mes "[Karian]";
 			mes "If you are interested, why don't help me find out where ^f57d7d'Maestro Song'^000000 is?";
@@ -380,7 +380,7 @@ hu_in01,267,5,3	script	Karian#job_min2	486,{
 		next;
 		mes "[Karian]";
 		mes "...";
-		mes "No...";
+		mes "不……";
 		next;
 		mes "["+strcharinfo(0)+"]";
 		mes "I'm feeling ok.";
@@ -454,11 +454,11 @@ hu_in01,267,5,3	script	Karian#job_min2	486,{
 		mes "Why? Do you know that song?";
 		next;
 		mes "[Karian]";
-		mes "Ahh...";
+		mes "唉……";
 		mes "Y-yes...";
 		next;
 		mes "["+strcharinfo(0)+"]";
-		mes "Hmm...";
+		mes "嗯……";
 		next;
 		mes "[Karian]";
 		mes "I met him before.";
@@ -526,7 +526,7 @@ hu_in01,361,103,3	script	Tone-deaf person	995,{
 		mes "You look like a "+((Class == Job_Clown)?"Clown":"Bard")+", how about you sing for me as rewarding my song?";
 		next;
 		mes "["+strcharinfo(0)+"]";
-		mes "What?!";
+		mes "什麼？！";
 		next;
 		mes "[Tone-deaf person]";
 		mes "Sing for me.";
@@ -599,7 +599,7 @@ hu_in01,361,103,3	script	Tone-deaf person	995,{
 		mes "Did you get a song?";
 		next;
 		mes "[Tone-deaf person]";
-		mes "Yes!";
+		mes "是！";
 		mes "He conceded my ability!";
 		next;
 		mes "["+strcharinfo(0)+"]";
@@ -720,7 +720,7 @@ OnTouch:
 		mes "-There is a piece of paper on the ground.-";
 		next;
 		mes "["+strcharinfo(0)+"]";
-		mes "What is this?";
+		mes "這是什麼？";
 		next;
 		mes "[Karian]";
 		mes "What does it say?";
@@ -844,15 +844,15 @@ yuno,143,170,6	script	Mr. Click#job_min	748,{
 		mes "Do you want to take a pic?";
 		next;
 		mes "["+strcharinfo(0)+"]";
-		mes "No...";
+		mes "不……";
 		mes "Do you remember this receipt?";
 		next;
 		mes "[Mr. Click]";
 		mes "Let me see~";
-		mes "Umm...";
+		mes "嗯……";
 		next;
 		mes "[Mr. Click]";
-		mes "Yes...";
+		mes "是啊……";
 		mes "It looks so old.";
 		next;
 		mes "[Mr. Click]";
@@ -865,7 +865,7 @@ yuno,143,170,6	script	Mr. Click#job_min	748,{
 		mes "[Mr. Click]";
 		mes "I can find that so easily.";
 		mes "I keep lots of old stuff.";
-		mes "No problem.";
+		mes "沒問題。";
 		next;
 		mes "[Mr. Click]";
 		mes "browsing~";
@@ -876,7 +876,7 @@ yuno,143,170,6	script	Mr. Click#job_min	748,{
 		mes "[Mr. Click]";
 		mes "I think I found it!";
 		mes "The photo crashed down, but it's ok.";
-		mes "No problem.";
+		mes "沒問題。";
 		next;
 		mes "[Mr. Click]";
 		mes "Here, take a look.";
@@ -912,7 +912,7 @@ yuno,143,170,6	script	Mr. Click#job_min	748,{
 		mes "What does it mean?";
 		next;
 		mes "[Karian]";
-		mes "Well...";
+		mes "嗯……";
 		next;
 		mes "[Karian]";
 		mes "Um... Teddy Bear...";
@@ -985,7 +985,7 @@ OnTouch:
 			next;
 			mes "[Rion]";
 			mes "Ah!";
-			mes "Are you sure?";
+			mes "你確定嗎？";
 			mes "Hooray!!!";
 			next;
 			mes "[Rion]";
@@ -1369,7 +1369,7 @@ function Choice;
 		mes "-other small boats.-";
 		next;
 		mes "["+strcharinfo(0)+"]";
-		mes "Hmm...";
+		mes "嗯……";
 		mes "I didn't think that there was anyone who would cross over this sea with a boat.";
 		mes "You sure I'll see other boats?";
 		next;
@@ -1852,7 +1852,7 @@ prt_in,94,172,4	script	Karian#job_min3	480,{
 			close;
 		}
 		if (BaseJob != Job_Bard) {
-			mes "Huh?";
+			mes "咦？";
 			close;
 		}
 		mes "I'm sorry about the lie.";

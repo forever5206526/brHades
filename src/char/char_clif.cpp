@@ -295,7 +295,7 @@ int32 chclif_parse_pincode_change( int32 fd, struct char_session_data* sd ){
 		if( pincode_allowed(newpin) ){
 			chlogif_pincode_notifyLoginPinUpdate( sd->account_id, newpin );
 			strncpy(sd->pincode, newpin, sizeof(newpin));
-			ShowInfo("Pincode alterado na conta AID: %d\n", sd->account_id);
+			ShowInfo("帳號 AID %d 的 PIN 碼已變更\n", sd->account_id);
 			sd->pincode_correct = true;
 
 			chclif_pincode_sendstate( fd, sd, PINCODE_PASSED );
@@ -377,7 +377,7 @@ int32 chclif_mmo_send006b(int32 fd, struct char_session_data* sd){
 #endif
 
 	if (charserv_config.save_log)
-		ShowInfo("Carregando Char Data (" CL_BOLD "%d" CL_RESET ")\n",sd->account_id);
+		ShowInfo("正在載入角色資料（" CL_BOLD "%d" CL_RESET ")\n",sd->account_id);
 
 	j = 24 + offset; // offset
 	WFIFOHEAD(fd,j + MAX_CHARS*MAX_CHAR_BUF);
@@ -400,7 +400,7 @@ int32 chclif_mmo_send006b(int32 fd, struct char_session_data* sd){
 //----------------------------------------
 void chclif_mmo_send082d(int32 fd, struct char_session_data* sd) {
 	if (charserv_config.save_log)
-		ShowInfo("Carregando Char Data (" CL_BOLD "%d" CL_RESET ")\n",sd->account_id);
+		ShowInfo("正在載入角色資料（" CL_BOLD "%d" CL_RESET ")\n",sd->account_id);
 	WFIFOHEAD(fd,29);
 	WFIFOW(fd,0) = 0x82d;
 	WFIFOW(fd,2) = 29;
@@ -600,7 +600,7 @@ bool chclif_delchar_check(struct char_session_data *sd, char *delcode, uint8 fla
 				!stricmp("a@a.com", sd->email) && //it is default email and
 				!strcmp("", delcode) //user sent an empty email
 			))) {
-			ShowInfo("" CL_RED "Char Excluido" CL_RESET " " CL_GREEN "(E-Mail)" CL_RESET ".\n");
+			ShowInfo("" CL_RED "角色已刪除" CL_RESET " " CL_GREEN "(E-Mail)" CL_RESET ".\n");
 			return true;
 	}
 	// Birthdate (YYMMDD)
@@ -610,7 +610,7 @@ bool chclif_delchar_check(struct char_session_data *sd, char *delcode, uint8 fla
 			!strcmp("",sd->birthdate) && // it is default birthdate and
 			!strcmp("",delcode) // user sent an empty birthdate
 		))) {
-		ShowInfo("" CL_RED "Char Excluido" CL_RESET " " CL_GREEN "(Data de Nascimento)" CL_RESET ".\n");
+		ShowInfo("" CL_RED "角色已刪除" CL_RESET " " CL_GREEN "（出生日期）" CL_RESET ".\n");
 		return true;
 	}
 	return false;
@@ -624,7 +624,7 @@ int32 chclif_parse_char_delete2_accept(int32 fd, struct char_session_data* sd) {
 		uint32 char_id;
 		char_id = RFIFOL(fd,2);
 
-		ShowInfo(CL_RED "Requisitado Exclusao de Personagem: " CL_GREEN "%d (%d)" CL_RESET "\n", sd->account_id, char_id);
+		ShowInfo(CL_RED "已收到刪除角色要求： " CL_GREEN "%d (%d)" CL_RESET "\n", sd->account_id, char_id);
 
 		// construct "YY-MM-DD"
 		birthdate[0] = RFIFOB(fd,6);
@@ -751,13 +751,13 @@ int32 chclif_parse_reqtoconnect(int32 fd, struct char_session_data* sd,uint32 ip
 		int32 sex = RFIFOB(fd,16);
 		RFIFOSKIP(fd,17);
 
-		ShowInfo("solicitar conexao - account_id:%d/login_id1:%d/login_id2:%d\n", account_id, login_id1, login_id2);
+		ShowInfo("收到連線要求 - account_id:%d/login_id1:%d/login_id2:%d\n", account_id, login_id1, login_id2);
 
 		if (sd) {
 			//Received again auth packet for already authentified account?? Discard it.
 			//TODO: Perhaps log this as a hack attempt?
 			//TODO: and perhaps send back a reply?
-			ShowInfo("Conta ja registrada\n");
+			ShowInfo("帳號已註冊\n");
 			return 1;
 		}
 
@@ -913,7 +913,7 @@ int32 chclif_parse_select_accessible_map( int32 fd, struct char_session_data* sd
 		}
 	}
 
-	ShowInfo( "Personagem selecionado: (Conta %d: %d - %s)\n", sd->account_id, p.slot, char_dat.name );
+	ShowInfo( "已選取角色：（帳號 %d：%d - %s）\n", sd->account_id, p.slot, char_dat.name );
 
 	// Check if there is really no mapserver for the last point where the player was
 	int32 mapserver = char_search_mapserver( cd->last_point.map, -1, -1 );
@@ -1072,7 +1072,7 @@ int32 chclif_parse_charselect(int32 fd, struct char_session_data* sd,uint32 ipl)
 				schema_config.charlog_db, sd->account_id, slot, esc_name) )
 				Sql_ShowDebug(sql_handle);
 		}
-		ShowInfo("Personagem Selecionado: (Conta %d: %d - %s)\n", sd->account_id, slot, char_dat.name);
+		ShowInfo("已選取角色：（帳號 %d：%d - %s）\n", sd->account_id, slot, char_dat.name);
 
 		// searching map server
 		i = char_search_mapserver( cd->last_point.map, -1, -1 );
@@ -1284,7 +1284,7 @@ int32 chclif_parse_delchar(int32 fd,struct char_session_data* sd, int32 cmd){
 		char email[40];
 		uint32 cid = RFIFOL(fd,2);
 
-		ShowInfo(CL_RED "Requisitado Exclusao de Personagem: " CL_GREEN "%u (%u)" CL_RESET "\n", sd->account_id, cid);
+		ShowInfo(CL_RED "已收到刪除角色要求： " CL_GREEN "%u (%u)" CL_RESET "\n", sd->account_id, cid);
 		memcpy(email, RFIFOP(fd,6), 40);
 		RFIFOSKIP(fd,( cmd == 0x68) ? 46 : 56);
 

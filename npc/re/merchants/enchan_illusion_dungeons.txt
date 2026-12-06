@@ -81,7 +81,7 @@ gef_dun01,139,228,3	script	Great Merchant#illgef	4_M_HUMERCHANT,{
 	mes "[Great Merchant]";
 	mes "So, what do you want?";
 	next;
-	switch( select( "Exchange illusion equipment", "What are Illusion Stones?", "Can I strengthen the exchanged item?", "Cancel" ) ) {
+	switch( select( "Exchange illusion equipment", "What are Illusion Stones?", "Can I strengthen the exchanged item?", "取消" ) ) {
 	case 1:
 		specialeffect EF_HFLIMOON3;
 		emotion ET_BEST;
@@ -140,7 +140,7 @@ ice_dun02,153,18,3	script	Illusion Stone Research	4_M_ALCHE_B,{
 	mes "[Illusion Stone Researcher]";
 	mes "Ah, Illusion Stones are truly mysterious...";
 	next;
-	switch( select( "What are you doing here?", "Upgrade equipments", "Cancel" ) ) {
+	switch( select( "What are you doing here?", "Upgrade equipments", "取消" ) ) {
 	case 1:
 		mes "[Illusion Stone Researcher]";
 		mes "I'm here to find some Illusion Stones that I need for my research.";
@@ -151,7 +151,7 @@ ice_dun02,153,18,3	script	Illusion Stone Research	4_M_ALCHE_B,{
 		next;
 		mes "[Illusion Stone Researcher]";
 		mes "In exchange, I'll improve your equipment.";
-		mes "What do you say?";
+		mes "你覺得如何？";
 		close;
 	case 2:
 		mes "[Illusion Stone Researcher]";
@@ -780,7 +780,7 @@ com_d02_i,234,266,6	script	Village Soap#Lu	4_M_ORIENT01,{
 	mes "[Village Soap]";
 	mes "I've also rolled up my sleeves for the adventurers who work hard for the village. Can I make your equipment stronger? Is there anything on the list you want?";
 	next;
-	if (select( "Look at the illusion equipment", "Cancel" ) == 2) {
+	if (select( "Look at the illusion equipment", "取消" ) == 2) {
 		mes "[Village Soap]";
 		mes "Please come later. Just bring the ingredients and I'll make it for you.";
 		close;
@@ -809,7 +809,7 @@ iz_d04_i,134,228,4	script	Horen#Horen	4_M_BIBI,{
 	mes "[Horen]";
 	mes "Would you like to see upgradeable equipment?";
 	next;
-	if (select( "Yes", "No" ) == 2) {
+	if (select( "是", "否" ) == 2) {
 		mes "[Horen]";
 		mes "Come back if interested.";
 		close;
@@ -930,7 +930,7 @@ ein_d02_i,177,158,3	script	Bear Wanting Illusion Stone#ITB	4_NASARIAN,{
 		end;
 	case 3:
 		mes "[Bear Wanting " + .@item_name$ + "]";
-		mes "Okay...";
+		mes "好的……";
 		close;
 	}
 	end;

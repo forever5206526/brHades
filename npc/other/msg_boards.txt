@@ -195,7 +195,7 @@ geffen,168,175,1	script	Sign#Gef5	111,{
 
 geffen,183,61,1	script	Sign#Gef6	111,{
 	mes "^993300- The Sign Reads -^000000";
-	mes "Welcome.";
+	mes "歡迎光臨。";
 	close;
 }
 
@@ -248,7 +248,7 @@ alberta,35,241,1	script	Billboard#Alb1	111,{
 
 alberta,37,39,1	script	Billboard#Alb2	111,{
 	mes "^993300- The Billboard Reads -^000000";
-	mes "Welcome.";
+	mes "歡迎光臨。";
 	close;
 }
 
@@ -270,6 +270,6 @@ alberta,196,152,1	script	Sign#Alb4	111,{
 
 alberta,149,54,1	script	Sign#Alb5	111,{
 	mes "^993300- The Sign Reads -^000000";
-	mes "Welcome.";
+	mes "歡迎光臨。";
 	close;
 }

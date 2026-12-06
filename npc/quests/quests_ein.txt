@@ -190,7 +190,7 @@ einbech,97,167,5	script	Cavitar	847,{
 		else {
 			if (Zeny < 1000){
 				mes "[Cavitar]";
-				mes "You're...";
+				mes "你是……";
 				mes "You're just as";
 				mes "bad off as I am!";
 				mes "I feel so sorry for you";
@@ -201,7 +201,7 @@ einbech,97,167,5	script	Cavitar	847,{
 			else {
 				mes "[Cavitar]";
 				mes "Hmm...?";
-				mes "I'm sorry, but";
+				mes "很抱歉，";
 				mes "I don't think I have";
 				mes "the luxury of chatting";
 				mes "at the moment.";
@@ -345,7 +345,7 @@ einbech,97,167,5	script	Cavitar	847,{
 										close;
 									case 2:
 										mes "[Cavitar]";
-										mes "I see.";
+										mes "我明白了。";
 										mes "Well, I understand";
 										mes "that adventurers don't";
 										mes "stay in one place for";
@@ -399,7 +399,7 @@ einbech,97,167,5	script	Cavitar	847,{
 									close;
 						 		case 2:
 									mes "[Cavitar]";
-									mes "I see.";
+									mes "我明白了。";
 									mes "Well, I understand";
 									mes "that adventurers don't";
 									mes "stay in one place for";
@@ -428,10 +428,10 @@ einbech,97,167,5	script	Cavitar	847,{
 					}
 		 		case 2:
 					mes "[Cavitar]";
-					mes "You're...";
+					mes "你是……";
 					mes "You're heartless!";
 					mes "^666666*Sob...*^000000";
-					mes "Can't you see that I'm";
+					mes "你沒看到我正在";
 					mes "poor and need help?!";
 					close;
 				case 3:
@@ -573,7 +573,7 @@ einbroch,215,180,6	script	Uwe Kleine#ein	85,{
 						getitem 612,10; //Portable_Furnace
 						next;
 						mes "[Uwe]";
-						mes "I hope you enjoy!";
+						mes "希望你喜歡！";
 						mes "Personally, I think the";
 						mes "best part of smithing";
 						mes "is standing over the flaming";
@@ -704,7 +704,7 @@ einbroch,215,180,6	script	Uwe Kleine#ein	85,{
 					mes "Oh well, at least you're honest. But let me give you a little something, since we're both fellow smiths.";
 					next;
 					mes "[Uwe]";
-					mes "Still...";
+					mes "不過……";
 					mes "That doesn't change";
 					mes "the fact that you've";
 					mes "been very, very bad.";
@@ -1008,7 +1008,7 @@ einbroch,215,180,6	script	Uwe Kleine#ein	85,{
 					mes "Well, not just anyone can";
 					mes "bake delicious cakes, even";
 					mes "if they had the best oven in";
-					mes "in the Schwarzwald Republic.";
+					mes "提供傳送服務。";
 					mes "And a child with all the tools";
 					mes "couldn't put a sword together.";
 					next;
@@ -1158,7 +1158,7 @@ einbroch,215,180,6	script	Uwe Kleine#ein	85,{
 						next;
 						if (checkweight(908,50) == 0) {
 							mes "[Uwe]";
-							mes "Mmmm...?";
+							mes "嗯嗯……？";
 							mes "You're holding too many";
 							mes "things. I can't give you any";
 							mes "hammers if you don't have";
@@ -1179,7 +1179,7 @@ einbroch,215,180,6	script	Uwe Kleine#ein	85,{
 						}
 					case 4:
 						mes "[Uwe]";
-						mes "Oh...?";
+						mes "哦……？";
 						mes "Well, feel";
 						mes "free to visit";
 						mes "me whenever";
@@ -1271,7 +1271,7 @@ einbroch,215,180,6	script	Uwe Kleine#ein	85,{
 						next;
 						if (checkweight(908,50) == 0) {
 							mes "[Uwe]";
-							mes "Mmmm...?";
+							mes "嗯嗯……？";
 							mes "You're holding too many";
 							mes "things. I can't give you any";
 							mes "hammers if you don't have";
@@ -1292,7 +1292,7 @@ einbroch,215,180,6	script	Uwe Kleine#ein	85,{
 						}
 					case 4:
 						mes "[Uwe]";
-						mes "Oh...?";
+						mes "哦……？";
 						mes "Well, feel";
 						mes "free to visit";
 						mes "me whenever";
@@ -1387,7 +1387,7 @@ einbroch,215,180,6	script	Uwe Kleine#ein	85,{
 						next;
 						if (checkweight(908,50) == 0) {
 							mes "[Uwe]";
-							mes "Mmmm...?";
+							mes "嗯嗯……？";
 							mes "You're holding too many";
 							mes "things. I can't give you any";
 							mes "hammers if you don't have";
@@ -1409,7 +1409,7 @@ einbroch,215,180,6	script	Uwe Kleine#ein	85,{
 						}
 					case 4:
 						mes "[Uwe]";
-						mes "Oh...?";
+						mes "哦……？";
 						mes "Well, feel";
 						mes "free to visit";
 						mes "me whenever";
@@ -1524,7 +1524,7 @@ einbroch,215,180,6	script	Uwe Kleine#ein	85,{
 						}
 					case 4:
 						mes "[Uwe]";
-						mes "Oh...?";
+						mes "哦……？";
 						mes "Well, feel";
 						mes "free to visit";
 						mes "me whenever";
@@ -1651,7 +1651,7 @@ einbroch,215,180,6	script	Uwe Kleine#ein	85,{
 						next;
 						if (checkweight(908,50) == 0) {
 							mes "[Uwe]";
-							mes "Mmmm...?";
+							mes "嗯嗯……？";
 							mes "You're holding too many";
 							mes "things. I can't give you any";
 							mes "hammers if you don't have";
@@ -1673,7 +1673,7 @@ einbroch,215,180,6	script	Uwe Kleine#ein	85,{
 						}
 					case 5:
 						mes "[Uwe]";
-						mes "Oh...?";
+						mes "哦……？";
 						mes "Well, feel";
 						mes "free to visit";
 						mes "me whenever";
@@ -1765,7 +1765,7 @@ einbroch,215,180,6	script	Uwe Kleine#ein	85,{
 				}
 			case 3:
 				mes "[Uwe]";
-				mes "Oh...?";
+				mes "哦……？";
 				mes "Well, feel";
 				mes "free to visit";
 				mes "me whenever";
@@ -1903,7 +1903,7 @@ einbroch,215,180,6	script	Uwe Kleine#ein	85,{
 					}
 				case 5:
 					mes "[Uwe]";
-					mes "Oh...?";
+					mes "哦……？";
 					mes "Well, feel";
 					mes "free to visit";
 					mes "me whenever";
@@ -1994,14 +1994,14 @@ einbroch,215,180,6	script	Uwe Kleine#ein	85,{
 				mes "30 ^0000FFJubilee^000000 and 4 ^0000FFLarge Jellopy^000000.";
 				mes "Then, I'll trade you 1 Coal for all of those. How does it sound?";
 				next;
-				switch(select("Sure.:No, thanks.")) {
+				switch(select("好啊。:不用了，謝謝。")) {
 				case 1:
 					if ((countitem(7312) > 29) && (countitem(7126) > 3)) {
 						delitem 7312,30; //Jubilee
 						delitem 7126,4; //Large_Jellopy
 						getitem 1003,1; //Coal
 						mes "[Uwe]";
-						mes "Hooray!";
+						mes "太好了！";
 						mes "Thank you";
 						mes "^EEA9B8soooo^000000 much!";
 						close;
@@ -2031,7 +2031,7 @@ einbroch,215,180,6	script	Uwe Kleine#ein	85,{
 				}
 			case 4:
 				mes "[Uwe]";
-				mes "Oh...?";
+				mes "哦……？";
 				mes "Well, feel";
 				mes "free to visit";
 				mes "me whenever";
@@ -2043,7 +2043,7 @@ einbroch,215,180,6	script	Uwe Kleine#ein	85,{
 			if (Class == Job_Whitesmith) {
 				mes "[Uwe]";
 				mes "Oooh...!";
-				mes "Congratulations!";
+				mes "恭喜你！";
 				mes "You finally became";
 				mes "a cutie MasterSmith!";
 				next;
@@ -2059,7 +2059,7 @@ einbroch,215,180,6	script	Uwe Kleine#ein	85,{
 				getitem 538,5; //Well_Baked_Cookie
 				mes "[Uwe]";
 				mes "Okay, enjoy!";
-				mes "I hope you have";
+				mes "希望你";
 				mes "a good time smithing!";
 				close;
 			}
@@ -2118,7 +2118,7 @@ einbroch,215,180,6	script	Uwe Kleine#ein	85,{
 					set ein_cook,ein_cook+100;
 				}
 				mes "[Uwe]";
-				mes "Ah...!";
+				mes "啊……！";
 				mes "I have it!";
 				mes "" + strcharinfo(0) + "!";
 				mes "Yes, now I remember you.";
@@ -2138,7 +2138,7 @@ einbroch,215,180,6	script	Uwe Kleine#ein	85,{
 				mes "[Uwe]";
 				mes "Ah, hello again,";
 				mes "cutie adventurer.";
-				mes "How can I help you?";
+				mes "有什麼需要我幫忙的嗎？";
 				next;
 			}
 			switch(select("Ask about Einbroch.:Ask about Cooking.:Cancel.")) {
@@ -2318,7 +2318,7 @@ einbroch,215,180,6	script	Uwe Kleine#ein	85,{
 					break;
 				case 5:
 					mes "[Uwe]";
-					mes "Oh...?";
+					mes "哦……？";
 					mes "Well, feel";
 					mes "free to visit";
 					mes "me whenever";
@@ -2334,7 +2334,7 @@ einbroch,215,180,6	script	Uwe Kleine#ein	85,{
 
 			case 3:
 				mes "[Uwe]";
-				mes "Oh...?";
+				mes "哦……？";
 				mes "Well, feel";
 				mes "free to visit";
 				mes "me whenever";
@@ -2348,7 +2348,7 @@ einbroch,215,180,6	script	Uwe Kleine#ein	85,{
 				mes "[Uwe]";
 				mes "Ah, hello again,";
 				mes "cutie adventurer.";
-				mes "How can I help you?";
+				mes "有什麼需要我幫忙的嗎？";
 				next;
 				switch(select("Talk about Einbroch.:Ask him to forge a Weapon.:Talk about Cooking.:Cancel.")) {
 				case 1:
@@ -2422,7 +2422,7 @@ einbroch,215,180,6	script	Uwe Kleine#ein	85,{
 					}
 				case 2:
 					mes "[Uwe]";
-					mes "Well...";
+					mes "嗯……";
 					mes "I actually just";
 					mes "do smithing work";
 					mes "to create my own";
@@ -2551,7 +2551,7 @@ einbroch,215,180,6	script	Uwe Kleine#ein	85,{
 						break;
 					case 5:
 						mes "[Uwe]";
-						mes "Oh...?";
+						mes "哦……？";
 						mes "Well, feel";
 						mes "free to visit";
 						mes "me whenever";
@@ -2660,7 +2660,7 @@ einbroch,215,180,6	script	Uwe Kleine#ein	85,{
 					}
 				case 2:
 					mes "[Uwe]";
-					mes "Well...";
+					mes "嗯……";
 					mes "I actually just";
 					mes "do smithing work";
 					mes "to create my own";
@@ -2694,7 +2694,7 @@ einbroch,215,180,6	script	Uwe Kleine#ein	85,{
 					}
 					else {
 						mes "[Uwe]";
-						mes "Huh...?";
+						mes "咦……？";
 						if (countitem(7126) == 0) {
 							mes "You brought";
 							mes "none at all...?";
@@ -2850,7 +2850,7 @@ einbroch,215,180,6	script	Uwe Kleine#ein	85,{
 			else {
 				mes "[Uwe]";
 				mes "Hello, cutie~";
-				mes "How can I help you?";
+				mes "有什麼需要我幫忙的嗎？";
 				next;
 				switch(select("Talk about Einbroch.:Ask him to forge a Weapon.:Master, I want to learn cooking.:Cancel.")) {
 				case 1:
@@ -2924,7 +2924,7 @@ einbroch,215,180,6	script	Uwe Kleine#ein	85,{
 					}
 				case 2:
 					mes "[Uwe]";
-					mes "Well...";
+					mes "嗯……";
 					mes "I actually just";
 					mes "do smithing work";
 					mes "to create my own";
@@ -2949,7 +2949,7 @@ einbroch,215,180,6	script	Uwe Kleine#ein	85,{
 				case 3:
 					mes "[Uwe]";
 					mes "Mm...?";
-					mes "Did you just";
+					mes "你剛才是不是";
 					mes "say that you";
 					mes "want to learn";
 					mes "the art of cooking?";
@@ -2962,7 +2962,7 @@ einbroch,215,180,6	script	Uwe Kleine#ein	85,{
 					mes "hopeful beginners.";
 					next;
 					mes "[Uwe]";
-					mes "Now...";
+					mes "所以……";
 					mes "For your tuition";
 					mes "I'll need-- Gosh,";
 					mes "there's just so many";
@@ -3113,7 +3113,7 @@ einbroch,215,180,6	script	Uwe Kleine#ein	85,{
 					}
 				case 2:
 					mes "[Uwe]";
-					mes "Well...";
+					mes "嗯……";
 					mes "I actually just";
 					mes "do smithing work";
 					mes "to create my own";
@@ -3138,7 +3138,7 @@ einbroch,215,180,6	script	Uwe Kleine#ein	85,{
 				case 3:
 					mes "[Uwe]";
 					mes "Mm...?";
-					mes "Did you just";
+					mes "你剛才是不是";
 					mes "say that you";
 					mes "want to learn";
 					mes "the art of cooking?";
@@ -3151,7 +3151,7 @@ einbroch,215,180,6	script	Uwe Kleine#ein	85,{
 					mes "hopeful beginners.";
 					next;
 					mes "[Uwe]";
-					mes "Now...";
+					mes "所以……";
 					mes "For your tuition";
 					mes "I'll need-- Gosh,";
 					mes "there's just so many";
@@ -3375,7 +3375,7 @@ einbroch,132,84,3	script	Liotzburg#ein	853,2,2,{
 			changequest 8029,8030;
 		set EinFactory,14;
 		mes "[Liotzburg]";
-		mes "What...?";
+		mes "什麼……？";
 		mes "Factory Repair";
 		mes "budget? No way!";
 		next;
@@ -3531,7 +3531,7 @@ ein_in01,67,242,3	script	Zelmeto	851,{
 			mes "to show you my gratitude.";
 			next;
 			mes "[Zelmeto]";
-			mes "Now...";
+			mes "所以……";
 			mes "Just open your mind";
 			mes "and listen to my words";
 			mes "of encouragement";
@@ -3769,7 +3769,7 @@ ein_in01,67,242,3	script	Zelmeto	851,{
 	}
 	if (EinFactory == 8) {
 		mes "[Zelmeto]";
-		mes "Huh?";
+		mes "咦？";
 		mes "I'm suprised to hear";
 		mes "that. ^333333*Sigh*^000000 There's just";
 		mes "too many things that need";
@@ -3821,7 +3821,7 @@ ein_in01,67,242,3	script	Zelmeto	851,{
 	}
 	if (EinFactory == 6) {
 		mes "[Zelmeto]";
-		mes "I see...";
+		mes "我看看……";
 		mes "It's most likely that";
 		mes "there was a short";
 		mes "circuit and most";
@@ -3870,7 +3870,7 @@ ein_in01,67,242,3	script	Zelmeto	851,{
 	}
 	if (EinFactory == 4) {
 		mes "[Zelmeto]";
-		mes "What...?";
+		mes "什麼……？";
 		mes "This is worse";
 		mes "than I expected. But";
 		mes "it's good that we know";
@@ -4065,7 +4065,7 @@ ein_in01,67,242,3	script	Zelmeto	851,{
 		}
 	case 2:
 		mes "[Zelmeto]";
-		mes "Thank you for";
+		mes "感謝你";
 		mes "your kindness.";
 		mes "And please don't";
 		mes "let anyone know about";
@@ -4187,7 +4187,7 @@ sec_in02,127,86,3	script	Factory Quest Test	851,{
 		close;
 	} else if (.@i == 0) {
 		mes "[Test1]";
-		mes "Whoa...";
+		mes "哇……";
 		mes "That is";
 		mes "sooo wrong!";
 		close;
@@ -4320,7 +4320,7 @@ einbech,165,105,7	script	Buender Hikeman#ein	847,{
 		mes "discovered ^FF0000it^000000.";
 		next;
 		mes "[Buender Hikeman]";
-		mes "Yes...";
+		mes "是啊……";
 		mes "The mysterious ore";
 		mes "that dazzled with a";
 		mes "magnificent light.";
@@ -4370,7 +4370,7 @@ einbech,165,105,7	script	Buender Hikeman#ein	847,{
 			break;
 		case 3:
 			mes "[Buender Hikeman]";
-			mes "Yes...";
+			mes "是啊……";
 			mes "Nothing.";
 			next;
 			break;
@@ -4533,10 +4533,10 @@ einbech,165,105,7	script	Buender Hikeman#ein	847,{
 		mes "having a nightmare.";
 		next;
 		mes "["+strcharinfo(0)+"]";
-		mes "Excuse me...";
+		mes "不好意思……";
 		next;
 		mes "[Buender Hikeman]";
-		mes "Huh...?";
+		mes "咦……？";
 		mes ".........!!";
 		mes "Hahahahaha!";
 		mes "Come back for";
@@ -4552,7 +4552,7 @@ einbech,165,105,7	script	Buender Hikeman#ein	847,{
 		mes "I'm way younger!";
 		next;
 		mes "[Buender Hikeman]";
-		mes "What...?";
+		mes "什麼……？";
 		next;
 		mes "[Buender Hikeman]";
 		mes "................";
@@ -4572,7 +4572,7 @@ einbech,165,105,7	script	Buender Hikeman#ein	847,{
 			mes "and kind of...";
 			next;
 			mes "[Buender Hikeman]";
-			mes "What...?";
+			mes "什麼……？";
 			mes "IMPOSSIBLE!";
 			next;
 			mes "["+strcharinfo(0)+"]";
@@ -4600,7 +4600,7 @@ einbech,165,105,7	script	Buender Hikeman#ein	847,{
 		mes "up this misunderstanding?";
 		next;
 		mes "["+strcharinfo(0)+"]";
-		mes "Um...";
+		mes "嗯……";
 		mes "Actually...";
 		next;
 		switch(select("Tell Hikeman about Shinokas's death.:Don't notify Hikeman.")) {
@@ -4622,7 +4622,7 @@ einbech,165,105,7	script	Buender Hikeman#ein	847,{
 			next;
 			mes "[Buender Hikeman]";
 			mes "I...";
-			mes "I see...";
+			mes "我看看……";
 			next;
 			mes "["+strcharinfo(0)+"]";
 			mes "Shinokas may have";
@@ -4686,7 +4686,7 @@ einbech,165,105,7	script	Buender Hikeman#ein	847,{
 			end;
 		case 2:
 			mes "["+strcharinfo(0)+"]";
-			mes "Yeah...";
+			mes "是啊……";
 			mes "That' right.";
 			mes "I wanted to clear up";
 			mes "this misunderstanding";
@@ -4765,7 +4765,7 @@ ein_in01,231,163,7	script	Sick Old Man#ein	849,{
 		mes "Shinokas?";
 		next;
 		mes "[Sick Old Man]";
-		mes "Huh...?";
+		mes "咦……？";
 		mes "Noooo! M-my name is";
 		mes "Shinotarous. Y-you've";
 		mes "got the wrong person!";
@@ -4779,7 +4779,7 @@ ein_in01,231,163,7	script	Sick Old Man#ein	849,{
 		next;
 		mes "["+strcharinfo(0)+"]";
 		mes "^333333*Ahem!*^000000";
-		mes "Excuse me...";
+		mes "不好意思……";
 		next;
 		while(1) {
 			if (.@einbech > 6) {
@@ -4843,7 +4843,7 @@ ein_in01,231,163,7	script	Sick Old Man#ein	849,{
 		mes "about ^3131FFHikeman^000000?";
 		next;
 		mes "[Shinokas]";
-		mes "No...!";
+		mes "不……！";
 		mes "I've never met";
 		mes "Buender Hikeman";
 		mes "in my entire li--";
@@ -4889,12 +4889,12 @@ ein_in01,231,163,7	script	Sick Old Man#ein	849,{
 		mes "[Shinokas]";
 		mes "...?";
 		mes "Errr....";
-		mes "You're not";
+		mes "你不可以";
 		mes "here to kill me?";
 		emotion ET_QUESTION;
 		next;
 		mes "["+strcharinfo(0)+"]";
-		mes "No...!";
+		mes "不……！";
 		mes "I'm here to find";
 		mes "out the truth!";
 		next;
@@ -5043,7 +5043,7 @@ ein_in01,231,163,7	script	Sick Old Man#ein	849,{
 			mes "in the Factory?";
 			next;
 			mes "["+strcharinfo(0)+"]";
-			mes "Well...";
+			mes "嗯……";
 			mes "There's a lot of";
 			mes "suspicious business";
 			mes "in the factory, but I don't";
@@ -5060,7 +5060,7 @@ ein_in01,231,163,7	script	Sick Old Man#ein	849,{
 			switch(select("Airport:Factory:Train Station:Airship Repairshop:Laboratory")) {
 			case 1:
 				mes "[Shinokas]";
-				mes "No...";
+				mes "不……";
 				mes "The Airport is always";
 				mes "crowded with people.";
 				mes "It'd be a bad idea to hide";
@@ -5077,7 +5077,7 @@ ein_in01,231,163,7	script	Sick Old Man#ein	849,{
 				close;
 			case 3:
 				mes "[Shinokas]";
-				mes "Hmm...";
+				mes "嗯……";
 				mes "People are always going";
 				mes "in and out of the Train Station. It's not the best place to hide something as important as the ore.";
 				close;
@@ -5133,7 +5133,7 @@ ein_in01,231,163,7	script	Sick Old Man#ein	849,{
 		mes "I found something!";
 		next;
 		mes "[Shinokas]";
-		mes "You...";
+		mes "你……";
 		mes "Came... back...";
 		mes "Even... if... it's";
 		mes "already... Too late.";
@@ -5151,7 +5151,7 @@ ein_in01,231,163,7	script	Sick Old Man#ein	849,{
 		mes "W-we need to call for help!";
 		next;
 		mes "[Shinokas]";
-		mes "No...";
+		mes "不……";
 		mes "It's already";
 		mes "too late for me.";
 		mes "I should have died";
@@ -5220,7 +5220,7 @@ ein_in01,231,163,7	script	Sick Old Man#ein	849,{
 			next;
 		}
 		mes "["+strcharinfo(0)+"]";
-		mes "No...!";
+		mes "不……！";
 		mes "Tell me who";
 		mes "did this to you!";
 		mes "Where are they?";
@@ -5239,7 +5239,7 @@ ein_in01,231,163,7	script	Sick Old Man#ein	849,{
 		mes "No!";
 		mes "Shinokas!";
 		mes "Why, God?";
-		mes "Why...";
+		mes "為什麼……";
 		changequest 2077,2078;
 		set Shinokas_Quest,10;
 		close;
@@ -5274,7 +5274,7 @@ ein_in01,32,133,7	script	Maid#ein	850,{
 		mes "from me in this household!";
 		next;
 		mes "[Maid]";
-		mes "I'm sorry, but I don't";
+		mes "很抱歉，我想你";
 		mes "think we have any ores,";
 		mes "special or otherwise, here";
 		mes "in the manor. What exactly";
@@ -5292,11 +5292,11 @@ ein_in01,32,133,7	script	Maid#ein	850,{
 }
 
 ein_in01,254,35,1	script	Scientist#ein	749,{
-	mes "[Scientist]";
+	mes "[研究員]";
 	mes "^333333*Grumble grumble*^000000";
 	next;
-	mes "[Scientist]";
-	mes "Huh...?";
+	mes "[研究員]";
+	mes "咦……？";
 	mes "How did you";
 	mes "get in here?";
 	next;
@@ -5306,7 +5306,7 @@ ein_in01,254,35,1	script	Scientist#ein	749,{
 	mes "Guard. Nice";
 	mes "to meet you.";
 	next;
-	mes "[Scientist]";
+	mes "[研究員]";
 	mes "Oh. Yeah.";
 	mes "Nice-meet-you.";
 	mes "..............";
@@ -5315,13 +5315,13 @@ ein_in01,254,35,1	script	Scientist#ein	749,{
 		next;
 		switch(select("What's wrong?:Catch you later.")) {
 		case 1:
-			mes "[Scientist]";
+			mes "[研究員]";
 			mes "What's wrong...?!";
 			mes "Oh, don't get me started!";
 			mes "I'm stuck here doing all the";
 			mes "work while the Lab Department Head goes out every freakin' day!";
 			next;
-			mes "[Scientist]";
+			mes "[研究員]";
 			mes "While I'm slaving";
 			mes "away here, he's in";
 			mes "that Airship, busy";
@@ -5331,7 +5331,7 @@ ein_in01,254,35,1	script	Scientist#ein	749,{
 			set Shinokas_Quest,8;
 			close;
 		case 2:
-			mes "[Scientist]";
+			mes "[研究員]";
 			mes "Right.";
 			mes "Yeah.";
 			mes "Later, man.";
@@ -5340,14 +5340,14 @@ ein_in01,254,35,1	script	Scientist#ein	749,{
 	}
 	else if (Shinokas_Quest == 8) {
 		next;
-		mes "[Scientist]";
+		mes "[研究員]";
 		mes "Man alive!";
 		mes "Would it kill the";
 		mes "Department Head";
 		mes "to come in here and do";
 		mes "some work for a change?!";
 		next;
-		mes "[Scientist]";
+		mes "[研究員]";
 		mes "I mean, come on!";
 		mes "I shouldn't have to";
 		mes "carry his workload!";
@@ -5404,11 +5404,11 @@ airplane,31,77,5	script	Drunken Man#ein	853,{
 		emotion ET_GO;
 		next;
 		mes "["+strcharinfo(0)+"]";
-		mes "Huh...?";
+		mes "咦……？";
 		mes "What did he just say?";
 		mes "It seemed important!";
 		next;
-		mes "^3355FF*Rolling and rumbling*^000000";
+		mes "^3355FF*骰子滾動聲*^000000";
 		next;
 		emotion ET_CHUP;
 		mes "[Kaci]";
@@ -5416,7 +5416,7 @@ airplane,31,77,5	script	Drunken Man#ein	853,{
 		mes "and you have total ^FF00005^000000.";
 		mes "You lose this game. I'm";
 		mes "sorry, but I hope we play";
-		mes "again sometime.";
+		mes "找時間玩吧。";
 		next;
 		mes "[Drunken Man]";
 		mes "Waaaaaahhhhhhhhh!";
@@ -5432,7 +5432,7 @@ airplane,31,77,5	script	Drunken Man#ein	853,{
 			mes "some of mine?";
 			next;
 			mes "[Drunken Man]";
-			mes "What...?";
+			mes "什麼……？";
 			mes "I can't do anything";
 			mes "with so few Apples!";
 			mes "I'm a high roller and";
@@ -5459,7 +5459,7 @@ airplane,31,77,5	script	Drunken Man#ein	853,{
 			mes "Time to go from";
 			mes "crappy to classy!";
 			next;
-			mes "^3355FF*Rolling and rumbling*^000000";
+			mes "^3355FF*骰子滾動聲*^000000";
 			next;
 			if (rand(1,10) > 7) {
 				emotion ET_CHUP;
@@ -5509,7 +5509,7 @@ airplane,31,77,5	script	Drunken Man#ein	853,{
 		switch(select("So what was that about Ymir's Heart?:Hehe, you're welcome.")) {
 		case 1:
 			mes "[Drunken Man]";
-			mes "What...?";
+			mes "什麼……？";
 			mes "Ymir's Heart?";
 			mes "How do you know";
 			mes "about that? ^333333*Hiccup*^000000";
@@ -5522,7 +5522,7 @@ airplane,31,77,5	script	Drunken Man#ein	853,{
 			mes "gambling with those Apples!";
 			next;
 			mes "[Drunken Man]";
-			mes "What...?!";
+			mes "什麼……？！";
 			mes "No way~";
 			mes "Err...? Did I...?";
 			next;
@@ -5587,7 +5587,7 @@ airplane,31,77,5	script	Drunken Man#ein	853,{
 			mes "And I feel great!";
 			mes "Everything's great!";
 			mes "Bwahahahaahahah!";
-			mes "^333333*Hiccup*^000000";
+			mes "^333333*打嗝*^000000";
 			close;
 		}
 	}
@@ -5598,7 +5598,7 @@ airplane,31,77,5	script	Drunken Man#ein	853,{
 		mes "I feel great!";
 		mes "Everything's great!";
 		mes "Bwahahahaahahah!";
-		mes "^333333*Hiccup*^000000";
+		mes "^333333*打嗝*^000000";
 		close;
 	}
 	else {
@@ -5615,11 +5615,11 @@ airplane,31,77,5	script	Drunken Man#ein	853,{
 		emotion ET_GO;
 		next;
 		mes "["+strcharinfo(0)+"]";
-		mes "Huh...?";
+		mes "咦……？";
 		mes "What did he just say?";
 		mes "It seemed important!";
 		next;
-		mes "^3355FF*Rolling and rumbling*^000000";
+		mes "^3355FF*骰子滾動聲*^000000";
 		next;
 		emotion ET_CHUP;
 		mes "[Kaci]";
@@ -5627,7 +5627,7 @@ airplane,31,77,5	script	Drunken Man#ein	853,{
 		mes "and you have total ^FF00002^000000.";
 		mes "You lose this game. I'm";
 		mes "sorry, but I hope we play";
-		mes "again sometime.";
+		mes "找時間玩吧。";
 		next;
 		mes "[Drunken Man]";
 		mes "Waaaaaahhhhhhhhh!";
@@ -5655,19 +5655,19 @@ OnTouch_:
 }
 
 einbech,57,210,3	script	Young Man#Shinokas_Quest	855,{
-	mes "[Young Man]";
+	mes "[年輕男子]";
 	mes "Behind the pub,";
 	mes "you'll see this old man";
 	mes "who's always mumbling";
 	mes "something to himself.";
 	next;
-	mes "[Young Man]";
+	mes "[年輕男子]";
 	mes "Sometimes he seems really";
 	mes "angry, but other times he looks";
 	mes "awfully depressed. He must have";
 	mes "lived through some really horrible experience. I can't help but feel really sorry for the old guy.";
 	next;
-	mes "[Young Man]";
+	mes "[年輕男子]";
 	mes "He says and does";
 	mes "a lot of strange things.";
 	mes "It's sad to see someone";
@@ -5693,7 +5693,7 @@ OnTouch_:
 		switch(select("Identify.:Information:Cancel")) {
 		case 1:
 			mes "[Security System]";
-			mes "Enter the following";
+			mes "請盡可能快速";
 			mes "password in 60 seconds.";
 			mes "Failure to do so will result";
 			mes "in lockout. Please wait.";
@@ -5870,7 +5870,7 @@ ein_in01,31,138,3	script	Calla#ein	90,{
 	}
 	if (EIN_LOVERQ == 17) {
 		mes "[Calla]";
-		mes "Thank you so much!";
+		mes "真的非常感謝你！";
 		mes "I'll try my best to convince";
 		mes "my parents to accept our";
 		mes "relationship. It'll be hard,";
@@ -5964,7 +5964,7 @@ ein_in01,31,138,3	script	Calla#ein	90,{
 		mes "give you to show my gratitude.";
 		next;
 		mes "[Calla]";
-		mes "Once again,";
+		mes "再一次，";
 		mes "thank you so";
 		mes "much, "+ strcharinfo(0) +".";
 		mes "I'll always pray for";
@@ -5980,7 +5980,7 @@ ein_in01,31,138,3	script	Calla#ein	90,{
 		mes "is he? What did he say?";
 		next;
 		mes "[Calla]";
-		mes "Oh...?";
+		mes "哦……？";
 		mes "He asked you to";
 		mes "deliver this flower";
 		mes "to me? How sweet~";
@@ -6140,7 +6140,7 @@ ein_in01,200,101,5	script	Klitzer#ein	854,{
 	}
 	if ((EIN_LOVERQ == 15) && (countitem(7170) > 0)) {
 		mes "[Klitzer]";
-		mes "Waaaah!";
+		mes "哇啊！";
 		mes "What should I wear?!";
 		mes "I can't for the life of me";
 		mes "figure this out! Something,";
@@ -6262,7 +6262,7 @@ ein_in01,200,101,5	script	Klitzer#ein	854,{
 		mes "the Kapellthaines?";
 		next;
 		mes "[Klitzer]";
-		mes "What...?";
+		mes "什麼……？";
 		mes "Did you just say";
 		mes "that Calla's mother";
 		mes "wants me to have tea";
@@ -6288,7 +6288,7 @@ ein_in01,200,101,5	script	Klitzer#ein	854,{
 	}
 	if (EIN_LOVERQ > 6) {
 		mes "[Klitzer]";
-		mes "*Sigh...*";
+		mes "*唉……*";
 		mes "What can I do to";
 		mes "get Calla's parents";
 		mes "to accept me as her";
@@ -6446,7 +6446,7 @@ ein_in01,200,101,5	script	Klitzer#ein	854,{
 		mes "a coward and a fool.";
 		next;
 		mes "[Klitzer]";
-		mes "Yeah...";
+		mes "是啊……";
 		mes "I'm a coward for doing";
 		mes "nothing about my feelings";
 		mes "and an idiot for falling in love with such a high class girl in";
@@ -6483,7 +6483,7 @@ ein_in01,200,101,5	script	Klitzer#ein	854,{
 		set EIN_LOVERQ,2;
 		setquest 8076;
 		mes "[Klitzer]";
-		mes "Just...";
+		mes "只是……";
 		mes "Just don't listen";
 		mes "to anything I say.";
 		mes "I'm just a poor fool";
@@ -6538,7 +6538,7 @@ OnTouch_:
 	}
 	if ((EIN_LOVERQ == 3) && (countitem(1901) > 0)) {
 		mes "[Megass]";
-		mes "That's...";
+		mes "那是……";
 		mes "That's my";
 		mes "daughter's Violin.";
 		mes "I gave that to her";
@@ -6586,7 +6586,7 @@ OnTouch_:
 ein_in01,31,151,3	script	Satra#ein	850,{
 	if (EIN_LOVERQ > 12) {
 		mes "[Satra]";
-		mes "I understand that my";
+		mes "我知道我的";
 		mes "home is extravagantly";
 		mes "splendid and to approach";
 		mes "any Kappelthaine is an";
@@ -6602,7 +6602,7 @@ ein_in01,31,151,3	script	Satra#ein	850,{
 	}
 	if ((EIN_LOVERQ == 12) && (countitem(1003) > 9)) {
 		mes "[Satra]";
-		mes "Ho ho ho ho~";
+		mes "呵呵呵呵～";
 		mes "Welcome adventurer,";
 		mes "I so enjoy our little chats.";
 		mes "Hors d'oeuvre?";
@@ -6614,7 +6614,7 @@ ein_in01,31,151,3	script	Satra#ein	850,{
 		mes "grimy! May I ask why?";
 		next;
 		mes "[Satra]";
-		mes "Ah~";
+		mes "啊～";
 		mes "In my excitement,";
 		mes "I nearly forgot that";
 		mes "I asked you to bring";
@@ -6696,13 +6696,13 @@ ein_in01,31,151,3	script	Satra#ein	850,{
 	}
 	if (EIN_LOVERQ == 12) {
 		mes "[Satra]";
-		mes "Ho ho ho ho~";
+		mes "呵呵呵呵～";
 		mes "Welcome adventurer,";
 		mes "I so enjoy our little chats.";
 		mes "Hors d'oeuvre?";
 		next;
 		mes "[Satra]";
-		mes "Ah...";
+		mes "啊……";
 		mes "It seems you've";
 		mes "forgotten your ^FF0000Coals^000000.";
 		mes "A silly mistake, but one";
@@ -6766,7 +6766,7 @@ ein_in01,31,151,3	script	Satra#ein	850,{
 		mes "the lowly of my gracious";
 		mes "presense if they prove";
 		mes "themselves meritable?";
-		mes "Ho ho ho ho~";
+		mes "呵呵呵呵～";
 		next;
 		mes "[Satra]";
 		mes "Oh, that was scrumptious!";
@@ -6802,7 +6802,7 @@ ein_in01,31,151,3	script	Satra#ein	850,{
 		mes "^333333*Titter~*^000000";
 		mes "Why, if it isn't my";
 		mes "intrepid adventurer.";
-		mes "Ho ho ho ho~";
+		mes "呵呵呵呵～";
 		next;
 		mes "[Satra]";
 		mes "My word!";
@@ -6857,7 +6857,7 @@ ein_in01,31,151,3	script	Satra#ein	850,{
 		mes "^333333*Titter~*^000000";
 		mes "Why, if it isn't my";
 		mes "intrepid adventurer.";
-		mes "Ho ho ho ho~";
+		mes "呵呵呵呵～";
 		next;
 		mes "[Satra]";
 		mes "My apologies, but you";
@@ -6873,7 +6873,7 @@ ein_in01,31,151,3	script	Satra#ein	850,{
 		mes "or not you appreciate the time";
 		mes "I sacrifice by socializing with";
 		mes "someone of your status.";
-		mes "Ho ho ho ho~";
+		mes "呵呵呵呵～";
 		close;
 	}
 	if ((EIN_LOVERQ == 9) && (countitem(1003) > 9)) {
@@ -6889,7 +6889,7 @@ ein_in01,31,151,3	script	Satra#ein	850,{
 		mes "I shall ignore your lowly";
 		mes "status and graciously";
 		mes "accept your small gift.";
-		mes "Ho ho ho ho~";
+		mes "呵呵呵呵～";
 		next;
 		mes "[Satra]";
 		mes "Do you hail from";
@@ -7067,7 +7067,7 @@ ein_in01,31,151,3	script	Satra#ein	850,{
 	mes "adventurer...?";
 	mes "How sinfully";
 	mes "intriguing!";
-	mes "Ho ho ho ho~";
+	mes "呵呵呵呵～";
 	next;
 	mes "[Satra]";
 	mes "Oh, do not worry.";
@@ -7163,7 +7163,7 @@ ein_in01,191,102,5	script	Kaijeta#ein	846,{
 		mes "is a very rich town. I'd understand if you don't agree, but opposites attract sooner or later.";
 		next;
 		mes "[Kaijeta]";
-		mes "^666666*Sigh...*^000000";
+		mes "^666666*唉……*^000000";
 		mes "If my son and Calla can";
 		mes "work things out, maybe it";
 		mes "would improve relations";
@@ -7343,7 +7343,7 @@ ein_in01,208,86,3	script	Decii#ein	855,{
 
 ein_in01,192,90,3	script	Supineque#ein	849,{
 	mes "[Supineque]";
-	mes "Ugh...";
+	mes "呃……";
 	mes "I'm starving!";
 	next;
 	mes "[Supineque]";

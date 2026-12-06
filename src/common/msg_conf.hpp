@@ -12,7 +12,7 @@ enum lang_types {
 	LANG_RUS = 0x01,
 	LANG_SPN = 0x02,
 	LANG_GRM = 0x04,
-	LANG_CHN = 0x08,
+	LANG_TWN = 0x08,
 	LANG_MAL = 0x10,
 	LANG_IDN = 0x20,
 	LANG_FRN = 0x40,
@@ -25,7 +25,7 @@ enum lang_types {
 	// Multilanguage System.
 	// Define which languages to enable (bitmask).
 	// 0xFFF will enable all, while 0x000 will enable English only.
-	#define LANG_ENABLE (LANG_ENG | LANG_SPN | LANG_POR)
+	#define LANG_ENABLE LANG_TWN
 #endif
 
 //read msg in table

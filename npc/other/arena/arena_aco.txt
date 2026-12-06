@@ -1189,7 +1189,7 @@ prt_are_in,25,31,3	script	Staff#aco-2	67,{
 			emotion ET_BEST;
 			mes "[Staff]";
 			mes "Wow! A new record!";
-			mes "Excellent!";
+			mes "太好了！";
 			next;
 			mes "[Staff]";
 			mes "^333333*Ahem*^000000 Oh wow!";
@@ -1248,7 +1248,7 @@ prt_are_in,25,31,3	script	Staff#aco-2	67,{
 				mes "to check your new point total.";
 				next;
 				mes "[Staff]";
-				mes "Well, I hope you";
+				mes "嗯，希望你";
 				mes "enjoyed your battle.";
 				mes "Now let me guide you";
 				mes "back to the Arena Lobby...";
@@ -1265,7 +1265,7 @@ prt_are_in,25,31,3	script	Staff#aco-2	67,{
 				mes "to check your new point total.";
 				next;
 				mes "[Staff]";
-				mes "Well, I hope you";
+				mes "嗯，希望你";
 				mes "enjoyed your battle.";
 				mes "Now let me guide you";
 				mes "back to the Arena Lobby...";
@@ -1312,7 +1312,7 @@ prt_are_in,25,31,3	script	Staff#aco-2	67,{
 				mes "to the friendly ^3131FFVendigos.^000000";
 				next;
 				mes "[Staff]";
-				mes "Well, I hope you";
+				mes "嗯，希望你";
 				mes "enjoyed your battle.";
 				mes "Now let me guide you";
 				mes "back to the Arena Lobby...";
@@ -1329,7 +1329,7 @@ prt_are_in,25,31,3	script	Staff#aco-2	67,{
 				mes "to the friendly ^3131FFVendigos.^000000";
 				next;
 				mes "[Staff]";
-				mes "Well, I hope you";
+				mes "嗯，希望你";
 				mes "enjoyed your battle.";
 				mes "Now let me guide you";
 				mes "back to the Arena Lobby...";
@@ -1410,7 +1410,7 @@ prt_are_in,25,31,3	script	Staff#aco-2	67,{
 				mes "to check your new point total.";
 				next;
 				mes "[Staff]";
-				mes "Well, I hope you";
+				mes "嗯，希望你";
 				mes "enjoyed your battle.";
 				mes "Now let me guide you";
 				mes "back to the Arena Lobby...";
@@ -1427,7 +1427,7 @@ prt_are_in,25,31,3	script	Staff#aco-2	67,{
 				mes "to check your new point total.";
 				next;
 				mes "[Staff]";
-				mes "Well, I hope you";
+				mes "嗯，希望你";
 				mes "enjoyed your battle.";
 				mes "Now let me guide you";
 				mes "back to the Arena Lobby...";

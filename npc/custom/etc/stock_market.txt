@@ -786,6 +786,6 @@ GM_Set:
 
 S_Quit:
 	mes "[Stock Market]";
-	mes "Goodbye.";
+	mes "再見。";
 	close;
 }

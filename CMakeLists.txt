@@ -446,7 +446,7 @@ endif()
 
 set( Runtime "Runtime files"  CACHE INTERNAL "" )
 set( Runtime_base "configurations, dbs, npcs, docs, ..."  CACHE INTERNAL "" )
-set( Runtime_templates "conf/import and save (generated from conf/import-tmpl and save-tmpl)"  CACHE INTERNAL "" )
+set( Runtime_templates "db/import and save (generated from db/import-tmpl and save-tmpl)"  CACHE INTERNAL "" )
 cpack_add_component_group( Runtime DESCRIPTION ${Runtime} DISPLAY_NAME "Runtime" )
 cpack_add_component( Runtime_base DESCRIPTION ${Runtime_base} DISPLAY_NAME "Base files" GROUP Runtime )
 cpack_add_component( Runtime_templates DESCRIPTION ${Runtime_templates} DISPLAY_NAME "Base templates" GROUP Runtime )
@@ -496,8 +496,6 @@ set( DEVELOPMENT_FILES
 	)
 set( DEVELOPMENT_DIRECTORIES
 	"3rdparty"
-	"conf/import-tmpl"
-	"conf/msg_conf/import-tmpl"
 	"db/import-tmpl"
 	"src"
 	)
@@ -541,8 +539,7 @@ else()
 				install( DIRECTORY "${DIR}/"
 					DESTINATION "${DIR}"
 					COMPONENT Runtime_base
-					PATTERN ${SVN_FOLDER_PATTERN} EXCLUDE
-					PATTERN "conf/import-tmpl" EXCLUDE )
+					PATTERN ${SVN_FOLDER_PATTERN} EXCLUDE )
 			else()
 				# create empty directory
 				install( CODE "file(MAKE_DIRECTORY \"\${ENV}\${CMAKE_INSTALL_PREFIX}/${DIR}\")"
@@ -565,8 +562,6 @@ endif()
 if( INSTALL_COMPONENT_RUNTIME )
 	# templates
 	set( _TEMPLATES
-		"conf/import-tmpl" "conf/import"
-		"conf/msg_conf/import-tmpl" "conf/msg_conf/import"
 		"db/import-tmpl" "db/import"
 		)
 	set( INSTALL_TEMPLATES_FILE "${CMAKE_CURRENT_BINARY_DIR}/InstallTemplates.cmake" )

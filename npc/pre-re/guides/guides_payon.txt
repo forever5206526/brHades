@@ -35,7 +35,7 @@ payon,162,67,4	script	Guide#pay	708,{
 		switch(select("City Guide:Remove Marks from Mini-Map:Notice.:Cancel")) {
 		case 1:
 			mes "[Payon Guide]";
-			mes "Please select";
+			mes "請選擇";
 			mes "a location from";
 			mes "the following menu.";
 			if (.@compass_check == 0) {
@@ -180,7 +180,7 @@ payon,162,67,4	script	Guide#pay	708,{
 			mes "[Payon Guide]";
 			mes "Be safe in";
 			mes "your travels,";
-			mes "brave adventurer.";
+			mes "勇敢的冒險者。";
 			close2;
 			set .@loop1,0;
 			break;
@@ -285,7 +285,7 @@ pay_arche,85,30,2	script	Guide#2pay	708,{
 			mes "[Payon Guide]";
 			mes "Be safe in";
 			mes "your travels,";
-			mes "brave adventurer.";
+			mes "勇敢的冒險者。";
 			close2;
 			set .@loop1,0;
 			break;

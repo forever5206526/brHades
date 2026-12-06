@@ -21,71 +21,71 @@
 	if ((BaseClass == Job_Swordman) && (JobLevel >= 35 || (BaseJob == Job_Knight || BaseJob == Job_Crusader))) {
 		if (getskilllv("SM_MOVINGRECOVERY") == 1) {
 			mes "[De Thomas]";
-			mes "Oh, it's you?";
-			mes "Long time no see!";
-			mes "You seem healthier than before.";
-			mes "Hahahaha!";
-			mes "Take care! See you again!";
+			mes "喔，是你啊？";
+			mes "好久不見了！";
+			mes "你看起來比以前更健康了。";
+			mes "哈哈哈哈！";
+			mes "保重！下次再見！";
 			close;
 		} else if (countitem(713) >= 200 && countitem(1058) >= 1) {
 			mes "[De Thomas]";
-			mes "Welcome back...";
-			mes "Are you ready to learn Body Movin'?";
+			mes "歡迎回來……";
+			mes "你準備好學習 Body Movin' 了嗎？";
 			next;
-			switch (select("Yes.:No, I'm not ready yet.")) {
+			switch (select("準備好了。:還沒，我還沒準備好。")) {
 			case 1:
 				mes "[De Thomas]";
-				mes "Let's see.....";
+				mes "讓我看看……";
 				next;
 				mes "[De Thomas]";
-				mes "Ok! I shall now teach you...";
-				mes "...The Body Movin' skill!";
+				mes "好！現在我要教你……";
+				mes "……Body Movin' 技能！";
 				next;
 				delitem 713,200; //Empty_Bottle
 				delitem 1058,1; //Wing_Of_Moth
 				skill "SM_MOVINGRECOVERY",1,SKILL_PERM;
 				mes "[De Thomas]";
-				mes "There you go!";
-				mes "Try it yourself.";
-				mes "But don't overdo it.";
+				mes "就是這樣！";
+				mes "你自己試試看。";
+				mes "不過別做得太過火。";
 				next;
 				mes "[De Thomas]";
-				mes "Oh yeah, I won't be needing your";
-				mes "armor so you can keep it.";
-				mes "Good luck now!";
+				mes "對了，我不需要你的";
+				mes "盔甲，你可以留著。";
+				mes "祝你好運！";
 				close;
 			case 2:
 				mes "[De Thomas]";
-				mes "Is that so?";
-				mes "Then come when you are prepared.";
+				mes "是這樣嗎？";
+				mes "那麼，準備好之後再來吧。";
 				close;
 			}
 		} else {
 			mes "[De Thomas]";
-			mes "Hmmm... He's a swordsman...";
-			mes "You know that I am De Thomas Carlos, right?";
-			mes "Knight of Prontera's 3rd Calvary.";
-			mes "De Thomas Carlos!";
+			mes "嗯……他是一名 Swordsman……";
+			mes "你知道我就是 De Thomas Carlos，對吧？";
+			mes "Prontera 第三騎兵隊的騎士。";
+			mes "我就是 De Thomas Carlos！";
 			next;
 			mes "[De Thomas]";
 
 			// bug: official script always states that job level is too low
-			//mes "Wait a second, your Job level isn't above ^00880035^000000!";
-			//mes "Come back when it is.";
+			//mes "等等，你的職業等級還沒有超過 ^00880035^000000！";
+			//mes "達到條件後再回來。";
 
 			// custom: old dialog
-			mes "You do not have all the items I asked for.";
+			mes "你還沒有帶齊我要求的所有物品。";
 			next;
 			mes "[De Thomas]";
-			mes "Remember, I need ^008800200 empty bottles^000000, your armor, and a ^008800Moth Wing^000000. Come back when you have it all.";
+			mes "記住，我需要^008800200 個 Empty Bottle^000000、你的盔甲，以及一個^008800Moth Wing^000000。全部準備好再回來。";
 			close;
 		}
 	} else {
 		mes "[De Thomas]";
-		mes "My name is De Thomas Carlos.";
-		mes "Knight of Prontera's 3rd Calvary.";
-		mes "I have a certain duty these days.";
-		mes "Ehem! Need I say more.";
+		mes "我的名字是 De Thomas Carlos。";
+		mes "Prontera 第三騎兵隊的騎士。";
+		mes "最近我肩負著一項特殊任務。";
+		mes "咳哼！還需要我多說嗎？";
 		close;
 	}
 	end;
@@ -93,52 +93,52 @@
 OnTouch:
 	if ((BaseClass == Job_Swordman) && (JobLevel >= 35 || (BaseJob == Job_Knight || BaseJob == Job_Crusader))) {
 		mes "[De Thomas]";
-		mes "Oh, no! You must have been hurt! Are you ok?";
-		mes "You must have fought hard to get such serious injuries..";
-		mes "Being a swordsman must come with a lot of responsibility and sacrifice.";
+		mes "哎呀！你一定受傷了！你還好嗎？";
+		mes "你一定經歷了非常激烈的戰鬥，才會受這麼重的傷……";
+		mes "身為 Swordsman，想必得承擔許多責任，也必須付出不少犧牲。";
 		next;
 		mes "[De Thomas]";
 		if (Sex == SEX_MALE)
-			mes "For these swordsmen and knights, there is a wonderful skill.";
+			mes "對各位 Swordsman 與 Knight 來說，有一項非常棒的技能。";
 		else
-			mes "For these swordswomen and knights, there is a wonderful skill young lady.";
-		mes "I present to you - HP Recovery While Moving!";
-		mes "Body moving is a splendid skill";
-		mes "that allows you to regain strength(HP)";
-		mes "while you are moving!";
+			mes "對你這位年輕女士，以及其他 Swordswoman 和 Knight 來說，也有一項非常棒的技能。";
+		mes "我現在向你介紹——HP Recovery While Moving！";
+		mes "Body Movin' 是一項出色的技能，";
+		mes "能讓你在移動時恢復體力（HP），";
+		mes "即使走動也能恢復！";
 		next;
 		mes "[De Thomas]";
-		mes "It is currently under development";
-		mes "so it may not recover that much,";
-		mes "but it will help a little.";
-		mes "What do you think? Would you like to learn this skill?";
+		mes "這項技能目前仍在開發中，";
+		mes "所以恢復量可能不會太多，";
+		mes "但多少還是能派上用場。";
+		mes "你覺得如何？想學習這項技能嗎？";
 		next;
-		switch (select("What a nice skill! I want to learn it!:No, thank you.")) {
+		switch (select("真是很棒的技能！我想學！:不用了，謝謝。")) {
 		case 1:
 			mes "[De Thomas]";
-			mes "Very well. I will tell you what you need to learn this skill.";
-			mes "First, your job level must be higher than ^00880035^000000.";
-			mes "You will also need ^008800200 empty bottles^000000.";
-			mes "Why? Because it is proof that you fought fiercely to have used that many potions.";
+			mes "很好。我來告訴你學習這項技能需要哪些條件。";
+			mes "首先，你的職業等級必須高於 ^00880035^000000。";
+			mes "此外，你還需要^008800200 個 Empty Bottle^000000。";
+			mes "為什麼？因為使用過這麼多藥水，正好證明你曾經歷過激烈的戰鬥。";
 			next;
 			mes "[De Thomas]";
-			mes "Also, the armor you used in battle.";
-			mes "This is also proof of an experienced fighter.";
-			mes "For the armor... your armor is perfect!";
-			mes "Bring your armor!";
-			mes "Last but not least... bring me one ^008800Moth Wing^000000.";
+			mes "另外，還需要你在戰鬥中穿過的盔甲。";
+			mes "這同樣能證明你是一名經驗豐富的戰士。";
+			mes "至於盔甲……你身上的這件就很合適！";
+			mes "把你的盔甲帶來！";
+			mes "最後但同樣重要……再帶給我一個 ^008800Moth Wing^000000。";
 			next;
-			select("Eh? You need that, too?");
+			select("咦？連那個也需要嗎？");
 			mes "[De Thomas]";
-			mes "Not really.. I don't really NEED it.";
-			mes "It's just that my niece has gotten a bug hunting as a holiday task during the summer vacation.";
-			mes "Of course! It would be much easier for me to get it myself.";
-			mes "but I must work here all the time so I don't exactly have the time to go out and get it.";
+			mes "其實也不是……我並不是真的需要它。";
+			mes "只是我姪女暑假時接到一項假期作業，要去捕捉昆蟲。";
+			mes "當然！如果由我自己去找，肯定容易得多。";
+			mes "但我必須一直待在這裡工作，實在抽不出時間外出尋找。";
 			next;
 			mes "[De Thomas]";
-			mes "Don't you think it is pitiful that I have to stay in once place everyday, not being able to go outside?";
-			mes "Please, find me one...*sniffsniff*";
-			mes "If you don't...";
+			mes "你不覺得我每天都得待在同一個地方、連外出都辦不到，很可憐嗎？";
+			mes "拜託，幫我找一個吧……*吸鼻子*";
+			mes "如果你不幫忙的話……";
 			close;
 		case 2:
 			mes "[De Thomas]";
@@ -153,23 +153,23 @@ prt_in,75,88,5	script	Leon Von Frich	85,3,3,{
 	if ((BaseClass == Job_Swordman) && (JobLevel >= 25 || (BaseJob == Job_Knight || BaseJob == Job_Crusader))) {
 		if (getskilllv("SM_FATALBLOW") == 1) {
 			mes "[Leon]";
-			mes "Eh?";
-			mes "I was wondering who that was!";
-			mes "Why it's you from before!";
-			mes "Nice to see you again! How are you?";
-			mes "Be careful! Hahaha!";
+			mes "咦？";
+			mes "我還在想剛才那個人是誰呢！";
+			mes "原來是之前見過的你！";
+			mes "很高興再次見到你！最近如何？";
+			mes "小心點！哈哈哈！";
 			close;
 		}
 		else if ((countitem(1752) > 9) && (countitem(1751) > 9) && (countitem(532) > 0) && (countitem(962) > 29) && (countitem(526) > 4)) {
 			mes "[Leon]";
-			mes "Ooh! You are more than ready";
-			mes "to learn Fatal Blow!";
-			mes "So how about it? Would you like to learn?";
+			mes "喔！你已經完全具備資格，";
+			mes "可以學習 Fatal Blow 了！";
+			mes "怎麼樣？你想學習嗎？";
 			next;
-			switch (select("Yes!:No, I don't want to.:But, what is Fatal Blow?")) {
+			switch (select("好！:不，我不想學。:不過，Fatal Blow 是什麼？")) {
 			case 1:
 				mes "[Leon]";
-				mes "OK, lets begin!";
+				mes "好，那我們開始吧！";
 				next;
 				delitem 1752,10; //Fire_Arrow
 				delitem 1751,10; //Silver_Arrow
@@ -178,127 +178,127 @@ prt_in,75,88,5	script	Leon Von Frich	85,3,3,{
 				delitem 526,5; //Royal_Jelly
 				skill "SM_FATALBLOW",1,SKILL_PERM;
 				mes "[Leon]";
-				mes "Success!";
-				mes "Go use your new skill to its full potential.";
-				mes "Hahahahahahahaha!";
+				mes "成功了！";
+				mes "去充分發揮這項新技能的威力吧。";
+				mes "哈哈哈哈哈哈！";
 				close;
 			case 2:
 				mes "[Leon]";
-				mes "I don't like you!!!";
+				mes "我不喜歡你！！！";
 				close;
 			case 3:
 				mes "[Leon]";
-				mes "I developed this skill recently.";
-				mes "When you use bash, depending ";
-				mes "on your level, you can stun ";
-				mes "your opponent. .";
-				mes "You have learned bash, haven't you?";
+				mes "這是我最近開發出來的技能。";
+				mes "使用 Bash 時，根據你的等級，";
+				mes "你有機會使對手陷入昏眩，";
+				mes "讓對手無法行動。";
+				mes "你已經學會 Bash 了，對吧？";
 				next;
 				mes "[Leon]";
-				mes "What do you think. Stun is";
-				mes "a very useful technique. Don't you find this skill attractive?";
-				mes "When you think you do, just come right back to me!";
+				mes "你覺得如何？昏眩是";
+				mes "非常實用的技巧。你不覺得這項技能很有吸引力嗎？";
+				mes "等你想學的時候，隨時再回來找我！";
 				close;
 			}
 		}
 		mes "[Leon]";
-		mes "Ooh! A young and strong swordsman!";
+		mes "喔！一位年輕又強壯的 Swordsman！";
 		next;
 		mes "[Leon]";
-		mes "Wow, seeing your arm, you must enjoy using bash?";
+		mes "哇，看你的手臂，你一定很喜歡使用 Bash 吧？";
 		next;
-		select("Eh, I... just...");
+		select("呃，我……只是……");
 		mes "[Leon]";
 		if (Sex == SEX_FEMALE) {
-			mes "No need to be surprised.";
-			mes "If you use a sword, of course you ought to have a good arm!";
+			mes "不用這麼驚訝。";
+			mes "既然使用劍，當然就該有一雙強而有力的手臂！";
 		}
 		else {
-			mes "Nothing to be embarrassed about.";
-			mes "Even if you are a female you need a strong arm to use a sword!";
+			mes "沒什麼好害羞的。";
+			mes "就算是女性，使用劍也需要強健的手臂！";
 		}
-		mes "In times of only useless and lazy youngsters,";
-		mes "I'm glad I met someone strong like you.";
+		mes "在這個到處都是懶散又沒用的年輕人的時代，";
+		mes "能遇見像你這樣強壯的人，真讓我高興。";
 		next;
 		mes "[Leon]";
-		mes "Yes, I would like to give a present to an awesome swordsman like you.";
+		mes "沒錯，我想送一份禮物給像你這樣出色的 Swordsman。";
 		next;
-		switch (select("What present?:It's ok.")) {
+		switch (select("什麼禮物？:不用了。")) {
 		case 1:
 			mes "[Leon]";
-			mes "Haha nothing special, but a skill to attack the vital point!";
+			mes "哈哈，沒什麼特別的，只是一項能攻擊要害的技能！";
 			next;
 		case 2:
 			mes "[Leon]";
-			mes "...Haha nothing special, just a skill that aims at the vital spot!";
+			mes "……哈哈，沒什麼特別的，只是一項瞄準致命弱點的技能！";
 			next;
 		}
 		mes "[Leon]";
-		mes "It's a skill I developed recently.";
-		mes "When you use bash, depending on";
-		mes "your level, your opponent can";
-		mes "become stunned.";
-		mes "You have learned bash, haven't you?";
+		mes "這是我最近開發出來的技能。";
+		mes "使用 Bash 時，根據你的等級，";
+		mes "你的對手可能會";
+		mes "陷入昏眩。";
+		mes "你已經學會 Bash 了，對吧？";
 		next;
 		mes "[Leon]";
-		mes "When I was a swordsman like you,";
-		mes "I used to enjoy using Bash. Every time, I thought";
-		mes "- maybe the attack would be more powerful";
-		mes "if I use stun at the same time.";
+		mes "當年我也和你一樣是 Swordsman，";
+		mes "我很喜歡使用 Bash。每次使用時，我都會想：";
+		mes "如果能同時讓對手昏眩，攻擊";
+		mes "是不是就能變得更有威力？";
 		next;
 		mes "[Leon]";
-		mes "I drew back from the battlefield to do research";
-		mes "and finally, I developed this wonderful new skill!";
-		mes "Would you like to learn this skill?";
+		mes "於是我離開戰場，專心投入研究，";
+		mes "最後終於開發出這項出色的新技能！";
+		mes "你想學習這項技能嗎？";
 		next;
-		switch (select("Yes.:No.:Do you have any advice on how to eat sushi?")) {
+		switch (select("準備好了。:No.:你有什麼吃壽司的建議嗎？")) {
 		case 1:
 			mes "[Leon]";
-			mes "Ok. I'll tell you the requirements.";
-			mes "First you need to have level 5 Bash.";
-			mes "You will also need to prepare 10 Fire Arrows, 10 Silver Arrows, 1 bottle of Banana Juice, 30 Tentacles, and 5 bottles of Royal Jelly.";
-			mes "They are.. somewhat like ingredients.";
+			mes "好，我來告訴你學習條件。";
+			mes "首先，你的 Bash 必須達到 5 級。";
+			mes "此外，你還需要準備 10 個 Fire Arrow、10 個 Silver Arrow、1 瓶 Banana Juice、30 個 Tentacle，以及 5 瓶 Royal Jelly。";
+			mes "這些……算是製作材料吧。";
 			next;
 			mes "[Leon]";
-			mes "come to me again once you have all the materials.";
-			mes "We shall talk then.";
+			mes "等你收集齊所有材料後，再回來找我。";
+			mes "到時候我們再談。";
 			close;
 		case 2:
 			mes "[Leon]";
-			mes "Hahahahahahahahahaha!";
+			mes "哈哈哈哈哈哈哈哈！";
 			mes "... ";
 			mes " ... ";
 			mes " ...";
-			mes "I'm at a loss of words!?";
+			mes "我真是無話可說了！？";
 			close;
 		case 3:
 			mes "[Sushi King Leon]";
-			mes "The best way to eat sushi is";
-			mes "with your hands.";
-			mes "That is the basic.";
-			mes "And dip the fish, not the rice,";
-			mes "in the soy sauce.";
+			mes "吃壽司最好的方式就是";
+			mes "直接用手拿著吃。";
+			mes "這是最基本的吃法。";
+			mes "沾醬油時，要沾魚肉而不是米飯，";
+			mes "這樣才對。";
 			next;
 			mes "[Sushi King Leon]";
-			mes "That way you get a richer flavor.";
-			mes "Also, always eat the kind that is in season.";
-			mes "Eating in the order of white fish then";
-			mes "blue fish will make it taste better!";
-			mes "Mmm! I like sushi~~!";
+			mes "這樣才能品嚐到更豐富的味道。";
+			mes "另外，記得要吃當季的魚料。";
+			mes "先吃白肉魚，再吃";
+			mes "青背魚，味道會更好！";
+			mes "嗯！我喜歡壽司～～！";
 			close;
 		}
 	}
 	mes "[Leon]";
-	mes "Oh, no! I have nothing to offer you!";
-	mes "I can't say nice and fun things to anyone";
-	mes "other than swordsmen!";
-	mes "See you in a better world!";
+	mes "哎呀！我沒有東西可以送給你！";
+	mes "除了 Swordsman 之外，";
+	mes "我可不會對其他人說好聽又有趣的話！";
+	mes "希望我們能在更美好的世界再見！";
 	close;
 
 OnTouch_:
 	mes "[Leon]";
-	mes "Hahahahahahaha!";
-	mes "Hahahahahahaha!";
+	mes "哈哈哈哈哈哈！";
+	mes "哈哈哈哈哈哈！";
 	close;
 }
 
@@ -306,37 +306,37 @@ prt_in,94,57,3	script	Juan	85,4,4,{
 	if (BaseClass == Job_Swordman) {
 		if (getskilllv("SM_AUTOBERSERK") == 1) {
 			mes "[Juan]";
-			mes "Mmm? Long time no see!";
-			mes "How are you?";
-			mes "You got stronger than before.";
-			mes "Many expect great things from you.";
-			mes "You can do it.";
+			mes "嗯？好久不見了！";
+			mes "你最近好嗎？";
+			mes "你比以前更強壯了。";
+			mes "很多人都對你寄予厚望。";
+			mes "你一定做得到。";
 			close;
 		}
 		else if (JobLevel < 10 && (BaseJob != Job_Knight && BaseJob != Job_Crusader)) {
 			mes "[?]";
-			mes "What are you?";
-			mes "Eh, still a beginner.";
-			mes "I'm busy, so go train a little more";
-			mes "before coming back.";
+			mes "你是什麼人？";
+			mes "嗯，還是個新手。";
+			mes "我很忙，先再多訓練一陣子，";
+			mes "之後再回來吧。";
 			close;
 		}
 		else if (JobLevel < 30 && (BaseJob != Job_Knight && BaseJob != Job_Crusader)) {
 			mes "[Juan]";
-			mes "Oh, nice to meet you.";
-			mes "You can be on your way. (smiley~)";
+			mes "喔，很高興見到你。";
+			mes "你可以先離開了。（微笑～）";
 			close;
 		}
 		else if ((countitem(924) > 34) && (countitem(958) > 9) && (countitem(957) > 9) && (countitem(518) > 9)) {
 			mes "[Juan]";
-			mes "Ooh. Young swordsman!";
-			mes "You are ready to learn the";
-			mes "newest skill, Auto Berserk?!";
+			mes "喔！年輕的 Swordsman！";
+			mes "你已經準備好學習";
+			mes "最新技能 Auto Berserk 了嗎？！";
 			next;
-			switch (select("Hoho, I would like to learn it now.:What is that?")) {
+			switch (select("呵呵，我現在就想學。:那是什麼？")) {
 			case 1:
 				mes "[Juan]";
-				mes "Ok. Then...";
+				mes "好，那麼……";
 				next;
 				delitem 924,35; //Powder_Of_Butterfly
 				delitem 958,10; //Horrendous_Mouth
@@ -344,131 +344,131 @@ prt_in,94,57,3	script	Juan	85,4,4,{
 				delitem 518,10; //Honey
 				skill "SM_AUTOBERSERK",1,SKILL_PERM;
 				mes "[Juan]";
-				mes "You have just become a swordsman";
-				mes "that can use Auto Berserk.";
-				mes "You can go about ";
-				mes "and achieve great things!";
+				mes "你現在已經成為一名";
+				mes "能夠使用 Auto Berserk 的 Swordsman 了。";
+				mes "接下來你可以去";
+				mes "闖蕩並成就一番事業！";
 				next;
 				mes "[Juan]";
-				mes "Good luck!";
+				mes "祝你好運！";
 				next;
 				mes "[Juan]";
-				mes "....................................oh yeah.";
-				mes "I forgot to say something.";
-				mes "There are some things you must keep in mind.";
+				mes "……………………啊，對了。";
+				mes "我忘了提醒你一件事。";
+				mes "有幾件事你必須記住。";
 				next;
 				mes "[Juan]";
-				mes "Once you regain health,";
-				mes "this skill will subside.";
-				mes "Also, there isn't really a time limit";
-				mes "but it can still disappear when";
-				mes "it is attacked with a skill that can";
-				mes "nullify provoke.";
+				mes "一旦你的 HP 恢復，";
+				mes "這項技能就會解除。";
+				mes "此外，這項技能雖然沒有明確的時間限制，";
+				mes "但如果受到能夠解除";
+				mes "Provoke 效果的技能攻擊，";
+				mes "它仍然可能消失。";
 				next;
 				mes "[Juan]";
-				mes "If you don't remember these characteristics,";
-				mes "you may run into some problems on the battlefield";
-				mes "when the skill disappears all of a sudden.";
+				mes "如果你不記得這些特性，";
+				mes "當技能突然消失時，";
+				mes "你在戰場上可能會遇到麻煩。";
 				next;
 				mes "[Juan]";
-				mes "Then... bye for real~";
+				mes "那麼……這次真的再見啦～";
 				close;
 			case 2:
 				mes "[Juan]";
-				mes "Auto Berserk?";
-				mes "It's a skill crucial on the battlefield.";
-				mes "When your health is in red,";
-				mes "your hidden potential provokes yourself";
-				mes "to help you in battle.";
+				mes "Auto Berserk？";
+				mes "這是一項在戰場上非常重要的技能。";
+				mes "當你的 HP 降至紅色危急狀態時，";
+				mes "你潛藏的力量會激發自己，";
+				mes "協助你繼續戰鬥。";
 				next;
 				mes "[Juan]";
-				mes "It is perfect for those that";
-				mes "fight on the battlefield like fire!";
-				mes "With your ability, you can learn";
-				mes "this skill right now.";
-				mes "Then, I shall tell you the necessary materials.";
+				mes "這項技能最適合那些";
+				mes "在戰場上奮勇作戰的人！";
+				mes "以你的能力，現在就能學會";
+				mes "這項技能。";
+				mes "接著，我來告訴你所需的材料。";
 				next;
 				mes "[Juan]";
-				mes "You need 35 Powder of Butterfly.";
-				mes "The energy from the magnificent";
-				mes "wings of a butterfly will";
-				mes "help you gather your strength!";
-				mes "And 10 Horrendous Mouth.";
-				mes "10 Decayed Nail.";
-				mes "and last but not least...";
-				mes "10 Honey!";
+				mes "你需要 35 個 Powder of Butterfly。";
+				mes "蝴蝶美麗翅膀所蘊含的能量，";
+				mes "能幫助你重新";
+				mes "凝聚力量！";
+				mes "另外還需要 10 個 Horrendous Mouth。";
+				mes "10 個 Decayed Nail。";
+				mes "最後但同樣重要的是……";
+				mes "10 個 Honey！";
 				next;
 				mes "[Juan]";
-				mes "Did you get all that down?";
-				mes "As always, please come back";
-				mes "when you are ready.";
-				mes "I look forward to seeing you again.";
+				mes "你都記下來了嗎？";
+				mes "老樣子，等你準備好之後，";
+				mes "請再回來找我。";
+				mes "期待再次見到你。";
 				close;
 			}
 		}
 		mes "[Juan]";
-		mes "Oh no, you have more injuries";
-		mes "since the last time I saw you.";
-		mes "You went into battle like this?";
-		mes "Seems like you are straining yourself.";
+		mes "哎呀，你身上的傷比";
+		mes "上次見面時還多。";
+		mes "你就這樣上戰場嗎？";
+		mes "看來你把自己逼得太緊了。";
 		next;
 		mes "[Juan]";
-		mes "Even though you may have a lot of strength";
-		mes "you can't do much when you reach your limits so";
-		mes "don't overestimate your powers.";
-		mes "Of course you could always use the";
-		mes "skill we developed to overcome these limits.";
+		mes "即使你擁有強大的力量，";
+		mes "一旦達到極限也無法再做什麼，所以";
+		mes "別高估自己的能力。";
+		mes "當然，你也可以使用我們開發的";
+		mes "技能來突破這些極限。";
 		next;
-		switch (select("Eh! What are you talking about?:Haha, there can't be such a thing.:Keuuuuuuuh!")) {
+		switch (select("咦！你在說什麼？:哈哈，哪有這種事。:咿嗚嗚嗚！")) {
 		case 1:
 			mes "[Juan]";
-			mes "The skill is called Berserk.";
-			mes "It is deemed the flower of a battlefield.";
-			mes "When your health is red,";
-			mes "your hidden potential is provokes yourself";
-			mes "to help you in battle.";
+			mes "這項技能叫做 Berserk。";
+			mes "它被譽為戰場上的極致之花。";
+			mes "當你的 HP 處於紅色危急狀態時，";
+			mes "你潛藏的力量會被激發，";
+			mes "協助你繼續戰鬥。";
 			next;
 			mes "[Juan]";
-			mes "It is perfect for those that";
-			mes "fight on the battlefield like fire!";
-			mes "With your ability, you can learn";
-			mes "this skill right now.";
-			mes "Then, I shall tell you the necessary materials.";
+			mes "這項技能最適合那些";
+			mes "在戰場上奮勇作戰的人！";
+			mes "以你的能力，現在就能學會";
+			mes "這項技能。";
+			mes "接著，我來告訴你所需的材料。";
 			next;
 			mes "[Juan]";
-			mes "You need 35 Powder of Butterfly.";
-			mes "The energy from the magnificent";
-			mes "wings of a butterfly will";
-			mes "help you gather your strength!";
-			mes "And 10 Horrendous Mouth.";
-			mes "10 Decayed Nail.";
-			mes "and last but not least...";
-			mes "10 Honeys!";
+			mes "你需要 35 個 Powder of Butterfly。";
+			mes "蝴蝶美麗翅膀所蘊含的能量，";
+			mes "能幫助你重新";
+			mes "凝聚力量！";
+			mes "另外還需要 10 個 Horrendous Mouth。";
+			mes "10 個 Decayed Nail。";
+			mes "最後但同樣重要的是……";
+			mes "10 個 Honey！";
 			next;
 			mes "[Juan]";
-			mes "Did you get all that down?";
-			mes "As always, please come back";
-			mes "when you are ready.";
-			mes "I look forward to seeing you again.";
+			mes "你都記下來了嗎？";
+			mes "老樣子，等你準備好之後，";
+			mes "請再回來找我。";
+			mes "期待再次見到你。";
 			close;
 		case 2:
 			mes "[Juan]";
-			mes "Bleh, were you fooled all your life.";
-			mes "I don't know. Don't talk to me.";
+			mes "呸，你這一輩子都被騙了吧。";
+			mes "我不知道。別跟我說話。";
 			close;
 		case 3:
 			mes "[Juan]";
-			mes "Keuuuuuuuuuuuuuh!";
-			mes "Ooowwwwwuuuuuuuuuuuuuhhh!";
-			mes "Keuaaaaaaaaaaah!";
+			mes "咿嗚嗚嗚嗚！";
+			mes "喔喔喔嗚嗚嗚嗚！";
+			mes "咿啊啊啊啊！";
 			close;
 		}
 	}
 	mes "[Juan]";
-	mes "Are you enjoying your trip?";
-	mes "I hope you have nice days ahead of you.";
-	mes "Ah, I am just a kind knight Juan.";
-	mes "Don't worry about me too much. Hahaha...";
+	mes "你的旅程還愉快嗎？";
+	mes "希望你接下來的日子一切順利。";
+	mes "啊，我只是個善良的騎士 Juan。";
+	mes "不用太擔心我。哈哈哈……";
 	close;
 }
 

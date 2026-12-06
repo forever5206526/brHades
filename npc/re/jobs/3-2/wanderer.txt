@@ -200,7 +200,7 @@ xmas,132,143,5	script	Performance Manager#wnd	713,{
 				break;
 			case 2:
 				mes "[Performance Manager]";
-				mes "Yes!";
+				mes "是！";
 				mes "<Nollio> has cancelled their performance!";
 				next;
 				mes "[Performance Manager]";
@@ -325,7 +325,7 @@ comodo,140,86,5	script	Cheerless Maestro	479,{
 		}
 		emotion ET_HUK;
 		mes "[Cheerless Maestro]";
-		mes "What?!";
+		mes "什麼？！";
 		mes "Are you ignoring my immortal masterpiece <Tambourine King>? You are the first person who's ever slapped me in the face.";
 		next;
 		select("I didn't slap you.");
@@ -638,7 +638,7 @@ hu_in01,305,251,5	script	Vacant Looking Lady#wnd	879,{
 		mes "But I don't think you disbanded your precious team just because of that.";
 		next;
 		mes "[Vacant Looking Lady]";
-		mes "You're right.";
+		mes "你說得對。";
 		mes "It's not just because of that.";
 		mes "The real reason why I disbanded the team is...";
 		next;
@@ -765,9 +765,9 @@ hu_fild05,342,130,5	script	Dancer Kim#fild	879,{
 		next;
 		mes "[Dancer Kim]";
 		mes "You need to defeat 50 Yellow Novus!";
-		mes "Are you ready?";
+		mes "你準備好了嗎？";
 		next;
-		if(select("No.:Yes.") == 1) {
+		if(select("否。:是。") == 1) {
 			mes "[Dancer Kim]";
 			mes "Hurry up before I lose interest!";
 			close;
@@ -782,7 +782,7 @@ hu_fild05,342,130,5	script	Dancer Kim#fild	879,{
 		if (checkquest(2221,PLAYTIME) == 0 || checkquest(2221,PLAYTIME) == 1) {
 			if (checkquest(2221,HUNTING) == 2) {
 				mes "[Dancer Kim]";
-				mes "Whew!";
+				mes "呼！";
 				mes "Looks like I've lost!";
 				next;
 				mes "[Dancer Kim]";
@@ -836,7 +836,7 @@ hu_fild05,342,130,5	script	Dancer Kim#fild	879,{
 			close;
 		} else {
 			mes "[Dancer Kim]";
-			mes "Huh...?";
+			mes "咦……？";
 			set job_wan,6;
 			close;
 		}

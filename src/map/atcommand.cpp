@@ -5,11 +5,13 @@
 
 #include <cmath>
 #include <cstdlib>
+#include <sstream>
 #include <set>
 #include <unordered_map>
 
 #include <common/cbasetypes.hpp>
 #include <common/database.hpp>
+#include <common/encoding.hpp>
 #include <common/cli.hpp>
 #include <common/malloc.hpp>
 #include <common/mmo.hpp>
@@ -5121,7 +5123,7 @@ ACMD_FUNC(loadnpc)
 
 	npc_read_event_script();
 
-	ShowStatus( "O arquivo NPC '" CL_WHITE "%s" CL_RESET "' foi carregado.\n", message );
+	ShowStatus( "NPC 檔案 '" CL_WHITE "%s" CL_RESET "' 已載入。\n", message );
 	npc_event_doall_path( script_config.init_event_name, message );
 
 	clif_displaymessage(fd, msg_txt(sd,262)); // Script loaded.
@@ -5169,7 +5171,7 @@ ACMD_FUNC(reloadnpcfile) {
 
 	npc_read_event_script();
 
-	ShowStatus( "O arquivo NPC '" CL_WHITE "%s" CL_RESET "' foi recarregado.\n", message );
+	ShowStatus( "NPC 檔案 '" CL_WHITE "%s" CL_RESET "' 已重新載入。\n", message );
 	npc_event_doall_path( script_config.init_event_name, message );
 
 	clif_displaymessage(fd, msg_txt(sd,262)); // Script loaded.
@@ -7758,15 +7760,18 @@ ACMD_FUNC(identifyall)
  *------------------------------------------*/
 ACMD_FUNC(gmotd)
 {
-	FILE* fp;
-
-	if( ( fp = fopen(motd_txt, "r") ) != nullptr )
-	{
-		char buf[CHAT_SIZE_MAX];
-		size_t len;
-
-		while( fgets(buf, sizeof(buf), fp) )
-		{
+	std::string motdText;
+	if (hadepanda_read_text_file(motd_txt, motdText)) {
+		std::istringstream stream(motdText);
+		std::string rawLine;
+		while (std::getline(stream, rawLine)) {
+			if (rawLine.size() >= CHAT_SIZE_MAX) {
+				ShowWarning("公告檔存在過長的資料行，已略過。\n");
+				continue;
+			}
+			char buf[CHAT_SIZE_MAX];
+			safestrncpy(buf, rawLine.c_str(), sizeof(buf));
+			size_t len;
 			if( buf[0] == '/' && buf[1] == '/' )
 			{
 				continue;
@@ -7786,7 +7791,7 @@ ACMD_FUNC(gmotd)
 				intif_broadcast(buf, len+1, 0);
 			}
 		}
-		fclose(fp);
+
 	}
 	return 0;
 }
@@ -7822,53 +7827,9 @@ ACMD_FUNC(mail)
  *------------------------------------------*/
 ACMD_FUNC(mobinfo)
 {
-#ifdef TRANSLATION_API
-	unsigned char msize[SZ_ALL][7];
-	unsigned char mrace[RC_ALL][11];
-	unsigned char melement[ELE_ALL][8];
-	if(sd->translation_api.translate_langtype == "pt"){
-        const char* translated_msize[SZ_ALL] = { "Pequeno", "Médio", "Grande" };
-        const char* translated_mrace[RC_ALL] = { 
-            "Sem forma", "Morto-vivo", "Besta", "Planta", "Inseto", 
-            "Peixe", "Demônio", "Semi-Humano", "Anjo", "Dragão", "Jogador" 
-        };
-        const char* translated_melement[ELE_ALL] = { 
-            "Neutro", "Água", "Terra", "Fogo", "Vento", 
-            "Veneno", "Sagrado", "Sombrio", "Fantasma", "Morto-vivo" 
-        };
-        // Copiando para as variáveis
-        for (int i = 0; i < SZ_ALL; ++i)
-            strcpy((char*)msize[i], translated_msize[i]);
-        for (int i = 0; i < RC_ALL; ++i)
-            strcpy((char*)mrace[i], translated_mrace[i]);
-        for (int i = 0; i < ELE_ALL; ++i)
-            strcpy((char*)melement[i], translated_melement[i]);
-	}
-	else
-	{
-        const char* default_msize[SZ_ALL] = { "Small", "Medium", "Large" };
-        const char* default_mrace[RC_ALL] = { 
-            "Formless", "Undead", "Beast", "Plant", "Insect", 
-            "Fish", "Demon", "Demi-Human", "Angel", "Dragon", "Player" 
-        };
-        const char* default_melement[ELE_ALL] = { 
-            "Neutral", "Water", "Earth", "Fire", "Wind", 
-            "Poison", "Holy", "Dark", "Ghost", "Undead" 
-        };
-
-        // Copiando para as variáveis
-        for (int i = 0; i < SZ_ALL; ++i)
-            strcpy((char*)msize[i], default_msize[i]);
-        for (int i = 0; i < RC_ALL; ++i)
-            strcpy((char*)mrace[i], default_mrace[i]);
-        for (int i = 0; i < ELE_ALL; ++i)
-            strcpy((char*)melement[i], default_melement[i]);
-	}
-#else
-	unsigned char msize[SZ_ALL][7] = { "Small", "Medium", "Large" };
-	unsigned char mrace[RC_ALL][11] = { "Formless", "Undead", "Beast", "Plant", "Insect", "Fish", "Demon", "Demi-Human", "Angel", "Dragon", "Player" };
-	unsigned char melement[ELE_ALL][8] = { "Neutral", "Water", "Earth", "Fire", "Wind", "Poison", "Holy", "Dark", "Ghost", "Undead" };
-#endif // TRANSLATION_API
+unsigned char msize[SZ_ALL][7] = { "Small", "Medium", "Large" };
+unsigned char mrace[RC_ALL][11] = { "Formless", "Undead", "Beast", "Plant", "Insect", "Fish", "Demon", "Demi-Human", "Angel", "Dragon", "Player" };
+unsigned char melement[ELE_ALL][8] = { "Neutral", "Water", "Earth", "Fire", "Wind", "Poison", "Holy", "Dark", "Ghost", "Undead" };
 
 	char atcmd_output2[CHAT_SIZE_MAX];
 	uint16 mob_ids[MAX_SEARCH], count;
@@ -10358,33 +10319,19 @@ ACMD_FUNC(fontcolor)
 ACMD_FUNC(langtype)
 {
 	char langstr[8];
-	int32 i=0, fail=0;
+	int32 i=1, fail=0;
 
 	memset(langstr, '\0', sizeof(langstr));
 
 	if(sscanf(message, "%3s", langstr) >= 1){
 		int32 lang=0;
 		lang = msg_langstr2langtype(langstr); //Switch langstr to associated langtype
-		if( msg_checklangtype(lang,false) == 1 ){ //Verify it's enabled and set it
+		if( lang > 0 && msg_checklangtype(lang,false) == 1 ){ //僅允許已啟用的繁體中文語系
 			char output[100];
 			pc_setaccountreg(sd, add_str(LANGTYPE_VAR), lang); //For login/char
 			sd->langtype = lang;
 			sprintf(output,msg_txt(sd,461),msg_langtype2langstr(lang)); // Language is now set to %s.
-#ifdef TRANSLATION_API
-			std::unordered_map<unsigned char, std::string> ISO639 = {
-				{0, "en"},
-				{1, "ru"},
-				{2, "es"},
-				{3, "de"},
-				{4, "zh-CN"},
-				{5, "mg"},
-				{6, "id"},
-				{7, "fr"},
-				{8, "pt"},
-				{9, "th"},
-			};
-			sd->translation_api.translate_langtype = ISO639[lang];
-#endif
+
 			clif_displaymessage(fd,output);
 			return 0;
 		} else if (lang != -1) { //defined langage but failed check

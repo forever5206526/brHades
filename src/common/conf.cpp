@@ -2,14 +2,21 @@
 // For more information, see LICENCE in the main folder
 
 #include "conf.hpp"
+#include "encoding.hpp"
 
 #include "showmsg.hpp" // ShowError
 
 int32 conf_read_file(config_t *config, const char *config_filename)
 {
 	config_init(config);
-	if (!config_read_file(config, config_filename)) {
-		ShowError("%s:%d - %s\n", config_error_file(config),
+	std::string configText;
+	if (!hadepanda_read_text_file(config_filename, configText)) {
+		ShowError("無法讀取或辨識設定檔 '%s'。\n", config_filename);
+		config_destroy(config);
+		return 1;
+	}
+	if (!config_read_string(config, configText.c_str())) {
+		ShowError("%s:%d - %s\n", config_filename,
 		          config_error_line(config), config_error_text(config));
 		config_destroy(config);
 		return 1;

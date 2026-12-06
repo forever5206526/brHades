@@ -23,25 +23,25 @@
 	set .@GID, GetCastleData("prtg_cas04",1);
 
 	if (.@GID == 0) {
-		mes "[ Edict of the Divine Rune-Midgarts Kingdom ]";
+		mes "[ 神聖 Rune-Midgarts 王國法令 ]";
 		mes " ";
-		mes "1. Follow the ordinance of The Divine Rune-Midgarts Kingdom, ";
-		mes "We declare that";
-		mes "there is no formal master of this castle.";
+		mes "1. 遵循神聖 Rune-Midgarts 王國法令，";
+		mes "本王國宣布，";
+		mes "這座城堡目前尚無正式所有者。";
 		mes " ";
-		mes "2. To the one who can ";
-		mes "overcome all trials";
-		mes "and destroy the Emperium,";
-		mes "the king will endow the one with";
-		mes "ownership of this castle.";
+		mes "2. 能夠";
+		mes "克服所有考驗";
+		mes "並摧毀 Emperium 的人，";
+		mes "國王將授予此人";
+		mes "這座城堡的所有權。";
 		close;
 	}
 	if (getcharid(2) == .@GID) {
-		mes "[ Echoing Voice ]";
-		mes "Brave ones...";
-		mes "Do you wish to return to your honorable place?";
+		mes "[ 遠方傳來的聲音 ]";
+		mes "勇敢的冒險者……";
+		mes "你想返回自己尊貴的居所嗎？";
 		next;
-		if(select("Return to the guild castle.:Quit.") == 1) {
+		if(select("返回公會城堡。:離開。") == 1) {
 			close2;
 			if (getcharid(2) == GetCastleData("prtg_cas04",1)) {
 					warp "prtg_cas04",258,247;
@@ -51,16 +51,16 @@
 		}
 		close;
 	}
-	mes "[ Edict of the Divine Rune-Midgarts Kingdom ]";
+	mes "[ 神聖 Rune-Midgarts 王國法令 ]";
 	mes " ";
-	mes "1. Follow the ordinance of The Divine Rune-Midgarts Kingdom, ";
-	mes "we approve that this place is in";
-	mes "the private prossession of ^ff0000"+GetGuildName(.@GID)+"^000000 Guild.";
+	mes "1. 遵循神聖 Rune-Midgarts 王國法令，";
+	mes "本王國確認這座城堡歸屬於";
+	mes "^ff0000 的私人所有權"+GetGuildName(.@GID)+"^000000 公會。";
 	mes " ";
-	mes "2. The guild Master of ^ff0000"+GetGuildName(.@GID)+"^000000 Guild is";
+	mes "2. ^ff0000 公會會長"+GetGuildName(.@GID)+"^000000 公會會長是";
 	mes "^ff0000"+GetGuildMaster(.@GID)+"^000000";
-	mes "If there is anyone who objects to this,";
-	mes "prove your strength and honor with a steel blade in your hand.";
+	mes "若有人對此有異議，";
+	mes "就以手中的鋼刃證明自己的力量與榮耀。";
 	close;
 
 OnRecvCastlePt04:
@@ -110,9 +110,9 @@ prtg_cas04,259,265,4	duplicate(cm)	Van Dreth#prtg_cas04	55
 //============================================================
 prtg_cas04,275,160,0	script	#Lever_PR04	111,{
 	mes " ";
-	mes "There's a small lever. Will you pull it?";
+	mes "這裡有一個小拉桿。你要拉動它嗎？";
 	next;
-	if(select("Pull.:Do not.") == 1) {
+	if(select("拉動。:不拉。") == 1) {
 		close2;
 		warp "prtg_cas04",259,265;
 		end;

@@ -185,7 +185,7 @@ OnTouch_:
 		mes "It looks very well-shaped.^000000";
 		next;
 		mes "^3355FFWould you like to pick it up?^000000";
-		if (select("Yes:No") == 1) {
+		if (select("是:否") == 1) {
 			if (nif_esc < 10)
 				set nif_esc,nif_esc+2;
 			else if (nif_esc == 10)
@@ -207,7 +207,7 @@ OnTouch_:
 		mes "It looks very well-shaped.^000000";
 		next;
 		mes "^3355FFWould you like to pick it up?^000000";
-		if (select("Yes:No") == 1) {
+		if (select("是:否") == 1) {
 			set nif_esc,nif_esc+2;
 			getitem 7184,1; //Piano_Keyboard
 		}
@@ -282,7 +282,7 @@ nif_in,188,168,3	script	Witch#nif	792,{
 	mes "able to get here and I don't";
 	mes "know your reasons for coming,";
 	mes "but this place is dangerous for";
-	mes "the living.";
+	mes "生者懷有怨恨。";
 	next;
 	mes "[Kirkena]";
 	mes "I am sending you back";
@@ -498,7 +498,7 @@ prt_in,161,20,3	script	Erious#nif	92,{
 			close;
 		}
 		mes "[Erious]";
-		mes "I see...";
+		mes "我看看……";
 		mes "...Wait! Doesn't that belong";
 		mes "to my wife, Elly? Why are you";
 		mes "trying to cheat a grieving man...?";
@@ -514,7 +514,7 @@ umbala,215,181,3	script	Billik	733,{
 		mes "If you have a chance in the";
 		mes "future, let's meet in the";
 		mes "town of the dead later.";
-		mes "Hahahaha~";
+		mes "哈哈哈哈～";
 		emotion ET_BEST;
 		close;
 	}
@@ -665,7 +665,7 @@ niflheim,153,215,3	script	Feylin	794,{
 					mes "10 Yggdrasil Leaf to cast this";
 					mes "spell. Do you wish to continue?";
 					next;
-					if (select("Yes:No") == 1) {
+					if (select("是:否") == 1) {
 						if (countitem(610) > 9) {
 							mes "[Feylin]";
 							mes "I see. Then we shall begin.";

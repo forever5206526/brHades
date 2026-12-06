@@ -110,7 +110,7 @@ prt_church,100,123,4	script	Vomars	60,{
 		input $@msg$;
 		npctalk @name$ +" : "+ strcharinfo(0) +"'s objection is: "+$@msg$;
 		emotion ET_CRY;
-		mes "I see...";
+		mes "我看看……";
 	} else
 		mes "Very well, go sit and enjoy the ceremony.";
 	close;
@@ -326,7 +326,7 @@ function SF_StartCeremony {
 	if (marriage($@msg$) == 0) {
 		next;
 		mes "["+@name$+"]";
-		mes "Where is "+$@msg$+"?? I can't marry you both if one is missing...";
+		mes "你的 "+$@msg$+"?? I can't marry you both if one is missing...";
 		close;
 	}
 	set $wed_bride_progress,6;
@@ -488,12 +488,12 @@ function SF_Register {
 		mes "["+@name$+"]";
 		mes "Very well, whom would you like to register as?";
 		next;
-		set @submenu, select("Groom","Bride","Cancel");
+		set @submenu, select("Groom","Bride","取消");
 	} else if (Sex == SEX_MALE) { //Groom
 		mes "["+@name$+"]";
 		mes "Very well, will you register as the Groom?";
 		next;
-		if (select("Yes","I've changed my mind.")==1)
+		if (select("是","I've changed my mind.")==1)
 			set @submenu, 1;
 		else
 			set @submenu, 3;
@@ -501,7 +501,7 @@ function SF_Register {
 		mes "["+@name$+"]";
 		mes "Very well, will you register as the Bride?";
 		next;
-		if (select("Yes","I've changed my mind.")==1)
+		if (select("是","I've changed my mind.")==1)
 			set @submenu, 2;
 		else
 			set @submenu, 3;
@@ -595,7 +595,7 @@ function SF_WedProgress {
 	mes "There is a wedding in progress.";
 	mes "Would you like to know the progress of said wedding?";
 	next;
-	if (select("Yes","No") != 1) {
+	if (select("是","否") != 1) {
 		mes "["+@name$+"]";
 		mes "Enjoy the wedding.";
 		close;

@@ -23,11 +23,11 @@
 //1-1
 mjolnir_09,187,189,6	script	Old Man	107,{
 	if (one_qset==1) goto N_QuestStart;
-	mes "[Old Man]";
+	mes "[老人]";
 	mes "Eh! Can't and old man walk in peace anymore?!";
 	close;
 N_QuestStart:
-	mes "[Old Man]";
+	mes "[老人]";
 	mes "Eh? whats that?!";
 	mes " ";
 	mes "My wife wants me home?! Alright, alright... I'm going, I'm going. Thank you for telling me the message.";
@@ -402,12 +402,12 @@ prontera,176,204,6	script	Dassy	95,{
 	if (four_qset == 3 && countitem(711) > 19) goto N_QuestComp;
 	if (four_qset == 3) goto N_QuestStart;
 	mes "[Dassy]";
-	mes "Hello!";
+	mes "你好！";
 	close;
 N_QuestComp:
 	mes "[Dassy]";
 	mes "Yes! Now my pet will not starve!";
-	mes "Thank you so much!";
+	mes "真的非常感謝你！";
 	mes "Have this Treasure Token.";
 	delitem 711,20;
 	set On_Quest,0;
@@ -614,7 +614,7 @@ xmas,144,136,6	script	Chirach	48,{
 	if (six_qset == 3 && countitem(1083) > 0) goto N_QuestComp;
 	if (six_qset == 3) goto N_QuestStart;
 	mes "[Chirach]";
-	mes "Welcome.";
+	mes "歡迎光臨。";
 	close;
 N_QuestComp:
 	mes "[Chirach]";
@@ -674,7 +674,7 @@ prontera,123,208,6	script	Little Girl#thq	717,{
 	close;
 N_QuestComp:
 	mes "[Girl]";
-	mes "Thank you so much!";
+	mes "真的非常感謝你！";
 	next;
 	mes "[Girl]";
 	mes "Have these 1 Treasure Tokens.";
@@ -769,7 +769,7 @@ function	script	eight_qset1	{
 	close;
 N_QuestComp2:
 	mes "[Girl]";
-	mes "Thank you so much!";
+	mes "真的非常感謝你！";
 	next;
 	mes "[Girl]";
 	mes "Have these 1 Treasure Tokens.";

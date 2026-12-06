@@ -170,7 +170,7 @@ payon,160,67,3	script	Guide#01payon::GuidePayon	708,{
 			break;
 		case 4:
 			mes "[Payon Guide]";
-			mes "Enjoy your stay.";
+			mes "祝你入住愉快。";
 			close2;
 			cutin "",255;
 			end;
@@ -278,7 +278,7 @@ pay_arche,86,33,4	script	Guide#05payon	708,{
 			break;
 		case 9:
 			mes "[Payon Guide]";
-			mes "Enjoy your stay.";
+			mes "祝你入住愉快。";
 			close2;
 			cutin "",255;
 			end;

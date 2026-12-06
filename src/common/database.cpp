@@ -1,8 +1,10 @@
 // Copyright (c) rAthena Dev Teams - Licensed under GNU GPL
 // For more information, see LICENCE in the main folder
 
+#include "encoding.hpp"
 #include "database.hpp"
 
+#include <cstring>
 #include <iostream>
 #include <sstream>
 
@@ -90,38 +92,26 @@ bool YamlDatabase::reload(){
 }
 
 bool YamlDatabase::load(const std::string& path) {
-	ShowStatus("Carregando '" CL_WHITE "%s" CL_RESET "'..." CL_CLL "\r", path.c_str());
+	ShowStatus("正在載入 '" CL_WHITE "%s" CL_RESET "'..." CL_CLL "\r", path.c_str());
 
-	std::FILE* f = std::fopen(path.c_str(), "r");
-	if (f == nullptr) {
-		ShowError("Failed to open %s database file from '" CL_WHITE "%s" CL_RESET "'.\n", this->type.c_str(), path.c_str());
+	// YAML is Unicode-native: keep valid UTF-8 intact, strip an optional BOM,
+	// and convert legacy code-page files to UTF-8 before parsing.
+	std::string databaseText;
+	if (!hadepanda_read_text_file_utf8(path, databaseText)) {
+		ShowError("無法讀取或辨識資料庫檔案 '%s'。\n", path.c_str());
 		return false;
 	}
-	std::fseek(f, 0, SEEK_END);
-	size_t size = std::ftell(f);
-	std::unique_ptr<char[]> buf(new char[size + 1]);
-	std::rewind(f);
-	size_t real_size = std::fread(buf.get(), sizeof(char), size, f);
-	// Zero terminate
-	buf[real_size] = '\0';
-
-	if (std::ferror(f)) {
-		ShowError("Failed to read %s database file from '" CL_WHITE "%s" CL_RESET "' - %s\n", this->type.c_str(), path.c_str(), strerror(errno));
-		return false;
-	}
-
-	std::fclose(f);
 
 	parser = {};
 	ryml::Tree tree;
 
 	try {
-		tree = parser.parse_in_arena(c4::to_csubstr(path.data()), c4::to_csubstr(buf.get()));
+		tree = parser.parse_in_arena(c4::to_csubstr(path.data()), c4::to_csubstr(databaseText.c_str()));
 	}
 	catch (const std::runtime_error& e) {
-		ShowError( "Falha ao carregar o arquivo de banco de dados %s de '" CL_WHITE "%s" CL_RESET "'.\n", this->type.c_str(), path.c_str() );
-		ShowError( "Provavelmente ha um erro de sintaxe no arquivo.\n" );
-		ShowError( "Mensagem de erro: %s\n", e.what() );
+		ShowError( "載入資料庫檔案 %s（'" CL_WHITE "%s" CL_RESET "）失敗。\n", this->type.c_str(), path.c_str() );
+		ShowError( "資料庫檔案可能存在語法錯誤。\n" );
+		ShowError( "錯誤訊息： %s\n", e.what() );
 		return false;
 	}
 
@@ -129,7 +119,7 @@ bool YamlDatabase::load(const std::string& path) {
 	this->currentFile = path;
 
 	if (!this->verifyCompatibility(tree)) {
-		ShowError("Falha ao verificar a compatibilidade com o arquivo de banco de dados %s de '" CL_WHITE "%s" CL_RESET "'.\n", this->type.c_str(), this->currentFile.c_str());
+		ShowError("檢查資料庫檔案 %s（'" CL_WHITE "%s" CL_RESET "）相容性檢查失敗。\n", this->type.c_str(), this->currentFile.c_str());
 		return false;
 	}
 
@@ -163,17 +153,17 @@ void YamlDatabase::parse( const ryml::Tree& tree ){
 
 #ifdef DETAILED_LOADING_OUTPUT
 		size_t childNodesCount = bodyNode.num_children();
-		ShowStatus("Carregando entradas de '" CL_WHITE "%" PRIdPTR CL_RESET "' em '" CL_WHITE "%s" CL_RESET "'\n", childNodesCount, fileName);
+		ShowStatus("正在載入 entradas de '" CL_WHITE "%" PRIdPTR CL_RESET "' em '" CL_WHITE "%s" CL_RESET "'\n", childNodesCount, fileName);
 #endif
 
 		for( const ryml::NodeRef &node : bodyNode ){
 			count += this->parseBodyNode( node );
 #ifdef DETAILED_LOADING_OUTPUT
-			ShowStatus( "Carregando [%" PRIu64 "/%" PRIdPTR "] entradas de '" CL_WHITE "%s" CL_RESET "'" CL_CLL "\r", count, childNodesCount, fileName );
+			ShowStatus( "正在載入 [%" PRIu64 "/%" PRIdPTR "] entradas de '" CL_WHITE "%s" CL_RESET "'" CL_CLL "\r", count, childNodesCount, fileName );
 #endif
 		}
 
-		ShowStatus( "Concluida a leitura de '" CL_WHITE "%" PRIu64 CL_RESET "' entradas em '" CL_WHITE "%s" CL_RESET "'" CL_CLL "\n", count, fileName );
+		ShowStatus( "已完成讀取 '" CL_WHITE "%" PRIu64 CL_RESET "'筆資料，來源： '" CL_WHITE "%s" CL_RESET "'" CL_CLL "\n", count, fileName );
 	}
 }
 

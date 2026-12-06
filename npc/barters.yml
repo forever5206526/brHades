@@ -16,29 +16,29 @@
 # along with this program. If not, see <http://www.gnu.org/licenses/>.
 #
 ###########################################################################
-# Barter Database
+# 以物易物資料庫
 ###########################################################################
 #
-# Barter Settings
+# 以物易物設定
 #
 ###########################################################################
-#  - Name               NPC name.
-#    Map                Map name. (Default: not on a map)
-#    X                  Map x coordinate. (Default: 0)
-#    Y                  Map y coordinate. (Default: 0)
-#    Direction          Direction the NPC is looking. (Default: North)
-#    Sprite             Sprite name of the NPC. (Default: FakeNpc)
-#    Items:             List of sold items.
-#      - Index          Index of the item inside the shop. (0-...)
-#                       Maximum index depends on client.
-#        Item           Aegis name of the item.
-#        Stock          Amount of item in stock. 0 means unlimited. (Default: 0)
-#        Zeny           Cost of them item in Zeny. (Default: 0)
-#        RequiredItems: List of required items (Optional)
-#          - Index      Index of the required item. (0-4)
-#            Item       Aegis name of required item.
-#            Amount     Amount of required item. (Default: 1)
-#            Refine     Refine level of required item. (Default: 0)
+#  - Name               NPC 名稱。
+#    Map                地圖名稱。（預設：不放置於地圖上）
+#    X                  地圖 X 座標。（預設：0）
+#    Y                  地圖 Y 座標。（預設：0）
+#    Direction          NPC 面向方向。（預設：北方）
+#    Sprite             NPC 的外觀精靈名稱。（預設：FakeNpc）
+#    Items:             販售道具清單。
+#      - Index          道具在商店中的索引值。（0 起算）
+#                       最大索引值取決於客戶端。
+#        Item           道具的 Aegis 名稱。
+#        Stock          道具庫存數量。0 表示無限。（預設：0）
+#        Zeny           道具售價（Zeny）。（預設：0）
+#        RequiredItems: 所需道具清單（選填）。
+#          - Index      所需道具的索引值。（0–4）
+#            Item       所需道具的 Aegis 名稱。
+#            Amount     所需道具數量。（預設：1）
+#            Refine     所需道具的精煉等級。（預設：0）
 ###########################################################################
 
 Header:

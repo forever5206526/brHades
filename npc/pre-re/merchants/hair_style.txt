@@ -21,7 +21,7 @@
 alberta_in,55,142,7	script	Hair Dresser	91,{
 	mes "[Veronica]";
 	mes "Welcome to Veronica's hair salon.";
-	mes "How can I help you?";
+	mes "有什麼需要我幫忙的嗎？";
 	next;
 	switch(select("See available hair styles.:Change hair style.:End conversation.")) {
 	case 1:
@@ -800,7 +800,7 @@ lhz_in02,100,143,3	script	Hair Dresser#li	122,{
 		input .@input;
 		if (.@input == 0) {
 			mes "[Prince Shammi]";
-			mes "Oh...?";
+			mes "哦……？";
 			mes "You decided to cancel?";
 			mes "Well, you know what's";
 			mes "best for you, I suppose.";

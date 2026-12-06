@@ -133,7 +133,7 @@ t_garden,119,46,2	script(CLOAKED)	Oscar#life	4_ED_OSCAR,{
 		next;
 		cutin "OSCAR09.bmp",2;
 		mes "[Oscar]";
-		mes "Huh?";
+		mes "咦？";
 		next;
 		cutin "rigel_halfeyes02.png",2;
 		mes "[Rigel]";
@@ -473,7 +473,7 @@ t_garden,157,92,2	script(CLOAKED)	Passage of Time#2	GATE_SKYBLUE,{
 for_dun01,100,146,2	script	Spatial coordinate probe#1	4_SYSTEM_BOX,{
 	mes "Would you like to go back to the Garden of Time?";
 	next;
-	if (select( "Cancel", "Return" ) == 1)
+	if (select( "取消", "Return" ) == 1)
 		end;
 	warp "t_garden",83,92;
 	end;
@@ -497,7 +497,7 @@ for_dun01,267,265,2	duplicate(Spatial coordinate probe#1)	Spatial coordinate pro
 for_dun02,190,147,2	script	Spatial coordinate probe#12	4_SYSTEM_BOX,{
 	mes "Would you like to go back to the Garden of Time?";
 	next;
-	if (select( "Cancel", "Return" ) == 1)
+	if (select( "取消", "Return" ) == 1)
 		end;
 	warp "t_garden",152,92;
 	end;
@@ -812,7 +812,7 @@ t_garden,166,235,3	script(CLOAKED)	Sealing Spirit Stone#life2	HEROS_OUT_ORB,{
 				mes " ";
 				mes "Even if you have two or more blessings, the record engraved in the adventurer's ^ff0000soul takes priority^000000, so we recommend that you dispose of any excess blessings at the store.";
 				next;
-				if (select( "Cancel", "Reissue" ) == 1)
+				if (select( "取消", "Reissue" ) == 1)
 					continue;
 				mes "[Sealing Spirit Stone]";
 				mes "Based on the records engraved in the adventurer's soul";
@@ -1313,7 +1313,7 @@ t_garden,126,126,2	script(CLOAKED)	Spirit Complaint Terminal#1	4_VENDING_MACHINE
 	next;
 	if (select( "Exit menu", "Spirit complaint processing" ) == 1) {
 		mes "[Spirit Complaint Terminal]";
-		mes "Goodbye.";
+		mes "再見。";
 		close;
 	}
 	mes "[Spirit Complaint Terminal]";
@@ -1435,7 +1435,7 @@ t_garden,129,123,2	script(CLOAKED)	Subspace vending machine#1	HEROS_IN_ORB_1,{
 		close;
 	}
 	npctalk "Everything you want is here. What deal do you want?", "", bc_self;
-	switch( select( "Cancel", "Energy transaction by attribute", "Energy transaction by season", "Various consumable transaction" ) ) {
+	switch( select( "取消", "Energy transaction by attribute", "Energy transaction by season", "Various consumable transaction" ) ) {
 	case 1:
 		end;
 	case 2:
@@ -1463,7 +1463,7 @@ t_garden,132,120,2	script(CLOAKED)	Subspace vending machine#2	HEROS_IN_ORB_2,{
 		close;
 	}
 	npctalk "This place specializes in equipment. What kind of deal do you want?", "", bc_self;
-	switch( select( "Cancel", "Purchase Circulation of Life Accessories", "Purchase Divine Beast's Cloak", "Upgrade Divine Beast's Cloak" ) ) {
+	switch( select( "取消", "Purchase Circulation of Life Accessories", "Purchase Divine Beast's Cloak", "Upgrade Divine Beast's Cloak" ) ) {
 	case 1:
 		end;
 	case 2:

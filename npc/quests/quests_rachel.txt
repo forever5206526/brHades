@@ -131,7 +131,7 @@ ra_in01,384,246,3	script	Vincent#ra_in01	47,{
 	}
 	else if (lost_boy == 7) {
 		mes "[Vincent]";
-		mes "Ah...!";
+		mes "啊……！";
 		mes "H-hello! How are";
 		mes "you still, er... That";
 		mes "look on your face? Did";
@@ -499,7 +499,7 @@ rachel,114,232,3	script	Logan#ra_in01	869,{
 	}
 	else if (lost_boy == 2) {
 		mes "[Logan]";
-		mes "If you want to learn";
+		mes "如果你想多了解";
 		mes "more about Phobe, you'd";
 		mes "better ask one of the senior";
 		mes "employees since I just started";
@@ -831,7 +831,7 @@ rachel,138,73,5	script	Idle Merchant#ra_in01	85,{
 		mes "Cool. Thanks a lot.";
 		next;
 		mes "[Idle Merchant]";
-		mes "Alright, then!";
+		mes "那麼，開始吧！";
 		mes "Good luck bringing that";
 		mes "boy home! Oh, and are you";
 		mes "sure that you don't want";
@@ -907,7 +907,7 @@ rachel,120,47,3	script	Idle Merchant#ra_in01_2	85,{
 		next;
 		mes "[Idle Merchant]";
 		mes "Oh! Welcome to my shop!";
-		mes "How can I help you today?";
+		mes "今天有什麼能幫助您？";
 		next;
 		mes "["+strcharinfo(0)+"]";
 		mes "Actually, I'm not";
@@ -1069,7 +1069,7 @@ ra_fild01,245,325,3	script	Suspicious Man#ra_in01	934,{
 		mes "he manipulate us like that?";
 		next;
 		mes "["+strcharinfo(0)+"]";
-		mes "I don't know...";
+		mes "我不知道……";
 		mes "I'm going to talk";
 		mes "to Vincent and make";
 		mes "him explain everything.";
@@ -1087,7 +1087,7 @@ ra_fild01,245,325,3	script	Suspicious Man#ra_in01	934,{
 		mes "he manipulate us like that?";
 		next;
 		mes "["+strcharinfo(0)+"]";
-		mes "I don't know...";
+		mes "我不知道……";
 		mes "I'm going to talk";
 		mes "to Vincent and make";
 		mes "him explain everything.";
@@ -1097,8 +1097,8 @@ ra_fild01,245,325,3	script	Suspicious Man#ra_in01	934,{
 
 rachel,263,32,3	script	Kid#ra_in01	931,{
 	if (lost_boy < 7) {
-		mes "[Kid]";
-		mes "Leave me alone!";
+		mes "[小孩]";
+		mes "別煩我！";
 		close;
 	}
 	else if (lost_boy == 8) {
@@ -1110,10 +1110,10 @@ rachel,263,32,3	script	Kid#ra_in01	931,{
 		next;
 		mes "["+strcharinfo(0)+"]";
 		mes "Hey, you.";
-		mes "You must be";
+		mes "你一定是";
 		mes "Phobe, right?";
 		next;
-		mes "[Kid]";
+		mes "[小孩]";
 		mes "Yeah?";
 		mes "So what?";
 		next;
@@ -1413,7 +1413,7 @@ ra_in01,235,194,5	script	Katinshuell	931,{
 		set rach_vice,21;
 		next;
 		mes "[" + strcharinfo(0) + "]";
-		mes "Huh...?";
+		mes "咦……？";
 		mes "Mr. Katinshuell?";
 		close;
 	}
@@ -1572,7 +1572,7 @@ ra_in01,235,194,5	script	Katinshuell	931,{
 			mes "important over there...";
 			next;
 			mes "[Katinshuell]";
-			mes "No...!";
+			mes "不……！";
 			mes "She couldn't have...!";
 			next;
 			mes "[" + strcharinfo(0) + "]";
@@ -1989,7 +1989,7 @@ ra_in01,250,19,3	script	Mr. Shendar	929,{
 		mes "to prey on my daughter?!";
 		next;
 		mes "[" + strcharinfo(0) + "]";
-		mes "Wha--?";
+		mes "什……？";
 		mes "No, I'm just a--";
 		next;
 		percentheal -50,0;
@@ -2264,7 +2264,7 @@ rachel,73,244,3	script	Lachellen	919,{
 			close;
 		}
 		mes "[Lachellen]";
-		mes "Well, I don't know if";
+		mes "嗯，我不知道是否有人";
 		mes "you learned anything";
 		mes "important from me,";
 		mes "but I hope I helped";
@@ -2284,7 +2284,7 @@ rachel,73,244,3	script	Lachellen	919,{
 		mes "[Lachellen]";
 		mes "Luckily, this town";
 		mes "isn't that big, so I'm";
-		mes "sure you'll find something";
+		mes "相信你一定能找到";
 		mes "if you just keep looking.";
 		mes "Oh, and if you find her,";
 		mes "tell her I said ''hi,'' okay?";
@@ -2363,13 +2363,13 @@ rachel,73,244,3	script	Lachellen	919,{
 }
 
 rachel,196,77,3	script	Kid#1rachel	921,{
-	mes "[Kid]";
+	mes "[小孩]";
 	mes "Hey, have you seen";
 	mes "Bruspetti? She's really";
 	mes "nice and always buys me";
 	mes "lots and lots of cookies!";
 	next;
-	mes "[Kid]";
+	mes "[小孩]";
 	mes "Hmm, I haven't seen";
 	mes "her in a while, though.";
 	mes "I heard she went traveling";
@@ -2379,14 +2379,14 @@ rachel,196,77,3	script	Kid#1rachel	921,{
 }
 
 rachel,151,155,3	script	Kid#2rachel	921,{
-	mes "[Kid]";
+	mes "[小孩]";
 	mes "Oh wow! I wanna be an";
 	mes "adventurer like you when";
 	mes "I grow up! Go to all sorts";
 	mes "of places, visit different";
 	mes "towns. It sounds so fun!";
 	next;
-	mes "[Kid]";
+	mes "[小孩]";
 	mes "Maybe if I find a really";
 	mes "nice place, maybe I'll just";
 	mes "stay and then move there.";
@@ -2394,7 +2394,7 @@ rachel,151,155,3	script	Kid#2rachel	921,{
 	mes "that did that, and moved";
 	mes "from Lighthalzen to here~";
 	next;
-	mes "[Kid]";
+	mes "[小孩]";
 	mes "Yeah, as soon as I get";
 	mes "a chance, I'm gonna ditch";
 	mes "this town and see as much";
@@ -2480,7 +2480,7 @@ lhz_in02,213,207,0	script	#ratrace1	111,4,4,{
 OnTouch_:
 	if (rach_vice == 5) {
 		mes "[" + strcharinfo(0) + "]";
-		mes "This...";
+		mes "這個……";
 		mes "This smell...";
 		mes "It smells so nice!";
 		mes "Like rose petals riding";
@@ -2599,7 +2599,7 @@ OnTouch_:
 		mes "What if you slip and fall?";
 		next;
 		mes "[" + strcharinfo(0) + "]";
-		mes "Huh?";
+		mes "咦？";
 		next;
 		mes "[Grandma]";
 		mes "Oh, I'm sorry if";
@@ -2794,7 +2794,7 @@ rachel,157,183,3	script	Sincere Follower Urstia	916,{
 				end;
 			}
 			mes "[Urstialla]";
-			mes "Thank you so much!";
+			mes "真的非常感謝你！";
 			mes "Please, take care of this";
 			mes "necklace and ask Maheo";
 			mes "to restore its luster. Then,";
@@ -2886,7 +2886,7 @@ ice_dun02,120,105,3	script	Man Stuck in Ice#cave	924,5,5,{
 		cutin "ra_magic3",2;
 		emotion ET_HUK;
 		mes "[Man Stuck in Ice]";
-		mes "H-hello?";
+		mes "你、你好？";
 		mes "Hey! Hey, you!";
 		mes "Help me break this";
 		mes "ice! I need to get";
@@ -3013,7 +3013,7 @@ ice_dun02,120,105,3	script	Man Stuck in Ice#cave	924,5,5,{
 		next;
 		emotion ET_SPARK, playerattached();
 		mes "["+strcharinfo(0)+"]";
-		mes "You...";
+		mes "你……";
 		mes "you set fire";
 		mes "to your clothes";
 		next;
@@ -3280,7 +3280,7 @@ rachel,265,98,3	script	Hamion#aru	930,{
 		mes "character, if not magic.";
 		next;
 		mes "[Hamion]";
-		mes "Let's see, let's see...";
+		mes "讓我看看，讓我看看……";
 		mes "This book ought to have";
 		mes "the answer. Mmm... Ah!";
 		mes "Page 42! I need to construct";
@@ -3803,7 +3803,7 @@ ra_temple,116,174,3	script	Nemma#ra_temple	920,{
 		if (ra_have_donated == 0) {
 			cutin "ra_nemma03",2;
 			mes "[Priestess Nemma]";
-			mes "Good day, adventurer.";
+			mes "日安，冒險者。";
 			mes "May I ask what brings";
 			mes "you to the temple today?";
 			next;
@@ -4029,7 +4029,7 @@ ra_temple,116,174,3	script	Nemma#ra_temple	920,{
 		else if (ra_tem_q == 10) {
 			cutin "ra_nemma04",2;
 			mes "[Priestess Nemma]";
-			mes "Oh, "+strcharinfo(0)+"!";
+			mes "哦，"+strcharinfo(0)+"!";
 			mes "The gate just opened and";
 			mes "I was able to get inside";
 			mes "the temple! ^333333*Whew*^000000 I was";
@@ -4128,7 +4128,7 @@ ra_temple,116,174,3	script	Nemma#ra_temple	920,{
 				}
 				cutin "ra_nemma02",2;
 				mes "[Priestess Nemma]";
-				mes "Awww...";
+				mes "哎呀……";
 				mes "This isn't enough";
 				mes "Firecrackers. I mean,";
 				mes "I know it's like a donation,";
@@ -4138,7 +4138,7 @@ ra_temple,116,174,3	script	Nemma#ra_temple	920,{
 			else {
 				cutin "ra_nemma01",2;
 				mes "[Priestess Nemma]";
-				mes "Awww...";
+				mes "哎呀……";
 				mes "Well, I don't really";
 				mes "have much to pay you";
 				mes "back with, anyway~";
@@ -4165,7 +4165,7 @@ S_Donate:
 	if (.@num == 1) mes "Ticket. Is that correct?";
 	else mes "Tickets. Is that correct?";
 	next;
-	if (select("No:Yes") == 1) {
+	if (select("否:是") == 1) {
 		mes "[Priestess Nemma]";
 		mes "Oh, I see. Well, if you";
 		mes "don't have enough zeny with";
@@ -4244,43 +4244,43 @@ S_Donate:
 
 rachel,243,37,3	script	Kid#Candy Addict	921,{
 	if ((ra_tem_q < 2) || (ra_tem_q > 9) || (MISC_QUEST & 8192)) {
-		mes "[Kid]";
+		mes "[小孩]";
 		mes "Hey! What's that";
 		mes "smile for? You're not";
 		mes "gonna come pat my head,";
 		mes "are you? No! I hate that!";
 		next;
-		mes "[Kid]";
+		mes "[小孩]";
 		mes "Don't come here!";
 		mes "I don't want you to";
 		mes "pat my head! Grrr...";
 		mes "I-I'm warning you!";
 		next;
-		mes "[Kid]";
+		mes "[小孩]";
 		mes "Hey, look at your";
 		mes "clothes! Where did";
 		mes "you come from, huh?";
 		next;
-		mes "[Kid]";
+		mes "[小孩]";
 		mes "Are you from a";
 		mes "different country?";
 		next;
-		mes "[Kid]";
+		mes "[小孩]";
 		mes "Huh, huh?";
 		mes "What country";
 		mes "are you from?";
 		next;
-		mes "[Kid]";
+		mes "[小孩]";
 		mes "Eh, whatever.";
 		next;
-		mes "[Kid]";
+		mes "[小孩]";
 		mes "Oh hey, do";
 		mes "you like candy?";
 		if (ra_tem_q == 1) {
 			next;
 			switch(select("Not at all.:Yeah.:Sure, I love the stuff~:Not much.")) {
 			case 1:
-				mes "[Kid]";
+				mes "[小孩]";
 				mes "Hmpf! Okay.";
 				close;
 			case 2:
@@ -4288,49 +4288,49 @@ rachel,243,37,3	script	Kid#Candy Addict	921,{
 			case 3:
 				break;
 			case 4:
-				mes "[Kid]";
+				mes "[小孩]";
 				mes "Oh. It's 'cause you're";
 				mes "a grown-up. Why don't";
 				mes "you like candies, anyway?";
 				next;
-				mes "[Kid]";
+				mes "[小孩]";
 				mes "Why, huh?";
 				mes "Tell me, tell";
 				mes "me, how come?";
 				close;
 			}
 			if (rand(1,2) != 2) {
-				mes "[Kid]";
+				mes "[小孩]";
 				mes "Oh yeah...?";
 				next;
-				mes "[Kid]";
+				mes "[小孩]";
 				mes "But you're a grown-up,";
 				mes "aren't you? Heh heh heh!";
 				next;
-				mes "[Kid]";
+				mes "[小孩]";
 				mes "Candy is only for";
 				mes "kids! Hahahahaah!";
 				next;
-				mes "[Kid]";
+				mes "[小孩]";
 				mes "I tricked you!";
 				mes "You big big dummy!";
 			}
 			else {
-				mes "[Kid]";
+				mes "[小孩]";
 				mes "Oh, you do?";
 				mes "Does that mean";
 				mes "that you have";
 				mes "any candy, then?";
 				next;
-				mes "[Kid]";
+				mes "[小孩]";
 				mes "I want one!";
 				next;
-				mes "[Kid]";
+				mes "[小孩]";
 				mes "Hurry, give me one!";
 				mes "Gimmie gimmie~!";
 				next;
 				if (countitem(529) > 0) {
-					mes "[Kid]";
+					mes "[小孩]";
 					mes "Mmm...";
 					mes "If you give me";
 					mes "some Candy, then I'll";
@@ -4338,31 +4338,31 @@ rachel,243,37,3	script	Kid#Candy Addict	921,{
 					mes "really cool, yeah?";
 					next;
 					if (select("Sure.:No.") == 1) {
-						mes "[Kid]";
+						mes "[小孩]";
 						mes "Yay~";
 						next;
-						mes "[Kid]";
+						mes "[小孩]";
 						mes "Hah! Got you!";
 						mes "I didn't want any";
 						mes "candy anyway! Nyeh!";
 						mes "But I like you, so";
 						mes "I can tell you a secret!";
 						next;
-						mes "[Kid]";
-						mes "Did you know that";
+						mes "[小孩]";
+						mes "你知道嗎？";
 						mes "they always leave one";
 						mes "of the windows to the temple";
 						mes "unlocked? You spy on the";
 						mes "priests inside. They're always";
 						mes "fighting! Isn't that bad?";
 						next;
-						mes "[Kid]";
+						mes "[小孩]";
 						mes "Oh well, they're adults,";
 						mes "so I dunno. Maybe they...";
 						mes "Mm. Well, I remember that";
 						mes "fighting is supposed to be bad.";
 						next;
-						mes "[Kid]";
+						mes "[小孩]";
 						mes "Awww, nuts!";
 						mes "I just remembered!";
 						mes "If you have candy, it";
@@ -4370,13 +4370,13 @@ rachel,243,37,3	script	Kid#Candy Addict	921,{
 						mes "country! I should have";
 						mes "taken it from you. Dang it!";
 						next;
-						mes "[Kid]";
+						mes "[小孩]";
 						mes "Oooh, I hate you";
 						mes "now! Leave me alone!";
 						set ra_tem_q,2;
 						close;
 					}
-					mes "[Kid]";
+					mes "[小孩]";
 					mes "You don't wanna";
 					mes "share your candy?";
 					mes "Hmpf! I guess you";
@@ -4384,7 +4384,7 @@ rachel,243,37,3	script	Kid#Candy Addict	921,{
 					mes "...You big greedy.";
 					close;
 				}
-				mes "[Kid]";
+				mes "[小孩]";
 				mes "Wait, you don't have";
 				mes "any Candy, huh? How can";
 				mes "you tell me you like Candy";
@@ -4392,39 +4392,39 @@ rachel,243,37,3	script	Kid#Candy Addict	921,{
 				mes "Look at this! My pockets";
 				mes "are full of candy!";
 				next;
-				mes "[Kid]";
+				mes "[小孩]";
 				mes "See?";
 				mes "Look at all";
 				mes "this candy!";
 				next;
-				mes "[Kid]";
+				mes "[小孩]";
 				mes "Yeah, you have to";
 				mes "have at least this";
 				mes "much candy to say";
 				mes "that you like them.";
 				mes "Hee hee hee hee!";
 				next;
-				mes "[Kid]";
+				mes "[小孩]";
 				mes "Oh hey...";
 				mes "Would you like to";
 				mes "have some candy?";
 				next;
-				mes "[Kid]";
+				mes "[小孩]";
 				mes "Haha! I tricked you!";
 				mes "I'm not gonna share";
 				mes "all this candy with you!";
 				mes "All of it is for me!";
 				next;
-				mes "[Kid]";
+				mes "[小孩]";
 				mes "...............................";
 				mes "Um... Are you mad?";
 				next;
-				mes "[Kid]";
+				mes "[小孩]";
 				mes "Oh...";
 				mes "You are mad";
 				mes "at me, aren't you?";
 				next;
-				mes "[Kid]";
+				mes "[小孩]";
 				mes "Okay, okay.";
 				mes "I'll tell you a really";
 				mes "cool secret, so promise";
@@ -4432,25 +4432,25 @@ rachel,243,37,3	script	Kid#Candy Addict	921,{
 				next;
 				switch(select("No, thanks.:What's that?")) {
 				case 1:
-					mes "[Kid]";
+					mes "[小孩]";
 					mes "Please~";
 					break;
 				case 2:
-					mes "[Kid]";
-					mes "Did you know that";
+					mes "[小孩]";
+					mes "你知道嗎？";
 					mes "they always leave one";
 					mes "of the windows to the temple";
 					mes "unlocked? You spy on the";
 					mes "priests inside. They're always";
 					mes "fighting! Isn't that bad?";
 					next;
-					mes "[Kid]";
+					mes "[小孩]";
 					mes "Oh well, they're adults,";
 					mes "so I dunno. Maybe they...";
 					mes "Mm. Well, I remember that";
 					mes "fighting is supposed to be bad...";
 					next;
-					mes "[Kid]";
+					mes "[小孩]";
 					mes "Now, I hope you";
 					mes "won't be mad at";
 					mes "me anymore...";
@@ -4465,23 +4465,23 @@ rachel,243,37,3	script	Kid#Candy Addict	921,{
 		close;
 	}
 	else if (ra_tem_q == 2) {
-		mes "[Kid]";
+		mes "[小孩]";
 		mes "You're leaving?";
 		mes "Don't you want to";
 		mes "watch me play Rock,";
 		mes "Paper, Scissors?";
 		next;
-		mes "[Kid]";
+		mes "[小孩]";
 		mes "Hey! I don't like";
 		mes "the way you're looking";
 		mes "at me. I don't like you";
 		mes "watching me like that!";
 		mes "Why don't you go away?";
 		next;
-		mes "[Kid]";
+		mes "[小孩]";
 		mes "Gosh, I said, go away!";
 		next;
-		mes "[Kid]";
+		mes "[小孩]";
 		mes "If you're that bored,";
 		mes "why don't you peep through";
 		mes "the windows in the temple,";
@@ -4519,7 +4519,7 @@ OnTouch:
 		mes "enter the temple";
 		mes "through this window?^000000";
 		next;
-		if(select("Enter:Cancel") == 1) {
+		if(select("進入:取消") == 1) {
 			close2;
 			warp "que_rachel",62,82;
 			end;
@@ -5048,7 +5048,7 @@ ra_temin,277,159,3	script	High Priest Zhed#rachel	932,{
 		select("Well, she did mention some Holy Ground...");
 		cutin "ra_gman2",2;
 		mes "[High Priest Zhed]";
-		mes "What...?!";
+		mes "什麼……？！";
 		mes "She mentioned";
 		mes "the Holy Ground...?!";
 		next;
@@ -5361,7 +5361,7 @@ ra_temin,277,159,3	script	High Priest Zhed#rachel	932,{
 				mes "uncommon. I hope you know that.";
 				next;
 				mes "["+strcharinfo(0)+"]";
-				mes "Huh...?";
+				mes "咦……？";
 				mes "Please don't flatter";
 				mes "me like that! Saying";
 				mes "it like that is kind of";
@@ -5574,7 +5574,7 @@ ra_temin,277,159,3	script	High Priest Zhed#rachel	932,{
 				mes "How am I going to sneak in?";
 				next;
 				mes "[High Priest Zhed]";
-				mes "You're right.";
+				mes "你說得對。";
 				mes "We'll have to think";
 				mes "of a really good way";
 				mes "for you to infiltrate";
@@ -5587,7 +5587,7 @@ ra_temin,277,159,3	script	High Priest Zhed#rachel	932,{
 			}
 			else if ((aru_vol > 0) && (aru_vol < 5)) {
 				mes "[High Priest Zhed]";
-				mes "Hmm...";
+				mes "嗯……";
 				next;
 				switch(select("How to Sneak into the Camp :The Moderates:The Hard-Liners")) {
 				case 1:
@@ -5683,7 +5683,7 @@ ra_temin,277,159,3	script	High Priest Zhed#rachel	932,{
 					mes "file, High Priest Zhed?";
 					next;
 					mes "[High Priest Zhed]";
-					mes "Of course.";
+					mes "當然。";
 					mes "Let's see, what's";
 					mes "in this File Folder?";
 					next;
@@ -5735,7 +5735,7 @@ ra_temin,277,159,3	script	High Priest Zhed#rachel	932,{
 					mes "Don't you think it's worth";
 					mes "checking out for now?";
 					next;
-					if (select("Yes:No") == 2) {
+					if (select("是:否") == 2) {
 						mes "[High Priest Zhed]";
 						mes "Well, you never know";
 						mes "until you ask. Besides,";
@@ -5757,7 +5757,7 @@ ra_temin,277,159,3	script	High Priest Zhed#rachel	932,{
 				}
 				else {
 					mes "["+strcharinfo(0)+"]";
-					mes "Huh...?";
+					mes "咦……？";
 					mes "Where did I put";
 					mes "that File Folder?";
 				}
@@ -5949,7 +5949,7 @@ ra_temin,277,159,3	script	High Priest Zhed#rachel	932,{
 					mes "her full support. Will";
 					mes "you help me to do this?";
 					next;
-					if (select("Yes:No") == 2) {
+					if (select("是:否") == 2) {
 						mes "Well... Asking for the";
 						mes "pope's support is the only";
 						mes "solution I've been able to";
@@ -6317,7 +6317,7 @@ ra_temin,170,46,3	script	Panno#rachel	920,{
 		mes "Have you come to";
 		mes "redeem Lottery Tickets?";
 		next;
-		if (select("Yes:No") == 1) goto L_Lottery;
+		if (select("是:否") == 1) goto L_Lottery;
 		if (ra_tem_q == 12) {
 			cutin "ra_fano01",2;
 			mes "[Priestess Panno]";
@@ -6346,7 +6346,7 @@ ra_temin,170,46,3	script	Panno#rachel	920,{
 			mes "know, in case you were saving";
 			mes "them for some weird reason.";
 			next;
-			if (select("Yes:No") == 1) goto L_Lottery;
+			if (select("是:否") == 1) goto L_Lottery;
 			cutin "ra_fano03",2;
 			mes "[Priestess Panno]";
 			mes "You can redeem your";
@@ -6428,7 +6428,7 @@ ra_temin,170,46,3	script	Panno#rachel	920,{
 			mes "know, in case you were saving";
 			mes "them for some weird reason.";
 			next;
-			if (select("Yes:No") == 1) goto L_Lottery;
+			if (select("是:否") == 1) goto L_Lottery;
 			mes "[Priestess Panno]";
 			mes "You can redeem your";
 			mes "Lottery Tickets at any";
@@ -6715,7 +6715,7 @@ L_Lottery:
 		close3;
 	}
 	mes "[Priestess Panno]";
-	mes "You...";
+	mes "你……";
 	mes "Don't have any Lottery";
 	mes "Tickets to redeem.";
 	if ($rachel_donate > 9999) {
@@ -6777,7 +6777,7 @@ ra_temin,134,128,3	script	Pope's Office Guard#rac::raofficeguard	926,{
 			mes "I'm sorry, but outsiders";
 			mes "typically aren't allowed";
 			mes "to visit the pope without";
-			mes "special authorization.";
+			mes "請勿靠近。";
 			close;
 		}
 	}

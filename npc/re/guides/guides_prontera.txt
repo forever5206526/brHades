@@ -271,7 +271,7 @@ prontera,154,187,4	script	Guide#01prontera::GuideProntera	105,{
 			break;
 		case 4:
 			mes "[Prontera Guide]";
-			mes "Enjoy your stay.";
+			mes "祝你入住愉快。";
 			close2;
 			cutin "prt_soldier",255;
 			end;

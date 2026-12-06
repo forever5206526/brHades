@@ -37,29 +37,29 @@ valkyrie,44,58,5	script	Assassin Cross#Valkyrie	725,{
 			close;
 		}
 		mes "[Assassin Cross]";
-		mes "We are the warriors";
-		mes "of the desert. Nobody";
+		mes "我們是沙漠的戰士，";
+		mes "沒有人";
 		mes "looks down upon us.";
 		mes "Nobody...";
 		close;
 	}
 	else if (ADVJOB == Job_Assassin_Cross && Class == Job_Thief_High && JobLevel > 39) {
 		mes "[Assassin Cross]";
-		mes "The time has come.";
-		mes "The world needs you...";
-		mes "More than ever.";
+		mes "時候到了。";
+		mes "這個世界需要你……";
+		mes "比以往任何時候都更需要你。";
 		next;
 		mes "[Assassin Cross]";
-		mes "I ask that you continue to live in the shadows, but as an even greater Assassin with a new appearance.";
+		mes "我希望你繼續活在陰影之中，以全新的姿態成為更強大的刺客。";
 		next;
 		mes "[Assassin Cross]";
-		mes "Will you become";
+		mes "你願意成為";
 		mes "an Assassin Cross?";
 		next;
-		if (select("No.:Yes.") == 1) {
+		if (select("否。:是。") == 1) {
 			mes "[Assassin Cross]";
-			mes "When you are";
-			mes "ready, come back.";
+			mes "等你";
+			mes "準備好了就回來。";
 			next;
 			mes "[Assassin Cross]";
 			mes "Honor to";
@@ -68,33 +68,33 @@ valkyrie,44,58,5	script	Assassin Cross#Valkyrie	725,{
 		}
 		if (SkillPoint) {
 			mes "[Assassin Cross]";
-			mes "You still haven't";
+			mes "你還沒有";
 			mes "learned everything";
-			mes "that you can.";
+			mes "你能做到的。";
 			next;
 			mes "[Assassin Cross]";
-			mes "Use all your";
+			mes "用完你所有的";
 			mes "Skill Points";
-			mes "and then come back.";
+			mes "然後再回來。";
 			close;
 		}
 		jobchange Job_Assassin_Cross;
 		set ADVJOB,0;
 		mes "[Assassin Cross]";
-		mes "Congratulations.";
-		mes "As an Assassin Cross,";
-		mes "I hope that you fight for a brighter future within the darkness.";
+		mes "恭喜你。";
+		mes "身為十字刺客，";
+		mes "希望你能在黑暗之中，為更光明的未來而戰。";
 		close;
 	}
 	mes "[Assassin Cross]";
-	mes "Welcome";
-	mes "to Valhalla,";
-	mes "the Hall of Honor.";
+	mes "歡迎";
+	mes "前往瓦爾哈拉，";
+	mes "榮耀殿堂。";
 	next;
 	mes "[Assassin Cross]";
-	mes "Please make";
-	mes "yourself comfortable";
-	mes "while you are here.";
-	mes "Honor to the warriors.";
+	mes "請讓自己";
+	mes "放鬆自在";
+	mes "趁你還在這裡。";
+	mes "向勇士致敬。";
 	close;
 }

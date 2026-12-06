@@ -356,7 +356,7 @@ hugel,147,103,3	script	Ghenirhemin	897,{
 		mes "once you prepare the money and the items.";
 		mes "Now I am so exhausted";
 		mes "as it has been a while since the last time that I talked this much.";
-		mes "Excuse me.";
+		mes "不好意思。";
 		close;
 	}
 	else if (moza_valkylie == 1) {
@@ -393,12 +393,12 @@ hugel,147,103,3	script	Ghenirhemin	897,{
 		mes "and I can sense special aura from you.";
 		next;
 		mes "[Ghenirhemin]";
-		mes "So, what do you say?";
+		mes "那麼，你意下如何？";
 		mes "I think that I have an eye for right men.";
 		mes "I feel that you will be able to fully recreate this Valkyre's Helm";
 		mes "as well as use it to its full potential.";
 		next;
-		if (select("Sure.:No, thanks.") == 1) {
+		if (select("好啊。:不用了，謝謝。") == 1) {
 			mes "[Ghenirhemin]";
 			mes "You are an ambitious young man as I expected.";
 			mes "It is surely a great advantage.";
@@ -456,7 +456,7 @@ hugel,147,103,3	script	Ghenirhemin	897,{
 			mes "once you prepare the money and the items.";
 			mes "Now I am so exhausted";
 			mes "as it has been a while since the last time that I talked this much.";
-			mes "Excuse me.";
+			mes "不好意思。";
 			close;
 		}
 		mes "[Ghenirhemin]";
@@ -1085,7 +1085,7 @@ payon_in03,139,124,3	script	Han Garam	88,{
 		mes "[Han Garam]";
 		mes "Bah, that's your choice.";
 		mes "If you change your mind, tell me immediately though.";
-		mes "You should know that";
+		mes "你應該知道，";
 		mes "those things belong to someone else, not you.";
 		close;
 	}

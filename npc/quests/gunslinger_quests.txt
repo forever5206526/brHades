@@ -62,7 +62,7 @@ que_ng,182,85,3	script	Garrison	109,{
 			mes "Hmm~ What's going on?";
 			mes "Are you here because you need a weapon?";
 			next;
-			switch( select( "I need a Garrison.","Not really.","Cancel") )
+			switch( select( "I need a Garrison.","Not really.","取消") )
 			{
 				case 1:
 					mes "[Garrison]";
@@ -92,7 +92,7 @@ que_ng,182,85,3	script	Garrison	109,{
 					next;
 					mes "[Garrison]";
 					mes "If you help me, I'll put a slot in that Garrison you're holding right now.";
-					mes "What do you say?";
+					mes "你覺得如何？";
 					next;
 					mes "[Garrison]";
 					mes "Just so you know, if I slot your Garrison, any current refine points or slotted cards will disappear. Decide carefully.";
@@ -242,9 +242,9 @@ que_ng,182,85,3	script	Garrison	109,{
 			mes "Hmm~ You're back again~";
 			mes "What's the matter?";
 			mes "Did you come back because you need a weapon?";
-			mes "What do you need?";
+			mes "你需要什麼？";
 			next;
-			switch( select( "Garrison","Slot a Garrison","Cancel"))
+			switch( select( "Garrison","Slot a Garrison","取消"))
 			{
 				case 1:
 					callsub SubGarrison;
@@ -266,7 +266,7 @@ SubGarrison:
 	mes "there's a fee of 30,000 Zeny.";
 	mes "Well, do you want one?.";
 	next;
-	switch( select( "Maybe later.","Yes, make it for me immediately.","Cancel") )
+	switch( select( "Maybe later.","Yes, make it for me immediately.","取消") )
 	{
 		case 1:
 			mes "[Garrison]";
@@ -332,7 +332,7 @@ SubGarrison_:
 	mes "1 Garrison.";
 	mes "Well, do you want one?.";
 	next;
-	switch( select( "Maybe later.","Yes, make it for me immediately.","Cancel" ))
+	switch( select( "Maybe later.","Yes, make it for me immediately.","取消" ))
 	{
 		case 1:
 			mes "[Garrison]";
@@ -419,7 +419,7 @@ lighthalzen,322,247,6	script	Ravey	86,{
 		close;
 	}
 	mes "[Ravey]";
-	mes "Ugh...";
+	mes "呃……";
 	mes "Err.. Err..";
 	mes "......";
 	close;
@@ -613,7 +613,7 @@ que_ng,185,180,3	script	Vanessa	726,{
 		mes "[Vanessa]";
 		mes "Hmm?!";
 		mes "Who are you? You're inturrupting my practice!";
-		mes "Get lost!";
+		mes "滾開！";
 		close;
 	}
 	switch(gunst)
@@ -766,7 +766,7 @@ que_ng,185,180,3	script	Vanessa	726,{
 			mes "There's a new item in the store.";
 			mes "Go ahead and choose.";
 			next;
-			switch(select( "Destroyer","Slotted Destroyer","Cancel") )
+			switch(select( "Destroyer","Slotted Destroyer","取消") )
 			{
 				case 1:
 					mes "[Vanessa]";
@@ -822,7 +822,7 @@ que_ng,185,180,3	script	Vanessa	726,{
 				case 3:
 					mes "[Vanessa]";
 					mes "Hmm~ Yeah~";
-					mes "Take your time.";
+					mes "慢慢來。";
 					mes "Maybe you'd like to spar with me?";
 					close;
 			}
@@ -1013,7 +1013,7 @@ que_ng,149,178,4	script	Lab Director	744,{
 			next;
 			mes "[N. A]";
 			mes "Make good use of it!";
-			mes "See ya!";
+			mes "再見！";
 			close;
 		}
 	}

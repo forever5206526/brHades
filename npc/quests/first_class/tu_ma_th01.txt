@@ -245,7 +245,7 @@ moc_fild11,205,52,0	script	Trace of Battle#5	CLEAR_NPC,{
 			}
 		case 2:
 			mes "["+strcharinfo(0)+"]";
-			mes "Hmm...";
+			mes "嗯……";
 			mes "It'll probably be";
 			mes "faster if I follow this";
 			mes "trail, rather than stop to";
@@ -652,7 +652,7 @@ moc_fild18,109,197,0	script	Trace of Battle#15	CLEAR_NPC,{
 				}
 			case 2:
 				mes "["+strcharinfo(0)+"]";
-				mes "I guess...";
+				mes "我想也是……";
 				mes "I'll try investigating";
 				mes "this area a little more?";
 				close;

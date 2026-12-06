@@ -17,7 +17,7 @@
 einbroch,72,202,4	script	Einbroch Guide#ein01::GuideEinbroch	852,{
 	cutin "ein_soldier",2;
 	mes "[Einbroch Guide]";
-	mes "Welcome";
+	mes "歡迎";
 	mes "to ^8B4513Einbroch^000000,";
 	mes "the City of Steel.";
 	mes "Please ask me if you";

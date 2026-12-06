@@ -45,7 +45,7 @@ function	script	Esseray_Ex	{
 			close;
 		}
 		mes "[Esseray]";
-		mes "Good!";
+		mes "很好！";
 		mes "A legend in the Novice world has disappeared to do something in Comodo.";
 		mes "You should find him.";
 		next;
@@ -632,7 +632,7 @@ airplane,33,47,5	script	Nudor#sp2	729,{
 			next;
 			if (Zeny < .@n) {
 				mes "[Nudor]";
-				mes "What? But where is "+callfunc("F_InsertComma",.@n)+" Zeny?";
+				mes "What? But where is "+callfunc("F_InsertComma",.@n)+" Zeny 嗎？";
 				close;
 			}
 		}

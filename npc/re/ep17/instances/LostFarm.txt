@@ -188,7 +188,7 @@ ba_maison,311,206,3	script	Luina#greeen	4_EP17_BASIC_B,{
 		mes "- Luina's face became complex with a satisfied expression while petting the cat. -";
 		next;
 		mes "[Luina]";
-		mes "Hmm...";
+		mes "嗯……";
 		mes "Won't the guest will be able to befriend meow someday?";
 		next;
 		mes "[Luina]";
@@ -251,7 +251,7 @@ ba_maison,311,206,3	script	Luina#greeen	4_EP17_BASIC_B,{
 	mes "Hello, " + strcharinfo(0) + ".";
 	mes "Are you going to enter the farming facility today?";
 	next;
-	switch( select( (is_party_leader() ? "Create " + .@md_name$ : ""), "Enter the dungeon.", "Cancel" ) ) {
+	switch( select( (is_party_leader() ? "Create " + .@md_name$ : ""), "Enter the dungeon.", "取消" ) ) {
 	case 1:
 		if (instance_create(.@md_name$) == -3)
 			dispbottom "The reservation of the instance '" + .@md_name$ + "' has failed due to an active instance.";

@@ -24,71 +24,71 @@
 //============================================================
 prontera,152,192,5	script	Pumpkin Hat Researcher	712,{
 	if(BaseLevel < 45) {
-		mes "[Pumpkin Hat Researcher]";
-		mes "Shoo, I don't need a child. Shoo! I don't talk to novices.";
+		mes "[南瓜帽研究員]";
+		mes "走開，我不需要小孩！走開！我不和新手說話。";
 		next;
-		mes "[Pumpkin Hat Researcher]";
-		mes "Go reach a level that can fight with stronger monsters and come back.";
+		mes "[南瓜帽研究員]";
+		mes "等你提升到能與更強魔物戰鬥的等級，再回來找我。";
 		close;
 	}
-	mes "[Pumpkin Hat Researcher]";
-	mes "Say do you like Pumpkin Pies?";
+	mes "[南瓜帽研究員]";
+	mes "話說，你喜歡 Pumpkin Pie 嗎？";
 	next;
-	mes "[Pumpkin Hat Researcher]";
-	mes "I'm a Pumpkin Hat researcher, Why don't you listen to my story?";
+	mes "[南瓜帽研究員]";
+	mes "我是南瓜帽研究員，何不聽聽我的研究故事？";
 	next;
 	while(1) {
-		switch(select("Listen to the story.:Ask about Pumpkin Hat.:Get a Pumpkin Hat.:Stop the conversation.")) {
+		switch(select("聽聽故事。:詢問南瓜帽。:取得南瓜帽。:結束對話。")) {
 			case 1:
-				mes "[Pumpkin Hat Researcher]";
-				mes "I've been studying about an upgraded Pumpkin Hat.";
-				mes "I have discovered that it is a very simple process.";
+				mes "[南瓜帽研究員]";
+				mes "我一直在研究升級版的南瓜帽。";
+				mes "我發現製作過程其實非常簡單。";
 				next;
-				mes "[Pumpkin Hat Researcher]";
-				mes "The process is quite simple.";
-				mes "If you bring me ^4a4aff20 Jack o' Pumpkin^000000 I can show you.";
-				mes "Isn't that a tempting proposal?";
+				mes "[南瓜帽研究員]";
+				mes "製作方法相當簡單。";
+				mes "只要你帶給我 ^4a4aff20 個 Jack o' Pumpkin^000000，我就能示範給你看。";
+				mes "這個提議很誘人吧？";
 				next;
 				break;
 			case 2:
-				mes "[Pumpkin Hat Researcher]";
-				mes "This upgraded pumpkin hat is powerful stuff!";
+				mes "[南瓜帽研究員]";
+				mes "這頂升級版南瓜帽可是非常強大的裝備！";
 				next;
-				mes "[Pumpkin Hat Researcher]";
-				mes "It can make a Pumpkin Pie that restores a large percentage of HP & SP using condensed energy to the person who wears it.";
+				mes "[南瓜帽研究員]";
+				mes "穿戴者可以利用凝聚的能量製作 Pumpkin Pie，大幅恢復 HP 與 SP。";
 				next;
-				mes "[Pumpkin Hat Researcher]";
-				mes "All you need is ^4a4aff20 Jack o' Pumpkin^000000s.";
+				mes "[南瓜帽研究員]";
+				mes "你只需要 ^4a4aff20 個 Jack o' Pumpkin^000000。";
 				next;
 				break;
 			case 3:
-				mes "[Pumpkin Hat Researcher]";
-				mes "Do you want to get Pumpkin Pies? Okay, let me count the Jack o' Pumpkins you've brought.";
+				mes "[南瓜帽研究員]";
+				mes "你想取得 Pumpkin Pie 嗎？好，我來數數你帶來多少 Jack o' Pumpkin。";
 				next;
 				if(countitem(1062) < 20) {
-					mes "[Pumpkin Hat Researcher]";
-					mes "I need ^4a4aff20 Jack o' Pumpkin^000000.";
-					mes "I'm not an alchemist or a wizard to create something from nothing.";
+					mes "[南瓜帽研究員]";
+					mes "我需要 ^4a4aff20 個 Jack o' Pumpkin^000000。";
+					mes "我又不是煉金術師或魔法師，沒辦法憑空變出東西。";
 					next;
-					mes "[Pumpkin Hat Researcher]";
-					mes "Okay, go hunting monsters and come back.";
-					mes "I'm going to stay here for a while so take your time.";
+					mes "[南瓜帽研究員]";
+					mes "好吧，去狩獵魔物，收集材料後再回來。";
+					mes "我會在這裡待一段時間，你慢慢來。";
 					next;
 					break;
 				}else{
-					mes "[Pumpkin Hat Researcher]";
-					mes "I hope this will be useful to you. Don't forget to wear it while fighting to get your Pumpkin Pies.";
+					mes "[南瓜帽研究員]";
+					mes "希望這對你有幫助。記得在戰鬥時穿戴它，才能取得 Pumpkin Pie。";
 					delitem 1062,20;	// Jack o' Pumpkin
 					getitem 5668,1;		// Weird Pumpkin Hat
 					next;
-					mes "[Pumpkin Hat Researcher]";
-					mes "I guess that I should get back to my research.";
+					mes "[南瓜帽研究員]";
+					mes "我想我該回去繼續研究了。";
 					close;
 				}
 			case 4:
-				mes "[Pumpkin Hat Researcher]";
-				mes "Bye, until we'll see each other again.";
-				mes "I wish you well...";
+				mes "[南瓜帽研究員]";
+				mes "再見，希望我們很快能再次見面。";
+				mes "祝你一切順利……";
 				close;
 		}
 	}
@@ -100,26 +100,26 @@ prontera,152,192,5	script	Pumpkin Hat Researcher	712,{
 OnTouch:
 	hideoffnpc strnpcinfo(3);
 	initnpctimer;
-	mes "[Trick or Treater]";
-	mes "Hooray! hooray! Hooray!";
-	mes "Trick or Treat?";
+	mes "[不給糖就搗蛋的小孩]";
+	mes "萬歲！萬歲！萬歲！";
+	mes "不給糖就搗蛋？";
 	next;
-	if(select("Trick.:Treat.") == 1) {
-		mes "[Trick or Treater]";
-		mes "!!!!";
-		mes "Fine. I have no choice but to trick you back!";
+	if(select("搗蛋。:給糖。") == 1) {
+		mes "[不給糖就搗蛋的小孩]";
+		mes "！！！！";
+		mes "好吧！那我只好回敬你一場惡作劇了！";
 		sc_start SC_Stun,5000,0;
 		close;
 	}
-	mes "[Trick or Treater]";
-	mes "Oh yay! What kind of treat do you have?";
+	mes "[不給糖就搗蛋的小孩]";
+	mes "喔耶！你帶了什麼糖果呢？";
 	next;
-	switch(select("Candy:Candy Cane:Well-baked Cookie:Nothing")) {
+	switch(select("Candy:Candy Cane:Well-baked Cookie:什麼都沒有")) {
 		case 1:
 			if(countitem(529) > 0) {
-				mes "[Trick or Treater]";
-				mes "Yay thank you!";
-				mes "Here, take this for being so nice!";
+				mes "[不給糖就搗蛋的小孩]";
+				mes "耶！謝謝你！";
+				mes "來，這個送給友善的你！";
 				sc_start SC_STRFood, 1800000, 5;
 				sc_start SC_INTFood, 1800000, 5;
 				sc_start SC_VITFood, 1800000, 5;
@@ -130,17 +130,17 @@ OnTouch:
 				delitem 529,1;	// Candy
 				close;
 			}else{
-				mes "[Trick or Treater]";
-				mes "At least a Candy, a Candy Cane or a Well-baked Cookie is all I ask for a treat.";
-				mes "Fine. I have no choice but to trick you!";
+				mes "[不給糖就搗蛋的小孩]";
+				mes "我只希望你能給我 Candy、Candy Cane 或 Well-baked Cookie 其中一種點心。";
+				mes "好吧！那我只好對你惡作劇了！";
 				sc_start SC_Stun,5000,0;
 				close;
 			}
 		case 2:
 			if(countitem(530) > 0) {
-				mes "[Trick or Treater]";
-				mes "Yay thank you!";
-				mes "Here, take this for being so nice!";
+				mes "[不給糖就搗蛋的小孩]";
+				mes "耶！謝謝你！";
+				mes "來，這個送給友善的你！";
 				sc_start SC_STRFood, 1800000, 5;
 				sc_start SC_INTFood, 1800000, 5;
 				sc_start SC_VITFood, 1800000, 5;
@@ -151,17 +151,17 @@ OnTouch:
 				delitem 530,1;	// Candy Cane
 				close;
 			}else{
-				mes "[Trick or Treater]";
-				mes "At least a Candy, a Candy Cane or a Well-baked Cookie is all I ask for a treat.";
-				mes "Fine. I have no choice but to trick you!";
+				mes "[不給糖就搗蛋的小孩]";
+				mes "我只希望你能給我 Candy、Candy Cane 或 Well-baked Cookie 其中一種點心。";
+				mes "好吧！那我只好對你惡作劇了！";
 				sc_start SC_Stun,5000,0;
 				close;
 			}
 		case 3:
 			if(countitem(538) > 0) {
-				mes "[Trick or Treater]";
-				mes "Yay thank you!";
-				mes "Here, take this for being so nice!";
+				mes "[不給糖就搗蛋的小孩]";
+				mes "耶！謝謝你！";
+				mes "來，這個送給友善的你！";
 				sc_start SC_STRFood, 1800000, 5;
 				sc_start SC_INTFood, 1800000, 5;
 				sc_start SC_VITFood, 1800000, 5;
@@ -172,16 +172,16 @@ OnTouch:
 				delitem 538,1;	// Well-baked Cookie
 				close;
 			}else{
-				mes "[Trick or Treater]";
-				mes "At least a Candy, a Candy Cane or a Well-baked Cookie is all I ask for a treat.";
-				mes "Fine. I have no choice but to trick you!";
+				mes "[不給糖就搗蛋的小孩]";
+				mes "我只希望你能給我 Candy、Candy Cane 或 Well-baked Cookie 其中一種點心。";
+				mes "好吧！那我只好對你惡作劇了！";
 				sc_start SC_Stun,5000,0;
 				close;
 			}
 		case 4:
-			mes "[Trick or Treater]";
-			mes "At least a Candy, a Candy Cane or a Well-baked Cookie is all I ask for a treat.";
-			mes "Fine. I have no choice but to trick you!";
+			mes "[不給糖就搗蛋的小孩]";
+			mes "我只希望你能給我 Candy、Candy Cane 或 Well-baked Cookie 其中一種點心。";
+			mes "好吧！那我只好對你惡作劇了！";
 			sc_start SC_Stun,5000,0;
 			close;
 	}
@@ -223,26 +223,26 @@ prontera,220,72,5	duplicate(09Treats)	Trick or Treater#iRO8	706,2,2
 // Monster Summoning - Halloween Wizard
 //============================================================
 -	script	Halloween Wizard#iRO09::09HallowWiz	737,{
-	mes "[Halloween Wizard]";
-	mes "...";
-	mes "Do you want to play a trick on someone?";
+	mes "[萬聖節魔法師]";
+	mes "……";
+	mes "你想對某人施展惡作劇嗎？";
 	next;
 	while(1) {
-		switch(select("What trick?:Sure:No.")) {
+		switch(select("什麼惡作劇？:好啊。:不要。")) {
 			case 1:
-				mes "[Halloween Wizard]";
-				mes "I can summon monsters in other parts of the world with just a few materials.";
+				mes "[萬聖節魔法師]";
+				mes "只要有少量材料，我就能在世界其他地方召喚魔物。";
 				next;
-				mes "[Halloween Wizard]";
-				mes "Sounds interesting huh?";
+				mes "[萬聖節魔法師]";
+				mes "聽起來很有趣吧？";
 				next;
-				mes "[Halloween Wizard]";
-				mes "If you bring me Fabric, Jack o' Pumpkins, Worn Fabric, or Crushed Pumpkins I can summon the monsters.";
+				mes "[萬聖節魔法師]";
+				mes "只要你帶來 Fabric、Jack o' Pumpkin、Worn Fabric 或 Crushed Pumpkin，我就能召喚魔物。";
 				next;
 				break;
 			case 2:
-				mes "[Halloween Wizard]";
-				mes "Which town do you want to play a trick on?";
+				mes "[萬聖節魔法師]";
+				mes "你想在哪個城鎮惡作劇？";
 				next;
 				getmapxy(.@mapname$,.@mapx,.@mapy,BL_PC,""+strcharinfo(0)+"");
 				if (.@mapname$ == "prontera") {
@@ -326,25 +326,25 @@ prontera,220,72,5	duplicate(09Treats)	Trick or Treater#iRO8	706,2,2
 					}
 				}
 				setarray .@HallowTowns$[1],"prontera","payon","geffen","alberta","aldebaran";
-				mes "[Halloween Wizard]";
-				mes "Ok then let's go to the next step.";
+				mes "[萬聖節魔法師]";
+				mes "好，那麼進行下一個步驟吧。";
 				next;
-				mes "[Halloween Wizard]";
-				mes "How many Fabrics or Jack o' Pumpkins do you want to use? Don't go over 100 because that is the max amount that I can use.";
+				mes "[萬聖節魔法師]";
+				mes "你想使用多少個 Fabric 或 Jack o' Pumpkin？不要超過 100 個，這是我能使用的最大數量。";
 				next;
 				input .@input;
 				if (.@input == 0) {
-					mes "[Halloween Wizard]";
-					mes "You have no definite idea.";
-					mes "It's not a big deal.";
-					mes "Let me know.";
+					mes "[萬聖節魔法師]";
+					mes "你還沒有決定好數量。";
+					mes "沒關係。";
+					mes "決定好再告訴我。";
 					next;
 					break;
 				}
 				else if (.@input > 100) {
-					mes "[Halloween Wizard]";
-					mes "I told you that it must be between 1 to 100!";
-					mes "You didn't pay attention!";
+					mes "[萬聖節魔法師]";
+					mes "我說過數量必須介於 1 到 100 之間！";
+					mes "你根本沒在聽！";
 					next;
 					break;
 				}
@@ -359,9 +359,9 @@ prontera,220,72,5	duplicate(09Treats)	Trick or Treater#iRO8	706,2,2
 					set .@total,.@fabric + .@jack + .@worn + .@crushed;
 
 					if(.@total < .@input) {
-						mes "[Halloween Wizard]";
-						mes "Recount the number of items you have and tell me the total.";
-						mes "Huhuhuhuhuhu...";
+						mes "[萬聖節魔法師]";
+						mes "重新清點你持有的物品，再告訴我總數。";
+						mes "呵呵呵呵……";
 						next;
 						break;
 					}
@@ -415,22 +415,22 @@ prontera,220,72,5	duplicate(09Treats)	Trick or Treater#iRO8	706,2,2
 						}
 					}
 					if (.@input > 0) {
-						mes "Theres a problem.";
+						mes "發生問題了。";
 						close;
 					}
 					monster ""+.@HallowTowns$[.@HallowTown]+"",0,0,"Halloween Whisper",3014,.@whispers;
 					monster ""+.@HallowTowns$[.@HallowTown]+"",0,0,"Halloween Dark Lord",3015,.@darklords;
-					mes "[Halloween Wizard]";
-					mes "Here's what you wanted.";
-					mes "Imagine what the people must be thinking in the other villages?";
-					mes "Muahahaha";
+					mes "[萬聖節魔法師]";
+					mes "這就是你想要的東西。";
+					mes "想像一下，其他村莊的居民現在會有什麼反應？";
+					mes "哇哈哈哈哈！";
 					close;
 				}
 			case 3:
-				mes "[Halloween Wizard]";
-				mes "If you change your mind, come back here...";
-				mes "I'll stay here for a while...";
-				mes "Kkkk...";
+				mes "[萬聖節魔法師]";
+				mes "如果你改變主意，就再回到這裡……";
+				mes "我會在這裡待一陣子……";
+				mes "呵呵……";
 				close;
 		}
 	}

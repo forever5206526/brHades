@@ -1,5 +1,5 @@
 //===== rAthena Script =======================================
-//= Hugel City
+//= 胡格爾城鎮
 //===== By: ==================================================
 //= vicious_pucca, Poki#3, erKURITA, Munin, and everybody in the
 //= comments
@@ -8,198 +8,198 @@
 //===== Compatible With: =====================================
 //= rAthena Project
 //===== Description: =========================================
-//= NPC's for the City of Hugel.
+//= 胡格爾城鎮的 NPC。
 //===== Additional Comments: =================================
-//= Cords and Sprites are 100% Correct, but the names are not.
-//= Plus no one knows what the NPCs are talking right now :/ [Poki#3]
-//= Note: Not all the sprites were correct :P [erKURITA]
-//= 1.0 Added the first shop, firecrackers. Thanks RockmanEXE for the info [erKURITA]
-//=     Added more missing npc, but again, only locations and temp names =/ [erKURITA]
-//=     Started the basis of Poring Track. [erKURITA]
-//=     Moved the old lady to npc\guides\guides_hu.txt, since it's Hugel's guard [erKURITA]
-//=     Special thanks to RockmanEXE who provided all necesary info =3
-//=     Abducted/Moved Yan and Yalmire(temp names) to npc\events\custom\p_track. [erKURITA]
-//= 1.1 Commented out the whole list of dummy npcs. They're there for nothing anyway,
-//=     just using up memory. [erKURITA]
-//= 1.2 Added a few NPCs scripted by Munin and fixed up format a little [Playtester]
-//= 1.3 Moved some quests-related NPCs to proper file. [SinSloth]
-//= 1.4 Optimized the Party Supplies Shop [DZeroX]
-//= 1.5 Fixed Party Supplies Shop. [L0ne_W0lf]
-//= 1.6 Removed duplicate "Mudie". [L0ne_W0lf]
-//= 1.7 Removed whitespace and junk. [Kisuka]
+//= 座標與外觀圖檔均完全正確，但 NPC 名稱並不正確。
+//= 此外，目前沒有人知道這些 NPC 在說些什麼 :/ [Poki#3]
+//= 註：並非所有外觀圖檔都正確 :P [erKURITA]
+//= 1.0 新增第一間商店，販售煙火。感謝 RockmanEXE 提供資訊。[erKURITA]
+//=     補上更多遺漏的 NPC，但仍只有位置與暫定名稱 =/ [erKURITA]
+//=     建立波利賽跑活動的基礎。[erKURITA]
+//=     將老太太移至 npc\guides\guides_hu.txt，因為她是胡格爾的守衛。[erKURITA]
+//=     特別感謝 RockmanEXE 提供所有必要資訊 =3
+//=     將 Yan 和 Yalmire（暫定名稱）移至 npc\events\custom\p_track。[erKURITA]
+//= 1.1 將整份佔位 NPC 清單註解停用，反正它們沒有實際用途，
+//=     只會白白占用記憶體。[erKURITA]
+//= 1.2 加入幾個由 Munin 編寫的 NPC，並稍微整理格式。[Playtester]
+//= 1.3 將部分任務相關 NPC 移至適當檔案。[SinSloth]
+//= 1.4 最佳化派對用品商店。[DZeroX]
+//= 1.5 修正派對用品商店。[L0ne_W0lf]
+//= 1.6 移除重複的「Mudie」。[L0ne_W0lf]
+//= 1.7 移除多餘空白與雜項內容。[Kisuka]
 //============================================================
 
 // Hugel
 //============================================================
 hugel,189,143,5	script	Young Man	898,{
-	mes "[Young Man]";
-	mes "Huh. So that giant";
-	mes "air pouch can make";
-	mes "people float in midair?";
-	mes "Would filling my tummy";
-	mes "with air work the same way?";
+	mes "[年輕男子]";
+	mes "咦，那個巨大的";
+	mes "空氣袋真的能讓";
+	mes "人漂浮在半空中嗎？";
+	mes "如果我把肚子";
+	mes "灌滿空氣，會不會也有同樣效果？";
 	close;
 }
 
 hugel,126,151,3	script	Emily	90,{
-	mes "[Emily]";
-	mes "I feel so blessed to";
-	mes "live in this quant, little";
-	mes "town. It's so beautiful, and";
-	mes "everyone here is so nice~";
+	mes "[艾蜜莉]";
+	mes "我真覺得自己很幸運，能夠";
+	mes "住在這個可愛又小巧的";
+	mes "城鎮。這裡風景優美，";
+	mes "每個人也都很親切～";
 	next;
-	mes "[Emily]";
-	mes "For some reason, my older";
-	mes "sister wants to move out of";
-	mes "Hugel as soon as she can. She";
-	mes "Says that she's getting crept";
-	mes "out by the people that live here.";
-	mes "Don't you think that sounds weird?";
+	mes "[艾蜜莉]";
+	mes "不知道為什麼，我姐姐";
+	mes "一直想盡快搬離";
+	mes "胡格爾。她說";
+	mes "住在這裡的人讓她覺得";
+	mes "毛骨悚然。";
+	mes "你不覺得這很奇怪嗎？";
 	close;
 }
 
 hugel,86,165,5	script	Kayplas	896,{
-	mes "[Kayplas]";
-	mes "Ooh, I really want to";
-	mes "have that red bottle.";
-	mes "I should ask my mom";
-	mes "to buy me one. It doesn't";
-	mes "look too expensive, does it?";
+	mes "[凱普拉斯]";
+	mes "喔，我真的好想要";
+	mes "那個紅色瓶子。";
+	mes "我應該請媽媽";
+	mes "買一個給我。它看起來";
+	mes "應該不會太貴吧？";
 	close;
 }
 
 hugel,71,197,3	script	Lisa	90,{
-	mes "[Lisa]";
-	mes "Hugel is a pretty";
-	mes "small, homely village.";
-	mes "Everyone knows everyone,";
-	mes "everybody knows what";
-	mes "everybody else is doing.";
-	mes "It's so suffocating!";
+	mes "[麗莎]";
+	mes "胡格爾是個相當";
+	mes "小而溫馨的村莊。";
+	mes "大家彼此都認識，";
+	mes "每個人都知道";
+	mes "其他人在做什麼。";
+	mes "真讓人喘不過氣！";
 	next;
-	mes "[Lisa]";
-	mes "There's no privacy in";
-	mes "small towns. Someday,";
-	mes "I wanna go out and";
-	mes "live in the big city~";
+	mes "[麗莎]";
+	mes "小城鎮裡一點隱私都沒有。";
+	mes "總有一天，";
+	mes "我要出去闖蕩，";
+	mes "到大城市生活～";
 	close;
 }
 
 hugel,169,112,5	script	Old Nikki	892,{
-	mes "[Old Nikki]";
-	mes "You must not be from";
-	mes "around here. Ah, you're";
-	mes "an adventurer, right? Do";
-	mes "you know how I could tell?";
+	mes "[老尼基]";
+	mes "你一定不是住在";
+	mes "這附近的人。啊，你是";
+	mes "一名冒險者吧？你知道";
+	mes "我是怎麼看出來的嗎？";
 	next;
-	mes "[Old Nikki]";
-	mes "It's because everyone";
-	mes "who's lived here starts";
-	mes "to look alike after a while.";
-	mes "And you certainly don't look";
-	mes "as old as us. Well, have";
-	mes "a nice day, adventurer~";
+	mes "[老尼基]";
+	mes "因為所有";
+	mes "住在這裡的人，過一陣子";
+	mes "看起來都會變得很像。";
+	mes "而且你看起來絕對沒有";
+	mes "我們這麼老。好了，祝你";
+	mes "今天愉快，冒險者～";
 	close;
 }
 
 hugel,175,115,5	script	Marius	897,{
-	mes "[Marius]";
-	mes "Yes, I'm an old man, but";
-	mes "I can lick a whippersnapper";
-	mes "like you any day of the week!";
-	mes "You know, Hugel's got a longer";
-	mes "life expectancy than all the other towns. You wanna know why?";
+	mes "[馬里烏斯]";
+	mes "沒錯，我是個老人，但";
+	mes "要打敗你這種乳臭未乾的小子，";
+	mes "我可是隨時都辦得到！";
+	mes "你知道嗎？胡格爾居民的";
+	mes "平均壽命比其他城鎮都長。想知道為什麼嗎？";
 	next;
-	mes "[Marius]";
-	mes "It's because the old";
-	mes "coots in this town refuse";
-	mes "to just lay down and die!";
-	mes "Now, c'mon! Lemme show";
-	mes "you how strong I am! Let's";
-	mes "wrestle or something, kid~";
+	mes "[馬里烏斯]";
+	mes "因為這裡的老傢伙們";
+	mes "就是不肯";
+	mes "乖乖躺下等死！";
+	mes "來吧！讓我讓你看看";
+	mes "我有多強壯！我們來";
+	mes "摔角或比試一下吧，小子～";
 	close;
 }
 
-// Inside Hugel
+// 胡格爾室內區域
 //============================================================
 hu_in01,111,386,4	script	Chris	86,{
-	mes "[Chris]";
-	mes "You know, the people don't";
-	mes "fight harmful monsters, they";
-	mes "just protect themselves by";
-	mes "equipping armor. That's";
-	mes "just the way they are.";
+	mes "[克里斯]";
+	mes "你知道嗎？這裡的人不會";
+	mes "主動和危險的魔物戰鬥，他們";
+	mes "只會透過穿戴盔甲";
+	mes "來保護自己。這就是";
+	mes "他們一貫的作風。";
 	next;
-	mes "[Chris]";
-	mes "If you want to buy";
-	mes "some nicer armors,";
-	mes "then I suggest buying";
-	mes "some in a bigger city.";
+	mes "[克里斯]";
+	mes "如果你想買";
+	mes "品質更好的盔甲，";
+	mes "我建議你到更大的";
+	mes "城鎮去購買。";
 	close;
 }
 
 hu_in01,23,311,4	script	Party Supplies Shop	898,{
-	mes "[Shopkeeper]";
-	mes "Welcome to the party supplies";
-	mes "shop!";
-	mes "Why don't you enjoy some";
-	mes "spectacular fireworks with your";
-	mes "friends?";
-	mes "We can provide you with 5 of them";
-	mes "at 500 zeny.";
+	mes "[店員]";
+	mes "歡迎光臨派對用品";
+	mes "商店！";
+	mes "何不和朋友一起欣賞";
+	mes "精彩絕倫的";
+	mes "煙火呢？";
+	mes "只要 500 Zeny，";
+	mes "就能買到 5 個煙火。";
 	next;
-	switch (select("Buy:Cancel")) {
+	switch (select("購買:取消")) {
 		case 1:
 			if (Zeny < 500) {
-				mes "[Shopkeeper]";
-				mes "I am sorry, but you don't have";
-				mes "enough money~";
+				mes "[店員]";
+				mes "很抱歉，你的錢不夠";
+				mes "～";
 				close;
 			}
 			set Zeny,Zeny-500;
 			getitem 12018,5;	// Fire_Cracker
-			mes "[Shopkeeper]";
-			mes "Here you go!";
-			mes "Have fun with them!";
+			mes "[店員]";
+			mes "拿去吧！";
+			mes "祝你玩得開心！";
 			close;
 		case 2:
-			mes "[Shopkeeper]";
-			mes "Thank you, please come again.";
+			mes "[店員]";
+			mes "謝謝惠顧，歡迎再次光臨。";
 			close;
 	}
 }
 
 hu_in01,18,94,0	script	A Part-Timer#1	49,{
-	mes "[Luda]";
-	mes "Welcome to the";
-	mes "Shrine Expedition Office.";
-	mes "I'm Luda, a part-time";
-	mes "assistant. My job is to";
-	mes "keep this office neat and";
-	mes "clean, but look at this place!";
+	mes "[露達]";
+	mes "歡迎來到";
+	mes "神殿探險隊辦公室。";
+	mes "我是露達，一名兼職";
+	mes "助理。我的工作是";
+	mes "維持辦公室整潔，";
+	mes "但你看看這裡有多亂！";
 	next;
-	mes "[Luda]";
-	mes "Still, I think I can";
-	mes "handle this difficult task~";
-	mes "This room is the office for";
-	mes "the Schwarzwald Republic team,";
-	mes "and the other is for the Rune-";
-	mes "Midgarts Kingdom team.";
+	mes "[露達]";
+	mes "不過，我想我還是能";
+	mes "勝任這項艱鉅任務～";
+	mes "這間房間是";
+	mes "施瓦茲瓦德共和國探險隊的辦公室，";
+	mes "另一間則是盧恩米德加茲王國";
+	mes "探險隊的辦公室。";
 	next;
-	mes "[Luda]";
-	mes "I have to clean both rooms,";
-	mes "so they keep me pretty busy.";
-	mes "Why don't you volunteer for";
-	mes "their expedition? I know they";
-	mes "can't really pay you, but it's";
-	mes "a great chance to explore~";
+	mes "[露達]";
+	mes "我必須打掃這兩間房間，";
+	mes "所以每天都忙得不可開交。";
+	mes "你何不自願加入他們的";
+	mes "探險隊呢？我知道他們";
+	mes "沒辦法支付多少報酬，但這可是";
+	mes "探索世界的大好機會～";
 	close;
 }
 
 hu_in01,26,77,4	script	A Part-Timer#2	50,{
-	mes "^3355FFThis part-timer is";
-	mes "completely engrossed";
-	mes "in his task of organizing";
-	mes "files and books.^000000";
+	mes "^3355FF這位兼職助理";
+	mes "正全神貫注地";
+	mes "整理";
+	mes "文件與書籍。^000000";
 	close;
 }

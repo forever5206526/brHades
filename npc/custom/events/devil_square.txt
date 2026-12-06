@@ -35,7 +35,7 @@ prontera,156,185,5	script	Devil Square Guardian#1	406,{
 			mes "[Devil Square Guardian]";
 			mes "You do not meet the requirements to enter Devil Square.";
 			mes " ";
-			mes "Requirements:";
+			mes "需求條件：";
 			mes " - Base Level 70";
 			mes " - Registration fee 20,000z";
 			close;

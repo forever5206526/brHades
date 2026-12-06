@@ -6,6 +6,8 @@
 
 #include <cstdarg>// va_list
 #include <stdexcept>
+#include <string>
+#include <vector>
 
 #ifdef WIN32
 #include "winapi.hpp"
@@ -82,7 +84,7 @@ uint32 Sql_GetError( Sql* self );
 /// Establishes a connection.
 ///
 /// @return SQL_SUCCESS or SQL_ERROR
-int32 Sql_Connect(Sql* self, const char* user, const char* passwd, const char* host, uint16 port, const char* db);
+int32 Sql_Connect(Sql* self, const char* user, const char* passwd, const char* host, uint16 port, const char* db, bool utf8_mode = false);
 
 
 
@@ -255,6 +257,9 @@ private:
 	size_t max_columns;
 	bool bind_params;
 	bool bind_columns;
+	bool utf8_mode;
+	unsigned int connection_codepage;
+	std::vector<std::string> utf8_params;
 
 	void ShowDebugTruncatedColumn( size_t i );
 

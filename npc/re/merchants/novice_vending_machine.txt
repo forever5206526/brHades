@@ -57,7 +57,7 @@
 		mes "Exchange all Novice equipments into coupons.";
 		mes "Select continue to proceed.";
 		next;
-		if (select( "Continue", "Cancel." ) == 2) {
+		if (select( "繼續", "Cancel." ) == 2) {
 			mes "The trade was interrupted.";
 			close;
 		}

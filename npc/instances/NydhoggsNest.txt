@@ -22,24 +22,24 @@
 
 nyd_dun02,100,201,3	script	Yggdrasil Gatekeeper	111,8,8,{
 	if (ins_nyd == 0) {
-		mes "A great stone gate stands before you. The sculpture of a terrible dragon spreads its powerful looking wings.";
+		mes "一座巨大的石門矗立在你面前。門上的可怕巨龍雕像展開了強而有力的雙翼。";
 		next;
-		mes "Near the bottom of the gate, Laphine tribeswomen have been turned to stone and now look like they are part of the great door.";
+		mes "大門底部附近有幾名拉菲涅族女性被石化，看起來就像大門的一部分。";
 		next;
-		switch(select("Move closer to look more carefully.:Step back.")) {
+		switch(select("靠近一點仔細查看。:往後退。")) {
 		case 1:
 			specialeffect2 EF_HOLYHIT;
 			pushpc 3,3;
 			if (ep13_1_edq == 14)
 				set ep13_1_edq,15;
-			mes "A mysterious power prevents you from getting too close. It looks like there is something strong beyond the door...";
+			mes "一股神祕力量阻止你靠得太近。門後似乎有某種強大的存在……";
 			next;
-			mes "Perhaps there's a great hidden secret beyond the gate, beyond expectation.";
+			mes "或許大門後方藏著超乎想像的重大祕密。";
 			next;
-			mes "It would be better to go back to camp and inform the others and ask for help.";
+			mes "最好先回營地通知其他人，並向他們尋求協助。";
 			if (ep13_1_edq != 15) {
 				next;
-				mes "You'll have to obtain the others trust in the expendition camp by working hard.";
+				mes "你必須在遠征營地努力工作，取得其他人的信任。";
 			}
 			set ins_nyd,1;
 			close;
@@ -47,41 +47,41 @@ nyd_dun02,100,201,3	script	Yggdrasil Gatekeeper	111,8,8,{
 			close;
 		}
 	} else if (ins_nyd == 1) {
-		mes "A mysterious power prevents you from getting too close. It looks like there is something strong beyond the door...";
+		mes "一股神祕力量阻止你靠得太近。門後似乎有某種強大的存在……";
 		next;
-		mes "Perhaps there's a great hidden secret beyond the gate, beyond expectation.";
+		mes "或許大門後方藏著超乎想像的重大祕密。";
 		next;
-		mes "It would be better to go back to camp and inform the others and ask for help.";
+		mes "最好先回營地通知其他人，並向他們尋求協助。";
 		if (ep13_1_edq == 14 || ep13_1_edq == 15) {
 			set ep13_1_edq,15;
 			close;
 		}
 		next;
-		mes "You'll have to obtain the others trust in the expendition camp by working hard.";
+		mes "你必須在遠征營地努力工作，取得其他人的信任。";
 		close;
 	} else if (ins_nyd == 111 || ins_nyd == 112) {
 		specialeffect2 EF_CHANGECOLD;
-		mes "The strange sensation surrounding your body has disappeared";
+		mes "環繞在你身體周圍的奇異感覺消失了。";
 		next;
-		mes "When you touch the stone gate, you hear a commanding voice.";
+		mes "當你觸摸石門時，聽見一道威嚴的聲音。";
 		next;
 		mes "[??????]";
-		mes "Wingless one... Our promised words...";
+		mes "無翼者……我們曾許下的承諾……";
 		next;
-		switch(select("'Guardian's spell'!:Take a step back.")) {
+		switch(select("「守護者的咒語」！:往後退一步。")) {
 		case 1:
 			mes "[??????]";
-			mes "Promised words... Guardian's spell... proof of their existence.";
+			mes "約定的話語……守護者的咒語……證明他們存在的憑據。";
 			next;
 			mes "[Yggdrasil Gatekeeper]";
-			mes "In the name of Yggdrasiliad, I will accept you as a servant of the Guardian.";
+			mes "以 Yggdrasiliad 之名，我接受你成為守護者的僕從。";
 			next;
 			specialeffect2 EF_CHANGECOLD;
 			set ins_nyd,200;
 			mes "[Yggdrasil Gatekeeper]";
-			mes "I accept your entrance through the Guardian's gate. You are now considered a faithful servant of the Guardian Nidhoggur.";
+			mes "我允許你通過守護者之門。從現在起，你將被視為守護者 Nidhoggur 的忠誠僕從。";
 			next;
-			mes "The voice has disappeared, and the dark power is calming down from behind the stone gate.";
+			mes "聲音消失了，石門後方的黑暗力量也逐漸平息。";
 			close;
 		case 2:
 			close;
@@ -94,36 +94,36 @@ nyd_dun02,100,201,3	script	Yggdrasil Gatekeeper	111,8,8,{
 		set .@ins_nyd_check,checkquest(3135,PLAYTIME); // 3 Day cooldown
 		set .@ins_nyd_check2,checkquest(3136,PLAYTIME); // 4 Hour play limit
 
-		mes "As I put my hands on the stone gate, a voice sounded from the depth of my heart.";
+		mes "當我把雙手放在石門上時，一道聲音從我心底響起。";
 		next;
 		if (.@ins_nyd_check == -1 && .@ins_nyd_check2 == -1) {
 			if (!instance_check_party(.@party_id,2,70)) {
 				mes "[Yggdrasil Gatekeeper]";
-				mes "Where are the other servants, so you can work together? Each servant cannot be admitted here individually...";
+				mes "其他僕從在哪裡？你們必須一起行動，不能單獨進入這裡……";
 				next;
 				mes "[Yggdrasil Gatekeeper]";
-				mes "Come with at least 1 more servant... Only party leaders can accept admission to Nidhoggur's Nest.";
+				mes "至少再帶一名僕從一起來……只有隊伍隊長能獲准進入 Nidhoggur 的巢穴。";
 				next;
 				mes "[Yggdrasil Gatekeeper]";
-				mes "And only 1 representative of you needs to talk to me, so don't annoy me...";
+				mes "你們只需要派一名代表和我交談，不要來煩我……";
 				close;
 			}
 			if (is_party_leader(.@party_id) == true) {
 				mes "[Yggdrasil Gatekeeper]";
-				mes "The loyal servants of the Guardian... what can I do for you?";
+				mes "守護者忠誠的僕從……有什麼事需要我效勞？";
 				next;
-				switch(select("Please allow me to enter.:I want to go in.:I want to leave.")) {
+				switch(select("請允許我進入。:我要進去。:我要離開。")) {
 				case 1:
 					if (instance_create(.@md_name$) < 0) {
 						mes "[Yggdrasil Gatekeeper]";
-						mes "The Guardian seems to wish to be alone. I will go in and check, please wait out here.";
+						mes "守護者似乎想獨處。我會進去查看，請在外面等候。";
 						close;
 					}
 					mes "[Yggdrasil Gatekeeper]";
-					mes "I've recorded your request, are you ready to go inside?";
+					mes "我已記錄你的請求，你準備好進去了嗎？";
 					next;
 					mes "[Yggdrasil Gatekeeper]";
-					mes "If you are ready, I will allow you to enter.";
+					mes "如果你準備好了，我就允許你進入。";
 					close;
 				case 2:
 					goto L_Enter;
@@ -132,38 +132,38 @@ nyd_dun02,100,201,3	script	Yggdrasil Gatekeeper	111,8,8,{
 				}
 			}
 			mes "[Yggdrasil Gatekeeper]";
-			mes "If you have the dungeon generated already, you can enter it.";
+			mes "如果副本已經建立，你就可以進入。";
 			next;
-			if(select("I want to go in.:I want to leave.") == 2)
+			if(select("我要進去。:我要離開。") == 2)
 				close;
 			goto L_Enter;
 		} else {
 			if (.@ins_nyd_check == 0 || .@ins_nyd_check == 1) {
 				if (ins_nyd2 == 3 || ins_nyd2 == 4) {
 					mes "[Yggdrasil Gatekeeper]";
-					mes "With the defeat of Nidhoggur's Shadow, the roots of the World Tree Yggdrasil are also affected.";
+					mes "Nidhoggur 之影被擊敗後，世界樹 Yggdrasil 的根部也受到影響。";
 					next;
 					mes "[Yggdrasil Gatekeeper]";
-					mes "After Nidhoggur's Shadow disappears, at least 3 days is needed for stabilizing.";
+					mes "Nidhoggur 之影消失後，至少需要 3 天才能恢復穩定。";
 					close;
 				}
 				mes "[Yggdrasil Gatekeeper]";
-				mes "If you have the dungeon generated already, you can enter it.";
+				mes "如果副本已經建立，你就可以進入。";
 				next;
-				if(select("I want to go in.:I want to leave.") == 2)
+				if(select("我要進去。:我要離開。") == 2)
 					close;
 				goto L_Enter;
 			} else if (.@ins_nyd_check == 2) {
 				if (.@ins_nyd_check2 == 0 || .@ins_nyd_check2 == 1) {
 					mes "[Yggdrasil Gatekeeper]";
-					mes "The time limit to enter the dungeon has expired. You must wait for the World Tree to stabilize its power before trying to re-enter.";
+					mes "進入地下城的時限已經過期。你必須等待世界樹穩定力量後，才能再次進入。";
 					close;
 				} else if (.@ins_nyd_check2 == 2) {
 					mes "[Yggdrasil Gatekeeper]";
-					mes "The World Tree Yggdrasil has stabilized. Would you like to enter Nidhoggur's Nest again?";
+					mes "世界樹 Yggdrasil 已經恢復穩定。你想再次進入 Nidhoggur 的巢穴嗎？";
 					next;
 					mes "[Yggdrasil Gatekeeper]";
-					mes "If you would like to enter again, please register with me.";
+					mes "如果你想再次進入，請向我登記。";
 					erasequest 3135;
 					erasequest 3136;
 					set ins_nyd2,0;
@@ -173,17 +173,17 @@ nyd_dun02,100,201,3	script	Yggdrasil Gatekeeper	111,8,8,{
 		}
 		close;
 	} else {
-		mes "A great stone gate stands before you. The sculpture of a terrible dragon spreads its powerful looking wings.";
+		mes "一座巨大的石門矗立在你面前。門上的可怕巨龍雕像展開了強而有力的雙翼。";
 		next;
-		mes "Near the bottom of the gate, Laphine tribeswomen have been turned to stone and now look like they are part of the great door.";
+		mes "大門底部附近有幾名拉菲涅族女性被石化，看起來就像大門的一部分。";
 		next;
-		switch(select("Move closer to look more carefully.:Step back.")) {
+		switch(select("靠近一點仔細查看。:往後退。")) {
 		case 1:
 			specialeffect2 EF_HOLYHIT;
 			pushpc 3,3;
-			mes "A mysterious power prevents you from getting too close. It looks like there is something strong beyond the door...";
+			mes "一股神祕力量阻止你靠得太近。門後似乎有某種強大的存在……";
 			next;
-			mes "Perhaps there's a great hidden secret beyond the gate, beyond expectation.";
+			mes "或許大門後方藏著超乎想像的重大祕密。";
 			close;
 		case 2:
 			close;
@@ -195,15 +195,15 @@ L_Enter:
 	switch(instance_enter("Nidhoggur's Nest")) {
 	case IE_OTHER:
 		mes "[Yggdrasil Gatekeeper]";
-		mes "An unknown error has occurred.";
+		mes "發生未知錯誤。";
 		close;
 	case IE_NOINSTANCE:
 		mes "[Yggdrasil Gatekeeper]";
-		mes "You didn't ask to be admitted... You should accept admission first before entering.";
+		mes "你尚未提出入場申請……必須先取得許可才能進入。";
 		close;
 	case IE_NOMEMBER:
 		mes "[Yggdrasil Gatekeeper]";
-		mes "Where are the other servants, so you can work together? Each servant cannot be admitted here individually...";
+		mes "其他僕從在哪裡？你們必須一起行動，不能單獨進入這裡……";
 		close;
 	case IE_OK:
 		mapannounce "nyd_dun02", getpartyname(getcharid(1))+"'s party member "+strcharinfo(0)+" has entered Nidhoggur's Nest.",bc_map,"0x00ff99";
@@ -224,22 +224,22 @@ OnTouch_:
 mid_camp,271,299,3	script	Historian Magnifier#edq	755,3,3,{
 	mes "[Historian Magniffer]";
 	if (ins_nyd == 1) {
-		mes "Sure, the mainland also has lots of interesting adventures... Hello, I am Magnifier, a historian dispatched from the Prontera royal court.";
+		mes "沒錯，大陸上也有許多有趣的冒險……你好，我是 Magnifier，受普隆德拉王室派遣的歷史學家。";
 		next;
 		mes "[Historian Magniffer]";
-		mes "Finding another line of work might make for a really worthy job, but only a historian gets to know the world over..";
+		mes "或許轉換跑道也能找到不錯的工作，但只有歷史學家才能真正了解整個世界……";
 		next;
 		mes "[Historian Magniffer]";
-		mes "How this world is organized... and the way of the future! With our studies of the past and present we can predict what is to come.";
+		mes "這個世界如何形成……以及未來將走向何方！透過研究過去與現在，我們就能預測即將發生的事。";
 		next;
 		mes "[Historian Magniffer]";
-		mes "We are expecting a lot from you, expert adventurer. So, if you find anything... just tell me.";
+		mes "我們對你寄予厚望，能幹的冒險者。如果你發現任何事情……請務必告訴我。";
 		close;
 	} else if (ins_nyd == 2) {
-		mes "Does Commander Agip want to talk to me? Let's listen to his story.";
+		mes "Agip 指揮官想和我談談嗎？讓我們聽聽他的說法。";
 		next;
 		mes "[Historian Magniffer]";
-		mes "Did you find the cave that the fairy tribes treat as a holy place? You are a really tough cookie. What did you find?";
+		mes "你找到妖精族視為聖地的洞窟了嗎？你真是厲害。你發現了什麼？";
 		next;
 		mes "[Historian Magnifier]";
 		mes "...";
@@ -247,10 +247,10 @@ mid_camp,271,299,3	script	Historian Magnifier#edq	755,3,3,{
 		mes "... ...";
 		next;
 		mes "[Historian Magnifier]";
-		mes "Wait a second... I have a brilliant idea.";
+		mes "等一下……我想到一個絕妙的點子。";
 		next;
 		mes "[Historian Magnifier]";
-		mes "Let's see... This book... No... this one...? Hmm... Maybe this...";
+		mes "讓我看看……這本書……不……是這一本嗎……？嗯……也許是這本……";
 		next;
 		mes "[Historian Magnifier]";
 		mes "...";
@@ -259,150 +259,150 @@ mid_camp,271,299,3	script	Historian Magnifier#edq	755,3,3,{
 		mes "... ...";
 		next;
 		mes "[Historian Magnifier]";
-		mes "Oh, here it is! World Tree Yggdrasil and God's tribes... This is their book!";
+		mes "哦，找到了！《世界樹 Yggdrasil 與神之族群》……就是這本！";
 		next;
 		mes "[Historian Magnifier]";
-		mes "Maybe you found the central line to enter into the World Tree Yggdrasil!";
+		mes "也許你找到了進入世界樹 Yggdrasil 的關鍵線索！";
 		next;
 		mes "[Historian Magnifier]";
-		mes "If that's true, you've found the greatest discovery since the harnessing of mana. Isn't this exciting?";
+		mes "如果真是如此，這將是自魔力被人類掌握以來最偉大的發現。這不是很令人興奮嗎？";
 		next;
 		mes "[Historian Magnifier]";
-		mes "But we need a lot more information... Are they refusing you admission?";
+		mes "不過我們還需要更多情報……他們拒絕讓你進入嗎？";
 		next;
 		mes "[Historian Magnifier]";
-		mes "I will send a message to my assistant who is in the Prontera Library. So, help her find more information.";
+		mes "我會通知在普隆德拉圖書館的助手。請協助她尋找更多資料。";
 		next;
 		mes "[Historian Magnifier]";
-		mes "I will definitely help you find a way to enter the World Tree directly so, just believe in me! Okay~!!";
+		mes "我一定會幫你找到直接進入世界樹的方法，相信我就對了！好嗎～！！";
 		set ins_nyd,3;
 		close;
 	} else if (ins_nyd == 3) {
-		mes "Why are you standing there? Go to my assistant in the Prontera Library!";
+		mes "你還站在那裡做什麼？快去找普隆德拉圖書館的助手！";
 		close;
 	} else if (ins_nyd == 4) {
-		mes "You've come back... Good, how's Naomi? Actually, I don't need to worry about her. She is always cheerful. Haha.";
+		mes "你回來了……很好，Naomi 怎麼樣？其實我不必擔心她，她總是很開朗。哈哈。";
 		next;
 		mes "[Historian Magnifier]";
-		mes "You look like you have a lot on your mind... Your face is full of curiosity and questions.";
+		mes "你看起來心事重重……臉上滿是好奇與疑問。";
 		next;
 		mes "[Historian Magnifier]";
-		mes "So, did you read the whole story that I have prepared?";
+		mes "那麼，我準備的故事你都讀完了嗎？";
 		next;
-		switch(select("Not yet.:I read all the stories.")) {
+		switch(select("還沒。:我已經全部讀完了。")) {
 		case 1:
 			mes "[Historian Magnifier]";
-			mes "Sheesh~ I prepared these stories for you carefully, but you didn't bother to check anything out did you?";
+			mes "唉～我可是很用心替你準備這些故事，你卻連看都沒看，對吧？";
 			next;
 			mes "[Historian Magnifier]";
-			mes "It would be better if you returned after reading all of them. That's very basic data of what we should do for the future.";
+			mes "等你全部讀完再回來比較好。這些都是我們規劃未來時必須掌握的基本資料。";
 			close;
 		case 2:
 			mes "[Historian Magnifier]";
-			mes "Hm, good job. Maybe I don't need to check anything else, right?";
+			mes "嗯，做得好。也許我不必再確認其他事情了，對吧？";
 			next;
 			mes "[Historian Magnifier]";
-			mes "I sent you to figure out which basic materials will be needed for the jobs ahead of us. You should bring research reports...";
+			mes "我派你去調查接下來的工作需要哪些基本材料。你應該帶回研究報告……";
 			next;
 			mes "[Historian Magnifier]";
-			mes "You might complain about why I didn't bring any myself... That's because I trust your abilities, don't ever take anything for granted.";
+			mes "你或許會抱怨我為什麼不親自帶資料來……那是因為我相信你的能力，別把任何事都視為理所當然。";
 			next;
 			mes "[Historian Magnifier]";
-			mes "But a while ago, while you were tranferring reports from Commander Agip to the mainland, you lost those reports... remember?";
+			mes "不過前陣子，你把 Agip 指揮官的報告送往大陸時，弄丟了那些文件……還記得嗎？";
 			next;
 			mes "[Historian Magnifier]";
-			mes "So far, nothing's come up... Was it that somebody attacked you?";
+			mes "到目前為止都沒有任何消息……難道有人襲擊了你？";
 			next;
 			mes "[Historian Magnifier]";
-			mes "Somehow, the truth will come out, but we should be careful of shocking the natives if we go there unannounced and they're not prepared for our arrival.";
+			mes "真相總有一天會水落石出，但如果我們未經通知就前往，讓當地居民在毫無準備的情況下受到驚嚇，還是得小心處理。";
 			next;
 			mes "[Historian Magnifier]";
-			mes "I've talked too much... Anyway, as you know through my report, you've found a great thing!";
+			mes "我說得太多了……總之，正如你從我的報告中得知的，你發現了不得了的事！";
 			next;
 			mes "[Historian Magnifier]";
-			mes "Firstly, we should find out more about the place. I expect we can, but... we can't do much without help from others.";
+			mes "首先，我們應該進一步了解那個地方。我相信可以做到，但……沒有其他人的協助，我們也無法做太多。";
 			next;
 			mes "[Historian Magnifier]";
-			mes "I have heard about recent expeditions of adventurers that have tried to contact the tribes... Have you heard anything about this?";
+			mes "我聽說最近有冒險者遠征隊試圖與那些部族接觸……你有聽說相關消息嗎？";
 			next;
 			mes "[Historian Magnifier]";
-			mes "Anyway, let's try to contact them first, to be clear about any caves or treasures.";
+			mes "總之，我們先試著與他們接觸，弄清楚洞窟或寶藏的相關情報。";
 			next;
 			mes "[Historian Magnifier]";
-			mes "For now, you try to contact the Sapha and Laphine tribes, and try to extract information from them.";
+			mes "目前你先試著接觸薩帕族與拉菲涅族，從他們那裡取得情報。";
 			next;
 			mes "[Historian Magnifier]";
-			mes "I'll also keep searching here. If you find anything, come back and let me know.";
+			mes "我也會繼續在這裡搜尋。如果你有任何發現，記得回來告訴我。";
 			set ins_nyd,5;
 			close;
 		}
 	} else if ((ins_nyd == 5) || (ins_nyd == 51) || (ins_nyd == 52)) {
-		mes "Okay, let's try to contact them first, to be clear about any caves or treasures.";
+		mes "好吧，我們先試著與他們接觸，弄清楚洞窟或寶藏的相關情報。";
 		next;
 		mes "[Historian Magnifier]";
-		mes "For now, you try to contact the Sapha and Laphine tribes, and try to extract more information.";
+		mes "目前你先試著接觸薩帕族與拉菲涅族，設法取得更多情報。";
 		next;
 		mes "[Historian Magnifier]";
-		mes "I'll also keep searching here. If you find anything, come back and let me know.";
+		mes "我也會繼續在這裡搜尋。如果你有任何發現，記得回來告訴我。";
 		close;
 	} else if ((ins_nyd == 61) || (ins_nyd == 62)) {
-		mes "Ah, you've come at a proper time. I found a curious thing while looking for reports from Arunafeltz.";
+		mes "啊，你來得正好。我在尋找阿盧納貝茲的報告時，發現了一件奇怪的事。";
 		next;
 		mes "[Historian Magnifier]";
-		mes "Right now, we are standing on part of one of the roots of the World Tree Yggdrasil.";
+		mes "我們現在正站在世界樹 Yggdrasil 的其中一條根部上。";
 		next;
 		mes "[Historian Magnifier]";
-		mes "This spot is connected to World Tree by the root. I think we can expect confrontations between the Sapha and Laphine here eventually, don't you think?";
+		mes "這個地方透過根部與世界樹相連。我想薩帕族與拉菲涅族遲早會在這裡發生衝突，你不這麼認為嗎？";
 		next;
 		mes "[Historian Magnifier]";
-		mes "As I expected, the cave is the entrance to go to one of Yggdrasil's roots...";
+		mes "果然不出我所料，這座洞窟就是通往 Yggdrasil 其中一條根部的入口……";
 		next;
 		mes "[Historian Magnifier]";
-		mes "Did you find anything about the Sapha and Laphine?";
+		mes "你找到關於薩帕族與拉菲涅族的情報了嗎？";
 		next;
 		mes "...";
 		next;
 		mes "... ...";
 		next;
 		mes "[Historian Magnifier]";
-		mes "Both sides act ambiguously, so... I'm getting worried...";
+		mes "雙方的態度都很曖昧，所以……我開始擔心了……";
 		next;
 		mes "[Historian Magnifier]";
-		mes "The two tribes have some trouble amongst their top leaders. It's not anything official, but...";
+		mes "兩個部族的高層之間似乎有些問題。雖然還沒有正式消息，但……";
 		next;
 		mes "[Historian Magnifier]";
-		mes "Let's report to Commander Agip about the situation so far. Then, we wait on his decision.";
+		mes "我們先向 Agip 指揮官報告目前的情況，再等候他的決定。";
 		set ins_nyd,7;
 		close;
 	} else if ((ins_nyd == 7) || (ins_nyd == 8)) {
-		mes "Report to Commander Hibba Agip about what we have discovered, since time is dependent on his decision.";
+		mes "將我們的發現報告給 Hibba Agip 指揮官，後續行動取決於他的決定。";
 		close;
 	} else if ((ins_nyd == 121) || (ins_nyd == 122) || (ins_nyd == 131) || (ins_nyd == 132) || (ins_nyd ==14)) {
-		mes "So that's how it is... we were right about some parts of it... it's called the Guardian's Nest.";
+		mes "原來如此……我們有些推測是正確的……那裡被稱為守護者的巢穴。";
 		next;
 		mes "[Historian Magnifier]";
-		mes "We have gained a large amount of knowledge today, but...";
+		mes "今天我們獲得了大量情報，但是……";
 		next;
 		mes "[Historian Magnifier]";
-		mes "What we have figured out... how is it going to influence mankind? It's so unpredictable...";
+		mes "我們所發現的真相……究竟會如何影響人類？一切都難以預料……";
 		next;
 		mes "[Historian Magnifier]";
-		mes "This is only the beginning...we will be quite busy from now on.";
+		mes "這只是開始……從現在起，我們會非常忙碌。";
 		next;
 		mes "[Historian Magnifier]";
-		mes "First, report to Commander Agip, then act according to the situation. Let me organize my research findings...";
+		mes "首先向 Agip 指揮官報告，再依照情況採取行動。讓我先整理研究成果……";
 		close;
 	} else {
-		mes "Sure, the mainland also has lots of interesting adventures... Hello, I am Magnifier, a historian dispatched from the Prontera royal court.";
+		mes "沒錯，大陸上也有許多有趣的冒險……你好，我是 Magnifier，受普隆德拉王室派遣的歷史學家。";
 		next;
 		mes "[Historian Magnifier]";
-		mes "Finding another line of work might make for a really worthy job, but only a historian gets to know the world over..";
+		mes "或許轉換跑道也能找到不錯的工作，但只有歷史學家才能真正了解整個世界……";
 		next;
 		mes "[Historian Magnifier]";
-		mes "How this world is organized... and the way of the future! With our studies of the past and present we can predict what is to come.";
+		mes "這個世界如何形成……以及未來將走向何方！透過研究過去與現在，我們就能預測即將發生的事。";
 		next;
 		mes "[Historian Magnifier]";
-		mes "We are expecting a lot from you, expert adventurer. So, if you find anything... just tell me.";
+		mes "我們對你寄予厚望，能幹的冒險者。如果你發現任何事情……請務必告訴我。";
 		close;
 	}
 }
@@ -411,184 +411,184 @@ prt_in,171,94,3	script	Assistant Naomi#edq	893,3,3,{
 	mes "[Assistant Naomi]";
 	set .@name$,strcharinfo(0);
 	if (ins_nyd == 3) {
-		mes "The doctor never ever tries to come back, and there're too many things to do... How can I do it all...";
+		mes "博士一直不肯回來，而且還有太多事情要處理……我怎麼可能全部做完……";
 		next;
 		mes "[Assistant Naomi]";
-		mes "Hey, you. Please move these books. Put them into shelf 3 row B.";
+		mes "嘿，你。把這些書搬到第三號書架 B 排。";
 		next;
 		mes "["+.@name$+"]";
 		mes "Ah...um..I...am...";
 		next;
 		mes "[Assistant Naomi]";
-		mes "Don't you see I am too busy? Don't hesitate. Just do it.";
+		mes "沒看到我忙得不可開交嗎？別猶豫，快去做。";
 		next;
-		switch(select("Look busy, and take a step back.:Help her just this once.")) {
+		switch(select("裝作很忙，然後退到一旁。:這次就幫她一下吧。")) {
 		case 1:
 			mes "[Assistant Naomi]";
-			mes "Gosh! Where is-? Where did-? Ugh! It's so difficult!";
+			mes "天啊！在哪裡——？放到哪裡——？唉！真是太難了！";
 			close;
 		case 2:
 			mes "[Assistant Naomi]";
-			mes "Ah... if you're done moving those, then these should go in shelf 3 row B.";
+			mes "啊……如果你已經搬完那些書，這些就放到第三號書架 B 排。";
 			next;
 			mes "["+.@name$+"]";
-			mes "Ah...I...see...";
+			mes "啊……我……明白了……";
 			next;
 			mes "[Assistant Naomi]";
-			mes "Now, I am almost done... Who are you? Are you a new assistant to Dr. Magnifier?";
+			mes "現在我差不多完成了……你是誰？你是 Magnifier 博士的新助手嗎？";
 			next;
 			mes "["+.@name$+"]";
-			mes "He asked me to bring some reports. Didn't he say anything?";
+			mes "他請我帶一些報告過來。他沒有跟你說嗎？";
 			next;
 			mes "[Assistant Naomi]";
-			mes "Hmm... I haven't seen him in over a year! What's he doing now?";
+			mes "嗯……我已經一年多沒見到他了！他現在在做什麼？";
 			next;
 			mes "["+.@name$+"]";
-			mes "He said that he would send a message to you... didn't you get it?";
+			mes "他說會寄訊息給你……你沒有收到嗎？";
 			next;
 			mes "[Assistant Naomi]";
-			mes "Message? ...Let's see... I never expected him to write a message...";
+			mes "訊息？……讓我看看……我真沒想到他會寫信……";
 			next;
 			mes "[Assistant Naomi]";
-			mes "I will check the mailbox, wait a minute. If you get bored read those books.";
+			mes "我去查看信箱，等我一下。如果你覺得無聊，可以讀讀那些書。";
 			next;
 			mes "...";
 			next;
 			mes "... ...";
 			next;
-			mes "It's too messy due to lots of stacked books and files. Dr. Magnifier looks like he has a ton of reports.";
+			mes "堆積如山的書籍與文件讓這裡顯得十分凌亂。Magnifier 博士似乎有大量報告要處理。";
 			next;
 			mes "["+.@name$+"]";
-			mes "'Birth of the World', 'The Fiction of Odin's Myth', 'God's Battle Then After', 'Dreams of the Tribes'. There are a variety of books...";
+			mes "《世界的誕生》、《奧丁神話的傳說》、《諸神之戰及其後續》、《部族之夢》。這裡有各式各樣的書……";
 			next;
 			mes "...";
 			next;
 			mes "[Assistant Naomi]";
-			mes "Oh, sorry I took so long. There was too much mail, so it took me a while to find stuff.";
+			mes "哦，抱歉讓你久等了。信件實在太多，我花了一點時間才找到資料。";
 			next;
 			mes "[Assistant Naomi]";
-			mes "He has sent me mail over 20 times. I did not know that...";
+			mes "他竟然寄信給我超過 20 次。我完全不知道……";
 			next;
 			mes "[Assistant Naomi]";
-			mes "Ah, here's the message about you. He's said to share the information on research and reports.";
+			mes "啊，這裡有一封提到你的訊息。他說要與你分享研究資訊和報告。";
 			next;
 			mes "["+.@name$+"]";
-			mes "What is the Doctor's area of expertise?";
+			mes "博士的專業領域是什麼？";
 			next;
 			mes "[Assistant Naomi]";
-			mes "Ever since 5 years ago, he has been curious about how the world started, and so he began his search for the God of creation.";
+			mes "從五年前開始，他就對世界的起源感到好奇，於是展開尋找創世神的研究。";
 			next;
 			mes "[Assistant Naomi]";
-			mes "He researches combat between Odin and the Gods, and about the Gods' origins and life.";
+			mes "他研究奧丁與諸神之間的戰鬥，以及諸神的起源與生命。";
 			next;
 			mes "["+.@name$+"]";
-			mes "So, did he already know that the Rebirth of Satan Morocc has occured before?";
+			mes "所以，他早就知道撒旦夢羅克曾經復活過嗎？";
 			next;
 			mes "[Assistant Naomi]";
-			mes "I can't be sure, but he thought someday it would occur. It broke out earlier than he expected though.";
+			mes "我不敢確定，但他認為這件事遲早會發生。只是實際發生的時間比他預期得更早。";
 			next;
 			mes "["+.@name$+"]";
-			mes "But Rune-Midgarts approved this research?";
+			mes "可是盧恩米德加茲王國批准這項研究了嗎？";
 			next;
 			mes "[Assistant Naomi]";
-			mes "Our academics are not a religion. And they too have curiosity about this world's history.";
+			mes "我們的學術研究並不屬於宗教範疇，而且學者們也對這個世界的歷史充滿好奇。";
 			next;
 			mes "[Assistant Naomi]";
-			mes "The combat of Odin vs. the Gods, and the God's sons and their purpose... The Doctor has researched this his whole life.";
+			mes "奧丁與諸神的戰鬥、神之子以及他們的目的……博士一生都在研究這些事情。";
 			next;
 			mes "["+.@name$+"]";
-			mes "But those reports haven't come out yet. Have they?";
+			mes "不過那些報告還沒有公開，對吧？";
 			next;
 			mes "[Assistant Naomi]";
-			mes "That's why he sent you here. By the way, this isn't the first time I've heard this.";
+			mes "所以他才派你來這裡。順帶一提，這不是我第一次聽到這些事。";
 			next;
 			mes "[Assistant Naomi]";
-			mes "After the establishment of the Rune-Midgarts Kingdom and Arunafeltz, the rumors have spread in secret about their tribes, myths, etc.";
+			mes "盧恩米德加茲王國與阿盧納貝茲共和國成立後，關於那些部族、神話等傳聞便悄悄流傳開來。";
 			next;
 			mes "[Assistant Naomi]";
-			mes "Anyway, I should make sure that you read all these books, and I'll just keep doing my work.";
+			mes "總之，我得確認你把這些書都讀完，我也要繼續工作了。";
 			next;
 			mes "["+.@name$+"]";
-			mes "Shouldn't I have filed the books?";
+			mes "我不是應該把書歸檔嗎？";
 			next;
 			mes "[Assistant Naomi]";
-			mes "The Doctor said he will pick up the books through another person. Besides, don't you need the basic information on what to do?";
+			mes "博士說他會請別人來取書。此外，你不是也需要先了解基本情況嗎？";
 			next;
 			mes "[Assistant Naomi]";
-			mes "Before you go back to the Doctor, you had better read these books. So, I will go back to work.";
+			mes "回去找博士之前，你最好先讀完這些書。那麼，我要繼續工作了。";
 			set ins_nyd,4;
 			close;
 		}
 	} else if (ins_nyd == 4) {
-		mes "Browse around, to take a look at the books.";
+		mes "四處看看這些書。";
 		next;
-		switch(select("Discovery of Heterogeneity:Report of Indigenous Tribes")) {
+		switch(select("異質世界的發現：原住民族報告")) {
 		case 1:
-			mes "Satan Morocc has known that he didn't resurrect normally or by himself.";
+			mes "撒旦夢羅克並非以正常方式自行復活，這件事早已為人所知。";
 			next;
-			mes "Continuously, adventurers from Rune-Midgarts have attacked him and he is slowly losing his power. He would need more time to resurrect completely.";
+			mes "盧恩米德加爾特的冒險者不斷攻擊他，使他的力量逐漸衰退。他需要更多時間才能完全復活。";
 			next;
-			mes "Satan Morocc stopped to destroy the city of Morocc, turning it into a ruined desert, then started to rip the world apart.";
+			mes "撒旦夢羅克停止摧毀夢羅克城，將它化為荒蕪沙漠，接著開始撕裂世界。";
 			next;
-			mes "Satan Morocc was worried about those who would give chase, so he created Morocc clones to keep watch behind him.";
+			mes "撒旦夢羅克擔心有人追擊，於是創造了夢羅克分身，替他監視後方。";
 			next;
-			mes "Modeled after Morocc, their appearance made it difficult to go around the time-space gap.";
+			mes "這些分身以夢羅克為原型，外觀相似，使人難以穿越時空裂縫。";
 			next;
-			mes "Still the adventurers gave chase. They came from all over the world, trying to approach the Dimensional Gorge.";
+			mes "然而冒險者仍然緊追不捨。他們從世界各地前來，試圖接近次元裂縫。";
 			next;
-			mes "The reports of these adventurers have been sent to representatives of all kingdoms, and an expedition team has been created to find out more information.";
+			mes "這些冒險者的報告已送交各王國代表，並成立了一支遠征隊以取得更多情報。";
 			next;
-			mes "The scientists of Schwarzwald created a combination metal, using fragments of metals found in the dimensional gorge.";
+			mes "斯卡雷特的科學家利用次元裂縫中發現的金屬碎片，製造出一種合金。";
 			next;
-			mes "The Schwarzwald Republic requested approval to find the source of the new metal, and since Rune-Midgarts couldn't complete the test themselves, they finally accepted.";
+			mes "斯卡雷特共和國申請調查這種新金屬的來源；由於盧恩米德加茲王國無法自行完成測試，最後同意了這項申請。";
 			next;
-			mes "They associated together to gather volunteers. The Assassin Guild was the first to volunteer.";
+			mes "他們聯合起來招募志願者，而 Assassin 公會是第一個報名的團體。";
 			next;
-			mes "The Assassins have a terrible past with Satan Morocc, so they gathered 18 members to chase him down.";
+			mes "刺客們與撒旦夢羅克有著一段慘痛的過往，因此集結了 18 名成員追捕他。";
 			next;
-			mes "About 3 hours later, all 18 members returned without any problem, and each man and woman shared the information that they had collected.";
+			mes "大約三小時後，18 名成員全都平安返回，並分享各自收集到的情報。";
 			next;
-			mes "They had discovered another world with a definitively different nature and environment. And indeed, people could also live there.";
+			mes "他們發現了另一個自然環境截然不同的世界，而且確實有人居住在那裡。";
 			next;
-			mes "The most surprising thing is the flow of time. The 18 assassins had stayed for about 2 weeks in there, yet they returned within 3 hours after departing.";
+			mes "最令人驚訝的是時間流速。18 名刺客在那裡待了約兩週，卻在出發後三小時內就返回了。";
 			next;
-			mes "The last thing to be tested... was to send adventurers who volunteered to explore the new world.";
+			mes "最後一項測試……就是派遣自願參加的冒險者前往探索新世界。";
 			next;
-			mes "There was a flood of adventurer applications. Lots of volunteers disappeared over the dimensional gorge, and they brought back new data.";
+			mes "冒險者的報名申請大量湧入。許多志願者穿越次元裂縫消失在另一端，並帶回新的資料。";
 			next;
-			mes "The new world could support 3 completely different eco-systems dependant upon the race of people that lived there.";
+			mes "新世界能夠支援三種截然不同的生態系統，取決於居住在那裡的種族。";
 			next;
-			mes "The heterogenous phenomenon needed to be studied thoroughly and carefully in order to under the relationship between thair world and ours.";
+			mes "我們必須徹底且謹慎地研究這種異質現象，才能了解他們的世界與我們的世界之間的關係。";
 			next;
-			mes "Just when it was expected to be impossible to travel into a different world, the first page of a new chapter was opened.";
+			mes "就在大家以為不可能前往另一個世界時，新的篇章終於揭開序幕。";
 			close;
 		case 2:
-			mes "Long ago, there wasn't a sun, moon, or stars; just empty earth... and Ymir was born. Then, by making sons, Ymir grew.";
+			mes "很久以前，世界沒有太陽、月亮或星星，只有一片空無的大地……接著 Ymir 誕生了，並孕育出子嗣。";
 			next;
-			mes "But, his sons grew as well and he was killed by Odin, Vili, and Ve; 3 brothers, Gods, that attacked from different sides.";
+			mes "然而，他的子嗣也逐漸成長，最後由三兄弟——諸神 Odin、Vili 與 Ve——從不同方向發動攻擊，殺死了他。";
 			next;
-			mes "At that time of Ymir's fall his blood flooded the world... killing all in it's path.";
+			mes "Ymir 倒下時，他的鮮血淹沒了整個世界……沿途吞噬一切生命。";
 			next;
-			mes "Only Hvergelmir of the Sapha tribe escaped from this flooding of blood. And he swore vengeance in Jotunheim, which is covered with foggy snow.";
+			mes "只有薩帕族的 Hvergelmir 從血海中逃脫。他在終年霧雪覆蓋的 Jotunheim 發誓復仇。";
 			next;
-			mes "Currently, one of the Sapha tribe has been discovered from beyond the Dimensional Gorge.";
+			mes "如今，次元裂縫的另一端發現了薩帕族的蹤跡。";
 			next;
-			mes "Other than the Sapha tribe, there was another tribe beyond the time-space gap, known as the Laphine.";
+			mes "除了薩帕族，時空裂縫的另一端還有另一個部族，名為拉菲涅族。";
 			next;
-			mes "The Laphine tribes gathered as well for an expedition to explore the time-space gap and figure out the World Tree's strange symptoms and perharps a cure method.";
+			mes "拉菲涅族也組成遠征隊探索時空裂縫，試圖找出世界樹異常的原因，以及可能的治療方法。";
 			next;
-			mes "The Laphine tribe was charged with the management of Yggdrasil, to establish their lands close to Asgard, and to protect the balance of Yggdrasil's magic power.";
+			mes "拉菲涅族負責管理 Yggdrasil，在 Asgard 附近建立領地，並維護 Yggdrasil 魔力的平衡。";
 			next;
-			mes "The Laphine tribe has never contacted anyone outside of Asgard. But since they found that Yggdrasil's power if weakening...";
+			mes "拉菲涅族從未與 Asgard 以外的人接觸。但自從他們發現 Yggdrasil 的力量正在衰弱……";
 			next;
-			mes "They have declared they will attend to the high courts for the first time in 1000 human years, since the end of the battles of Gods vs. Magicians.";
+			mes "自諸神與魔法師之戰結束以來，經過人類的一千年，他們首次宣布將出席高等議會。";
 			close;
 		}
 	} else {
-		mes "The doctor never ever tries to come back, and there're too many things to do... How can I do it all...";
+		mes "博士一直不肯回來，而且還有太多事情要處理……我怎麼可能全部做完……";
 		next;
 		mes "[Assistant Naomi]";
-		mes "Don't you see that I'm too busy? Don't dawdle, just go!";
+		mes "沒看到我忙得不可開交嗎？別磨蹭，快去！";
 		close;
 	}
 }
@@ -596,55 +596,55 @@ prt_in,171,94,3	script	Assistant Naomi#edq	893,3,3,{
 splendide,198,178,3	script	Grumbling Soldier#edq	447,3,3,{
 	mes "[Grumbling Soldier]";
 	if (isequipped(2782) == 1) {
-		mes "Nowadays, the world has turned unstable. I can't even fly comfortably anymore.";
+		mes "如今世界變得動盪不安，我連飛行都無法安心。";
 		next;
 		if (ins_nyd == 5) {
-			switch(select("What's with the cave up north?:Who are the Sapha tribesmen?:Hmm. We can talk later.")) {
+			switch(select("北方的洞窟是怎麼回事？:薩帕族是什麼人？:嗯，我們晚點再談。")) {
 			case 1:
 				mes "[Grumbling Soldier]";
-				mes "What? If you wander around there... you might return with injuries.";
+				mes "什麼？如果你在那附近徘徊……可能會受傷回來。";
 				next;
 				mes "[Grumbling Soldier]";
-				mes "I don't know exactly how to explain it, but it's like it has a bad mood. There are lots of terrible monsters there.";
+				mes "我不知道該怎麼形容，但那裡的氣氛很糟。裡面有許多可怕的魔物。";
 				next;
 				mes "[Grumbling Soldier]";
-				mes "They whisper to each other, so... something is there... But I don't care...";
+				mes "他們彼此低聲交談，所以……那裡一定有什麼……不過我才不在乎……";
 				next;
 				mes "[Grumbling Soldier]";
-				mes "Might be... those Sapha tribesmen have dug in the cave before... They do have a special talent for digging.";
+				mes "也許……那些 Sapha 族人以前曾在洞窟裡挖掘過……他們確實特別擅長挖掘。";
 				set ins_nyd,51;
 				close;
 			case 2:
 				mes "[Grumbling Soldier]";
-				mes "Oh! It is because of them that we have been living here, a lowdown and dirty city, for over one hundred years.";
+				mes "哦！就是因為他們，我們才在這座骯髒又破敗的城市裡生活了一百多年。";
 				next;
 				mes "[Grumbling Soldier]";
-				mes "They don't care if there's trouble with the Yggdrasil.";
+				mes "他們根本不在乎 Yggdrasil 是否出了問題。";
 				next;
 				mes "[Grumbling Soldier]";
-				mes "They are surely full of bad ideas, so... they have destroyed the Yggdrasil's root.";
+				mes "他們肯定滿腦子壞主意……所以才破壞了 Yggdrasil 的根部。";
 				next;
 				mes "[Grumbling Soldier]";
-				mes "We are here to make sure that the Sapha don't make things worse.";
+				mes "我們留在這裡，就是為了確保薩帕族不會讓情況更加惡化。";
 				close;
 			case 3:
 				close;
 			}
 		} else {
 			mes "[Grumbling Soldier]";
-			mes "Nowadays, the world has turned unstable. I can't even fly comfortably anymore.";
+			mes "如今世界變得動盪不安，我連飛行都無法安心。";
 			next;
 			mes "[Grumbling Soldier]";
-			mes "What can you expect when Manuk giants start to dig into the world to destroy the Yggdrasil...";
+			mes "當 Manuk 巨人開始挖掘世界、企圖摧毀 Yggdrasil 時，你還能期待什麼呢……";
 			next;
 			mes "[Grumbling Soldier]";
-			mes "And the worst thing is... that strange things are strutting along the streets of the towns...";
+			mes "最糟糕的是……那些奇怪的東西竟然在城鎮街道上大搖大擺地走著……";
 			next;
 			mes "[Grumbling Soldier]";
-			mes "Yes, you... What do you think about the way the government is handling this...?";
+			mes "是你啊……你覺得政府處理這件事的方式如何……？";
 			next;
 			mes "[Grumbling Soldier]";
-			mes "Although they ignore your track record, still, one should be careful...";
+			mes "雖然他們不在乎你的過往紀錄，但還是得小心行事……";
 			close;
 		}
 	} else {
@@ -656,52 +656,52 @@ splendide,198,178,3	script	Grumbling Soldier#edq	447,3,3,{
 splendide,240,164,3	script	Sighing Soldier#edq	461,3,3,{
 	mes "[Sighing Soldier]";
 	if (isequipped(2782) == 1) {
-		mes "When will we be finished with this combat with the Sapha? Ugghhhh...";
+		mes "我們到底何時才能結束與薩帕族的戰鬥？唉……";
 		next;
 		if (ins_nyd == 5) {
-			switch(select("What's with the cave up north?:Who are the Sapha tribesmen?:Hmm. We can talk later.")) {
+			switch(select("北方的洞窟是怎麼回事？:薩帕族是什麼人？:嗯，我們晚點再談。")) {
 			case 1:
 				mes "[Sighing Soldier]";
-				mes "Well... I'm not sure, but we have avoided going to that area.";
+				mes "嗯……我不太清楚，但我們一直避免前往那個區域。";
 				next;
 				mes "[Sighing Soldier]";
-				mes "Sometimes, the dispatched researchers hang around here... I feel bad that there's nothing to see... without any reason...";
+				mes "有時候派來的研究員會在這裡徘徊……我覺得很抱歉，因為這裡根本沒什麼好看的……也不知道為什麼……";
 				next;
 				mes "[Sighing Soldier]";
-				mes "But the command officers make sure that there's something hidden in there.";
+				mes "不過指揮官們確信那裡藏著某些東西。";
 				next;
 				mes "[Sighing Soldier]";
-				mes "We don't know if the monsters there are strong, so we never checked it out. But on a personal level, nobody wants to go there...";
+				mes "我們不知道那裡的魔物有多強，所以從未去調查。但就個人而言，沒有人想去那裡……";
 				set ins_nyd,51;
 				close;
 			case 2:
 				mes "[Sighing Soldier]";
-				mes "I don't know what others think about it... but we've had some trouble with our attitude against the Sapha tribes.";
+				mes "我不知道其他人怎麼想……但我們對待薩帕族的態度確實有些問題。";
 				next;
 				mes "[Sighing Soldier]";
-				mes "We didn't try to solve the problems with talk. We attacked them first.";
+				mes "我們沒有試著透過談判解決問題，反而先對他們發動攻擊。";
 				next;
 				mes "[Sighing Soldier]";
-				mes "Maybe... our command officers don't want to accept other species different than us...";
+				mes "也許……我們的指揮官不願接受與我們不同的種族……";
 				next;
 				mes "[Sighing Soldier]";
-				mes "Don't misunderstand... Recently, we have talked about your particular species and our commanders feel grateful to you.";
+				mes "別誤會……最近我們談到你們這個種族時，指揮官們其實對你們心懷感激。";
 				next;
 				mes "[Sighing Soldier]";
-				mes "Anyway... I'm just exhausted during this useless and nerve-wracking situation... Sigh.";
+				mes "總之……這種毫無意義又令人神經緊繃的局面，讓我精疲力盡……唉。";
 				close;
 			case 3:
 				close;
 			}
 		} else {
 			mes "[Sighing Soldier]";
-			mes "When will we be finished with this combat with the Sapha? Ugghhhh...";
+			mes "我們到底何時才能結束與薩帕族的戰鬥？唉……";
 			next;
 			mes "[Sighing Soldier]";
-			mes "Frankly, I don't think of you or any Sapha is our enemy. Sigh...";
+			mes "坦白說，我不認為你或任何薩帕族人是我們的敵人。唉……";
 			next;
 			mes "[Sighing Soldier]";
-			mes "Is there no way to resolve this by communicating? There's no meaning in useless combat! Geez.";
+			mes "難道不能透過溝通解決嗎？毫無意義的戰鬥根本沒有價值！真是的。";
 			close;
 		}
 	} else {
@@ -714,212 +714,212 @@ spl_in01,109,60,3	script	Commander Lebiordirr#edq	435,3,3,{
 	mes "[Commander Lebiordirr]";
 	if (isequipped(2782) == 1) {
 		if (ins_nyd == 51) {
-			mes "Are you...? Are you the one collecting information from my soldiers...?";
+			mes "你是……那個向我的士兵蒐集情報的人嗎……？";
 			next;
 			mes "[Commander Lebiordirr]";
-			mes "You should be cautious. Our tribe has respected the existence of you humans but...";
+			mes "你應該小心。我們的部族一直尊重你們人類的存在，但是……";
 			next;
 			mes "[Commander Lebiordirr]";
-			mes "I've taken a great risk in allowing you in here. So be wary.";
+			mes "讓你進來這裡，我可是冒了很大的風險。所以你要謹慎行事。";
 			next;
 			mes "[Commander Lebiordirr]";
-			mes "Don't attract too much attention because that would make your people look bad.";
+			mes "不要引起太多注意，否則會讓你們的人也受到牽連。";
 			next;
 			mes "[Commander Lebiordirr]";
-			mes "Now, we don't need to talk much about this, so just go back where you came from.";
+			mes "好了，我們不必多談這件事，你就回到原本的地方去吧。";
 			next;
 			mes "[Commander Lebiordirr]";
-			mes "Unless you have any messages for me...? Your face says you do...";
+			mes "除非你有什麼話要轉告我……？看你的表情似乎有……";
 			next;
-			if(select("No. Nothing. We can talk later.:I intend to stay. For good reasons.")==1) close;
+			if(select("沒有，沒什麼。我們晚點再談。:我打算留下來，有充分的理由。")==1) close;
 			mes "[Splendide Guard]";
-			mes "Sir, I can drag this pest out right now.";
+			mes "長官，我現在就把這個麻煩傢伙拖出去。";
 			next;
 			mes "[Commander Lebiordirr]";
-			mes "No. Let's hear an explanation. Good? Now, if you want...";
+			mes "不，先聽聽他的解釋。好了嗎？那麼，如果你想……";
 			next;
 			mes "[Commander Lebiordirr]";
-			mes "I have known that, recently, time has broken... so, you're here exploring for a solution, no?";
+			mes "我知道最近時間出現了異常……所以你是來這裡尋找解決方法的，對吧？";
 			next;
 			mes "[Commander Lebiordirr]";
-			mes "Our tribe has respected you, so just forget about the searching and exploring around here.";
+			mes "我們部族一直尊重你，所以請忘掉在這附近搜尋和探索的事。";
 			next;
 			mes "[Commander Lebiordirr]";
-			mes "I heard that you are to search for any treasure in the closed cave to the north.";
+			mes "我聽說你要前往北方封閉的洞窟，尋找裡面的寶藏。";
 			next;
 			mes "[Commander Lebiordirr]";
-			mes "That place is banned by order of the Laphine tribe. So, people can't just go there without permission.";
+			mes "那個地方是拉菲涅族下令封鎖的。任何人都不能未經許可擅自前往。";
 			next;
 			mes "[Commander Lebiordirr]";
-			mes "If you can't follow this rule, I will stop associating with you and ban all of your people from here.";
+			mes "如果你不遵守這項規定，我就會中止與你們的往來，並禁止你們所有人進入這裡。";
 			next;
 			mes "[Commander Lebiordirr]";
-			mes "We still have an unstable relationship with the Sapha, we usually don't worry about outsiders.";
+			mes "我們與薩帕族的關係仍不穩定，通常不會特別理會外來者。";
 			next;
 			mes "[Commander Lebiordirr]";
-			mes "Now, if you understand this, inform your friends.";
+			mes "如果你明白了，就把這件事告訴你的同伴。";
 			set ins_nyd,61;
 			close;
 		} else if (ins_nyd == 61) {
-			mes "If you can't follow this rule, I will stop associating with you and ban all of your people from here.";
+			mes "如果你不遵守這項規定，我就會中止與你們的往來，並禁止你們所有人進入這裡。";
 			next;
 			mes "[Commander Lebiordirr]";
-			mes "We still have an unstable relationship with the Sapha, we usually don't worry about outsiders.";
+			mes "我們與薩帕族的關係仍不穩定，通常不會特別理會外來者。";
 			next;
 			mes "[Commander Lebiordirr]";
-			mes "Now, if you understand this, inform your friends.";
+			mes "如果你明白了，就把這件事告訴你的同伴。";
 			close;
 		} else if (ins_nyd == 81) {
-			mes "Why have you come back, outsider?";
+			mes "外來者，你為什麼又回來了？";
 			next;
-			select("To ask the Laphines about exploring...");
+			select("詢問 Laphine 關於探索的事……");
 			mes "[Commander Lebiordirr]";
-			mes "Exploring what? Choose your words wisely?";
-			next;
-			mes "[Commander Lebiordirr]";
-			mes "Do we not understand each other? What do you want?";
-			next;
-			select("I must explore the cave.");
-			mes "[Commander Lebiordirr]";
-			mes "That means... that you are ignoring my warning? Is this your decision or are you just following orders?";
-			next;
-			select("I'm just following orders");
-			mes "[Commander Lebiordirr]";
-			mes "Are you trying to insult me on purpose, outsider?";
+			mes "探索什麼？說話最好謹慎一點。";
 			next;
 			mes "[Commander Lebiordirr]";
-			mes "Why do you want to explore? It better be a very good reason.";
+			mes "我們是不是沒有溝通清楚？你到底想要什麼？";
 			next;
-			select("It's about Dr. Magnifier's report...");
+			select("我必須探索那座洞窟。");
 			mes "[Commander Lebiordirr]";
-			mes "So... What do I care about an outsider's report?";
+			mes "也就是說……你打算無視我的警告？這是你自己的決定，還是只是在服從命令？";
 			next;
+			select("我只是在奉命行事");
 			mes "[Commander Lebiordirr]";
-			mes "To protect the Yggdrasil! That's the Laphine's fate. Can you say that about yourself?";
-			next;
-			mes "[Commander Lebiordirr]";
-			mes "Do you have any proof of your birth with Odin and Yggdrasil's blessings?";
+			mes "外來者，你是故意要羞辱我嗎？";
 			next;
 			mes "[Commander Lebiordirr]";
-			mes "I shouldn't say anymore. Please don't take this as being rude but, please go now!";
+			mes "你為什麼想要探索？最好有個充分的理由。";
 			next;
-			select("Then I'll ask the Sapha for help.");
+			select("是關於 Magnifier 博士的報告……");
 			mes "[Commander Lebiordirr]";
-			mes "What are you talking about, outsider?";
+			mes "所以呢……外來者的報告關我什麼事？";
+			next;
+			mes "[Commander Lebiordirr]";
+			mes "為了保護 Yggdrasil！那是拉菲涅族的使命。你也能這麼說自己嗎？";
+			next;
+			mes "[Commander Lebiordirr]";
+			mes "你有任何證據能證明自己受到 Odin 與 Yggdrasil 的祝福而誕生嗎？";
+			next;
+			mes "[Commander Lebiordirr]";
+			mes "我不該再多說了。請別把這當成無禮，但請你現在離開！";
+			next;
+			select("那我就去請薩帕族幫忙。");
+			mes "[Commander Lebiordirr]";
+			mes "外來者，你在說什麼？";
 			next;
 			mes "[Splendide Guard]";
-			mes "Sir, I can get rid of this rude outsider if you wish?";
+			mes "長官，如果你願意，我可以把這個無禮的外來者趕走。";
 			next;
 			mes "[Commander Lebiordirr]";
-			mes "No, wait... The Sapha tribesmen know the meaning of that place? Did you ask to associate with them?";
+			mes "不，等等……薩帕族知道那個地方的意義嗎？你有向他們尋求合作？";
 			next;
 			mes "[Commander Lebiordirr]";
-			mes "Ah... How tricky... Are you testing us?";
+			mes "啊……真狡猾……你是在試探我們嗎？";
 			next;
 			mes "[Splendide Guard]";
-			mes "Calm down, sir. I will throw this outsider into prison.";
+			mes "冷靜點，長官。我會把這個外來者關進牢裡。";
 			next;
 			mes "[Commander Lebiordirr]";
-			mes "No... No, wait. Ok, I will accept it. I can accept your admission into the Holy Sekos.";
+			mes "不……不，等等。好吧，我接受。我可以允許你進入神聖的 Sekos。";
 			next;
 			mes "[Commander Lebiordirr]";
-			mes "Okay. If you are a servant of the Yggdrasil as you claim to be, I will allow you admission. But I am not responsible for your actions.";
+			mes "好吧。如果你真如所說，是 Yggdrasil 的僕從，我就允許你進入。但我不會為你的行為負責。";
 			next;
 			mes "[Commander Lebiordirr]";
-			mes "And make sure that if you find anything out of the ordinary in there, that you share it with us!";
+			mes "如果你在裡面發現任何異常，務必與我們分享！";
 			next;
-			select("But of course!");
+			select("當然！");
 			mes "[Commander Lebiordirr]";
-			mes "So... since I have agreed to allow your exploration... Arioss, help them, and take the results.";
+			mes "既然我已經同意讓你探索……Arioss，協助他們並記錄結果。";
 			next;
 			mes "[Aide Arioss]";
-			mes "Sir... are you sure? This is an invasion of the Holy Sekos...";
+			mes "長官……你確定嗎？這等於入侵神聖的 Sekos……";
 			next;
 			mes "[Commander Lebiordirr]";
-			mes "Invasion is a harsh word. I am allowing them entrance. Better them than a dirty giant. It might just save our lives...";
+			mes "入侵這個詞太嚴重了。我只是允許他們進入。總比讓那些骯髒的巨人進去好。這或許能救我們一命……";
 			next;
 			mes "[Commander Lebiordirr]";
-			mes "Here, outsider. Arioss will explain the situation with the giants. Talk with him...";
+			mes "外來者，Arioss 會向你說明巨人的情況。去和他談談……";
 			set ins_nyd,91;
 			close;
 		} else if ((ins_nyd == 91) || (ins_nyd == 101) || (ins_nyd == 111) || (ins_nyd == 200) || (ins_nyd == 201) || (ins_nyd == 202)) {
-			mes "Outsider. Arioss here will explain the situation with the giants, talk with him...";
+			mes "外來者，Arioss 會向你說明巨人的情況，去和他談談……";
 			close;
 		} else if ((ins_nyd == 72) || (ins_nyd == 82) || (ins_nyd == 92) || (ins_nyd == 102) || (ins_nyd == 112) || (ins_nyd == 122) || (ins_nyd == 132)) {
-			mes "Welcome to the Laphine camp in Splendide, outsider... I am Lebiordirr. I am in charge here.";
+			mes "外來者，歡迎來到 Splendide 的拉菲涅營地……我是 Lebiordirr，這裡由我負責。";
 			next;
 			mes "[Commander Lebiordirr]";
-			mes "Be cautious of your actions. We already have lots of problems with the Sapha tribe as it is.";
+			mes "行動務必謹慎。我們與薩帕族之間已經有很多問題了。";
 			next;
 			mes "[Commander Lebiordirr]";
-			mes "If you are cautious with your actions, I won't place any harm on you. Fare well.";
+			mes "只要你謹慎行事，我就不會傷害你。保重。";
 			close;
 		} else if (ins_nyd == 203) {
-			mes "I was waiting for you. You came back safe, that's good news. Did you find anything?";
+			mes "我一直在等你。你平安回來真是好消息。有什麼發現嗎？";
 			next;
-			select("Explain about the guardian Nidhoggur's leave.");
+			select("說明守護者 Nidhoggur 離開的事。");
 			mes "[Commander Lebiordirr]";
-			mes "What? The Guardian is not in his nest...?";
-			next;
-			mes "[Commander Lebiordirr]";
-			mes "And because of his disppearance, the Guardian's Shadow is currently destorying the roots of the World Tree...?";
+			mes "什麼？守護者不在自己的巢穴裡……？";
 			next;
 			mes "[Commander Lebiordirr]";
-			mes "That's unbelievable. You must be insulting the Guardian's and our pride. I did not provide you with our help for that.";
+			mes "而且因為他的失蹤，守護者之影正在破壞世界樹的根部……？";
+			next;
+			mes "[Commander Lebiordirr]";
+			mes "這簡直難以置信。你一定是在侮辱守護者與我們的尊嚴。我們可不是為了聽這種話才協助你的。";
 			next;
 			mes "[Aide Arioss]";
-			mes "It's not like that, Commander, they speak the truth.";
+			mes "不是這樣的，指揮官，他們說的是真的。";
 			next;
 			mes "[Commander Lebiordirr]";
-			mes "What are you saying? Arioss, do not forget your place as the Guardian's priest.";
+			mes "你在說什麼？Arioss，別忘了你身為守護者祭司的身分。";
 			next;
 			mes "[Aide Arioss]";
-			mes "Even though I have not seen it with my own eyes, this does explain why we lost communication with the great World Tree Yggdrasil.";
+			mes "雖然我沒有親眼見到，但這確實能解釋我們為何失去了與偉大世界樹 Yggdrasil 的聯繫。";
 			next;
 			mes "[Commander Lebiordirr]";
-			mes "Do not speak of His Highness, the World Tree Yggdrasil's name so lightly.";
+			mes "不要如此輕率地提起尊貴的世界樹 Yggdrasil。";
 			next;
-			select("Pass along World Tree Yggdrasil's words.");
+			select("轉達世界樹 Yggdrasil 的話。");
 			mes "[Commander Lebiordirr]";
-			mes "His Highness, the World Tree Yggdrasil, said that?";
-			next;
-			mes "[Commander Lebiordirr]";
-			mes "The reason behind all of this... is not because of the Sapha tribe, but because of the sudden leave of the Guardian? And the Guardian has given up on his identity?";
+			mes "尊貴的世界樹 Yggdrasil 是這麼說的？";
 			next;
 			mes "[Commander Lebiordirr]";
-			mes "This must be reported... reported to the High Priest of Alfheim... Unbelievable.";
+			mes "這一切的原因……不是薩帕族，而是守護者突然離開？而且守護者已經放棄了自己的身分？";
+			next;
+			mes "[Commander Lebiordirr]";
+			mes "這件事必須回報……回報給 Alfheim 的大祭司……真令人難以置信。";
 			next;
 			mes "[Aide Arioss]";
-			mes "Commander... do we need to alert the rest of the tribe...?";
+			mes "指揮官……我們需要通知部族其他人嗎……？";
 			next;
 			mes "[Commander Lebiordirr]";
-			mes "You don't need to worry about this, Arioss. As commander, I will handle it. You just pretend nothing happened...";
+			mes "Arioss，你不必擔心這件事。身為指揮官，我會處理。你只要假裝什麼都沒發生……";
 			next;
 			mes "[Commander Lebiordirr]";
-			mes "Strange one, thank you for your cooperation in such situations... Please forget what has happened today...";
+			mes "異界來客，感謝你在這種情況下仍願意合作……請忘記今天發生的一切……";
 			next;
 			mes "[Commander Lebiordirr]";
-			mes "Arioss, please compensate this strange one for the help. I need to go rest...";
+			mes "Arioss，請給這位異界來客一些報酬，感謝他的協助。我得去休息了……";
 			next;
 			mes "[Aide Arioss]";
-			mes "Commander...";
+			mes "指揮官……";
 			set ins_nyd,121;
 			close;
 		} else if ((ins_nyd == 121) || (ins_nyd == 131)) {
-			mes "Strange one, thank you for your cooperation in such situations... Please forget what has happened today...";
+			mes "異界來客，感謝你在這種情況下仍願意合作……請忘記今天發生的一切……";
 			close;
 		} else {
-			mes "Welcome to the Laphine camp in Splendide, outsider... I am Lebiordirr. I am in charge here.";
+			mes "外來者，歡迎來到 Splendide 的拉菲涅營地……我是 Lebiordirr，這裡由我負責。";
 			next;
 			mes "[Commander Lebiordirr]";
-			mes "Be cautious of your actions. We already have lots of problems with the Sapha tribe as it is.";
+			mes "行動務必謹慎。我們與薩帕族之間已經有很多問題了。";
 			next;
 			mes "[Commander Lebiordirr]";
-			mes "If you are cautious with your actions, I won't place any harm on you. Fare well.";
+			mes "只要你謹慎行事，我就不會傷害你。保重。";
 			close;
 		}
 	} else {
-		mes "ThusDurnah Ra SharVeldIyaz U UorAmanDur Yee neaOsaAdor Yee...";
+		mes "ThusDurnah Ra SharVeldIyaz U UorAmanDur Yee neaOsaAdor Yee……";
 		close;
 	}
 }
@@ -928,76 +928,76 @@ spl_in01,104,56,3	script	Aide Arioss#edq	437,3,3,{
 	mes "[Aide Arioss]";
 	if (isequipped(2782) == 1) {
 		if (ins_nyd == 91) {
-			mes "Sigh, since it's Commander Lebiordirr's wish, I will cooperate with you...";
+			mes "唉，既然這是 Lebiordirr 指揮官的意思，我就會協助你……";
 			next;
 			mes "[Aide Arioss]";
-			mes "You want to go there to find out exactly what that place is?";
+			mes "你想去那裡，查明那個地方究竟是什麼嗎？";
 			next;
 			mes "[Aide Arioss]";
-			mes "Alright...it's as you have assumed, a place connecting to the World Tree. It's also the Guardian's Nest.";
+			mes "好吧……正如你所猜測的，那裡是連接世界樹的地方，也是守護者的巢穴。";
 			next;
-			select("Guardian's Nest?");
+			select("守護者的巢穴？");
 			mes "[Aide Arioss]";
-			mes "Yes, that's the nest of Nidhoggur, the Guardian of the World Tree...";
-			next;
-			mes "[Aide Arioss]";
-			mes "Only a marked guardian's servant from the Laphine tribe is allowed to enter.";
+			mes "沒錯，那是世界樹守護者 Nidhoggur 的巢穴……";
 			next;
 			mes "[Aide Arioss]";
-			mes "That place was initially closed off from the public, but then the giants of the Sapha tribe turned things around...";
+			mes "只有受到標記的拉菲涅族守護者僕從才被允許進入。";
 			next;
 			mes "[Aide Arioss]";
-			mes "To obtain more minerals, they started to dig with madness.";
+			mes "那個地方原本禁止一般人進入，但薩帕族的巨人卻改變了這一切……";
 			next;
 			mes "[Aide Arioss]";
-			mes "In the end, they have harmed a part of the World Tree's root that lies very close to their mine, and thus, the World Tree became very ill.";
+			mes "為了取得更多礦物，他們開始瘋狂挖掘。";
 			next;
 			mes "[Aide Arioss]";
-			mes "After we have arrived here knowing the facts, the World Tree was already in a very bad state due to the many factories built by the Sapha tribe.";
+			mes "最後，他們傷害了靠近礦坑的世界樹根部，導致世界樹病情嚴重。";
 			next;
 			mes "[Aide Arioss]";
-			mes "Even though, for a long time, we have been attacking the Sapha tribe, trying to force them to leave, they are not so easily defeated, leading to this stalemate.";
+			mes "我們抵達這裡並得知真相時，世界樹早已因薩帕族建造的大量工廠而嚴重受損。";
 			next;
 			mes "[Aide Arioss]";
-			mes "During this time, your people have travelled through the space-time gap to this land.";
+			mes "雖然我們長期攻擊薩帕族，試圖迫使他們離開，但他們並不容易被擊敗，雙方因此陷入僵局。";
 			next;
 			mes "[Aide Arioss]";
-			mes "Because of those many unexpected reasons, the Guardian's nest, which was meant to stay hidden deep underground, has been discovered by your race...";
+			mes "就在這段期間，你們的人穿越時空裂縫來到了這片土地。";
 			next;
 			mes "[Aide Arioss]";
-			mes "Now you understand how serious this situation is. Because of the Sapha tribe, we are no longer able to approach the Guardian, and seek his teachings of wisdom.";
+			mes "由於種種意外，原本深藏地底的守護者巢穴，竟被你們的種族發現了……";
 			next;
 			mes "[Aide Arioss]";
-			mes "It's very insulting to our pride... but if you can help us enter that place again, and speak to the Guardian, maybe we can find a solution...";
+			mes "現在你明白情況有多嚴重了吧。因為薩帕族，我們已經無法接近守護者，也無法尋求他的智慧教誨。";
 			next;
 			mes "[Aide Arioss]";
-			mes "Then we'll leave it to you. As for your request, I will do my best to cooperate.";
+			mes "這對我們的自尊是很大的打擊……但如果你能幫助我們再次進入那個地方，與守護者交談，也許就能找到解決方法……";
 			next;
 			mes "[Aide Arioss]";
-			mes "I have already told you what you wanted to know... If you need anything else, just let me know.";
+			mes "那麼就交給你了。至於你的請求，我會盡全力配合。";
+			next;
+			mes "[Aide Arioss]";
+			mes "我已經告訴你想知道的事情了……如果還有其他需要，隨時告訴我。";
 			set ins_nyd,101;
 			close;
 		} else if (ins_nyd == 101) {
-			mes "Ah, you said that there is a strange power blocking the entrance to the Guardian's nest, right?";
+			mes "啊，你說有一股奇怪的力量阻擋著守護者巢穴的入口，對吧？";
 			next;
 			mes "[Aide Arioss]";
-			mes "That's because only the ones chosen by the Guardian may enter.";
+			mes "那是因為只有受到守護者選召的人才能進入。";
 			next;
 			mes "[Aide Arioss]";
-			mes "We have been the Guardian's servants for generations, and have been protecting the World Tree ever since.";
+			mes "我們世世代代都是守護者的僕從，一直肩負保護世界樹的使命。";
 			next;
 			mes "[Aide Arioss]";
-			mes "Before we were captured and brought here, there were 3 servants including me. Our task was to heal the World Tree.";
+			mes "在我們被俘虜並帶到這裡之前，守護者僕從共有三人，包括我在內。我們的任務是治癒世界樹。";
 			next;
 			mes "[Aide Arioss]";
-			mes "One was killed in our last war with the Sapha tribe... and the other has been taken captive.";
+			mes "其中一人在我們上次與 Sapha 部族的戰爭中喪生……另一人則被俘虜了。";
 			next;
 			mes "[Aide Arioss]";
-			mes "I will give you my proof. Don't worry, I'm just temporarily marking you as a guardian's servant.";
+			mes "我會給你我的憑證。別擔心，我只是暫時將你標記為守護者的僕從。";
 			specialeffect2 EF_HOLYHIT;
 			next;
 			mes "[Aide Arioss]";
-			mes "Also, remember this spell, it's needed to open the gate of the Guardian.";
+			mes "另外，記住這段咒語，開啟守護者之門時會用到。";
 			next;
 			mes "[Aide Arioss]";
 			mes "AnomarDu Ha OdesUdenVer Ie ";
@@ -1009,31 +1009,31 @@ spl_in01,104,56,3	script	Aide Arioss#edq	437,3,3,{
 			mes "TalsehrDur So CyaReMush Di DielAlaWos Ie RuffserIman Ie ";
 			next;
 			mes "[Aide Arioss]";
-			mes "Go find the fairy guarding the gate, and say this spell.";
+			mes "去找守護大門的妖精，並念出這段咒語。";
 			next;
 			mes "[Aide Arioss]";
-			mes "The proof and the spell will confirm that you are one of the Guardian's servants.";
+			mes "憑證與咒語會證明你是守護者的僕從。";
 			next;
 			mes "[Aide Arioss]";
-			mes "Please meet the Guardian, and come back with an answer to everything. I believe in you.";
+			mes "請去見守護者，並帶回所有問題的答案。我相信你。";
 			set ins_nyd,111;
 			close;
 		} else if ((ins_nyd == 101) || (ins_nyd == 111) || (ins_nyd == 200) || (ins_nyd == 201) || (ins_nyd == 202)) {
-			mes "Please meet with the Guardian and take a wise answer from him. I will trust you.";
+			mes "請去見守護者，從他那裡取得明智的答案。我相信你。";
 			close;
 		} else if ((ins_nyd == 72) || (ins_nyd == 82) || (ins_nyd == 92) || (ins_nyd == 102) || (ins_nyd == 112)) {
 			mes "... ...";
 			next;
-			mes "Not even caring about this a single bit? What a stupid woman...";
+			mes "她竟然一點也不在乎？真是個愚蠢的女人……";
 			close;
 		} else if (ins_nyd == 121) {
-			mes "Things have actually become like this... as priests of the Guardian, it's our responsibility...";
+			mes "事情竟然變成這樣……身為守護者的祭司，這是我們的責任……";
 			next;
 			mes "[Aide Arioss]";
-			mes "I represent the entire Laphine tribe, and show you our gratitude. This must all be very hard for our commander...";
+			mes "我代表整個拉菲涅族向你表達謝意。這一切對我們的指揮官來說一定很難受……";
 			next;
 			mes "[Aide Arioss]";
-			mes "It can't compare with the effort you have put in for us... but please accept our token of friendship.";
+			mes "這份謝禮無法與你為我們付出的努力相比……但請收下這份友誼的象徵。";
 			if (checkre(3))
 				getexp 1500000,350000;
 			else
@@ -1041,15 +1041,15 @@ spl_in01,104,56,3	script	Aide Arioss#edq	437,3,3,{
 			getitem 6081,10; //Splendide_Coin
 			set ins_nyd,131;
 			mes "[Aide Arioss]";
-			mes "If we can help you with anything in the future, we will do all we can to assist you. Once again, thank you.";
+			mes "未來若有任何能幫上你的地方，我們一定竭盡所能。再次向你致謝。";
 			close;
 		} else if (ins_nyd == 131) {
-			mes "If we can help you with anything in the future, we will do all we can to assist you. Once again, thank you.";
+			mes "未來若有任何能幫上你的地方，我們一定竭盡所能。再次向你致謝。";
 			close;
 		} else {
 			mes "... ...";
 			next;
-			mes "Never give attention to... um... a blunt woman...";
+			mes "別理會……嗯……那個遲鈍的女人……";
 			close;
 		}
 	} else {
@@ -1062,10 +1062,10 @@ spl_in01,110,21,0	script	trap#s_edq	-1,10,10,{
 OnTouch_:
 	if ((isequipped(2782) == 1) && (ins_nyd == 51)) {
 		mes "[Splendide Guard]";
-		mes "That man is currently under arrest.";
+		mes "那個男人目前已被逮捕。";
 		next;
 		mes "[Splendide Guard]";
-		mes "You'd better behave, Aide Arioss says that different races shall be treated the same way.";
+		mes "你最好守規矩，Arioss 助理說過，不同種族都應受到平等對待。";
 		warp "spl_in01",109,58;
 		close;
 	}
@@ -1074,14 +1074,14 @@ OnTouch_:
 
 spl_in01,101,52,5	script	Splendide Guard#1_edq	447,1,1,{
 	mes "[Splendide Guard]";
-	if (isequipped(2782) == 1) mes "This is the Splendide office. Don't act impolitely.";
+	if (isequipped(2782) == 1) mes "這裡是 Splendide 辦公室，請勿失禮。";
 	else mes "ThusDurnah Ra SharVeldIyaz U UorAmanDur Yee neaOsaAdor Yee ";
 	close;
 }
 
 spl_in01,118,52,3	script	Splendide Guard#2_edq	447,1,1,{
 	mes "[Splendide Guard]";
-	if (isequipped(2782) == 1) mes "This is the Splendide office. Don't act impolitely.";
+	if (isequipped(2782) == 1) mes "這裡是 Splendide 辦公室，請勿失禮。";
 	else mes "ThusDurnah Ra SharVeldIyaz U UorAmanDur Yee neaOsaAdor Yee ";
 	close;
 }
@@ -1090,189 +1090,189 @@ man_in01,311,57,3	script	Neat Etorr#edq	453,3,3,{
 	mes "[Neat Etorr]";
 	if (isequipped(2782) == 1) {
 		if (ins_nyd == 52) {
-			mes "Guest from the other world, please excuse our rudeness...";
+			mes "來自異世界的訪客，請原諒我們的無禮……";
 			next;
 			mes "[Neat Etorr]";
-			mes "As the leader of the Sapha tribe, I have something very important to tell you. That is why I asked for you...";
+			mes "身為薩帕族的領袖，我有非常重要的事情要告訴你，所以才特地請你過來……";
 			next;
 			mes "[Neat Etorr]";
-			mes "Your race has come to this land not long ago through the space-time gap.";
+			mes "你們的種族不久前才透過時空裂縫來到這片土地。";
 			next;
 			mes "[Neat Etorr]";
-			mes "You should have already seen what is going on. We have been at war with the Laphine tribe for a very long time.";
+			mes "你應該已經看見目前的局勢。我們與拉菲涅族交戰已經很長一段時間了。";
 			next;
 			mes "[Neat Etorr]";
-			mes "Recently, because you do not understand the current situations, you have done some things that I, as a leader, can't ignore any longer.";
+			mes "最近，你們因為不了解目前的情勢而做出了一些事情，身為領袖，我已經不能再坐視不管。";
 			next;
 			mes "[Neat Etorr]";
-			mes "I hope that your people will becareful of your actions on this land, and terminate any unnecessary interventions.";
+			mes "我希望你們的人在這片土地上謹慎行事，停止任何不必要的干涉。";
 			next;
-			if(select("Leave quietly.:Don't know what he's talking about, and ask for details.")==1) close;
+			if(select("默默離開。:不明白他在說什麼，要求他說明。")==1) close;
 			mes "[Manuk Field Elite Soldier]";
-			mes "Are we really just letting these people go after they have stirred up problems on our land?";
+			mes "這些人在我們的土地上惹出麻煩，難道就這樣放他們走嗎？";
 			next;
 			mes "[Neat Etorr]";
-			mes "After what happened, I don't think they know what else they can do. Let me explain.";
+			mes "發生這些事之後，我想他們也不知道還能做什麼。讓我來解釋。";
 			next;
 			mes "[Neat Etorr]";
-			mes "For now, we have acknowledged your race, and have been tolerant towards your activities.";
+			mes "目前我們已承認你們這個種族，對你們的活動也一直保持寬容。";
 			next;
 			mes "[Neat Etorr]";
-			mes "But we have recently started to suspect you of being the Laphine tribe's eyes and ears.";
+			mes "但最近我們開始懷疑，你們是拉菲涅族的眼線。";
 			next;
 			mes "[Neat Etorr]";
-			mes "Not long ago, We have heard that you have found remains in an abandoned cave in the north, and have been conducting investigations and researches regarding it.";
+			mes "不久前我們聽說，你們在北方一座廢棄洞窟中發現了遺跡，並且正在進行調查與研究。";
 			next;
 			mes "[Neat Etorr]";
-			mes "We have captured a Laphine tribe priest during the last war, and we have heard that you have had contact with said captive.";
+			mes "上次戰爭中，我們俘虜了一名拉菲涅族祭司，也聽說你曾與那名俘虜接觸。";
 			next;
 			mes "[Neat Etorr]";
-			mes "That captive is the only reference for our tribe, so we have taken good care of her. She is related to your current investigation.";
+			mes "那名俘虜是我們部族唯一的參考對象，因此我們一直妥善照顧她。她與你目前的調查有關。";
 			next;
 			mes "[Neat Etorr]";
-			mes "For your people, who have no direct connections, it is not a place satisfy your curiosity. I hope that you stop your investigations, and mind your own business.";
+			mes "對你們這些沒有直接關係的人而言，那裡不是滿足好奇心的地方。我希望你停止調查，管好自己的事。";
 			next;
 			mes "[Neat Etorr]";
-			mes "If you don't accept our request, then do not expect any cooperations between our races in the future.";
+			mes "如果你不接受我們的要求，就別指望未來兩個種族還能合作。";
 			next;
 			mes "[Neat Etorr]";
-			mes "Because of the war against the Laphine tribe, everything is a mess. But even then, we cannot allow a foreign race to interfere.";
+			mes "由於與拉菲涅族的戰爭，一切都亂成一團。即使如此，我們也不能允許外來種族介入。";
 			next;
 			mes "[Neat Etorr]";
-			mes "You have heard it all, now please report back to your race.";
+			mes "你已經聽完所有事情了，現在請回去向你的族人報告。";
 			set ins_nyd,62;
 			close;
 		} else if (ins_nyd == 62) {
-			mes "That captive is the only reference for our tribe, so we have taken good care of her. She is related to your current investigation.";
+			mes "那名俘虜是我們部族唯一的參考對象，因此我們一直妥善照顧她。她與你目前的調查有關。";
 			next;
 			mes "[Neat Etorr]";
-			mes "For your people, who have no direct connections, it is not a place to satisfy your curiosity. I hope that you stop your investigations, and mind your own business.";
+			mes "對你們這些沒有直接關係的人而言，那裡不是滿足好奇心的地方。我希望你停止調查，管好自己的事。";
 			next;
 			mes "[Neat Etorr]";
-			mes "If you don't accept our request, then do not expect any cooperations between our races in the future.";
+			mes "如果你不接受我們的要求，就別指望未來兩個種族還能合作。";
 			close;
 		} else if (ins_nyd == 72) {
-			mes "Recently, because you do not understand the current situations, you have done some things that I, as a leader, can't ignore any longer.";
+			mes "最近，你們因為不了解目前的情勢而做出了一些事情，身為領袖，我已經不能再坐視不管。";
 			next;
 			mes "[Neat Etorr]";
-			mes "I hope that your people will becareful of your actions on this land, and terminate any unnecessary interventions.";
+			mes "我希望你們的人在這片土地上謹慎行事，停止任何不必要的干涉。";
 			close;
 		} else if (ins_nyd == 82) {
-			mes "Do you need me for something, strange one?";
+			mes "異界來客，你有什麼事需要我幫忙嗎？";
 			next;
-			select("Received invitation from the Sapha tribe to cooperate and investigate.");
+			select("收到薩帕族合作調查的邀請。");
 			mes "[Neat Etorr]";
-			mes "Cooperate and investigate? What do you mean?";
-			next;
-			mes "[Neat Etorr]";
-			mes "It seems like you did not understand what I said. What are you thinking?";
-			next;
-			select("Please allow me to investigate the cave.");
-			mes "[Neat Etorr]";
-			mes "From what I can tell, you are disrespecting my request. Is this your intention, or your people's intention?";
-			next;
-			select("It's our intention.");
-			mes "[Neat Etorr]";
-			mes "Ah, it is not an easy decision. You frighten me.";
+			mes "合作調查？你是什麼意思？";
 			next;
 			mes "[Neat Etorr]";
-			mes "But may I ask why you want to do this?";
+			mes "看來你沒有理解我的意思。你到底在想什麼？";
 			next;
-			select("Explain Professor Magnifier's theory.");
+			select("請允許我調查那座洞窟。");
 			mes "[Neat Etorr]";
-			mes "It's surprising that you are able to obtain such results. We also have a similar theory.";
+			mes "依我看來，你是在無視我的要求。這是你自己的意思，還是你們整個種族的意思？";
 			next;
+			select("這是我們的決定。");
 			mes "[Neat Etorr]";
-			mes "At least we also think that we must use the Laphine prisoner to get information.";
-			next;
-			mes "[Neat Etorr]";
-			mes "This problem has been the root of our conflicts with the Laphine tribe. Of course, it may also be an opportunity to resolve them.";
+			mes "啊，這可不是個容易的決定。你讓我感到不安。";
 			next;
 			mes "[Neat Etorr]";
-			mes "Therefore, it's more of a reason to depend on our own powers. There is no room for you to interfere. Please give up.";
+			mes "不過，我可以問問你為什麼想這麼做嗎？";
 			next;
-			select("Give up request, and ask Laphine tribe for help instead.");
+			select("說明 Magnifier 教授的理論。");
+			mes "[Neat Etorr]";
+			mes "你們能得到這樣的結果，真令人驚訝。我們也有類似的理論。";
+			next;
+			mes "[Neat Etorr]";
+			mes "至少我們也認為，必須利用那名拉菲涅族俘虜取得情報。";
+			next;
+			mes "[Neat Etorr]";
+			mes "這個問題一直是我們與拉菲涅族衝突的根源。當然，它也可能成為解決衝突的契機。";
+			next;
+			mes "[Neat Etorr]";
+			mes "因此，我們更應該依靠自己的力量。這件事沒有你插手的餘地，請放棄吧。";
+			next;
+			select("放棄請求，改向拉菲涅族尋求協助。");
 			mes "[Manuk Field Elite Soldier]";
-			mes "You finally showed your true face. I knew you were a spy from the Laphine tribe!";
+			mes "你終於露出真面目了。我就知道你是拉菲涅族的間諜！";
 			next;
 			mes "[Neat Etorr]";
-			mes "Ah...you'd go as far as saying that. What good will it do for you, helping the Laphine tribe?";
+			mes "啊……你竟然說到這種地步。幫助拉菲涅族對你有什麼好處？";
 			next;
 			mes "[Neat Etorr]";
-			mes "Those obnoxious dwarves offended our right of living, and are trying to get rid of us.";
+			mes "那些討厭的矮人侵犯我們的生存權，還想把我們趕走。";
 			next;
 			mes "[Neat Etorr]";
-			mes "The reason we don't allow anyone to enter that site is because it's full of suspicions.";
+			mes "我們不允許任何人進入那個地點，是因為那裡充滿疑點。";
 			next;
 			mes "[Neat Etorr]";
-			mes "Alright, I'll approve of your request, and let you investigate the secret the Laphine tribe has hidden inside the cave.";
+			mes "好吧，我批准你的請求，允許你調查拉菲涅族藏在洞窟裡的祕密。";
 			next;
 			mes "[Neat Etorr]";
-			mes "If you promise to share all of your research results and findings, we will accept your request.";
+			mes "只要你承諾分享所有研究成果與發現，我們就接受你的請求。";
 			next;
-			select("Of course.");
+			select("當然。");
 			mes "[Neat Etorr]";
-			mes "Alright, from now on, we will cooperate with you, and allow you to directly communicate with the Laphine prisoner.";
+			mes "好，從現在起我們會與你合作，並允許你直接與拉菲涅族俘虜交談。";
 			next;
 			mes "[Manuk Field Elite Soldier]";
-			mes "Commander...are you sure of this? We don't even know if they're friend or foe...";
+			mes "指揮官……你確定嗎？我們甚至不知道他們是敵是友……";
 			next;
 			mes "[Neat Etorr]";
-			mes "With just our powers, it's impossible to figure out what the Laphine is up to. I think the past has proven that.";
+			mes "只靠我們自己的力量，無法弄清楚拉菲涅族的意圖。我想過去的經驗已經證明這一點。";
 			next;
 			mes "[Neat Etorr]";
-			mes "What they're doing right now could potentially lead us to a solution.";
+			mes "他們目前正在做的事，或許能引導我們找到解決方法。";
 			next;
 			mes "[Neat Etorr]";
-			mes "Strange one, we hope our cooperation will be a good one. Now please go interrogate the Laphine prisoner.";
+			mes "異界來客，希望我們的合作能順利進行。現在請去詢問那名拉菲涅族俘虜。";
 			set ins_nyd,92;
 			close;
 		} else if ((ins_nyd == 92) || (ins_nyd == 102) || (ins_nyd == 112) || (ins_nyd == 200) || (ins_nyd == 201) || (ins_nyd == 202)) {
-			mes "Strange one, we hope our cooperation will be a good one. Now please go interrogate the Laphine prisoner.";
+			mes "異界來客，希望我們的合作能順利進行。現在請去詢問那名拉菲涅族俘虜。";
 			close;
 		} else if ((ins_nyd == 71) || (ins_nyd == 81) || (ins_nyd == 91) || (ins_nyd == 101) || (ins_nyd == 111) || (ins_nyd == 121) || (ins_nyd == 131)) {
-			mes "Outsider. Welcome to Manuk, the village of the Sapha. I am its representative, Neat Etorr.";
+			mes "外來者，歡迎來到薩帕族的村莊 Manuk。我是這裡的代表 Neat Etorr。";
 			next;
 			mes "[Neat Etorr]";
-			mes "We are just a small village, nothing special... but rest comfortably.";
+			mes "我們只是一座普通的小村莊……請安心休息。";
 			close;
 		} else if (ins_nyd == 203) {
-			mes "I was waiting for you. It's good that you're safe. Did you find anything?";
+			mes "我一直在等你。很高興你平安無事。你有什麼發現嗎？";
 			next;
-			select("Explain the sudden leave of the Guardian.");
+			select("說明守護者突然離開的事。");
 			mes "[Neat Etorr]";
-			mes "So... that's the nest of the Guardian of the World Tree, the sacred grounds for the Laphine tribe.";
-			next;
-			mes "[Neat Etorr]";
-			mes "But because of the angry leave of the Guardian, his shadow is wreaking havoc on the World Tree?";
+			mes "所以……那裡就是世界樹守護者的巢穴，也是拉菲涅族的聖地。";
 			next;
 			mes "[Neat Etorr]";
-			mes "If what you're saying is true, then there is no more reason for us to continue fighting the Laphine tribe...";
+			mes "但是因為守護者憤然離去，他的影子正在世界樹上大肆破壞？";
 			next;
 			mes "[Neat Etorr]";
-			mes "What a huge discovery... So Nidhoggur is no longer the Guardian of the World Tree...?";
+			mes "如果你說的是真的，那我們就沒有理由再繼續與拉菲涅族戰鬥了……";
 			next;
 			mes "[Neat Etorr]";
-			mes "Nidhoggur's Shadow came to exist in this world, and harmed the roots of the World Tree... what a disaster.";
-			next;
-			select("Pass along the World Tree Yggdrasil's message.");
-			mes "[Neat Etorr]";
-			mes "Is that what the priest of the Guardian said?";
+			mes "真是驚人的發現……所以 Nidhoggur 已經不再是世界樹的守護者了嗎……？";
 			next;
 			mes "[Neat Etorr]";
-			mes "From now on, we need to talk about this with the Laphine tribe.";
+			mes "Nidhoggur 之影來到這個世界，並傷害了世界樹的根部……真是場災難。";
+			next;
+			select("轉達世界樹 Yggdrasil 的訊息。");
+			mes "[Neat Etorr]";
+			mes "守護者的祭司是這麼說的嗎？";
 			next;
 			mes "[Neat Etorr]";
-			mes "But of course...we don't know if they're reasonable enough...hehe.";
+			mes "從現在起，我們必須與拉菲涅族討論這件事。";
 			next;
 			mes "[Neat Etorr]";
-			mes "This is all we needed from you...What is left is business between us and the Laphine tribe.";
+			mes "當然……我們也不知道他們是否足夠理性……呵呵。";
 			next;
 			mes "[Neat Etorr]";
-			mes "Thank you for helping us with such a huge problem. You may forget about it now.";
+			mes "我們需要的情報已經足夠了……剩下的就是我們與拉菲涅族之間的事。";
 			next;
 			mes "[Neat Etorr]";
-			mes "It's not a lot, but please this as a token of our appreciation.";
+			mes "謝謝你協助我們解決這麼大的問題。現在你可以把這件事放下了。";
+			next;
+			mes "[Neat Etorr]";
+			mes "這份禮物不算豐厚，但請收下，作為我們的謝意。";
 			if (checkre(3))
 				getexp 1500000,350000;
 			else
@@ -1281,13 +1281,13 @@ man_in01,311,57,3	script	Neat Etorr#edq	453,3,3,{
 			set ins_nyd,132;
 			close;
 		} else if (ins_nyd == 132) {
-			mes "Strange one, thank you for helping us in the time of need. I will never forget your kindness.";
+			mes "異界來客，謝謝你在我們最需要幫助時伸出援手。我永遠不會忘記你的恩情。";
 			close;
 		} else {
-			mes "Outsider. Welcome to the Manuk village of Sapha. I am its representative, Neat Etorr.";
+			mes "外來者，歡迎來到薩帕族的 Manuk 村。我是這裡的代表 Neat Etorr。";
 			next;
 			mes "[Neat Etorr]";
-			mes "We are just a small village, nothing special... but rest comfortably.";
+			mes "我們只是一座普通的小村莊……請安心休息。";
 			close;
 		}
 	} else {
@@ -1298,14 +1298,14 @@ man_in01,311,57,3	script	Neat Etorr#edq	453,3,3,{
 
 man_in01,286,61,5	script	Manuk Guard#1_edq	450,1,1,{
 	mes "[Manuk Guard]";
-	if (isequipped(2782) == 1) mes "I'm guarding this Laphine prisoner. Leave me alone.";
+	if (isequipped(2782) == 1) mes "我正在看守這名拉菲涅族俘虜，別來煩我。";
 	else mes "Klekod Oi Thekd Pheid Okei.";
 	close;
 }
 
 man_in01,295,61,3	script	Manuk Guard#2_edq	450,1,1,{
 	mes "[Manuk Guard]";
-	if (isequipped(2782) == 1) mes "I'm guarding this Laphine prisoner. Leave me alone.";
+	if (isequipped(2782) == 1) mes "我正在看守這名拉菲涅族俘虜，別來煩我。";
 	else mes "Liek QUekdk Ohei Vue.";
 	close;
 }
@@ -1314,138 +1314,138 @@ man_in01,291,62,3	script	Laphine Prisoner#edq	437,3,3,{
 	mes "[Laphine Prisoner]";
 	if (isequipped(2782) == 1) {
 		if (ins_nyd == 5) {
-			mes "You... are not of the Sapha tribe... Are you... an outsider?";
+			mes "你……不是薩帕族……你是……外來者嗎？";
 			next;
 			mes "[Laphine Prisoner]";
-			mes "Have you ever come in contact with the Laphine tribe? Have you ever been to Splendide?";
+			mes "你曾經接觸過拉菲涅族嗎？你去過 Splendide 嗎？";
 			next;
 			mes "[Laphine Prisoner]";
-			mes "Please, talk to my people in Splendide. They will come to help me.";
+			mes "拜託你，去和 Splendide 的族人談談。他們會來救我的。";
 			next;
-			switch(select("What happened to you?:What's in the cave to the north?:Tell me about your tribe.:I will leave you alone.")) {
+			switch(select("你發生了什麼事？:北方洞窟裡有什麼？:告訴我你們部族的事。:我不打擾你了。")) {
 			case 1:
 				mes "[Laphine Prisoner]";
-				mes "During out last battle with the Sapha tribe... they caught me and took me prisoner.";
+				mes "在上次與薩帕族的戰鬥中……他們抓住我，並把我當成俘虜。";
 				next;
 				mes "[Laphine Prisoner]";
-				mes "The Sapha tribe attacked first. They are destroying the World Tree.";
+				mes "是薩帕族先發動攻擊。他們正在破壞世界樹。";
 				next;
 				mes "[Laphine Prisoner]";
-				mes "That's why the war started. But I don't want to fight with the Sapha tribe anymore...";
+				mes "這就是戰爭爆發的原因。但我已經不想再和薩帕族戰鬥了……";
 				next;
 				mes "[Laphine Prisoner]";
-				mes "If it wasn't for that... I wouldn't survive here...";
+				mes "如果不是因為那件事……我也無法在這裡活下去……";
 				next;
 				mes "[Laphine Prisoner]";
-				mes "Please. Bring this news to all of Splendide. Send someone to save me... or they might kill me.";
+				mes "拜託你，把這個消息告訴 Splendide 的所有族人。派人來救我……否則他們可能會殺了我。";
 				close;
 			case 2:
 				mes "[Laphine Prisoner]";
-				mes "There is...";
+				mes "那裡有……";
 				next;
 				mes "[Laphine Prisoner]";
-				mes "No... I can't tell you... It's the secret of our tribe...";
+				mes "不……我不能告訴你……那是我們部族的祕密……";
 				next;
 				mes "[Laphine Prisoner]";
-				mes "I just want to say this...if the Sapha tribe intrude that place, we will never forgive them!";
+				mes "我只想說……如果薩帕族膽敢闖入那個地方，我們絕不會原諒他們！";
 				set ins_nyd,52;
 				close;
 			case 3:
 				mes "[Laphine Prisoner]";
-				mes "The Laphines have protected the Yggdrasil World Tree for generations.";
+				mes "拉菲涅族世世代代守護著世界樹 Yggdrasil。";
 				next;
 				mes "[Laphine Prisoner]";
-				mes "We live in a... different time, different land... we came for an expedition.";
+				mes "我們生活在……不同的時空、不同的土地……我們是來這裡遠征的。";
 				next;
 				mes "[Laphine Prisoner]";
-				mes "After we received reports from our spy about the World Tree's strange symptoms, we recgnized the Manuk's existence.";
+				mes "收到間諜回報世界樹出現異常症狀後，我們才得知 Manuk 的存在。";
 				next;
 				mes "[Laphine Prisoner]";
-				mes "They are mining metal, and in so doing, destroying the World Tree's roots...";
+				mes "他們正在開採金屬，也因此破壞了世界樹的根部……";
 				next;
 				mes "[Laphine Prisoner]";
-				mes "So we dispatched an expedition here. Soonafter, the war with the Sapha began...";
+				mes "所以我們派遣遠征隊來到這裡。不久之後，就與薩帕族爆發了戰爭……";
 				close;
 			case 4:
 				close;
 			}
 		} else if (ins_nyd == 92) {
-			mes "The sapha tribe went as far as cooperating with an unknown race?";
+			mes "薩帕族竟然與未知種族合作到這種程度？";
 			next;
 			mes "[Laphine Prisoner]";
-			mes "What is your purpose? Why do you want to know what that place is?";
+			mes "你的目的是什麼？為什麼想知道那個地方的真相？";
 			next;
 			mes "[Laphine Prisoner]";
-			mes "lright...it's as you have assumed, a place connecting to the World Tree. It's also the Guardian's Nest.";
+			mes "好吧……正如你所猜測的，那裡是連接世界樹的地方，也是守護者的巢穴。";
 			next;
-			select("Guardian's Nest?");
+			select("守護者的巢穴？");
 			mes "[Laphine Prisoner]";
-			mes "Yes, that's the nest of Nidhoggur, the Guardian of the World Tree...";
-			next;
-			mes "[Laphine Prisoner]";
-			mes "Only a marked guardian's servant from the Laphine tribe is allowed to enter.";
+			mes "沒錯，那是世界樹守護者 Nidhoggur 的巢穴……";
 			next;
 			mes "[Laphine Prisoner]";
-			mes "That place was initially closed off from the public, but then the giants of the Sapha tribe turned things around...";
+			mes "只有受到標記的拉菲涅族守護者僕從才被允許進入。";
 			next;
 			mes "[Laphine Prisoner]";
-			mes "To obtain more minerals, they started to dig with madness.";
+			mes "那個地方原本禁止一般人進入，但薩帕族的巨人卻改變了這一切……";
 			next;
 			mes "[Laphine Prisoner]";
-			mes "In the end, they have harmed a part of the World Tree's root that lies very close to their mine, and thus, the World Tree became very ill.";
+			mes "為了取得更多礦物，他們開始瘋狂挖掘。";
 			next;
 			mes "[Laphine Prisoner]";
-			mes "After we have arrived here knowing the facts, the World Tree was already in a very bad state due to the many factories built by the Sapha tribe.";
+			mes "最後，他們傷害了靠近礦坑的世界樹根部，導致世界樹病情嚴重。";
 			next;
 			mes "[Laphine Prisoner]";
-			mes "Even though, for a long time, we have been attacking the Sapha tribe, trying to force them to leave, they are not so easily defeated, leading to this stalemate.";
+			mes "我們抵達這裡並得知真相時，世界樹早已因薩帕族建造的大量工廠而嚴重受損。";
 			next;
 			mes "[Laphine Prisoner]";
-			mes "During this time, your people have travelled through the space-time gap to this land.";
+			mes "雖然我們長期攻擊薩帕族，試圖迫使他們離開，但他們並不容易被擊敗，雙方因此陷入僵局。";
 			next;
 			mes "[Laphine Prisoner]";
-			mes "Because of those many unexpected reasons, the Guardian's nest, which was meant to stay hidden deep underground, has been discovered by your race...";
+			mes "就在這段期間，你們的人穿越時空裂縫來到了這片土地。";
 			next;
 			mes "[Laphine Prisoner]";
-			mes "Now you understand how serious this situation is. Because of the Sapha tribe, we are no longer able to approach the Guardian, and seek his teachings of wisdom.";
+			mes "由於種種意外，原本深藏地底的守護者巢穴，竟被你們的種族發現了……";
 			next;
 			mes "[Laphine Prisoner]";
-			mes "Hmph...even if I don't cooperate, I know you will find other means to get in...";
+			mes "現在你明白情況有多嚴重了吧。因為薩帕族，我們已經無法接近守護者，也無法尋求他的智慧教誨。";
 			next;
 			mes "[Laphine Prisoner]";
-			mes "Looking at the current situation of the Laphine tribe, we do not have enough power to surround the Manuk fields, and chase the giants away.";
+			mes "哼……即使我不合作，我知道你們也會想辦法進去……";
 			next;
 			mes "[Laphine Prisoner]";
-			mes "Okay, if it has already become like this, I will help you. There are no dead-ends. If you keep going, you will find a solution.";
+			mes "以拉菲涅族目前的情況，我們沒有足夠力量包圍 Manuk 原野並趕走那些巨人。";
 			next;
 			mes "[Laphine Prisoner]";
-			mes "Even if I don't say anything, my situation will not change.";
+			mes "好吧，既然事情已經變成這樣，我就幫助你。事情總有出路，只要繼續努力，就會找到解決方法。";
 			next;
 			mes "[Laphine Prisoner]";
-			mes "I have already told you everything you wanted to hear. If you have any other requests, please let me know.";
+			mes "即使我什麼都不說，我的處境也不會改變。";
+			next;
+			mes "[Laphine Prisoner]";
+			mes "我已經告訴你所有想知道的事。如果還有其他要求，請告訴我。";
 			set ins_nyd,102;
 			close;
 		} else if (ins_nyd == 102) {
-			mes "Ah, you said that there is a strange power blocking the entrance to the Guardian's nest, right?";
+			mes "啊，你說有一股奇怪的力量阻擋著守護者巢穴的入口，對吧？";
 			next;
 			mes "[Laphine Prisoner]";
-			mes "That's because only the ones chosen by the Guardian may enter.";
+			mes "那是因為只有受到守護者選召的人才能進入。";
 			next;
 			mes "[Laphine Prisoner]";
-			mes "We have been the Guardian's servants for generations, and have been protecting the World Tree ever since.";
+			mes "我們世世代代都是守護者的僕從，一直肩負保護世界樹的使命。";
 			next;
 			mes "[Laphine Prisoner]";
-			mes "Before we were captured and brought here, there were 3 servants including me. Our task was to heal the World Tree.";
+			mes "在我們被俘虜並帶到這裡之前，守護者僕從共有三人，包括我在內。我們的任務是治癒世界樹。";
 			next;
 			mes "[Laphine Prisoner]";
-			mes "One was killed in our last war with the Sapha tribe...and I have been taken captive.";
+			mes "其中一人在上次與薩帕族的戰爭中被殺……而我則被俘虜了。";
 			next;
 			mes "[Laphine Prisoner]";
-			mes "I will give you my proof. Don't worry, I'm just temporarily marking you as a guardian's servant.";
+			mes "我會給你我的憑證。別擔心，我只是暫時將你標記為守護者的僕從。";
 			specialeffect2 EF_HOLYHIT;
 			next;
 			mes "[Laphine Prisoner]";
-			mes "Also, remember this spell, it's needed to open the gate of the Guardian.";
+			mes "另外，記住這段咒語，開啟守護者之門時會用到。";
 			next;
 			mes "[Laphine Prisoner]";
 			mes "AnomarDu Ha OdesUdenVer Ie ";
@@ -1457,44 +1457,44 @@ man_in01,291,62,3	script	Laphine Prisoner#edq	437,3,3,{
 			mes "TalsehrDur So CyaReMush Di DielAlaWos Ie RuffserIman Ie ";
 			next;
 			mes "[Laphine Prisoner]";
-			mes "Go find the fairy guarding the gate, and say this spell.";
+			mes "去找守護大門的妖精，並念出這段咒語。";
 			next;
 			mes "[Laphine Prisoner]";
-			mes "he proof and the spell will confirm that you are one of the Guardian's servants.";
+			mes "憑證與咒語會證明你是守護者的僕從。";
 			next;
 			mes "[Laphine Prisoner]";
-			mes "Please meet the Guardian, and come back with an answer to everything. And tell the answer to...";
+			mes "請去見守護者，帶回所有問題的答案，並將答案告訴……";
 			set ins_nyd,112;
 			close;
 		} else if ((ins_nyd == 71) || (ins_nyd == 81) || (ins_nyd == 91) || (ins_nyd == 101) || (ins_nyd == 111) || (ins_nyd == 121) || (ins_nyd == 131)) {
 			mes "... ...";
 			next;
 			mes "[Manuk Guard]";
-			mes "Hey, outsider! Step away from the prisoner!";
+			mes "嘿，外來者！離俘虜遠一點！";
 			close;
 		} else if (ins_nyd == 112) {
-			mes "Please meet the Guardian, and come back with an answer to everything. And tell the answer to...";
+			mes "請去見守護者，帶回所有問題的答案，並將答案告訴……";
 			close;
 		} else if (ins_nyd == 132) {
-			mes "Yes...I heard your conversation with the Sapha tribe...";
+			mes "是的……我聽見你和薩帕族的談話了……";
 			next;
 			mes "[Laphine Prisoner]";
-			mes "If our tribe were to really trust in the Sapha tribe...I don't know.";
+			mes "如果我們部族真的要信任薩帕族……我也不知道。";
 			next;
 			mes "[Laphine Prisoner]";
-			mes "Our hatred towards them has already reached an abnormal level...";
+			mes "我們對他們的仇恨已經達到不正常的程度……";
 			next;
 			mes "[Laphine Prisoner]";
-			mes "Those giants...can they really be trusted?";
+			mes "那些巨人……真的值得信任嗎？";
 			next;
 			mes "[Laphine Prisoner]";
-			mes "It's...it's better if you don't believe the one called Etorr...the minds of the Sapha tribe is unpredictable.";
+			mes "還是……最好別相信那個叫 Etorr 的人……薩帕族的心思難以捉摸。";
 			close;
 		} else {
 			mes "... ...";
 			next;
 			mes "[Manuk Guard]";
-			mes "Hey, outsider! Step away from the prisoner!";
+			mes "嘿，外來者！離俘虜遠一點！";
 			close;
 		}
 	} else {
@@ -1507,10 +1507,10 @@ man_in01,282,42,0	script	trap#edq2	-1,10,10,{
 OnTouch_:
 	if ((isequipped(2782) == 1) && (ins_nyd == 52)) {
 		mes "[Manuk Field Elite Soldier]";
-		mes "This is Neat Etorr's order. Please come with us to see him.";
+		mes "這是 Neat Etorr 的命令。請跟我們去見他。";
 		next;
 		mes "[Manuk Field Elite Soldier]";
-		mes "Bring him to Neat Etorr. All soldiers be prepared.";
+		mes "把他帶去見 Neat Etorr。所有士兵做好準備。";
 		warp "man_in01",311,54;
 		close;
 	}
@@ -1521,148 +1521,148 @@ OnTouch_:
 //============================================================
 1@nyd,213,277,5	script	Murdered Yggdrasilid#1F	437,5,5,{
 	if ('ins_nyd2 == 0) {
-		mes "When a faint light enters your heart, a voice sounds in your head.";
+		mes "當一道微弱的光芒進入你的心中，一個聲音在腦海裡響起。";
 		next;
 		mes "[World Tree World Tree Yggdrasil]";
-		mes "It's all over... servants of the Guardian... Hurry up and leave this place.";
+		mes "一切都結束了……守護者的僕從……快點離開這個地方。";
 		next;
 		while(1) {
-			switch(select("Who are you?:What do you mean?")) {
+			switch(select("你是誰？:你是什麼意思？")) {
 			case 1:
 				mes "[World Tree World Tree Yggdrasil]";
-				mes "I... I am the World Tree Yggdrasil, servant of the Guardian of Nidhoggur, as well as the High Priest leading the Laphine Tribe.";
+				mes "我……我是世界樹 Yggdrasil，也是 Nidhoggur 守護者的僕從，同時也是領導拉菲涅族的大祭司。";
 				next;
 				mes "[World Tree World Tree Yggdrasil]";
-				mes "So you're not priestess of the Laphine Tribe... How did you get in? No, there's no time to answer that.";
+				mes "所以你不是拉菲涅族的女祭司……你是怎麼進來的？不，現在沒時間問這個了。";
 				next;
 				mes "[World Tree World Tree Yggdrasil]";
-				mes "Hurry... and leave... leave this place before it's too late.";
+				mes "快……離開……趁還來得及，離開這裡。";
 				next;
 				break;
 			case 2:
 				mes "[World Tree World Tree Yggdrasil]";
-				mes "The guardian... something's wrong with the guardian. I don't know what made him like this.";
+				mes "守護者……守護者出了問題。我不知道是什麼讓他變成這樣。";
 				next;
 				mes "[World Tree World Tree Yggdrasil]";
-				mes "This... this is no longer the nest of the Guardian of the World Tree Yggdrasil.";
+				mes "這裡……已經不再是世界樹 Yggdrasil 守護者的巢穴了。";
 				next;
 				mes "[World Tree Yggdrasil]";
-				mes "Darkness took over the Guardian and destroyed all living things... now this place has become the cursed home of monsters.";
+				mes "黑暗侵蝕了守護者，摧毀所有生靈……如今這裡已成為魔物棲息的詛咒之地。";
 				next;
 				mes "[World Tree Yggdrasil]";
-				mes "Now the vile Nidhoggur's Shadow is wreaking havoc here...";
+				mes "現在邪惡的 Nidhoggur 之影正在這裡大肆破壞……";
 				next;
 				mes "[World Tree Yggdrasil]";
-				mes "Now's not too late, hurry and get out... tell the Laphine Tribe about this... tell the commanders of Alfheim...";
+				mes "現在還來得及，快點離開……把這件事告訴拉菲涅族……告訴 Alfheim 的指揮官……";
 				next;
 				mes "[World Tree Yggdrasil]";
-				mes "My soul... it has been trapped here. You're the only ones I can trust now.";
+				mes "我的靈魂……被困在這裡了。現在我只能相信你們。";
 				next;
 				set .@exit,1;
 			}
 			if (.@exit) break;
 		}
-		select("Nidhoggur's Shadow?");
+		select("Nidhoggur 之影？");
 		mes "[World Tree Yggdrasil]";
-		mes "The Guardian Nidhoggur... he's not in the nest.";
+		mes "守護者 Nidhoggur……他不在巢穴裡。";
 		next;
 		mes "[World Tree Yggdrasil]";
-		mes "He...for some reason abandoned his own shadow, and left.";
+		mes "他……不知為何拋棄了自己的影子，離開了。";
 		next;
 		mes "[World Tree Yggdrasil]";
-		mes "All that's left, is the ugly Shadow of the Guardian of Nidhoggur...the Shadow that is going mad.";
+		mes "剩下的只有 Nidhoggur 守護者醜陋的影子……那個正在逐漸瘋狂的影子。";
 		next;
 		mes "[World Tree Yggdrasil]";
-		mes "The Shadow sucked all the nutrients from the World Tree Yggdrasil, and has gone mad when there is nothing more left to obtain. Now, he wants this land.";
+		mes "影子吸乾了世界樹 Yggdrasil 的所有養分，當再也無物可奪時便陷入瘋狂。現在，他想要這片土地。";
 		next;
 		mes "[World Tree Yggdrasil]";
-		mes "Once the ugly Shadow leaves here to steal power from the other World Yggdrasil Trees, there will be great destruction. This world will become hell.";
+		mes "一旦那個醜陋的影子離開這裡，去掠奪其他世界樹的力量，就會造成巨大的災難。這個世界將化為地獄。";
 		next;
 		mes "[World Tree Yggdrasil]";
-		mes "You must... tell the commanders of Alfheim about this, and come up with a plan. Only them...";
+		mes "你必須……把這件事告訴 Alfheim 的指揮官，並想出對策。只有他們……";
 		next;
-		select("Is there nothing else we can do?");
+		select("我們真的沒有其他辦法了嗎？");
 		mes "[World Tree Yggdrasil]";
-		mes "With our current powers...it is impossible to defeat the Guardian.";
-		next;
-		mes "[World Tree Yggdrasil]";
-		mes "But the one going mad is not the Guardian, but his dark Shadow...maybe we can trap him here...";
+		mes "以我們目前的力量……根本不可能打敗守護者。";
 		next;
 		mes "[World Tree Yggdrasil]";
-		mes "Are you willing to accept this mission? Even if it means to pay with your life?";
+		mes "但正在發瘋的不是守護者，而是他的黑暗之影……也許我們可以把他困在這裡……";
 		next;
-		if(select("Leave it to us.:We can't do it.") == 2)
+		mes "[World Tree Yggdrasil]";
+		mes "你願意接受這項任務嗎？即使代價可能是你的性命？";
+		next;
+		if(select("交給我們吧。:我們辦不到。") == 2)
 			close;
 		mes "[World Tree Yggdrasil]";
-		mes "I thank you deeply for your decision. I will use what is left of my powers to open up the path towards the Guardian's Nest.";
+		mes "我由衷感謝你的決定。我會用剩餘的力量，為你開啟通往守護者巢穴的道路。";
 		next;
 		mes "[World Tree Yggdrasil]";
 		if (is_party_leader() == true) {
-			mes "The path to the Guardian's Nest is just past the waterfall by the large World Tree Yggdrasil to the North. The defensive mechanisms of the Sanctuary will start immediately.";
+			mes "通往守護者巢穴的道路就在北方巨大世界樹 Yggdrasil 旁的瀑布後方。聖域的防禦機制會立刻啟動。";
 			next;
 			mes "[World Tree Yggdrasil]";
-			mes "Defeat all of Nidhoggur's guardians and go through the waterfall into the nest... and stop Nidhoggur's Shadow there.";
+			mes "擊敗 Nidhoggur 的所有守護者，穿過瀑布進入巢穴……並在那裡阻止 Nidhoggur 之影。";
 			next;
 			mes "[World Tree Yggdrasil]";
-			mes "The gate will open soon. Go defeat all of the guardians... you must kill them all in 30 minutes before the gate opens...";
+			mes "大門即將開啟。去擊敗所有守護者……你必須在大門開啟前的 30 分鐘內將牠們全部消滅……";
 			next;
 			mes "[World Tree Yggdrasil]";
-			mes "30 minutes... that's the limit of my powers. Please hurry.";
+			mes "三十分鐘……這就是我力量所能維持的極限。請快一點。";
 			next;
 			mes "[World Tree Yggdrasil]";
-			mes "And... Be careful... Be careful of the shadow's power.";
+			mes "還有……小心……小心影子的力量。";
 			'ins_nyd2 = ins_nyd2 = 1;
 			donpcevent instance_npcname("ins_nyd_1f_timer")+"::OnEnable";
 			donpcevent instance_npcname("nyd_call_mon_1")+"::OnEnable";
 			close;
 		} else {
-			mes "The path to the Guardian's Nest is just past the waterfall by the large World Tree Yggdrasil to the North. The defensive mechanisms will start immediately.";
+			mes "通往守護者巢穴的道路就在北方巨大世界樹 Yggdrasil 旁的瀑布後方。防禦機制會立刻啟動。";
 			next;
 			mes "[World Tree Yggdrasil]";
-			mes "Defeat all of Nidhoggur's guardians and go through the waterfall into the nest... and stop Nidhoggur's Shadow there.";
+			mes "擊敗 Nidhoggur 的所有守護者，穿過瀑布進入巢穴……並在那裡阻止 Nidhoggur 之影。";
 			next;
 			mes "[World Tree Yggdrasil]";
-			mes "The gate will open soon. Go defeat all of the guardians... you must kill them all in 30 minutes before the gate opens...";
+			mes "大門即將開啟。去擊敗所有守護者……你必須在大門開啟前的 30 分鐘內將牠們全部消滅……";
 			next;
 			mes "[World Tree Yggdrasil]";
-			mes "30 minutes... that's the limit of my powers. Please hurry.";
+			mes "三十分鐘……這就是我力量所能維持的極限。請快一點。";
 			next;
 			mes "[World Tree Yggdrasil]";
-			mes "And... Be careful... Be careful of the shadow's power.";
+			mes "還有……小心……小心影子的力量。";
 			close;
 		}
 	} else if ('ins_nyd2 == 1) {
 		mes "[World Tree Yggdrasil]";
-		mes "The path to the Guardian's Nest is just past the waterfall by the large World Tree Yggdrasil to the North. The defensive mechanisms will start immediately.";
+		mes "通往守護者巢穴的道路就在北方巨大世界樹 Yggdrasil 旁的瀑布後方。防禦機制會立刻啟動。";
 		next;
 		mes "[World Tree Yggdrasil]";
-		mes "Defeat all of Nidhoggur's guardians and go through the waterfall into the nest... and stop Nidhoggur's Shadow there.";
+		mes "擊敗 Nidhoggur 的所有守護者，穿過瀑布進入巢穴……並在那裡阻止 Nidhoggur 之影。";
 		next;
 		mes "[World Tree Yggdrasil]";
-		mes "The gate will open soon. Go defeat all of the guardians.";
+		mes "大門即將開啟。去擊敗所有守護者。";
 		close;
 	} else if ('ins_nyd2 == 2) {
 		mes "[World Tree Yggdrasil]";
-		mes "The path to the Guardian's Nest is just past the waterfall by the large World Tree Yggdrasil to the North.";
+		mes "通往守護者巢穴的道路就在北方巨大世界樹 Yggdrasil 旁的瀑布後方。";
 		next;
 		mes "[World Tree Yggdrasil]";
-		mes "Use your powers... and destroy the vile Shadow...";
+		mes "運用你的力量……摧毀那邪惡的 Shadow……";
 		next;
 		mes "[World Tree Yggdrasil]";
-		mes "This is... all I can do for you...";
+		mes "這……就是我所能為你做的一切……";
 		close;
 	} else {
 		mes "[World Tree Yggdrasil]";
-		mes "Those who want to taint the sacred Sanctuary of the Guardian... Get out.";
+		mes "想玷污守護者神聖聖所的人……滾出去。";
 		warp "mid_camp",100,100;
 	}
 	end;
 
 OnTouch:
 	if ('ins_nyd2 == 0) {
-		mes "What's a woman from the Laphine Tribe doing here...";
+		mes "拉菲涅族的女人怎麼會在這裡……";
 		next;
-		mes "What's happening? Let's go check it out.";
+		mes "發生什麼事了？我們去看看。";
 		close;
 	}
 	end;
@@ -1840,9 +1840,9 @@ OnTimer18000:
 2@nyd,199,178,0	script	nyd_2f_ddr_control	-1,6,6,{
 OnTouch:
 	specialeffect2 EF_HOLYHIT;
-	mes "From below the gorgeous stones, a strange breeze is forming.";
+	mes "華麗的石頭下方，正形成一股奇異的氣流。";
 	next;
-	mes "The strange power slowly surrounds your body, the dimension is starting to shift.";
+	mes "奇異的力量逐漸包圍你的身體，周圍的空間開始扭曲。";
 	close2;
 	warp instance_mapname("2@nyd"),199,255;
 	end;
@@ -1957,27 +1957,27 @@ OnTimer180000:
 
 2@nyd,202,324,5	script	World Tree Yggdrasil#2F	437,3,3,{
 	mes "[World Tree Yggdrasil]";
-	mes "Thank you. You're the saviour of humans and the Laphine Tribe.";
+	mes "謝謝你。你是人類與拉菲涅族的救世主。";
 	next;
 	mes "[World Tree Yggdrasil]";
-	mes "You've defeated Nidhoggur's Shadow. But...It's not gone for good. Its powers are merely put to sleep.";
+	mes "你擊敗了 Nidhoggur 之影。但是……它並沒有永遠消失，只是力量暫時沉睡了。";
 	next;
 	mes "[World Tree Yggdrasil]";
-	mes "But you have won us plenty of time. This is great.";
+	mes "不過，你替我們爭取了大量時間。這真是太好了。";
 	next;
 	mes "[World Tree Yggdrasil]";
-	mes "Please go and report this to those in charge of Splendide and Manuk.";
+	mes "請前往 Splendide 與 Manuk，向負責人報告這件事。";
 	next;
 	mes "[World Tree Yggdrasil]";
-	mes "As you have seen, neither the Sapha tribe nor the Laphine tribe is at fault for the weakening of the World Tree. It's all because of the Guardian's Shadow...";
+	mes "如你所見，世界樹衰弱並不是薩帕族或拉菲涅族的錯，而是守護者之影造成的……";
 	next;
 	mes "[World Tree Yggdrasil]";
-	mes "The Guardian's insanity...is caused by powers unknown to us... You must tell this to everyone.";
+	mes "守護者的瘋狂……是由我們未知的力量所造成……你必須把這件事告訴所有人。";
 	next;
 	mes "[World Tree Yggdrasil]";
-	mes "Now... Allow me to escort you out of the cursed nest.";
+	mes "現在……讓我護送你離開這座受詛咒的巢穴。";
 	next;
-	switch(select("Please let me out.:I want to look around for a while.")) {
+	switch(select("請讓我出去。:我想再四處看看。")) {
 	case 1:
 		'ins_nyd2 = 0;
 		// ins_nyd2 = 0;
@@ -1987,7 +1987,7 @@ OnTimer180000:
 		end;
 	case 2:
 		mes "[World Tree Yggdrasil]";
-		mes "Is that so... I'll be around if you want to leave.";
+		mes "是嗎……如果你想離開，我會在附近等你。";
 		close;
 	}
 
@@ -2187,72 +2187,72 @@ OnMyPingDead:
 //============================================================
 sec_in02,36,167,3	script	Nidhoggur Manager	447,1,1,{
 	callfunc "F_GM_NPC";
-	mes "Enter the password.";
+	mes "請輸入密碼。";
 	next;
 	if (callfunc("F_GM_NPC","1854",1) == 0) {
-		mes "Incorrect password.";
+		mes "密碼錯誤。";
 		close;
 	}
-	mes "What do you need to do?";
+	mes "你想執行什麼操作？";
 	next;
-	switch(select("Reset variables to allow entrance to Nidhoggur:change variable 'ins_nyd':Remove 3 day timer 3135:Confirm variable number")) {
+	switch(select("重設變數以允許進入 Nidhoggur:變更變數「ins_nyd」:移除 3 天計時器 3135:確認變數編號")) {
 	case 1:
 		set ins_nyd,200;
 		set ins_nyd2,0;
 		erasequest 3135;
-		mes "ins_nyd set to 200 ins_nyd2 set to 0";
-		mes "quest 3135 erased.";
+		mes "ins_nyd 已設為 200，ins_nyd2 已設為 0。";
+		mes "任務 3135 已清除。";
 		close;
 	case 2:
-		mes "Which variable do you want to change?";
+		mes "你想變更哪個變數？";
 		next;
 		switch(select("ins_nyd:ins_nyd2")) {
 			case 1: set .@var$,"ins_nyd"; break;
 			case 2: set .@var$,"ins_nyd2"; break;
 		}
-		mes "Input the variable number";
+		mes "請輸入變數編號。";
 		next;
 		input .@input;
 		setd .@var$, .@input;
 		mes .@var$+" has been set to "+.@input+" .";
 		close;
 	case 3:
-		mes "The 3 day timer will be removed when you close this dialog.";
+		mes "關閉此對話視窗時，三天計時器將會移除。";
 		next;
 		erasequest 3135;
-		mes "Finished removing Quest Timer.";
+		mes "任務計時器已移除。";
 		close;
 	case 4:
-		mes "ins_nyd is at "+ins_nyd+".";
-		mes "ins_nyd2 is at "+ins_nyd2+".";
+		mes "ins_nyd 目前數值為 "+ins_nyd+".";
+		mes "ins_nyd2 目前數值為 "+ins_nyd2+".";
 		close;
 	}
 }
 
 nyd_dun02,7,7,2	script	Purification Admin#nyd2	844,2,0,{
 	callfunc "F_GM_NPC";
-	mes "Please enter the password";
+	mes "請輸入密碼";
 	set .@i, callfunc("F_GM_NPC","dragonslayer",1);
 	next;
 	if (.@i == 0) {
-		mes "Enter the password exactly.";
+		mes "請準確輸入密碼。";
 		close;
 	}
-	switch(select("Generate Purification Stone:Remove Purification Stone:Turn Entrance NPC OFF:Turn Entrance NPC On:Cancel")) {
+	switch(select("生成淨化石:移除淨化石:關閉入口 NPC:開啟入口 NPC:取消")) {
 	case 1:
-		mes "Purification stone has been created and will stay on for 30 minutes.";
+		mes "淨化石已生成，將持續存在 30 分鐘。";
 		donpcevent "Purification Stone#nyd2::OnEnable";
 		close;
 	case 2:
-		mes "The Purification Stone has been destroyed.";
+		mes "淨化石已被摧毀。";
 		donpcevent "Purification Stone#nyd2::OnDisable";
 		close;
 	case 3:
-		mes "The Yggdrasil Gatekeeper at nyd_dun02 100 201 is now OFF.";
+		mes "位於 nyd_dun02 100 201 的 Yggdrasil Gatekeeper 已關閉。";
 		disablenpc "Yggdrasil Gatekeeper";
 		close;
 	case 4:
-		mes "The Yggdrasil Gatekeeper at nyd_dun02 100 201 is now On.";
+		mes "位於 nyd_dun02 100 201 的 Yggdrasil Gatekeeper 已啟用。";
 		enablenpc "Yggdrasil Gatekeeper";
 		close;
 	case 5:
@@ -2265,7 +2265,7 @@ nyd_dun02,88,195,4	script	Purification Stone#nyd2	406,{
 	erasequest 3136;
 	set ins_nyd,200;
 	set ins_nyd2,0;
-	mes "^0000FFThe records and after-effect related to the Nidhoggur's Nest have been removed. You can generate and enter the dungeon again.^000000";
+	mes "^0000FF與 Nidhoggur 巢穴相關的紀錄及後續效果已清除。你現在可以重新建立並進入副本。^000000";
 	close;
 OnInit:
 	disablenpc "Purification Stone#nyd2";

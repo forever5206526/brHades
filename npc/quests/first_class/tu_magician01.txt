@@ -146,7 +146,7 @@ geffen,67,180,4	script	New Mage Manager#M	8_F,{
 		mes "elemental properties?";
 		next;
 		mes "[Mana]";
-		mes "You should know that";
+		mes "你應該知道，";
 		mes "each monster has an";
 		mes "elemental property and that";
 		mes "there are different levels for";
@@ -690,7 +690,7 @@ geffen,67,180,4	script	New Mage Manager#M	8_F,{
 		mes "you will be compensated";
 		mes "for your efforts and we'll";
 		mes "give you some support.";
-		mes "So what do you think?";
+		mes "那麼，你怎麼看？";
 		next;
 		switch(select("I'll do it.:Sorry, but...")) {
 		case 1:
@@ -713,7 +713,7 @@ geffen,67,180,4	script	New Mage Manager#M	8_F,{
 			close;
 		case 2:
 			mes "[Mana]";
-			mes "Mmm...?";
+			mes "嗯……？";
 			mes "Oh, I see. Well, if";
 			mes "you happen to change";
 			mes "your mind, come back";

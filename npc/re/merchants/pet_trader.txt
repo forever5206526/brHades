@@ -145,7 +145,7 @@ prontera,210,209,5	script	Pet Trader#1	4_M_JPNOJI,{
 		mes "^0000FF"+ getitemname(.@eggs[.@index]) +"^000000";
 		mes "Are you sure you want this pet?";
 		next;
-		if (select("Yes:No") == 2) close;
+		if (select("是:否") == 2) close;
 		if (!checkweight(.@eggs[.@index], 1)) {
 			mes "You're carrying too much stuff!";
 			mes "Come back when you've made some space.";

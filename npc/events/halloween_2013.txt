@@ -19,50 +19,50 @@
 //============================================================
 prontera,154,136,5	script	Suspicious Coffin#2013HE	801,{
 	if (eve_bs < 1) {
-		mes "- The coffin seems very suspicious. -";
+		mes "－這口棺材看起來非常可疑。－";
 		next;
-		switch(select("Leave it:Knock-knock.")) {
+		switch(select("就這樣離開:敲敲看。")) {
 		case 1:
-			mes "- You left though with doubt. -";
+			mes "－你帶著疑惑離開了。－";
 			close;
 		case 2:
-			mes "- tap tap tap -";
+			mes "－叩、叩、叩－";
 			next;
 			mes "[???]";
-			mes "Awwww!!!";
-			mes "W......Who are you!!!";
+			mes "嗚啊啊啊！！！";
+			mes "你……你……你是誰！！！";
 			next;
-			mes "- chunk -";
-			mes "- thump -";
-			next;
-			mes "[???]";
-			mes "Ouch, my head!!!";
+			mes "－喀嚓－";
+			mes "－砰－";
 			next;
 			mes "[???]";
-			mes "Are you okay? Trick?";
+			mes "哎呀，我的頭！！！";
+			next;
+			mes "[???]";
+			mes "你還好嗎？Trick？";
 			next;
 			mes "[Trick]";
-			mes "I'm fine!";
-			mes "This is not a big deal!";
+			mes "我沒事！";
+			mes "這根本不算什麼！";
 			mes "Treat.";
 			next;
 			mes "[Treat]";
-			mes "Your head is pumping out strawberry jam!";
+			mes "你的頭正在噴出草莓果醬！";
 			mes "Trick.";
 			next;
 			mes "[Trick]";
-			mes "Awwww!";
-			mes "Ugh!!!!";
-			mes "I'm gonna die!!!";
+			mes "嗚啊啊！";
+			mes "呃啊！！！！";
+			mes "我快要死了！！！";
 			mes "Oh, no...!!!";
 			next;
 			mes "[Trick]";
-			mes "koff, koff...";
-			mes "I was happy with you.....though it was short time...";
-			mes "Treat....";
+			mes "咳、咳……";
+			mes "雖然相處的時間很短……但我真的很開心……";
+			mes "Treat……";
 			next;
 			mes "[Trick]";
-			mes "I die.......";
+			mes "我死了……";
 			next;
 			mes "[Treat]";
 			mes "...";
@@ -71,100 +71,100 @@ prontera,154,136,5	script	Suspicious Coffin#2013HE	801,{
 			mes "Trick.";
 			next;
 			mes "[Treat]";
-			mes "we never die...";
-			mes "we'd died before.";
+			mes "我們永遠不會死……";
+			mes "我們早就死過了。";
 			next;
 			mes "[Trick]";
-			mes "Yipee, yeah, that's true!";
+			mes "耶，沒錯，確實是這樣！";
 			next;
 			mes "[Trick]";
-			mes "I forget everytime as I died for a long time ago.";
+			mes "我每次都會忘記，畢竟我已經死了很久了。";
 			next;
 			mes "[Trick]";
-			mes "Yow!!!";
-			mes "By the way!!!!";
-			mes "We are not supposed to waste time like this!";
+			mes "哇啊！！！";
+			mes "話說回來！！！！";
+			mes "我們可不能繼續這樣浪費時間！";
 			mes "Treat.";
 			next;
 			mes "[Trick]";
-			mes "We will die if we dont get back to master with ^ff9000'that'^000000...";
+			mes "如果沒把^ff9000「那個」^000000帶回去交給主人，我們就死定了……";
 			next;
 			mes "[Treat]";
-			mes "We are dead already...";
+			mes "我們已經死了啊……";
 			mes "Trick.";
 			next;
 			mes "[Treat]";
-			mes "We will be bothered by him until we lose his temper at the most.";
+			mes "他會一直糾纏我們，直到他徹底失去耐性為止。";
 			next;
 			mes "[Trick]";
 			mes "Ah... no...";
-			mes "Hurry!";
-			mes "Let's go find 'that' !";
+			mes "快點！";
+			mes "我們快去找「那個」吧！";
 			mes "Treat.";
 			next;
 			mes "[Treat]";
-			mes "Now...";
+			mes "所以……";
 			next;
 			mes "[Trick]";
-			mes "^ff9000Ugh, awww, hik, heck!!!!!!!!^000000";
+			mes "^ff9000呃啊、嗚嗚、嗝、可惡！！！！！！^000000";
 			next;
 			mes "[Treat]";
-			mes "We gonna die with sun burn if we leave now.";
+			mes "現在出去的話，我們會被太陽曬到灰飛煙滅。";
 			mes "Trick.";
 			next;
 			mes "[Trick]";
-			mes "You MUST say that much important thing in advance!!!!!!!!!";
+			mes "這麼重要的事，你應該早點說出來啊！！！！！！！！！";
 			next;
 			mes "[Treat]";
-			mes "This world was good only we were alive.";
+			mes "我們還活著的時候，這個世界真的很美好。";
 			next;
 			mes "[Trick]";
-			mes "Hey!";
-			mes "You!";
+			mes "喂！";
+			mes "你！";
 			next;
 			mes "[Trick]";
-			mes "You are the first man made my head pump out strawberry jam.";
-			mes "Would you love... me...?";
+			mes "你是第一個把我的頭打到噴出草莓果醬的人。";
+			mes "你……願意……愛我嗎……？";
 			next;
-			mes "- Crash! -";
+			mes "－鏘啷！－";
 			next;
-			mes "- There is more jam coming out under the coffin. -";
+			mes "－棺材底下又流出了更多果醬。－";
 			next;
 			mes "[Treat]";
-			mes "He is little bit strange as for the jam he bleeded.";
-			mes "Trick..";
+			mes "雖然他流出的果醬有點奇怪，但這個人似乎也不太正常。";
+			mes "Trick……";
 			next;
 			mes "[Trick]";
-			mes "No, treat.";
-			mes "Now I feel very refreshed, would you put down that club??";
+			mes "不，是 Treat。";
+			mes "現在我感覺好多了，可以把那根棍子放下了嗎？？";
 			next;
 			mes "[Trick]";
-			mes "Hey you!";
-			mes "I don't blame you for making my head like this but would you help us?";
+			mes "喂，你！";
+			mes "我不怪你把我的頭打成這樣，但你願意幫幫我們嗎？";
 			next;
 			mes "[Trick]";
-			mes "Don't feel pressured.";
-			mes "The strawberry thing will be recovered after few days of illness.";
+			mes "別有壓力。";
+			mes "草莓果醬的狀況過幾天就會恢復了。";
 			next;
-			switch(select("Help them.:Leave it.")) {
+			switch(select("幫助他們。:就此離開。")) {
 			case 1:
 				mes "[Trick]";
-				mes "Haha!";
-				mes "Thanks!";
+				mes "哈哈！";
+				mes "謝謝！";
 				next;
-				select("listen their story.");
+				select("聽聽他們的故事。");
 				mes "[Trick]";
-				mes "It is secret...";
-				mes "Well, we are dead.";
+				mes "這是秘密……";
+				mes "嗯……我們已經死了。";
 				next;
-				mes "- kaboom! -";
+				mes "－轟隆！－";
 				next;
 				mes "[Trick]";
-				mes "It hurts.";
+				mes "好痛。";
 				mes "Treat.";
 				next;
 				mes "[Trick]";
-				mes "I will explain properly, just put that down.";
+				mes "我會好好解釋，先把那個東西放下吧。";
 				next;
 				callsub L_Explanation;
 				set eve_bs,1;
@@ -172,12 +172,12 @@ prontera,154,136,5	script	Suspicious Coffin#2013HE	801,{
 				close;
 			case 2:
 				mes "[Trick]";
-				mes "Ooops!";
-				mes "Well, then we have to go out Treat!";
+				mes "哎呀！";
+				mes "那麼，我們得出門了，Treat！";
 				next;
 				mes "[Treat]";
-				mes "Don't worry treat.";
-				mes "We just will be sent back to Niflheim in the worst case.";
+				mes "別擔心，Treat。";
+				mes "最糟的情況也不過是被送回尼芙菲姆而已。";
 				close;
 			}
 		}
@@ -187,44 +187,44 @@ prontera,154,136,5	script	Suspicious Coffin#2013HE	801,{
 	} else if (eve_bs == 2) {
 		if (isbegin_quest(11378)) {
 			mes "[Trick]";
-			mes "^ff9000Pumpkins are any of field. Please collect organic or non-organic pumpkins for 30 people and bring them to Chef Candycon at Niflheim.^000000";
+			mes "^ff9000南瓜可以在各地野外找到。請收集足以供 30 人使用的 Organic Pumpkin 或 Inorganic Pumpkin，並帶到尼芙菲姆交給 Chef Candycon。^000000";
 			next;
 			mes "[Trick]";
-			mes "Organic pumpkin has more value.";
-			mes "It is three times as useful!";
+			mes "Organic Pumpkin 的價值更高。";
+			mes "效果是一般南瓜的三倍！";
 			close;
 		} else {
 			mes "[Trick]";
-			mes "Thanks! We won't die from sun burn!";
+			mes "謝謝！這樣我們就不會被太陽曬死了！";
 			next;
 			mes "[Treat]";
-			mes "Thanks.";
+			mes "謝謝。";
 			next;
 			mes "[Trick]";
-			mes "And if you don't mind, would you please help more?";
-			mes "Pumpkin cake is still deficient.";
+			mes "如果你不介意，可以再幫我們一個忙嗎？";
+			mes "南瓜蛋糕的材料還是不夠。";
 			next;
 			mes "[Trick]";
-			mes "Last time when I visited there, I saw piled up pumpkin cake which was taller than castle... how much should we make more?";
+			mes "上次我去那裡時，看見堆得比城堡還高的南瓜蛋糕……到底還要做多少才夠啊？";
 			next;
-			switch(select("Help them:Leave it.")) {
+			switch(select("幫助他們。:就此離開。")) {
 			case 1:
 				mes "[Trick]";
-				mes "^ff9000Pumpkins are any of field. Please collect organic or non-organic pumpkins for 30 people and bring them to Chef Candycon at Niflheim.^000000";
+				mes "^ff9000南瓜可以在各地野外找到。請收集足以供 30 人使用的 Organic Pumpkin 或 Inorganic Pumpkin，並帶到尼芙菲姆交給 Chef Candycon。^000000";
 				next;
 				mes "[Trick]";
-				mes "Organic pumpkin has more value.";
-				mes "It is three times as useful!";
+				mes "Organic Pumpkin 的價值更高。";
+				mes "效果是一般南瓜的三倍！";
 				setquest 11378;
 				close;
 			case 2:
 				mes "[Trick]";
-				mes "Ooops!";
-				mes "Well, then we have to go out Treat!";
+				mes "哎呀！";
+				mes "那麼，我們得出門了，Treat！";
 				next;
 				mes "[Treat]";
-				mes "Don't worry treat.";
-				mes "We just will be sent back to Niflheim in the worst case.";
+				mes "別擔心，Treat。";
+				mes "最糟的情況也不過是被送回尼芙菲姆而已。";
 				close;
 			}
 		}
@@ -233,26 +233,26 @@ prontera,154,136,5	script	Suspicious Coffin#2013HE	801,{
 
 L_Explanation:
 	mes "[Trick]";
-	mes "We are from ^ff9000'town of the dead' Niflheim^000000.";
+	mes "我們來自^ff9000「死者之城」尼芙菲姆^000000。";
 	next;
 	mes "[Trick]";
-	mes "^ff9000The pumpkins for Halloween event on Niflheim^000000 were all disappeared.";
+	mes "^ff9000尼芙菲姆萬聖節活動要用的南瓜全都不見了。^000000";
 	next;
 	mes "[Trick]";
-	mes "First we are preparing another cake but Sir, Hell loves pumpkin cake....... Halloween without pumpkin cake is like vampire without fang...";
+	mes "我們原本正在準備另一批蛋糕，但是 Hell 大人非常喜歡南瓜蛋糕……沒有南瓜蛋糕的萬聖節，就像沒有獠牙的吸血鬼……";
 	next;
 	mes "[Trick]";
-	mes "We came to search pumpkin as our chef is too busy to do with other things,";
+	mes "因為主廚忙著處理其他事情，所以我們才來尋找南瓜，";
 	next;
 	mes "[Trick]";
-	mes "Far from searching them, we are at risk for leaving this coffin...";
+	mes "但別說找南瓜了，我們連離開這口棺材都很危險……";
 	next;
 	mes "[Trick]";
-	mes "^ff9000Pumpkins are any of field. Please collect organic or non-organic pumpkins for 30 people and bring them to Chef Candycon at Niflheim.^000000";
+	mes "^ff9000南瓜可以在各地野外找到。請收集足以供 30 人使用的 Organic Pumpkin 或 Inorganic Pumpkin，並帶到尼芙菲姆交給 Chef Candycon。^000000";
 	next;
 	mes "[Trick]";
-	mes "Organic pumpkin has more value.";
-	mes "It is three times as useful!";
+	mes "Organic Pumpkin 的價值更高。";
+	mes "效果是一般南瓜的三倍！";
 	return;
 }
 
@@ -261,157 +261,157 @@ niflheim,181,173,5	script	Chef Candycon#2013HE	796,{
 	if (eve_bs == 1) {
 		if (.@pumpum > 29) {
 			mes "[Chef Candycon]";
-			mes "clang~clang~!";
+			mes "鏗鏘～鏗鏘～！";
 			next;
 			mes "[Chef Candycon]";
-			mes "Phew... when is the end of making this cake? ...feel like eternal...";
+			mes "呼……這蛋糕到底什麼時候才做得完？……感覺永遠做不完……";
 			next;
 			mes "[Chef Candycon]";
-			mes "Holy mother! I will hang anyone who suggest to make pumpkin cake on tree from next time.";
+			mes "我的天啊！下次誰再提議做南瓜蛋糕，我就把他吊到樹上！";
 			next;
 			mes "[Chef Candycon]";
-			mes "Though Sir, Hell like this but he doesn't care what pumpkin used. He said he is good with normal but...";
+			mes "Hell 大人雖然喜歡南瓜蛋糕，卻不在乎使用哪種南瓜。他說普通南瓜也可以……";
 			next;
 			mes "[Chef Candycon]";
-			mes "ALWAYS saying this pumpkin is not good....only the organic is good...what the heck, are you a cook!? If you know cooking that much why don't you do it by yourself!!";
+			mes "卻老是說這種南瓜不好……只有有機南瓜才行……搞什麼啊，你是廚師嗎！？既然這麼懂料理，為什麼不自己動手做！！";
 			next;
 			mes "[Chef Candycon]";
-			mes "And never helped me for escaping pumpkins and pretend busy? UGH! tut~";
+			mes "而且從來不幫我找回逃跑的南瓜，還裝忙？呃啊！嘖～";
 			next;
 			mes "[Chef Candycon]";
-			mes "My lord!!!";
-			mes "Hu....Human!!";
-			mes "hub~ (deep breath)..";
+			mes "我的天啊！！！";
+			mes "人……人類！！";
+			mes "呼～（深深吸一口氣）……";
 			next;
 			mes "[Chef Candycon]";
-			mes "li.....ving....h....u.... m....a....n....";
+			mes "活……著……的……人……類……";
 			next;
 			mes "[Chef Candycon]";
-			mes "how...........do....you......come......";
-			mes "to.....town.......... of......... the dead.......";
-			mes "Ni....fle.......he...im........";
+			mes "你……究竟……是……怎麼……來到……";
+			mes "死……者……之……城……";
+			mes "尼……芙……菲……姆……";
 			next;
 			mes "[Chef Candycon]";
 			mes "he....re....";
-			mes "is.........not........";
-			mes "for..................";
-			mes "li..ving....crea...ture.......";
+			mes "這……裡……不……是……";
+			mes "給……";
+			mes "活……人……來……的……";
 			next;
-			select("Tell him about pumpkins.");
+			select("告訴他南瓜的事。");
 			mes "[Chef Candycon]";
 			mes ".....Pu...........m............ki....n.....";
 			next;
 			mes "[Chef Candycon]";
-			mes "It...has...been....";
-			mes "O.....ver....but....";
-			mes "ca...me......a...gain....";
+			mes "這……件……事……已經……";
+			mes "結……束……了……但……";
+			mes "又……再……次……發生……";
 			next;
 			mes "[" + strcharinfo(0) + "]";
-			mes "Why don't you speak normally.";
+			mes "你為什麼不正常地說話？";
 			next;
 			mes "[Chef Candycon]";
 			mes "......";
 			next;
 			mes "[Chef Candycon]";
-			mes "May....may I??";
+			mes "我……我可以嗎？？";
 			next;
 			mes "[Chef Candycon]";
-			mes "Ah... I'm not supposed to speak like this... we also have image making issue....";
+			mes "啊……我本來就不該這樣說話……我們還有形象要顧……";
 			next;
 			mes "[Chef Candycon]";
-			mes "Speaking like this is way better to scare people...heww..however, I can't bare it as it is too stuffy.";
+			mes "這樣說話確實比較能嚇唬人……呼……可是實在太悶了，我受不了。";
 			next;
 			mes "[Chef Candycon]";
-			mes "Anyway! It won't be delayed if those pumpkins didn't escape to Midgard.";
+			mes "總之！要不是那些南瓜逃到米德加爾特，事情也不會拖到現在。";
 			next;
 			mes "[Chef Candycon]";
-			mes "Obviously, we are dead so we are pretty weak to the sun. We would be a pile of ash if we searched during daytime.";
+			mes "很明顯，我們已經死了，所以非常怕陽光。要是在白天出去找南瓜，我們就會變成一堆灰燼。";
 			next;
 			mes "[Trick]";
-			mes "Did you know?! How could you send us to search for pumpkins?!";
+			mes "你知道嗎？！怎麼能派我們去找南瓜呢？！";
 			next;
 			mes "[Chef Candycon]";
-			mes "What? You can walk around after sunset. And you got wings and night vision... and what? Ultra sonic...?!!!!";
+			mes "什麼？你們日落後就能四處活動，還有翅膀和夜視能力……還有什麼？超音波……？！！！！";
 			next;
 			mes "[Treat]";
-			mes "So I didn't leave the coffin.";
+			mes "所以我才一直待在棺材裡。";
 			next;
 			mes "[Trick]";
 			mes "Ah...?!";
 			next;
 			mes "[Chef Candycon]";
-			mes "Gosh. How fortune we are for your effort, considering the process after bringing pumpkins.";
+			mes "天啊，想到把南瓜帶回來後還有一堆工作，真慶幸有你幫忙。";
 			next;
-			select("Give pumpkins.");
+			select("交出南瓜。");
 			mes "[Chef Candycon]";
-			mes "Let me see! Correct? Yeah that's it! Hold on a sec.";
+			mes "讓我看看！數量正確嗎？沒錯，就是這些！稍等一下。";
 			next;
 			callsub L_GivePumpkins;
 			end;
 		} else {
 			mes "[Chef Candycon]";
-			mes "li.....ving....h....u.... m....a....n....";
+			mes "活……著……的……人……類……";
 			next;
 			mes "[Chef Candycon]";
-			mes "how...........do....you......come......";
-			mes "to.....town.......... of......... the dead.......";
-			mes "Ni....ffle.......he...im........";
+			mes "你……究竟……是……怎麼……來到……";
+			mes "死……者……之……城……";
+			mes "尼……芙……菲……姆……";
 			next;
 			mes "[Chef Candycon]";
 			mes "he....re....";
-			mes "is.........not........";
-			mes "for..................";
-			mes "li..ving....crea...ture.......";
+			mes "這……裡……不……是……";
+			mes "給……";
+			mes "活……人……來……的……";
 			close;
 		}
 	} else if (eve_bs == 2) {
 		if (isbegin_quest(11378)) {
 			mes "[Chef Candycon]";
-			mes "Eh! More pumpkins??";
-			mes "Heck... seriously... How many more left?";
+			mes "咦！還要更多南瓜？？";
+			mes "搞什麼……認真的嗎……到底還差多少？";
 			next;
 			mes "[Chef Candycon]";
-			mes "Well, ^ff9000I need all the pumpkins^000000!";
-			mes "If we don't work fast, we will late for the festival.";
+			mes "總之，^ff9000我需要全部的南瓜^000000！";
+			mes "如果不快點完成，我們就趕不上祭典了。";
 			next;
-			mes "^ff9000*****WARNING*****^000000";
-			mes "^ff9000You will give all of pumpkin, [ALL]!^000000";
-			mes "^ff9000Will you proceed?^000000";
+			mes "^ff9000*****警告*****^000000";
+			mes "^ff9000你將交出所有南瓜，[全部]！^000000";
+			mes "^ff9000確定要繼續嗎？^000000";
 			callsub L_GivePumpkins;
 			end;
 		} else {
 			mes "[Chef Candycon]";
-			mes "Yo! Thanks to your delivery, baking cake day and night.";
+			mes "喲！多虧你送來南瓜，我們才能日以繼夜地烤蛋糕。";
 			mes "Laying on the tomb will not guarantee eternal sleeping. T.T ";
 			close;
 		}
 	} else {
 		mes "[Chef Candycon]";
-		mes "li.....ving....h....u.... m....a....n....";
+		mes "活……著……的……人……類……";
 		next;
 		mes "[Chef Candycon]";
-		mes "how...........do....you......come......";
-		mes "to.....town.......... of......... the dead.......";
-		mes "Ni....fle.......he...im........";
+		mes "你……究竟……是……怎麼……來到……";
+		mes "死……者……之……城……";
+		mes "尼……芙……菲……姆……";
 		next;
 		mes "[Chef Candycon]";
 		mes "he....re....";
-		mes "is.........not........";
-		mes "for..................";
-		mes "li..ving....crea...ture.......";
+		mes "這……裡……不……是……";
+		mes "給……";
+		mes "活……人……來……的……";
 		close;
 	}
 	end;
 
 L_GivePumpkins:
 	mes "[Chef Candycon]";
-	mes "Well, ^ff9000I need all the pumpkins^000000!";
-	mes "If we don't work fast, we will be late for the festival.";
+	mes "總之，^ff9000我需要全部的南瓜^000000！";
+	mes "如果我們不快點，就趕不上祭典了。";
 	next;
-	mes "^ff9000*****WARNING*****^000000";
-	mes "^ff9000You will give all of pumpkin, [ALL]!^000000";
-	mes "^ff9000Will you proceed?^000000";
-	switch(select("Give all pumpkins.:Cancel.")) {
+	mes "^ff9000*****警告*****^000000";
+	mes "^ff9000你將交出所有南瓜，[全部]！^000000";
+	mes "^ff9000確定要繼續嗎？^000000";
+	switch(select("交出所有南瓜。:取消。")) {
 	case 1:
 		set .@pumpum, countitem(6805) + (countitem(6804)*3);
 		if (.@pumpum > 29){
@@ -421,23 +421,23 @@ L_GivePumpkins:
 			getitem 22669,1; //HALLOWEEN_G_BOX
 			erasequest 11378;
 			mes "[Chef Candycon]";
-			mes "Okay! Dig out the inside of pumpkin and like this~ and that~!";
+			mes "好！把南瓜裡面挖空，接著這樣～再那樣～！";
 			next;
 			mes "[Chef Candycon]";
-			mes "Cool! Pumpkin has been carved just in shape? This is it for Halloween! Halloween without Jack'o lantern can't be real Halloween!";
+			mes "太棒了！南瓜已經雕刻成漂亮的形狀了！這才像萬聖節！沒有 Jack'o lantern 的萬聖節，就不是真正的萬聖節！";
 			next;
 			mes "[Chef Candycon]";
-			mes "Take this, it's a reward for bringing pumpkins! Open it, there might be some fun stuff...";
+			mes "拿去吧，這是你送來南瓜的獎勵！打開看看，裡面可能有有趣的東西……";
 			close;
 		} else {
 			mes "[Chef Candycon]";
-			mes "Ooops where is pumpkin? Escaped again?";
-			mes "Oh, boy...no... you should go to get them again...";
+			mes "哎呀，南瓜在哪裡？又逃走了嗎？";
+			mes "天啊……不會吧……你得再去把它們找回來……";
 			close;
 		}
 	case 2:
 		mes "[Chef Candycon]";
-		mes "eeh~~ You have no use of those pumpkins~~";
+		mes "咦～～那些南瓜對你來說已經沒用了嗎～～";
 		close;
 	}
 }
@@ -445,26 +445,26 @@ L_GivePumpkins:
 niflheim,182,177,3	script	Trick#2013HE	799,{
 	if (eve_bs == 1) {
 		mes "[Trick]";
-		mes "It's really fresh, outside of coffin?";
-		mes "Have you got 30 pumpkins?";
+		mes "棺材外面的空氣真新鮮啊？";
+		mes "你已經收集到 30 個南瓜了嗎？";
 		next;
 		mes "[Trick]";
-		mes "If you brought them all, deliver them to the chef there.";
+		mes "如果你已經收集齊了，就把它們交給那邊的主廚。";
 		close;
 	} else if (eve_bs > 1) {
 		mes "[Trick]";
-		mes "What would happen without your help?~";
+		mes "沒有你的幫忙，我們該怎麼辦呢～";
 		next;
 		mes "[Treat]";
-		mes "Maybe, Sir, Hell would have grilled bat, instead of pumpkin cake.";
+		mes "或許 Hell 大人最後只能改吃烤蝙蝠，而不是南瓜蛋糕了。";
 		next;
 		mes "[Trick]";
-		mes "Gosh....";
+		mes "天啊……";
 		close;
 	} else {
 		mes "[Trick]";
-		mes "I don't need sweets!!";
-		mes "As I will just mess up everything! Wahahahaa!";
+		mes "我才不需要甜食！！";
+		mes "反正我只會把一切搞砸！哇哈哈哈哈！";
 		close;
 	}
 	end;
@@ -477,52 +477,52 @@ niflheim,183,176,3	script	Treat#2013HE	799,{
 		close;
 	} else if (eve_bs > 1) {
 		mes "[Treat]";
-		mes "Doing good...?";
+		mes "一切都還順利嗎……？";
 		close;
 	} else {
 		mes "[Treat]";
-		mes "-giggle-";
+		mes "－竊笑－";
 		close;
 	}
 }
 
 niflheim,179,168,5	script	Kentucky#2013HE	800,{
 	mes "[Kentucky]";
-	mes "Ho.. these seeds have really deep taste.";
-	mes "I will be able to have this kind of seeds no matter how much.";
+	mes "喔……這些種子的味道真是濃郁。";
+	mes "這種種子不管有多少，我都吃得下。";
 	close;
 }
 
 niflheim,177,166,8	script	Chicken#2013HE	800,{
 	mes "[Chicken]";
-	mes "Hey Kentucky!!";
-	mes "You are eating alone too much!";
+	mes "嘿，Kentucky！！";
+	mes "你一個人吃得也太多了吧！";
 	close;
 }
 
 niflheim,198,175,5	script	Wandering soul#2013HE	802,{
 	mes "[Wandering soul]";
-	mes "-giggle-";
-	mes "The festival is about to begin...";
+	mes "－竊笑－";
+	mes "祭典就快開始了……";
 	close;
 }
 
 niflheim,191,180,3	script	Wandering soul#2013HE2	802,{
 	mes "[Wandering soul]";
-	mes "Living creatures can't participate in the festival of Niflheim. -giggle-";
+	mes "活人不能參加尼芙菲姆的祭典。－竊笑－";
 	close;
 }
 
 niflheim,181,181,5	script	Wandering soul#2013HE3	802,{
 	mes "[Wandering soul]";
-	mes "The festival brought vitality to 'city of the dead'....";
-	mes "Doesn't it seem like something is wrong??";
+	mes "這場祭典為「死者之城」帶來了活力……";
+	mes "你不覺得有哪裡怪怪的嗎？？";
 	close;
 }
 
 niflheim,183,162,5	script	Wandering soul#2013HE4	802,{
 	mes "[Wandering soul]";
-	mes "Soon, the festival of souls will be here!";
+	mes "靈魂祭典很快就要開始了！";
 	close;
 }
 

@@ -133,7 +133,7 @@ yuno,129,156,3	script	Chainheart	923,{
 			mes "Anyhow, I just think it's unfair to exclude someone who's talented without any test.";
 			next;
 			mes "[Chainheart]";
-			mes "Hmm...";
+			mes "嗯……";
 			next;
 			mes "[Chainheart]";
 			mes "Actually, if somebody can't teach you, you can learn by yourself.";

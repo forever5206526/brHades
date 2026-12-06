@@ -40,7 +40,7 @@ rachel,138,146,5	script	Rachel Guide	934,{
 				mes "to mark locations";
 				mes "on your Mini-Map?";
 				next;
-				if (select("Yes:No") == 1) set .@compass_check,1;
+				if (select("是:否") == 1) set .@compass_check,1;
 			}
 			set .@loop2,1;
 			while(.@loop2) {

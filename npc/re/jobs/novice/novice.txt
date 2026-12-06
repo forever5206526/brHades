@@ -169,7 +169,7 @@ new_5-1,53,114,3	duplicate(NvSprakkiA)	Sprakki#nv5a	90
 			next;
 			set .@select, select("Prontera:Morocc:Geffen:Payon:Alberta:Izlude");
 			mes "[Sprakki]";
-			mes "I see.";
+			mes "我明白了。";
 			mes "Go ahead and grow stronger! Look toward a brighter future ahead of you.";
 			callfunc "F_NvErase";
 			close2;
@@ -501,7 +501,7 @@ new_5-2,100,105,3	duplicate(NvBradeA)	Brade#nv5a	733
 	} else if (job_novice_q == 5) {
 		if (getskilllv("NV_FIRSTAID") > 0) {
 			mes "[Jinha]";
-			mes "Hello!";
+			mes "你好！";
 			mes "I am responsible for teaching you the [First Aid] skill.";
 			mes "Instructor Brade asked you to learn it right?.";
 			next;
@@ -521,8 +521,8 @@ new_5-2,100,105,3	duplicate(NvBradeA)	Brade#nv5a	733
 			close;
 		} else {
 			mes "[Jinha]";
-			mes "Hello!";
-			mes "How can I help you?";
+			mes "你好！";
+			mes "有什麼需要我幫忙的嗎？";
 			next;
 			select("I want to learn to use the [First Aid] Skill.");
 			mes "[Jinha]";
@@ -570,7 +570,7 @@ new_5-2,100,105,3	duplicate(NvBradeA)	Brade#nv5a	733
 		}
 	} else {
 		mes "[Jinha]";
-		mes "What can I do for you?";
+		mes "有什麼可以為你效勞的嗎？";
 		mes "Next course will be continued in the West Room.";
 		mes "Go on into the west room.";
 		close;
@@ -769,13 +769,13 @@ new_5-2,33,172,4	duplicate(NvChocolat)	Chocolat#nv5	96
 -	script	Kafra Employee#newbe07::NvKafra	-1,{
 	if (job_novice_q < 8) {
 		mes "[Kafra Employee]";
-		mes "Hello.";
+		mes "你好。";
 		mes "I don't think it's my turn yet.";
 		mes "Please talk to 'Chocolat' first.";
 		close;
 	} else if (job_novice_q == 8) {
 		mes "[Kafra Employee]";
-		mes "Hello.";
+		mes "你好。";
 		mes "I've been dispatched by the Kafra Head Office to help trainees.";
 		mes "The Kafra Corporation is the world's largest company with a long and distinguished history on the Midgard continent.";
 		mes "It's important for you adventurers to be close with us.";
@@ -813,7 +813,7 @@ new_5-2,33,172,4	duplicate(NvChocolat)	Chocolat#nv5	96
 	} else {
 		mes "[Kafra Employee]";
 		mes "Kafra Service at your service.";
-		mes "What can I do for you?";
+		mes "有什麼可以為你效勞的嗎？";
 		next;
 		mes "[Kafra Employee]";
 		mes "Let me inform you before you use the Teleport Service.";
@@ -1013,34 +1013,34 @@ new_5-2,30,176,4	duplicate(NvKafra)	Kafra Employee#nv5	117
 
 -	script	Cool Event Corp. Staff::NvCool	-1,{
 	if (job_novice_q < 9) {
-		mes "[Cool Event Corp. Staff]";
+		mes "[ Cool Event Corp. 職員 ]";
 		mes "This is not my turn.";
 		mes "have you finished talking to the Kafra Employee yet?";
 		close;
 	} else if (job_novice_q == 9) {
-		mes "[Cool Event Corp. Staff]";
-		mes "Hello.";
+		mes "[ Cool Event Corp. 職員 ]";
+		mes "你好。";
 		mes "We are working hard to provide events on Midgard similar to the Kafra services.";
 		next;
-		mes "[Cool Event Corp. Staff]";
+		mes "[ Cool Event Corp. 職員 ]";
 		mes "Our staff is here to support you with [storage], [save] and [teleport service].";
 		next;
-		mes "[Cool Event Corp. Staff]";
+		mes "[ Cool Event Corp. 職員 ]";
 		mes "If there's no Kafra around you, we're around to help you.";
 		next;
-		mes "[Cool Event Corp. Staff]";
+		mes "[ Cool Event Corp. 職員 ]";
 		mes "We are working hard on a network of Events to make your life better.";
 		mes "I hope that you can meet our staff in Alberta.";
 		next;
-		mes "[Cool Event Corp. Staff]";
+		mes "[ Cool Event Corp. 職員 ]";
 		mes "Who knows, we might meet outside of this academy.";
 		next;
-		mes "[Cool Event Corp. Staff]";
+		mes "[ Cool Event Corp. 職員 ]";
 		mes "Mostly all of us wear red coats in the places that the Kafra Employee's don't work in.";
 		set job_novice_q,10;
 		close;
 	} else {
-		mes "[Cool Event Corp. Staff]";
+		mes "[ Cool Event Corp. 職員 ]";
 		mes "Most of our services are similar to those of the Kafra Corporation.";
 		close;
 	}
@@ -1154,7 +1154,7 @@ new_5-2,36,176,4	duplicate(NvGuide)	Guide#nv5	105
 		}
 	} else if (job_novice_q == 12) {
 		mes "[Brade]";
-		mes "Welcome.";
+		mes "歡迎光臨。";
 		mes "Now this is real practice.";
 		mes "We can practice real battle here.";
 		next;
@@ -1407,7 +1407,7 @@ new_5-3,96,30,4	duplicate(NvBradeB)	Brade#nv5b	733
 			close;
 		case 2:
 			mes "[Swordman Guildsman]";
-			mes "I see.";
+			mes "我明白了。";
 			mes "Then I'll end your training process and send you to the Swordman Guild.";
 			callfunc "F_NvErase",1;
 			close2;
@@ -1486,7 +1486,7 @@ new_5-3,97,41,3	duplicate(NvSwordman)	Swordman Guide#nv5	728
 		close;
 	}
 	mes "[Prontera Acolyte]";
-	mes "What can I do for you?";
+	mes "有什麼可以為你效勞的嗎？";
 	next;
 	switch(select("What is an Acolyte?:Job change to Acolyte.:Cancel")) {
 	case 1:
@@ -1576,7 +1576,7 @@ new_5-3,101,41,3	duplicate(NvAcolyte)	Acolyte Guide#nv5	95
 		close;
 	}
 	mes "[Thief Guild Member]";
-	mes "How can I help you?";
+	mes "有什麼需要我幫忙的嗎？";
 	next;
 	switch(select("About the Thief Class.:I want to be a Thief.:Got any Quests?:Cancel.")) {
 	case 1:
@@ -1801,12 +1801,12 @@ new_5-3,105,41,3	duplicate(NvThief)	Thief Guide#nv5	118
 			next;
 			mes "[Merchant Guildsman]";
 			mes "I will wait for you here.";
-			mes "Good luck!";
+			mes "祝你好運！";
 			close;
 		} else if (.@quest == 0 || .@quest == 1) {
 			if (Zeny >= 300) {
 				mes "[Merchant Guildsman]";
-				mes "Excellent!";
+				mes "太好了！";
 				mes "Zeny is the currency of Midgard.";
 				mes "You can make zeny by selling loot as well as through making smart business decisions.";
 				next;
@@ -2064,7 +2064,7 @@ new_5-3,113,41,3	duplicate(NvArcher)	Archer Guide#nv5	727
 			mes "[Mage Guild Member]";
 			mes "You are able to use 'Fire Bolt' skill that is shown on the Mage manual.";
 			mes "I will wait for you here.";
-			mes "Good luck!";
+			mes "祝你好運！";
 			close;
 		} else if (.@quest == 0 || .@quest == 1) {
 			if (checkquest(7124,HUNTING) == 2) {
@@ -2305,7 +2305,7 @@ new_5-3,97,50,4	duplicate(NvEden)	Eden Group Officer#nv5	729,5,5
 				set .@menu$, .@menu$+"Send me to Level "+.@i;
 			set .@menu$, .@menu$+":";
 		}
-		set .@i, select(.@menu$+"Cancel");
+		set .@i, select(.@menu$+"取消");
 		if (.@i < 7)
 			warp "new_"+.@i+"-3",96,21;
 		close;
@@ -2893,7 +2893,7 @@ new_5-4,100,29,1	duplicate(NvHanson)	Final Tester#nv5	46
 	mes "[Lark]";
 	mes "Do you always pick up the money that you find on the ground?";
 	next;
-	switch(select("Yes:No")) {
+	switch(select("是:否")) {
 	case 1:
 		set .@merchant_p, .@merchant_p+1;
 		set .@ninja_p, .@ninja_p+1;
@@ -2905,7 +2905,7 @@ new_5-4,100,29,1	duplicate(NvHanson)	Final Tester#nv5	46
 	mes "[Lark]";
 	mes "If you had the same name as someone of the opposite sex, would that make you less attracted to them?";
 	next;
-	switch(select("Yes:No")) {
+	switch(select("是:否")) {
 	case 1:
 		set .@ninja_p, .@ninja_p+1;
 		set .@archer_p, .@archer_p+1;
@@ -2918,7 +2918,7 @@ new_5-4,100,29,1	duplicate(NvHanson)	Final Tester#nv5	46
 	mes "[Lark]";
 	mes "Do you like being able to carry a lot of items at once?";
 	next;
-	switch(select("Yes:No")) {
+	switch(select("是:否")) {
 	case 1:
 		set .@swordman_p, .@swordman_p+1;
 		set .@merchant_p, .@merchant_p+1;
@@ -2931,7 +2931,7 @@ new_5-4,100,29,1	duplicate(NvHanson)	Final Tester#nv5	46
 	mes "[Lark]";
 	mes "Do you like reading books?";
 	next;
-	switch(select("Yes:No")) {
+	switch(select("是:否")) {
 	case 1:
 		set .@taekwon_p, .@taekwon_p+1;
 		set .@gunslinger_p, .@gunslinger_p+1;
@@ -2944,7 +2944,7 @@ new_5-4,100,29,1	duplicate(NvHanson)	Final Tester#nv5	46
 	mes "[Lark]";
 	mes "Do you read everything in a magazine?";
 	next;
-	switch(select("Yes:No")) {
+	switch(select("是:否")) {
 	case 1:
 		set .@magician_p, .@magician_p+1;
 		break;
@@ -2956,7 +2956,7 @@ new_5-4,100,29,1	duplicate(NvHanson)	Final Tester#nv5	46
 	mes "[Lark]";
 	mes "Do you take the time to worry about what you are wearing?";
 	next;
-	switch(select("Yes:No")) {
+	switch(select("是:否")) {
 	case 1:
 		set .@merchant_p, .@merchant_p+1;
 		set .@ninja_p, .@ninja_p+1;
@@ -2969,7 +2969,7 @@ new_5-4,100,29,1	duplicate(NvHanson)	Final Tester#nv5	46
 	mes "[Lark]";
 	mes "Do you tell others what kind of fancy foods you've eaten recently?";
 	next;
-	switch(select("Yes:No")) {
+	switch(select("是:否")) {
 	case 1:
 		set .@thief_p, .@thief_p+1;
 		set .@swordman_p, .@swordman_p+1;
@@ -2982,7 +2982,7 @@ new_5-4,100,29,1	duplicate(NvHanson)	Final Tester#nv5	46
 	mes "[Lark]";
 	mes "Do you write things down in a notebook often?";
 	next;
-	switch(select("Yes:No")) {
+	switch(select("是:否")) {
 	case 1:
 		set .@magician_p, .@magician_p+1;
 		set .@merchant_p, .@merchant_p+1;
@@ -2995,7 +2995,7 @@ new_5-4,100,29,1	duplicate(NvHanson)	Final Tester#nv5	46
 	mes "[Lark]";
 	mes "Do you consider yourself attractive?";
 	next;
-	switch(select("Yes:No")) {
+	switch(select("是:否")) {
 	case 1:
 		set .@ninja_p, .@ninja_p+1;
 		set .@gunslinger_p, .@gunslinger_p+1;
@@ -3008,7 +3008,7 @@ new_5-4,100,29,1	duplicate(NvHanson)	Final Tester#nv5	46
 	mes "[Lark]";
 	mes "Do you like being in areas where a lot of people gather?";
 	next;
-	switch(select("Yes:No")) {
+	switch(select("是:否")) {
 	case 1:
 		set .@acolyte_p, .@acolyte_p+1;
 		set .@swordman_p, .@swordman_p+1;
@@ -3021,7 +3021,7 @@ new_5-4,100,29,1	duplicate(NvHanson)	Final Tester#nv5	46
 	mes "[Lark]";
 	mes "Do you like the idea of living a single life?";
 	next;
-	switch(select("Yes:No")) {
+	switch(select("是:否")) {
 	case 1:
 		set .@thief_p, .@thief_p+1;
 		set .@ninja_p, .@ninja_p+1;
@@ -3033,7 +3033,7 @@ new_5-4,100,29,1	duplicate(NvHanson)	Final Tester#nv5	46
 	mes "[Lark]";
 	mes "Do you like keeping your distance from others?";
 	next;
-	switch(select("Yes:No")) {
+	switch(select("是:否")) {
 	case 1:
 		set .@gunslinger_p, .@gunslinger_p+1;
 		set .@archer_p, .@archer_p+1;
@@ -3045,7 +3045,7 @@ new_5-4,100,29,1	duplicate(NvHanson)	Final Tester#nv5	46
 	mes "[Lark]";
 	mes "Do you think that having a good hiding space is important in battle?";
 	next;
-	switch(select("Yes:No")) {
+	switch(select("是:否")) {
 	case 1:
 		set .@magician_p, .@magician_p+1;
 		set .@gunslinger_p, .@gunslinger_p+1;
@@ -3059,7 +3059,7 @@ new_5-4,100,29,1	duplicate(NvHanson)	Final Tester#nv5	46
 	mes "[Lark]";
 	mes "Would you defend your friends even if you knew they were wrong?";
 	next;
-	switch(select("Yes:No")) {
+	switch(select("是:否")) {
 	case 1:
 		set .@swordman_p, .@swordman_p+1;
 		break;
@@ -3071,7 +3071,7 @@ new_5-4,100,29,1	duplicate(NvHanson)	Final Tester#nv5	46
 	mes "[Lark]";
 	mes "Would you try to convince an enemy not to fight you with logic?";
 	next;
-	switch(select("Yes:No")) {
+	switch(select("是:否")) {
 	case 1:
 		set .@archer_p, .@archer_p+1;
 		set .@merchant_p, .@merchant_p+1;
@@ -3084,7 +3084,7 @@ new_5-4,100,29,1	duplicate(NvHanson)	Final Tester#nv5	46
 	mes "[Lark]";
 	mes "Can you sit still in the same place for a long time?";
 	next;
-	switch(select("Yes:No")) {
+	switch(select("是:否")) {
 	case 1:
 		set .@taekwon_p, .@taekwon_p+1;
 		set .@thief_p, .@thief_p+1;
@@ -3097,7 +3097,7 @@ new_5-4,100,29,1	duplicate(NvHanson)	Final Tester#nv5	46
 	mes "[Lark]";
 	mes "Do you think that you can take a punch straight to the gut from an Orc?";
 	next;
-	switch(select("Yes:No")) {
+	switch(select("是:否")) {
 	case 1:
 		set .@swordman_p, .@swordman_p+1;
 		set .@merchant_p, .@merchant_p+1;
@@ -3110,7 +3110,7 @@ new_5-4,100,29,1	duplicate(NvHanson)	Final Tester#nv5	46
 	mes "[Lark]";
 	mes "Do you make up nicknames for your friends?";
 	next;
-	switch(select("Yes:No")) {
+	switch(select("是:否")) {
 	case 1:
 		set .@gunslinger_p, .@gunslinger_p+1;
 		set .@archer_p, .@archer_p+1;
@@ -3123,7 +3123,7 @@ new_5-4,100,29,1	duplicate(NvHanson)	Final Tester#nv5	46
 	mes "[Lark]";
 	mes "Do you always have a plan B for various situations?";
 	next;
-	switch(select("Yes:No")) {
+	switch(select("是:否")) {
 	case 1:
 		set .@thief_p, .@thief_p+1;
 		set .@gunslinger_p, .@gunslinger_p+1;
@@ -3136,7 +3136,7 @@ new_5-4,100,29,1	duplicate(NvHanson)	Final Tester#nv5	46
 	mes "[Lark]";
 	mes "When talking with other people, do you take time so that the others have time to think?";
 	next;
-	switch(select("Yes:No")) {
+	switch(select("是:否")) {
 	case 1:
 		set .@magician_p, .@magician_p+1;
 		break;
@@ -3265,7 +3265,7 @@ new_5-4,100,29,1	duplicate(NvHanson)	Final Tester#nv5	46
 		break;
 	default:
 		mes "[Lark]";
-		mes "An error has occurred.";
+		mes "發生錯誤。";
 		close;
 	}
 	mes "[Lark]";

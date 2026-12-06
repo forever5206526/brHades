@@ -76,7 +76,7 @@ ecl_hub01,130,15,0	script	It is closed shut.	844,{
 			}
 			switch (instance_enter(.@md_name$)) {
 			case IE_OTHER:
-				mes "An unknown error has occurred.";
+				mes "發生未知錯誤。";
 				close;
 			case IE_NOINSTANCE:
 				mes "It is closed shut.";

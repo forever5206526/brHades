@@ -21,7 +21,7 @@
 -	script	Falcon Flute Trader::fflute	-1,{
 	mes "[Falcon Flute Trader]";
 	if (BaseJob == Job_Hunter) {
-		mes "Do you need a Falcon?";
+		mes "你需要獵鷹嗎？";
 		mes "With a magical Flute, you can call your Falcon from anywhere!";
 		next;
 		mes "[Falcon Flute Trader]";

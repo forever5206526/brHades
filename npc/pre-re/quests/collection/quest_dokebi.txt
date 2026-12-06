@@ -34,7 +34,7 @@ pay_fild10,108,357,5	script	Li#Dokebi_Hunt	90,{
 				mes "Are you sure that you want to stop hunting?";
 				mes "Any progress that you've made will be erased";
 				next;
-				switch(select("Yes:No")) {
+				switch(select("是:否")) {
 				case 1:
 					mes "[Li]";
 					mes "Ok then, well come back here if you change your mind.";
@@ -74,7 +74,7 @@ pay_fild10,108,357,5	script	Li#Dokebi_Hunt	90,{
 				mes "Are you sure that you want to stop hunting?";
 				mes "Any progress that you've made will be erased";
 				next;
-				switch(select("Yes:No")) {
+				switch(select("是:否")) {
 				case 1:
 					mes "[Li]";
 					mes "Ok then, well come back here if you change your mind.";
@@ -115,7 +115,7 @@ pay_fild10,108,357,5	script	Li#Dokebi_Hunt	90,{
 				mes "Are you sure that you want to stop hunting?";
 				mes "Any progress that you've made will be erased";
 				next;
-				switch(select("Yes:No")) {
+				switch(select("是:否")) {
 				case 1:
 					mes "[Li]";
 					mes "Ok then, well come back here if you change your mind.";
@@ -176,7 +176,7 @@ pay_fild10,108,357,5	script	Li#Dokebi_Hunt	90,{
 						}
 					case 2:
 						mes "[Li]";
-						mes "If you bring me";
+						mes "如果你帶給我";
 						mes "^FF000050 Dokebi Horns^000000, I can give you some good luck.";
 						close;
 					}

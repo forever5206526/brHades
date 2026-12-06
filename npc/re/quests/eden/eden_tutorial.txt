@@ -464,7 +464,7 @@ moc_para01,34,178,3	script	Tutorial Instructor	904,{
 			mes "[Tutorial Instructor]";
 			mes "It seems that about a day has passed since you've finished my quest. Alright, so like the ^006400Daily Quests^000000, you can get a quest from me. Did you want to proceed?";
 			next;
-			switch(select("Yes:No")) {
+			switch(select("是:否")) {
 			case 1:
 				set @tutorial_restart,1;
 				goto OnStartQuest;
