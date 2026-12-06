@@ -107,7 +107,7 @@ class RetryAfterTests(unittest.TestCase):
             client.close()
         self.assertEqual(waits, [(75.0, 1, 429)])
         self.assertEqual([item["state"] for item in statuses], ["waiting", "recovered"])
-        self.assertEqual(statuses[0]["wait_seconds"], 60)
+        self.assertEqual(statuses[0]["wait_seconds"], 75)
         self.assertTrue(first.closed)
         self.assertTrue(second.closed)
 
