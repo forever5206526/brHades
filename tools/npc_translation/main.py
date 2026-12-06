@@ -182,6 +182,28 @@ def scan_summary(scan: ScanResult) -> None:
             print(f"無法讀取：{item}")
 
 
+def print_translation_progress(
+    total: int,
+    completed: int,
+    failed: int,
+    batch_number: int,
+    batch_total: int,
+    status: str,
+) -> None:
+    remaining = max(0, total - completed)
+    percentage = 100.0 if total == 0 else completed * 100.0 / total
+    print("")
+    print("┌──────────── HadePanda NPC 翻譯進度 ────────────┐")
+    print(f"│ 狀態：{status}")
+    print(f"│ 批次：{batch_number}/{batch_total}")
+    print(f"│ 總待翻譯片段：{total:,}")
+    print(f"│ 已完成片段：{completed:,} ({percentage:.1f}%)")
+    print(f"│ 尚未完成片段：{remaining:,}")
+    print(f"│ 失敗片段：{failed:,}（包含在尚未完成數量內）")
+    print("└───────────────────────────────────────────────┘")
+    sys.stdout.flush()
+
+
 def run(args: argparse.Namespace) -> int:
     config = load_config()
 
@@ -343,6 +365,14 @@ def run(args: argparse.Namespace) -> int:
                 state["last_error"] = last_error
                 state["failed_segments"] = state.get("failed_segments", 0) + len(batch)
                 save_state(state_path, state)
+                print_translation_progress(
+                    len(pending_segments),
+                    completed_segments,
+                    failed_segments,
+                    batch_number,
+                    len(batches),
+                    "翻譯服務暫停，已保存進度",
+                )
                 break
 
             affected_units: set[str] = set()
@@ -423,6 +453,14 @@ def run(args: argparse.Namespace) -> int:
                 f"片段 {len(batch)} 筆；新增快取 {written} 筆；"
                 f"本次累計完成單位 {completed_units} 筆"
             )
+            print_translation_progress(
+                len(pending_segments),
+                completed_segments,
+                failed_segments,
+                batch_number,
+                len(batches),
+                "正在翻譯",
+            )
 
             if review_rows:
                 write_review_queue(review_path, review_rows)
@@ -444,6 +482,14 @@ def run(args: argparse.Namespace) -> int:
         if review_path.exists():
             print(f"ChatGPT 品質檢查佇列：{review_path}")
 
+        print_translation_progress(
+            len(pending_segments),
+            completed_segments,
+            failed_segments,
+            min(state.get("last_batch", 0), len(batches)),
+            len(batches),
+            "已完成本次可翻譯項目" if not provider_error else "翻譯服務暫停",
+        )
         if provider_error:
             print("翻譯服務目前不可用；已保存進度，NPC 未翻譯內容仍會顯示原文。")
             return 0 if args.startup else 1
