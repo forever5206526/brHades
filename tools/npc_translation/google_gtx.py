@@ -182,11 +182,11 @@ class GoogleGtxClient:
                         "免費 Google gtx 持續回傳 HTTP 429；已停止本次翻譯並保留進度，"
                         "避免無限等待。稍後可由啟動流程安全續翻。"
                     )
-                wait = min(60.0, calculate_retry_wait(
+                wait = calculate_retry_wait(
                     status_code,
                     rate_limit_attempt,
                     retry_after,
-                ))
+                )
                 rate_limit_attempt += 1
                 self._notify_status({
                     "state": "waiting",
