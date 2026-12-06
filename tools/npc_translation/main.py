@@ -347,8 +347,18 @@ def run(args: argparse.Namespace) -> int:
         failed_segments = 0
         review_rows: list[dict] = []
         last_error = ""
+        last_batch_number = 0
+        print_translation_progress(
+            len(pending_segments),
+            completed_segments,
+            failed_segments,
+            0,
+            len(batches),
+            "準備開始翻譯",
+        )
 
         for batch_number, batch in enumerate(batches, start=1):
+            last_batch_number = batch_number
             try:
                 results = client.translate_batch(batch)
                 if len(results) != len(batch):
@@ -486,7 +496,7 @@ def run(args: argparse.Namespace) -> int:
             len(pending_segments),
             completed_segments,
             failed_segments,
-            min(state.get("last_batch", 0), len(batches)),
+            last_batch_number,
             len(batches),
             "已完成本次可翻譯項目" if not provider_error else "翻譯服務暫停",
         )
