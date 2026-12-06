@@ -104,7 +104,10 @@ class ValidationTests(unittest.TestCase):
         self.assertEqual(translated, "你好")
 
     def test_unrepresentable_character_is_reported_with_codepoint(self):
-        ok, reason = validate_translation("Hello", "你好😀")
+        from unittest.mock import patch
+
+        with patch("tools.npc_translation.validator._system_codepage", return_value=950):
+            ok, reason = validate_translation("Hello", "你好😀")
         self.assertFalse(ok)
         self.assertIn("U+1F600", reason)
 
